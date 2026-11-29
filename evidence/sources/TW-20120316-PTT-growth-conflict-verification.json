@@ -1,0 +1,74 @@
+{
+  "schema": "stoneage.pet.growth.original_post_conflict_verification.r1",
+  "date": "2026-11-29",
+  "pet_base": "24cca0056d6e216562dc7743a616e051dfbdf573",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Direct original forum post verification of two already known arithmetic conflicts and new aggregate-growth cross-check, not additional independent measurements or master data.",
+  "source": {
+    "url": "https://www.ptt.cc/bbs/StoneAge/M.1331830092.A.CB5.html",
+    "publication_date": "2012-03-16",
+    "title": "No.228 葛雷馬恩 成長紀錄表",
+    "access": "DIRECT_ORIGINAL_POST_TEXT",
+    "locator": "line 12, twelve records, one level 122 table",
+    "mirror_url": "https://www.pttweb.cc/bbs/StoneAge/M.1331830092.A.CB5",
+    "relationship": "SAME_POST_NOT_INDEPENDENT",
+    "source_kind": "PLAYER_SELF_REPORTED_GROWTH",
+    "initial_level_explicit": false
+  },
+  "prior": {
+    "hf78_blob": "9a187a56056a188d632130cc7adbe6d9ce1daba9",
+    "hf91_blob": "fd074895ec2460325cdaf2e82b08037786551b80",
+    "template_id": 904,
+    "claimed_row_sha256": "5265aa40ff002553082e7d3727b6449ef69f982ea5340dbbcce9ff2079f5ee7d",
+    "saved_row_sha256": "65e0206db37f862a19eee824f289e157bd71d0626b6dea4a499c10e750626648"
+  },
+  "method": "Compare 12 original post initial/final vectors to prior mirror rows, recompute all four endpoint increments with assumed 121 level increments (Lv1 to Lv122), compare posted total to exact (ATK+DEF+AGI) endpoint difference/121. No new growth simulation. Retain both published endpoint and average claims.",
+  "summary": {
+    "matched_original_endpoint_rows": 12,
+    "aggregate_totals_consistent_with_rounding_or_truncation": 10,
+    "aggregate_conflicts": 2,
+    "prior_component_conflicts_confirmed": 2,
+    "new_independent_samples": 0,
+    "official_closures": 0
+  },
+  "conflicts": [
+    {
+      "pointer": [
+        "posts",
+        3,
+        "rows",
+        6
+      ],
+      "printed_row": 7,
+      "component": "AGI",
+      "reported_average": "1.42",
+      "endpoint_delta": 142,
+      "conditional_exact_average": "142/121",
+      "conditional_rounded_average": "1.17",
+      "published_total": "5.21",
+      "conditional_exact_total": "601/121",
+      "conditional_rounded_total": "4.97",
+      "explanation": "Published component and aggregate inconsistent with endpoint under level-1 assumption. No authority to choose corrected endpoint or average."
+    },
+    {
+      "pointer": [
+        "posts",
+        3,
+        "rows",
+        7
+      ],
+      "printed_row": 8,
+      "component": "ATK",
+      "reported_average": "2.22",
+      "endpoint_delta": 239,
+      "conditional_exact_average": "239/121",
+      "conditional_rounded_average": "1.98",
+      "published_total": "5.29",
+      "conditional_exact_total": "610/121",
+      "conditional_rounded_total": "5.04",
+      "explanation": "Same inconsistency; original PTT rather than transcription error."
+    }
+  ],
+  "interpretation": "Preserve contradictory original reports; conditional recomputation is not corrected historical data. Neither variant is accepted or excluded by these two records. Do not expand the earlier limited witness search until new original measurement or same-deployment master becomes available.",
+  "original_assets_published": false
+}

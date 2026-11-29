@@ -16,3 +16,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [CN85 pet type label reader](evidence/asset-comparison/CN85-petlifetype-static-reader.json): actual authenticated static analysis of both original client programs; numeric index and display string lookup supported, 303-byte target content not yet recovered, no master-field promotion.
 
 - [CN85/CN25 pet type status origin](evidence/asset-comparison/CN85-CN25-petlifetype-status-origin.json): original status parser writes per-slot type index; both builds have distinct record strides, target 303-byte content remains unavailable. Freeze this bounded trace pending new original source.
+
+- [Original PTT growth conflict verification](evidence/sources/TW-20120316-PTT-growth-conflict-verification.json): twelve previously known player measurements matched to original 2012 post; two aggregate-growth conflicts verified, no duplicate sample or official promotion.
