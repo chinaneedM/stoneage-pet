@@ -1,0 +1,18 @@
+name: PET Taozhu archive metadata probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_taozhu_archive_probe.py'
+      - '.github/workflows/pet-taozhu-archive-probe.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/pet_taozhu_archive_probe.py
