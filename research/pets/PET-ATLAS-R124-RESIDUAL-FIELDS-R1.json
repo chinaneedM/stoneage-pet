@@ -1,0 +1,117 @@
+{
+  "schema": "stoneage.pet.atlas_r124.residual_fields.r1",
+  "date": "2026-11-29",
+  "parent": "9730a84003dca0e45d745c467e0bdd365baa07f3",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "parent_actions": [
+    46233477732,
+    46233477725,
+    46233477735
+  ],
+  "source_positions": 215,
+  "normalized_name_groups": 60,
+  "lanes": {
+    "CN85": 60,
+    "TW85": 155
+  },
+  "no_graphic_overlap": 209,
+  "conflicting_graphic_overlap": 6,
+  "conflicts": [
+    {
+      "name": "艾比斯",
+      "keys": [
+        "TW85:sa.exe:314",
+        "TW85:sb.exe:314",
+        "TW85:sd.exe:314"
+      ],
+      "graphic": 101450,
+      "template": "TW75-TEMPLATE-995",
+      "template_name": "艾柏瑞"
+    },
+    {
+      "name": "奥斯卡",
+      "keys": [
+        "TW85:sa.exe:513",
+        "TW85:sb.exe:513",
+        "TW85:sd.exe:513"
+      ],
+      "graphic": 101866,
+      "template": "TW75-TEMPLATE-1177",
+      "template_name": "布里薩爾"
+    }
+  ],
+  "indexed_leads": [
+    {
+      "name": "摩洛索思",
+      "slot": 488,
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=15&parent=3410&sn=2256",
+      "date": "2005-03-25",
+      "edit_date": "2005-03-30",
+      "grade": "INDEXED_PERIOD_PLAYER_GUIDE_DIRECT_403",
+      "candidate_skills": [
+        "祝福",
+        "詛咒",
+        "力固四方"
+      ],
+      "positions": 4
+    },
+    {
+      "name": "卡沃寇恩",
+      "slot": 493,
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "edit_date": "2005-04-24",
+      "grade": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "candidate_skills": [
+        "擒拿"
+      ],
+      "positions": 4
+    },
+    {
+      "name": "卡沃裴特",
+      "slot": 494,
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "edit_date": "2005-04-24",
+      "grade": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "candidate_skills": [
+        "擒拿"
+      ],
+      "positions": 4
+    }
+  ],
+  "qualified_documentary_union": 224,
+  "outside_union": 215,
+  "conditional_gap": 439,
+  "reverse_gap": 42,
+  "strict67": 67,
+  "official_closures": 0,
+  "official_species_count": null,
+  "private_artifact": {
+    "full_build": {
+      "bytes": 195535159,
+      "sha256": "86515f43ebfe3b165592bbecefd3546c3440845a0554accfba10ae7940b0e8de",
+      "members": 49417,
+      "crc_pass": true,
+      "library_upload": "FAILED_STORAGE_LIMIT"
+    },
+    "overlay": {
+      "name": "StoneAge-PET-R124-Residual-Overlay.zip",
+      "bytes": 627292,
+      "sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+      "readback_pass": true,
+      "requires": "StoneAge-PET-R123-WAYI-Events.zip",
+      "base_sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+      "entry": "START-R124.html",
+      "original_assets_in_overlay": false
+    }
+  },
+  "validation": {
+    "prior_structured_fields_equal": true,
+    "prior_member_crc_size_preserved": 49414,
+    "all_215_detail_links_static_verified": true,
+    "node_syntax": true,
+    "real_browser": false,
+    "user_inspection": false
+  },
+  "pet": "ACTIVE",
+  "npc": "LOCKED"
+}

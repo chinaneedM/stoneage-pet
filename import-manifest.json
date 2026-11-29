@@ -1,0 +1,31 @@
+{
+  "schema": "stoneage.module_import.r1",
+  "module": "PET",
+  "state": "BOOTSTRAP_MIRROR_NOT_CUTOVER",
+  "source_repository": "chinaneedM/stoneage-rebuild",
+  "source_commit": "b0fd0f185a701f0d25240f8063f3413052549fe9",
+  "source_pr": 767,
+  "source_status": "UNMERGED_CANDIDATE_NOT_ACCEPTED",
+  "files": [
+    {
+      "path": "docs/continuity/STONEAGE-PET-ATLAS-R124-RESIDUAL-FIELDS-20261129.md",
+      "git_blob_sha": "2b36932fc68698627860e341bc02e298d32ab7b3"
+    },
+    {
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "git_blob_sha": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    },
+    {
+      "path": "tools/stoneage_pet_atlas_r122_package_audit.py",
+      "git_blob_sha": "cbf2312d9c67f423dd50bcb5babe9de2be63678a"
+    }
+  ],
+  "migration_scope": "Previously public derived metadata and audit code only; not original assets or private atlas",
+  "official_closures": 0,
+  "conditional_gap": 439,
+  "documentary_gap": 215,
+  "reverse_gap": 42,
+  "strict67": 67,
+  "pet": "ACTIVE",
+  "npc": "LOCKED"
+}
