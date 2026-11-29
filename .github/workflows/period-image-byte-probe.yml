@@ -29,18 +29,21 @@ jobs:
       - name: Install JPEG decoder
         run: python -m pip install 'Pillow>=12.1.1,<13'
       - name: Offline negative controls
-        run: python tools/pet_period_image_batch.py --self-test
+        run: python tools/pet_period_image_batch.py --self-test --registry-self-test --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.sha }}
       - name: Process explicitly added batch manifests only
         shell: bash
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.sha }}
           MANUAL_BATCH: ${{ inputs.batch }}
         run: |
           set -euo pipefail
           if [[ -n "$MANUAL_BATCH" ]]; then
-            python tools/pet_period_image_batch.py "$MANUAL_BATCH"
+            python tools/pet_period_image_batch.py --base "$BASE" "$MANUAL_BATCH"
           else
-            while IFS= read -r batch; do
-              [[ -z "$batch" ]] || python tools/pet_period_image_batch.py "$batch"
-            done < <(git diff --name-only --diff-filter=A "$BASE" HEAD -- evidence/image-batches/)
+            mapfile -t batches < <(git diff --name-only --diff-filter=A "$BASE" HEAD -- evidence/image-batches/)
+            if (( ${#batches[@]} )); then
+              python tools/pet_period_image_batch.py --base "$BASE" "${batches[@]}"
+            fi
           fi
