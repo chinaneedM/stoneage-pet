@@ -174,5 +174,130 @@
     ],
     "remaining_seven": "Recorded source size and prior target blob match; raw reaccess not repeated.",
     "browser_verified": false
+  },
+  "deterministic_replay": {
+    "base_name": "StoneAge-PET-R24-Integrated-Index.zip",
+    "base_bytes": 6392846,
+    "script": "replay_r25_chain.py",
+    "script_git_blob": "9ff777186632c9d2bb6f246012b68593b13db1ed",
+    "stages": [
+      {
+        "version": "R25-V1",
+        "script": "build_r25_variants.py",
+        "members": [
+          {
+            "name": "index-r25-v1-skill-variants.html",
+            "bytes": 55865851,
+            "sha256": "6a09c0dcd9168b7e4c310eaf37e606d9f0d9c0f6247c18911c96e252d7726c44",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              3,
+              50
+            ]
+          },
+          {
+            "name": "README-R25-V1.txt",
+            "bytes": 233,
+            "sha256": "59bb87f5b15efcf3b4dbfcff71c18fb8fd1e5e1ab0bceaed6268ad25e8ac8893",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              3,
+              52
+            ]
+          }
+        ]
+      },
+      {
+        "version": "R25-V2",
+        "script": "build_r25_growth.py",
+        "members": [
+          {
+            "name": "index-r25-v2-growth-endpoints.html",
+            "bytes": 55887289,
+            "sha256": "5703fe3556911b578b6361127702f6ecb68d424a92918498574b466679009ebb",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              8,
+              0
+            ]
+          },
+          {
+            "name": "README-R25-V2.txt",
+            "bytes": 185,
+            "sha256": "2b4e7683b1601e7c182bc4bafa331c439c94fcbc131bf96c444357c723d0e209",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              8,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "version": "R25-V3",
+        "script": "build_r25_acquisition.py",
+        "members": [
+          {
+            "name": "index-r25-v3-acquisition-skills.html",
+            "bytes": 55938934,
+            "sha256": "9d27e15090bfb1ee86d660e8eb64b7f81e0bdafbfcaf42e60816a7a217eb0209",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              11,
+              48
+            ]
+          },
+          {
+            "name": "README-R25-V3.txt",
+            "bytes": 197,
+            "sha256": "2f6133c086a0330e7515b2f097166114fb1ea58a54e678513b63c6b497ce46fa",
+            "date_time": [
+              2026,
+              11,
+              27,
+              16,
+              11,
+              50
+            ]
+          }
+        ]
+      }
+    ],
+    "zip_policy": {
+      "compression": "ZIP_DEFLATED",
+      "compresslevel": 6,
+      "create_system": 3,
+      "external_attr": 25165824,
+      "root_cause": "Original builder ZIP timestamps are time-dependent; retain exact historical member timestamps and verify resulting full archive SHA256."
+    },
+    "acceptance": {
+      "date": "2026-11-29",
+      "method": "Actual four private reference archives reaccessed, exact SHA256 and CRC PASS. Three original corrected scripts replayed independently; six output members byte-identical. Timestamp normalization reproduced all three archive hashes. Final standalone tested wrapper run used only R24 base plus exact three recipes and pinned metadata, every stage matched original full ZIP size and SHA256.",
+      "python": "3.13.5",
+      "zlib": "1.3.1",
+      "node": "22.16.0",
+      "reference_zip_count": 4,
+      "independent_member_matches": 6,
+      "base_only_exact_archives": 3,
+      "private_payloads_added_to_git": 0,
+      "browser_verified": false,
+      "official_closures": 0,
+      "private_custody_transfer": false
+    }
   }
 }
