@@ -1,6 +1,7 @@
 """Bounded archive metadata screen for historical Taozhu PC distribution.
 No live historical host, binaries, installers, private servers or credentials.
 """
+import argparse
 import concurrent.futures
 import hashlib
 import json
@@ -18,6 +19,12 @@ TARGETS = (
     ("official-patch-page", "http://www.stoneage.tw/download.php?c=1", "HTML_INDEX"),
     ("2014-player-backup", "https://www.dropbox.com/s/lpjk9r658h6kxac/Sa_Free_installation.exe?dl=0", "BACKUP_METADATA"),
     ("2012-announcement", "http://www.stoneage.tw/news.php?id=1071", "HTML_INDEX"),
+)
+DISCOVERED = (
+    ("2014-site-installer", "http://www.stoneage.tw/data/files/Sa_Free_installation.exe", "BINARY_METADATA"),
+    ("2014-mirror-installer", "http://118.163.219.95/Sa_Free_installation.exe", "BINARY_METADATA"),
+    ("2013-patch-183", "http://122.147.86.8/updates_183.zip", "BINARY_METADATA"),
+    ("2013-patch-184", "http://122.147.86.8/updates_184.zip", "BINARY_METADATA"),
 )
 FIELDS = ["timestamp","original","statuscode","mimetype","digest","length"]
 class ArchiveOnly(urllib.request.HTTPRedirectHandler):
@@ -83,8 +90,12 @@ def run(target):
     return out
 
 if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--phase", choices=("initial","discovered"), required=True)
+    args=p.parse_args()
+    targets=TARGETS if args.phase=="initial" else DISCOVERED
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        rows=list(pool.map(run,TARGETS))
+        rows=list(pool.map(run,targets))
     for row in rows:
         print("TAOZHU_ROUTE="+json.dumps(row,ensure_ascii=False,separators=(",",":")),flush=True)
     print("TAOZHU_SUMMARY="+json.dumps({"routes":len(rows),"parsed":sum(x["result"]=="METADATA_PARSED" for x in rows),"cdx_rows":sum(len(x["rows"]) for x in rows),"original_binary_bytes":0,"official_closures":0}),flush=True)
