@@ -1,0 +1,443 @@
+{
+  "schema": "stoneage.pet.r124.portrait_selected_motion_comparison.r1",
+  "date": "2026-11-29",
+  "pet_base": "4bb3f0d06433cf05b42b5fd61171d195ea75911c",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Reanalysis of three actual private derived JSON files read back locally; not new original client bytes or native visual/runtime verification.",
+  "inputs": [
+    {
+      "name": "R124-residual-evidence.json",
+      "bytes": 113364,
+      "sha256": "f038f828f1d2aa5ea898db828cd5694abb39d34b431560b5207deaaf89bca3e7",
+      "previous_registered_digest_matched": true
+    },
+    {
+      "name": "R64-cn85-visual-gallery.json",
+      "bytes": 5099407,
+      "sha256": "964917a564f9d85ee03bbc18c263e990c581f760673ca4765a31e4d707cb4ecb",
+      "previous_registered_digest_matched": null
+    },
+    {
+      "name": "R67-tw85-gallery.json",
+      "bytes": 7936988,
+      "sha256": "184d01f1c62904481d26f8b003a7fc9f890cb5f95147c42087ba2e4ed1f6bfab",
+      "previous_registered_digest_matched": null
+    }
+  ],
+  "prior_crosscheck_blob": "f7677eac5e8a6ad19ec0915fa3c1ad8197341d20",
+  "method": [
+    "Resolve each existing R124 carrier by exact CN85 ordinal or TW85 program and slot, assert original name equality within each carrier.",
+    "For each TW85 carrier compare CN anchor portrait RD SHA256 set, selected preview graphic, SPR SHA256 and ordered selected preview PNG SHA256 filenames. Not all motion sequences; selection policy can differ.",
+    "Compare each of 60 CN anchor portrait RD hash sets across residual groups; do not infer species identity."
+  ],
+  "summary": {
+    "groups": 60,
+    "positions": 215,
+    "cross_region_carrier_pairs": 155,
+    "portrait_rd_hash_sets_equal": 155,
+    "distinct_cn_anchor_rd_hashes": 60,
+    "cross_group_cn_anchor_rd_collisions": 0,
+    "selected_graphic_spr_ordered_preview_png_hashes_all_equal": 73,
+    "selected_graphic_spr_ordered_preview_png_hashes_all_different": 82,
+    "groups_selected_preview_equal_only": 21,
+    "groups_mixed": 9,
+    "groups_different_only": 23,
+    "cn_only_groups": 7,
+    "tw_positions_without_cn_graphic_in_candidate_set": 6,
+    "official_identity_closures": 0,
+    "official_field_closures": 0,
+    "strict_residual_positions": 215,
+    "official_species_count": null
+  },
+  "per_group": [
+    {
+      "group": "g1",
+      "equal": 0,
+      "different": 4
+    },
+    {
+      "group": "g2",
+      "equal": 0,
+      "different": 4
+    },
+    {
+      "group": "g3",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g4",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g5",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g6",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g7",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g8",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g9",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g10",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g11",
+      "equal": 1,
+      "different": 1
+    },
+    {
+      "group": "g12",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g13",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g14",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g15",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g16",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g17",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g18",
+      "equal": 0,
+      "different": 4
+    },
+    {
+      "group": "g19",
+      "equal": 0,
+      "different": 4
+    },
+    {
+      "group": "g20",
+      "equal": 1,
+      "different": 0
+    },
+    {
+      "group": "g21",
+      "equal": 1,
+      "different": 0
+    },
+    {
+      "group": "g22",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g23",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g24",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g25",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g26",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g27",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g28",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g29",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g30",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g31",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g32",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g33",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g34",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g35",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g36",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g37",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g38",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g39",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g40",
+      "equal": 2,
+      "different": 1
+    },
+    {
+      "group": "g41",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g42",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g43",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g44",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g45",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g46",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g47",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g48",
+      "equal": 1,
+      "different": 1
+    },
+    {
+      "group": "g49",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g50",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g51",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g52",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g53",
+      "equal": 0,
+      "different": 0
+    },
+    {
+      "group": "g54",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g55",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g56",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g57",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g58",
+      "equal": 0,
+      "different": 3
+    },
+    {
+      "group": "g59",
+      "equal": 3,
+      "different": 0
+    },
+    {
+      "group": "g60",
+      "equal": 1,
+      "different": 0
+    }
+  ],
+  "six_candidate_graphic_conflicts": [
+    {
+      "group": "g11",
+      "cn_key": "CN85:542",
+      "tw_key": "TW85:sb.exe:542",
+      "cn_graphic": 101967,
+      "tw_graphic": 101992,
+      "cn_spr_sha256": "b256ec68b4d92bf64463875a6e7bf5be3ab351245997e590166b9fc6db0d509d",
+      "tw_spr_sha256": "e306f22336fd7d750bea1ad07f0c5fc8f6aa45271c24fe0b796fc0e1f8691159",
+      "portrait_rd_sha256": "65b217d9b07517ac4802e329342c7934b9cac814f4b3a407279d2e7b5d0e6314",
+      "cn_frames": 11,
+      "tw_frames": 17,
+      "cn_duration_raw": 1200,
+      "tw_duration_raw": 1800
+    },
+    {
+      "group": "g12",
+      "cn_key": "CN85:538",
+      "tw_key": "TW85:sb.exe:538",
+      "cn_graphic": 101963,
+      "tw_graphic": 101988,
+      "cn_spr_sha256": "c4769ac8f9fcf954406fa5bd411574a49c3e330cf6bd88a3580c0c59b9c751a2",
+      "tw_spr_sha256": "18ceb28f5d9a12e1b759ed2d41c2c0d984a62f826332ae48bc612ad753cf579",
+      "portrait_rd_sha256": "de8b34669d186a71197a615d6cce36c19320e135624cd49643036aad9257590f",
+      "cn_frames": 11,
+      "tw_frames": 11,
+      "cn_duration_raw": 1000,
+      "tw_duration_raw": 1200
+    },
+    {
+      "group": "g13",
+      "cn_key": "CN85:539",
+      "tw_key": "TW85:sb.exe:539",
+      "cn_graphic": 101964,
+      "tw_graphic": 101989,
+      "cn_spr_sha256": "7277a7b647cee4b5210b0ecdbdbc713149998ec1cc76f63f3078f1ab39f4abf5",
+      "tw_spr_sha256": "0217c3a57f5aa66b51a86e8ef40c0568503cbecbc66531b2193af8fb09a47ba5",
+      "portrait_rd_sha256": "9ebe1f4d2f2e1cb7f68bb8ae40fceb5566ebf0914c22a50a47ccece10933d46a",
+      "cn_frames": 11,
+      "tw_frames": 11,
+      "cn_duration_raw": 1000,
+      "tw_duration_raw": 1200
+    },
+    {
+      "group": "g14",
+      "cn_key": "CN85:536",
+      "tw_key": "TW85:sb.exe:536",
+      "cn_graphic": 101961,
+      "tw_graphic": 101986,
+      "cn_spr_sha256": "03e62b217a58a65bac4d5e033a3b0b984703070713c85abb91116db659807f2a",
+      "tw_spr_sha256": "6a05711c798df2d3829fb8277651dbc7c752aeaa6fd76b911b97a9dbe9f29d82",
+      "portrait_rd_sha256": "7dec8894343a84802875bcb46145e9509fe253ef14fe43af19e5ed7cc05d0f78",
+      "cn_frames": 11,
+      "tw_frames": 11,
+      "cn_duration_raw": 1000,
+      "tw_duration_raw": 1500
+    },
+    {
+      "group": "g33",
+      "cn_key": "CN85:537",
+      "tw_key": "TW85:sb.exe:537",
+      "cn_graphic": 101962,
+      "tw_graphic": 101987,
+      "cn_spr_sha256": "d63fd25fbdfd521b493f99a6f819c1e716fc2cfc0fe56493f9a2c862937989f4",
+      "tw_spr_sha256": "c7396d6189dc766bee53fbf39e97fd3ba8ca8cc83122c5cfbd3bc68e25df6e54",
+      "portrait_rd_sha256": "04504b6697c41b577eaf1f0f7bc0b9e0d98cd36afd7ea4eeb4c04037742a1e60",
+      "cn_frames": 11,
+      "tw_frames": 10,
+      "cn_duration_raw": 1000,
+      "tw_duration_raw": 1000
+    },
+    {
+      "group": "g48",
+      "cn_key": "CN85:543",
+      "tw_key": "TW85:sb.exe:543",
+      "cn_graphic": 101968,
+      "tw_graphic": 101993,
+      "cn_spr_sha256": "bc2427aa32543a2563db813543059eea67c7079421668cfec37d9c81517ae035",
+      "tw_spr_sha256": "3f291efb75d21bbaa1bea041f2b45c8e91b1649a35923fa46b14c856e5c0210c",
+      "portrait_rd_sha256": "167b9c80ff01b928ecc37466728f1865a0a8dac5eafba3adf7a29a7f274bd2ff",
+      "cn_frames": 11,
+      "tw_frames": 17,
+      "cn_duration_raw": 1200,
+      "tw_duration_raw": 1800
+    }
+  ],
+  "interpretation": "Keep carrier-specific selected action resources. Matching portrait block and selected preview metadata do not establish same species, native selector, runtime, or deployment. 82 differing selected previews are not proof that the original client cannot select a common animation; the prior candidate-set comparison found 149/155 TW positions include CN anchor. Six no-anchor cases have different recorded selected SPR/preview and equal portrait RD. No blanket field transfer.",
+  "next": "Only reopen strict fields on same-deployment evidence; retain version-specific action variants. Prioritize new original master files, not repeated metadata replays.",
+  "original_assets_published": false
+}

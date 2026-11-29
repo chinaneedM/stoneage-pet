@@ -8,3 +8,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - Historical imports remain immutable. No proprietary assets, private saved state, or keys in public Git. PET ACTIVE; NPC LOCKED.
 
 - [R124 period role screen](evidence/source-screen/R124-2005-card-encounter-role.json): indexed leads only, not in the qualified native context index. Continue original source work here.
+
+- [R124 portrait and selected motion comparison](evidence/asset-comparison/R124-portrait-selected-motion.json): 155 carrier pairs, identical recorded portrait RD hashes but 82 differing selected previews; no official field promotion.
