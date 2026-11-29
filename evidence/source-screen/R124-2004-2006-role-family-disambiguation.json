@@ -1,0 +1,143 @@
+{
+  "schema": "stoneage.pet.r124.period_role_disambiguation.r1",
+  "date": "2026-11-29",
+  "pet_base": "869f58d8010e78c6ae5517bce1d0a7e7ff59d0db",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Classic PC, direct period player testimony; name-level role context only",
+  "residual_anchor": {
+    "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+    "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7",
+    "private_projection_sha256": "f038f828f1d2aa5ea898db828cd5694abb39d34b431560b5207deaaf89bca3e7",
+    "private_bytes_published": false
+  },
+  "sources": [
+    {
+      "id": "P20040713",
+      "url": "https://news.17173.com/z/stoneage/content/2004-7-13/n360_276787.html?_platform=PC",
+      "date": "2004-07-13",
+      "access": "DIRECT_WEB_TEXT_READ_FRAGMENTED_COLUMNS",
+      "lines": [
+        37,
+        45
+      ],
+      "claim": "7.5 guide identifies named quest giver at Eden owner's residence; asks for four elemental spirit powers."
+    },
+    {
+      "id": "P20040904",
+      "url": "https://news.17173.com/z/stoneage/content/2004-9-4/n656_572472.html?_platform=PC",
+      "date": "2004-09-04",
+      "access": "DIRECT_WEB_TEXT_READ_FRAGMENTED_COLUMNS",
+      "lines": [
+        106,
+        116,
+        168,
+        186
+      ],
+      "claim": "7.5 guide describes deception and imprisonment by quest figure; later defeat and reported one golden flying dragon 哈利恩斯 as reward, not 雷尔 as reward. Possible derivative guide lineage not excluded."
+    },
+    {
+      "id": "P20050429",
+      "url": "https://news.17173.com/z/stoneage/content/2005-4-29/n777_694008.html?_platform=PC",
+      "date": "2005-04-29",
+      "access": "DIRECT_WEB_TEXT_READ",
+      "lines": [
+        20,
+        23
+      ],
+      "claim": "Player report of fighting transformed 雷尔 and finishing task on China Netcom 5 after April 25 maintenance; author explicitly lacked screenshot. Title's 5.1 not independently identified as client version."
+    },
+    {
+      "id": "P20060628",
+      "url": "https://froggfrogg.pixnet.net/blog/posts/48937280",
+      "date": "2006-06-28",
+      "access": "DIRECT_WEB_TEXT_READ",
+      "lines": [
+        20,
+        44
+      ],
+      "claim": "Player reference equipment and preferred pet family list associates 瑞里西爾 with 火雞系 and 卡尼 set; no original field values or acquisition route."
+    }
+  ],
+  "rows": [
+    {
+      "group": "g58",
+      "source_name": "雷尔/雷爾",
+      "carrier_keys": [
+        "CN85:464",
+        "TW85:sa.exe:464",
+        "TW85:sb.exe:464",
+        "TW85:sd.exe:464"
+      ],
+      "source_ids": [
+        "P20040713",
+        "P20040904",
+        "P20050429"
+      ],
+      "role_context": [
+        "QUEST_GIVER",
+        "QUEST_BATTLE_TARGET",
+        "TRANSFORMED_BATTLE_TARGET"
+      ],
+      "qualification": "PERIOD_ROLE_CONTEXT_NAME_ONLY",
+      "same_deployment_verified": false,
+      "official_pet_identity_verified": false,
+      "official_acquisition_verified": false,
+      "official_capture_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_skill_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 809,
+      "source_name": "瑞里西爾",
+      "master_row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "source_ids": [
+        "P20060628"
+      ],
+      "reported_family": "火雞系",
+      "reported_equipment_set": "卡尼",
+      "qualification": "PERIOD_PLAYER_REFERENCE_NOT_AUTHENTICATED_MASTER",
+      "same_deployment_verified": false,
+      "official_family_verified": false,
+      "official_equipment_compatibility_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "dedup": {
+    "searched_url_fragments": [
+      "n360_276787",
+      "n656_572472",
+      "n777_694008",
+      "48937280"
+    ],
+    "exact_indexed_matches": 0,
+    "scope": "bounded indexed default branch search both repos; not exhaustive, guides may be derivative"
+  },
+  "excluded": [
+    {
+      "reason": "No original provenance and later private-server-oriented publication",
+      "url": "https://www.shiqisifu.cc/Article/2/News_200.html"
+    },
+    {
+      "reason": "Modern repost date not independently authenticated; named event gifts were equipment rather than the title pet",
+      "url": "https://www.sa85.com.cn/shiqi4835.html"
+    },
+    {
+      "reason": "Previously screened blocked period skill guide, no new qualified evidence",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338"
+    }
+  ],
+  "summary": {
+    "direct_period_sources": 4,
+    "new_role_context_groups": 1,
+    "referenced_carrier_positions": 4,
+    "additional_reference_template_contexts": 1,
+    "official_closures": 0,
+    "strict_r124_positions": 215,
+    "strict_r25_positions": 14
+  },
+  "original_assets_published": false,
+  "next": "Use exact same-deployment original master or verified client selector to resolve g58 identity; do not repeat broad name searches. Continue distinct named field targets with contemporaneous original evidence."
+}
