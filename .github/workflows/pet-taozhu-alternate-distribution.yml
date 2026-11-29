@@ -1,0 +1,18 @@
+name: PET Taozhu alternate distribution probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_taozhu_alternate_distribution.py'
+      - '.github/workflows/pet-taozhu-alternate-distribution.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/pet_taozhu_alternate_distribution.py
