@@ -1,0 +1,42 @@
+name: PET pinned metadata migration gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'imports/active-atlas-dependencies-r1.json'
+      - 'tools/replay_pinned_atlas.py'
+      - 'tools/stoneage_pet_source_lookup.py'
+      - 'tools/stoneage_pet_offline_atlas.py'
+      - 'tests/test_stoneage_pet_offline_atlas.py'
+      - '.github/workflows/pinned-atlas-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve exact sparse input paths
+        id: paths
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python module/tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: ${{ steps.paths.outputs.paths }}
+          sparse-checkout-cone-mode: false
+      - name: Verify exact input bytes and run existing tests
+        run: python module/tools/replay_pinned_atlas.py --archive archive
