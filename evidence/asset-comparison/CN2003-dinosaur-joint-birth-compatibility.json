@@ -1,0 +1,484 @@
+{
+  "schema": "stoneage.pet.dinosaur_joint_birth_compatibility.r1",
+  "date": "2026-11-29",
+  "pet_base": "063708573e68d2b9aa3250a7194781ff8ed59a4f",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "source_receipt": {
+    "path": "evidence/source-screen/CN-20030226-dinosaur-growth-context.json",
+    "git_blob": "41fd8029e673b63f87c195d4b12b42617b3f9886",
+    "url": "https://news.17173.com/z/stoneage/content/2003-2-26/n628_544487.html",
+    "new_source": false
+  },
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "selected": "0005e7d7943907c01024f5dd24132b126e4bb3f3",
+    "birth_model": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "panel_model": "364005a85983a93a286873bcd2f94b71a14da06b"
+  },
+  "scope": "Conditional level-1 unmodified work panel; claimed TW75 master and selected mixed25 matching rows, neither authenticated official deployment. 2003 player report does not specify panel level, rebirth, equipment or sample size.",
+  "method": {
+    "offsets_each": [
+      -2,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocation_count_compositions": 286,
+    "allocation_total": 10,
+    "per_template_compositions": 178750,
+    "internal_formula": "(base + offset + count) * initnum at level 1",
+    "panel_formula": "pinned 2016 descendant baseline; JS Math.fround for stored HP, truncation after double arithmetic for ATK DEF AGI",
+    "validation": "Computed marginal ranges exactly equal all six existing HF16 rows. All six selected mixed25 row hashes exactly equal claimed master rows. Repeated count enumeration matched prior independent tool execution.",
+    "counts_are_probabilities": false,
+    "level_growth_replay_performed": false
+  },
+  "rows": [
+    {
+      "name": "阿米朵",
+      "join": "EXACT_NAME_ONLY",
+      "template_id": 813,
+      "row_sha256": "c835dfb84d43b9d47bbed29a1de357f4d3466ef9cca275ec98a693f46b116055",
+      "selected_mixed25_row_sha256": "c835dfb84d43b9d47bbed29a1de357f4d3466ef9cca275ec98a693f46b116055",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          50,
+          57
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          51,
+          66
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 679,
+      "matching_count_compositions": 87552,
+      "distinct_matching_panels": 120,
+      "example_witness": {
+        "offsets": [
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "allocation_counts": [
+          0,
+          0,
+          1,
+          9
+        ],
+        "internal": [
+          648,
+          864,
+          756,
+          891
+        ],
+        "panel": [
+          51,
+          10,
+          9,
+          8
+        ]
+      },
+      "disjoint_marginal_fields": [],
+      "official_verified": false
+    },
+    {
+      "name": "朵巴奈特",
+      "join": "EXACT_NAME_ONLY",
+      "template_id": 811,
+      "row_sha256": "5295b02d170744095c1bea9e63449f833e77bbf75d8ca5cd815f9bb2df9c7f57",
+      "selected_mixed25_row_sha256": "5295b02d170744095c1bea9e63449f833e77bbf75d8ca5cd815f9bb2df9c7f57",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          54,
+          62
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          52,
+          68
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 607,
+      "matching_count_compositions": 138295,
+      "distinct_matching_panels": 161,
+      "example_witness": {
+        "offsets": [
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "allocation_counts": [
+          2,
+          0,
+          0,
+          8
+        ],
+        "internal": [
+          729,
+          1026,
+          594,
+          891
+        ],
+        "panel": [
+          54,
+          12,
+          8,
+          8
+        ]
+      },
+      "disjoint_marginal_fields": [],
+      "official_verified": false
+    },
+    {
+      "name": "朵巴奈特",
+      "join": "EXACT_NAME_ONLY",
+      "template_id": 979,
+      "row_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+      "selected_mixed25_row_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          54,
+          62
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          52,
+          68
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 607,
+      "matching_count_compositions": 138295,
+      "distinct_matching_panels": 161,
+      "example_witness": {
+        "offsets": [
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "allocation_counts": [
+          2,
+          0,
+          0,
+          8
+        ],
+        "internal": [
+          729,
+          1026,
+          594,
+          891
+        ],
+        "panel": [
+          54,
+          12,
+          8,
+          8
+        ]
+      },
+      "disjoint_marginal_fields": [],
+      "official_verified": false
+    },
+    {
+      "name": "邦斯凉朵",
+      "join": "SPELLING_VARIANT_HYPOTHESIS",
+      "template_id": 814,
+      "row_sha256": "f5ea59946d310fa01d1a45d9fdca10f5ddd7dbebfc19d72b730638ecf4d1a8c3",
+      "selected_mixed25_row_sha256": "f5ea59946d310fa01d1a45d9fdca10f5ddd7dbebfc19d72b730638ecf4d1a8c3",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          51,
+          59
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          62,
+          78
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          6,
+          11
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 1033,
+      "matching_count_compositions": 0,
+      "distinct_matching_panels": 0,
+      "example_witness": null,
+      "disjoint_marginal_fields": [
+        "HP",
+        "ATK"
+      ],
+      "official_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "join": "EXACT_NAME_ONLY",
+      "template_id": 812,
+      "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+      "selected_mixed25_row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          60,
+          72
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          59,
+          76
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 897,
+      "matching_count_compositions": 171939,
+      "distinct_matching_panels": 659,
+      "example_witness": {
+        "offsets": [
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "allocation_counts": [
+          1,
+          0,
+          0,
+          9
+        ],
+        "internal": [
+          750,
+          1380,
+          570,
+          1080
+        ],
+        "panel": [
+          60,
+          15,
+          8,
+          10
+        ]
+      },
+      "disjoint_marginal_fields": [],
+      "official_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "join": "EXACT_NAME_ONLY",
+      "template_id": 1036,
+      "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+      "selected_mixed25_row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "reported_panel_ranges": [
+        [
+          60,
+          72
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "conditional_panel_marginal_ranges": [
+        [
+          63,
+          81
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "offset_allocation_count_compositions_tested": 178750,
+      "distinct_panels": 1091,
+      "matching_count_compositions": 111529,
+      "distinct_matching_panels": 330,
+      "example_witness": {
+        "offsets": [
+          -2,
+          -2,
+          -2,
+          -2
+        ],
+        "allocation_counts": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "internal": [
+          775,
+          1457,
+          620,
+          1178
+        ],
+        "panel": [
+          63,
+          16,
+          9,
+          11
+        ]
+      },
+      "disjoint_marginal_fields": [],
+      "official_verified": false
+    }
+  ],
+  "summary": {
+    "candidate_template_positions": 6,
+    "total_compositions": 1072500,
+    "matching_templates": 5,
+    "nonmatching_templates": 1,
+    "prior_marginal_ranges_exact": 6,
+    "selected_mixed25_exact_rows": 6,
+    "new_historical_sources": 0,
+    "official_closures": 0
+  },
+  "interpretation": "814 has HP and ATK marginal disjointness even before joint constraint. Same-name spelling hypothesis is not confirmed; conflicting records are retained separately. Other five templates only have some feasible panels, not verified complete range, not unique template identification. Counts of compositions ignore ordered RNG multiplicities and cannot be used as probabilities. No change to accepted growth, skill, or capture values.",
+  "next": "Reopen 814 only with dated authenticated template, independent level/rebirth-qualified measurements, or stronger name/identity evidence. Do not repeat this unchanged finite enumeration. Apply this conditional screen to genuinely new numerical records as appropriate.",
+  "original_assets_published": false
+}
