@@ -1,0 +1,138 @@
+{
+  "schema": "stoneage.pet.r124.winged_dragon_encounter_context.r1",
+  "date": "2026-11-29",
+  "pet_base": "96842c3e19d8bba4f67ee02113d8ed8af554e524",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Two name-level historical encounter and element leads for classic PC; no same-deployment or official field confirmation.",
+  "residual_anchor": {
+    "bytes": 113364,
+    "sha256": "f038f828f1d2aa5ea898db828cd5694abb39d34b431560b5207deaaf89bca3e7",
+    "groups": 60,
+    "positions": 215
+  },
+  "source": {
+    "url": "https://forum.gamer.com.tw/Co.php?bsn=01571&sn=264090",
+    "date": "2012-05-18",
+    "date_kind": "displayed edit",
+    "title": "火之卷-新島寵物屬性速殺篇",
+    "author_as_printed": "water waterTso",
+    "access": "INDEXED_VISIBLE_TEXT_DIRECT_CACHE_MISS",
+    "source_kind": "DATED_PLAYER_ENCOUNTER_GUIDE",
+    "scope": "Player discusses official equipment quest; no independent deployment ID or runtime record.",
+    "same_post_relays": [
+      {
+        "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=68974",
+        "access": "INDEXED_DIRECT_403"
+      },
+      {
+        "url": "https://m.gamer.com.tw/forum/treasure.php?bsn=1571&isa=1&sn=4029",
+        "access": "INDEXED_DIRECT_CACHE_MISS"
+      }
+    ],
+    "related_reply": {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4030",
+      "access": "INDEXED_DIRECT_CACHE_MISS",
+      "claim": "Restates 塔拉古德 as green shining winged dragon at new-island maze 2F; independence and original date unverified."
+    }
+  },
+  "rows": [
+    {
+      "group": "g28",
+      "name": "塔拉古德",
+      "carrier_keys": [
+        "CN85:530",
+        "TW85:sa.exe:530",
+        "TW85:sb.exe:530",
+        "TW85:sd.exe:530"
+      ],
+      "match": "EXACT_NAME_ONLY",
+      "reported_elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "element_order": [
+        "earth",
+        "water",
+        "fire",
+        "wind"
+      ],
+      "source_element_units": "Converted reported 7/3 to percentage points, not master raw fields.",
+      "reported_encounter": "新島迷宮2F",
+      "reported_family": "閃光翼龍",
+      "capture_verified": false,
+      "innate_skill_verified": false,
+      "official_field_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "group": "g29",
+      "name": "奇斯古德",
+      "carrier_keys": [
+        "CN85:529",
+        "TW85:sa.exe:529",
+        "TW85:sb.exe:529",
+        "TW85:sd.exe:529"
+      ],
+      "match": "EXACT_NAME_ONLY",
+      "reported_elements": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "element_order": [
+        "earth",
+        "water",
+        "fire",
+        "wind"
+      ],
+      "source_element_units": "Converted reported 10 to percentage points, not master raw fields.",
+      "reported_encounter": "新島迷宮2F",
+      "reported_family": "閃光翼龍",
+      "capture_verified": false,
+      "innate_skill_verified": false,
+      "official_field_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "role_boundaries": {
+    "prior_card_evidence": "g29 was already in PR9 card guide; this is new encounter/attribute context only, card stats never transferred.",
+    "period_quest": {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=2339",
+      "access": "INDEXED_DIRECT_403",
+      "claim": "8.0 黃泉之路 reward described as red winged dragon; no exact name match, not linked to either group."
+    },
+    "excluded_later_repost": {
+      "url": "https://www.shiqiso.com/sq/183.htm",
+      "access": "DIRECT_READ_2018_REPOST",
+      "reason": "Unverified contemporary operator lineage and modern game-service site. Not accepted as an original-version quest reward or capture proof."
+    }
+  },
+  "dedup": {
+    "checked_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17"
+    ],
+    "checked_pet_path": "evidence/source-screen/R124-2005-card-encounter-role.json",
+    "checked_url_fragments": [
+      "264090",
+      "snA=68974",
+      "sn=4029",
+      "sn=4030",
+      "sn=2339"
+    ],
+    "all_absent_in_checked": true,
+    "scope": "Bounded registry, official global release evidence and existing related PET screen. Not exhaustive."
+  },
+  "summary": {
+    "new_indexed_name_groups": 2,
+    "referenced_carrier_positions": 8,
+    "new_direct_period_source_count": 0,
+    "official_closures": 0,
+    "strict_residual_positions": 215
+  },
+  "original_assets_published": false,
+  "next": "Do not repeat queries for these two names or classify encounter as capture. Reopen only on original PC operator data, same-deployment status/quest reward or accessible contemporary independent evidence."
+}
