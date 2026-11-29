@@ -15,4 +15,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 tools/pet_taozhu_alternate_distribution.py
+      - run: |
+          python3 - <<'PY'
+          import sys,json,concurrent.futures
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from pet_taozhu_archive_probe import run
+          r=json.loads(Path("evidence/source-screen/TW-taozhu-alternate-distribution-index.json").read_text())
+          targets=[("alternate-exact-"+str(i),u,"BINARY_METADATA") for i,u in enumerate(r["new_exact_routes"])]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              rows=list(ex.map(run,targets))
+          for x in rows:
+              print("ALT_EXACT="+json.dumps(x,ensure_ascii=False),flush=True)
+          PY
