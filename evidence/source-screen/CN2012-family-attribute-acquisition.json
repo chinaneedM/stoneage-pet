@@ -1,0 +1,469 @@
+{
+  "schema": "stoneage.pet.cn2012.family_attribute_acquisition.r1",
+  "date": "2026-11-29",
+  "pet_base": "599b8bb18f435bdb827498cdb86938591e2f8695",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "prior_wolf_receipt": "46364ecdb9c75791c1b11a4901e5191fbd701868"
+  },
+  "sources": [
+    {
+      "id": "APR09",
+      "date": "2012-04-09",
+      "url": "https://games.sina.com.cn/o/n/2012-04-09/1046602492.shtml",
+      "lines": [
+        251,
+        264
+      ],
+      "access": "DIRECT_TEXT_READ",
+      "image_status": "IMAGE_CAPTIONS_ONLY_NO_PANEL_VERIFIED"
+    },
+    {
+      "id": "MAR26",
+      "date": "2012-03-26",
+      "url": "https://games.sina.com.cn/o/n/2012-03-26/1452598252.shtml",
+      "lines": [
+        251,
+        276
+      ],
+      "access": "DIRECT_TEXT_READ",
+      "image_status": "IMAGE_CAPTIONS_ONLY_NO_PANEL_VERIFIED"
+    },
+    {
+      "id": "FEB03",
+      "date": "2012-02-03",
+      "url": "https://games.sina.com.cn/o/n/2012-02-03/1703579028.shtml",
+      "lines": [
+        251,
+        268
+      ],
+      "access": "DIRECT_TEXT_READ",
+      "image_status": "IMAGE_CAPTIONS_ONLY_NO_PANEL_VERIFIED"
+    }
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "rows": [
+    {
+      "source_id": "APR09",
+      "line": 253,
+      "name": "卡达鲁卡斯",
+      "candidate_name": "卡達魯卡斯",
+      "family": "穿山甲",
+      "reported_elements": null,
+      "reported_location": "柯尔克矿坑",
+      "acquisition_kind": "CAPTURE_EXPLICIT",
+      "reported_skill": null,
+      "skill_qualification": null,
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 81,
+          "row_sha256": "77ca9174d05a85d73924be9ddd2517c8008051493b3dcd9703d906b1b346c857",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100283,
+          "elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "element_exact": null,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "APR09",
+      "line": 257,
+      "name": "柯洛加斯",
+      "candidate_name": "柯洛加斯",
+      "family": "穿山甲",
+      "reported_elements": [
+        0,
+        40,
+        60,
+        0
+      ],
+      "reported_location": "盗贼洞窟",
+      "acquisition_kind": "HABITAT_NOT_EXACT_CAPTURE",
+      "reported_skill": null,
+      "skill_qualification": null,
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 83,
+          "row_sha256": "0c4b5595e2e276ac11b190755c1dd73fec9a5a94793f5cb2e7a5e8b0a4a493ff",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100285,
+          "elements": [
+            0,
+            40,
+            60,
+            0
+          ],
+          "element_exact": true,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "APR09",
+      "line": 260,
+      "name": "阿伊萨",
+      "candidate_name": "阿伊薩",
+      "family": "穿山甲",
+      "reported_elements": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "reported_location": "漆黑洞窟",
+      "acquisition_kind": "HABITAT_NOT_EXACT_CAPTURE",
+      "reported_skill": null,
+      "skill_qualification": null,
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 86,
+          "row_sha256": "7295e901e6731821f900fa8f7127df4c6a7c37ad3a517473de719c2c821bd54f",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100390,
+          "elements": [
+            50,
+            50,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "MAR26",
+      "line": 255,
+      "name": "怀肯沃",
+      "candidate_name": "懷肯沃",
+      "family": "狼",
+      "reported_elements": null,
+      "reported_location": null,
+      "acquisition_kind": null,
+      "reported_skill": "爆裂攻击",
+      "skill_qualification": "FAMILY_TALENT_ADVERTISED",
+      "skill_effect": {
+        "hp_percent_strictly_greater": 60,
+        "defense_percent_delta": -30,
+        "hit_percent_delta": 50,
+        "knock_off_mount_claim": null
+      },
+      "panel": null,
+      "version_lane": "CN85",
+      "candidate_comparisons": [],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "MAR26",
+      "line": 261,
+      "name": "阔尔达",
+      "candidate_name": "闊爾達",
+      "family": "狼",
+      "reported_elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "reported_location": null,
+      "acquisition_kind": null,
+      "reported_skill": "爆裂攻击",
+      "skill_qualification": "FAMILY_TALENT_ADVERTISED",
+      "skill_effect": {
+        "hp_percent_strictly_greater": 60,
+        "defense_percent_delta": -30,
+        "hit_percent_delta": 50,
+        "knock_off_mount_claim": null
+      },
+      "panel": null,
+      "version_lane": "CN85",
+      "candidate_comparisons": [],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "MAR26",
+      "line": 266,
+      "name": "怀沃夫",
+      "candidate_name": "懷沃夫",
+      "family": "狼",
+      "reported_elements": null,
+      "reported_location": null,
+      "acquisition_kind": null,
+      "reported_skill": "爆裂攻击",
+      "skill_qualification": "FAMILY_TALENT_ADVERTISED",
+      "skill_effect": {
+        "hp_percent_strictly_greater": 60,
+        "defense_percent_delta": -30,
+        "hit_percent_delta": 50,
+        "knock_off_mount_claim": null
+      },
+      "panel": null,
+      "version_lane": "CN85",
+      "candidate_comparisons": [
+        {
+          "template_id": 150,
+          "row_sha256": "1d1f6800990282aac47dd90c6df692283622e47a166f89541ef200563a75ac6b",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 101875,
+          "elements": [
+            0,
+            90,
+            10,
+            0
+          ],
+          "element_exact": null,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "MAR26",
+      "line": 272,
+      "name": "阔米尔",
+      "candidate_name": "闊米爾",
+      "family": "狼",
+      "reported_elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "reported_location": null,
+      "acquisition_kind": null,
+      "reported_skill": "爆裂攻击",
+      "skill_qualification": "FAMILY_TALENT_ADVERTISED",
+      "skill_effect": {
+        "hp_percent_strictly_greater": 60,
+        "defense_percent_delta": -30,
+        "hit_percent_delta": 50,
+        "knock_off_mount_claim": null
+      },
+      "panel": null,
+      "version_lane": "CN85",
+      "candidate_comparisons": [],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "FEB03",
+      "line": 257,
+      "name": "姆伊",
+      "candidate_name": "姆伊",
+      "family": "海主人",
+      "reported_elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_location": "霍特尔村附近海底通路",
+      "acquisition_kind": "HABITAT_NOT_EXACT_CAPTURE",
+      "reported_skill": "催眠攻击",
+      "skill_qualification": "INDIVIDUAL_TALENT_ADVERTISED",
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 242,
+          "row_sha256": "3646ed07a24cff162a461e4955c2b2b094d8e290729a5d63cb327d839d197343",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100348,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "FEB03",
+      "line": 260,
+      "name": "海主人",
+      "candidate_name": "海主人",
+      "family": "海主人",
+      "reported_elements": null,
+      "reported_location": "碧青洞窟附近",
+      "acquisition_kind": "HABITAT_NOT_EXACT_CAPTURE",
+      "reported_skill": "催眠攻击",
+      "skill_qualification": "INDIVIDUAL_TALENT_ADVERTISED",
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 243,
+          "row_sha256": "b8bbd276ee7c46abcdc0bed0d2cbbbfb480f9faa8cf0b2edef5ed23ef42b3716",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100349,
+          "elements": [
+            20,
+            80,
+            0,
+            0
+          ],
+          "element_exact": null,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "FEB03",
+      "line": 264,
+      "name": "多鲁宝",
+      "candidate_name": "多魯寶",
+      "family": "海主人",
+      "reported_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "reported_location": "黑暗精灵王",
+      "acquisition_kind": "CHANCE_AFTER_CHARACTER_REBIRTH_NOT_PET_REBIRTH",
+      "reported_skill": null,
+      "skill_qualification": null,
+      "skill_effect": null,
+      "panel": null,
+      "version_lane": "CN_PC_EXACT_VERSION_UNRESOLVED",
+      "candidate_comparisons": [
+        {
+          "template_id": 244,
+          "row_sha256": "0077fa5f466745c5875f9bea10f8e1e160ad0bc97cbc4367a2550bac05f1d7a3",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100350,
+          "elements": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "element_exact": true,
+          "role": "NORMALIZED_NAME_REFERENCE_NOT_SAME_DEPLOYMENT"
+        }
+      ],
+      "qualification": "PERIOD_OPERATOR_ORIGIN_RELAY_TEXT_NOT_RUNTIME",
+      "official_identity_verified": false,
+      "official_element_verified": false,
+      "official_capture_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    }
+  ],
+  "delta_notes": [
+    "Existing 2011 wolf record already reports family talent and effects; new March 2012 context provides explicit CN85 lane and exact ratios for 阔尔达 and 阔米尔. Shared wording does not prove independent origin or actual implementation.",
+    "Article wording explicitly distinguishes 多鲁宝 from habitat pets and refers to character rebirth, not pet rebirth. Chance unknown.",
+    "Eight re-read screenshots from 2010/2013 matched previously recorded image URLs; no duplicate rows added."
+  ],
+  "dedup": {
+    "new_article_fragments": [
+      "1046602492",
+      "1452598252",
+      "1703579028"
+    ],
+    "indexed_matches": 0,
+    "scope": "bounded indexed search both repos; not exhaustive",
+    "excluded_prior_receipts": [
+      "b64e622b140b103780df2d3735eb544bf2b32c1f",
+      "0a4acb1c780dbd549154269a42286ade4e379fb3"
+    ],
+    "excluded_duplicate_panels": 8
+  },
+  "summary": {
+    "direct_period_articles": 3,
+    "source_scoped_rows": 10,
+    "explicit_element_rows": 6,
+    "location_or_reward_contexts": 6,
+    "skill_contexts": 6,
+    "candidate_references": 7,
+    "matching_explicit_element_candidates": 4,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Prioritize distinct high-version source screenshots and original deployment master; do not repeat the eight known panels or count overlapping wolf descriptions as distinct mechanics."
+}
