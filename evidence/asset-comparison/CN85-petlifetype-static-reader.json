@@ -1,0 +1,103 @@
+{
+  "schema": "stoneage.pet.cn85.petlifetype.static_reader.r1",
+  "date": "2026-11-29",
+  "pet_base": "322ca9c5b98413546ebfae37c6aebaf49ef4e6ed",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Static evidence from reauthenticated 2012 mainland dual-client executables. No original program execution, no network gameplay, no published original bytes or recovery secrets.",
+  "source": {
+    "historical_archive_sha256": "747dfd8d44274d5d128c2784ed32462eb1930861160003445ec6f7cfe827e843",
+    "prior_transfer_receipt_blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176",
+    "private_original_envelope_sha256": "a20ead31a9e13be0c853619dddd9811856105efbe207bdac7d2bdd787ec5435b",
+    "private_plain_zip_sha256": "862155837ce468e4d319d9b7e6971c5d975a57235c2d5b50fd98cf7b40dcca48",
+    "this_turn_readback": "Outer digest and CRC, cipher digest, authenticated decryption, inner digest and CRC passed; three original program SHA256 verified. No full client downloaded.",
+    "target_file": {
+      "path": "Files\\bin\\petlifetype.bin",
+      "bytes": 303,
+      "sha256": "1439771b03afbaefa06b08d87586b3fca260a37f021bb483909201fd9cc15bad",
+      "prior_extracted": true,
+      "actual_bytes_this_turn": false,
+      "reason": "Absent from recovered R18 private original archive; prior receipt records digest, not contents."
+    }
+  },
+  "programs": [
+    {
+      "name": "sa_85_free.exe",
+      "bytes": 1060864,
+      "sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+      "file_name_offset": "0xbf408",
+      "dispatch_refs": [
+        "0x40d965",
+        "0x40da4e"
+      ],
+      "line_reader": "0x40d9b0",
+      "line_transform": "0x40d770",
+      "tab_field_helper": "0x40d850",
+      "row_parser": "0x40d8d0",
+      "table_write": "0x40d92a–0x40d946",
+      "table_base": "0x0ed8d260",
+      "consumer_refs": [
+        "0x478500–0x478513",
+        "0x478566–0x47857e"
+      ],
+      "consumer_format": "%s"
+    },
+    {
+      "name": "sa_25_payment.exe",
+      "bytes": 950272,
+      "sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+      "file_name_offset": "0xa8358",
+      "dispatch_refs": [
+        "0x40aee5",
+        "0x40afce"
+      ],
+      "line_reader": "0x40af30",
+      "line_transform": "0x40acf0",
+      "tab_field_helper": "0x40add0",
+      "row_parser": "0x40ae50",
+      "table_write": "0x40aeaa–0x40aec6",
+      "table_base": "0x0ed2aea0",
+      "consumer_refs": [
+        "0x466610–0x466623",
+        "0x466676–0x46668e"
+      ]
+    },
+    {
+      "name": "StoneageNg.dll",
+      "bytes": 1040384,
+      "sha256": "45f10f7a496dc825ed6b3ad2bac935ad39c580419d86913cd8582f030c34cf52",
+      "petlifetype_literal_matches": 0,
+      "qualification": "Literal search only, not a full unpack or semantic exclusion."
+    }
+  ],
+  "findings": {
+    "method": "GNU objdump x86 Intel syntax; inspect literal references, direct call targets, parser and two table consumers in both executable builds.",
+    "filename_literal_hits_per_exe": 1,
+    "dispatch_refs_per_exe": 2,
+    "line_reader_buffer_bytes": 4096,
+    "line_conversion_85": "Bytewise XOR-like transformation with newline and exceptional-byte preservation; details not reproduced here. No target payload decoded.",
+    "skip_prefix_bytes": [
+      35,
+      10
+    ],
+    "delimiter_byte": 9,
+    "row_format": "Numeric first tab-delimited field, followed by second text field; numeric conversion and zero-terminated string copy.",
+    "index_upper_exclusive": 1024,
+    "lower_bound_check_seen": false,
+    "slot_stride_bytes": 256,
+    "table_consumer_refs_per_exe": 2,
+    "consumer_interpretation": "Index-scaled string lookup and formatting for display. Static evidence supports client-side type-label lookup, not a numerical pet master.",
+    "same_reader_structure_in_two_builds": true,
+    "actual_category_count": null,
+    "category_names": null,
+    "pet_to_category_mapping": null,
+    "initial_stats": null,
+    "growth": null,
+    "innate_skills": null
+  },
+  "qualification": "STATIC_CLIENT_TYPE_LABEL_LOOKUP_SUPPORTED_TARGET_BYTES_NOT_REACQUIRED",
+  "official_field_closures": 0,
+  "strict_r124_positions": 215,
+  "strict_r25_positions": 14,
+  "original_assets_published": false,
+  "next": "Obtain exact 303-byte member from authenticated private retained package or otherwise justified new archive retrieval; compare SHA256, decode independently, record actual category identifiers and labels only. No repeat program download or repeated loader trace; never infer pet-specific category membership from labels alone."
+}
