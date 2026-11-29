@@ -1,0 +1,613 @@
+{
+  "schema": "stoneage.pet.legacy_residual_70_period_panels.r1",
+  "date": "2026-11-29",
+  "pet_base": "d4d561da4efe0c008b7a4c0fc8bcc925f51df8bc",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "birth": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "panel": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "growth_model": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "index_reconciliation": "7c75f4681b3e5fdfe4c06b715c1c2ed5b9b4f2f7",
+    "prior_HF49": "3ae127ef6bee449a472b7b4323b09f930e1c8684",
+    "prior_HF83": "2168fd2c0ae0f253eec56846a1f14bee458015d4",
+    "prior_HF86": "19cce2787fc6aa75dd1d6cb6751980dafe192c87"
+  },
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/z/sta/2003-11-21/71680.shtml?from=wap",
+      "date": "2003-11-21",
+      "grade": "CONTEMPORARY_PLAYER_COMPILATION",
+      "access": "DIRECT_TEXT_READ_WAP",
+      "source_region_claim": "TW",
+      "prior_use": "HF86 chicken context only in checked receipt",
+      "evidence_family": "7.0_coordinates_yuhuashi"
+    },
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2003-12-25/n137_53826.html",
+      "date": "2003-12-25",
+      "grade": "CONTEMPORARY_PLAYER_COMPILATION",
+      "access": "DIRECT_TEXT_READ",
+      "prior_use": "HF63 and HF83 chicken context",
+      "evidence_family": "7.0_coordinates_yuhuashi",
+      "independent": false
+    },
+    {
+      "url": "https://games.sina.com.cn/z/sta/2004-09-03/170715.shtml",
+      "date": "2004-09-03",
+      "grade": "CONTEMPORARY_PLAYER_REPOST",
+      "access": "DIRECT_TEXT_READ",
+      "lines": [
+        27,
+        29
+      ],
+      "evidence_family": "7.0_coordinates_yuhuashi",
+      "independent": false,
+      "notes": "Same ordered numbers and coordinates; additional personal aside about another pet not used."
+    },
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2007-04-27/1177667589.shtml?_platform=PC",
+      "date": "2007-04-27",
+      "grade": "CONTEMPORARY_PLAYER_FUSION_ADVICE",
+      "access": "DIRECT_TEXT_READ",
+      "lines": [
+        29,
+        47,
+        127,
+        128,
+        184,
+        206,
+        211
+      ],
+      "notes": "Advice on selecting specimens, not measured growth envelope or acquisition."
+    }
+  ],
+  "rows": [
+    {
+      "number": 351,
+      "id": 1095,
+      "name": "罗多克雷",
+      "elements": [
+        8,
+        0,
+        0,
+        2
+      ],
+      "panel": [
+        59,
+        13,
+        14,
+        6
+      ],
+      "range": null,
+      "location": {
+        "map": "泪之海",
+        "coordinates": [
+          [
+            324,
+            28
+          ]
+        ],
+        "role": "LV1_REPORTED"
+      },
+      "lines": [
+        248,
+        249
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        432
+      ],
+      "master_row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+      "master_name": "羅多克雷",
+      "graphic": 101576,
+      "master_element_agreement": true,
+      "master_capacity_agreement": null,
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          432
+        ],
+        "marginals": [
+          [
+            53,
+            68
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 593,
+        "exact_panel_matches": 440,
+        "witness": {
+          "offsets": [
+            2,
+            2,
+            1,
+            -2
+          ],
+          "counts": [
+            0,
+            3,
+            1,
+            6
+          ],
+          "internal": [
+            754,
+            1092,
+            1196,
+            624
+          ],
+          "panel": [
+            59,
+            13,
+            14,
+            6
+          ]
+        },
+        "range_matching_combinations": null,
+        "range_distinct_panels": null,
+        "range_witness": null,
+        "source_sample_outside_reported_range": null
+      },
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "number": 352,
+      "id": 1096,
+      "name": "罗特克拉",
+      "elements": [
+        0,
+        10,
+        0,
+        0
+      ],
+      "panel": [
+        64,
+        11,
+        13,
+        5
+      ],
+      "range": null,
+      "location": {
+        "map": "泪之海",
+        "coordinates": [
+          [
+            151,
+            439
+          ],
+          [
+            150,
+            436
+          ]
+        ],
+        "role": "LV1_REPORTED"
+      },
+      "lines": [
+        246,
+        247
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        433
+      ],
+      "master_row_sha256": "7aaba570c8d6911e769af1e6e22356684497d4691082b0fd2cdfc308ee998a66",
+      "master_name": "羅特克拉",
+      "graphic": 101577,
+      "master_element_agreement": true,
+      "master_capacity_agreement": null,
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          433
+        ],
+        "marginals": [
+          [
+            56,
+            70
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 531,
+        "exact_panel_matches": 936,
+        "witness": {
+          "offsets": [
+            2,
+            -1,
+            1,
+            -2
+          ],
+          "counts": [
+            4,
+            0,
+            2,
+            4
+          ],
+          "internal": [
+            975,
+            900,
+            1100,
+            500
+          ],
+          "panel": [
+            64,
+            11,
+            13,
+            5
+          ]
+        },
+        "range_matching_combinations": null,
+        "range_distinct_panels": null,
+        "range_witness": null,
+        "source_sample_outside_reported_range": null
+      },
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "number": 361,
+      "id": 80,
+      "name": "克雷多",
+      "elements": null,
+      "panel": [
+        61,
+        14,
+        9,
+        9
+      ],
+      "range": [
+        [
+          59,
+          71
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          9,
+          14
+        ]
+      ],
+      "capacity": 5,
+      "location": {
+        "map": "深红8楼",
+        "coordinates": [
+          [
+            81,
+            19
+          ]
+        ],
+        "role": "HIGH_LEVEL_ENCOUNTER_NOT_LV1_CAPTURE",
+        "level_literal": "5X–6X",
+        "capture_failure_reported": true
+      },
+      "fusion": {
+        "recommended_total_growth_thresholds": [
+          6.25,
+          6.3
+        ],
+        "role": "SUBJECT_OR_SECONDARY_INGREDIENT",
+        "not_observed_range": true
+      },
+      "lines": [
+        254,
+        256
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        42
+      ],
+      "master_row_sha256": "cdb9be845cc2c731a9568d50739830212b1a92bd94b5f86473f80388916461b6",
+      "master_name": "克雷多",
+      "graphic": 101619,
+      "master_element_agreement": null,
+      "master_capacity_agreement": true,
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          42
+        ],
+        "marginals": [
+          [
+            54,
+            69
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 582,
+        "exact_panel_matches": 3150,
+        "witness": {
+          "offsets": [
+            2,
+            0,
+            -2,
+            -2
+          ],
+          "counts": [
+            3,
+            0,
+            4,
+            3
+          ],
+          "internal": [
+            832,
+            1222,
+            650,
+            910
+          ],
+          "panel": [
+            61,
+            14,
+            9,
+            9
+          ]
+        },
+        "range_matching_combinations": 80750,
+        "range_distinct_panels": 216,
+        "range_witness": {
+          "offsets": [
+            -2,
+            -2,
+            -2,
+            -2
+          ],
+          "counts": [
+            7,
+            0,
+            0,
+            3
+          ],
+          "internal": [
+            832,
+            1170,
+            546,
+            910
+          ],
+          "panel": [
+            59,
+            13,
+            7,
+            9
+          ]
+        },
+        "source_sample_outside_reported_range": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "number": 362,
+      "id": 89,
+      "name": "培罗多",
+      "elements": null,
+      "panel": [
+        56,
+        14,
+        10,
+        10
+      ],
+      "range": [
+        [
+          63,
+          75
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "capacity": 5,
+      "location": {
+        "map": "深红8楼",
+        "coordinates": [
+          [
+            81,
+            19
+          ]
+        ],
+        "role": "HIGH_LEVEL_ENCOUNTER_NOT_LV1_CAPTURE",
+        "level_literal": "5X–6X",
+        "capture_failure_reported": true
+      },
+      "fusion": {
+        "recommended_total_growth_thresholds": [
+          6.4
+        ],
+        "role": "SUBJECT_OR_SECONDARY_INGREDIENT",
+        "not_observed_range": true
+      },
+      "lines": [
+        251,
+        253
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        51
+      ],
+      "master_row_sha256": "f1c1fb7cb7c561d3ab9082e2adf9fa697736acd58bb736eeb32d5c793d6781de",
+      "master_name": "培羅多",
+      "graphic": 101620,
+      "master_element_agreement": null,
+      "master_capacity_agreement": true,
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          51
+        ],
+        "marginals": [
+          [
+            51,
+            66
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 651,
+        "exact_panel_matches": 2575,
+        "witness": {
+          "offsets": [
+            2,
+            1,
+            -2,
+            -2
+          ],
+          "counts": [
+            0,
+            2,
+            5,
+            3
+          ],
+          "internal": [
+            650,
+            1222,
+            780,
+            1014
+          ],
+          "panel": [
+            56,
+            14,
+            10,
+            10
+          ]
+        },
+        "range_matching_combinations": 1483,
+        "range_distinct_panels": 35,
+        "range_witness": {
+          "offsets": [
+            2,
+            0,
+            -2,
+            -2
+          ],
+          "counts": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "internal": [
+            910,
+            1144,
+            650,
+            936
+          ],
+          "panel": [
+            63,
+            13,
+            9,
+            9
+          ]
+        },
+        "source_sample_outside_reported_range": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false
+    }
+  ],
+  "existing_phichia": {
+    "number": 358,
+    "template_id": 933,
+    "prior_pointer": [
+      "rows",
+      4
+    ],
+    "prior_blob": "3ae127ef6bee449a472b7b4323b09f930e1c8684",
+    "operator_announcement_url": "https://news.17173.com/content/2004-1-12/n733_650002.html",
+    "status": "ALREADY_ACCEPTED_REUSE_ONLY",
+    "no_new_claim": true
+  },
+  "summary": {
+    "index_only_positions_with_alternative_field_context": 4,
+    "full_panel_samples": 4,
+    "reported_range_rows": 2,
+    "panel_joint_matches": 4,
+    "panel_joint_exclusions": 0,
+    "source_sample_range_conflicts": 1,
+    "range_joint_intersections": 2,
+    "enumerated_combinations": 715000,
+    "official_closures": 0,
+    "original_catalogue_detail_coverage_unchanged": 355
+  },
+  "limits": [
+    "Numeric panels are historical player-reported reference values, not official population limits. Four template joins are candidate names, not same deployment.",
+    "Three copies share the ordered 7.0 block; one evidence family, not independent measurements. No new event count for previously accepted chicken or Phichia sources.",
+    "Counts are offset/allocation compositions, not RNG probabilities. Reported range intersection does not certify endpoints.",
+    "Unknown Lv1 coordinates for speed dragons not replaced by high-level encounter or later fusion recommendations.",
+    "No original game payload or official promotion."
+  ],
+  "next": "Prioritize remaining index-only 359/360/363/364/368/370 and original high-version master; do not repeat same coordinate block or already accepted Phichia reward.",
+  "original_assets_published": false
+}
