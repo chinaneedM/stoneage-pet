@@ -1,0 +1,1046 @@
+{
+  "schema": "stoneage.pet.legacy_residual_bird_field_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "12dd3d5895df7df22968d26856ea12142869f4bb",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "birth": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "panel": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "HF83": "2168fd2c0ae0f253eec56846a1f14bee458015d4",
+    "HF63": "5affe17f1f280214e5a7fd41f8299912405bda10"
+  },
+  "scope": "Later undated community catalogue, not official same-deployment source. Existing HF83 acquisition fields reused; numeric fields additional within bounded repository URL/name search.",
+  "rows": [
+    {
+      "number": 363,
+      "id": 90,
+      "name": "畢可斯",
+      "url": "https://welovesa.com/pet.php?pet_id=363&pet_type=56&trans=0",
+      "source_lines": [
+        60,
+        75
+      ],
+      "range": [
+        [
+          52,
+          66
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "growth": [
+        [
+          9.252,
+          11.441
+        ],
+        [
+          1.975,
+          2.688
+        ],
+        [
+          1.244,
+          2.094
+        ],
+        [
+          1.403,
+          1.975
+        ]
+      ],
+      "elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "prior_pointer": [
+        "rows",
+        0
+      ],
+      "catalogue_coordinates": [
+        485,
+        205
+      ],
+      "quest_coordinates": [
+        484,
+        271
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        52
+      ],
+      "row_sha256": "33c4ec0fcd6f21a045e47662a14f36d1e20d4956e7aaf62449d334c55940af5f",
+      "graphic": 101621,
+      "element_agreement": true,
+      "capacity_agreement": true,
+      "source_capacity": 6,
+      "source_initial_skill_labels": [
+        "攻擊",
+        "防禦"
+      ],
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          52
+        ],
+        "marginals": [
+          [
+            55,
+            70
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 671,
+        "range_matching_combinations": 171360
+      },
+      "samples": [
+        {
+          "source_line": 69,
+          "values": [
+            52,
+            11,
+            9,
+            7,
+            10.31,
+            2.29,
+            1.52,
+            1.5,
+            5.32
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0.01
+        },
+        {
+          "source_line": 70,
+          "values": [
+            67,
+            13,
+            9,
+            8,
+            11.7,
+            2.44,
+            1.66,
+            1.55,
+            5.65
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 246,
+          "birth_outside_catalogue_ranges": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 71,
+          "values": [
+            57,
+            12,
+            9,
+            8,
+            11,
+            2.42,
+            1.69,
+            1.54,
+            5.66
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 694,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0.01
+        },
+        {
+          "source_line": 72,
+          "values": [
+            60,
+            13,
+            10,
+            7,
+            11.44,
+            2.67,
+            1.86,
+            1.41,
+            5.94
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 298,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 73,
+          "values": [
+            60,
+            13,
+            9,
+            8,
+            11.19,
+            2.67,
+            1.91,
+            1.44,
+            6.02
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 2818,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 74,
+          "values": [
+            59,
+            13,
+            9,
+            7,
+            11.01,
+            2.69,
+            1.89,
+            1.46,
+            6.04
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 695,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 75,
+          "values": [
+            68,
+            13,
+            9,
+            8,
+            12.85,
+            2.69,
+            1.8,
+            1.63,
+            6.12
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 138,
+          "birth_outside_catalogue_ranges": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "number": 364,
+      "id": 96,
+      "name": "畢卡斯",
+      "url": "https://welovesa.com/pet.php?pet_id=364&pet_type=56",
+      "source_lines": [
+        60,
+        84
+      ],
+      "range": [
+        [
+          51,
+          59
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "growth": [
+        [
+          9.823,
+          10.883
+        ],
+        [
+          2.34,
+          2.54
+        ],
+        [
+          1.392,
+          1.603
+        ],
+        [
+          1.44,
+          1.652
+        ]
+      ],
+      "elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "prior_pointer": [
+        "rows",
+        1
+      ],
+      "catalogue_coordinates": [
+        454,
+        212
+      ],
+      "quest_coordinates": [
+        454,
+        212
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        58
+      ],
+      "row_sha256": "49f0364ec1aea763035496176f0fb2fcf900c214b7bcd046f088c414f822cc97",
+      "graphic": 101622,
+      "element_agreement": true,
+      "capacity_agreement": true,
+      "source_capacity": 6,
+      "source_initial_skill_labels": [
+        "攻擊",
+        "防禦"
+      ],
+      "conditional_birth": {
+        "pointer": [
+          "rows",
+          58
+        ],
+        "marginals": [
+          [
+            53,
+            69
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "enumerated_combinations": 178750,
+        "distinct_panels": 592,
+        "range_matching_combinations": 57682
+      },
+      "samples": [
+        {
+          "source_line": 69,
+          "values": [
+            52,
+            13,
+            6,
+            8,
+            9.82,
+            2.42,
+            1.39,
+            1.55,
+            5.35
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": -0.01
+        },
+        {
+          "source_line": 70,
+          "values": [
+            58,
+            12,
+            7,
+            8,
+            10.73,
+            2.38,
+            1.4,
+            1.62,
+            5.4
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 25,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 71,
+          "values": [
+            58,
+            12,
+            7,
+            7,
+            10.68,
+            2.48,
+            1.42,
+            1.52,
+            5.42
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 72,
+          "values": [
+            56,
+            12,
+            7,
+            8,
+            10.68,
+            2.45,
+            1.47,
+            1.58,
+            5.5
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 3,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 73,
+          "values": [
+            54,
+            13,
+            7,
+            8,
+            10.47,
+            2.43,
+            1.5,
+            1.58,
+            5.51
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 9,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 74,
+          "values": [
+            56,
+            13,
+            8,
+            7,
+            10.8,
+            2.53,
+            1.5,
+            1.49,
+            5.52
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 75,
+          "values": [
+            56,
+            13,
+            7,
+            8,
+            10.46,
+            2.52,
+            1.54,
+            1.49,
+            5.55
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 114,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 76,
+          "values": [
+            58,
+            12,
+            8,
+            8,
+            10.75,
+            2.34,
+            1.57,
+            1.64,
+            5.55
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 259,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 77,
+          "values": [
+            56,
+            13,
+            8,
+            7,
+            10.56,
+            2.52,
+            1.59,
+            1.44,
+            5.55
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 78,
+          "values": [
+            56,
+            14,
+            7,
+            8,
+            10.77,
+            2.51,
+            1.49,
+            1.59,
+            5.59
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 593,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 79,
+          "values": [
+            55,
+            13,
+            8,
+            9,
+            10.84,
+            2.41,
+            1.6,
+            1.63,
+            5.64
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 1466,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 80,
+          "values": [
+            55,
+            13,
+            8,
+            9,
+            10.84,
+            2.41,
+            1.6,
+            1.63,
+            5.64
+          ],
+          "exact_numeric_duplicate_of_line": 79,
+          "conditional_panel_matches": 1466,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 81,
+          "values": [
+            66,
+            14,
+            8,
+            8,
+            11.37,
+            2.55,
+            1.57,
+            1.54,
+            5.66
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 64,
+          "birth_outside_catalogue_ranges": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 82,
+          "values": [
+            59,
+            12,
+            8,
+            8,
+            10.88,
+            2.45,
+            1.59,
+            1.63,
+            5.67
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 334,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 83,
+          "values": [
+            56,
+            13,
+            7,
+            9,
+            10.57,
+            2.54,
+            1.6,
+            1.62,
+            5.76
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 730,
+          "birth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_growth_difference": 0
+        },
+        {
+          "source_line": 84,
+          "values": [
+            64,
+            14,
+            9,
+            7,
+            12.27,
+            2.68,
+            1.83,
+            1.49,
+            6
+          ],
+          "exact_numeric_duplicate_of_line": null,
+          "conditional_panel_matches": 0,
+          "birth_outside_catalogue_ranges": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "growth_outside_catalogue_ranges": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "total_growth_difference": 0
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "quest": {
+    "url": "https://b.welovesa.com/mission.php?mission_id=447&mission_type=15",
+    "access": "DIRECT_TEXT_READ",
+    "lines": [
+      62,
+      90
+    ],
+    "map": "莫那卡",
+    "ingredients": [
+      {
+        "region": "north",
+        "count": 10,
+        "encounter": [
+          451,
+          194
+        ],
+        "enemy_names": [
+          "畢可斯",
+          "畢卡斯"
+        ]
+      },
+      {
+        "region": "south",
+        "count": 10,
+        "encounter": [
+          368,
+          371
+        ],
+        "enemy_names": [
+          "艾柏瑞",
+          "呼薩瑞"
+        ]
+      }
+    ],
+    "exchange": {
+      "map": "特里卡村長家",
+      "coordinates": [
+        71,
+        47
+      ],
+      "npc": "黃金廚師",
+      "keyword": "黃金魚"
+    },
+    "both_gold_fish_required": true,
+    "consumption_reported": true,
+    "green_coordinate_conflict": true,
+    "source_grade": "UNDATED_COMMUNITY_QUEST_GUIDE",
+    "official_verified": false
+  },
+  "skill": {
+    "url": "https://welovesa.com/petskill.php?petskill_id=129",
+    "access": "DIRECT_TEXT_READ",
+    "lines": [
+      59,
+      64
+    ],
+    "label": "音波攻擊",
+    "eligible_templates": [
+      90,
+      96
+    ],
+    "reported_penetration_fraction": 0.5,
+    "learning_fee": 500000,
+    "location": "特里卡莊園",
+    "invitation_required": true,
+    "classification": "LEARNABLE_NOT_INNATE",
+    "official_verified": false
+  },
+  "period_index_leads": [
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=69134",
+      "date_precision": "2012",
+      "access": "INDEX_ONLY_DIRECT_NOT_VERIFIED",
+      "scope": "two fish condition"
+    },
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=68974",
+      "date_precision": "2012",
+      "access": "INDEX_ONLY_DIRECT_403",
+      "scope": "matching elements"
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "date_precision": "2005",
+      "access": "INDEX_ONLY_DIRECT_403",
+      "scope": "learnable skill named 音波衝擊, not proven same skill ID/fee"
+    }
+  ],
+  "other_residuals": [
+    {
+      "number": 359,
+      "id": 55,
+      "prior_pointer": [
+        "rows",
+        0
+      ],
+      "prior_blob": "5affe17f1f280214e5a7fd41f8299912405bda10",
+      "status": "REUSE_EXISTING_PERIOD_WITNESS_NO_NEW_NUMERIC_SOURCE"
+    },
+    {
+      "number": 360,
+      "id": 56,
+      "prior_pointer": [
+        "rows",
+        1
+      ],
+      "prior_blob": "5affe17f1f280214e5a7fd41f8299912405bda10",
+      "status": "REUSE_EXISTING_PERIOD_WITNESS_NO_NEW_NUMERIC_SOURCE"
+    },
+    {
+      "number": 368,
+      "name": "巴吉欧",
+      "status": "NO_QUALIFIED_NEW_SOURCE",
+      "excluded": "mobile server name unrelated"
+    },
+    {
+      "number": 370,
+      "name": "史内克",
+      "status": "NO_QUALIFIED_NEW_SOURCE"
+    }
+  ],
+  "summary": {
+    "rows": 2,
+    "reported_level1_zero_rebirth_positions": 23,
+    "distinct_numeric_rows_within_batch": 22,
+    "duplicate_numeric_positions": 1,
+    "unique_samples_matching_model": 16,
+    "unique_samples_excluded_by_model": 6,
+    "unique_samples_outside_site_birth_range": 4,
+    "unique_samples_growth_outside_site_range_rounding_tolerant": 4,
+    "total_growth_discrepancy_over_002": 0,
+    "enumerated_combinations": 357500,
+    "official_closures": 0
+  },
+  "limits": [
+    "Rebirth 1/2 rows deliberately excluded from level-1 zero-rebirth comparison. Numeric samples are printed values, not independently measured populations.",
+    "One identical numeric row retained by source position, not counted twice; no submitter information retained.",
+    "Growth comparison flags use 0.005 tolerance for two-decimal specimens. Total growth differences are arithmetic flags, not proven measurement errors.",
+    "Conditional panel matches are not official field closure or probability. Green bird coordinates differ between the same community site's detail and quest pages; both retained.",
+    "No private-server, mobile or original proprietary payload used; original detail coverage remains 355."
+  ],
+  "next": "Stop repetitive search of legacy index-only names absent new direct sources; move to unclosed high-version source-qualified acquisition/skill gaps, using existing final matrix and exact archive pointers.",
+  "original_assets_published": false
+}
