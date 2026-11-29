@@ -41,7 +41,10 @@ def refs(row, kind):
     elif kind.startswith("ALTERNATE_"):
         seq = [row]
     else:
-        seq = row.get("candidates", row.get("candidate_templates", []))
+        seq = row.get("candidates", row.get("candidate_templates"))
+        if seq is None:
+            single = row.get("candidate", row.get("template"))
+            seq = [] if single is None else [single]
     require(isinstance(seq, list), "invalid candidate array")
     output = []
     for i, c in enumerate(seq):
@@ -101,7 +104,7 @@ def build(read=read_local):
                 require(type(skill) is int, "missing skill ID")
                 name = row.get("master_skill_name", row.get("name", row.get("source_skill_label")))
             else:
-                number = row["number"]
+                number = row.get("number", row.get("catalogue_number"))
                 require(type(number) is int and 1 <= number <= 370, "invalid catalogue number")
                 skill = None
                 name = row.get("index_name") or row.get("name") or row.get("source_observation", {}).get("name") or row.get("source", {}).get("name")
@@ -119,7 +122,7 @@ def build(read=read_local):
     for e in recon["accepted_receipts"]:
         obj = load(e["path"], e["blob"], read)
         rows = obj["rows"]
-        require(len(rows) == e["rows"] and [r["number"] for r in rows] == e["positions"],
+        require(len(rows) == e["rows"] and [r.get("number", r.get("catalogue_number")) for r in rows] == e["positions"],
                 "legacy receipt positions mismatch")
         add(e["path"], e["blob"], "rows", rows, "DETAIL")
     add(recon_path, RECON[1], "index_only_rows", recon["index_only_rows"], "INDEX_ONLY")
