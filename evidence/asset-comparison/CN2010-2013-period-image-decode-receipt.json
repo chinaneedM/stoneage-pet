@@ -1,0 +1,402 @@
+{
+  "schema": "stoneage.pet.period_image_decode_receipt.r1",
+  "date": "2026-11-29",
+  "pet_base": "d2b5db046acce694339a84e11937137891f27df0",
+  "source_batch": {
+    "path": "evidence/image-batches/cn2010-and-decode-upgrade-r1.json",
+    "blob": "859cdc53d227d0e1822f980e874d7b8308b77777"
+  },
+  "decoder": {
+    "path": "tools/pet_period_image_batch.py",
+    "blob": "5a7fa0573aa860f7f049a5b0c73c489bedae0e2c",
+    "pillow_version": "12.3.0"
+  },
+  "execution": {
+    "pr": 30,
+    "head": "e65fc669f7412e745c844d98f7c5e8c98cf38361",
+    "run_id": 46259182762,
+    "job_id": 141334687760,
+    "conclusion": "success",
+    "offline_negative_controls": "passed"
+  },
+  "rows": [
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100405.jpg",
+      "name": "幻·佩露夏",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "c7965743549edc5291fbe8b6750d2feda50ed123ae163f2b301c9eadd637b201",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "bytes": 68539,
+      "sha256": "c7965743549edc5291fbe8b6750d2feda50ed123ae163f2b301c9eadd637b201",
+      "width": 531,
+      "height": 400,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "dfda12265e8e4ba40e5ad91c5ce4200e59ecdb269c704d006a1f2b2f9645d2f3",
+      "decoded_bytes": 637200,
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100405.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i3.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100413.jpg",
+      "name": "幻·佩露夏进化对话",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "b9e31389b7009fecef7a62836a9f78fd4e312b6d15c519be87531492b0315aa8",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "bytes": 55844,
+      "sha256": "b9e31389b7009fecef7a62836a9f78fd4e312b6d15c519be87531492b0315aa8",
+      "width": 537,
+      "height": 400,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "be256ab3af51e316e4c1bd3e93888044c881a54c19e83ef0bbfa1dce519cc0ea",
+      "decoded_bytes": 644400,
+      "final_url": "https://i3.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100413.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100421.jpg",
+      "name": "幻·佩露夏技能截图",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "569dce2222d0bec09caf0c7a935d56d11f17a79efa8e1afc37afeda6a5b01fca",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "bytes": 77745,
+      "sha256": "569dce2222d0bec09caf0c7a935d56d11f17a79efa8e1afc37afeda6a5b01fca",
+      "width": 533,
+      "height": 400,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "f56ae6910a58eb676846b8fbb84516126bcaa13cad608d89ca75222597e41258",
+      "decoded_bytes": 639600,
+      "final_url": "https://i2.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100421.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143507.jpg",
+      "name": "布鲁迪斑",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "844ebd0b3f1f9b8eaf538f03ac368625926b4a198d77f65353a7bd71ca17ebeb",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          3
+        ]
+      },
+      "bytes": 95880,
+      "sha256": "844ebd0b3f1f9b8eaf538f03ac368625926b4a198d77f65353a7bd71ca17ebeb",
+      "width": 531,
+      "height": 400,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "19d15f65886ffe9967a795089c5a47583c4b5d6a5a1f76cb5ebfd0fc9f76a71f",
+      "decoded_bytes": 637200,
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143507.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143503.jpg",
+      "name": "狻猊",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "f5b1941c0152614b1410ac270e0cac5d9b739d055c57b3a3c6add34784756123",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "bytes": 97463,
+      "sha256": "f5b1941c0152614b1410ac270e0cac5d9b739d055c57b3a3c6add34784756123",
+      "width": 533,
+      "height": 400,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "92a89b3e071624093f6310dfa2fe163127375c6982144476ac5f8da707a00084",
+      "decoded_bytes": 639600,
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143503.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2013/0131/U4511P115DT20130131133517.jpg",
+      "name": "塔乌鲁斯",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "04481c13a99e21ad63918ae0ee82a9aa3902a846ed179cf4a2fce95c17f3375b",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          5
+        ]
+      },
+      "bytes": 59698,
+      "sha256": "04481c13a99e21ad63918ae0ee82a9aa3902a846ed179cf4a2fce95c17f3375b",
+      "width": 550,
+      "height": 393,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "fb9a830486f38a37f01c2fbe7c4768d172b3373d48bf7491d0818141144a60dd",
+      "decoded_bytes": 648450,
+      "final_url": "https://i2.sinaimg.cn/gm/2013/0131/U4511P115DT20130131133517.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2012/1221/U4511P115DT20121221121213.jpg",
+      "name": "乌兰诺斯",
+      "mode": "DECODE_UPGRADE",
+      "expected_sha256": "cb35239288a4603c895aff145a804d8b05f7000b0dba9355de6b83d94b78a100",
+      "source": {
+        "repository": "chinaneedM/stoneage-pet",
+        "blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+        "pointer": [
+          "rows",
+          6
+        ]
+      },
+      "bytes": 66819,
+      "sha256": "cb35239288a4603c895aff145a804d8b05f7000b0dba9355de6b83d94b78a100",
+      "width": 550,
+      "height": 398,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "4e656009ad86a9e85ff29c7a51effab73a861d2e4aba832f72c4d626890a2639",
+      "decoded_bytes": 656700,
+      "final_url": "https://i0.sinaimg.cn/gm/2012/1221/U4511P115DT20121221121213.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i3.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142806.jpg",
+      "name": "夏克",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          1,
+          "sample"
+        ]
+      },
+      "bytes": 44672,
+      "sha256": "7219190b8beea10927bd83fca20d06df103e4eea4e0a49a192532b37f0681ab5",
+      "width": 282,
+      "height": 342,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "75f8e713b85eed244e262138987e0098f50759bfba5b9e7fa97857394c606e5a",
+      "decoded_bytes": 289332,
+      "final_url": "https://i3.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142806.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142816.jpg",
+      "name": "夏莫",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          2,
+          "sample"
+        ]
+      },
+      "bytes": 44889,
+      "sha256": "b7cdb409e1245683866c0dc4a9ab6e8c6d089eadae941debc882ac8ed93d9bec",
+      "width": 282,
+      "height": 342,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "331defc185c3318e7059d0943d200a913c5c4fa5611a5a4abe69f2da91bdb3be",
+      "decoded_bytes": 289332,
+      "final_url": "https://i0.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142816.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142825.jpg",
+      "name": "夏波",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          3,
+          "sample"
+        ]
+      },
+      "bytes": 44830,
+      "sha256": "22538844cb0462b9b8bb22fe2e071c5bcc360d12523dbde7808b67dd6700f60d",
+      "width": 282,
+      "height": 342,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "87bae527580bcf0451d007df4c2ea38e305b4a577238b1129fae3a4f25e937af",
+      "decoded_bytes": 289332,
+      "final_url": "https://i0.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142825.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i1.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142839.jpg",
+      "name": "夏基",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          4,
+          "sample"
+        ]
+      },
+      "bytes": 45022,
+      "sha256": "5a7d849a6ab780a4ac8e866fa4f8ff6d603a2e56b7fa99bdaf78fef8c3e00021",
+      "width": 282,
+      "height": 342,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "e7aa95bcb41c733ce6d4268895a8fea2509ce79f835cfeec7630029f85758168",
+      "decoded_bytes": 289332,
+      "final_url": "https://i1.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142839.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142849.jpg",
+      "name": "夏乐地",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          5,
+          "sample"
+        ]
+      },
+      "bytes": 44949,
+      "sha256": "ef440c8b4e102a11231c0f0eb2db76fecd2424d9b5753e8eed7295cbe9a51131",
+      "width": 282,
+      "height": 342,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "462184587921439b45744ebfe0ee848735eb2f20e06e97b2814246d4763ad6c3",
+      "decoded_bytes": 289332,
+      "final_url": "https://i2.sinaimg.cn/gm/2010/1222/U4511P115DT20101222142849.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2010/1224/U4511P115DT20101224155205.jpg",
+      "name": "邦恩多斯",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          6,
+          "sample"
+        ]
+      },
+      "bytes": 52435,
+      "sha256": "c6373d6f3f648371a2a88e8bbf42334e80e2dd1bdaa56730083ed561fcad4b67",
+      "width": 550,
+      "height": 413,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "e9ec04b14c11473fc69b3a3fea446d9fe9043f5f1eca83d7a5da0856b72d1c12",
+      "decoded_bytes": 681450,
+      "final_url": "https://i0.sinaimg.cn/gm/2010/1224/U4511P115DT20101224155205.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2010/1224/U4511P115DT20101224155216.jpg",
+      "name": "斯天多斯",
+      "mode": "NEW_BYTE_RECEIPT",
+      "expected_sha256": null,
+      "source": {
+        "repository": "chinaneedM/stoneage-rebuild",
+        "blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+        "pointer": [
+          "rows",
+          7,
+          "sample"
+        ]
+      },
+      "bytes": 62876,
+      "sha256": "9f6c3fcbd21ecc3b549fb981e8215b1a25f59b74be27f1c0b0d6fe31b75e9fd8",
+      "width": 550,
+      "height": 413,
+      "pixel_mode": "RGB",
+      "pixel_sha256": "250f6261b31cc3bd3bb7120c09d5af30ff0c48b31cc407ed5cf182faeaac8636",
+      "decoded_bytes": 681450,
+      "final_url": "https://i2.sinaimg.cn/gm/2010/1224/U4511P115DT20101224155216.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "result": "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+    }
+  ],
+  "summary": {
+    "images": 14,
+    "full_decode_verified": 14,
+    "new_response_sha256": 7,
+    "previous_sha256_exact_matches": 7,
+    "distinct_response_sha256": 14,
+    "distinct_rgb_sha256": 14,
+    "bytes_read": 861661,
+    "decoded_rgb_bytes": 7312710,
+    "new_numeric_samples": 0,
+    "official_closures": 0,
+    "persisted_image_payloads": 0
+  },
+  "limits": [
+    "Retrieval-time bytes, not proof unchanged since historical publication.",
+    "Pixel hashes scoped to decoder version and RGB conversion; no new semantic image transcription.",
+    "No payload retained; private resource custody remains open.",
+    "New manifest only runs by PR path; duplicate URL within batch rejected, cross-batch registry dedup remains a next improvement."
+  ],
+  "next": "Do not repeat this batch. Compare proposed new batch URLs and hashes against accepted receipt index before fetching. Continue genuinely new original source evidence.",
+  "original_assets_published": false
+}
