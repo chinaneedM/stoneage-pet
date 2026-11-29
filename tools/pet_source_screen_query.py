@@ -187,6 +187,7 @@ def verify(rows):
 # Separate Korean source namespace: no inferred join to the claimed TW master.
 NOEL_PARENT = ("KR-noel-2013-2015-growth-revisions.json", "74f8196f57f2fedb10537e7ece5996dda72f05af")
 NOEL_SUPPLEMENT = ("KR-noel-2013-2015-revision-supplement.json", "912373c7f5b8962f63d5c99435a8db60996b901f")
+NOEL_2012 = ("KR-noel-2012-selected-observations.json", "db94a31f6ff2951b9e29b3b8599147480d8c5987")
 NOEL_SEMANTICS = "CALCULATOR_REFERENCE_VALUE_NOT_RAW_MAXIMUM"
 
 
@@ -194,9 +195,10 @@ def noel_rows(read=read_local):
     parent = load(PREFIX + NOEL_PARENT[0], NOEL_PARENT[1], read)
     supplement = load(PREFIX + NOEL_SUPPLEMENT[0], NOEL_SUPPLEMENT[1], read)
     require(supplement["parent"]["blob"] == NOEL_PARENT[1], "Noel parent changed")
+    early = load(PREFIX + NOEL_2012[0], NOEL_2012[1], read)
     out, keys = [], set()
     for (filename, blob), receipt, count in (
-        (NOEL_PARENT, parent, 28), (NOEL_SUPPLEMENT, supplement, 78)
+        (NOEL_PARENT, parent, 28), (NOEL_SUPPLEMENT, supplement, 78), (NOEL_2012, early, 29)
     ):
         require(len(receipt["rows"]) == count, "Noel row count")
         for i, r in enumerate(receipt["rows"]):
@@ -214,8 +216,29 @@ def noel_rows(read=read_local):
     return sorted(out, key=lambda r:(r["date"],r["source_name"],r["normalized_field"]))
 
 
+def noel_observations(read=read_local):
+    receipt = load(PREFIX + NOEL_2012[0], NOEL_2012[1], read)
+    out = []
+    for i, r in enumerate(receipt["observations"]):
+        no_promotion(r)
+        require(r["template_join"] is None, "unproved observation join")
+        require(r["qualification"]=="REPORTED_INDIVIDUAL_OBSERVATION_NOT_RAW_PANEL", "observation qualification")
+        out.append({**r,"source":{"path":PREFIX+NOEL_2012[0],"git_blob":NOEL_2012[1],"pointer":["observations",i]}})
+    require(len(out)==3, "observation count")
+    g = [r for r in out if r["source_name"]=="가루다"]
+    require(len(g)==1 and g[0]["level"]==70 and g[0]["hp_growth"]==11.39 and g[0]["reported_normalized_hp_growth"]==11.37, "sample versus reference")
+    return out
+
+
 def verify_noel(rows):
-    require(len(rows) == 106 and len({r["source_name"] for r in rows}) == 68, "Noel counts")
+    require(len(rows) == 135, "Noel counts")
+    later = [r for r in rows if r["date"] >= "2013"]
+    require(len(later)==106 and len({r["source_name"] for r in later})==68, "prior Noel scope")
+    early = [r for r in rows if r["date"].startswith("2012")]
+    require(len(early)==29 and len({r["source_name"] for r in early})==22, "2012 scope")
+    garuda = [r for r in early if r["source_name"]=="가루다" and r["normalized_field"]=="HP_GROWTH"]
+    require([r["after"] for r in garuda]==[11.24,11.33,11.37], "Garuda dated reference chain")
+    require(all(r["reported_observed_max"] is None for r in garuda), "no inferred sample maximum")
     ring = [r for r in rows if r["source_name"] == "링코링"]
     require(len(ring)==1 and ring[0]["after"]==47 and ring[0]["reported_observed_max"]==49,
             "reference versus measured maximum")
@@ -223,7 +246,7 @@ def verify_noel(rows):
             "Noel qualification")
     require(len([r for r in rows if r["source_name"]=="블루문"])==2, "dated chain")
     require(not any(r["source_name"]=="흑기린" for r in rows), "no old/new conflation")
-    print("PET_KR_NOEL_QUERY_PASS", len(rows), "reference revisions; official closures=0")
+    print("PET_KR_NOEL_QUERY_PASS", len(rows), "reference revisions;", len(noel_observations()), "reported observations; official closures=0")
 
 
 def main():
@@ -243,7 +266,8 @@ def main():
             verify_noel(rows)
         else:
             hits = [r for r in rows if args.name is None or r["source_name"] == args.name]
-            print(json.dumps({"official_closures":0,"results":hits},ensure_ascii=False,indent=2))
+            observations = [r for r in noel_observations() if args.name is None or r["source_name"] == args.name]
+            print(json.dumps({"official_closures":0,"results":hits,"reported_observations":observations},ensure_ascii=False,indent=2))
         return
     rows = build()
     if args.verify:
