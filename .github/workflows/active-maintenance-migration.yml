@@ -1,0 +1,45 @@
+name: PET active maintenance migration gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'imports/active-maintenance-dependencies-r1.json'
+      - 'tools/replay_active_maintenance.py'
+      - 'tools/stoneage_pet_*'
+      - '.github/workflows/active-maintenance-migration.yml'
+  workflow_dispatch:
+concurrency:
+  group: pet-maintenance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve pinned dependencies
+        id: paths
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python module/tools/replay_active_maintenance.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: ${{ steps.paths.outputs.paths }}
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install Pillow
+      - name: Replay maintenance and compare exact original matrix
+        run: python module/tools/replay_active_maintenance.py --archive archive
