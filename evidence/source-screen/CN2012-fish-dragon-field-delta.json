@@ -1,0 +1,337 @@
+{
+  "schema": "stoneage.pet.cn2012.fish_dragon_field_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "7d658dedeb70bb5b038b14b1f72627e7af1b69b3",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Three named mainland classic PC fish-dragon descriptions, exact name bridges to already retained distinct client and claimed TW75 evidence. No new original files.",
+  "source": {
+    "url": "https://games.sina.com.cn/o/n/2012-02-16/1626583827.shtml",
+    "date": "2012-02-16",
+    "title": "龙族旁亲《石器时代》神秘鱼龙宠物",
+    "access": "DIRECT_TEXT_READ",
+    "grade": "CONTEMPORARY_PC_GAME_PRESS_DESCRIPTION_NOT_SERVER_MASTER",
+    "html_sha256": null,
+    "raw_image_sha256": null
+  },
+  "pins": {
+    "client": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "encounters": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+  },
+  "dedup": {
+    "source_url_token": "1626583827",
+    "search_repositories": [
+      "chinaneedM/stoneage-rebuild",
+      "chinaneedM/stoneage-pet"
+    ],
+    "search_results": 0,
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "839026a4a853e6215a93eb01cd69206e3475ced3",
+      "f71f280e84d10d94cf9a0a75c5d9995a725f615c",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "93affd3b80711fba50c02de5cc654ed1f229d84b",
+      "e6a6fce5f548203c09d9a8c1caca4a2c4dd0dbf4",
+      "63a2e9355befac9747c48e7733643307e51a614a",
+      "1704776f7725daae9d3db076048ff9d69faee6c8",
+      "6c65b2daf1d92db882ce6a5d99b99abb63368b25",
+      "2a0a61d0060c50d0fceb7ba30cf2a976710b49a4",
+      "502654e78d3f1d855a665db1ee56ab3d7644a052",
+      "b64e622b140b103780df2d3735eb544bf2b32c1f",
+      "7b99373f0a171490bbd2d6a252036c13a5bb810f",
+      "a6e06539febfdb8155982765d150cda31f0c7aae",
+      "3b1b236017469dc0cd83e94d1a646a8080d486a3"
+    ],
+    "qualification": "Absent from bounded checked receipts and indexed repository search, not exhaustive. Broader parallel scan exceeded tool limit and is not counted.",
+    "excluded_known_source": {
+      "url": "https://games.sina.com.cn/o/n/2012-12-12/1145676489.shtml",
+      "reason": "Found in existing PET84 continuity note; same encounter/reward claims for 邦恩多斯 and 斯天多斯 already in 2010 receipt; no new row."
+    }
+  },
+  "rows": [
+    {
+      "name": "阿利给洛斯",
+      "traditional": "阿利給洛斯",
+      "template_id": 323,
+      "element_ratio": null,
+      "habitat": "巴那姆洞窟",
+      "other": "Description of habitat and appearance; no coordinate or explicit capture mechanics.",
+      "element_order": [
+        "earth",
+        "water",
+        "fire",
+        "wind"
+      ],
+      "carrier_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            131
+          ],
+          "ordinal": 131,
+          "slot": 210,
+          "face": 28323,
+          "record_sha256": "41d42682f3383eec5606b4cec0f57a908d546d81cc1f13986cda7e4213872049"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            131
+          ],
+          "ordinal": 131,
+          "slot": 210,
+          "face": 28323,
+          "record_sha256": "41d42682f3383eec5606b4cec0f57a908d546d81cc1f13986cda7e4213872049"
+        }
+      ],
+      "claimed_tw75": {
+        "pointer": [
+          "pet_flag_1_field_projections",
+          180
+        ],
+        "name": "阿利給洛斯",
+        "template_id": 323,
+        "row_sha256": "148c493f1ce6ed1e21ef2b2e1f8ba5829255e696c93ae922ee04cd3f8ed57110",
+        "graphic": 100381,
+        "elements": [
+          50,
+          50,
+          0,
+          0
+        ],
+        "element_agreement": null,
+        "scope": "CLAIMED_MASTER_NOT_SAME_DEPLOYMENT"
+      },
+      "comparison_encounter": {
+        "pointer": [
+          "rows",
+          180
+        ],
+        "positive_reference_count": 18,
+        "lv1_positive_reference_count": 0,
+        "first_route": {
+          "floor": 30501,
+          "level": [
+            55,
+            57
+          ]
+        },
+        "scope": "LATER_COMMUNITY_REFERENCE_NOT_OFFICIAL",
+        "habitat_floor_identity_verified": false
+      },
+      "official_birth_range": null,
+      "official_growth": null,
+      "official_birth_skill_ids": null,
+      "official_capture_verified": false,
+      "official_same_deployment_verified": false,
+      "official_closure": false
+    },
+    {
+      "name": "达伊诺洛斯",
+      "traditional": "達伊諾洛斯",
+      "template_id": 324,
+      "element_ratio": [
+        0,
+        5,
+        5,
+        0
+      ],
+      "habitat": null,
+      "other": "Relatively high HP described, no numeric HP or growth value.",
+      "element_order": [
+        "earth",
+        "water",
+        "fire",
+        "wind"
+      ],
+      "carrier_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            132
+          ],
+          "ordinal": 132,
+          "slot": 211,
+          "face": 28324,
+          "record_sha256": "d012795aff887f490b2d121dd2fc85bc6199022f88149fd3338e774e023a0f9f"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            132
+          ],
+          "ordinal": 132,
+          "slot": 211,
+          "face": 28324,
+          "record_sha256": "d012795aff887f490b2d121dd2fc85bc6199022f88149fd3338e774e023a0f9f"
+        }
+      ],
+      "claimed_tw75": {
+        "pointer": [
+          "pet_flag_1_field_projections",
+          181
+        ],
+        "name": "達伊諾洛斯",
+        "template_id": 324,
+        "row_sha256": "cd38572dc6f8f03d4d701e7ff51fc0e1c9c71e33a7ed44fcdb80f5fda262a2ef",
+        "graphic": 100382,
+        "elements": [
+          0,
+          50,
+          50,
+          0
+        ],
+        "element_agreement": true,
+        "scope": "CLAIMED_MASTER_NOT_SAME_DEPLOYMENT"
+      },
+      "comparison_encounter": {
+        "pointer": [
+          "rows",
+          181
+        ],
+        "positive_reference_count": 0,
+        "lv1_positive_reference_count": 0,
+        "first_route": null,
+        "scope": "LATER_COMMUNITY_REFERENCE_NOT_OFFICIAL",
+        "habitat_floor_identity_verified": false
+      },
+      "official_birth_range": null,
+      "official_growth": null,
+      "official_birth_skill_ids": null,
+      "official_capture_verified": false,
+      "official_same_deployment_verified": false,
+      "official_closure": false
+    },
+    {
+      "name": "史多拉奇顿",
+      "traditional": "史多拉奇頓",
+      "template_id": 321,
+      "element_ratio": [
+        2,
+        8,
+        0,
+        0
+      ],
+      "habitat": "碧青洞窟",
+      "other": "Qualitative low growth description; not a numeric rate.",
+      "element_order": [
+        "earth",
+        "water",
+        "fire",
+        "wind"
+      ],
+      "carrier_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            129
+          ],
+          "ordinal": 129,
+          "slot": 208,
+          "face": 28321,
+          "record_sha256": "5285687e8324d8bc58779ba7a3680c8c986988075b2c22c2a51822e0dde180c2"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            129
+          ],
+          "ordinal": 129,
+          "slot": 208,
+          "face": 28321,
+          "record_sha256": "5285687e8324d8bc58779ba7a3680c8c986988075b2c22c2a51822e0dde180c2"
+        }
+      ],
+      "claimed_tw75": {
+        "pointer": [
+          "pet_flag_1_field_projections",
+          178
+        ],
+        "name": "史多拉奇頓",
+        "template_id": 321,
+        "row_sha256": "87a6cc35fc270018e393c80324a740aecbb2b36b77850d647b5c5161758c5d4e",
+        "graphic": 100379,
+        "elements": [
+          20,
+          80,
+          0,
+          0
+        ],
+        "element_agreement": true,
+        "scope": "CLAIMED_MASTER_NOT_SAME_DEPLOYMENT"
+      },
+      "comparison_encounter": {
+        "pointer": [
+          "rows",
+          178
+        ],
+        "positive_reference_count": 20,
+        "lv1_positive_reference_count": 0,
+        "first_route": {
+          "floor": 21211,
+          "level": [
+            62,
+            63
+          ]
+        },
+        "scope": "LATER_COMMUNITY_REFERENCE_NOT_OFFICIAL",
+        "habitat_floor_identity_verified": false
+      },
+      "official_birth_range": null,
+      "official_growth": null,
+      "official_birth_skill_ids": null,
+      "official_capture_verified": false,
+      "official_same_deployment_verified": false,
+      "official_closure": false
+    }
+  ],
+  "summary": {
+    "new_direct_source_in_checked_scope": 1,
+    "named_contexts": 3,
+    "exact_numeric_element_agreements": 2,
+    "named_habitat_contexts": 2,
+    "compiled_carrier_positions": 6,
+    "claimed_master_candidates": 3,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "limits": [
+    "Name bridge across regions/builds is not identity or deployment proof.",
+    "Reported habitats are not verified capture locations; no floor-name mapping certified.",
+    "Numerical agreement does not validate the remaining template fields or transfer them across versions.",
+    "No actual acquisition or exact birth/growth parameters; images not fetched."
+  ],
+  "next": "Continue new source-qualified evidence for unresolved pets and original high-version data; do not repeat these known articles without a new field-level reason.",
+  "original_assets_published": false
+}
