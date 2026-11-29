@@ -257,6 +257,8 @@ PERIOD_PANELS = ("R124-2007-nakuz-panel-reference.json", "95f77e95de472e3a573346
 PERIOD_GROWTH_REFERENCE = ("CN2002-2003-growth-reference.json", "de7001316ba34c963bfee3e6acc951d37ef7746b")
 PERIOD_RIDING = ("CN2003-riding-growth-reference.json", "852ad6985c1efa5edeb700491815076e5dbaae4a")
 
+PERIOD_WILD_CAPTURE = ("CN2002-wild-capture-growth.json", "339e120d1aeedbe8fa92464fcbd72cd1666403f2")
+
 
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
@@ -334,6 +336,21 @@ def period_numeric_rows(read=read_local):
         require(type(v["upper"]) in (int,float) and v["upper"]>0, "riding upper limit")
         require((v["lower"] is None and v["bound_semantics"]=="UPPER_ONLY_BELOW_OR_AT_NOT_DISAMBIGUATED") or (valid_interval([v["lower"],v["upper"]]) and v["bound_semantics"]=="REPORTED_RANGE"), "riding range meaning")
         add(PERIOD_RIDING,"rows",i,r,riding["source"],"REPORTED_RIDING",r["name"])
+    wild=load(PREFIX+PERIOD_WILD_CAPTURE[0],PERIOD_WILD_CAPTURE[1],read)
+    require(wild["panel_order"]==ranges["panel_order"],"wild capture panel order")
+    ws={v["id"]:v for v in wild["sources"]}
+    require(len(ws)==3,"wild source count")
+    for i,r in enumerate(wild["capture_rows"]):
+        require(r["template_join"] is None and r["joint_panel_verified"] is False,"wild marginal maxima cannot be joined")
+        require(valid_interval(r["encounter_levels"]) and all(type(v) is int for v in r["encounter_levels"]) and r["encounter_levels"][0]<=r["maxima_level"]<=r["encounter_levels"][1],"wild level window")
+        require(len(r["reported_marginal_maxima"])==4 and all(type(v) is int and v>0 for v in r["reported_marginal_maxima"]),"wild maxima")
+        require(r["location_precision"] in ("RELATIVE_UNRESOLVED_REFERENCE","NAMED_AREA_NO_COORDINATES"),"wild location precision")
+        add(PERIOD_WILD_CAPTURE,"capture_rows",i,r,ws[r["source_id"]],"REPORTED_WILD_CAPTURE",r["name"])
+    for i,r in enumerate(wild["growth_rows"]):
+        require(r["template_join"] is None and r["endpoint_panel"] is None and r["rebirth_count"] is None,"unverified endpoint or identity")
+        require(r["initial_panel"] is None or (len(r["initial_panel"])==4 and all(type(v) is int and v>0 for v in r["initial_panel"])),"historic initial panel")
+        require("calculation_reference_panel" not in r or (r["initial_panel"] is None and "calculation_reference_semantics" in r),"reference panel misrepresented")
+        add(PERIOD_WILD_CAPTURE,"growth_rows",i,r,ws[r["source_id"]],"REPORTED_GROWTH_CONTEXT",r["name"])
     return out
 
 
@@ -345,8 +362,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==53,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==69,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==2 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -355,12 +372,16 @@ def verify_period_numeric(rows):
     require(len(conflict)==1 and conflict[0]["candidate_references"][0]["element_exact"] is False,"element conflict retained")
     require(not select_period_numeric(rows,name="摩门斯") and len(select_period_numeric(rows,name="摩門斯"))==1,"no inferred spelling alias")
     require(all(r["official_identity_verified"] is False for r in rows),"official identity promotion")
-    require(len(select_period_numeric(rows,name="蓝人龙"))==2,"two independent printed benchmarks retained")
+    require(len(select_period_numeric(rows,name="蓝人龙",kind="REPORTED_BENCHMARK"))==1 and len(select_period_numeric(rows,name="蓝人龙",kind="REPORTED_RIDING"))==1,"two independent printed benchmarks retained")
     require(len(select_period_numeric(rows,name="机豹"))==2,"machine leopard contexts")
     require(select_period_numeric(rows,name="青龙",kind="REPORTED_REBIRTH")[0]["record"]["qualification"]=="HEARSAY_AUTHOR_NOT_STUDIED","hearsay boundary")
     require(select_period_numeric(rows,name="小火狼")[0]["record"]["panel"][2] is None,"unknown defense preserved")
     require(len([r for r in rows if r["kind"]=="REPORTED_RIDING" and r["record"]["reported_unreborn_growth"]["lower"] is None])==3,"upper only retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING")),"no new speculative join")
+    require(len(select_period_numeric(rows,name="红人龙",kind="REPORTED_WILD_CAPTURE"))==1,"wild encounter lookup")
+    require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
+    require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
+    require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -370,7 +391,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
