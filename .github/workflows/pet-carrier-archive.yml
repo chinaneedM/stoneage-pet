@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/pet-carrier-archive.yml'
       - 'evidence/source-screen/CN85-yzz-carrier-index.json'
+      - 'evidence/source-screen/CN85-updater-exact-pet-inputs.json'
 permissions:
   contents: read
 jobs:
@@ -59,4 +60,51 @@ jobs:
                   r["links"]=sorted(set(urllib.parse.urljoin(row["original"],v) for v in parser.links))[:40]
               result["replays"].append(r)
           print("CARRIER_ROUTE="+json.dumps(result,ensure_ascii=False,separators=(",",":")),flush=True)
+          PY
+
+      - name: Check distinct candidate paths under authenticated 2013 updater root
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          import base64, concurrent.futures, hashlib, json, urllib.parse
+          from pathlib import Path
+          from pet_taozhu_archive_probe import ARCHIVE, FIELDS, request
+          root="http://update5.cinsgame.com/saupdate/"
+          members={"petlifetype.bin":303,"activities.bin":1613,"quest.bin":1091,"shopsellitems.bin":38025}
+          paths=[root+folder+name for folder in ("data/bin/","bin/") for name in members]
+          receipt=Path("evidence/source-screen/CN85-updater-exact-pet-inputs.json")
+          if receipt.exists():
+              o=json.loads(receipt.read_text())
+              assert {r["target"] for r in o["rows"]}==set(paths)
+              assert len(o["rows"])==len(paths)
+              assert o["official_closures"]==0 and o["original_assets_published"] is False
+              assert all(r["origin"]=="INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK" for r in o["rows"])
+              print("CN85_UPDATE_RECEIPT_PASS")
+              raise SystemExit(0)
+          def probe(target):
+              name=target.rsplit("/",1)[1]
+              query=ARCHIVE+"/cdx/search/cdx?"+urllib.parse.urlencode({"url":target,"matchType":"exact","from":"2010","to":"2016","output":"json","fl":",".join(FIELDS),"limit":"100"})
+              m,b=request(query)
+              out={"target":target,"name":name,"installer_member_size":members[name],"origin":"INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK","query":query,"response":m,"rows":[],"replays":[]}
+              if m.get("http")!=200 or m.get("truncated"):
+                  out["status"]="UNAVAILABLE_OR_BOUNDED"
+                  return out
+              try:
+                  data=json.loads(b)
+                  assert not data or (data[0]==FIELDS and all(len(r)==len(FIELDS) for r in data[1:]))
+                  out["rows"]=[dict(zip(FIELDS,r)) for r in data[1:]]
+                  out["status"]="PARSED"
+              except (ValueError,TypeError,AssertionError):
+                  out["status"]="NON_CDX"
+                  return out
+              candidates=[r for r in out["rows"] if r["statuscode"]=="200" and r["mimetype"] not in ("text/html","warc/revisit") and r["length"].isdigit() and int(r["length"])<=262144]
+              for r in candidates[:1]:
+                  url=ARCHIVE+"/web/"+r["timestamp"]+"id_/"+r["original"]
+                  meta,raw=request(url)
+                  matched=meta.get("http")==200 and not meta.get("truncated") and base64.b32encode(hashlib.sha1(raw).digest()).decode()==r["digest"]
+                  out["replays"].append({"cdx":r,"url":url,"response":meta,"digest_matches":matched,"size_matches_installer":len(raw)==members[name] if matched else None})
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              rows=list(pool.map(probe,paths))
+          for row in rows:
+              print("CN85_UPDATE_ROUTE="+json.dumps(row,ensure_ascii=False,separators=(",",":")),flush=True)
           PY
