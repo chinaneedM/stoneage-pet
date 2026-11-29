@@ -74,3 +74,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [Legacy Kekeru, Kaibi and Gerdon catalogue batch](evidence/source-screen/legacy-kekeru-kaibi-gerdon-joint-birth.json): 24 rows, 23 birth records and one absent, 9 growth groups; 21 primary joint matches and 2 exclusions; 28 candidate positions. Preserve element/name conflicts, zoo-raised variant, identical samples and unknowns; no official closure.
 
 - [Legacy Hubaba, armadillo and human-dragon catalogue batch](evidence/source-screen/legacy-hubaba-armadillo-human-dragon-joint-birth.json): 24 rows, 23 full birth records and one absent, 15 growth groups, 22 primary joint matches and 1 exclusions. Distinct catalogue rows 68/72 share printed name and candidate but preserve conflicts; prior row78 context reused. No official closure.
+
+- [Legacy Belo, turtle and Terokun catalogue batch](evidence/source-screen/legacy-belo-turtle-terokun-joint-birth.json): 24 rows, 23 complete birth records, one absent; 12 growth groups, 20 primary joint matches and 3 exclusions. Reciprocal element swap hypotheses tested without renaming; prior skill and acquisition context linked. No official closure.
