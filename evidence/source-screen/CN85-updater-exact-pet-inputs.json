@@ -1,0 +1,178 @@
+{
+  "schema": "stoneage.pet.cn85.updater_exact_pet_inputs.r1",
+  "date": "2026-11-29",
+  "pet_base": "42320a34db3c559456c5a2a9186d6089363ae251",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "source_pins": [
+    {
+      "path": "research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json",
+      "blob": "1f07c9ad89d4506abf31ca8c8927b747a56c253a",
+      "scope": "759-entry original installer directory, four candidate member names and sizes"
+    },
+    {
+      "path": "research/pets/PET-CN2013-UPDATER-RESOURCE-INDEX-R1.json",
+      "blob": "ad3eb30198ef62ee0e9adfe81cebace70bb86f59",
+      "scope": "authenticated archived updater root; prior directory query 503"
+    }
+  ],
+  "actual_run": {
+    "head": "300e1fea37d9e2be3c75feec14f098fd015396fd",
+    "run": 46274907788,
+    "job": 141383856332,
+    "conclusion": "success"
+  },
+  "rows": [
+    {
+      "target": "http://update5.cinsgame.com/saupdate/data/bin/petlifetype.bin",
+      "name": "petlifetype.bin",
+      "installer_member_size": 303,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fdata%2Fbin%2Fpetlifetype.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/data/bin/activities.bin",
+      "name": "activities.bin",
+      "installer_member_size": 1613,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fdata%2Fbin%2Factivities.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/data/bin/quest.bin",
+      "name": "quest.bin",
+      "installer_member_size": 1091,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fdata%2Fbin%2Fquest.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/data/bin/shopsellitems.bin",
+      "name": "shopsellitems.bin",
+      "installer_member_size": 38025,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fdata%2Fbin%2Fshopsellitems.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/bin/petlifetype.bin",
+      "name": "petlifetype.bin",
+      "installer_member_size": 303,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fbin%2Fpetlifetype.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/bin/activities.bin",
+      "name": "activities.bin",
+      "installer_member_size": 1613,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fbin%2Factivities.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/bin/quest.bin",
+      "name": "quest.bin",
+      "installer_member_size": 1091,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fbin%2Fquest.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    },
+    {
+      "target": "http://update5.cinsgame.com/saupdate/bin/shopsellitems.bin",
+      "name": "shopsellitems.bin",
+      "installer_member_size": 38025,
+      "origin": "INFERRED_ROUTE_FROM_VERIFIED_INSTALLER_MEMBER_NOT_OBSERVED_LINK",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fupdate5.cinsgame.com%2Fsaupdate%2Fbin%2Fshopsellitems.bin&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replays": [],
+      "status": "PARSED"
+    }
+  ],
+  "summary": {
+    "exact_queries": 8,
+    "parsed": 8,
+    "cdx_rows": 0,
+    "replays": 0,
+    "original_member_bytes": 0
+  },
+  "official_closures": 0,
+  "original_assets_published": false,
+  "limits": [
+    "Candidate routes inferred from member names and updater root, not historically observed file URLs.",
+    "Empty CDX results do not establish universal nonexistence of archived copies.",
+    "No raw member or official pet field obtained.",
+    "Prior private original-member audit retains executable and RD samples, not these four member payloads."
+  ],
+  "next": "Freeze these eight exact routes; do not extend speculative path permutations. Resume material pet-field closure from reachable independently preserved source or exact deployment-specific evidence."
+}
