@@ -1,0 +1,41 @@
+name: PET active CLI migration gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'imports/active-cli-dependencies-r1.json'
+      - 'imports/active-atlas-dependencies-r1.json'
+      - 'tools/replay_active_cli.py'
+      - 'tools/stoneage_pet_*'
+      - '.github/workflows/active-cli-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve exact pinned paths
+        id: paths
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python module/tools/replay_active_cli.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 848f3ee3516e7acbfa78629a0e772018721c1504
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: ${{ steps.paths.outputs.paths }}
+          sparse-checkout-cone-mode: false
+      - name: Replay isolated active CLI modes and representative queries
+        run: python module/tools/replay_active_cli.py --archive archive --acceptance
