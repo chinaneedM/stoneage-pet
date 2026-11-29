@@ -26,3 +26,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [2004/2011 bovine promotional context](evidence/source-screen/TW2004-CN2011-bovine-acquisition-skill-context.json): new indexed 2011 points-redemption and fire-bovine innate skill claim, older 2004 event corroboration not counted as new event; two source-scoped master keys retain graphic-name conflicts.
 
 - [2003 dinosaur panel and growth context](evidence/source-screen/CN-20030226-dinosaur-growth-context.json): direct contemporary player record; four named rows, six preserved candidate master keys and one spelling-variant hypothesis; no official range or identity closure.
+
+- [CN85 growth revision and second rebirth context](evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json): two directly read period operator-associated reports; growth adjustment and second-generation acquisition conditions, four name-level master candidates, no numerical or generation mapping closure. Preserve dated growth variants rather than backfill early values from 8.5.
