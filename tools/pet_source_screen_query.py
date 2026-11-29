@@ -254,6 +254,9 @@ def verify_noel(rows):
 PERIOD_RANGES = ("CN2002-2004-growth-range-comparison.json", "470092c2fff8a7b30c1638cfbe5de782c3c796f5")
 PERIOD_PANELS = ("R124-2007-nakuz-panel-reference.json", "95f77e95de472e3a573346a0c9845492252c5b9c")
 
+PERIOD_GROWTH_REFERENCE = ("CN2002-2003-growth-reference.json", "de7001316ba34c963bfee3e6acc951d37ef7746b")
+PERIOD_RIDING = ("CN2003-riding-growth-reference.json", "852ad6985c1efa5edeb700491815076e5dbaae4a")
+
 
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
@@ -301,6 +304,36 @@ def period_numeric_rows(read=read_local):
         require(set(r["panel"])=={"hp","attack","defense","agility"} and all(type(v) is int and v>0 for v in r["panel"].values()), "invalid panel stats")
         require(r["reported_skill_label"] is not None or r["skill_null_semantics"]=="NOT_REPORTED_NOT_NO_SKILL", "missing skill misinterpretation")
         add(PERIOD_PANELS,"rows",i,r,panels["source"],"REPORTED_PANEL",r["source_name"])
+    ref=load(PREFIX+PERIOD_GROWTH_REFERENCE[0],PERIOD_GROWTH_REFERENCE[1],read)
+    riding=load(PREFIX+PERIOD_RIDING[0],PERIOD_RIDING[1],read)
+    require(ref["panel_order"]==ranges["panel_order"] and ref["element_order"]==ranges["element_order"], "reference field order")
+    src={r["id"]:r for r in ref["sources"]}
+    require(len(src)==3, "growth reference source IDs")
+    require(riding["parent_receipt"]["blob"]==PERIOD_GROWTH_REFERENCE[1] and riding["source"]["url"]==src["CN20030102"]["url"],"riding source provenance")
+    no_promotion(ref["conflict"])
+    require(ref["conflict"]["source_2004_receipt_blob"]==PERIOD_RANGES[1], "cross-source conflict pin")
+    require(ref["conflict"]["source_2003_elements"]==[50,50,0,0] and ref["conflict"]["source_2004_elements"]==[50,0,0,50], "element conflict retained")
+    def valid_interval(v):
+        return isinstance(v,list) and len(v)==2 and all(type(x) in (int,float) for x in v) and 0<=v[0]<=v[1]
+    for i,r in enumerate(ref["rows"]):
+        require(r["template_join"] is None and valid_interval(r["reported_growth_interval"]), "unqualified benchmark join or range")
+        require(r["panel_semantics"]=="AUTHOR_RECOMMENDED_FAVORABLE_PANEL_NOT_INDIVIDUAL_OBSERVATION", "benchmark mislabelled")
+        require(len(r["suggested_level1_panel"])==4 and all(type(v) is int and v>0 for v in r["suggested_level1_panel"]), "invalid favorable panel")
+        add(PERIOD_GROWTH_REFERENCE,"rows",i,{**r,"qualification":"AUTHOR_RECOMMENDED_PANEL_AND_REPORTED_GROWTH_NOT_RAW_SAMPLE"},src[r["source_id"]],"REPORTED_BENCHMARK",r["name"])
+    for i,r in enumerate(ref["rebirth_claims"]):
+        require(r["template_join"] is None and r["rebirth_count"] is None, "unverified rebirth or identity")
+        require(valid_interval(r["unreborn_growth"]) and (r["reborn_growth"] is None or valid_interval(r["reborn_growth"])), "bad rebirth reference interval")
+        add(PERIOD_GROWTH_REFERENCE,"rebirth_claims",i,r,src[r["source_id"]],"REPORTED_REBIRTH",r["name"])
+    for i,r in enumerate(ref["panels"]):
+        require(r["template_join"] is None and r["rebirth_count"] is None and r["initial_panel"] is None, "unproved historic endpoint context")
+        require(len(r["panel"])==4 and any(v is not None for v in r["panel"]) and all(v is None or (type(v) is int and v>0) for v in r["panel"]), "partial panel")
+        add(PERIOD_GROWTH_REFERENCE,"panels",i,r,src[r["source_id"]],"REPORTED_PARTIAL_PANEL",r["name"])
+    for i,r in enumerate(riding["rows"]):
+        v=r["reported_unreborn_growth"]
+        require(r["template_join"] is None and r["riding_eligibility_verified"] is False, "unverified riding identity")
+        require(type(v["upper"]) in (int,float) and v["upper"]>0, "riding upper limit")
+        require((v["lower"] is None and v["bound_semantics"]=="UPPER_ONLY_BELOW_OR_AT_NOT_DISAMBIGUATED") or (valid_interval([v["lower"],v["upper"]]) and v["bound_semantics"]=="REPORTED_RANGE"), "riding range meaning")
+        add(PERIOD_RIDING,"rows",i,r,riding["source"],"REPORTED_RIDING",r["name"])
     return out
 
 
@@ -312,8 +345,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==20,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==53,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==2 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -322,6 +355,12 @@ def verify_period_numeric(rows):
     require(len(conflict)==1 and conflict[0]["candidate_references"][0]["element_exact"] is False,"element conflict retained")
     require(not select_period_numeric(rows,name="摩门斯") and len(select_period_numeric(rows,name="摩門斯"))==1,"no inferred spelling alias")
     require(all(r["official_identity_verified"] is False for r in rows),"official identity promotion")
+    require(len(select_period_numeric(rows,name="蓝人龙"))==2,"two independent printed benchmarks retained")
+    require(len(select_period_numeric(rows,name="机豹"))==2,"machine leopard contexts")
+    require(select_period_numeric(rows,name="青龙",kind="REPORTED_REBIRTH")[0]["record"]["qualification"]=="HEARSAY_AUTHOR_NOT_STUDIED","hearsay boundary")
+    require(select_period_numeric(rows,name="小火狼")[0]["record"]["panel"][2] is None,"unknown defense preserved")
+    require(len([r for r in rows if r["kind"]=="REPORTED_RIDING" and r["record"]["reported_unreborn_growth"]["lower"] is None])==3,"upper only retained")
+    require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING")),"no new speculative join")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -331,7 +370,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
