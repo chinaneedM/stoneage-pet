@@ -1,0 +1,47 @@
+name: PET R25 exact source migration gate
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'candidates/R25-overlay-chain/**'
+      - '.github/workflows/r25-source-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  r25-fixture-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all 13 migrated source bytes and immutable base chain
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          m=json.loads(Path('candidates/R25-overlay-chain/manifest.json').read_text())
+          assert len(m['source_files']) == 13
+          assert len({r['target_path'] for r in m['source_files']}) == 13
+          for r in m['source_files']:
+              p=Path(r['target_path'])
+              assert p.parent == Path('candidates/R25-overlay-chain') and not p.is_symlink()
+              b=p.read_bytes()
+              assert len(b) == r['source_bytes'], p
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest() == r['target_git_blob_sha'], p
+          base=m['base']['sha256']
+          for s in m['snapshots']:
+              assert s['base_sha256']==base
+              base=s['sha256']
+          assert m['policy']['browser_verified'] is False and m['policy']['official_closures']==0
+          print('13 exact target blobs and snapshot chain verified')
+          PY
+      - name: Replay existing fixture tests (DOM doubles, not browser)
+        working-directory: candidates/R25-overlay-chain
+        run: |
+          node test_r25_variants.js r25-fixture.json
+          node test_r25_growth.js
+          node test_r25_acquisition.js

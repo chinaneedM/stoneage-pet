@@ -54,7 +54,7 @@
       "source_name": "build_r25_variants.py",
       "source_bytes": 10029,
       "target_path": "candidates/R25-overlay-chain/build_r25_variants.py",
-      "target_git_blob_sha": "f802ff9fd29f11602f9b717848482869dffa939f"
+      "target_git_blob_sha": "27d11bd5bd1e47dcc3ae75bb93841d17a51c3592"
     },
     {
       "source_name": "test_r25_variants.js",
@@ -72,13 +72,13 @@
       "source_name": "build_r25_growth.py",
       "source_bytes": 8750,
       "target_path": "candidates/R25-overlay-chain/build_r25_growth.py",
-      "target_git_blob_sha": "7b6a3b4f4fbfae9bee976ff45c8992cc2888079c"
+      "target_git_blob_sha": "d35c237982bea207d5019da33b2e2c1720a0e53a"
     },
     {
       "source_name": "test_r25_growth.js",
       "source_bytes": 1468,
       "target_path": "candidates/R25-overlay-chain/test_r25_growth.js",
-      "target_git_blob_sha": "79f72f4e35b1c4f144b4a47939117803eb6129b2"
+      "target_git_blob_sha": "82c27e09894a742044f0d7c883074fca599389c9"
     },
     {
       "source_name": "r25-growth-fixture.json",
@@ -90,19 +90,19 @@
       "source_name": "build_r25_acquisition.py",
       "source_bytes": 10107,
       "target_path": "candidates/R25-overlay-chain/build_r25_acquisition.py",
-      "target_git_blob_sha": "7beedea568ce84340ad88c21d8b32feea6c9a65c"
+      "target_git_blob_sha": "cf76355b15c02b5ecf3ce2a25ebbfd4c403f5386"
     },
     {
       "source_name": "test_r25_acquisition.js",
       "source_bytes": 2006,
       "target_path": "candidates/R25-overlay-chain/test_r25_acquisition.js",
-      "target_git_blob_sha": "8a6a7de3fb9c7b513b37cceb4e3bda2404128239"
+      "target_git_blob_sha": "0d75871c95f6664bb525197ee18774be3350b4f6"
     },
     {
       "source_name": "r25-v3-functions.js",
       "source_bytes": 2727,
       "target_path": "candidates/R25-overlay-chain/r25-v3-functions.js",
-      "target_git_blob_sha": "a1a08af57f1b1027e6aa265d3bacb3edcd470deb"
+      "target_git_blob_sha": "d6f02db0ef317a259cbe9b9f45e44965055916b3"
     },
     {
       "source_name": "r25-v3-fixture.json",
@@ -124,5 +124,55 @@
     "content_equality": "PASS",
     "target_blob_sha_recorded": true,
     "private_payloads": 0
+  },
+  "byte_correction": {
+    "source_commit": "e7a9c5885a8987a0d8a46ca21a3ac85d3ea8b0ec",
+    "method": "Six actual private raw files materialized; original final LF present; exact original SHA1 Git blob equals recreated base64 Git blob; original minus LF equals previous blob. Preserve prior migration text readback as historical but supersede byte equality for those six.",
+    "files": [
+      {
+        "path": "candidates/R25-overlay-chain/build_r25_variants.py",
+        "previous_blob": "f802ff9fd29f11602f9b717848482869dffa939f",
+        "previous_bytes": 10028,
+        "original_blob": "27d11bd5bd1e47dcc3ae75bb93841d17a51c3592",
+        "original_bytes": 10029
+      },
+      {
+        "path": "candidates/R25-overlay-chain/build_r25_growth.py",
+        "previous_blob": "7b6a3b4f4fbfae9bee976ff45c8992cc2888079c",
+        "previous_bytes": 8749,
+        "original_blob": "d35c237982bea207d5019da33b2e2c1720a0e53a",
+        "original_bytes": 8750
+      },
+      {
+        "path": "candidates/R25-overlay-chain/test_r25_growth.js",
+        "previous_blob": "79f72f4e35b1c4f144b4a47939117803eb6129b2",
+        "previous_bytes": 1467,
+        "original_blob": "82c27e09894a742044f0d7c883074fca599389c9",
+        "original_bytes": 1468
+      },
+      {
+        "path": "candidates/R25-overlay-chain/build_r25_acquisition.py",
+        "previous_blob": "7beedea568ce84340ad88c21d8b32feea6c9a65c",
+        "previous_bytes": 10106,
+        "original_blob": "cf76355b15c02b5ecf3ce2a25ebbfd4c403f5386",
+        "original_bytes": 10107
+      },
+      {
+        "path": "candidates/R25-overlay-chain/test_r25_acquisition.js",
+        "previous_blob": "8a6a7de3fb9c7b513b37cceb4e3bda2404128239",
+        "previous_bytes": 2005,
+        "original_blob": "0d75871c95f6664bb525197ee18774be3350b4f6",
+        "original_bytes": 2006
+      },
+      {
+        "path": "candidates/R25-overlay-chain/r25-v3-functions.js",
+        "previous_blob": "a1a08af57f1b1027e6aa265d3bacb3edcd470deb",
+        "previous_bytes": 2726,
+        "original_blob": "d6f02db0ef317a259cbe9b9f45e44965055916b3",
+        "original_bytes": 2727
+      }
+    ],
+    "remaining_seven": "Recorded source size and prior target blob match; raw reaccess not repeated.",
+    "browser_verified": false
   }
 }
