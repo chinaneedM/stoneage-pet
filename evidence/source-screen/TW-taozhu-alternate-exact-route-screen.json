@@ -1,0 +1,76 @@
+{
+  "schema": "stoneage.pet.taozhu.alternate_exact_route_screen.r1",
+  "date": "2026-11-29",
+  "parent_receipt": {
+    "path": "evidence/source-screen/TW-taozhu-alternate-distribution-index.json",
+    "blob": "dfc5fbfbf7947b1029aa0888d4a04eed281b7f6d"
+  },
+  "actual_run": {
+    "head": "a68d1113449e62631c5aa19dbdd25e81566db34f",
+    "run": 46272841897,
+    "job": 141377390626,
+    "conclusion": "success"
+  },
+  "rows": [
+    {
+      "id": "alternate-exact-0",
+      "historical_url": "http://61.66.116.168/Sa_Free_installation.exe",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F61.66.116.168%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    },
+    {
+      "id": "alternate-exact-1",
+      "historical_url": "http://61.66.116.168/Sa_Setup_20120113.exe",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F61.66.116.168%2FSa_Setup_20120113.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    },
+    {
+      "id": "alternate-exact-2",
+      "historical_url": "http://stoneage2.com.tw/data/files/Sa_Free_installation.exe",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fstoneage2.com.tw%2Fdata%2Ffiles%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    }
+  ],
+  "summary": {
+    "routes": 3,
+    "parsed": 3,
+    "cdx_rows": 0,
+    "original_binary_bytes": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Exact archive queries empty, not proof of universal absence. Prior directory timeouts remain unresolved. No original executable fetched or executed."
+  ],
+  "next": "Stop repeated Taozhu download index work; return to distinct original PC carrier routes or newly available original source. Reopen only on new evidence.",
+  "original_assets_published": false
+}

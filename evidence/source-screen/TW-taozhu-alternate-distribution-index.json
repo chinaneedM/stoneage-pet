@@ -1,0 +1,270 @@
+{
+  "schema": "stoneage.pet.taozhu.alternate_distribution_index.r1",
+  "date": "2026-11-29",
+  "pet_base": "455c5a91a757926a80775d2c818d16beaa334926",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "actual_run": {
+    "head": "8b5b33b5be524e67f1d55728bb7dd99259354737",
+    "run": 46272738275,
+    "job": 141377054926,
+    "conclusion": "success"
+  },
+  "rows": [
+    {
+      "id": "alternate-download-main",
+      "target": "http://www.stoneage2.com.tw/download.php?c=2",
+      "match_type": "exact",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2Fdownload.php%3Fc%3D2&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200",
+      "response": {
+        "http": 200,
+        "bytes_read": 709,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "b255ae48a9984a65746522c988c20985f8007455456fe9cabe012ee0b2585a89"
+      },
+      "rows": [
+        {
+          "timestamp": "20121101051222",
+          "original": "http://www.stoneage2.com.tw:80/download.php?c=2",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "7OOI7C3GLZCTRIR57XYALGGBPGYDNBQR",
+          "length": "2075"
+        },
+        {
+          "timestamp": "20130812071856",
+          "original": "http://stoneage2.com.tw/download.php?c=2",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "7ONCHWOM4Y326LHK2B4A2P4VJSVBUB7B",
+          "length": "2251"
+        },
+        {
+          "timestamp": "20130924135220",
+          "original": "http://www.stoneage2.com.tw/download.php?c=2",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "KHY5FGRKS3TCMFZLDL2S27SOPYF72OP2",
+          "length": "2207"
+        },
+        {
+          "timestamp": "20150215234333",
+          "original": "http://www.stoneage2.com.tw:80/download.php?c=2",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "7MOVMYVM6AFRDINCJNIWKY6I4MEYGVMN",
+          "length": "2126"
+        },
+        {
+          "timestamp": "20160305083811",
+          "original": "http://www.stoneage2.com.tw:80/download.php?c=2",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "OI26QEGACTGVQBK5DBIW55OE7HX7K4YK",
+          "length": "2116"
+        }
+      ],
+      "page_replays": [
+        {
+          "cdx": {
+            "timestamp": "20121101051222",
+            "original": "http://www.stoneage2.com.tw:80/download.php?c=2",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "7OOI7C3GLZCTRIR57XYALGGBPGYDNBQR",
+            "length": "2075"
+          },
+          "url": "https://web.archive.org/web/20121101051222id_/http://www.stoneage2.com.tw:80/download.php?c=2",
+          "response": {
+            "http": 200,
+            "bytes_read": 8733,
+            "truncated": false,
+            "content_type": "text/html; charset=UTF-8",
+            "sha256": "4de16210ae48b2096494a46b71a07bdd3d41e64abddea84b75ce4a450ce6c03b"
+          },
+          "digest_matches": true,
+          "links": [
+            "http://61.66.116.168/Sa_Free_installation.exe",
+            "http://61.66.116.168/Sa_Setup_20120113.exe"
+          ],
+          "recomputed_digest": "7OOI7C3GLZCTRIR57XYALGGBPGYDNBQR"
+        },
+        {
+          "cdx": {
+            "timestamp": "20130812071856",
+            "original": "http://stoneage2.com.tw/download.php?c=2",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "7ONCHWOM4Y326LHK2B4A2P4VJSVBUB7B",
+            "length": "2251"
+          },
+          "url": "https://web.archive.org/web/20130812071856id_/http://stoneage2.com.tw/download.php?c=2",
+          "response": {
+            "http": 200,
+            "bytes_read": 7110,
+            "truncated": false,
+            "content_type": "text/html; charset=UTF-8",
+            "sha256": "48e5266a32733f2c84b8e706546803b877d9750bdce7cc49d6644ec5729a86c6"
+          },
+          "digest_matches": true,
+          "links": [
+            "http://stoneage.com.tw/Sa_Free_installation.exe",
+            "http://stoneage2.com.tw/data/files/Sa_Free_installation.exe"
+          ],
+          "recomputed_digest": "7ONCHWOM4Y326LHK2B4A2P4VJSVBUB7B"
+        },
+        {
+          "cdx": {
+            "timestamp": "20130924135220",
+            "original": "http://www.stoneage2.com.tw/download.php?c=2",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "KHY5FGRKS3TCMFZLDL2S27SOPYF72OP2",
+            "length": "2207"
+          },
+          "url": "https://web.archive.org/web/20130924135220id_/http://www.stoneage2.com.tw/download.php?c=2",
+          "response": {
+            "http": 200,
+            "bytes_read": 7110,
+            "truncated": false,
+            "content_type": "text/html; charset=UTF-8",
+            "sha256": "7593aecd7c978da36b5691c0324e333a90407553b9c94fbcf9de9040a09c36ce"
+          },
+          "digest_matches": true,
+          "links": [
+            "http://stoneage.com.tw/Sa_Free_installation.exe",
+            "http://www.stoneage2.com.tw/data/files/Sa_Free_installation.exe"
+          ],
+          "recomputed_digest": "KHY5FGRKS3TCMFZLDL2S27SOPYF72OP2"
+        },
+        {
+          "cdx": {
+            "timestamp": "20150215234333",
+            "original": "http://www.stoneage2.com.tw:80/download.php?c=2",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "7MOVMYVM6AFRDINCJNIWKY6I4MEYGVMN",
+            "length": "2126"
+          },
+          "url": "https://web.archive.org/web/20150215234333id_/http://www.stoneage2.com.tw:80/download.php?c=2",
+          "response": {
+            "http": 200,
+            "bytes_read": 7849,
+            "truncated": false,
+            "content_type": "text/html; charset=UTF-8",
+            "sha256": "f80f1b14f93c34fc9a779c1e89342cf7455c7fd2f619817e036852a9030ed8b8"
+          },
+          "digest_matches": true,
+          "links": [
+            "http://118.163.219.95/Sa_Free_installation.exe",
+            "http://www.stoneage2.com.tw:80/data/files/Sa_Free_installation.exe"
+          ],
+          "recomputed_digest": "7MOVMYVM6AFRDINCJNIWKY6I4MEYGVMN"
+        }
+      ],
+      "status": "PARSED"
+    },
+    {
+      "id": "alternate-download-patch",
+      "target": "http://www.stoneage2.com.tw/download.php?c=1",
+      "match_type": "exact",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2Fdownload.php%3Fc%3D1&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "page_replays": [],
+      "status": "PARSED"
+    },
+    {
+      "id": "alternate-file-directory",
+      "target": "http://www.stoneage2.com.tw/data/files/",
+      "match_type": "prefix",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2Fdata%2Ffiles%2F&matchType=prefix&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200&filter=original%3A.%2A%28%3Fi%3A%5B.%5D%28exe%7Czip%7Crar%7C7z%7Cmsi%7Cdat%7Ctxt%7Cini%7Clst%7Cxml%7Cbin%29%29%28%3F%3A%5B%3F%5D.%2A%29%3F%24",
+      "response": {
+        "http": null,
+        "error": "TimeoutError",
+        "detail": "The read operation timed out"
+      },
+      "rows": [],
+      "page_replays": [],
+      "status": "UNAVAILABLE_OR_BOUNDED"
+    },
+    {
+      "id": "original-file-directory",
+      "target": "http://www.stoneage.tw/data/files/",
+      "match_type": "prefix",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage.tw%2Fdata%2Ffiles%2F&matchType=prefix&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200&filter=original%3A.%2A%28%3Fi%3A%5B.%5D%28exe%7Czip%7Crar%7C7z%7Cmsi%7Cdat%7Ctxt%7Cini%7Clst%7Cxml%7Cbin%29%29%28%3F%3A%5B%3F%5D.%2A%29%3F%24",
+      "response": {
+        "http": null,
+        "error": "TimeoutError",
+        "detail": "The read operation timed out"
+      },
+      "rows": [],
+      "page_replays": [],
+      "status": "UNAVAILABLE_OR_BOUNDED"
+    },
+    {
+      "id": "operator-mirror-directory",
+      "target": "http://118.163.219.95/",
+      "match_type": "prefix",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F118.163.219.95%2F&matchType=prefix&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200&filter=original%3A.%2A%28%3Fi%3A%5B.%5D%28exe%7Czip%7Crar%7C7z%7Cmsi%7Cdat%7Ctxt%7Cini%7Clst%7Cxml%7Cbin%29%29%28%3F%3A%5B%3F%5D.%2A%29%3F%24",
+      "response": {
+        "http": null,
+        "error": "TimeoutError",
+        "detail": "The read operation timed out"
+      },
+      "rows": [],
+      "page_replays": [],
+      "status": "UNAVAILABLE_OR_BOUNDED"
+    },
+    {
+      "id": "operator-update-directory",
+      "target": "http://122.147.86.8/",
+      "match_type": "prefix",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F122.147.86.8%2F&matchType=prefix&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200&filter=original%3A.%2A%28%3Fi%3A%5B.%5D%28exe%7Czip%7Crar%7C7z%7Cmsi%7Cdat%7Ctxt%7Cini%7Clst%7Cxml%7Cbin%29%29%28%3F%3A%5B%3F%5D.%2A%29%3F%24",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "page_replays": [],
+      "status": "PARSED"
+    }
+  ],
+  "summary": {
+    "queries": 6,
+    "parsed": 3,
+    "metadata_rows": 5,
+    "replays": 4,
+    "digest_matches": 4,
+    "original_binary_bytes": 0,
+    "official_closures": 0
+  },
+  "prior_duplicate_snapshot": {
+    "timestamp": "20160305083811",
+    "digest": "OI26QEGACTGVQBK5DBIW55OE7HX7K4YK",
+    "previous_timestamp": "20160402171413",
+    "status": "SKIPPED_REPLAY_CAP_AND_KNOWN_DIGEST"
+  },
+  "new_exact_routes": [
+    "http://61.66.116.168/Sa_Free_installation.exe",
+    "http://61.66.116.168/Sa_Setup_20120113.exe",
+    "http://stoneage2.com.tw/data/files/Sa_Free_installation.exe"
+  ],
+  "limits": [
+    "Four new distinct HTML payloads agree with CDX digest. Fifth listed snapshot shares prior digest, not replayed.",
+    "Three prefix queries timed out; not zero results or universal absence. The remaining prefix query returned an empty array.",
+    "New direct paths are official page links, not payload custody. www and bare host collapsed for query dedup only, not proof of byte equivalence.",
+    "No original binaries, private-server data, or paid material acquired."
+  ],
+  "next": "Query only three new exact file paths; then freeze this bounded alternate-domain scope and switch to distinct carrier sources.",
+  "original_assets_published": false
+}
