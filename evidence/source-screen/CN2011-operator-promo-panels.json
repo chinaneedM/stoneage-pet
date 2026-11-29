@@ -1,0 +1,708 @@
+{
+  "schema": "stoneage.pet.cn2011.operator_promo_panels.r1",
+  "date": "2026-11-29",
+  "pet_base": "2023078f71bf0c47c375bc70f101a74367b14f98",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional_model": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+  },
+  "sources": [
+    {
+      "id": "DEC21",
+      "date": "2011-12-21",
+      "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+      "lines": [
+        41,
+        54
+      ],
+      "access": "DIRECT_TEXT_AND_PARTIAL_LINKED_IMAGES",
+      "version": "CN85",
+      "balance_change": "Announces same-day early-pet stat improvements; no actual coefficients or proof of post-patch image state.",
+      "unavailable_image": {
+        "url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161343.jpg",
+        "attempts": 2,
+        "status": "TIMEOUT"
+      }
+    },
+    {
+      "id": "SEP30",
+      "date": "2011-09-30",
+      "url": "https://games.sina.com.cn/o/n/2011-09-30/1544535264.shtml",
+      "lines": [
+        45,
+        59
+      ],
+      "access": "DIRECT_TEXT_AND_LINKED_IMAGES",
+      "version": "CN85"
+    },
+    {
+      "id": "NOV24",
+      "date": "2011-11-24",
+      "url": "https://games.sina.com.cn/o/n/2011-11-24/1415553688.shtml",
+      "lines": [
+        41,
+        61
+      ],
+      "access": "DIRECT_TEXT_AND_LINKED_IMAGES",
+      "version": "CN25 reward context; CN85 separate"
+    }
+  ],
+  "rows": [
+    {
+      "source_id": "DEC21",
+      "name": "奥卡洛斯",
+      "candidate_name": "奧卡洛斯",
+      "caption": "奥卡洛斯",
+      "version_lane": "CN85",
+      "line": 45,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 52,
+        "attack": 10,
+        "defense": 9,
+        "agility": 5
+      },
+      "image": {
+        "url": "https://i1.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161333.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "地、水；正文偏地",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": "一击必杀",
+      "reported_location": "阿斯玛鲁矿坑",
+      "reported_acquisition": null,
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 100,
+          "row_sha256": "a0898adbad7e06b47f7951de3d2cd3e023c37f25838f8d9807c341a4312db0c0",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        },
+        {
+          "template_id": 301,
+          "row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "DEC21",
+      "name": "加格",
+      "candidate_name": "加格",
+      "caption": "邦奇诺",
+      "version_lane": "CN85",
+      "line": 52,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 58,
+        "attack": 9,
+        "defense": 6,
+        "agility": 5
+      },
+      "image": {
+        "url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161352.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "纯水",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": "背水之战其之一",
+      "reported_location": "南岛海底隧道",
+      "reported_acquisition": null,
+      "caption_name_conflict": true,
+      "candidate_comparisons": [
+        {
+          "template_id": 223,
+          "row_sha256": "b292f36aba1f7f3ccb993c4c0be6a6dd8af50853b1847d92e9f146a6c6d4f1a8",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100341,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              39,
+              52
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "panel_inside_all_marginals": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "SEP30",
+      "name": "梅尔顿",
+      "candidate_name": "梅爾頓",
+      "caption": "梅尔顿",
+      "version_lane": "CN85",
+      "line": 50,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 54,
+        "attack": 10,
+        "defense": 8,
+        "agility": 6
+      },
+      "image": {
+        "url": "https://i0.sinaimg.cn/gm/2011/0930/U4512P115DT20110930154346.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "纯地",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": null,
+      "reported_location": null,
+      "reported_acquisition": null,
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 767,
+          "row_sha256": "e46a283bc6ca4a876d71519ceb82fd70e399fcd8dbb9fc8dfd89f95c0c1b8253",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100862,
+          "elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              50,
+              65
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "SEP30",
+      "name": "格尔顿",
+      "candidate_name": "格爾頓",
+      "caption": "格尔顿",
+      "version_lane": "CN85",
+      "line": 54,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 56,
+        "attack": 9,
+        "defense": 9,
+        "agility": 5
+      },
+      "image": {
+        "url": "https://i2.sinaimg.cn/gm/2011/0930/U4512P115DT20110930154357.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "纯地",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": null,
+      "reported_location": null,
+      "reported_acquisition": null,
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 141,
+          "row_sha256": "0745807f664cca6283a8291da80685ea6aedb71b0bbd0cd6f0a1f6d4b443f6fb",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100307,
+          "elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              50,
+              66
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "SEP30",
+      "name": "戈登尔顿",
+      "candidate_name": "戈登爾頓",
+      "caption": "戈登尔顿",
+      "version_lane": "CN85",
+      "line": 59,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 61,
+        "attack": 13,
+        "defense": 9,
+        "agility": 8
+      },
+      "image": {
+        "url": "https://i3.sinaimg.cn/gm/2011/0930/U4512P115DT20110930154408.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "火、风",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": "破除防御2",
+      "reported_location": null,
+      "reported_acquisition": "金秋十月8.5新手卡",
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 768,
+          "row_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100863,
+          "elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "conditional_initial_marginals": [
+            [
+              55,
+              71
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "panel_inside_all_marginals": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "NOV24",
+      "name": "乌拉拉",
+      "candidate_name": "烏拉拉",
+      "caption": "乌拉拉",
+      "version_lane": "CN25",
+      "line": 56,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 30,
+        "attack": 5,
+        "defense": 4,
+        "agility": 5
+      },
+      "image": {
+        "url": "https://i0.sinaimg.cn/gm/2011/1124/U7232P115DT20111124141412.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "地、风",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": null,
+      "reported_location": null,
+      "reported_acquisition": "2.5万圣节新手卡",
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 738,
+          "row_sha256": "9f7f2eae5e2f58c236299258fd153d532f233b26f2fccbe5bfa2eba52bfa35df",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100833,
+          "elements": [
+            90,
+            0,
+            0,
+            10
+          ],
+          "conditional_initial_marginals": [
+            [
+              27,
+              37
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "source_id": "NOV24",
+      "name": "巴朵兰恩",
+      "candidate_name": "巴朵蘭恩",
+      "caption": "威武红暴",
+      "version_lane": "CN25",
+      "line": 61,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 54,
+        "attack": 12,
+        "defense": 8,
+        "agility": 6
+      },
+      "image": {
+        "url": "https://i0.sinaimg.cn/gm/2011/1124/U7232P115DT20111124141357.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "element_context": "水、火",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": null,
+      "reported_location": null,
+      "reported_acquisition": "2011-11-25至2011-12-14充值转点奖励",
+      "caption_name_conflict": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 106,
+          "row_sha256": "dd9fea1fe302f2c197ce01ae5d4d3a4fc12f28ffe4057c0077c5f9b42cdcef9f",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100373,
+          "elements": [
+            0,
+            20,
+            80,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              45,
+              61
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        },
+        {
+          "template_id": 303,
+          "row_sha256": "4b8a7573a855330f7dcb50556f74e28c1a836da9b822b694f26b4210352e2b97",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100373,
+          "elements": [
+            0,
+            20,
+            80,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              45,
+              61
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        },
+        {
+          "template_id": 724,
+          "row_sha256": "f5239f237c9cf3429f9cca9d2e25b8473306028ed8bd95ab49f841426c08040d",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "graphic": 100373,
+          "elements": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "conditional_initial_marginals": [
+            [
+              62,
+              84
+            ],
+            [
+              15,
+              20
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "panel_inside_all_marginals": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "official_release_verified": false
+    }
+  ],
+  "additional_text_context": [
+    {
+      "source_id": "DEC21",
+      "name": "邦奇诺",
+      "reported_acquisition": "五兄弟山寨地下、五兄弟之谜奖励",
+      "reported_elements": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "panel": null,
+      "reason": "Captioned image actually displays 加格; no 邦奇诺 panel claimed."
+    },
+    {
+      "source_id": "NOV24",
+      "name": "格尔希洛",
+      "reported_acquisition": "CN85万圣节新手卡",
+      "panel": null
+    },
+    {
+      "source_id": "NOV24",
+      "name": "史卡鲁",
+      "reported_acquisition": "CN25充值转点奖励",
+      "reported_balance_change": true,
+      "panel": null
+    }
+  ],
+  "dedup": {
+    "checked_article_fragments": [
+      "1614564323",
+      "1544535264",
+      "1415553688"
+    ],
+    "checked_image_fragments": [
+      "20111221161333",
+      "20111221161352",
+      "20110930154346",
+      "20110930154357",
+      "20110930154408",
+      "20111124141412",
+      "20111124141357"
+    ],
+    "indexed_matches": 0,
+    "scope": "bounded indexed repository search, not exhaustive; known circus article excluded"
+  },
+  "summary": {
+    "direct_period_sources": 3,
+    "promo_panels": 7,
+    "cn85_panels": 5,
+    "cn25_panels": 2,
+    "candidate_references": 10,
+    "marginal_compatible_candidates": 7,
+    "official_closures": 0
+  },
+  "limits": [
+    "Screenshot level one does not prove unreborn status or birth extremum.",
+    "No exact image bars converted to element percentages; text context and model separate.",
+    "Source images rendered not retained as byte-authenticated originals. No image copyright payload uploaded.",
+    "Version lane is article context, not original runtime identity. December balance-change announcement not proof that sample reflects changed values."
+  ],
+  "original_assets_published": false,
+  "next": "Continue distinct high-version operator image/text deltas; seek original deployment fields and post-patch actual panels. Do not retry timed-out image without new access conditions."
+}
