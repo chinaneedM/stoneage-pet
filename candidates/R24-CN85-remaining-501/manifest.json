@@ -92,5 +92,37 @@
     "content_equality": "PASS",
     "target_blob_sha_recorded": true,
     "private_payloads": 0
+  },
+  "plan_replay": {
+    "scope": "Exact R24 plan-only import closure and existing synthetic transport/pixel selftests, not source acquisition or image extraction",
+    "archive_commit": "cf0979818ea34605531f243a0f37233e8e91ec3c",
+    "archive_tree": "699aa68a05e3184da5ab89a5cf531241e9775b56",
+    "entry_path": "tools/stoneage_pet_atlas_r24_cn85_remaining.py",
+    "data": [
+      {
+        "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+        "git_blob_sha": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+        "git_blob_sha": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+      },
+      {
+        "path": "research/pets/PET-CN50-CN85-SPR-INHERITANCE-R1.json",
+        "git_blob_sha": "26763873998c93075342028752c40074fe472934"
+      },
+      {
+        "path": "research/pets/PET-WHOLE-REVIEW-RESIDUAL-VISUAL-R1.json",
+        "git_blob_sha": "320dbf690fc184434659debe7c60408a62135454"
+      }
+    ],
+    "expected": {
+      "groups": 501,
+      "batches": 10,
+      "old_disjoint": 1003,
+      "selection_sha256": "f0b69eb6a5d3d9078cb7672bd744ba098fa0a2ab4ca2819017a13cdaf0c936dd",
+      "key_pairs_sha256": "e90411d58c8e231037d3e47f720908ba6d6e5a7b4a1cf22f8c90a9dd1c26b8c4"
+    },
+    "mode": "Read exact archive Git paths, follow tools imports recursively, stage verified code and four data files temporarily, invoke only --plan-only; no duplicated permanent archive or private assets."
   }
 }
