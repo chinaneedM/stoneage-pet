@@ -1,0 +1,255 @@
+{
+  "schema": "stoneage.pet.cn2012.uranos_christmas_panel.r1",
+  "date": "2026-11-29",
+  "pet_base": "b1e64cf20ea98a1b387e9227462053bcb90adbe2",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Mainland classic PC dated operator-associated media. Two new reports within bounded checked receipts; no new original game binaries.",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "cn85": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw85": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+    "prior2013": "14d828ec7afb53633a65dbea19c19e9366594d59"
+  },
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-12-21/1212679099.shtml",
+      "date": "2012-12-21",
+      "access": "DIRECT_READ",
+      "image": "https://i0.sinaimg.cn/gm/2012/1221/U4511P115DT20121221121213.jpg",
+      "image_access": "DIRECT_WEB_RENDER",
+      "raw_response_sha256": null,
+      "interpretation": "Article on general ability distribution; image contains exact named level-one pet. Article does not establish pet stat redistribution or new growth formula."
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-12-19/1226678420.shtml",
+      "date": "2012-12-19",
+      "access": "DIRECT_READ",
+      "images": [
+        {
+          "url": "https://i0.sinaimg.cn/gm/2012/1219/U4511P115DT20121219122528.jpg",
+          "kind": "PROMOTIONAL_BANNER"
+        },
+        {
+          "url": "https://i2.sinaimg.cn/gm/2012/1219/U4511P115DT20121219122526.jpg",
+          "kind": "TASK_CONTEXT_NO_EXACT_PET_NAME_PANEL"
+        }
+      ],
+      "interpretation": "Christmas horse quest promotion, exact reward script unverified; separately mentions future 2.5 reindeer."
+    }
+  ],
+  "rows": [
+    {
+      "name": "乌兰诺斯",
+      "panel": {
+        "level": 1,
+        "exp": 0,
+        "next": 2,
+        "current_hp": 91,
+        "max_hp": 91,
+        "attack": 18,
+        "defense": 14,
+        "agility": 16,
+        "loyalty": 100,
+        "nonzero_element_bars": [
+          "earth",
+          "water"
+        ],
+        "qualitative_dominance": "water",
+        "element_ratio": null,
+        "scope": "MANUAL_TRANSCRIPTION_SINGLE_WEB_RENDERED_SPECIMEN"
+      },
+      "acquisition": {
+        "event": "圣诞活动",
+        "start": "2012-12-19 10:00",
+        "end": "2012-12-26 10:00",
+        "time_zone_unverified": true,
+        "minimum_rebirth": 1,
+        "minimum_level": 80,
+        "adult_rite_required": true,
+        "entry_item": "不可思议的贝壳",
+        "entry_npc": "渔村圣诞麋鹿",
+        "once_per_character": true,
+        "dropped_quest_item_blocks_continuation": true,
+        "locations": [
+          "流冰回廊",
+          "无息之境"
+        ],
+        "exact_passphrase_and_reward_config": null,
+        "version": "2.5 and 8.5 differences expressly stated; exact distribution of horse reward across builds unverified",
+        "actual_grant_verified": false
+      },
+      "exact_name_misses": {
+        "claimed_master": 0,
+        "cn": [
+          {
+            "program": "sa_85_free.exe",
+            "count": 0
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "count": 0
+          }
+        ],
+        "tw": [
+          {
+            "program": "sa.exe",
+            "count": 0
+          },
+          {
+            "program": "sb.exe",
+            "count": 0
+          },
+          {
+            "program": "sc.exe",
+            "count": 0
+          },
+          {
+            "program": "sd.exe",
+            "count": 0
+          }
+        ]
+      },
+      "native_pet_id": null,
+      "official_birth_range": null,
+      "official_growth": null,
+      "official_skill_ids": null,
+      "official_closure": false
+    },
+    {
+      "name": "伦迪",
+      "source_claim": "2012-12-19 text previews reindeer in 2.5; not observed award",
+      "master_candidate": {
+        "template_id": 160,
+        "row_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+        "graphic": 101761,
+        "qualification": "UNAUTHENTICATED_CLAIMED_TW75_NAME_CANDIDATE"
+      },
+      "cn_carriers": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "records": [
+            {
+              "ordinal": 457,
+              "slot": 400,
+              "face": 28525,
+              "row_sha256": "f5c6b0c553c28b460c0b3ff6907600c42df7dcf2c016046aa6eaf699d6dd96fa"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "records": [
+            {
+              "ordinal": 457,
+              "slot": 400,
+              "face": 28525,
+              "row_sha256": "f5c6b0c553c28b460c0b3ff6907600c42df7dcf2c016046aa6eaf699d6dd96fa"
+            }
+          ]
+        }
+      ],
+      "tw_carriers": [
+        {
+          "program": "sa.exe",
+          "records": [
+            {
+              "slot": 457,
+              "first_i32": 400,
+              "portrait_alias": 28525,
+              "row_sha256": "038e0db2ab98c3fb9e47631c27b6fb21bce4a4c509d7b99ca076018263ff3ac7"
+            }
+          ]
+        },
+        {
+          "program": "sb.exe",
+          "records": [
+            {
+              "slot": 457,
+              "first_i32": 400,
+              "portrait_alias": 28525,
+              "row_sha256": "038e0db2ab98c3fb9e47631c27b6fb21bce4a4c509d7b99ca076018263ff3ac7"
+            }
+          ]
+        },
+        {
+          "program": "sc.exe",
+          "records": [
+            {
+              "slot": 457,
+              "first_i32": 400,
+              "portrait_alias": 28525,
+              "row_sha256": "038e0db2ab98c3fb9e47631c27b6fb21bce4a4c509d7b99ca076018263ff3ac7"
+            }
+          ]
+        },
+        {
+          "program": "sd.exe",
+          "records": [
+            {
+              "slot": 457,
+              "first_i32": 400,
+              "portrait_alias": 28525,
+              "row_sha256": "038e0db2ab98c3fb9e47631c27b6fb21bce4a4c509d7b99ca076018263ff3ac7"
+            }
+          ]
+        }
+      ],
+      "identity_join": "EXACT_RECORDED_SIMPLIFIED_TRADITIONAL_LABEL_ONLY",
+      "actual_2012_grant_verified": false,
+      "official_closure": false
+    }
+  ],
+  "dedup": {
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "1704776f7725daae9d3db076048ff9d69faee6c8",
+      "6c65b2daf1d92db882ce6a5d99b99abb63368b25",
+      "f69ee743f12ae1d8ee5c67d744c96801572b1618",
+      "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+      "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    ],
+    "checked_paths": [
+      "docs/HISTORICAL-TIMELINE.md"
+    ],
+    "new_url_tokens": [
+      "1212679099",
+      "1226678420",
+      "20121221121213"
+    ],
+    "scope": "Absent in checked scope, not exhaustive."
+  },
+  "prior2013_image_reaccess": {
+    "receipt": "14d828ec7afb53633a65dbea19c19e9366594d59",
+    "verified_rendered_names": [
+      "幻·佩露夏",
+      "布鲁迪斑",
+      "狻猊"
+    ],
+    "dialog_rendered": true,
+    "taurus_direct_url_failed": true,
+    "skill_image_failed": true,
+    "duplicate_panel_count": 0
+  },
+  "byte_access_blocker": {
+    "attempt": "Direct HTTP request to previously recorded Sina image host from execution container",
+    "outcome": "DNS_NAME_RESOLUTION_FAILURE",
+    "raw_bytes_acquired": 0,
+    "raw_hashes_claimed": 0,
+    "stop": "No repeated identical network retries; alternate qualified byte-access channel required."
+  },
+  "summary": {
+    "new_direct_reports": 2,
+    "new_level1_panels": 1,
+    "new_named_acquisition_contexts": 2,
+    "new_original_bytes": 0,
+    "official_closures": 0
+  },
+  "next": "Reopen on new exact master/client carrier, raw image access or independent measurements. Do not repeat these URLs without a new purpose.",
+  "original_assets_published": false
+}
