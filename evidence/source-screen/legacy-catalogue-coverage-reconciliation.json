@@ -1,0 +1,979 @@
+{
+  "schema": "stoneage.pet.legacy_catalogue_coverage_reconciliation.r1",
+  "date": "2026-11-29",
+  "pet_base": "70386ac950637828780f05e439828b9c2db86e10",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/chongwu/petshow.htm",
+    "access": "DIRECT_WEB_TEXT_READ",
+    "grade": "UNDATED_LEGACY_PORTAL_INDEX_ONLY",
+    "numbered_positions": 370,
+    "blank_positions": [
+      365,
+      366,
+      367,
+      369
+    ]
+  },
+  "master": {
+    "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+    "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "scope": "CLAIMED_TW75_SAVED_MASTER_NOT_AUTHENTICATED_OFFICIAL_DEPLOYMENT"
+  },
+  "accepted_receipts": [
+    {
+      "path": "evidence/source-screen/legacy-antelope-catalogue-joint-birth.json",
+      "blob": "c03c6f611147527c796a5a9546129953d72ebbfb",
+      "positions": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ],
+      "rows": 8
+    },
+    {
+      "path": "evidence/source-screen/legacy-belo-turtle-terokun-joint-birth.json",
+      "blob": "94c7672dab6203e89247c08612c381c2bf7fd683",
+      "positions": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-book-kakeru-tiger-joint-birth.json",
+      "blob": "9394d1a37e923530965893c3873907b04e6eecc1",
+      "positions": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-catalogue-29-32-field-screen.json",
+      "blob": "6def852774f299519c130c5b7b1a881226fc71e8",
+      "positions": [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        247,
+        248,
+        249,
+        353
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-catalogue-33-37-field-screen.json",
+      "blob": "6cf92cb1286d10c55a283d3a4081ad465d48a1bf",
+      "positions": [
+        245,
+        246,
+        250,
+        251,
+        306,
+        302,
+        303,
+        304,
+        305,
+        298,
+        299,
+        300,
+        301,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259
+      ],
+      "rows": 21
+    },
+    {
+      "path": "evidence/source-screen/legacy-catalogue-38-42-field-screen.json",
+      "blob": "fe3f67d665759fd8ed6efe5cf71b4829acae8c2d",
+      "positions": [
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279
+      ],
+      "rows": 20
+    },
+    {
+      "path": "evidence/source-screen/legacy-catalogue-43-47-field-screen.json",
+      "blob": "90c0c75c807532bd8f67ff13d82941e466ece45d",
+      "positions": [
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "rows": 18
+    },
+    {
+      "path": "evidence/source-screen/legacy-catalogue-48-50-field-screen.json",
+      "blob": "d418e2c46df23bcd389156d74c2126e88ed837e0",
+      "positions": [
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        354,
+        355,
+        356,
+        357
+      ],
+      "rows": 48
+    },
+    {
+      "path": "evidence/source-screen/legacy-first-four-families-joint-birth.json",
+      "blob": "6f85a300c986ae2ddb77ac56371320d12d55381d",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "rows": 32
+    },
+    {
+      "path": "evidence/source-screen/legacy-fish-dragon-catalogue-joint-birth.json",
+      "blob": "fe535c802158a993fe6cd056fa1dce5e98553bd2",
+      "positions": [
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216
+      ],
+      "rows": 8
+    },
+    {
+      "path": "evidence/source-screen/legacy-flying-firebird-tyrannosaur-joint-birth.json",
+      "blob": "bb8914a97a74b1a6114f3321f7ed573bc19ce996",
+      "positions": [
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-hubaba-armadillo-human-dragon-joint-birth.json",
+      "blob": "ed6264ff42c3f4888388e52198c7ed49e1db1d32",
+      "positions": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-kekeru-kaibi-gerdon-joint-birth.json",
+      "blob": "9072ac9c8d0104cd602c7526a34a0a85e8d298f2",
+      "positions": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-locks-family-catalogue-joint-birth.json",
+      "blob": "5763173f41dd9c7216c548d86fcdc73240b42b84",
+      "positions": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+      ],
+      "rows": 8
+    },
+    {
+      "path": "evidence/source-screen/legacy-rhinoceros-shark-frog-joint-birth.json",
+      "blob": "f8f9b7da0bcddf399afb3b1e8a69d1b19f0a85fc",
+      "positions": [
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152
+      ],
+      "rows": 24
+    },
+    {
+      "path": "evidence/source-screen/legacy-sea-thunder-elephant-joint-birth.json",
+      "blob": "4d3871305a1b467de2a199f495b43acd21cbd589",
+      "positions": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176
+      ],
+      "rows": 24
+    }
+  ],
+  "summary": {
+    "receipt_count": 16,
+    "detail_positions": 355,
+    "duplicate_positions": [],
+    "index_nonblank_positions": 366,
+    "index_only_positions": 11,
+    "rows_with_exact_script_normalized_master_candidates": 9,
+    "distinct_index_numbers_not_species": true,
+    "official_closures": 0
+  },
+  "index_only_rows": [
+    {
+      "number": 351,
+      "index_name": "罗多克雷",
+      "source_lines": [
+        58,
+        58
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "template_id": 1095,
+          "master_name": "羅多克雷",
+          "graphic": 101576,
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              407
+            ],
+            [
+              "sb.exe",
+              407
+            ],
+            [
+              "sc.exe",
+              407
+            ],
+            [
+              "sd.exe",
+              407
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 352,
+      "index_name": "罗特克拉",
+      "source_lines": [
+        59,
+        59
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            433
+          ],
+          "template_id": 1096,
+          "master_name": "羅特克拉",
+          "graphic": 101577,
+          "row_sha256": "7aaba570c8d6911e769af1e6e22356684497d4691082b0fd2cdfc308ee998a66",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              408
+            ],
+            [
+              "sb.exe",
+              408
+            ],
+            [
+              "sc.exe",
+              408
+            ],
+            [
+              "sd.exe",
+              408
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 358,
+      "index_name": "菲奇亚",
+      "source_lines": [
+        65,
+        65
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            321
+          ],
+          "template_id": 933,
+          "master_name": "菲奇亞",
+          "graphic": 101616,
+          "row_sha256": "084c999c4b0024b3bf6153dcb825c115e91ac8cba466446fd290e76675473ff6",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              295
+            ],
+            [
+              "sa.exe",
+              414
+            ],
+            [
+              "sb.exe",
+              295
+            ],
+            [
+              "sb.exe",
+              414
+            ],
+            [
+              "sc.exe",
+              295
+            ],
+            [
+              "sc.exe",
+              414
+            ],
+            [
+              "sd.exe",
+              295
+            ],
+            [
+              "sd.exe",
+              414
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": 239
+    },
+    {
+      "number": 359,
+      "index_name": "巴罗多",
+      "source_lines": [
+        66,
+        66
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            31
+          ],
+          "template_id": 55,
+          "master_name": "巴羅多",
+          "graphic": 101617,
+          "row_sha256": "ff24ed2fa6b7e1a5c9bd2e53f9247921d281718389195b4cbff9c89cffc1e705",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              415
+            ],
+            [
+              "sb.exe",
+              415
+            ],
+            [
+              "sc.exe",
+              415
+            ],
+            [
+              "sd.exe",
+              415
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 360,
+      "index_name": "巴罗特",
+      "source_lines": [
+        67,
+        67
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            32
+          ],
+          "template_id": 56,
+          "master_name": "巴羅特",
+          "graphic": 101618,
+          "row_sha256": "ae2648e0b9a7ae6bbbb0e5f978d6792271278604e6fc4e8fa0ad18bea91021b1",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              416
+            ],
+            [
+              "sb.exe",
+              416
+            ],
+            [
+              "sc.exe",
+              416
+            ],
+            [
+              "sd.exe",
+              416
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 361,
+      "index_name": "克雷多",
+      "source_lines": [
+        68,
+        68
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            42
+          ],
+          "template_id": 80,
+          "master_name": "克雷多",
+          "graphic": 101619,
+          "row_sha256": "cdb9be845cc2c731a9568d50739830212b1a92bd94b5f86473f80388916461b6",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              417
+            ],
+            [
+              "sb.exe",
+              417
+            ],
+            [
+              "sc.exe",
+              417
+            ],
+            [
+              "sd.exe",
+              417
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 362,
+      "index_name": "培罗多",
+      "source_lines": [
+        69,
+        69
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            51
+          ],
+          "template_id": 89,
+          "master_name": "培羅多",
+          "graphic": 101620,
+          "row_sha256": "f1c1fb7cb7c561d3ab9082e2adf9fa697736acd58bb736eeb32d5c793d6781de",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              418
+            ],
+            [
+              "sb.exe",
+              418
+            ],
+            [
+              "sc.exe",
+              418
+            ],
+            [
+              "sd.exe",
+              418
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 363,
+      "index_name": "毕可斯",
+      "source_lines": [
+        70,
+        70
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            52
+          ],
+          "template_id": 90,
+          "master_name": "畢可斯",
+          "graphic": 101621,
+          "row_sha256": "33c4ec0fcd6f21a045e47662a14f36d1e20d4956e7aaf62449d334c55940af5f",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              419
+            ],
+            [
+              "sb.exe",
+              419
+            ],
+            [
+              "sc.exe",
+              419
+            ],
+            [
+              "sd.exe",
+              419
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 364,
+      "index_name": "毕卡斯",
+      "source_lines": [
+        71,
+        71
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [
+        {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            58
+          ],
+          "template_id": 96,
+          "master_name": "畢卡斯",
+          "graphic": 101622,
+          "row_sha256": "49f0364ec1aea763035496176f0fb2fcf900c214b7bcd046f088c414f822cc97",
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "tw85_exact_name_album_slots": [
+            [
+              "sa.exe",
+              420
+            ],
+            [
+              "sb.exe",
+              420
+            ],
+            [
+              "sc.exe",
+              420
+            ],
+            [
+              "sd.exe",
+              420
+            ]
+          ]
+        }
+      ],
+      "prior_index_position": null
+    },
+    {
+      "number": 368,
+      "index_name": "巴吉欧",
+      "source_lines": [
+        75,
+        75
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [],
+      "prior_index_position": null
+    },
+    {
+      "number": 370,
+      "index_name": "史内克",
+      "source_lines": [
+        77,
+        77
+      ],
+      "detail_status": "NOT_RECOVERED",
+      "birth": null,
+      "growth": null,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_templates": [],
+      "prior_index_position": null
+    }
+  ],
+  "source_screen": {
+    "previous_failed_detail_attempts": [
+      51,
+      52
+    ],
+    "current_index_direct_read": true,
+    "modern_fan_site_results_not_admitted_as_official": true,
+    "dated_period_leads": [
+      "https://games.sina.com.cn/z/sta/2003-11-21/71680.shtml",
+      "https://news.17173.com/z/stoneage/content/2003-12-25/n137_53826.html",
+      "https://games.sina.com.cn/z/sta/2004-09-03/170715.shtml",
+      "https://news.17173.com/content/2004-1-12/n733_650002.html"
+    ],
+    "lead_status": "SEARCH_RESULTS_ONLY_THIS_UNIT; compare historical receipts before separate new field extraction; not new independent proof"
+  },
+  "limits": [
+    "355 detail positions are source-screen coverage, not official pets or complete attributes.",
+    "Index-only positions do not inherit missing fields from matching template or modern guide.",
+    "358 and 239 share printed name; distinct index positions and same-name ambiguity retained.",
+    "368 and 370 no exact traditional-name candidate in pinned master; not proof of absence.",
+    "No repeat model enumeration, original asset retrieval or publication."
+  ],
+  "next": "Compare dated period-source leads with existing field receipts, prioritize actual missing original master/qualified regional source; reopen missing legacy detail only on new access path.",
+  "original_assets_published": false
+}
