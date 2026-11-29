@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 tools/pet_taozhu_archive_probe.py
+      - run: python3 tools/pet_taozhu_archive_probe.py --phase discovered
