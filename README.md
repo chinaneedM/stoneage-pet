@@ -40,3 +40,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [CN85 2011 residual name bridge](evidence/asset-comparison/CN85-2011-residual-name-bridge.json): nine previously unmatched TW85 names now linked to eighteen exact mainland compiled positions and nine existing unique portrait receipts; existing period field evidence linked by pointer, no new source or official closure. Remaining exact-name misses retained.
 
 - [CN85 Los-family field delta](evidence/source-screen/CN85-2011-los-family-field-delta.json): one new direct period report and one indexed report with direct decoding failure; two missing qualitative element contexts and four ranking reward contexts. Prior exact client-name misses retained, similar label not promoted, no official closure.
+
+- [CN2012 Qilin and Pixiu field delta](evidence/source-screen/CN2012-qilin-pixiu-field-delta.json): two newly checked direct reports, two qualitative element and advertised innate skill contexts, existing festival exchange location corroborated; exact client/master identity still absent, no new original bytes or official closure.

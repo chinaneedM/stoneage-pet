@@ -1,0 +1,173 @@
+{
+  "schema": "stoneage.pet.cn2012.qilin_pixiu_field_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "6bc126e170d5fa1fda5f8b0747b98c0e75b80229",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Mainland classic PC operator-associated period reports; separate advertised facts from verified runtime. No original bytes acquired.",
+  "pins": {
+    "period": "14350e55aa4ea3269c741088e51a21cfcad57e85",
+    "client": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+  },
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-02-02/1149578279.shtml",
+      "date": "2012-02-02",
+      "title": "霸气强宠降临《石器时代》麒麟耀世",
+      "access": "DIRECT_READ",
+      "bounded_new_url": true,
+      "claims": [
+        "麒麟无属性",
+        "collect bones through festival activities; exchange with 麒麟 NPC in 玛丽娜丝渔村",
+        "multiple festival activities stated to end February 8"
+      ],
+      "actual_deadline_verified": false
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-02-07/1118579865.shtml",
+      "date": "2012-02-07",
+      "title": "龙年爱拿《石器时代》神兽麒麟和貔貅",
+      "access": "DIRECT_READ",
+      "bounded_new_url": true,
+      "claims": [
+        "麒麟无属性，天赋技能恐吓",
+        "貔貅偏火，天赋技能光影",
+        "activity exchange; four named activities; activities stated to end before February 9"
+      ],
+      "actual_deadline_verified": false
+    },
+    {
+      "url": "https://news.17173.com/content/2012-01-16/20120116105353621.shtml",
+      "date": "2012-01-16",
+      "access": "DIRECT_READ_EXISTING_CONTEXT",
+      "bounded_new_url": false,
+      "claims": [
+        "both named NPCs in fishing village; daily sign-in fragments; training event tooth-bone materials; version-specific additional rewards"
+      ],
+      "prior_source_id": "CN2012JAN16"
+    }
+  ],
+  "dedup": {
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "354e2aeaea8806def8386f9c070f78e9d5414374",
+      "f69ee743f12ae1d8ee5c67d744c96801572b1618"
+    ],
+    "checked_paths": [
+      "docs/HISTORICAL-TIMELINE.md"
+    ],
+    "new_fragments": [
+      "1149578279",
+      "1118579865"
+    ],
+    "scope": "Bounded checked content only, no exhaustive uniqueness claim. Jan16 prior evidence not counted new."
+  },
+  "rows": [
+    {
+      "name": "麒麟",
+      "prior_pointer": [
+        "rows",
+        0
+      ],
+      "prior_source_id": "CN2012JAN16",
+      "prior_version_scope": "CN8.5_AND_2.5",
+      "element_description": "无属性",
+      "element_ratio": null,
+      "element_engine_behavior_verified": false,
+      "innate_skill_advertised": "恐吓",
+      "skill_id": null,
+      "skill_effect_verified": false,
+      "acquisition": {
+        "kind": "SPRING_FESTIVAL_EXCHANGE",
+        "location": "玛丽娜丝渔村",
+        "npc_label": "麒麟",
+        "source_for_location": "PRIOR_JAN16_EVENT_REPORT_RECHECKED",
+        "materials": "活动收集麒麟骨",
+        "exact_material_ids_and_quantities": null,
+        "actual_grant_verified": false
+      },
+      "client_exact_label_screen": [
+        {
+          "program": "sa_85_free.exe",
+          "exact_matches": []
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "exact_matches": []
+        }
+      ],
+      "claimed_master_exact_matches": 0,
+      "official_native_pet_id": null,
+      "official_growth": null,
+      "official_birth_range": null,
+      "original_sprite_id": null,
+      "official_closure": false
+    },
+    {
+      "name": "貔貅",
+      "prior_pointer": [
+        "rows",
+        1
+      ],
+      "prior_source_id": "CN2012JAN16",
+      "prior_version_scope": "CN8.5_AND_2.5",
+      "element_description": "偏火",
+      "element_ratio": null,
+      "element_engine_behavior_verified": false,
+      "innate_skill_advertised": "光影",
+      "skill_id": null,
+      "skill_effect_verified": false,
+      "acquisition": {
+        "kind": "SPRING_FESTIVAL_EXCHANGE",
+        "location": "玛丽娜丝渔村",
+        "npc_label": "貔貅",
+        "source_for_location": "PRIOR_JAN16_EVENT_REPORT_RECHECKED",
+        "materials": null,
+        "exact_material_ids_and_quantities": null,
+        "actual_grant_verified": false
+      },
+      "client_exact_label_screen": [
+        {
+          "program": "sa_85_free.exe",
+          "exact_matches": []
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "exact_matches": []
+        }
+      ],
+      "claimed_master_exact_matches": 0,
+      "official_native_pet_id": null,
+      "official_growth": null,
+      "official_birth_range": null,
+      "original_sprite_id": null,
+      "official_closure": false
+    }
+  ],
+  "deadline_boundary": {
+    "feb2": "2012-02-08",
+    "feb7": "before 2012-02-09",
+    "interpretation": "Potentially compatible phrasing, no distinct deadline conflict inferred; actual event schedule or exchange closing time not verified."
+  },
+  "summary": {
+    "direct_new_period_reports": 2,
+    "prior_report_rechecked": 1,
+    "qualitative_element_contexts": 2,
+    "advertised_innate_skill_contexts": 2,
+    "exact_native_identity_matches": 0,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "limits": [
+    "No numeric element vector inferred from no-attribute description.",
+    "Not proof of immunity or exact damage formula.",
+    "Separate fragments and tooth-bone material labels; no recipe quantities or IDs.",
+    "Dual-version general context does not prove same-deployment live issue.",
+    "No new original pixels, stats or growth data."
+  ],
+  "next": "Reopen only with authenticated source-qualified master/client, actual numeric panels, or exact issuance/skill evidence. Do not repeat same period URLs.",
+  "original_assets_published": false
+}
