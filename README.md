@@ -38,3 +38,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [CN85 whale period-client bridge](evidence/asset-comparison/CN85-2010-whale-period-client-bridge.json): five existing 2010 named promotional records joined to ten later CN dual-executable album positions and five unique face candidates; three lacked a TW85 name match. Reuses historical panels by pointer; no newly acquired source, native selector or official closure.
 
 - [CN85 2011 residual name bridge](evidence/asset-comparison/CN85-2011-residual-name-bridge.json): nine previously unmatched TW85 names now linked to eighteen exact mainland compiled positions and nine existing unique portrait receipts; existing period field evidence linked by pointer, no new source or official closure. Remaining exact-name misses retained.
+
+- [CN85 Los-family field delta](evidence/source-screen/CN85-2011-los-family-field-delta.json): one new direct period report and one indexed report with direct decoding failure; two missing qualitative element contexts and four ranking reward contexts. Prior exact client-name misses retained, similar label not promoted, no official closure.
