@@ -108,7 +108,13 @@ def build(read=read_local):
                 require(type(number) is int and 1 <= number <= 370, "invalid catalogue number")
                 skill = None
                 name = row.get("index_name") or row.get("name") or row.get("source_observation", {}).get("name") or row.get("source", {}).get("name")
-                require(isinstance(name, str) and bool(name), "missing catalogue name")
+                if name is None:
+                    # Two accepted rows deliberately reference an earlier sample;
+                    # do not invent a printed catalogue name from a master name.
+                    require(kind == "DETAIL" and number in (191,222) and len(candidates) == 1,
+                            "unexpected missing catalogue name")
+                else:
+                    require(isinstance(name, str) and bool(name), "invalid catalogue name")
                 if kind in ("DETAIL", "INDEX_ONLY"):
                     target = detail if kind == "DETAIL" else only
                     require(number not in detail and number not in only, "duplicate catalogue position")
