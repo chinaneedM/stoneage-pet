@@ -10,3 +10,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [R124 period role screen](evidence/source-screen/R124-2005-card-encounter-role.json): indexed leads only, not in the qualified native context index. Continue original source work here.
 
 - [R124 portrait and selected motion comparison](evidence/asset-comparison/R124-portrait-selected-motion.json): 155 carrier pairs, identical recorded portrait RD hashes but 82 differing selected previews; no official field promotion.
+
+- [R124 Lai Fu 2012 named context](evidence/sources/R124-CN-20120224-laifu.json): directly read later promotion; honor-exchange route and skill label, not exact 8.5 identity, initial stats, or confirmed delivery. Earlier 2005 quest evidence remains separate.
