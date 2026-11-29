@@ -1,0 +1,407 @@
+{
+  "schema": "stoneage.pet.active_cli_dependency_extension.r1",
+  "status": "MIGRATION_CANDIDATE",
+  "scope": "All current source lookup CLI read modes; no maintenance matrix generation, source acquisition or official acceptance.",
+  "base_manifest": {
+    "path": "imports/active-atlas-dependencies-r1.json",
+    "git_blob_sha": "6d259318216034684d22267b94ebf5ee2be53e4b"
+  },
+  "archive": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "848f3ee3516e7acbfa78629a0e772018721c1504",
+    "tree": "f590b9ef0dd976410c1b6e4101197e10c2e70132",
+    "additional_files": [
+      {
+        "path": "research/pets/PET-ANNUAL-NAMED-EVIDENCE-SELECTION-R1.json",
+        "git_blob_sha": "7b99373f0a171490bbd2d6a252036c13a5bb810f",
+        "bytes": 23533
+      },
+      {
+        "path": "research/pets/PET-ANNUAL-SUBORDINATE-NAMES-R1.json",
+        "git_blob_sha": "7d669bb3bde0e3860a8f52b22dae0f0054a0a87a",
+        "bytes": 24093
+      },
+      {
+        "path": "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json",
+        "git_blob_sha": "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6",
+        "bytes": 65087
+      },
+      {
+        "path": "research/pets/PET-KR2002-IMAGE-CDX-CI-OBSERVED-R1.json",
+        "git_blob_sha": "740aa67da47b7e5aadc8c76426243635417fed05",
+        "bytes": 23689
+      },
+      {
+        "path": "research/pets/PET-KR2002-STATIC-CI-OBSERVED-R1.json",
+        "git_blob_sha": "618b0d92f6a75ebe83c006b93a093229cdd69260",
+        "bytes": 165883
+      },
+      {
+        "path": "research/pets/PET-KR2003-GIF-PAYLOAD-CI-OBSERVED-R1.json",
+        "git_blob_sha": "1c0ab623772c91fb1cf66fa44b99be87aec6d717",
+        "bytes": 25443
+      },
+      {
+        "path": "research/pets/PET-KR2003-GIF-RETRY-CI-OBSERVED-R1.json",
+        "git_blob_sha": "dbef9c310a5821df0f240cb054baa411058e8447",
+        "bytes": 12178
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-NAMED-PET-VISUAL-CUSTODY-R104.json",
+        "git_blob_sha": "8a6d4fe628744694547b9a21ef4b78c8b83d573b",
+        "bytes": 14172
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-NAMED-PET-VISUAL-SOURCE-R104.json",
+        "git_blob_sha": "9001f479efb6abcdf7ac4f28ef7f75c7e6aa344f",
+        "bytes": 16640
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-PET-COMMISSION-HABITATS-CATALOG-R1.json",
+        "git_blob_sha": "56545290e9c1412666b7a2001619c53c187aab6a",
+        "bytes": 19183
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-PET-COMMISSION-HABITATS-SOURCE-R1.json",
+        "git_blob_sha": "6fb6bd8ea700c2a761b503eb414851bbe6090af5",
+        "bytes": 25370
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-PET-VISUAL-BATCH-CUSTODY-R1.json",
+        "git_blob_sha": "14e8246e56b0074d5ebc54b53c4ba700e8c476b6",
+        "bytes": 17862
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN20-PET-VISUAL-BATCH-SOURCE-R1.json",
+        "git_blob_sha": "52fde4b4f0a2dd71b3751258b3d84d989074bbdc",
+        "bytes": 13122
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN2004-PET-SKILL-TRAINER-SOURCE-R1.json",
+        "git_blob_sha": "b6f42811c23cadc8b80fabb0a53b98a6aa9e8b2f",
+        "bytes": 14778
+      },
+      {
+        "path": "research/recovered/STONEAGE-CN30-SPECIAL-PET-SKILLS-SOURCE-R1.json",
+        "git_blob_sha": "8909ba6aed8fa5f754b0628cf0f2303f41ae7651",
+        "bytes": 26728
+      },
+      {
+        "path": "research/recovered/STONEAGE-INTEGRATION87-36-GETPET-TW10-SPR-2D-BRIDGE-R1.json",
+        "git_blob_sha": "4c834aa705af313da3961ffcd44a2b9fb6ef6beb",
+        "bytes": 102165
+      },
+      {
+        "path": "research/recovered/STONEAGE-JP-OFFICIAL-PET-CATALOG-R1.json",
+        "git_blob_sha": "85e99d6fd6a7ca27eeaa3987510a6bcc1d701708",
+        "bytes": 182129
+      },
+      {
+        "path": "research/recovered/STONEAGE-JP-OFFICIAL-PET-VISUAL-SAMPLE-R1.json",
+        "git_blob_sha": "069280bf3fa61be0e08e979672af6864f2b7c616",
+        "bytes": 35129
+      },
+      {
+        "path": "research/recovered/STONEAGE-JP-PET-VISUAL-R25-ACTUAL-SOURCE-R1.json",
+        "git_blob_sha": "04b042c63ed2f03982a0c0f1d3b5c829738fa4d1",
+        "bytes": 22998
+      },
+      {
+        "path": "research/recovered/STONEAGE-JP-PET-VISUAL-R25-CUSTODY-R1.json",
+        "git_blob_sha": "a2851606a2210e41eafd7f4c467c523ae2bb9de4",
+        "bytes": 1515
+      },
+      {
+        "path": "research/recovered/STONEAGE-JP-PET-VISUAL-R25-OBSERVATIONS-R1.json",
+        "git_blob_sha": "6fcdb9dd53a7a895882e6facbd0876ce74ff36e7",
+        "bytes": 5210
+      },
+      {
+        "path": "research/recovered/STONEAGE-O92-EARLY-PET-ACQUISITION-CENSUS-R1.json",
+        "git_blob_sha": "81eb64c6b5681e71017be352a59e480fdc39a266",
+        "bytes": 7708
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-03-SAME-SOURCE-SKILL-JOIN-R1.json",
+        "git_blob_sha": "f03ebbbb535faf3e72b350e26448b24f5ff38cad",
+        "bytes": 133555
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-08-VISUAL-STATS-SKILLS-SOURCE-CATALOG-R1.json",
+        "git_blob_sha": "89970f7159e2caa1f30f68996154a446d3b14ab9",
+        "bytes": 732608
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-09-CROSSCARRIER-ORIGINAL-MATERIAL-RECEIPTS-R1.json",
+        "git_blob_sha": "2f9af31951082ce62bd96e8de5329fee5816cc98",
+        "bytes": 128923
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json",
+        "git_blob_sha": "25a37aeb134fb180e322e7dc335029b7374452d8",
+        "bytes": 617556
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-13-ORIGINAL-CAPTURE-TEMPLATE-ATTRIBUTES-SKILLS-R1.json",
+        "git_blob_sha": "835251479b2b7f55b3b6681af4d14b91008a305d",
+        "bytes": 23541
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-15-TW10-ALL-SELECTED-MOTION-SOURCE-R1.json",
+        "git_blob_sha": "e1cac6980353d09353de43fec0948bfcd84d49e6",
+        "bytes": 131856
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-16-SOURCE-SEPARATED-UNIFIED-CATALOG-R1.json",
+        "git_blob_sha": "fdb7d9aade2df62d1a1e06b2d2f9e383693ed980",
+        "bytes": 2723939
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET-MODULE-19-MISSING-SKILL-SOURCE-GAP-AUDIT-R1.json",
+        "git_blob_sha": "0b014a5d4ccf8da81f7df4c96ba9d8392d3a6231",
+        "bytes": 46966
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET105-YEAR2015-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "e7eaa5aa458fcfc1fabf3aeb010ebfafe63a6478",
+        "bytes": 8132
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET110-YEAR2016-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "6f3e992093e467437f82ef0db62132b4892caae1",
+        "bytes": 14951
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET113-YEAR2017-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "33efefe4b205fdbe715e072671bce9d73c8a7d25",
+        "bytes": 15330
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET114-TW2018-PC-TWO-REALM-SUMMER-PET-SOURCE-BOUNDARY-R1.json",
+        "git_blob_sha": "eebe6bb9d485c9353825a49ec48e1fddcb5f6764",
+        "bytes": 8038
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET115-YEAR2018-SIX-REGION-ORIGINAL-PC-PET-SOURCE-AUDIT-R1.json",
+        "git_blob_sha": "a3cad63ab1ac2f9993bcfc9d6dee29a85d5c6b04",
+        "bytes": 17930
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET116-TW2019-PLAYER-PET-EVIDENCE-R1.json",
+        "git_blob_sha": "524aad4b6bc7210c246070fed5fdeda8f1c3087e",
+        "bytes": 1885
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET117-YEAR2019-SIX-REGION-PC-INITIAL-PET-SOURCE-REVIEW-R1.json",
+        "git_blob_sha": "d88d6231a4453a60582fae93626d5e4e8c7d8c42",
+        "bytes": 7278
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET118-YEAR2019-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "2dc730d3becc4e1ef42f8d8d8b67a2a8c6ef7638",
+        "bytes": 9005
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET119-TW2020-RAT-AND-KR-STONEAGE-WORLD-MOBILE-SOURCE-GRADES-R1.json",
+        "git_blob_sha": "bc69190b6d648ebf8e80e568f1060b7480424e28",
+        "bytes": 7567
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET120-YEAR2020-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "6705c9c6ad5cdd8f6074582034a50f928cbdd192",
+        "bytes": 8776
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET121-YEAR2021-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "cbd9ea801ebbad8db3cfe4b35b2847b97b550ac1",
+        "bytes": 12560
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET122-YEAR2022-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "d027d270061e34f82f879da8d72345ee01245ffc",
+        "bytes": 12846
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET123-YEAR2023-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "8353f69e8b7cedea26f7b96b0107769b77372752",
+        "bytes": 9642
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET124-YEAR2024-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "bcbd4ff58a0c6f1f059e2bf9ad1c85d54c9bef9c",
+        "bytes": 7992
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET125-YEAR2025-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "81cc05981b0abf0d2e2c2417aa2f65397d83f484",
+        "bytes": 9759
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET126-YEAR2026-YTD-CLASSIC-PC-SOURCE-AND-MODULE-GAPS-R1.json",
+        "git_blob_sha": "376730e8679b17454812abdedde319007fc44180",
+        "bytes": 13454
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET25-OFFICIAL-RELEASE-ROSTER-R1.json",
+        "git_blob_sha": "168e3fd24000ac02e2c2d02cdbb6a03850570df5",
+        "bytes": 13208
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET26-JP-TW-CLASSIC-OFFICIAL-RELEASE-R1.json",
+        "git_blob_sha": "15394100aae36f114f52d009b2c3ac4dc685fd50",
+        "bytes": 12559
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json",
+        "git_blob_sha": "74cd977b39b8043b9c16ca57322b35542921ffc5",
+        "bytes": 286177
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET36-1999-SOURCE-BOUNDED-YEAR-AUDIT-R1.json",
+        "git_blob_sha": "a02170dcda8d90b9840bbb0ad51024927a668097",
+        "bytes": 4092
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET50-YEAR2000-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "c6fb493eaa88b9f56790c02b801e125cb3e5901e",
+        "bytes": 7319
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET60-YEAR2001-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "626bb774b0515f53ca7899e449bdcae1a69eaff8",
+        "bytes": 10131
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET64-YEAR2002-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "d533101ac8b7868139b5d196bcdead6b8561ae5f",
+        "bytes": 7337
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET68-YEAR2003-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "f462366e91c607aa940c54799634bc90c7da4d90",
+        "bytes": 14820
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET69-YEAR2004-TW75-CNMONKEY-JPAVATAR-R1.json",
+        "git_blob_sha": "1907642781be40e6f870c22f6371c1832a35bef2",
+        "bytes": 8678
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET70-2004-KR-RIDES-CN75-STAGED-TW-XUANWU-R1.json",
+        "git_blob_sha": "8b784a97135aefe3896859e184b0ee71cf9146f4",
+        "bytes": 9787
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET71-YEAR2004-FIVE-REGION-AUDIT-R1.json",
+        "git_blob_sha": "3bac4653e993d5b66d7dca817bf0f7e5ddfc7087",
+        "bytes": 10581
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET72-YEAR2005-CN-TW-JP-KR-SOURCE-R1.json",
+        "git_blob_sha": "c71fbd26d908761af8cee1dee42289f6cee06c6c",
+        "bytes": 9875
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET73-YEAR2005-FIVE-REGION-AUDIT-R1.json",
+        "git_blob_sha": "1be46d54d87717f66d80079ec5f4cc663dc0af64",
+        "bytes": 8435
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "f822e63a02fe8dcfa3830eaab349e4f3d611e425",
+        "bytes": 14052
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET76-YEAR2007-FIVE-REGION-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "f61941248234bc2bda973aefcb8704b521cc08dc",
+        "bytes": 16040
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET79-YEAR2008-FIVE-REGION-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "2c11fcfac035d7059eebacb42805a362f7384334",
+        "bytes": 11025
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET82-YEAR2009-FIVE-REGION-SOURCE-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "72fee65264e09e38bd7ec31a1370255bfae4bda4",
+        "bytes": 9851
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET84-YEAR2010-DRAGONS-FIVE-REGION-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "e0230d57155d5914ab89eeb4dc24f3f2044e0157",
+        "bytes": 4121
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET87-YEAR2011-CN-TW-HKMO-JP-KR-OTHER-SOURCE-BOUNDED-ANNUAL-AUDIT-R1.json",
+        "git_blob_sha": "93affd3b80711fba50c02de5cc654ed1f229d84b",
+        "bytes": 13431
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET88-YEAR2012-CN-85-25-ORIGINAL-CLIENT-AND-NAMED-PETS-FIRST-PASS-R1.json",
+        "git_blob_sha": "1704776f7725daae9d3db076048ff9d69faee6c8",
+        "bytes": 13311
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET89-YEAR2012-CN-PET-CAPTURE-TW-OFFICIAL-CLIENT-RELAY-REGIONAL-GATES-R1.json",
+        "git_blob_sha": "6c65b2daf1d92db882ce6a5d99b99abb63368b25",
+        "bytes": 14246
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET90-YEAR2012-CN-TW-HKMO-KR-JP-OTHER-BOUNDED-ANNUAL-AUDIT-R1.json",
+        "git_blob_sha": "2a0a61d0060c50d0fceb7ba30cf2a976710b49a4",
+        "bytes": 15909
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET94-YEAR2013-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "315fa9078616dcb8bdd85d88015b2d9ac41e4f47",
+        "bytes": 10954
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET99-YEAR2014-SIX-REGION-ORIGINAL-PC-PET-BOUNDED-AUDIT-R1.json",
+        "git_blob_sha": "b37ebcc91628829d441e3f182fc4c9798e886719",
+        "bytes": 7049
+      },
+      {
+        "path": "research/recovered/STONEAGE-WAEI-CN20-NEW-PET-FINITE-CATALOG-R1.json",
+        "git_blob_sha": "f950aa33af0b3ec8693b2867758faf006aee546b",
+        "bytes": 173510
+      }
+    ]
+  },
+  "active_code": [
+    {
+      "path": "tools/stoneage_pet_kr_archive_access.py",
+      "git_blob_sha": "997b0b8352625d2ce38a44ae9d6d6e9e06e6f2ee",
+      "bytes": 5248
+    },
+    {
+      "path": "tools/stoneage_pet_annual_names.py",
+      "git_blob_sha": "daa588c186de27b58b7da19502ab8c1a2b322e57",
+      "bytes": 19934
+    },
+    {
+      "path": "tools/stoneage_pet_history_access.py",
+      "git_blob_sha": "ce3b40234c6a09397228048bcd79a37cdcabae75",
+      "bytes": 12144
+    },
+    {
+      "path": "tools/stoneage_pet_documentary_access.py",
+      "git_blob_sha": "008477fc46d617f417f4114b17a59fa05aae5dd8",
+      "bytes": 12299
+    },
+    {
+      "path": "tools/stoneage_pet_legacy_access.py",
+      "git_blob_sha": "534a7e7e9b1e14908727020bbce30e303f32b826",
+      "bytes": 10753
+    }
+  ],
+  "expected": {
+    "base_archive_files": 226,
+    "additional_archive_files": 71,
+    "archive_files": 297,
+    "archive_bytes": 25976450,
+    "additional_active_code_files": 5,
+    "official_species_count": null
+  },
+  "policy": "Stage exact immutable historical dependencies on demand; no permanent duplicate files. Original five query programs imported byte-for-byte. No private assets."
+}
