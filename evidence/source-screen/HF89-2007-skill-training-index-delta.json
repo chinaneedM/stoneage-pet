@@ -1,0 +1,318 @@
+{
+  "schema": "stoneage.pet.hf89.indexed_skill_training_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "30f72172bf2e86930320798d4b6ea8f553aea90b",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Expanded search-index text of previously known blocked historical player guide, not a new independent historical source. PC only. Retain source-specific template positions and no official promotion.",
+  "prior_blob": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+  "source": {
+    "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=3221",
+    "displayed_edit": "2007-03-28 17:48:24",
+    "title": "最新寵物技能學習地點與寵物特殊技能整理",
+    "access": "SEARCH_INDEX_EXPANDED_TEXT_DIRECT_CACHE_MISS",
+    "previously_known": true,
+    "prior_access": "403_BODY_UNAVAILABLE",
+    "new_independent_source": false,
+    "limitation": "Index text not original HTML; displayed edit date not first introduction, family-level training claims not proof of innate slot or live official implementation."
+  },
+  "trainers": {
+    "D": {
+      "village": "達那村",
+      "location": "大廳東",
+      "npc": "奇幻訓練師",
+      "coordinate": [
+        21,
+        13
+      ]
+    },
+    "K": {
+      "village": "卡魯它那村",
+      "npc": "特殊訓練師",
+      "coordinate": [
+        92,
+        49
+      ]
+    }
+  },
+  "rows": [
+    {
+      "skill_id": 583,
+      "name": "破除沉默",
+      "definition_sha256": "147dec81834d2306f4a7e055e4750d4146dc3a595f2bfacb8eb4a69082c29cbe",
+      "configured_positions": [
+        {
+          "position": 112,
+          "template_id": 165,
+          "template_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+          "name": "奇朋菲德",
+          "slot_index": 2
+        },
+        {
+          "position": 113,
+          "template_id": 166,
+          "template_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+          "name": "奇朋亞斯",
+          "slot_index": 2
+        },
+        {
+          "position": 114,
+          "template_id": 167,
+          "template_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+          "name": "奇朋德美",
+          "slot_index": 2
+        },
+        {
+          "position": 115,
+          "template_id": 168,
+          "template_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+          "name": "奇朋洛依",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "解除沉默",
+        "family": "猴年獸"
+      },
+      "prior_witness_count": 1,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 625,
+      "name": "媚惑術",
+      "definition_sha256": "1a5735773ec59e81273aef209e2e45ef81e7b0d2de80bab57ebd32ea4f3a1b99",
+      "configured_positions": [
+        {
+          "position": 104,
+          "template_id": 148,
+          "template_sha256": "20a33d53c4435355ea3478b80d6491ccba7b3c2dd9c81485ebadf4c7239ea6f6",
+          "name": "弗麗雅",
+          "slot_index": 2
+        },
+        {
+          "position": 105,
+          "template_id": 149,
+          "template_sha256": "fe52d340cfdc11a7ba29551195f5dd895c6612b70c5a7dc1524b0f6e66b44357",
+          "name": "弗麗露",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "使目标宠物化为小狐狸",
+        "family": "女狐"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 627,
+      "name": "難得糊塗",
+      "definition_sha256": "8af1f89a1f62b7bfecba2b14091f42aede289557e4b91fdd7cb5beaa90067a6b",
+      "configured_positions": [
+        {
+          "position": 107,
+          "template_id": 160,
+          "template_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+          "name": "倫迪",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "随机产生异常状态或恢复",
+        "family": "麋鹿",
+        "variant": "改版只描述异常状态，不能混用"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 631,
+      "name": "烏力化",
+      "definition_sha256": "094304948168806b58e43ebc7b8c4ab0424ade481a6eabb82b44ed5e771c2054",
+      "configured_positions": [
+        {
+          "position": 117,
+          "template_id": 170,
+          "template_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+          "name": "烏力王",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "D",
+        "effect": "暂时变为乌力",
+        "family": "烏力王"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 632,
+      "name": "逆轉",
+      "definition_sha256": "9e3a97082cbe0af0451b68d15cd841d2dd37d440f4467395d0b9f4dd870f8933",
+      "configured_positions": [
+        {
+          "position": 123,
+          "template_id": 176,
+          "template_sha256": "3cece217ad44ebee6853d39fa4bd4b40d5ccf56af052f258609841b705a4e610",
+          "name": "哈沃恩",
+          "slot_index": 2
+        },
+        {
+          "position": 124,
+          "template_id": 177,
+          "template_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "name": "哈沃斯",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "反转属性",
+        "family": "鷹人"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 635,
+      "name": "黑烏力化",
+      "definition_sha256": "56c48c875a097cbc9a9bbe9b16067a84415caa6c8027cf6ea63b7430c5d1fdfe",
+      "configured_positions": [
+        {
+          "position": 455,
+          "template_id": 1147,
+          "template_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+          "name": "黑烏力王",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "D",
+        "effect": "暂时变为黑乌力",
+        "family": "黑烏力王"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 637,
+      "name": "淨化之舞",
+      "definition_sha256": "771e3eeb203e52da0a8a3de70343123114fd15b966843c622c196663a2f9d680",
+      "configured_positions": [
+        {
+          "position": 460,
+          "template_id": 1180,
+          "template_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+          "name": "巴雅",
+          "slot_index": 2
+        },
+        {
+          "position": 461,
+          "template_id": 1181,
+          "template_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "name": "巴特",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "恢复一方全体异常状态",
+        "family": "蝴蝶"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 638,
+      "name": "群蜂亂舞",
+      "definition_sha256": "6c6afa8759e172929e2b7123055050dded871abb75c53588d508cf9da1ffd13d",
+      "configured_positions": [
+        {
+          "position": 458,
+          "template_id": 1178,
+          "template_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+          "name": "沃克比",
+          "slot_index": 2
+        },
+        {
+          "position": 459,
+          "template_id": 1179,
+          "template_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+          "name": "沃斯姆",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "D",
+        "effect": "攻击下降30%，报告全体麻痹一回合",
+        "family": "蜜蜂",
+        "variant": "群蜂亂舞改另列K训练师、两回合，不能用改版效果覆盖原技能"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 640,
+      "name": "憾甲一擊",
+      "definition_sha256": "1b6791a2b129246d718dcddded02df57b28acbeff4206cf07efd820a73f13f83",
+      "configured_positions": [
+        {
+          "position": 465,
+          "template_id": 1186,
+          "template_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+          "name": "奈坎特",
+          "slot_index": 2
+        }
+      ],
+      "guide_claim": {
+        "trainer": "K",
+        "effect": "报告无视装备防御并攻击前后方敌人，攻击提高30%、防御下降50（原文未附百分号）",
+        "family": "牛人",
+        "variant": "指南字形悍甲一擊，与主档憾甲一擊不同"
+      },
+      "prior_witness_count": 0,
+      "qualification": "INDEXED_PLAYER_GUIDE_FAMILY_LEVEL_LEARNABILITY_NOT_INNATE",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    }
+  ],
+  "summary": {
+    "previously_unwitnessed_skill_ids_with_new_index_context": 8,
+    "previously_context_only_skill_ids_with_training_context": 1,
+    "skill_ids": 9,
+    "configured_positions": 16,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "exclusions": "No reuse of modern private server data. Existing 1338 guide not counted separately. Do not confuse base or modified skills, inherited skills, trainability and innate skills.",
+  "next": "Freeze repeated searches for the same two known guides. Reopen when original page, same-deployment operator skill table or dated gameplay evidence becomes accessible.",
+  "original_assets_published": false
+}
