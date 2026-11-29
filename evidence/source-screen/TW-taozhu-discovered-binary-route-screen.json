@@ -1,0 +1,94 @@
+{
+  "schema": "stoneage.pet.taozhu.discovered_binary_route_screen.r1",
+  "date": "2026-11-29",
+  "parent_receipt": {
+    "path": "evidence/source-screen/TW-taozhu-archive-route-screen.json",
+    "blob": "7a8c3a24136fd602ab9bbdb593ba482baa03419b"
+  },
+  "actual_run": {
+    "head": "7f1d14e50f7a8660d8d6450c8b9237043d644552",
+    "run": 46271982123,
+    "job": 141374712412,
+    "conclusion": "success"
+  },
+  "rows": [
+    {
+      "id": "2014-site-installer",
+      "historical_url": "http://www.stoneage.tw/data/files/Sa_Free_installation.exe",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage.tw%2Fdata%2Ffiles%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    },
+    {
+      "id": "2014-mirror-installer",
+      "historical_url": "http://118.163.219.95/Sa_Free_installation.exe",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F118.163.219.95%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    },
+    {
+      "id": "2013-patch-183",
+      "historical_url": "http://122.147.86.8/updates_183.zip",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F122.147.86.8%2Fupdates_183.zip&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    },
+    {
+      "id": "2013-patch-184",
+      "historical_url": "http://122.147.86.8/updates_184.zip",
+      "kind": "BINARY_METADATA",
+      "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F122.147.86.8%2Fupdates_184.zip&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+      "response": {
+        "http": 200,
+        "bytes_read": 3,
+        "truncated": false,
+        "content_type": "application/json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "rows": [],
+      "replay": null,
+      "result": "METADATA_PARSED"
+    }
+  ],
+  "summary": {
+    "routes": 4,
+    "parsed": 4,
+    "cdx_rows": 0,
+    "original_binary_bytes": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "All four exact archive-index queries returned HTTP 200 with empty arrays for 2011–2016. This does not establish that the files never existed or that all copies are lost.",
+    "Do not infer build 198 from the dated installer page or patch 183/184 filenames. No binary download, execution or live historical host contact.",
+    "No repeated exact probes absent new evidence."
+  ],
+  "next": "Select distinct archived official download-page snapshots and extract additional historical links, especially update manifests, using digest verification and deduplicated exact file URLs; do not rerun these ten queries.",
+  "original_assets_published": false
+}
