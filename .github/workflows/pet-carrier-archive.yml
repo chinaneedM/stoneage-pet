@@ -1,0 +1,62 @@
+name: PET bounded carrier archive probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pet-carrier-archive.yml'
+      - 'evidence/source-screen/CN85-yzz-carrier-index.json'
+permissions:
+  contents: read
+jobs:
+  carrier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Query exact historical cooperation-site route or validate retained receipt
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          import base64, hashlib, json, urllib.parse
+          from pathlib import Path
+          from pet_taozhu_archive_probe import ARCHIVE,FIELDS,request,Links
+          target="http://sa.yzz.cn/indownload.html"
+          receipt=Path("evidence/source-screen/CN85-yzz-carrier-index.json")
+          if receipt.exists():
+              obj=json.loads(receipt.read_text())
+              assert obj["target"]==target
+              assert obj["original_binary_bytes"]==obj["official_closures"]==0
+              assert obj["original_assets_published"] is False
+              assert all(x["digest_matches"] is True for x in obj["verified_pages"])
+              print("CARRIER_RECEIPT_PASS")
+              raise SystemExit(0)
+          q=ARCHIVE+"/cdx/search/cdx?"+urllib.parse.urlencode({"url":target,"matchType":"exact","from":"2010","to":"2016","output":"json","fl":",".join(FIELDS),"limit":"200"})
+          meta,body=request(q)
+          result={"target":target,"query":q,"response":meta,"rows":[],"replays":[]}
+          if meta.get("http")==200 and not meta.get("truncated"):
+              try:
+                  data=json.loads(body)
+                  assert not data or (data[0]==FIELDS and all(len(x)==len(FIELDS) for x in data[1:]))
+                  result["rows"]=[dict(zip(FIELDS,x)) for x in data[1:]]
+                  result["status"]="PARSED"
+              except (ValueError,AssertionError,TypeError):
+                  result["status"]="NON_CDX"
+          else:
+              result["status"]="UNAVAILABLE_OR_BOUNDED"
+          seen=set()
+          for row in result["rows"]:
+              if row["statuscode"]!="200" or row["mimetype"]!="text/html" or row["digest"] in seen:continue
+              seen.add(row["digest"])
+              if len(result["replays"])>=3:break
+              url=ARCHIVE+"/web/"+row["timestamp"]+"id_/"+row["original"]
+              m,raw=request(url)
+              r={"cdx":row,"url":url,"response":m,"digest_matches":None,"links":[]}
+              if m.get("http")==200 and not m.get("truncated") and "html" in m.get("content_type","").lower():
+                  r["digest_matches"]=base64.b32encode(hashlib.sha1(raw).digest()).decode()==row["digest"]
+                  parser=Links()
+                  parser.feed(raw.decode("utf-8","replace"))
+                  r["links"]=sorted(set(urllib.parse.urljoin(row["original"],v) for v in parser.links))[:40]
+              result["replays"].append(r)
+          print("CARRIER_ROUTE="+json.dumps(result,ensure_ascii=False,separators=(",",":")),flush=True)
+          PY

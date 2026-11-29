@@ -1,0 +1,57 @@
+{
+  "schema": "stoneage.pet.cn85.yzz_carrier_index.r1",
+  "date": "2026-11-29",
+  "pet_base": "2bfefd9ba9a260c56e9b3a09ce01dbdf31887b8d",
+  "sources": [
+    {
+      "url": "https://news.yzz.cn/internalnews/2011%2C270758.shtml",
+      "published": "2011-02",
+      "access": "INDEXED_TEXT_DIRECT_OPEN_REDIRECT_LOOP",
+      "claim": "Period YZZ article lists cooperative download URL"
+    },
+    {
+      "url": "https://news.yzz.cn/domestic/201211-543748.shtml",
+      "published": "2012-11-01",
+      "access": "INDEXED_TEXT_DIRECT_OPEN_REDIRECT_LOOP",
+      "claim": "Later period operator-labelled article repeats cooperative download URL"
+    }
+  ],
+  "duplicate_screen": {
+    "queries": [
+      "sa.yzz.cn/indownload.html",
+      "sa.yzz.cn"
+    ],
+    "scope": "indexed GitHub default-branch search, both governance and pet repos",
+    "matches": 0,
+    "exhaustive": false
+  },
+  "live_web_tool": "URL_NOT_ACCESSIBLE",
+  "actual_run": {
+    "head": "133c3805d1f13e529247c41ebf0089805d23519c",
+    "run": 46274305486,
+    "job": 141381971955,
+    "job_conclusion": "success"
+  },
+  "target": "http://sa.yzz.cn/indownload.html",
+  "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fsa.yzz.cn%2Findownload.html&matchType=exact&from=2010&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=200",
+  "response": {
+    "http": 200,
+    "bytes_read": 3,
+    "truncated": false,
+    "content_type": "application/json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "rows": [],
+  "replays": [],
+  "status": "PARSED",
+  "verified_pages": [],
+  "original_binary_bytes": 0,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "limits": [
+    "Empty exact CDX query in bounded dates does not prove absence of all archived copies.",
+    "No page replay, installer link or bytes recovered.",
+    "No inference of publisher or package identity from cooperation URL alone."
+  ],
+  "next": "Do not re-query the same exact YZZ route absent changed evidence; seek distinct contemporaneous distribution file paths or source carriers."
+}
