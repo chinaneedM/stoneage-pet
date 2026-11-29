@@ -42,3 +42,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [CN85 Los-family field delta](evidence/source-screen/CN85-2011-los-family-field-delta.json): one new direct period report and one indexed report with direct decoding failure; two missing qualitative element contexts and four ranking reward contexts. Prior exact client-name misses retained, similar label not promoted, no official closure.
 
 - [CN2012 Qilin and Pixiu field delta](evidence/source-screen/CN2012-qilin-pixiu-field-delta.json): two newly checked direct reports, two qualitative element and advertised innate skill contexts, existing festival exchange location corroborated; exact client/master identity still absent, no new original bytes or official closure.
+
+- [CN2013 promotional panel delta](evidence/source-screen/CN2013-promotional-panel-delta.json): five directly rendered images attached to three already known reports; three previously unrecorded level-one four-stat specimens, high-level Taurus context and evolution dialog. Current/max HP separate, no image bytes/hash or population range claim. Snake source recheck yields no new fields; no official closure.
