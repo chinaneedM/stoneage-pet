@@ -22,3 +22,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [R124 winged dragon encounter context](evidence/source-screen/R124-2012-winged-dragon-encounter.json): indexed 2012 name/element/encounter guide, two groups and eight carrier references; not direct period-page access, capture proof or official field closure.
 
 - [HF89 skill training index expansion](evidence/source-screen/HF89-2007-skill-training-index-delta.json): expanded indexed text of a previously blocked 2007 guide; nine skills, sixteen configured positions, no new independent source or official birth-skill closure.
+
+- [2004/2011 bovine promotional context](evidence/source-screen/TW2004-CN2011-bovine-acquisition-skill-context.json): new indexed 2011 points-redemption and fire-bovine innate skill claim, older 2004 event corroboration not counted as new event; two source-scoped master keys retain graphic-name conflicts.
