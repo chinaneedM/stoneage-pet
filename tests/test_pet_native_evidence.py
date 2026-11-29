@@ -33,7 +33,7 @@ class NativeEvidenceTest(unittest.TestCase):
         e["source"]["path"]="evidence/sources/test-only.json"
         row=copy.deepcopy(json.loads(read_local(base["entries"][0]["source"]["path"]))["rows"][0])
         data={"schema":"stoneage.pet.native_context_source.r1","pc_only":True,"original_assets_published":False,
-              "provenance":"SYNTHETIC_TEST_NOT_NEW_HISTORICAL_EVIDENCE","reopen_reason":"test","rows":[row]}
+              "provenance":{"url":"https://example.invalid/synthetic-test","publication_date":"2000-01-01","source_kind":"SYNTHETIC_TEST_NOT_NEW_HISTORICAL_EVIDENCE"},"reopen_reason":"test","rows":[row]}
         raw=json.dumps(data).encode()
         e["source"]["git_blob"]=git_blob(raw)
         e["record_count"]=1
@@ -41,7 +41,7 @@ class NativeEvidenceTest(unittest.TestCase):
         reader=lambda p:raw if p==e["source"]["path"] else read_local(p)
         self.assertEqual(compare(base,candidate,read_local,reader),1)
         rows,_=validate(candidate,reader)
-        self.assertEqual(len(rows),39)
+        self.assertEqual(len(rows),len(validate(base,read_local)[0])+1)
         self.assertEqual(summary(rows)["source_scoped_template_keys"],14)
         with self.assertRaises(ValueError):
             compare(candidate,base,reader,read_local)

@@ -30,6 +30,8 @@ def path_ok(path, operation):
 def validate(index, read):
     require(index["schema"] == SCHEMA and index["scope"] == SCOPE, "invalid index")
     rows, batches, sources, pointers = [], set(), {}, set()
+    new_source_urls = set()
+    known_templates = set()
     for e in index["entries"]:
         require(re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", e["id"]) and e["id"] not in batches, "duplicate or invalid batch")
         batches.add(e["id"])
@@ -45,6 +47,10 @@ def validate(index, read):
         if e["operation"] == "NEW_SOURCE_CONTEXT":
             require(obj.get("schema") == "stoneage.pet.native_context_source.r1" and obj.get("pc_only") is True and obj.get("original_assets_published") is False, "new source boundary missing")
             require(bool(obj.get("provenance")) and bool(obj.get("reopen_reason")), "new source provenance or reopen reason missing")
+            provenance = obj["provenance"]
+            require(isinstance(provenance, dict) and provenance.get("url", "").startswith("https://") and provenance.get("publication_date") and provenance.get("source_kind"), "structured source provenance missing")
+            require(provenance["url"] not in new_source_urls, "duplicate new source URL")
+            new_source_urls.add(provenance["url"])
         for k in s["records_pointer"]:
             obj = obj[k]
         require(isinstance(obj, list) and len(obj) == e["record_count"] and len(obj) > 0, "record count mismatch")
@@ -59,6 +65,10 @@ def validate(index, read):
             key = (e["scope"], tid, fp)
             require(key not in seen_rows, "duplicate template key in batch")
             seen_rows.add(key)
+            if e["operation"] == "NEW_SOURCE_CONTEXT":
+                require((key, name) in known_templates, "new source does not match existing source-scoped template")
+            elif e["role"] == "GAP_SNAPSHOT":
+                known_templates.add((key, name))
             require(row.get("official_acquisition_verified") is False and row.get("retain_strict_gap") is True and row.get("same_deployment_verified", False) is False, "context lane cannot close strict gap")
             rows.append({"batch":e["id"],"scope":e["scope"],"template_id":tid,"name":name,"row_sha256":fp,
                          "role":e["role"],"qualification":QUAL,"source":{"path":s["path"],"git_blob":s["git_blob"],
