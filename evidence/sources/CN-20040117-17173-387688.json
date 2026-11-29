@@ -1,0 +1,92 @@
+{
+  "schema": "stoneage.pet.native_context_source.r1",
+  "pc_only": true,
+  "original_assets_published": false,
+  "provenance": {
+    "url": "https://news.17173.com/z/stoneage/content/2004-1-17/n471_387688.html",
+    "title": "〖客观评论〗无魔→『雷帝斯洛』",
+    "publication_date": "2004-01-17",
+    "author_as_published": "TOTO",
+    "retrieval_date": "2026-11-29",
+    "access": "DIRECT_PAGE_TEXT_READ",
+    "source_kind": "CONTEMPORARY_PLAYER_SUBMISSION",
+    "source_region": "CN",
+    "source_version_context": "Before mainland 7.0 rollout, as stated by author; exact server/build unknown",
+    "locator": "article paragraphs 2–6; readback lines 15–19",
+    "raw_html_acquired": false
+  },
+  "reopen_reason": "New dated contemporary player testimony not found by article ID 387688 in checked source registry, HF63/87/91/94/95, 2004 annual receipt, PET69/70, or three R25 receipts. Not exhaustive across all historical branches. New context only; not exact same-deployment evidence.",
+  "dedup_pins": {
+    "registry": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+    "hf63": "5affe17f1f280214e5a7fd41f8299912405bda10",
+    "hf87": "a18c6d69c49069f54e4139f916e64d90d387dbfd",
+    "hf91": "fd074895ec2460325cdaf2e82b08037786551b80",
+    "hf94": "354e2aeaea8806def8386f9c070f78e9d5414374",
+    "hf95": "67ebe7717422e6ececc56e50bce31065bb72e2c0",
+    "year2004": "3bac4653e993d5b66d7dca817bf0f7e5ddfc7087",
+    "pet69": "1907642781be40e6f870c22f6371c1832a35bef2",
+    "pet70": "8b784a97135aefe3896859e184b0ee71cf9146f4",
+    "delta1": "6fe5394925406fd94293de3053be856e2b70d79a",
+    "delta2": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+    "delta3": "d6d4448ff8f442cff75bf5c698b8e18569af1c41"
+  },
+  "rows": [
+    {
+      "template_id": 335,
+      "master_name": "雷帝斯洛",
+      "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+      "graphic": 101437,
+      "master_elements": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "anchor": {
+        "path": "research/pets/PET-R25-RESIDUAL-SOURCE-DELTA3-CONSOLIDATION-R1.json",
+        "git_blob": "d6d4448ff8f442cff75bf5c698b8e18569af1c41",
+        "pointer": [
+          "consolidated_rows",
+          6
+        ]
+      },
+      "historical_claims": {
+        "mainland_acquisition": "Player says mainland version obtained by purchase; purchase mechanism, price, original product and actual receipt unspecified.",
+        "other_region_acquisition": "Author contrasts a 7.0 region with mainland, describing exchange through collecting magic cards. Region masked as ** in accessible text; do not infer operator or Taiwan.",
+        "post_rebirth_growth": {
+          "reported_typical": [
+            5.5,
+            5.9
+          ],
+          "reported_best_personally_seen": 5.94,
+          "unit": "author's growth metric; formula, sample size, level endpoints and stat components unspecified"
+        },
+        "attribute_behavior": "Author describes no attributes before use of a special skill, all attributes afterward; not proof of static initial element values.",
+        "skill_claims": [
+          {
+            "name": "魔之诅咒",
+            "context": "reported combat use; no native skill ID or innate slot proof"
+          },
+          {
+            "name": "魔之诱惑",
+            "context": "reported other-region 7.0 skill; control of opposing battle pet for five rounds as claimed, mainland activation explicitly uncertain"
+          }
+        ]
+      },
+      "qualification": "DATED_CONTEMPORARY_PLAYER_CONTEXT_NOT_OPERATOR_OR_NATIVE_MASTER",
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "official_growth_verified": false,
+      "official_innate_skill_verified": false,
+      "official_element_verified": false,
+      "first_release_date": null,
+      "limitations": [
+        "Same written name is not same-deployment identity.",
+        "No purchase record, price, card set ID, exact build, raw numeric master or runtime observation independently verified.",
+        "No initial/growth range certified; post-rebirth sample cannot be substituted for birth or natural growth.",
+        "This is a single contemporary article, not a new official species or independent evidence for each claim."
+      ]
+    }
+  ]
+}
