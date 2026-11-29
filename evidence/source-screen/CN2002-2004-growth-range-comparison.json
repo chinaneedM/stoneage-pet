@@ -1,0 +1,826 @@
+{
+  "schema": "stoneage.pet.cn2002_2004.period_growth_range_comparison.r1",
+  "date": "2026-11-29",
+  "pet_base": "1a35d574fa29685c474fb7eae27614b9ed9dc87b",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "sources": [
+    {
+      "id": "CN20020531",
+      "url": "https://news.17173.com/z/stoneage/content/2002-5-31/n594_510155.html?_platform=PC",
+      "date": "2002-05-31",
+      "lines": [
+        14,
+        20
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "source_reported_server": "中华网通7",
+      "deployment_id": null
+    },
+    {
+      "id": "CN20030622",
+      "url": "https://news.17173.com/z/stoneage/content/2003-6-22/n29_945274.html",
+      "date": "2003-06-22",
+      "lines": [
+        15,
+        20
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "deployment_id": null
+    },
+    {
+      "id": "CN20040126",
+      "url": "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html?_platform=PC",
+      "date": "2004-01-26",
+      "lines": [
+        16,
+        21
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "source_reported_server": "上海3",
+      "deployment_id": null
+    }
+  ],
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional_model": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "prior_gold_panel": "95f77e95de472e3a573346a0c9845492252c5b9c"
+  },
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "range_source": "CN20040126",
+  "rows": [
+    {
+      "line": 16,
+      "name": "斑尼迪克",
+      "candidate_name": "斑尼迪克",
+      "elements": [
+        0,
+        0,
+        10,
+        90
+      ],
+      "initial": [
+        [
+          60,
+          72
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "growth": [
+        [
+          10.2,
+          10.9
+        ],
+        [
+          2.6,
+          2.85
+        ],
+        [
+          1.45,
+          1.65
+        ],
+        [
+          1.4,
+          1.65
+        ]
+      ],
+      "reported_skill_slots": 6,
+      "reported_skill_label": null,
+      "qualification": "DATED_PLAYER_REPORTED_RANGES_NOT_OBSERVED_EXTREMA_OR_OFFICIAL_BOUNDS",
+      "candidate_comparisons": [
+        {
+          "template_id": 812,
+          "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+          "graphic": 100907,
+          "elements": [
+            0,
+            0,
+            10,
+            90
+          ],
+          "element_exact": true,
+          "conditional_initial_marginals": [
+            [
+              59,
+              76
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          "intersection": [
+            [
+              60,
+              72
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "reported_below_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        },
+        {
+          "template_id": 1036,
+          "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+          "graphic": 100907,
+          "elements": [
+            0,
+            0,
+            10,
+            90
+          ],
+          "element_exact": true,
+          "conditional_initial_marginals": [
+            [
+              63,
+              81
+            ],
+            [
+              16,
+              21
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "intersection": [
+            [
+              63,
+              72
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "reported_below_model": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "line": 17,
+      "name": "佩露夏",
+      "candidate_name": "佩露夏",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "initial": [
+        [
+          60,
+          71
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "growth": [
+        [
+          9.7,
+          10.7
+        ],
+        [
+          2.3,
+          2.6
+        ],
+        [
+          1.4,
+          1.5
+        ],
+        [
+          1.4,
+          1.5
+        ]
+      ],
+      "reported_skill_slots": null,
+      "reported_skill_label": null,
+      "qualification": "DATED_PLAYER_REPORTED_RANGES_NOT_OBSERVED_EXTREMA_OR_OFFICIAL_BOUNDS",
+      "candidate_comparisons": [
+        {
+          "template_id": 777,
+          "row_sha256": "9f185b4be2c6dfdb35185995764239be26a4aab819794b939ace04d9360978b7",
+          "graphic": 100872,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "conditional_initial_marginals": [
+            [
+              58,
+              75
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          "intersection": [
+            [
+              60,
+              71
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "reported_below_model": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "line": 18,
+      "name": "凯恩",
+      "candidate_name": "凱恩",
+      "elements": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "initial": [
+        [
+          52,
+          62
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "growth": null,
+      "reported_skill_slots": null,
+      "reported_skill_label": null,
+      "qualification": "DATED_PLAYER_REPORTED_RANGES_NOT_OBSERVED_EXTREMA_OR_OFFICIAL_BOUNDS",
+      "candidate_comparisons": [
+        {
+          "template_id": 918,
+          "row_sha256": "ec99430415c9df622f519608b612b260ac2851b31d2a773928ca13142f4c6c19",
+          "graphic": 101180,
+          "elements": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "element_exact": true,
+          "conditional_initial_marginals": [
+            [
+              54,
+              72
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              13,
+              17
+            ]
+          ],
+          "intersection": [
+            [
+              54,
+              62
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "reported_below_model": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "line": 20,
+      "name": "艾迪希洛",
+      "candidate_name": "艾迪希洛",
+      "elements": [
+        50,
+        0,
+        0,
+        50
+      ],
+      "initial": [
+        [
+          60,
+          69
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          10,
+          13
+        ]
+      ],
+      "growth": null,
+      "reported_skill_label": "疾速攻击",
+      "reported_skill_slots": null,
+      "qualification": "DATED_PLAYER_REPORTED_RANGES_NOT_OBSERVED_EXTREMA_OR_OFFICIAL_BOUNDS",
+      "candidate_comparisons": [
+        {
+          "template_id": 968,
+          "row_sha256": "5d3f9c8cd989f2448144c7243edeed5806b8c977d08ec17a3b4a6f933e81c3da",
+          "graphic": 101423,
+          "elements": [
+            50,
+            50,
+            0,
+            0
+          ],
+          "element_exact": false,
+          "conditional_initial_marginals": [
+            [
+              58,
+              77
+            ],
+            [
+              15,
+              20
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              10,
+              15
+            ]
+          ],
+          "intersection": [
+            [
+              60,
+              69
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              10,
+              13
+            ]
+          ],
+          "reported_below_model": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false
+    },
+    {
+      "line": 21,
+      "name": "帖拉所伊朵",
+      "candidate_name": "帖拉所伊朵",
+      "elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "initial": [
+        [
+          46,
+          58
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "growth": null,
+      "reported_skill_slots": null,
+      "reported_skill_label": null,
+      "qualification": "DATED_PLAYER_REPORTED_RANGES_NOT_OBSERVED_EXTREMA_OR_OFFICIAL_BOUNDS",
+      "candidate_comparisons": [
+        {
+          "template_id": 304,
+          "row_sha256": "1d4137af4e88529d58134272bb37492e83233ce492ea0ece1753945b4bab1f3b",
+          "graphic": 100374,
+          "elements": [
+            0,
+            0,
+            50,
+            50
+          ],
+          "element_exact": true,
+          "conditional_initial_marginals": [
+            [
+              47,
+              63
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "intersection": [
+            [
+              47,
+              58
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "reported_below_model": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "reported_above_model": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "ranges_equal": false,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false
+    }
+  ],
+  "trajectories": [
+    {
+      "source_id": "CN20020531",
+      "source_name": "红人龙",
+      "initial_panel": [
+        48,
+        12,
+        7,
+        6
+      ],
+      "initial_level": 1,
+      "reported_total_growth_by_level": [
+        {
+          "level": 5,
+          "value": 4.66
+        },
+        {
+          "level": 10,
+          "value": 4.89,
+          "level_basis": "INFERRED_FROM_FIVE_LEVEL_JUMP_AFTER_LEVEL5"
+        },
+        {
+          "level": 11,
+          "value": 5
+        },
+        {
+          "level": 13,
+          "value": 5
+        },
+        {
+          "level": 31,
+          "value": 5
+        }
+      ],
+      "total_growth_at_31_components": {
+        "attack": 2.4,
+        "defense": 1.4,
+        "agility": 1.2,
+        "hp": 9.44
+      },
+      "endpoint_panel": null,
+      "rebirth": null,
+      "qualification": "REPORTED_SAME_INDIVIDUAL_LEVEL1_AND_GROWTH_NOT_ENDPOINT_PANEL",
+      "causal_effect_of_jump_verified": false,
+      "official_growth_verified": false,
+      "template_join": null
+    },
+    {
+      "source_id": "CN20030622",
+      "source_name": "机豹",
+      "initial_panel": null,
+      "endpoint_panel": null,
+      "reported_growth_observations": [
+        {
+          "level_transition": [
+            1,
+            2
+          ],
+          "value": 6.1
+        },
+        {
+          "level_transition": [
+            2,
+            3
+          ],
+          "value": 5.9
+        },
+        {
+          "level_transition": [
+            30,
+            31
+          ],
+          "value": 5.79
+        },
+        {
+          "level_transition": [
+            31,
+            32
+          ],
+          "value": 5.78
+        },
+        {
+          "level_context": "AFTER_REACHING_60",
+          "values": [
+            5.76,
+            5.74,
+            5.72,
+            5.77,
+            5.74,
+            5.72
+          ]
+        },
+        {
+          "level_context": "AFTER_REACHING_85",
+          "values": [
+            5.754,
+            5.756,
+            5.753
+          ]
+        }
+      ],
+      "reported_estimate": 5.75,
+      "metric_definition_verified": false,
+      "qualification": "PLAYER_TOOL_REPORTED_GROWTH_SEQUENCE_NOT_RAW_PANEL",
+      "official_growth_verified": false,
+      "template_join": null
+    }
+  ],
+  "cross_source_gold": {
+    "prior_source_line": 91,
+    "reported_level1_panel": [
+      68,
+      17,
+      9,
+      9
+    ],
+    "inside_2004_reported_marginals": true,
+    "candidate_marginal_compatibility": [
+      {
+        "template_id": 812,
+        "within": true
+      },
+      {
+        "template_id": 1036,
+        "within": true
+      }
+    ],
+    "same_individual_verified": false,
+    "same_deployment_verified": false,
+    "exact_template_selected": false
+  },
+  "dedup": {
+    "checked_url_fragments": [
+      "510155",
+      "945274",
+      "244682"
+    ],
+    "indexed_matches": 0,
+    "scope": "bounded indexed search across PET and governance, not exhaustive"
+  },
+  "summary": {
+    "new_direct_period_sources": 3,
+    "reported_initial_range_names": 5,
+    "reported_growth_range_names": 2,
+    "candidate_comparisons": 6,
+    "element_conflict_candidates": 1,
+    "exact_range_equal_candidates": 0,
+    "reported_growth_trajectories": 2,
+    "new_same_individual_endpoint_panels": 0,
+    "official_closures": 0,
+    "strict_r124_positions": 215,
+    "strict_r25_positions": 14
+  },
+  "limits": [
+    "Historical claims do not establish observed minima/maxima or joint four-stat attainability. Growth metric source-specific; not transferred to internal increments.",
+    "Model results conditional on claimed TW75 master, not same CN deployment. No template selection on marginal overlap. Preserve wind/water conflict for 艾迪希洛.",
+    "Two reports describe growth sequence without full endpoint panels. No algorithm or jump-level causal effect proved.",
+    "No commercial or private-server sources promoted. No actual new original binary or official field."
+  ],
+  "original_assets_published": false,
+  "next": "Continue distinct direct period PC sources with paired raw panels or release evidence for unresolved high-version fields; avoid repeated broad name searches and speculative growth extrapolation."
+}
