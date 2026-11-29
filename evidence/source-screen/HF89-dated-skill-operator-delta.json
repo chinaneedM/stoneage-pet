@@ -1,0 +1,482 @@
+{
+  "schema": "stoneage.pet.hf89.dated_skill_operator_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "4276f791feaaec58a38ca715110f82cbbe0a4de9",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "HF89": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "prior_index_training": "e3aff3b40bf6fde6c101656d3d9ad918eb4ae639",
+    "prior_2012_event": "6c65b2daf1d92db882ce6a5d99b99abb63368b25"
+  },
+  "scope": "Five directly read source pages, four URL identities absent from bounded code searches and one access upgrade. No original same-deployment master or runtime. Dated named evidence improves source context, not official template field closure.",
+  "sources": [
+    {
+      "id": "CN20110222",
+      "url": "https://games.sina.com.cn/o/n/2011-02-22/1433476670.shtml",
+      "date": "2011-02-22",
+      "lines": [
+        41,
+        58
+      ],
+      "access": "DIRECT_VISIBLE_TEXT",
+      "grade": "PERIOD_OPERATOR_ATTRIBUTED_PROMOTION",
+      "region": "CN",
+      "version_context": "CINS 8.5 successor operation",
+      "dedup": "URL id no result in bounded two-repository code search"
+    },
+    {
+      "id": "CN20110301",
+      "url": "https://games.sina.com.cn/o/n/2011-03-01/1300478383.shtml",
+      "date": "2011-03-01",
+      "lines": [
+        48,
+        62
+      ],
+      "access": "DIRECT_VISIBLE_TEXT",
+      "grade": "PERIOD_OPERATOR_ATTRIBUTED_PROMOTION",
+      "region": "CN",
+      "version_context": "CINS 8.5 successor operation",
+      "dedup": "URL id no result in bounded two-repository code search"
+    },
+    {
+      "id": "CN20050225",
+      "url": "https://games.sina.com.cn/z/sta/2005-02-25/208493.shtml?from=wap",
+      "date": "2005-02-25",
+      "lines": [
+        29,
+        29
+      ],
+      "access": "DIRECT_VISIBLE_TEXT",
+      "grade": "DATED_PLAYER_TEST_DATA_SUMMARY",
+      "region": "CN",
+      "version_context": "7.5 test-era player discussion",
+      "dedup": "URL id no result in bounded two-repository code search"
+    },
+    {
+      "id": "CN20050210",
+      "url": "https://news.17173.com/z/stoneage/content/2005-2-10/n510_426705.html?_platform=PC",
+      "date": "2005-02-10",
+      "lines": [
+        19,
+        23
+      ],
+      "access": "DIRECT_VISIBLE_TEXT",
+      "grade": "DATED_PLAYER_VERSION_COMPARISON",
+      "region": "UNRESOLVED_PLAYER_SERVICE",
+      "version_context": "7.5 player comparison with test",
+      "dedup": "URL id no result in bounded two-repository code search"
+    },
+    {
+      "id": "CN20121025",
+      "url": "https://games.sina.com.cn/o/n/2012-10-25/1107663532.shtml",
+      "date": "2012-10-25",
+      "lines": [
+        24,
+        53
+      ],
+      "access": "DIRECT_VISIBLE_TEXT",
+      "grade": "PERIOD_OPERATOR_ATTRIBUTED_EVENT",
+      "region": "CN",
+      "version_context": "explicit 8.5",
+      "dedup": "Previously accepted index-only unnamed reward; direct page access upgrade, not independent additional event",
+      "prior": {
+        "blob": "6c65b2daf1d92db882ce6a5d99b99abb63368b25",
+        "pointer": [
+          "sources",
+          2
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "skill_id": 640,
+      "source_ids": [
+        "CN20110222"
+      ],
+      "source_skill_label": "撼甲一击",
+      "master_skill_label": "憾甲一擊",
+      "positions": [
+        {
+          "template_id": 1186,
+          "name": "奈坎特",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            465
+          ],
+          "row_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+          "graphic": 101881,
+          "elements": [
+            0,
+            40,
+            60,
+            0
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 640,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            18
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 1187,
+          "name": "奈宇羅",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            466
+          ],
+          "row_sha256": "250cb22a52587535d94173e11ce7794d85922803989a4dfca58a929c910ba0df",
+          "graphic": 101882,
+          "elements": [
+            80,
+            0,
+            0,
+            20
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 640,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": false,
+          "HF89_pointer": [
+            "rows",
+            18
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_claim": {
+        "named_pets": [
+          "奈坎特",
+          "奈宇罗"
+        ],
+        "acquisition": "积分商城兑换",
+        "innate_advertised_for": [
+          "奈坎特"
+        ],
+        "effect": {
+          "attack_increase_percent": 30,
+          "ignores_equipment_defense": true,
+          "defense_reduction_literal": 50,
+          "defense_reduction_unit": null
+        },
+        "named_element_ratio_for_1186": [
+          0,
+          40,
+          60,
+          0
+        ]
+      },
+      "qualification": "NAMED_OPERATOR_ATTRIBUTED_LATER_VARIANT; spelling and source deployment separate; 1187 supplemental outside HF89 residual",
+      "limits": "Source explicitly advertises innate for 1186; 1187 same skill described, not separately explicit innate. No percentage unit appended to literal 50. Master graphic other-name conflict preserved."
+    },
+    {
+      "skill_id": 637,
+      "source_ids": [
+        "CN20110301"
+      ],
+      "source_skill_label": "净化之舞",
+      "positions": [
+        {
+          "template_id": 1180,
+          "name": "巴雅",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            460
+          ],
+          "row_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+          "graphic": 101869,
+          "elements": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 637,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            16
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 1181,
+          "name": "巴特",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            461
+          ],
+          "row_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "graphic": 101870,
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 637,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            16
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_claim": {
+        "named_pets": [
+          "巴雅",
+          "巴特"
+        ],
+        "innate_advertised_for": [
+          "巴雅",
+          "巴特"
+        ],
+        "effect": "解除己方全体异常状态",
+        "acquisition": "积分兑换",
+        "relative_growth": "巴雅偏攻敏；巴特相对耐久防御较高"
+      },
+      "qualification": "NAMED_OPERATOR_ATTRIBUTED_LATER_INNATE_CLAIM",
+      "limits": "Qualitative growth not numerical rate; master graphic other-name conflict preserved."
+    },
+    {
+      "skill_id": 631,
+      "source_ids": [
+        "CN20050225",
+        "CN20050210"
+      ],
+      "source_skill_label": "乌力化",
+      "positions": [
+        {
+          "template_id": 170,
+          "name": "烏力王",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            117
+          ],
+          "row_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+          "graphic": 101766,
+          "elements": [
+            10,
+            90,
+            0,
+            0
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 631,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            12
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_claim": {
+        "named_pet": "乌力王",
+        "dominant_element": "水",
+        "reported_effect_context": [
+          "沉默",
+          "落马",
+          "魔障"
+        ],
+        "rebirth_count": 2,
+        "approximate_total_growth": 7.6,
+        "reported_hit_rate_change": "相较测试降低（未给数值）"
+      },
+      "qualification": "PERIOD_PLAYER_NAMED_SKILL_AND_TEST_CONTEXT",
+      "limits": "Secondary test data summary, no exact panel or full growth range, no native effect proof."
+    },
+    {
+      "skill_id": 625,
+      "source_ids": [
+        "CN20050210"
+      ],
+      "source_skill_label": "媚惑",
+      "positions": [
+        {
+          "template_id": 148,
+          "name": "弗麗雅",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            104
+          ],
+          "row_sha256": "20a33d53c4435355ea3478b80d6491ccba7b3c2dd9c81485ebadf4c7239ea6f6",
+          "graphic": 101743,
+          "elements": [
+            90,
+            10,
+            0,
+            0
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 625,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            10
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 149,
+          "name": "弗麗露",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            105
+          ],
+          "row_sha256": "fe52d340cfdc11a7ba29551195f5dd895c6612b70c5a7dc1524b0f6e66b44357",
+          "graphic": 101744,
+          "elements": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 625,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            10
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_claim": {
+        "skill_mentioned": true,
+        "pet_name_not_stated": true
+      },
+      "qualification": "SKILL_LABEL_CONTEXT_ONLY_NOT_NAMED_PET_JOIN"
+    },
+    {
+      "skill_id": 638,
+      "source_ids": [
+        "CN20121025"
+      ],
+      "source_skill_label": "群蜂乱舞改",
+      "positions": [
+        {
+          "template_id": 1178,
+          "name": "沃克比",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            458
+          ],
+          "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+          "graphic": 101867,
+          "elements": [
+            0,
+            0,
+            70,
+            30
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 638,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            17
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 1179,
+          "name": "沃斯姆",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            459
+          ],
+          "row_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+          "graphic": 101868,
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "slot_index": 2,
+          "configured_skill_id": 638,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "HF89_scope": true,
+          "HF89_pointer": [
+            "rows",
+            17
+          ],
+          "official_birth_skill_verified": false,
+          "official_acquisition_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_claim": {
+        "named_pet": "沃比克",
+        "dominant_element": "火",
+        "variant": "改",
+        "effect": "报道描述当回合麻痹",
+        "event_start": "2012-10-24",
+        "event_scope": "8.5",
+        "reward_rule": "最小且唯一幸运数字",
+        "actual_reward_verified": false
+      },
+      "qualification": "DISTINCT_PRINTED_NAME_AND_MODIFIED_SKILL_CONTEXT_ONLY",
+      "limits": "沃比克 vs 沃克比 distinct literals; do not map to original 638, infer identity or apply modified duration to base skill. Prior event now has named reward but no new event count."
+    }
+  ],
+  "summary": {
+    "direct_pages": 5,
+    "new_url_identities_within_bounded_check": 4,
+    "previous_source_access_upgrades": 1,
+    "named_direct_skill_ids_within_HF89": 3,
+    "HF89_configured_positions_with_named_direct_context": 4,
+    "supplemental_named_template_positions": 1,
+    "operator_advertised_innate_positions": 3,
+    "skill_only_context_ids": 1,
+    "modified_variant_context_ids": 1,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "remaining_HF89_direct_named_gap": [
+    625,
+    627,
+    632,
+    635,
+    638
+  ],
+  "stop": "Existing 2005/2007 indexed guides not reintroduced as new evidence; no further identical searches without a new accessible source. Continue remaining direct named skill gaps or original master/actual source bytes.",
+  "limits": [
+    "No claim exhaustive source-registry dedup. Existing 2007 index evidence covers all eight baseline missing skill IDs; this receipt changes direct source strength only.",
+    "2011 operator-attributed reports describe promoted later pets, not authenticated same deployment of claimed TW75 master.",
+    "2012 event was already counted; named reward supersedes earlier unnamed observation without changing historical original receipt.",
+    "Private-server and mobile results excluded; no proprietary assets retained."
+  ],
+  "original_assets_published": false
+}
