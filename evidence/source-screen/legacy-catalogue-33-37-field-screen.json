@@ -1,0 +1,1788 @@
+{
+  "schema": "stoneage.pet.legacy_catalogue_33_37_field_screen.r1",
+  "date": "2026-11-29",
+  "pet_base": "54acb188bfa50d7d88fcee3ed418d96135e9b122",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "prior48": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+    "prior84": "b45c2066113d69b474cf62eaad2145805f7fc438",
+    "sheep11": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+    "priorR25": "d280f8054920fed6d249f5add4f415dc1dcf4f27"
+  },
+  "sources": [
+    {
+      "page": 33,
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow33.htm",
+      "date": null,
+      "edition": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "birth_and_growth": "BLANK_ALL_ROWS",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER"
+    },
+    {
+      "page": 34,
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow34.htm",
+      "date": null,
+      "edition": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "birth_and_growth": "BLANK_ALL_ROWS",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER"
+    },
+    {
+      "page": 35,
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow35.htm",
+      "date": null,
+      "edition": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "birth_and_growth": "BLANK_ALL_ROWS",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER"
+    },
+    {
+      "page": 36,
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow36.htm",
+      "date": null,
+      "edition": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "birth_and_growth": "BLANK_ALL_ROWS",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER"
+    },
+    {
+      "page": 37,
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow37.htm",
+      "date": null,
+      "edition": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "birth_and_growth": "BLANK_ALL_ROWS",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER"
+    }
+  ],
+  "dedup": {
+    "url_search": "pages 33,34,37 previously indexed; 35,36 no matches in bounded code search",
+    "prior_records": "HF48, HF84, HF11 and R25 delta2 linked by actual row index; no new independent source for those observations",
+    "scope": "bounded repository search not exhaustive; candidate counts not species count"
+  },
+  "rows": [
+    {
+      "page": 33,
+      "number": 245,
+      "name": "翟贝里恩",
+      "lines": [
+        8,
+        21
+      ],
+      "source": {
+        "elements": [
+          0,
+          0,
+          10,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "万事具备活动赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 986,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "翟貝里恩",
+          "graphic": 101437,
+          "row_sha256": "a98522c81716ed77088ba55ffd401407a94c543299da0a052a204fc78c90b822",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            339
+          ],
+          "element_values": [
+            0,
+            0,
+            100,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        },
+        {
+          "template_id": 335,
+          "role": "SHARED_GRAPHIC_DIFFERENT_NAME",
+          "master_name": "雷帝斯洛",
+          "graphic": 101437,
+          "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            187
+          ],
+          "element_values": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "element_agreement": false,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            5
+          ],
+          "scope": "existing name, element and acquisition observation"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 33,
+      "number": 246,
+      "name": "赫拉克勒斯",
+      "lines": [
+        23,
+        35
+      ],
+      "source": {
+        "elements": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "万事具备活动赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 985,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "赫拉克勒斯",
+          "graphic": 101438,
+          "row_sha256": "332c0fa9b3f07f0aa993c619385ab42601b46937729f824be748a627bbe510d0",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            338
+          ],
+          "element_values": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            4
+          ],
+          "scope": "existing name, element and acquisition observation"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 33,
+      "number": 250,
+      "name": "洛奇斯德",
+      "lines": [
+        37,
+        49
+      ],
+      "source": {
+        "elements": [
+          0,
+          10,
+          0,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "魔法牌兑换赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1047,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "洛奇斯德",
+          "graphic": 101442,
+          "row_sha256": "ab640f96ffaf6e3f9efea509074a02dc30cb6de115dc664d6ee302474d8479e3",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            388
+          ],
+          "element_values": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 33,
+      "number": 251,
+      "name": "缪那",
+      "lines": [
+        51,
+        63
+      ],
+      "source": {
+        "elements": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "魔法牌兑换赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1048,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "繆那",
+          "graphic": 101443,
+          "row_sha256": "9bca4d6c36b6d45f8a4cbe05802876dcb30a20363b70877511b86202faa51081",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            389
+          ],
+          "element_values": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            6
+          ],
+          "scope": "existing name, element and acquisition observation"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 33,
+      "number": 306,
+      "name": "雷帝斯洛",
+      "lines": [
+        65,
+        77
+      ],
+      "source": {
+        "elements": null,
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "魔法牌兑换赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1060,
+          "role": "REFERENCE_CANDIDATE_NOT_ELEMENT_SELECTED",
+          "master_name": "雷帝斯洛",
+          "graphic": 101501,
+          "row_sha256": "29fa18adda9b58472d0324356a730f152fe1f0eeb0ebb21497f3514ce9a34f05",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            401
+          ],
+          "element_values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "element_agreement": null,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        },
+        {
+          "template_id": 335,
+          "role": "SAME_NAME_VARIANT",
+          "master_name": "雷帝斯洛",
+          "graphic": 101437,
+          "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            187
+          ],
+          "element_values": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "element_agreement": null,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "UNRESOLVED_ELEMENT_NO_PREFERRED_IDENTITY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "context",
+            0
+          ],
+          "scope": "existing blank element limitation"
+        },
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "context",
+            1
+          ],
+          "scope": "existing blank element limitation"
+        },
+        {
+          "blob": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+          "pointer": [
+            "rows",
+            3
+          ],
+          "scope": "existing strict gap and source context retained"
+        },
+        {
+          "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+          "pointer": [
+            "raidisiluo_catalogue_cross_reference"
+          ],
+          "scope": "same reward claim, not new source"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 34,
+      "number": 302,
+      "name": "查洛奇斯",
+      "lines": [
+        8,
+        20
+      ],
+      "source": {
+        "elements": [
+          8,
+          2,
+          0,
+          0
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "民国92年1–3月超级来吉卡赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1056,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "查洛奇斯",
+          "graphic": 101607,
+          "row_sha256": "12d033e9cea9e89a1f4351503dee515104a3bc98ef5a359575f0597ab27c0f67",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            397
+          ],
+          "element_values": [
+            80,
+            20,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            0
+          ],
+          "scope": "existing name, element and acquisition observation"
+        },
+        {
+          "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+          "pointer": [
+            "catalogue",
+            "rows",
+            0
+          ],
+          "scope": "existing source identity and shared acquisition date; not independent evidence"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 34,
+      "number": 303,
+      "name": "查洛可利",
+      "lines": [
+        22,
+        34
+      ],
+      "source": {
+        "elements": [
+          0,
+          8,
+          2,
+          0
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "民国92年1–3月超级来吉卡赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1057,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "查洛可利",
+          "graphic": 101608,
+          "row_sha256": "796c3998557ba8c6b252704b33546969a7e4d6cf4e075cc32b574cadd6cce8c8",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            398
+          ],
+          "element_values": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            1
+          ],
+          "scope": "existing name, element and acquisition observation"
+        },
+        {
+          "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+          "pointer": [
+            "catalogue",
+            "rows",
+            1
+          ],
+          "scope": "existing source identity and shared acquisition date; not independent evidence"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 34,
+      "number": 304,
+      "name": "查洛毕尔",
+      "lines": [
+        36,
+        48
+      ],
+      "source": {
+        "elements": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "民国92年1–3月超级来吉卡赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1058,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "查洛畢爾",
+          "graphic": 101609,
+          "row_sha256": "fcbe0f4ec62c468dc695597affb6ab378820b4febd42489ab1fbf856ad72c460",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            399
+          ],
+          "element_values": [
+            0,
+            0,
+            80,
+            20
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            2
+          ],
+          "scope": "existing name, element and acquisition observation"
+        },
+        {
+          "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+          "pointer": [
+            "catalogue",
+            "rows",
+            2
+          ],
+          "scope": "existing source identity and shared acquisition date; not independent evidence"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 34,
+      "number": 305,
+      "name": "查洛比克",
+      "lines": [
+        50,
+        62
+      ],
+      "source": {
+        "elements": [
+          2,
+          0,
+          0,
+          8
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "民国92年1–3月超级来吉卡赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1059,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "查洛比克",
+          "graphic": 101610,
+          "row_sha256": "e1667558452f3c380ee39fd71c472094fdeb543c7afd09530b5163747672280b",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            400
+          ],
+          "element_values": [
+            20,
+            0,
+            0,
+            80
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "cc24932976455bfe12b04f3fc0c6a8775d4940c9",
+          "pointer": [
+            "rows",
+            3
+          ],
+          "scope": "existing name, element and acquisition observation"
+        },
+        {
+          "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+          "pointer": [
+            "catalogue",
+            "rows",
+            3
+          ],
+          "scope": "existing source identity and shared acquisition date; not independent evidence"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 35,
+      "number": 298,
+      "name": "帖尼布",
+      "lines": [
+        8,
+        21
+      ],
+      "source": {
+        "elements": [
+          7,
+          0,
+          0,
+          3
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "双蜥包赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1052,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "帖尼布",
+          "graphic": 101493,
+          "row_sha256": "3b6e17c4dba0809b63228c7ec32890fc2abfbb4f933b30ecfffced315bf2e3bc",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            393
+          ],
+          "element_values": [
+            70,
+            0,
+            0,
+            30
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 35,
+      "number": 299,
+      "name": "帖尼贝",
+      "lines": [
+        23,
+        35
+      ],
+      "source": {
+        "elements": [
+          3,
+          7,
+          0,
+          0
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "双蜥包赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1053,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "帖尼貝",
+          "graphic": 101494,
+          "row_sha256": "8f670329f7940ef2aa74e350ed62c65bb80edfcb85721669fde666cbda3a0203",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            394
+          ],
+          "element_values": [
+            30,
+            70,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 35,
+      "number": 300,
+      "name": "帖尼恩",
+      "lines": [
+        37,
+        49
+      ],
+      "source": {
+        "elements": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "双蜥包赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1054,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "帖尼恩",
+          "graphic": 101495,
+          "row_sha256": "c62d9765413afb11be607c59563c8bbfffc8ba7b8ff854725cebcb07cbe12144",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            395
+          ],
+          "element_values": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 35,
+      "number": 301,
+      "name": "帖尼斯",
+      "lines": [
+        51,
+        63
+      ],
+      "source": {
+        "elements": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "capacity": 6,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "双蜥包赠品",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 1055,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "帖尼斯",
+          "graphic": 101496,
+          "row_sha256": "cce6787e391435c91b97804d5f765888361ed9135e573a52ae89e5039fd51a48",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            396
+          ],
+          "element_values": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 36,
+      "number": 252,
+      "name": "库玛斯",
+      "lines": [
+        8,
+        21
+      ],
+      "source": {
+        "elements": [
+          6,
+          0,
+          0,
+          4
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 989,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "庫瑪斯",
+          "graphic": 101444,
+          "row_sha256": "dcd2ceb280629206fb773088b6cc66e5914c2f727a01f998ccd4e8d6fe244864",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            340
+          ],
+          "element_values": [
+            60,
+            0,
+            0,
+            40
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 36,
+      "number": 253,
+      "name": "雷玛特",
+      "lines": [
+        23,
+        35
+      ],
+      "source": {
+        "elements": [
+          0,
+          8,
+          2,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 990,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "雷瑪特",
+          "graphic": 101445,
+          "row_sha256": "332e8f5465df202d9ac0cdd28c0619195ed965bfa900d5fe8ef5bed1a5fc7b31",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            341
+          ],
+          "element_values": [
+            0,
+            90,
+            10,
+            0
+          ],
+          "element_agreement": false,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 36,
+      "number": 254,
+      "name": "菲斯玛",
+      "lines": [
+        37,
+        49
+      ],
+      "source": {
+        "elements": [
+          0,
+          7,
+          3,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 991,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "菲斯瑪",
+          "graphic": 101446,
+          "row_sha256": "feba0bf451e0c3a224627395a0966ffa0a89dd8294613e786c63d1d417519079",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            342
+          ],
+          "element_values": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "element_agreement": false,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 36,
+      "number": 255,
+      "name": "贝库尔",
+      "lines": [
+        51,
+        63
+      ],
+      "source": {
+        "elements": [
+          1,
+          0,
+          0,
+          9
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 992,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "貝庫爾",
+          "graphic": 101447,
+          "row_sha256": "5aaa78e8e2c3b151b320d6ea1bc1af934e0d5b38d1d1badc4e0ecae9f5f8f281",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            343
+          ],
+          "element_values": [
+            10,
+            0,
+            0,
+            90
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 37,
+      "number": 256,
+      "name": "史奈克特",
+      "lines": [
+        8,
+        21
+      ],
+      "source": {
+        "elements": [
+          7,
+          0,
+          0,
+          3
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 993,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "史奈克特",
+          "graphic": 101448,
+          "row_sha256": "5db4704b9a7966812e0e104fa186044f020304af224e4c472d2c1009a009fd16",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            344
+          ],
+          "element_values": [
+            70,
+            0,
+            0,
+            30
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        },
+        {
+          "template_id": 135,
+          "role": "SAME_NAME_VARIANT",
+          "master_name": "史奈克特",
+          "graphic": 101722,
+          "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            95
+          ],
+          "element_values": [
+            90,
+            10,
+            0,
+            0
+          ],
+          "element_agreement": false,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "b45c2066113d69b474cf62eaad2145805f7fc438",
+          "pointer": [
+            "context",
+            1
+          ],
+          "scope": "existing same-source comparison"
+        },
+        {
+          "blob": "b45c2066113d69b474cf62eaad2145805f7fc438",
+          "pointer": [
+            "context",
+            3
+          ],
+          "scope": "existing same-source comparison"
+        },
+        {
+          "blob": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+          "pointer": [
+            "rows",
+            1
+          ],
+          "scope": "existing strict gap and source context retained"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 37,
+      "number": 257,
+      "name": "葛利斯奈",
+      "lines": [
+        23,
+        35
+      ],
+      "source": {
+        "elements": [
+          3,
+          7,
+          0,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 994,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "葛利斯奈",
+          "graphic": 101449,
+          "row_sha256": "199b86919962418e87d046096cb3ef0f0b92dd6d4d6d38599cb8f9b66c7fa57e",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            345
+          ],
+          "element_values": [
+            30,
+            70,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        },
+        {
+          "template_id": 136,
+          "role": "SAME_NAME_VARIANT",
+          "master_name": "葛利斯奈",
+          "graphic": 101721,
+          "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            96
+          ],
+          "element_values": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "element_agreement": false,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [
+        {
+          "blob": "b45c2066113d69b474cf62eaad2145805f7fc438",
+          "pointer": [
+            "context",
+            2
+          ],
+          "scope": "existing same-source comparison"
+        },
+        {
+          "blob": "b45c2066113d69b474cf62eaad2145805f7fc438",
+          "pointer": [
+            "context",
+            4
+          ],
+          "scope": "existing same-source comparison"
+        },
+        {
+          "blob": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+          "pointer": [
+            "rows",
+            2
+          ],
+          "scope": "existing strict gap and source context retained"
+        }
+      ],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 37,
+      "number": 258,
+      "name": "艾柏瑞",
+      "lines": [
+        37,
+        49
+      ],
+      "source": {
+        "elements": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 995,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "艾柏瑞",
+          "graphic": 101450,
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "element_values": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        },
+        {
+          "template_id": 121,
+          "role": "SAME_NAME_VARIANT",
+          "master_name": "艾柏瑞",
+          "graphic": 101723,
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "element_values": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "element_agreement": false,
+          "capacity": 5,
+          "capacity_agreement": false,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "page": 37,
+      "number": 259,
+      "name": "拉特利",
+      "lines": [
+        51,
+        63
+      ],
+      "source": {
+        "elements": [
+          0,
+          0,
+          3,
+          7
+        ],
+        "capacity": 7,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "acquisition": "孵化后宠物",
+        "appearance": "SOURCE_STATES_NO_APPEARANCE",
+        "birth": null,
+        "growth": null,
+        "birth_status": "BLANK",
+        "growth_status": "BLANK"
+      },
+      "candidate_templates": [
+        {
+          "template_id": 996,
+          "role": "PRIMARY_NAME_CANDIDATE",
+          "master_name": "拉特利",
+          "graphic": 101451,
+          "row_sha256": "ff0945128bee75fd26140b97991ae455d1cec3dacfca130399fb346e66403009",
+          "pointer": [
+            "pet_flag_1_field_projections",
+            347
+          ],
+          "element_values": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "element_agreement": true,
+          "capacity": 7,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "positive_skill_count": 2,
+          "skill_count_agreement": true
+        }
+      ],
+      "identity_status": "NAME_AND_FIELD_CANDIDATE_ONLY",
+      "prior": [],
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "pages": 5,
+    "source_rows": 21,
+    "source_birth_rows": 0,
+    "source_growth_rows": 0,
+    "matched_name_rows": 21,
+    "prior_linked_rows": 10,
+    "rows_without_prior_pointer_in_checked_scope": 11,
+    "primary_element_known": 20,
+    "primary_element_agreement": 18,
+    "primary_capacity_agreement": 21,
+    "candidate_positions": 26,
+    "distinct_candidate_ids": 25,
+    "model_enumerations": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "No numeric birth or growth observations, so no numerical enumeration.",
+    "Blank elements for 306 are unknown, not explicit zero or all100; candidate 1060 is reference ordering only, 335 retained; shared graphic 986 does not establish identity.",
+    "Same-name 135/136/121 variants differ in elements from 993/994/995; retain separate, do not transfer acquisition.",
+    "All rows have source appearance status not appeared; hatching/gift description does not prove actual hatching or release. ROC year92 maps to 2003, event claim not source date.",
+    "No new original game bytes or official field closure."
+  ],
+  "next": "Proceed remaining directly linked catalogue pages, verify actual printed numbers and coverage; retain all strict residual gaps and prioritize high-version original sources.",
+  "original_assets_published": false
+}
