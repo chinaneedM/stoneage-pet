@@ -24,3 +24,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [HF89 skill training index expansion](evidence/source-screen/HF89-2007-skill-training-index-delta.json): expanded indexed text of a previously blocked 2007 guide; nine skills, sixteen configured positions, no new independent source or official birth-skill closure.
 
 - [2004/2011 bovine promotional context](evidence/source-screen/TW2004-CN2011-bovine-acquisition-skill-context.json): new indexed 2011 points-redemption and fire-bovine innate skill claim, older 2004 event corroboration not counted as new event; two source-scoped master keys retain graphic-name conflicts.
+
+- [2003 dinosaur panel and growth context](evidence/source-screen/CN-20030226-dinosaur-growth-context.json): direct contemporary player record; four named rows, six preserved candidate master keys and one spelling-variant hypothesis; no official range or identity closure.
