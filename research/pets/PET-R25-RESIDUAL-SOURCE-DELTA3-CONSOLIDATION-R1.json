@@ -1,0 +1,739 @@
+{
+  "schema": "stoneage.pet.r25.residual_source_delta3_consolidation.r1",
+  "date": "2026-11-29",
+  "base_head": "bf740a7e45aedbff6c0aba04c4445d055fc8c6fe",
+  "base_tree": "1e0202b1d90ffcd91eb40cb06e39696314382e2b",
+  "input_blobs": {
+    "hf87": "a18c6d69c49069f54e4139f916e64d90d387dbfd",
+    "hf15": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "hf16": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "delta1": "6fe5394925406fd94293de3053be856e2b70d79a",
+    "delta2": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+    "source_registry": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0"
+  },
+  "scope": "Final four of fourteen R25 V3 strict residual templates; consolidates three passes without counting existing evidence as new.",
+  "sources": [
+    {
+      "id": "CAT28",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow28.htm",
+      "date": null,
+      "grade": "DIRECT_LEGACY_CATALOGUE_UNDATED",
+      "lines": [
+        95,
+        110
+      ],
+      "claims": {
+        "catalogue_no": 222,
+        "elements": [
+          0,
+          50,
+          50,
+          0
+        ],
+        "birth_panel": [
+          54,
+          9,
+          9,
+          6
+        ],
+        "capacity": 5,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "growth_range": null,
+        "level1_acquisition": null,
+        "appearance": null
+      },
+      "limits": "Publication date, deployment, individual level/gear and data provenance unverified. Unknown growth and locations not zero or impossible."
+    },
+    {
+      "id": "PTT20110601",
+      "url": "https://pttgamer.com/StoneAge/1Dvbeh-s",
+      "date": "2011-06-01",
+      "grade": "DIRECT_PLAYER_COMPILATION_DATED",
+      "lines": [
+        28,
+        65
+      ],
+      "claims": {
+        "name": "諾克斯",
+        "family": "洛克斯系",
+        "elements": [
+          0,
+          50,
+          50,
+          0
+        ]
+      },
+      "limits": "Post records element grouping only; comment about locked pets is generic and speculative, not proof about Nox. May derive from older catalogue; not proven independent."
+    },
+    {
+      "id": "SINA20030407",
+      "url": "https://games.sina.com.cn/zhqu/sta/cwzl/chongwu03.shtml",
+      "date": "2003-04-07",
+      "grade": "EXISTING_REGISTERED_PERIOD_PLAYER_CATALOGUE_REUSE",
+      "lines": [
+        155,
+        158
+      ],
+      "claims": {
+        "catalogue_no": 222,
+        "elements": [
+          0,
+          50,
+          50,
+          0
+        ],
+        "acquisition": null
+      },
+      "limits": "Previously registered source, not new evidence source. Blank location field not a negative proof."
+    }
+  ],
+  "new_rows": [
+    {
+      "template_id": 116,
+      "master_name": "歐胖達",
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "graphic": 101714,
+      "master_elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "selected_instances": [
+        {
+          "instance_id": 2398,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "client_name_slots": [
+        [
+          "sa.exe",
+          430
+        ],
+        [
+          "sb.exe",
+          430
+        ],
+        [
+          "sc.exe",
+          430
+        ],
+        [
+          "sd.exe",
+          430
+        ]
+      ],
+      "master_skill_slot_capacity": 6,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_ranges": [
+        [
+          48,
+          61
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "source_ids": [],
+      "panel_check": null,
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "search_stop": "Modern nonofficial catalogues only or already indexed 2005 quiz; require genuinely new qualified source."
+    },
+    {
+      "template_id": 130,
+      "master_name": "奇路卡",
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "graphic": 101712,
+      "master_elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "selected_instances": [
+        {
+          "instance_id": 2414,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "client_name_slots": [
+        [
+          "sa.exe",
+          428
+        ],
+        [
+          "sb.exe",
+          428
+        ],
+        [
+          "sc.exe",
+          428
+        ],
+        [
+          "sd.exe",
+          428
+        ]
+      ],
+      "master_skill_slot_capacity": 4,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_ranges": [
+        [
+          57,
+          72
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "source_ids": [],
+      "panel_check": null,
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "search_stop": "Modern nonofficial catalogues only or already indexed 2005 quiz; require genuinely new qualified source."
+    },
+    {
+      "template_id": 147,
+      "master_name": "佛克斯",
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "graphic": 101748,
+      "master_elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "selected_instances": [
+        {
+          "instance_id": 2461,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "client_name_slots": [
+        [
+          "sa.exe",
+          454
+        ],
+        [
+          "sb.exe",
+          454
+        ],
+        [
+          "sc.exe",
+          454
+        ],
+        [
+          "sd.exe",
+          454
+        ]
+      ],
+      "master_skill_slot_capacity": 6,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_ranges": [
+        [
+          45,
+          58
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "source_ids": [],
+      "panel_check": null,
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "search_stop": "Modern nonofficial catalogues only or already indexed 2005 quiz; require genuinely new qualified source."
+    },
+    {
+      "template_id": 822,
+      "master_name": "諾克斯",
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "graphic": 100917,
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "selected_instances": [
+        {
+          "instance_id": 1655,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "client_join_status": "NAME_ONLY_IN_TW85_GRID",
+      "client_name_slots": [
+        [
+          "sa.exe",
+          278
+        ],
+        [
+          "sb.exe",
+          278
+        ],
+        [
+          "sc.exe",
+          278
+        ],
+        [
+          "sd.exe",
+          278
+        ]
+      ],
+      "master_skill_slot_capacity": 5,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_ranges": [
+        [
+          48,
+          62
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "source_ids": [
+        "CAT28",
+        "PTT20110601",
+        "SINA20030407"
+      ],
+      "panel_check": {
+        "panel_order": [
+          "HP",
+          "ATK",
+          "DEF",
+          "AGI"
+        ],
+        "sample": [
+          54,
+          9,
+          9,
+          6
+        ],
+        "marginal_checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_support_not_tested": true,
+        "capacity_matches": true,
+        "official_model_verified": false
+      },
+      "classification": "PANEL_MARGINAL_COMPATIBLE",
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "search_stop": "New exact carrier/deployment or dated original acquisition source, not repeat catalogue search."
+    }
+  ],
+  "consolidated_rows": [
+    {
+      "template_id": 115,
+      "name": "胖達多",
+      "graphic": 101720,
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "row_sha256": "c55e86429f8a24e687eadfe681e7ef3ddd24fd19125605531445367767d69f41",
+      "classification": "ACQUISITION_CONTEXT_ONLY",
+      "prior_source_delta1": true,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "DATED_OPERATOR_OR_PLAY_RECORD_IDENTIFYING_VARIANT"
+      ]
+    },
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "graphic": 101714,
+      "master_elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": false,
+      "source_delta3": true,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "graphic": 101712,
+      "master_elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": false,
+      "source_delta3": true,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 135,
+      "name": "史奈克特",
+      "graphic": 101722,
+      "master_elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "classification": "ELEMENT_CONFLICT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 136,
+      "name": "葛利斯奈",
+      "graphic": 101721,
+      "master_elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "classification": "ELEMENT_CONFLICT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "graphic": 101748,
+      "master_elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "classification": "NO_NEW_QUALIFIED_CONTEXT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": false,
+      "source_delta3": true,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 335,
+      "name": "雷帝斯洛",
+      "graphic": 101437,
+      "master_elements": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+      "classification": "ACQUISITION_CONTEXT_ONLY",
+      "prior_source_delta1": false,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "graphic": 100892,
+      "master_elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "classification": "PANEL_MARGINAL_COMPATIBLE",
+      "prior_source_delta1": false,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "graphic": 100904,
+      "master_elements": [
+        60,
+        0,
+        0,
+        40
+      ],
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "classification": "PANEL_CONFLICT",
+      "prior_source_delta1": false,
+      "prior_source_delta2": true,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "EXACT_SAME_DEPLOYMENT_MASTER_ROW",
+        "SAME_BUILD_SCRIPT_OR_POSITIVE_REGION_ENTRY"
+      ]
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "graphic": 100917,
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "classification": "PANEL_MARGINAL_COMPATIBLE",
+      "prior_source_delta1": false,
+      "prior_source_delta2": false,
+      "source_delta3": true,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 1075,
+      "name": "貝沃特",
+      "graphic": 101570,
+      "master_elements": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa",
+      "classification": "ACQUISITION_CONTEXT_ONLY",
+      "prior_source_delta1": true,
+      "prior_source_delta2": false,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 1076,
+      "name": "貝恩斯",
+      "graphic": 101571,
+      "master_elements": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46",
+      "classification": "ACQUISITION_CONTEXT_ONLY",
+      "prior_source_delta1": true,
+      "prior_source_delta2": false,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "graphic": 101545,
+      "master_elements": [
+        30,
+        70,
+        0,
+        0
+      ],
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "classification": "UNQUALIFIED_LATER_ROUTE",
+      "prior_source_delta1": true,
+      "prior_source_delta2": false,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "graphic": 101546,
+      "master_elements": [
+        70,
+        0,
+        0,
+        30
+      ],
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "classification": "UNQUALIFIED_LATER_ROUTE",
+      "prior_source_delta1": true,
+      "prior_source_delta2": false,
+      "source_delta3": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true,
+      "reopen_on": [
+        "NEW_ACCESSIBLE_SAME_DEPLOYMENT_ACQUISITION_SOURCE"
+      ]
+    }
+  ],
+  "summary": {
+    "reviewed_all": 14,
+    "classified_context_counts": {
+      "ACQUISITION_CONTEXT_ONLY": 4,
+      "NO_NEW_QUALIFIED_CONTEXT": 3,
+      "ELEMENT_CONFLICT": 2,
+      "PANEL_MARGINAL_COMPATIBLE": 2,
+      "PANEL_CONFLICT": 1,
+      "UNQUALIFIED_LATER_ROUTE": 2
+    },
+    "strict_gaps_remaining": 14,
+    "official_closures": 0,
+    "new_qualified_same_deployment_master": false
+  },
+  "dedup": "CAT28 and PTT post ID not present in checked canonical registry/HF87/HF63/HF94; SINA 2003 and 2005 quiz sn=2614 already registered; modern fan mirrors not independent, no paid sources.",
+  "next": "Stop repeated broad name queries for this batch. New exact original master/deployment evidence reopens individual rows. Continue high-version R124 residual source queue; original PC only.",
+  "original_assets_published": false
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "stoneage.pet.r124.graphic_crosscheck.r1",
+  "date": "2026-11-29",
+  "base_head": "edf94955d1a64990eb5f764cc49f44525a6b13f6",
+  "base_tree": "bf199aafb684928a774e794400d2f7f854a039b9",
+  "scope": "Existing private derived residual overlay only; not independent original pixel or master verification.",
+  "audit": {
+    "classification": {
+      "BOTH_EQUAL": 1,
+      "BOTH_INTERSECT": 52,
+      "CN_ONLY": 7
+    },
+    "cn_cross_group_collisions": {},
+    "cn_unique_graphics": 60,
+    "groups": 60,
+    "json_sha256": "f038f828f1d2aa5ea898db828cd5694abb39d34b431560b5207deaaf89bca3e7",
+    "official_identity_closures": 0,
+    "overlay_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+    "positions": 215,
+    "tw_candidate_graphics": 169,
+    "tw_carriers": 155,
+    "tw_carriers_containing_cn_anchor": 149,
+    "tw_cross_group_collisions": {
+      "101961": [
+        "g14",
+        "g27"
+      ],
+      "101962": [
+        "g22",
+        "g33"
+      ],
+      "101963": [
+        "g12",
+        "g30"
+      ],
+      "101964": [
+        "g13",
+        "g39"
+      ],
+      "101967": [
+        "g11",
+        "g47"
+      ],
+      "101968": [
+        "g46",
+        "g48"
+      ],
+      "101979": [
+        "g20",
+        "g29"
+      ]
+    },
+    "tw_missing_cn_anchor": [
+      {
+        "cn_graphic": 101967,
+        "group": "g11",
+        "key": "TW85:sb.exe:542",
+        "tw_graphics": [
+          101992
+        ]
+      },
+      {
+        "cn_graphic": 101963,
+        "group": "g12",
+        "key": "TW85:sb.exe:538",
+        "tw_graphics": [
+          101988
+        ]
+      },
+      {
+        "cn_graphic": 101964,
+        "group": "g13",
+        "key": "TW85:sb.exe:539",
+        "tw_graphics": [
+          101989
+        ]
+      },
+      {
+        "cn_graphic": 101961,
+        "group": "g14",
+        "key": "TW85:sb.exe:536",
+        "tw_graphics": [
+          101986
+        ]
+      },
+      {
+        "cn_graphic": 101962,
+        "group": "g33",
+        "key": "TW85:sb.exe:537",
+        "tw_graphics": [
+          101987
+        ]
+      },
+      {
+        "cn_graphic": 101968,
+        "group": "g48",
+        "key": "TW85:sb.exe:543",
+        "tw_graphics": [
+          101993
+        ]
+      }
+    ]
+  },
+  "source_screen": [
+    {
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=296275",
+      "alias_urls": [
+        "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=4&parent=5378&sn=5493",
+        "https://forum.gamer.com.tw/C.php?bsn=1571&gothis=296275&page=1&snA=81885"
+      ],
+      "grade": "LATER_INDEX_ONLY_DIRECT_403_DEPLOYMENT_UNVERIFIED",
+      "groups": [
+        "g31",
+        "g34",
+        "g36",
+        "g44"
+      ],
+      "claim": "Indexed snake-year spring event names four possible package rewards; later event not proof of historical 8.5 release."
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=6&parent=5139&sn=5327",
+      "alias_urls": [
+        "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196"
+      ],
+      "date": "2019",
+      "grade": "LATER_INDEX_ONLY_DIRECT_403_DEPLOYMENT_UNVERIFIED",
+      "groups": [
+        "g10",
+        "g11",
+        "g40",
+        "g41",
+        "g45",
+        "g48",
+        "g55",
+        "g59"
+      ],
+      "claim": "Index lists named shells, meats and food; item names are not a pet reward or release claim."
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=2&parent=5197&sn=5199",
+      "date": "2022-01-29 edit",
+      "grade": "LATER_PLAYER_INDEX_ONLY_DIRECT_403_DEPLOYMENT_UNVERIFIED",
+      "groups": [
+        "g53"
+      ],
+      "claim": "Player reports silver tiger tooth summons Mo Ke; not evidence that CN85 slot 615 is same deployed identity."
+    },
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81700",
+      "alias_urls": [
+        "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=296120"
+      ],
+      "grade": "LATER_PLAYER_INDEX_ONLY_DIRECT_403_DEPLOYMENT_UNVERIFIED",
+      "groups": [
+        "g12",
+        "g14"
+      ],
+      "claim": "Player discusses scythe dragon names and lack of open capture; no verified acquisition or historical deployment."
+    }
+  ],
+  "excluded": [
+    "Private-server and emulator guides, even if attributed to lost 石器的天空 guide; original source not retrieved.",
+    "Undated unofficial pet catalogs and derivative mirrors.",
+    "2019 item names and 2022 or later reward reports do not prove original 8.5 configurations."
+  ],
+  "dedup_scope": "Exact indexed URL fragments checked against canonical source registry blob 674b15ee41e5e20230934d39ed8c6c2a3cf928f0; absent there, not exhaustive prior branch search. Mirrors grouped. No private-server configurations used.",
+  "guardrails": [
+    "Never promote same-name or same-graphic match to exact same-deployment identity.",
+    "Preserve carrier identity lane/program/ordinal and graphic candidate list independently.",
+    "No automated transfer of original stats, skills, release or acquisition on this result.",
+    "Original asset bytes not published."
+  ],
+  "prior_strict_gaps_retained": 215,
+  "qualified_documentary_union": 224,
+  "official_species_count": null,
+  "official_field_closures": 0
+}

@@ -1,0 +1,430 @@
+{
+  "schema": "stoneage.pet.r25.residual_source_delta2.r1",
+  "date": "2026-11-29",
+  "base_head": "defda85920e62cdbd4fef897d4ec09aae89496a4",
+  "base_tree": "da70b258c65ecb7968cbbdbe985410822db25a2e",
+  "input_blobs": {
+    "hf87": "a18c6d69c49069f54e4139f916e64d90d387dbfd",
+    "hf16": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "hf63": "5affe17f1f280214e5a7fd41f8299912405bda10",
+    "hf94": "354e2aeaea8806def8386f9c070f78e9d5414374",
+    "source_registry": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0"
+  },
+  "scope": "Six of fourteen strict R25 acquisition gap templates; no source re-extraction or browser work",
+  "dedup": "Exact new source identifiers absent from checked registry and HF87/HF63/HF94; prior 2005 quiz and TZ indexed list not new independent evidence. Not exhaustive retrospective search.",
+  "sources": [
+    {
+      "id": "CN20120209",
+      "url": "https://games.sina.com.cn/o/n/2012-02-09/1338581086.shtml",
+      "date": "2012-02-09",
+      "grade": "DIRECT_CONTEMPORARY_OPERATOR_PROMOTION_VIA_PRESS",
+      "lines": [
+        238,
+        276
+      ]
+    },
+    {
+      "id": "CAT37",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow37.htm",
+      "date": null,
+      "grade": "DIRECT_LEGACY_CATALOGUE_UNDATED",
+      "lines": [
+        6,
+        35
+      ]
+    },
+    {
+      "id": "WIKI256",
+      "url": "https://wiki2.gamer.com.tw/wiki.php?f=M&n=2198%3A2004%E5%8F%B2%E5%A5%88%E5%85%8B%E7%89%B9&ss=2198",
+      "date": null,
+      "grade": "INDEXED_PLAYER_WIKI_DIRECT_403"
+    },
+    {
+      "id": "WIKI257",
+      "url": "https://wiki2.gamer.com.tw/wiki.php?f=M&n=2198%3A2004%E8%91%9B%E5%88%A9%E6%96%AF%E5%A5%88&ss=2198",
+      "date": null,
+      "grade": "INDEXED_PLAYER_WIKI_DIRECT_403"
+    },
+    {
+      "id": "TW20160613",
+      "url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=292257&subbsn=10",
+      "date": "2016-06-13",
+      "grade": "INDEXED_PLAYER_EVENT_REPORT_DIRECT_403"
+    },
+    {
+      "id": "CAT33",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow33.htm",
+      "date": null,
+      "grade": "DIRECT_LEGACY_CATALOGUE_UNDATED",
+      "lines": [
+        64,
+        77
+      ]
+    },
+    {
+      "id": "CAT21",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow21.htm",
+      "date": null,
+      "grade": "DIRECT_LEGACY_CATALOGUE_UNDATED",
+      "lines": [
+        106,
+        122
+      ]
+    },
+    {
+      "id": "CAT24",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow24.htm",
+      "date": null,
+      "grade": "DIRECT_LEGACY_CATALOGUE_UNDATED",
+      "lines": [
+        101,
+        117
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 115,
+      "master_name": "胖達多",
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "graphic": 101720,
+      "row_sha256": "c55e86429f8a24e687eadfe681e7ef3ddd24fd19125605531445367767d69f41",
+      "selected_instances": [
+        {
+          "instance_id": 2397,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CN20120209"
+        ],
+        "type": "DATED_OPERATOR_PROMOTION_NAME_AND_ELEMENT_SUPPORT",
+        "reported_elements": "水火，比例未载",
+        "acquisition": "日常任务荣誉值兑换",
+        "limits": "胜思大陆2012报道，具体2.5或8.5服未指明；不能移植至标称台湾7.5保存模板。"
+      },
+      "panel_comparison": null,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 135,
+      "master_name": "史奈克特",
+      "master_elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "graphic": 101722,
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "selected_instances": [
+        {
+          "instance_id": 2419,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CAT37",
+          "WIKI256",
+          "TW20160613"
+        ],
+        "type": "ELEMENT_CONFLICT_WITH_SAVED_TEMPLATE",
+        "catalogue_elements": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "catalogue_no": 256,
+        "acquisition": "玩家百科归于2004寻蛇猎人奖品；2016活动中另作战斗对象",
+        "limits": "两份目录可能有共同资料源；不得移植属性或取得方式。"
+      },
+      "panel_comparison": null,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 136,
+      "master_name": "葛利斯奈",
+      "master_elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "graphic": 101721,
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "selected_instances": [
+        {
+          "instance_id": 2420,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CAT37",
+          "WIKI257",
+          "TW20160613"
+        ],
+        "type": "ELEMENT_CONFLICT_WITH_SAVED_TEMPLATE",
+        "catalogue_elements": [
+          30,
+          70,
+          0,
+          0
+        ],
+        "catalogue_no": 257,
+        "acquisition": "玩家百科归于2004寻蛇猎人奖品；2016活动中另作战斗对象",
+        "limits": "两份目录可能有共同资料源；不得移植属性或取得方式。"
+      },
+      "panel_comparison": null,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 335,
+      "master_name": "雷帝斯洛",
+      "master_elements": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "graphic": 101437,
+      "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+      "selected_instances": [
+        {
+          "instance_id": 2105,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CAT33"
+        ],
+        "type": "UNDATED_CATALOGUE_ACQUISITION_NAME_ONLY",
+        "catalogue_no": 306,
+        "acquisition": "集魔法牌兑换赠品",
+        "limits": "未载元素和数值；保存主档四元素各100异常不能由此消除。"
+      },
+      "panel_comparison": null,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 797,
+      "master_name": "哥斯哥斯",
+      "master_elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "graphic": 100892,
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "selected_instances": [
+        {
+          "instance_id": 1630,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CAT21"
+        ],
+        "type": "CATALOGUE_ELEMENT_MATCH_AND_POINT_SAMPLE",
+        "catalogue_no": 167,
+        "catalogue_elements": [
+          80,
+          0,
+          0,
+          20
+        ],
+        "sample_panel": [
+          61,
+          9,
+          11,
+          2
+        ],
+        "appearance": "动物园任务伊甸园内",
+        "limits": "出现不等于捕获；一级取得栏未知，保存实例无宠物标记。样本是否真实一级、未装备及同部署未证。"
+      },
+      "panel_comparison": {
+        "model_ranges": [
+          [
+            57,
+            71
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "panel_order": [
+          "HP",
+          "ATK",
+          "DEF",
+          "AGI"
+        ],
+        "sample_within_each_marginal": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "joint_support_not_tested": true,
+        "official_model_verified": false
+      },
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 809,
+      "master_name": "瑞里西爾",
+      "master_elements": [
+        60,
+        0,
+        0,
+        40
+      ],
+      "graphic": 100904,
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "selected_instances": [
+        {
+          "instance_id": 1642,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        },
+        {
+          "instance_id": 2187,
+          "level": [
+            101,
+            110
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "evidence": {
+        "source_ids": [
+          "CAT24"
+        ],
+        "type": "CATALOGUE_ELEMENT_MATCH_BUT_MODEL_PANEL_CONFLICT",
+        "catalogue_no": 191,
+        "catalogue_elements": [
+          60,
+          0,
+          0,
+          40
+        ],
+        "sample_panel": [
+          36,
+          5,
+          5,
+          8
+        ],
+        "limits": "取得及出现栏未知；保存实例无宠物标记。样本是否真实一级、未装备及同部署未证。"
+      },
+      "panel_comparison": {
+        "model_ranges": [
+          [
+            47,
+            62
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "panel_order": [
+          "HP",
+          "ATK",
+          "DEF",
+          "AGI"
+        ],
+        "sample_within_each_marginal": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "joint_support_not_tested": true,
+        "official_model_verified": false
+      },
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "summary": {
+    "reviewed": 6,
+    "new_acquisition_context": 2,
+    "element_conflict": 2,
+    "catalogue_sample_panel": 2,
+    "strict_gaps_remaining": 14,
+    "official_closures": 0
+  },
+  "rejected": [
+    "TZ list without verified deployment in this scope",
+    "Modern unofficial catalogues and private-server task guide",
+    "2005 quiz already in HF63/HF87"
+  ],
+  "growth_conflicts_prior_unresolved": true
+}

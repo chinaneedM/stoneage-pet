@@ -1,0 +1,548 @@
+{
+  "schema": "stoneage.pet.r25.residual_acquisition_source_delta.r1",
+  "date": "2026-11-29",
+  "base_head": "2346153a12403bb7513fda6810b50042c6c89d4e",
+  "base_tree": "5ec5a7eb4c97773abf7f3663e1d359ee97fef62e",
+  "source_pins": {
+    "hf87": "a18c6d69c49069f54e4139f916e64d90d387dbfd",
+    "hf63": "5affe17f1f280214e5a7fd41f8299912405bda10",
+    "hf94": "354e2aeaea8806def8386f9c070f78e9d5414374",
+    "hf95": "67ebe7717422e6ececc56e50bce31065bb72e2c0",
+    "source_registry": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+    "pet_mirror": "46643c158c699b7bf7bdc4bb6c39b42d4342d053",
+    "r25_v3_fixture_blob": "556984341c200c4343f779f047e5d81a4a60829e"
+  },
+  "dedup_scope": "Exact URL identifiers 8211, petshow48, 2435 absent from canonical source registry and four named prior receipts; not an exhaustive repository history search. Same indexed URLs and private-server mirrors not independent evidence.",
+  "sources": [
+    {
+      "id": "SRC-TW-2003-GNN-8211",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=8211",
+      "date": "2003-02-21T22:19:48",
+      "type": "CONTEMPORARY_PRESS_INDEXED_FULL_TEXT_DIRECT_403",
+      "claims": [
+        "Taiwan Waei exhibition promotion offered named jellyfish 貝沃特 for a two-month online subscription through 2003-02-28; 海賊王遺跡 context."
+      ],
+      "limits": [
+        "Search index exposes dated text; direct retrieval returned HTTP 403. Announcement evidence, not individual receipt, actual deployment master, first release, element ratio, level or exact template identity."
+      ]
+    },
+    {
+      "id": "SRC-CN-17173-OLD-CATALOG-48",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow48.htm",
+      "date": null,
+      "type": "DIRECT_READ_LEGACY_CATALOG_DATE_UNVERIFIED",
+      "lines": [
+        551,
+        578
+      ],
+      "claims": [
+        "Catalog numbers 345 贝沃特 and 346 贝恩斯 each state a two-month subscription gift at the beginning of ROC year 92 (2003). Each shows attack/defense and five skills, no numerical element, birth or growth values, and a test-pending appearance location."
+      ],
+      "limits": [
+        "Source page publication date and original contributor unverified. Catalog entry numbers are not server template IDs; no exact elements or same-deployment identity. Not a primary operator record; do not infer 2003-02-28 deadline for 贝恩斯. No derivative mirrors counted as independent."
+      ]
+    },
+    {
+      "id": "SRC-TW-2005-BAHA-2435",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=2435",
+      "date": "2005-06-25",
+      "type": "INDEXED_PERIOD_PLAYER_SKILL_GUIDE_DIRECT_403",
+      "claims": [
+        "Names 貝沃特 and 貝恩斯 as eligible learners of 偷天換日, a skill can associated with casino redemption; reports enemy glove removal."
+      ],
+      "limits": [
+        "Edit date, not first release. Indexed text only; direct 403. Learnability lead, not innate skill or pet acquisition."
+      ]
+    },
+    {
+      "id": "SRC-TW-2024-BAHA-81792",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81792",
+      "date": "2024 (search-index age; exact date unverified)",
+      "type": "LATER_INDEXED_PLAYER_COMMENT_DIRECT_403",
+      "claims": [
+        "Comment reports obtaining named 華雷斯 and 克利多斯 in magic dojo, among other sea pets."
+      ],
+      "limits": [
+        "Retrospective thread title references 2011; this comment describes recent play, not 2011 proof. Exact deployment and operator status unverified; no official promotion or route attribution."
+      ]
+    },
+    {
+      "id": "SRC-PIXNET-ALBUM-935109",
+      "url": "https://icelocker.pixnet.net/albums/935109",
+      "date": null,
+      "type": "DIRECT_ALBUM_CAPTION_ONLY",
+      "claims": [
+        "Album contains caption naming 胖達多."
+      ],
+      "limits": [
+        "No dated screenshot or original image inspected; no acquisition evidence or carrier identification."
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 115,
+      "master_name": "胖達多",
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "graphic": 101720,
+      "row_sha256": "c55e86429f8a24e687eadfe681e7ef3ddd24fd19125605531445367767d69f41",
+      "selected_instances": [
+        {
+          "instance_id": 2397,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [
+        {
+          "source_id": "SRC-PIXNET-ALBUM-935109",
+          "qualification": "UNDATED_CAPTION_NOT_ACQUISITION"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 116,
+      "master_name": "歐胖達",
+      "master_elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "graphic": 101714,
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "selected_instances": [
+        {
+          "instance_id": 2398,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 130,
+      "master_name": "奇路卡",
+      "master_elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "graphic": 101712,
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "selected_instances": [
+        {
+          "instance_id": 2414,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 135,
+      "master_name": "史奈克特",
+      "master_elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "graphic": 101722,
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "selected_instances": [
+        {
+          "instance_id": 2419,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 136,
+      "master_name": "葛利斯奈",
+      "master_elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "graphic": 101721,
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "selected_instances": [
+        {
+          "instance_id": 2420,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 147,
+      "master_name": "佛克斯",
+      "master_elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "graphic": 101748,
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "selected_instances": [
+        {
+          "instance_id": 2461,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 335,
+      "master_name": "雷帝斯洛",
+      "master_elements": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "graphic": 101437,
+      "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+      "selected_instances": [
+        {
+          "instance_id": 2105,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 797,
+      "master_name": "哥斯哥斯",
+      "master_elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "graphic": 100892,
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "selected_instances": [
+        {
+          "instance_id": 1630,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 809,
+      "master_name": "瑞里西爾",
+      "master_elements": [
+        60,
+        0,
+        0,
+        40
+      ],
+      "graphic": 100904,
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "selected_instances": [
+        {
+          "instance_id": 1642,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        },
+        {
+          "instance_id": 2187,
+          "level": [
+            101,
+            110
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 822,
+      "master_name": "諾克斯",
+      "master_elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "graphic": 100917,
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "selected_instances": [
+        {
+          "instance_id": 1655,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 1075,
+      "master_name": "貝沃特",
+      "master_elements": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "graphic": 101570,
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa",
+      "selected_instances": [
+        {
+          "instance_id": 2091,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [
+        {
+          "source_id": "SRC-TW-2003-GNN-8211",
+          "qualification": "DATED_OPERATOR_PROMOTION_REPORTED_BY_CONTEMPORARY_PRESS_NAME_ONLY"
+        },
+        {
+          "source_id": "SRC-CN-17173-OLD-CATALOG-48",
+          "qualification": "LEGACY_CATALOG_NAME_ONLY_ACQUISITION"
+        },
+        {
+          "source_id": "SRC-TW-2005-BAHA-2435",
+          "qualification": "INDEXED_LEARNABLE_SKILL_ONLY"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 1076,
+      "master_name": "貝恩斯",
+      "master_elements": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "graphic": 101571,
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46",
+      "selected_instances": [
+        {
+          "instance_id": 2092,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [
+        {
+          "source_id": "SRC-CN-17173-OLD-CATALOG-48",
+          "qualification": "LEGACY_CATALOG_NAME_ONLY_ACQUISITION"
+        },
+        {
+          "source_id": "SRC-TW-2005-BAHA-2435",
+          "qualification": "INDEXED_LEARNABLE_SKILL_ONLY"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 1099,
+      "master_name": "華雷斯",
+      "master_elements": [
+        30,
+        70,
+        0,
+        0
+      ],
+      "graphic": 101545,
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "selected_instances": [
+        {
+          "instance_id": 2127,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [
+        {
+          "source_id": "SRC-TW-2024-BAHA-81792",
+          "qualification": "UNQUALIFIED_LATER_DEPLOYMENT_ROUTE_LEAD"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 1103,
+      "master_name": "克利多斯",
+      "master_elements": [
+        70,
+        0,
+        0,
+        30
+      ],
+      "graphic": 101546,
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "selected_instances": [
+        {
+          "instance_id": 2131,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_category": "REQUIRES_NEW_SOURCE",
+      "context_leads": [
+        {
+          "source_id": "SRC-TW-2024-BAHA-81792",
+          "qualification": "UNQUALIFIED_LATER_DEPLOYMENT_ROUTE_LEAD"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "rejected": [
+    "TZ 2020 list (operator provenance insufficient; do not import later/private deployment routes)",
+    "Private server / emulator GitHub data and undated derivative pet encyclopedias",
+    "Paid marketplace listings, mobile releases, unrelated game panda evolution tables"
+  ],
+  "summary": {
+    "scope_positions": 14,
+    "new_name_level_acquisition_context": 2,
+    "later_unqualified_route_leads": 2,
+    "undated_caption_only": 1,
+    "remaining_no_new_context": 9,
+    "strict_acquisition_gaps_remaining": 14,
+    "official_acquisition_closures": 0,
+    "official_species_count": null
+  },
+  "growth_conflicts_retained": [
+    {
+      "template_id": 904,
+      "name": "葛雷馬恩",
+      "hf91_index": 22,
+      "field": "agility",
+      "observed_initial": 12,
+      "observed_final": 154,
+      "level_delta": 121,
+      "reported": "1.42",
+      "recomputed": "142/121"
+    },
+    {
+      "template_id": 904,
+      "name": "葛雷馬恩",
+      "hf91_index": 23,
+      "field": "attack",
+      "observed_initial": 18,
+      "observed_final": 257,
+      "level_delta": 121,
+      "reported": "2.22",
+      "recomputed": "239/121"
+    }
+  ],
+  "browser_gate": "DEFERRED_OPTIONAL_RESEARCH_VIEWER_NOT_VERIFIED",
+  "original_assets_published": false
+}
