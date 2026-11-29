@@ -1,0 +1,334 @@
+{
+  "schema": "stoneage.pet.cn2011_2012.event_reward_context.r1",
+  "date": "2026-11-29",
+  "pet_base": "4772d7fedfb96adac5371675aa4ad77a5c3d43d3",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional_model": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+  },
+  "sources": [
+    {
+      "id": "DEC06",
+      "date": "2011-12-06",
+      "url": "https://games.sina.com.cn/o/n/2011-12-06/1117557900.shtml",
+      "lines": [
+        43,
+        64
+      ],
+      "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ"
+    },
+    {
+      "id": "DEC02",
+      "date": "2011-12-02",
+      "url": "https://games.sina.com.cn/o/n/2011-12-02/1614557061.shtml",
+      "lines": [
+        41,
+        58
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "qualification": "SAME_PROMOTION_NOT_INDEPENDENT_WITNESS"
+    },
+    {
+      "id": "NOV08",
+      "date": "2012-11-08",
+      "url": "https://games.sina.com.cn/o/n/2012-11-08/1717667636.shtml",
+      "lines": [
+        24,
+        41
+      ],
+      "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ"
+    }
+  ],
+  "rows": [
+    {
+      "name": "斑尼迪克",
+      "source_id": "DEC06",
+      "version_lane": "CN25",
+      "line": 52,
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 63,
+        "attack": 17,
+        "defense": 10,
+        "agility": 9
+      },
+      "current_hp": 63,
+      "image": {
+        "url": "https://i0.sinaimg.cn/gm/2011/1206/U7233P115DT20111206111623.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "reported_elements": [
+        0,
+        0,
+        10,
+        90
+      ],
+      "element_source": "DEC02_TEXT_NOT_IMAGE_ESTIMATE",
+      "acquisition_kind": "RECHARGE_RANKING_REWARD",
+      "ranking_period_days": 5,
+      "reported_balance_change": "DEC02 describes balance adjustment; exact coefficients and patch state unverified",
+      "candidate_comparisons": [
+        {
+          "template_id": 812,
+          "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+          "conditional_initial_marginals": [
+            [
+              59,
+              76
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        },
+        {
+          "template_id": 1036,
+          "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+          "conditional_initial_marginals": [
+            [
+              63,
+              81
+            ],
+            [
+              16,
+              21
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "panel_inside_all_marginals": true,
+          "joint_compatibility_verified": false,
+          "official_same_deployment_verified": false,
+          "role": "NAME_AND_MARGINAL_COMPARISON_ONLY"
+        }
+      ],
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "洛斯恩",
+      "source_id": "DEC06",
+      "line": 62,
+      "version_lane": "CN85",
+      "acquisition_kind": "RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY",
+      "panel": null,
+      "candidate_comparisons": [],
+      "prior_receipt": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "洛斯德",
+      "source_id": "DEC06",
+      "line": 62,
+      "version_lane": "CN85",
+      "acquisition_kind": "RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY",
+      "panel": null,
+      "candidate_comparisons": [],
+      "prior_receipt": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "洛斯奈",
+      "source_id": "DEC06",
+      "line": 62,
+      "version_lane": "CN85",
+      "acquisition_kind": "RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY",
+      "panel": null,
+      "candidate_comparisons": [],
+      "prior_receipt": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "洛斯奇",
+      "source_id": "DEC06",
+      "line": 62,
+      "version_lane": "CN85",
+      "acquisition_kind": "RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY",
+      "panel": null,
+      "candidate_comparisons": [],
+      "prior_receipt": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "奈宇罗",
+      "source_id": "DEC06",
+      "line": 56,
+      "version_lane": "CN85",
+      "acquisition_kind": "RECHARGE_TRANSFER_PROMOTION_REWARD",
+      "panel": null,
+      "candidate_comparisons": [],
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "卡克亚斯",
+      "source_id": "DEC06",
+      "line": 56,
+      "version_lane": "CN85",
+      "acquisition_kind": "RECHARGE_TRANSFER_PROMOTION_REWARD",
+      "panel": null,
+      "candidate_comparisons": [],
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "莫洛特",
+      "source_id": "DEC06",
+      "line": 56,
+      "version_lane": "CN85",
+      "acquisition_kind": "RECHARGE_TRANSFER_PROMOTION_REWARD",
+      "panel": null,
+      "candidate_comparisons": [],
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "马普立",
+      "source_id": "DEC06",
+      "line": 56,
+      "version_lane": "CN85",
+      "acquisition_kind": "RECHARGE_TRANSFER_PROMOTION_REWARD",
+      "panel": null,
+      "candidate_comparisons": [],
+      "qualification": "OPERATOR_ADVERTISED_REWARD_NOT_ACTUAL_DELIVERY",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "玛丽娜丝",
+      "source_id": "NOV08",
+      "line": 26,
+      "version_lane": "CN85_CONTEXT_CN25_ALTERNATIVE_UNSPECIFIED",
+      "acquisition_kind": "TEMPORARY_OR_QUEST_PET_ROLE_UNRESOLVED_FINAL_REWARD_UNNAMED",
+      "quest": {
+        "start_location": "玛丽渔村",
+        "initial_item": "雪蒟花",
+        "target_level": 38,
+        "memory_crystal": true,
+        "treasure": true,
+        "cn25_memory_crystal": false,
+        "cn25_treasure": false,
+        "final_reward_name": null
+      },
+      "image": {
+        "url": "https://i3.sinaimg.cn/gm/2012/1108/U4511P115DT20121108171651.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "original_bytes_sha256": null
+      },
+      "panel": null,
+      "partial_image_observation": {
+        "current_hp": 26,
+        "max_hp": 228,
+        "level": null,
+        "reason": "Low resolution; level and other stats not confidently transcribed",
+        "element_bars_nonzero": [
+          "water"
+        ],
+        "exact_ratio": null
+      },
+      "quest_image": "https://i0.sinaimg.cn/gm/2012/1108/U4511P115DT20121108171702.jpg",
+      "candidate_comparisons": [],
+      "qualification": "OPERATOR_QUEST_SCREENSHOT_ROLE_NOT_VERIFIED_PERMANENT_PET",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "dedup": {
+    "checked_article_fragments": [
+      "1117557900",
+      "1614557061",
+      "1717667636"
+    ],
+    "checked_image_fragments": [
+      "20111206111623",
+      "20121108171651",
+      "20121108171702"
+    ],
+    "indexed_matches": 0,
+    "scope": "bounded default branch indexed search across both repos, not exhaustive",
+    "prior_luos_shop_context": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+    "excluded": "Prior overlapping circus and wolf reward/skill sources; November 7 auction remains unnamed; prior red tyrannosaur and 史卡鲁 contexts not repeated."
+  },
+  "summary": {
+    "source_rows": 10,
+    "full_level1_panels": 1,
+    "partial_quest_image_contexts": 1,
+    "additional_named_reward_contexts": 8,
+    "conditional_candidate_references": 2,
+    "official_closures": 0
+  },
+  "limits": [
+    "Article claims about first release limited to advertised CN25 deployment, not historical first appearance worldwide.",
+    "No actual account delivery evidence; no exact promotion thresholds inferred from unnamed artwork.",
+    "Human-shaped quest participant is not counted as a permanent collectible pet. Final reward unspecified; no inferred identity.",
+    "No purchases or fee-based material access; public archived promotion text only."
+  ],
+  "original_assets_published": false,
+  "next": "Prioritize exact high-version original master or genuinely new named period screenshots, not repeat registered event source."
+}
