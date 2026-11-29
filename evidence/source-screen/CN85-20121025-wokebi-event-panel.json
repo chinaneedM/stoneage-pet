@@ -1,0 +1,145 @@
+{
+  "schema": "stoneage.pet.cn85.20121025.wokebi_event_panel.r1",
+  "date": "2026-11-29",
+  "pet_base": "a78a985f700adf59aafb401e5348ac9dd87d975d",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "source": {
+    "url": "https://games.sina.com.cn/o/n/2012-10-25/1107663532.shtml",
+    "date": "2012-10-25",
+    "lines": [
+      24,
+      51
+    ],
+    "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ",
+    "version": "CN8.5",
+    "prior_source_id": "CN2012OCT25MYSTERY",
+    "prior_receipt_blob": "6c65b2daf1d92db882ce6a5d99b99abb63368b25",
+    "delta": "Previously inaccessible body and unnamed reward; now directly read body and linked picture. Same historical source, not a new independent publication."
+  },
+  "rows": [
+    {
+      "name": "沃克比",
+      "source_text_name": "沃比克",
+      "source_picture_name": "沃克比",
+      "name_relation": "SAME_ARTICLE_TEXT_IMAGE_DISCREPANCY_NOT_INDEPENDENT_SPECIES",
+      "image": {
+        "url": "https://i0.sinaimg.cn/gm/2012/1025/U4511P115DT20121025110732.jpg",
+        "access": "DIRECT_RENDERED_IMAGE_READ",
+        "dimensions": [
+          550,
+          426
+        ],
+        "original_bytes_sha256": null
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 67,
+        "attack": 12,
+        "defense": 7,
+        "agility": 9
+      },
+      "panel_semantics": "OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "element_text": "火",
+      "element_image": "fire and wind bars visible; earth and water bars dark",
+      "exact_image_element_ratio": null,
+      "reported_skill_label": "群蜂乱舞改",
+      "reported_effect": "Promotional text describes enemy immobilization for the current turn",
+      "acquisition": {
+        "event": "幸运星",
+        "announced_start": "2012-10-24",
+        "version": "CN8.5",
+        "reported_condition": "lowest unique selected number",
+        "cycle_days": 3,
+        "announced_dispatch_days": 3,
+        "actual_reward_verified": false
+      },
+      "candidate": {
+        "template_id": 1178,
+        "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "graphic": 101867,
+        "elements": [
+          0,
+          0,
+          70,
+          30
+        ],
+        "conditional_model_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+        "conditional_initial_marginals": [
+          [
+            62,
+            77
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        "panel_inside_all_marginals": true,
+        "joint_compatibility_verified": false,
+        "comparison_skill_id": 638,
+        "comparison_skill_name": "群蜂亂舞",
+        "comparison_skill_receipt_blob": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+        "skill_name_exact": false,
+        "role": "NAME_AND_MARGINAL_COMPATIBILITY_ONLY_NOT_IDENTITY",
+        "official_same_deployment_verified": false
+      },
+      "carrier_reference": {
+        "cn85_album_receipt_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "cn85_ordinal": 472,
+        "cn85_slot": 415,
+        "face": 28540,
+        "cn85_record_sha256": "8b5a2ce255edead31504a89a3ec7efbfb02390f7082e12cdd2d5551e0d8d4813",
+        "tw85_album_receipt_blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+        "tw85_name_positions": [
+          [
+            "sa.exe",
+            472
+          ],
+          [
+            "sb.exe",
+            472
+          ],
+          [
+            "sd.exe",
+            472
+          ]
+        ],
+        "tw85_native_graphic_name": "布里薩爾",
+        "native_graphic_identity_verified": false
+      },
+      "qualification": "DIRECT_PERIOD_OPERATOR_PROMO_PANEL_NAME_MATCH_NOT_SAME_DEPLOYMENT",
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_skill_verified": false,
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "dedup": {
+    "prior_source_known": true,
+    "prior_body_named": false,
+    "existing_name_records": true,
+    "checked_other_sources": "Previously registered 2011 spring exchange and 2012 circus rewards omitted; 2012-11-07 bidding text still unnamed; no new name inferred."
+  },
+  "summary": {
+    "new_independent_sources": 0,
+    "new_direct_named_event_contexts": 1,
+    "new_promotional_panel_observations": 1,
+    "conditional_candidate_references": 1,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Do not re-count the previously registered event. Seek actual account delivery or original master; preserve the label reversal, skill suffix, and graphic conflict."
+}

@@ -259,6 +259,8 @@ PERIOD_RIDING = ("CN2003-riding-growth-reference.json", "852ad6985c1efa5edeb7004
 
 PERIOD_WILD_CAPTURE = ("CN2002-wild-capture-growth.json", "339e120d1aeedbe8fa92464fcbd72cd1666403f2")
 
+PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7eee146f53a2eba633e4cd")
+
 
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
@@ -351,6 +353,18 @@ def period_numeric_rows(read=read_local):
         require(r["initial_panel"] is None or (len(r["initial_panel"])==4 and all(type(v) is int and v>0 for v in r["initial_panel"])),"historic initial panel")
         require("calculation_reference_panel" not in r or (r["initial_panel"] is None and "calculation_reference_semantics" in r),"reference panel misrepresented")
         add(PERIOD_WILD_CAPTURE,"growth_rows",i,r,ws[r["source_id"]],"REPORTED_GROWTH_CONTEXT",r["name"])
+    promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
+    require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
+    for i,r in enumerate(promo["rows"]):
+        c=r["candidate"]
+        require(c["master_blob"]==MASTER and c["template_id"]==1178,"candidate pin")
+        require(r["source_text_name"]=="沃比克" and r["source_picture_name"]==r["name"]=="沃克比","text-image name conflict")
+        require(r["reported_skill_label"]=="群蜂乱舞改" and c["comparison_skill_name"]=="群蜂亂舞" and c["skill_name_exact"] is False,"skill suffix conflict")
+        v=[r["panel"][k] for k in ranges["panel_order"]]
+        require(c["panel_inside_all_marginals"]==all(lo<=x<=hi for x,(lo,hi) in zip(v,c["conditional_initial_marginals"])) and c["joint_compatibility_verified"] is False,"marginal not joint")
+        require(r["exact_image_element_ratio"] is None and r["rebirth_count"] is None and r["acquisition"]["actual_reward_verified"] is False,"unknown screenshot context")
+        require(r["carrier_reference"]["native_graphic_identity_verified"] is False,"graphic conflict")
+        add(PERIOD_WOKEBI,"rows",i,r,promo["source"],"OPERATOR_PROMO_PANEL",r["name"],[{"template_id":c["template_id"],"row_sha256":c["row_sha256"],"master_blob":MASTER,"role":c["role"]}])
     return out
 
 
@@ -362,8 +376,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==69,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":1}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==70,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==2 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -382,6 +396,8 @@ def verify_period_numeric(rows):
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")
+    require(len(select_period_numeric(rows,template=1178,kind="OPERATOR_PROMO_PANEL"))==1,"promo candidate lookup")
+    require(not select_period_numeric(rows,name="沃比克"),"no inferred text-image alias")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -391,7 +407,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
