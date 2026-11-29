@@ -1,0 +1,435 @@
+{
+  "schema": "stoneage.pet.hf89.skill_training_fee_inheritance_delta.r1",
+  "date": "2026-11-29",
+  "pet_base": "7bcc41be9f28b466f738836e622f0aaaed14be24",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "HF89": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "HF14": "35e9597e2b01fbc73670932116f3099130b34a84",
+    "HF19": "a6e06539febfdb8155982765d150cda31f0c7aae",
+    "prior2007": "e3aff3b40bf6fde6c101656d3d9ad918eb4ae639",
+    "prior_dated": "060bd2094fe23af364eb9bfe28384e7f484a2a4d"
+  },
+  "sources": [
+    {
+      "id": "P2005",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "alternate_url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=19&parent=3415&sn=1338",
+      "displayed_edit": "2005-04-24 14:30:15",
+      "access": "EXPANDED_SEARCH_INDEX_DIRECT_HTTP_403",
+      "prior_known": true,
+      "new_independent_source": false,
+      "grade": "DATED_PLAYER_COMPILATION_INDEX_ONLY",
+      "previous_pointers": [
+        {
+          "blob": "35e9597e2b01fbc73670932116f3099130b34a84",
+          "pointer": [
+            "observations",
+            2
+          ]
+        },
+        {
+          "blob": "a6e06539febfdb8155982765d150cda31f0c7aae",
+          "pointer": [
+            "sources",
+            6
+          ]
+        }
+      ],
+      "new_fields": "training fee literals and inheritance groups for five residual IDs; two modified skill variants; no native identity or availability claim"
+    },
+    {
+      "id": "L70",
+      "url": "https://welovesa.com/petskill.php?petskill_id=70",
+      "access": "DIRECT_TEXT_READ",
+      "lines": [
+        58,
+        64
+      ],
+      "date": null,
+      "grade": "UNDATED_LATER_COMMUNITY_GUIDE_DEPLOYMENT_UNRESOLVED"
+    },
+    {
+      "id": "L138",
+      "url": "https://welovesa.com/petskill.php?petskill_id=138",
+      "access": "DIRECT_TEXT_READ",
+      "lines": [
+        58,
+        64
+      ],
+      "date": null,
+      "grade": "UNDATED_LATER_COMMUNITY_GUIDE_DEPLOYMENT_UNRESOLVED"
+    },
+    {
+      "id": "L145",
+      "url": "https://welovesa.com/petskill.php?petskill_id=145",
+      "access": "DIRECT_TEXT_READ",
+      "lines": [
+        58,
+        64
+      ],
+      "date": null,
+      "grade": "UNDATED_LATER_COMMUNITY_GUIDE_DEPLOYMENT_UNRESOLVED"
+    }
+  ],
+  "trainers": {
+    "D": {
+      "source2005": "達那村大廳東，寵店旁",
+      "coordinate2005": [
+        21,
+        14
+      ],
+      "prior2007": [
+        21,
+        13
+      ]
+    },
+    "K": {
+      "source2005": "卡村，靠近村口",
+      "coordinate2005": [
+        92,
+        50
+      ],
+      "prior2007": [
+        92,
+        49
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": 625,
+      "fee": 3000,
+      "trainer": "K",
+      "inherit": true,
+      "effect": "使目标宠物变成小狐狸",
+      "pet_element_families": [
+        "地水",
+        "火风"
+      ],
+      "prior_name_context": "HF19 S7 already names both; do not count as new name association",
+      "later": null,
+      "master_skill_name": "媚惑術",
+      "HF89_pointer": [
+        "rows",
+        10
+      ],
+      "definition_sha256": "1a5735773ec59e81273aef209e2e45ef81e7b0d2de80bab57ebd32ea4f3a1b99",
+      "positions": [
+        {
+          "template_id": 148,
+          "name": "弗麗雅",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            104
+          ],
+          "row_sha256": "20a33d53c4435355ea3478b80d6491ccba7b3c2dd9c81485ebadf4c7239ea6f6",
+          "graphic": 101743,
+          "configured_slot": 2,
+          "configured_skill_id": 625,
+          "element_family_claim": "地水",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 149,
+          "name": "弗麗露",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            105
+          ],
+          "row_sha256": "fe52d340cfdc11a7ba29551195f5dd895c6612b70c5a7dc1524b0f6e66b44357",
+          "graphic": 101744,
+          "configured_slot": 2,
+          "configured_skill_id": 625,
+          "element_family_claim": "火风",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_grade": "KNOWN_2005_PLAYER_COMPILATION_EXPANDED_SEARCH_INDEX_ONLY",
+      "fee_currency": "NOT_EXPLICIT_IN_INDEX",
+      "official_learnability_verified": false,
+      "official_inheritance_verified": false,
+      "official_same_deployment_verified": false
+    },
+    {
+      "id": 627,
+      "fee": 2000,
+      "trainer": "K",
+      "inherit": true,
+      "effect": "随机产生异常状态或恢复",
+      "pet_element_families": [
+        null
+      ],
+      "prior_name_context": "HF89 2007 index already names family; 2005 list explicitly names 倫迪",
+      "variant": {
+        "label": "難得糊塗改",
+        "fee": 2000,
+        "trainer": "K",
+        "inherit": true,
+        "effect": "随机产生异常状态，未列恢复",
+        "native_id": null
+      },
+      "later": {
+        "source": "L70",
+        "label": "難得糊塗",
+        "names": [
+          "倫迪"
+        ],
+        "birth_claim": true,
+        "effect": "随机异常状态或恢复",
+        "fee": null
+      },
+      "master_skill_name": "難得糊塗",
+      "HF89_pointer": [
+        "rows",
+        11
+      ],
+      "definition_sha256": "8af1f89a1f62b7bfecba2b14091f42aede289557e4b91fdd7cb5beaa90067a6b",
+      "positions": [
+        {
+          "template_id": 160,
+          "name": "倫迪",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            107
+          ],
+          "row_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+          "graphic": 101761,
+          "configured_slot": 2,
+          "configured_skill_id": 627,
+          "element_family_claim": null,
+          "element_family_matches": null,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_grade": "KNOWN_2005_PLAYER_COMPILATION_EXPANDED_SEARCH_INDEX_ONLY",
+      "fee_currency": "NOT_EXPLICIT_IN_INDEX",
+      "official_learnability_verified": false,
+      "official_inheritance_verified": false,
+      "official_same_deployment_verified": false
+    },
+    {
+      "id": 632,
+      "fee": 5000,
+      "trainer": "K",
+      "inherit": true,
+      "effect": "反转属性",
+      "pet_element_families": [
+        "地水",
+        "火风"
+      ],
+      "prior_name_context": "HF19 S7 already names both; do not count as new name association",
+      "later": {
+        "source": "L138",
+        "label": "逆轉",
+        "names": [
+          "哈沃斯",
+          "哈沃恩"
+        ],
+        "birth_claim": true,
+        "effect": "单体属性反转",
+        "fee": null
+      },
+      "master_skill_name": "逆轉",
+      "HF89_pointer": [
+        "rows",
+        13
+      ],
+      "definition_sha256": "9e3a97082cbe0af0451b68d15cd841d2dd37d440f4467395d0b9f4dd870f8933",
+      "positions": [
+        {
+          "template_id": 176,
+          "name": "哈沃恩",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            123
+          ],
+          "row_sha256": "3cece217ad44ebee6853d39fa4bd4b40d5ccf56af052f258609841b705a4e610",
+          "graphic": 101768,
+          "configured_slot": 2,
+          "configured_skill_id": 632,
+          "element_family_claim": "地水",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 177,
+          "name": "哈沃斯",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            124
+          ],
+          "row_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "graphic": 101767,
+          "configured_slot": 2,
+          "configured_skill_id": 632,
+          "element_family_claim": "火风",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_grade": "KNOWN_2005_PLAYER_COMPILATION_EXPANDED_SEARCH_INDEX_ONLY",
+      "fee_currency": "NOT_EXPLICIT_IN_INDEX",
+      "official_learnability_verified": false,
+      "official_inheritance_verified": false,
+      "official_same_deployment_verified": false
+    },
+    {
+      "id": 635,
+      "fee": 20000,
+      "trainer": "D",
+      "inherit": false,
+      "effect": "暂时使对方变为黑乌力",
+      "pet_element_families": [
+        null
+      ],
+      "prior_name_context": "HF14 observations[2] already records name and effect",
+      "later": null,
+      "master_skill_name": "黑烏力化",
+      "HF89_pointer": [
+        "rows",
+        14
+      ],
+      "definition_sha256": "56c48c875a097cbc9a9bbe9b16067a84415caa6c8027cf6ea63b7430c5d1fdfe",
+      "positions": [
+        {
+          "template_id": 1147,
+          "name": "黑烏力王",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            455
+          ],
+          "row_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+          "graphic": 101871,
+          "configured_slot": 2,
+          "configured_skill_id": 635,
+          "element_family_claim": null,
+          "element_family_matches": null,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_grade": "KNOWN_2005_PLAYER_COMPILATION_EXPANDED_SEARCH_INDEX_ONLY",
+      "fee_currency": "NOT_EXPLICIT_IN_INDEX",
+      "official_learnability_verified": false,
+      "official_inheritance_verified": false,
+      "official_same_deployment_verified": false
+    },
+    {
+      "id": 638,
+      "fee": 10000,
+      "trainer": "D",
+      "inherit": false,
+      "effect": "攻击下降30%，全体麻痹一回合",
+      "pet_element_families": [
+        "火风",
+        "地水"
+      ],
+      "prior_name_context": "HF89 2007 index already records family-level base/modified effects",
+      "variant": {
+        "label": "群蜂亂舞改",
+        "fee": 10000,
+        "trainer": "K",
+        "inherit": false,
+        "effect": "攻击下降30%，全体麻痹两回合",
+        "native_id": null
+      },
+      "later": {
+        "source": "L145",
+        "label": "群蜂亂舞改",
+        "names": [
+          "沃斯姆",
+          "沃克"
+        ],
+        "birth_claim": true,
+        "effect": "攻击下降30%，全体麻痹两回合",
+        "fee": null,
+        "qualification": "MODIFIED_SKILL_ONLY; literal 沃克 is not silently expanded to 沃克比"
+      },
+      "master_skill_name": "群蜂亂舞",
+      "HF89_pointer": [
+        "rows",
+        17
+      ],
+      "definition_sha256": "6c6afa8759e172929e2b7123055050dded871abb75c53588d508cf9da1ffd13d",
+      "positions": [
+        {
+          "template_id": 1178,
+          "name": "沃克比",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            458
+          ],
+          "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+          "graphic": 101867,
+          "configured_slot": 2,
+          "configured_skill_id": 638,
+          "element_family_claim": "火风",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        },
+        {
+          "template_id": 1179,
+          "name": "沃斯姆",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            459
+          ],
+          "row_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+          "graphic": 101868,
+          "configured_slot": 2,
+          "configured_skill_id": 638,
+          "element_family_claim": "地水",
+          "element_family_matches": true,
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "official_birth_skill_verified": false,
+          "official_runtime_verified": false
+        }
+      ],
+      "source_grade": "KNOWN_2005_PLAYER_COMPILATION_EXPANDED_SEARCH_INDEX_ONLY",
+      "fee_currency": "NOT_EXPLICIT_IN_INDEX",
+      "official_learnability_verified": false,
+      "official_inheritance_verified": false,
+      "official_same_deployment_verified": false
+    }
+  ],
+  "summary": {
+    "residual_skill_ids_reviewed": 5,
+    "exact_master_template_positions": 8,
+    "element_family_checks": 6,
+    "element_family_agreements": 6,
+    "base_fee_literals": 5,
+    "inheritance_context_ids": 5,
+    "modified_skill_contexts": 2,
+    "new_direct_later_skill_pages": 3,
+    "direct_later_base_skill_ids": 2,
+    "modified_only_direct_page": 1,
+    "new_independent_dated_period_sources": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Prior 2005 guide already partially indexed; no new event or independent source counted. No raw page or source date beyond displayed edit.",
+    "Undated community pages identify birth skills; older index describes paid learnability. These are not mutually exclusive; neither establishes identical deployment or actual inheritance mechanics.",
+    "Both trainer coordinates differ by one tile between 2005 and 2007 sources; no automatic correction or floor-ID binding.",
+    "Site skill IDs are web database IDs, not original native skill IDs. Never map the modified variants to base skill slots.",
+    "No modern private-server or mobile source admitted. No original game payload."
+  ],
+  "next": "Freeze five residual skill name searches unless newly accessible period original or authenticated same-deployment definitions become available. Continue high-version source acquisition gaps, specifically original data for unresolved template/instance acquisition and graphics identity.",
+  "original_assets_published": false
+}
