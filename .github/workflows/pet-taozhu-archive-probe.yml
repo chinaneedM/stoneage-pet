@@ -1,0 +1,36 @@
+name: PET Taozhu archive receipt validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_taozhu_archive_probe.py'
+      - 'evidence/source-screen/TW-taozhu-*-screen.json'
+      - '.github/workflows/pet-taozhu-archive-probe.yml'
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile tools/pet_taozhu_archive_probe.py
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          base = Path("evidence/source-screen")
+          p = base / "TW-taozhu-archive-route-screen.json"
+          a = json.loads(p.read_text())
+          b = json.loads((base / "TW-taozhu-discovered-binary-route-screen.json").read_text())
+          assert b["parent_receipt"]["blob"] == subprocess.check_output(["git", "hash-object", str(p)], text=True).strip()
+          assert len(a["rows"]) == 6 and len(b["rows"]) == 4
+          assert sum(len(x["rows"]) for x in a["rows"]) == 16
+          assert sum(bool(x["replay"]) for x in a["rows"]) == 2
+          assert all(x["response"]["http"] == 200 and x["rows"] == [] for x in b["rows"])
+          assert set(a["next_routes"]) == {x["historical_url"] for x in b["rows"]}
+          assert all(x["original_assets_published"] is False and x["summary"]["original_binary_bytes"] == 0 and x["summary"]["official_closures"] == 0 for x in (a,b))
+          print("TAOZHU_RECEIPTS_PASS: 10 distinct route probes, 16 metadata rows, 2 page replays, 0 binary bytes")
+          PY
