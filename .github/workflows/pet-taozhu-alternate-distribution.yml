@@ -1,30 +1,37 @@
-name: PET Taozhu alternate distribution probe
+name: PET Taozhu alternate distribution receipt validation
 on:
   pull_request:
     branches: [main]
     paths:
       - 'tools/pet_taozhu_alternate_distribution.py'
+      - 'evidence/source-screen/TW-taozhu-alternate-*.json'
       - '.github/workflows/pet-taozhu-alternate-distribution.yml'
 permissions:
   contents: read
 jobs:
-  archive:
+  receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
+          python3 -m py_compile tools/pet_taozhu_alternate_distribution.py
           python3 - <<'PY'
-          import sys,json,concurrent.futures
+          import json,subprocess
           from pathlib import Path
-          sys.path.insert(0,"tools")
-          from pet_taozhu_archive_probe import run
-          r=json.loads(Path("evidence/source-screen/TW-taozhu-alternate-distribution-index.json").read_text())
-          targets=[("alternate-exact-"+str(i),u,"BINARY_METADATA") for i,u in enumerate(r["new_exact_routes"])]
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-              rows=list(ex.map(run,targets))
-          for x in rows:
-              print("ALT_EXACT="+json.dumps(x,ensure_ascii=False),flush=True)
+          base=Path("evidence/source-screen")
+          p=base/"TW-taozhu-alternate-distribution-index.json"
+          a=json.loads(p.read_text())
+          b=json.loads((base/"TW-taozhu-alternate-exact-route-screen.json").read_text())
+          assert b["parent_receipt"]["blob"]==subprocess.check_output(["git","hash-object",str(p)],text=True).strip()
+          assert len(a["rows"])==6 and len(b["rows"])==3
+          assert sum(len(x["rows"]) for x in a["rows"])==5
+          assert sum(y["digest_matches"] is True for x in a["rows"] for y in x["page_replays"])==4
+          assert sum(x["response"].get("error")=="TimeoutError" for x in a["rows"])==3
+          assert set(a["new_exact_routes"])=={x["historical_url"] for x in b["rows"]}
+          assert all(x["response"]["http"]==200 and x["rows"]==[] for x in b["rows"])
+          assert all(x["summary"]["official_closures"]==x["summary"]["original_binary_bytes"]==0 and x["original_assets_published"] is False for x in (a,b))
+          print("TAOZHU_ALT_RECEIPTS_PASS")
           PY
