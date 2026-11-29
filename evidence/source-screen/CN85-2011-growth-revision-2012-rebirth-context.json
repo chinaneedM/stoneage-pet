@@ -1,0 +1,206 @@
+{
+  "schema": "stoneage.pet.cn85.growth_revision_rebirth_context.r1",
+  "date": "2026-11-29",
+  "pet_base": "bcaccbf001035b1bab19ea9644401e92136b7258",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Classic PC mainland CINS 8.5 operator-associated period reporting; no original deployment data or actual runtime confirmation.",
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/o/n/2011-12-28/1545567255.shtml",
+      "publication_date": "2011-12-28",
+      "title": "原始新体验《石器时代》迎来新篇章",
+      "access": "DIRECT_READ",
+      "kind": "CONTEMPORARY_OPERATOR_ASSOCIATED_REPORT",
+      "operator": "CINS",
+      "region": "CN",
+      "version": "8.5",
+      "claims": {
+        "earlier_pet_growth_adjustment_announced": true,
+        "adjustment_direction": "increase described qualitatively",
+        "effective_patch_date": null,
+        "affected_template_ids": null,
+        "per_stat_delta": null,
+        "initial_panel_change": null,
+        "formula_change": null,
+        "applies_to_existing_instances": null
+      },
+      "illustrated_example": {
+        "name": "奥卡洛斯",
+        "role": "caption identifies an early pet; not explicit affected-template list",
+        "candidate_master_rows": [
+          {
+            "template_id": 100,
+            "row_sha256": "a0898adbad7e06b47f7951de3d2cd3e023c37f25838f8d9807c341a4312db0c0",
+            "graphic": 100371,
+            "base": [
+              26,
+              29,
+              28,
+              20
+            ],
+            "initnum": 25,
+            "lvup_literal": "4.50",
+            "skill_slots": [
+              1,
+              2,
+              40,
+              80,
+              null,
+              null,
+              null
+            ],
+            "official_live_pet_release_verified": false
+          },
+          {
+            "template_id": 301,
+            "row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302",
+            "graphic": 100371,
+            "base": [
+              26,
+              29,
+              28,
+              20
+            ],
+            "initnum": 25,
+            "lvup_literal": "4.50",
+            "skill_slots": [
+              1,
+              2,
+              40,
+              null,
+              null,
+              null,
+              null
+            ],
+            "official_live_pet_release_verified": false
+          }
+        ],
+        "join": "NAME_CONTEXT_ONLY",
+        "affected_status_verified": false
+      },
+      "separate_version_notice": "2.5 item stacking concerns items, not evidence of corresponding 2.5 pet-growth adjustment."
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+      "publication_date": "2012-02-17",
+      "title": "宠物进化之路《石器时代》宠物转生",
+      "access": "DIRECT_READ",
+      "kind": "CONTEMPORARY_OPERATOR_ASSOCIATED_REPORT",
+      "operator": "CINS",
+      "region": "CN",
+      "version": "8.5",
+      "claims": {
+        "second_rebirth_described": true,
+        "subject": "previously once-reborn pet",
+        "entry_item": "雪蒟花",
+        "entry_npc": "考古学者",
+        "entry_location": "吉鲁岛没落洞窟",
+        "intermediate_requirement": "达那村沃夫伊与乌鲁力村逃走的呼拔拔任务所得特效药；取得水晶洞窟地图及火的守护",
+        "acquisition": "水晶洞窟火的使者要求四种颜色水晶后领取二代玛蕾菲雅",
+        "required_second_generation_level": 79,
+        "turn_in": "漆黑洞窟精灵王",
+        "growth_effect": "qualitative increase claimed; no numeric formula or success probability",
+        "actual_reward_delivery_verified": false
+      },
+      "named_candidate": {
+        "name": "玛蕾菲雅",
+        "generation": "explicitly second generation in report",
+        "candidate_master_rows": [
+          {
+            "template_id": 401,
+            "row_sha256": "413d65b8ba21c9a4a739a8847bc8de5300978a62357edd96c8a8a3cc8a484d4f",
+            "graphic": 100454,
+            "base": [
+              25,
+              25,
+              25,
+              25
+            ],
+            "initnum": 20,
+            "lvup_literal": "5.00",
+            "skill_slots": [
+              1,
+              2,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "official_live_pet_release_verified": false
+          },
+          {
+            "template_id": 718,
+            "row_sha256": "1d7e737ee254a94aee09654a7e7ddfb4bed8fdcf99090d578b01d88918eb58b1",
+            "graphic": 100451,
+            "base": [
+              25,
+              25,
+              25,
+              25
+            ],
+            "initnum": 20,
+            "lvup_literal": "5.00",
+            "skill_slots": [
+              1,
+              2,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "official_live_pet_release_verified": false
+          }
+        ],
+        "join": "BASE_NAME_ONLY_GENERATION_UNVERIFIED",
+        "generation_mapping_verified": false
+      }
+    }
+  ],
+  "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+  "dedup": {
+    "checked_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17",
+      "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    ],
+    "checked_governance_paths": [
+      "docs/HISTORICAL-TIMELINE.md",
+      "docs/DESIGN-DECISIONS.md",
+      "docs/RESTORATION-MODULE-FIRST-20261102.md"
+    ],
+    "checked_url_fragments": [
+      "1545567255",
+      "1019583953"
+    ],
+    "absent_in_checked_scope": true,
+    "scope": "Bounded relevant registry and receipts; not exhaustive."
+  },
+  "restoration_constraints": {
+    "growth_records_must_distinguish": [
+      "region",
+      "operator",
+      "version",
+      "patch_or_observation_date",
+      "rebirth_generation",
+      "source_scoped_template_key"
+    ],
+    "unknown_dimensions_must_remain_unknown": true,
+    "high_to_low_resource_compatibility_not_numeric_equivalence": true,
+    "post_adjustment_values_must_not_overwrite_earlier_source_fields": true,
+    "do_not_assume_every_early_pet_affected": true,
+    "do_not_equate_second_generation_mary_with_existing_same_name_master_rows": true
+  },
+  "summary": {
+    "direct_period_sources": 2,
+    "operator_reported_mechanism_contexts": 2,
+    "candidate_master_positions": 4,
+    "exact_affected_templates_verified": 0,
+    "official_field_closures": 0,
+    "original_assets_published": false
+  },
+  "next": "Reopen on authenticated pre/post adjustment masters, dated per-pet change logs or exact second-generation reward template mapping. Do not repeat source URL searches. PET ACTIVE NPC LOCKED."
+}
