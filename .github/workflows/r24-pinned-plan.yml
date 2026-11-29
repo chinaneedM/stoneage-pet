@@ -1,0 +1,39 @@
+name: PET R24 isolated pinned plan migration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'candidates/R24-CN85-remaining-501/**'
+      - 'tools/replay_r24_pinned_plan.py'
+      - '.github/workflows/r24-pinned-plan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cf0979818ea34605531f243a0f37233e8e91ec3c
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json
+            /research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json
+            /research/pets/PET-CN50-CN85-SPR-INHERITANCE-R1.json
+            /research/pets/PET-WHOLE-REVIEW-RESIDUAL-VISUAL-R1.json
+      - run: python -m pip install Pillow cryptography==46.0.4
+      - name: Stage only verified import closure and replay plan without extraction
+        run: python module/tools/replay_r24_pinned_plan.py --archive archive
