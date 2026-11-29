@@ -1,0 +1,4158 @@
+{
+  "schema": "stoneage.pet.legacy_kekeru_kaibi_gerdon_joint_birth.r1",
+  "date": "2026-11-29",
+  "pet_base": "7c00d5e433c562a8432a5e51a0692a6326269ba6",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "sources": [
+    {
+      "family": "kekeru",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow11.htm",
+      "numbers": [
+        81,
+        88
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER",
+      "publication_date": null,
+      "edition": null,
+      "raw_html_sha256": null
+    },
+    {
+      "family": "kaibi",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow12.htm",
+      "numbers": [
+        89,
+        96
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER",
+      "publication_date": null,
+      "edition": null,
+      "raw_html_sha256": null
+    },
+    {
+      "family": "gerdon",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow13.htm",
+      "numbers": [
+        97,
+        104
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "grade": "UNDATED_LEGACY_PORTAL_NOT_OFFICIAL_MASTER",
+      "publication_date": null,
+      "edition": null,
+      "raw_html_sha256": null
+    }
+  ],
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "birth": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "model": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "panel": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "reward": "449eaf2d74fda469a05a46781da1824096c2926c",
+    "dated": "f69ee743f12ae1d8ee5c67d744c96801572b1618",
+    "registry": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0"
+  },
+  "dedup": {
+    "prior_url_search_results": [
+      "page11 no indexed match",
+      "page12 no indexed match",
+      "page13 no indexed match"
+    ],
+    "registry_url_matches": 0,
+    "scope": "bounded repository text and registry search, not exhaustive; previous reward/dated records linked rather than counted as new independent routes; no identical primary base/initnum input across four preceding batch receipts examined",
+    "previous_batch_blobs": [
+      "bb8914a97a74b1a6114f3321f7ed573bc19ce996",
+      "4d3871305a1b467de2a199f495b43acd21cbd589",
+      "f8f9b7da0bcddf399afb3b1e8a69d1b19f0a85fc",
+      "9394d1a37e923530965893c3873907b04e6eecc1"
+    ],
+    "same_panel_95_96": "same four numbers, separate printed names and elements, not independent confirmation for either"
+  },
+  "model": {
+    "panel_order": [
+      "HP",
+      "ATK",
+      "DEF",
+      "AGI"
+    ],
+    "element_order": [
+      "earth",
+      "water",
+      "fire",
+      "wind"
+    ],
+    "method": "625 offsets × 286 compositions; pinned HP binary32 and remaining binary64, truncation; every candidate marginal envelope reproduced; cache by base+initnum. Counts not probabilities.",
+    "growth_scope": "reported endpoints only, unknown null; no growth trajectory validation",
+    "skills_scope": "printed skill labels vs configured slot count only; no semantic equivalence"
+  },
+  "rows": [
+    {
+      "number": 81,
+      "family": "kekeru",
+      "lines": [
+        8,
+        23
+      ],
+      "source_observation": {
+        "name": "克雷尔",
+        "element_ratio": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            27,
+            33
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            9.5,
+            null
+          ],
+          [
+            1.642,
+            null
+          ],
+          [
+            1.607,
+            null
+          ],
+          [
+            1.464,
+            null
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "卡鲁它那村附近",
+        "encounter_context": "琉璃洞窟5X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 101,
+      "candidates": [
+        {
+          "template_id": 101,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "克雷爾",
+          "graphic": 100291,
+          "row_sha256": "224d84beecfe3fa46b5b013edb955b7f52ae6639f3864c30e1d60e0d9adef150",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            62
+          ],
+          "base": [
+            19,
+            18,
+            20,
+            22
+          ],
+          "initnum": 19,
+          "element_values": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              62
+            ],
+            "bounds": [
+              [
+                25,
+                36
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 251,
+            "joint_distinct_panels": 74,
+            "joint_combinations": 122482,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                4,
+                0,
+                0,
+                6
+              ],
+              "internal": [
+                399,
+                304,
+                342,
+                494
+              ],
+              "panel": [
+                27,
+                4,
+                4,
+                4
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        52
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 82,
+      "family": "kekeru",
+      "lines": [
+        25,
+        40
+      ],
+      "source_observation": {
+        "name": "克克尔",
+        "element_ratio": [
+          0,
+          7,
+          3,
+          0
+        ],
+        "birth_bounds": [
+          [
+            28,
+            35
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            8.97,
+            8.481
+          ],
+          [
+            1.582,
+            1.555
+          ],
+          [
+            1.37,
+            1.343
+          ],
+          [
+            1.555,
+            1.522
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "加加村出生宠物",
+        "encounter_context": "成人礼处2X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 102,
+      "candidates": [
+        {
+          "template_id": 102,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "克克爾",
+          "graphic": 100292,
+          "row_sha256": "8778cd1dc285be816c546802eed0b171938976d6426e977c55dabd781b63aef0",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            63
+          ],
+          "base": [
+            20,
+            18,
+            17,
+            24
+          ],
+          "initnum": 20,
+          "element_values": [
+            0,
+            70,
+            30,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              63
+            ],
+            "bounds": [
+              [
+                27,
+                38
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 255,
+            "joint_distinct_panels": 200,
+            "joint_combinations": 174121,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                2,
+                0,
+                0,
+                8
+              ],
+              "internal": [
+                400,
+                320,
+                300,
+                600
+              ],
+              "panel": [
+                28,
+                4,
+                4,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": false
+          }
+        },
+        {
+          "template_id": 1063,
+          "role": "SAME_NAME_ALTERNATE",
+          "name": "克克爾",
+          "graphic": 100292,
+          "row_sha256": "b46cbc023d2a813d77fb4e294a46a26dfaf1e9aaa31499806478cd022570d60c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            404
+          ],
+          "base": [
+            20,
+            18,
+            17,
+            24
+          ],
+          "initnum": 20,
+          "element_values": [
+            0,
+            70,
+            30,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            572,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": false,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              404
+            ],
+            "bounds": [
+              [
+                27,
+                38
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 255,
+            "joint_distinct_panels": 200,
+            "joint_combinations": 174121,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                2,
+                0,
+                0,
+                8
+              ],
+              "internal": [
+                400,
+                320,
+                300,
+                600
+              ],
+              "panel": [
+                28,
+                4,
+                4,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        53
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 83,
+      "family": "kekeru",
+      "lines": [
+        42,
+        57
+      ],
+      "source_observation": {
+        "name": "克洛尔",
+        "element_ratio": [
+          0,
+          4,
+          6,
+          0
+        ],
+        "birth_bounds": [
+          [
+            26,
+            29
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            8.923,
+            8.212
+          ],
+          [
+            1.66,
+            1.538
+          ],
+          [
+            1.519,
+            1.384
+          ],
+          [
+            1.576,
+            1.565
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "南岛",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 103,
+      "candidates": [
+        {
+          "template_id": 103,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "克洛爾",
+          "graphic": 100293,
+          "row_sha256": "edb70d330b1ab93662ff9fab04f86ea6c94c3415c85aa5c911e44bdf9d6e8001",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            64
+          ],
+          "base": [
+            18,
+            20,
+            18,
+            24
+          ],
+          "initnum": 18,
+          "element_values": [
+            0,
+            40,
+            60,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              64
+            ],
+            "bounds": [
+              [
+                23,
+                33
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 268,
+            "joint_distinct_panels": 43,
+            "joint_combinations": 109995,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                5,
+                0,
+                2,
+                3
+              ],
+              "internal": [
+                378,
+                324,
+                324,
+                450
+              ],
+              "panel": [
+                26,
+                4,
+                4,
+                4
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        54
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 84,
+      "family": "kekeru",
+      "lines": [
+        59,
+        75
+      ],
+      "source_observation": {
+        "name": "里斯基",
+        "element_ratio": [
+          2,
+          8,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            22,
+            30
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            9.222,
+            null
+          ],
+          [
+            1.518,
+            null
+          ],
+          [
+            1.555,
+            null
+          ],
+          [
+            1.555,
+            null
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "南岛",
+        "encounter_context": "碧青洞窟、水苍洞窟5X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 104,
+      "candidates": [
+        {
+          "template_id": 104,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "里斯基",
+          "graphic": 100294,
+          "row_sha256": "a2e042aeb188f8aeaeeadc97cdc76298983017c86858db1e03d46877daa36c2c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            65
+          ],
+          "base": [
+            19,
+            16,
+            19,
+            23
+          ],
+          "initnum": 17,
+          "element_values": [
+            20,
+            80,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              65
+            ],
+            "bounds": [
+              [
+                22,
+                31
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 200,
+            "joint_distinct_panels": 178,
+            "joint_combinations": 178543,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                0,
+                0,
+                0,
+                10
+              ],
+              "internal": [
+                289,
+                238,
+                289,
+                527
+              ],
+              "panel": [
+                22,
+                3,
+                3,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        },
+        {
+          "template_id": 589,
+          "role": "SAME_NAME_ALTERNATE",
+          "name": "里斯基",
+          "graphic": 100294,
+          "row_sha256": "258230f7f766a9e9377a09f4bcad7a9c87635932ac5625e8ede7e568251a1f5f",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            196
+          ],
+          "base": [
+            19,
+            16,
+            19,
+            23
+          ],
+          "initnum": 17,
+          "element_values": [
+            20,
+            80,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              196
+            ],
+            "bounds": [
+              [
+                22,
+                31
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 200,
+            "joint_distinct_panels": 178,
+            "joint_combinations": 178543,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                0,
+                0,
+                0,
+                10
+              ],
+              "internal": [
+                289,
+                238,
+                289,
+                527
+              ],
+              "panel": [
+                22,
+                3,
+                3,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        55
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 85,
+      "family": "kekeru",
+      "lines": [
+        77,
+        91
+      ],
+      "source_observation": {
+        "name": "克拉尔",
+        "element_ratio": [
+          0,
+          0,
+          2,
+          8
+        ],
+        "birth_bounds": [
+          [
+            32,
+            32
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "EOT F路线奖励",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 757,
+      "candidates": [
+        {
+          "template_id": 757,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "克拉爾",
+          "graphic": 100852,
+          "row_sha256": "bdd48ed51c25d07e45f8eced1585ee5bb28e6d4fab8f0971cf76173ed3485329",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            241
+          ],
+          "base": [
+            22,
+            22,
+            21,
+            29
+          ],
+          "initnum": 18,
+          "element_values": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              241
+            ],
+            "bounds": [
+              [
+                28,
+                38
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 272,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 5184,
+            "first_witness": {
+              "offsets": [
+                -2,
+                0,
+                2,
+                2
+              ],
+              "allocation_counts": [
+                4,
+                5,
+                1,
+                0
+              ],
+              "internal": [
+                432,
+                486,
+                432,
+                558
+              ],
+              "panel": [
+                32,
+                6,
+                5,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        172
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 86,
+      "family": "kekeru",
+      "lines": [
+        93,
+        107
+      ],
+      "source_observation": {
+        "name": "拉斯基",
+        "element_ratio": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "birth_bounds": [
+          [
+            29,
+            29
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 758,
+      "candidates": [
+        {
+          "template_id": 758,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "拉斯基",
+          "graphic": 100853,
+          "row_sha256": "b5aaf93e56203bb027148666fceb02792cae7b2b7c810eeb1adf175291e89e38",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            242
+          ],
+          "base": [
+            20,
+            27,
+            21,
+            27
+          ],
+          "initnum": 18,
+          "element_values": [
+            0,
+            0,
+            60,
+            40
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              242
+            ],
+            "bounds": [
+              [
+                27,
+                37
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 253,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 8133,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                0
+              ],
+              "allocation_counts": [
+                3,
+                3,
+                3,
+                1
+              ],
+              "internal": [
+                378,
+                504,
+                396,
+                504
+              ],
+              "panel": [
+                29,
+                6,
+                5,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        },
+        {
+          "template_id": 854,
+          "role": "GRAPHIC_COLLISION_DIFFERENT_NAME",
+          "name": "動物園養的拉斯基",
+          "graphic": 100853,
+          "row_sha256": "55a80d138a068cdfcad57f34e99d4d64dd0e90a62871bc616cc291d1f3d7b379",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            309
+          ],
+          "base": [
+            20,
+            23,
+            21,
+            26
+          ],
+          "initnum": 10,
+          "element_values": [
+            0,
+            0,
+            60,
+            40
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              309
+            ],
+            "bounds": [
+              [
+                14,
+                20
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 54,
+            "joint_distinct_panels": 0,
+            "joint_combinations": 0,
+            "first_witness": null,
+            "disjoint_fields": [
+              "HP",
+              "ATK",
+              "DEF",
+              "AGI"
+            ],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        173
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 87,
+      "family": "kekeru",
+      "lines": [
+        109,
+        124
+      ],
+      "source_observation": {
+        "name": "里拉拉",
+        "element_ratio": [
+          0,
+          10,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            35,
+            35
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 759,
+      "candidates": [
+        {
+          "template_id": 759,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "里拉拉",
+          "graphic": 100854,
+          "row_sha256": "8d98b2f61586c1a5b502fd04c4e154a34ac121dfef952512c0f38b761421b9ac",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            243
+          ],
+          "base": [
+            27,
+            23,
+            21,
+            26
+          ],
+          "initnum": 18,
+          "element_values": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              243
+            ],
+            "bounds": [
+              [
+                31,
+                41
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 216,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 4341,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -1,
+                0,
+                1
+              ],
+              "allocation_counts": [
+                5,
+                5,
+                0,
+                0
+              ],
+              "internal": [
+                540,
+                486,
+                378,
+                486
+              ],
+              "panel": [
+                35,
+                6,
+                5,
+                4
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        174
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 88,
+      "family": "kekeru",
+      "lines": [
+        126,
+        140
+      ],
+      "source_observation": {
+        "name": "克达达",
+        "element_ratio": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            32,
+            32
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "南岛(594,453)(661,514)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 760,
+      "candidates": [
+        {
+          "template_id": 760,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "克達達",
+          "graphic": 100855,
+          "row_sha256": "29b9914b848367d1b953b1838207708ef331d3d9dbdd2bcc434c61d01c6a87ec",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            244
+          ],
+          "base": [
+            21,
+            22,
+            24,
+            27
+          ],
+          "initnum": 18,
+          "element_values": [
+            60,
+            0,
+            0,
+            40
+          ],
+          "element_agreement": false,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              244
+            ],
+            "bounds": [
+              [
+                27,
+                37
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 228,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 2518,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -1,
+                2,
+                -2
+              ],
+              "allocation_counts": [
+                7,
+                1,
+                2,
+                0
+              ],
+              "internal": [
+                468,
+                396,
+                504,
+                450
+              ],
+              "panel": [
+                32,
+                5,
+                6,
+                4
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        175
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 89,
+      "family": "kaibi",
+      "lines": [
+        8,
+        24
+      ],
+      "source_observation": {
+        "name": "卡比特",
+        "element_ratio": [
+          0,
+          0,
+          7,
+          3
+        ],
+        "birth_bounds": [
+          [
+            22,
+            31
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "玄黄洞外(304,328)(302,322)",
+        "encounter_context": "玄黄外、深红洞窟5X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 111,
+      "candidates": [
+        {
+          "template_id": 111,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "卡比特",
+          "graphic": 100295,
+          "row_sha256": "43b301a4dab643c4502822d79b679dcac460685da389843b5c322c925aa9a003",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            71
+          ],
+          "base": [
+            14,
+            19,
+            19,
+            27
+          ],
+          "initnum": 18,
+          "element_values": [
+            0,
+            0,
+            70,
+            30
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              71
+            ],
+            "bounds": [
+              [
+                21,
+                31
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 217,
+            "joint_distinct_panels": 100,
+            "joint_combinations": 168586,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                2,
+                1,
+                1,
+                6
+              ],
+              "internal": [
+                252,
+                324,
+                324,
+                558
+              ],
+              "panel": [
+                22,
+                4,
+                4,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        58
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 90,
+      "family": "kaibi",
+      "lines": [
+        26,
+        41
+      ],
+      "source_observation": {
+        "name": "凯比",
+        "element_ratio": [
+          2,
+          0,
+          0,
+          8
+        ],
+        "birth_bounds": [
+          [
+            25,
+            31
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            9.454,
+            8.384
+          ],
+          [
+            1.656,
+            1.63
+          ],
+          [
+            1.828,
+            1.43
+          ],
+          [
+            1.989,
+            1.63
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "玛丽娜斯渔村出生宠物",
+        "encounter_context": "成人礼处2X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 112,
+      "candidates": [
+        {
+          "template_id": 112,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "凱比",
+          "graphic": 100296,
+          "row_sha256": "60b7b120f72600d8ce052660779fdae6942d43b01f3246f40e132475a82c8ee5",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            72
+          ],
+          "base": [
+            14,
+            19,
+            19,
+            27
+          ],
+          "initnum": 20,
+          "element_values": [
+            20,
+            0,
+            0,
+            80
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              72
+            ],
+            "bounds": [
+              [
+                23,
+                35
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 253,
+            "joint_distinct_panels": 164,
+            "joint_combinations": 165650,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                3,
+                0,
+                0,
+                7
+              ],
+              "internal": [
+                300,
+                340,
+                340,
+                640
+              ],
+              "panel": [
+                25,
+                4,
+                4,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": false
+          }
+        },
+        {
+          "template_id": 1062,
+          "role": "SAME_NAME_ALTERNATE",
+          "name": "凱比",
+          "graphic": 100296,
+          "row_sha256": "4e480cd4fb82b107fa5be35481a618e98c1e3a1ab16ed19889a9d50bbdec219c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            403
+          ],
+          "base": [
+            14,
+            19,
+            19,
+            27
+          ],
+          "initnum": 20,
+          "element_values": [
+            20,
+            0,
+            0,
+            80
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            200,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": false,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              403
+            ],
+            "bounds": [
+              [
+                23,
+                35
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 253,
+            "joint_distinct_panels": 164,
+            "joint_combinations": 165650,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                3,
+                0,
+                0,
+                7
+              ],
+              "internal": [
+                300,
+                340,
+                340,
+                640
+              ],
+              "panel": [
+                25,
+                4,
+                4,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        59
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 91,
+      "family": "kaibi",
+      "lines": [
+        43,
+        58
+      ],
+      "source_observation": {
+        "name": "昆伊",
+        "element_ratio": [
+          0,
+          0,
+          5,
+          5
+        ],
+        "birth_bounds": [
+          [
+            18,
+            23
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "萨姆吉尔村外",
+        "encounter_context": "萨姆吉尔村外",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 113,
+      "candidates": [
+        {
+          "template_id": 113,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "昆伊",
+          "graphic": 100297,
+          "row_sha256": "78243a77e28c35bf51169ea131492d6f821079bbb74fcf8ed8ac6b6ad78c7bac",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            73
+          ],
+          "base": [
+            13,
+            20,
+            17,
+            25
+          ],
+          "initnum": 15,
+          "element_values": [
+            0,
+            0,
+            50,
+            50
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              73
+            ],
+            "bounds": [
+              [
+                16,
+                25
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 141,
+            "joint_distinct_panels": 48,
+            "joint_combinations": 154284,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                4,
+                0,
+                1,
+                5
+              ],
+              "internal": [
+                225,
+                270,
+                240,
+                420
+              ],
+              "panel": [
+                18,
+                3,
+                3,
+                4
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        60
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 92,
+      "family": "kaibi",
+      "lines": [
+        60,
+        76
+      ],
+      "source_observation": {
+        "name": "凯比特",
+        "element_ratio": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "birth_bounds": [
+          [
+            22,
+            31
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": "萨姆吉尔村外",
+        "encounter_context": "萨姆吉尔村外、玄黄洞窟5X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 114,
+      "candidates": [
+        {
+          "template_id": 114,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "凱比特",
+          "graphic": 100298,
+          "row_sha256": "5a1b37bacef10ad05bc1803540f6369c7296779c0e0f78a1588ac3177922186e",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            74
+          ],
+          "base": [
+            16,
+            20,
+            16,
+            28
+          ],
+          "initnum": 19,
+          "element_values": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              74
+            ],
+            "bounds": [
+              [
+                23,
+                34
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 307,
+            "joint_distinct_panels": 219,
+            "joint_combinations": 171726,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                0,
+                0,
+                0,
+                10
+              ],
+              "internal": [
+                266,
+                342,
+                266,
+                684
+              ],
+              "panel": [
+                23,
+                4,
+                3,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        61
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 93,
+      "family": "kaibi",
+      "lines": [
+        78,
+        92
+      ],
+      "source_observation": {
+        "name": "卡卡特",
+        "element_ratio": [
+          2,
+          8,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            34,
+            34
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 761,
+      "candidates": [
+        {
+          "template_id": 761,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "卡卡特",
+          "graphic": 100856,
+          "row_sha256": "8ecd1063641093193dc45c7d367a37799e048d69d679f33966d417bfb390f03c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            245
+          ],
+          "base": [
+            21,
+            21,
+            20,
+            26
+          ],
+          "initnum": 21,
+          "element_values": [
+            20,
+            80,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              245
+            ],
+            "bounds": [
+              [
+                30,
+                43
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 232,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 2999,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                0
+              ],
+              "allocation_counts": [
+                5,
+                0,
+                5,
+                0
+              ],
+              "internal": [
+                504,
+                399,
+                483,
+                546
+              ],
+              "panel": [
+                34,
+                5,
+                6,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        176
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 94,
+      "family": "kaibi",
+      "lines": [
+        94,
+        107
+      ],
+      "source_observation": {
+        "name": "昆依特",
+        "element_ratio": [
+          6,
+          4,
+          0,
+          0
+        ],
+        "birth_bounds": null,
+        "birth_kind": "NOT_REPORTED",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 762,
+      "candidates": [
+        {
+          "template_id": 762,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "昆依特",
+          "graphic": 100857,
+          "row_sha256": "ce5f3c1f9ebeb91fc330ed8677e7e541171843cac43afcf5179c8b915d8611b2",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            246
+          ],
+          "base": [
+            17,
+            21,
+            24,
+            28
+          ],
+          "initnum": 20,
+          "element_values": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              246
+            ],
+            "bounds": [
+              [
+                27,
+                39
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                5,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 278,
+            "joint_distinct_panels": null,
+            "joint_combinations": null,
+            "first_witness": null,
+            "disjoint_fields": null,
+            "reported_bounds_within_marginals": null
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        177
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 95,
+      "family": "kaibi",
+      "lines": [
+        109,
+        124
+      ],
+      "source_observation": {
+        "name": "比特",
+        "element_ratio": [
+          0,
+          0,
+          2,
+          8
+        ],
+        "birth_bounds": [
+          [
+            35,
+            35
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": 96
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 763,
+      "candidates": [
+        {
+          "template_id": 763,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "比特",
+          "graphic": 100858,
+          "row_sha256": "a334ce8ae256d2e7b215636d15d186d8b8d82c9e10c6d35debf297bdef31062b",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            247
+          ],
+          "base": [
+            19,
+            20,
+            23,
+            26
+          ],
+          "initnum": 21,
+          "element_values": [
+            0,
+            0,
+            80,
+            20
+          ],
+          "element_agreement": false,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              247
+            ],
+            "bounds": [
+              [
+                29,
+                41
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 266,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 143,
+            "first_witness": {
+              "offsets": [
+                0,
+                2,
+                0,
+                2
+              ],
+              "allocation_counts": [
+                3,
+                6,
+                0,
+                1
+              ],
+              "internal": [
+                462,
+                588,
+                483,
+                609
+              ],
+              "panel": [
+                35,
+                7,
+                6,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        178
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 96,
+      "family": "kaibi",
+      "lines": [
+        126,
+        140
+      ],
+      "source_observation": {
+        "name": "司卡特",
+        "element_ratio": [
+          2,
+          0,
+          0,
+          8
+        ],
+        "birth_bounds": [
+          [
+            35,
+            35
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 6,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": 95
+      },
+      "name_join": "司_vs_可_CANDIDATE_ONLY",
+      "primary_template": 764,
+      "candidates": [
+        {
+          "template_id": 764,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "可卡特",
+          "graphic": 100859,
+          "row_sha256": "08f9a6a1bf7e21cbcfff8563ca4efa90f09c81280d69dca109fd0f4abe9329a5",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            248
+          ],
+          "base": [
+            18,
+            25,
+            19,
+            28
+          ],
+          "initnum": 22,
+          "element_values": [
+            80,
+            0,
+            0,
+            20
+          ],
+          "element_agreement": false,
+          "capacity": 6,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              248
+            ],
+            "bounds": [
+              [
+                30,
+                43
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                5,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 343,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 5187,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                1,
+                2
+              ],
+              "allocation_counts": [
+                5,
+                4,
+                1,
+                0
+              ],
+              "internal": [
+                462,
+                594,
+                462,
+                660
+              ],
+              "panel": [
+                35,
+                7,
+                6,
+                6
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": null,
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 97,
+      "family": "gerdon",
+      "lines": [
+        8,
+        24
+      ],
+      "source_observation": {
+        "name": "格尔顿",
+        "element_ratio": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            53,
+            61
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            10.2,
+            9.409
+          ],
+          [
+            1.89,
+            1.846
+          ],
+          [
+            1.783,
+            1.58
+          ],
+          [
+            1.072,
+            1.04
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "吉鲁岛(170,350)",
+        "encounter_context": "福村外4X、无名洞地下2楼8X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 141,
+      "candidates": [
+        {
+          "template_id": 141,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "格爾頓",
+          "graphic": 100307,
+          "row_sha256": "0745807f664cca6283a8291da80685ea6aedb71b0bbd0cd6f0a1f6d4b443f6fb",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            97
+          ],
+          "base": [
+            28,
+            28,
+            26,
+            18
+          ],
+          "initnum": 28,
+          "element_values": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              97
+            ],
+            "bounds": [
+              [
+                50,
+                66
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 769,
+            "joint_distinct_panels": 356,
+            "joint_combinations": 146792,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                4,
+                0,
+                2,
+                4
+              ],
+              "internal": [
+                840,
+                728,
+                728,
+                560
+              ],
+              "panel": [
+                53,
+                9,
+                9,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        62
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 98,
+      "family": "gerdon",
+      "lines": [
+        26,
+        42
+      ],
+      "source_observation": {
+        "name": "奇拉顿",
+        "element_ratio": [
+          8,
+          2,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            41,
+            50
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            10.47,
+            9.95
+          ],
+          [
+            1.9,
+            1.87
+          ],
+          [
+            1.72,
+            1.63
+          ],
+          [
+            1.17,
+            1.09
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "SOT D路线奖励；没落矿坑4楼(30,53)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 142,
+      "candidates": [
+        {
+          "template_id": 142,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "奇拉頓",
+          "graphic": 100308,
+          "row_sha256": "5f79bfc4b7e4fb5b431b68f587151b3cf8c8c0eb0eff9f2f637e513d49fa8fec",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            98
+          ],
+          "base": [
+            28,
+            27,
+            23,
+            19
+          ],
+          "initnum": 23,
+          "element_values": [
+            80,
+            20,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              98
+            ],
+            "bounds": [
+              [
+                40,
+                54
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 459,
+            "joint_distinct_panels": 172,
+            "joint_combinations": 157398,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                1,
+                0,
+                0,
+                9
+              ],
+              "internal": [
+                621,
+                575,
+                483,
+                598
+              ],
+              "panel": [
+                41,
+                7,
+                6,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": [
+        "rows",
+        8
+      ],
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        63
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 99,
+      "family": "gerdon",
+      "lines": [
+        44,
+        59
+      ],
+      "source_observation": {
+        "name": "齐尔格尔顿",
+        "element_ratio": [
+          0,
+          3,
+          7,
+          0
+        ],
+        "birth_bounds": [
+          [
+            49,
+            58
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            10.47,
+            10.178
+          ],
+          [
+            2.026,
+            1.884
+          ],
+          [
+            1.65,
+            1.48
+          ],
+          [
+            1.21,
+            1.15
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "吉鲁岛(238,75)(237,76)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 143,
+      "candidates": [
+        {
+          "template_id": 143,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "齊爾格爾頓",
+          "graphic": 100309,
+          "row_sha256": "9de61cab5324fce7176585e628ffc31e13ea7375fe18c98531a26c7ff86d3f43",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            99
+          ],
+          "base": [
+            28,
+            29,
+            21,
+            20
+          ],
+          "initnum": 27,
+          "element_values": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              99
+            ],
+            "bounds": [
+              [
+                48,
+                63
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 630,
+            "joint_distinct_panels": 255,
+            "joint_combinations": 158002,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                2,
+                0,
+                7,
+                1
+              ],
+              "internal": [
+                756,
+                729,
+                702,
+                513
+              ],
+              "panel": [
+                49,
+                9,
+                8,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        64
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 100,
+      "family": "gerdon",
+      "lines": [
+        61,
+        78
+      ],
+      "source_observation": {
+        "name": "格尔格",
+        "element_ratio": [
+          0,
+          0,
+          9,
+          1
+        ],
+        "birth_bounds": [
+          [
+            45,
+            55
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "birth_kind": "REPORTED_MARGINAL_BOUNDS",
+        "growth_endpoints_source_order": [
+          [
+            9.28,
+            9.27
+          ],
+          [
+            1.987,
+            1.97
+          ],
+          [
+            1.53,
+            1.46
+          ],
+          [
+            1.25,
+            1.06
+          ]
+        ],
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "JOT B路线奖励；没落矿坑4楼(55,45)",
+        "encounter_context": "无名洞地下2楼8X、漆黑洞窟8X",
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "REPORTED_NOT_VERIFIED",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 144,
+      "candidates": [
+        {
+          "template_id": 144,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "格爾格",
+          "graphic": 100310,
+          "row_sha256": "43dd64da8ab4df55e0a8e96c51e95afc0cc6aacf552fafd1c78ab18b64071266",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            100
+          ],
+          "base": [
+            25,
+            30,
+            20,
+            21
+          ],
+          "initnum": 27,
+          "element_values": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              100
+            ],
+            "bounds": [
+              [
+                45,
+                60
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                5,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 616,
+            "joint_distinct_panels": 435,
+            "joint_combinations": 168389,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                0,
+                0,
+                0,
+                10
+              ],
+              "internal": [
+                621,
+                756,
+                486,
+                783
+              ],
+              "panel": [
+                45,
+                9,
+                6,
+                7
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": [
+        "rows",
+        9
+      ],
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        65
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 101,
+      "family": "gerdon",
+      "lines": [
+        80,
+        94
+      ],
+      "source_observation": {
+        "name": "司尔顿",
+        "element_ratio": [
+          0,
+          0,
+          2,
+          8
+        ],
+        "birth_bounds": [
+          [
+            51,
+            51
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "蒙达山(12,24)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 765,
+      "candidates": [
+        {
+          "template_id": 765,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "司爾頓",
+          "graphic": 100860,
+          "row_sha256": "9ff3e0cf93b297aba998c29bdf716de35c7cadc2e485031d9b558cd280006c3c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            249
+          ],
+          "base": [
+            31,
+            30,
+            28,
+            21
+          ],
+          "initnum": 25,
+          "element_values": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "element_agreement": false,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              249
+            ],
+            "bounds": [
+              [
+                49,
+                64
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 638,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 462,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -2
+              ],
+              "allocation_counts": [
+                2,
+                1,
+                3,
+                4
+              ],
+              "internal": [
+                775,
+                725,
+                725,
+                575
+              ],
+              "panel": [
+                51,
+                9,
+                9,
+                5
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        179
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 102,
+      "family": "gerdon",
+      "lines": [
+        96,
+        110
+      ],
+      "source_observation": {
+        "name": "格尔希洛",
+        "element_ratio": [
+          0,
+          8,
+          2,
+          0
+        ],
+        "birth_bounds": [
+          [
+            60,
+            60
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": "没落矿坑3楼(4,34)(9,4)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 766,
+      "candidates": [
+        {
+          "template_id": 766,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "格爾希洛",
+          "graphic": 100861,
+          "row_sha256": "451987dcd4dac4af8faceeda218844a03e74e44adf775728ffe142a8e91acd41",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            250
+          ],
+          "base": [
+            26,
+            42,
+            28,
+            21
+          ],
+          "initnum": 27,
+          "element_values": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              250
+            ],
+            "bounds": [
+              [
+                51,
+                67
+              ],
+              [
+                12,
+                16
+              ],
+              [
+                9,
+                13
+              ],
+              [
+                5,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 618,
+            "joint_distinct_panels": 0,
+            "joint_combinations": 0,
+            "first_witness": null,
+            "disjoint_fields": [
+              "ATK"
+            ],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": null,
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 103,
+      "family": "gerdon",
+      "lines": [
+        112,
+        127
+      ],
+      "source_observation": {
+        "name": "梅尔顿",
+        "element_ratio": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "birth_bounds": [
+          [
+            53,
+            53
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御"
+        ],
+        "capacity": 4,
+        "level1_context": null,
+        "encounter_context": null,
+        "level1_status": "TESTING_UNKNOWN",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 767,
+      "candidates": [
+        {
+          "template_id": 767,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "梅爾頓",
+          "graphic": 100862,
+          "row_sha256": "e46a283bc6ca4a876d71519ceb82fd70e399fcd8dbb9fc8dfd89f95c0c1b8253",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            251
+          ],
+          "base": [
+            32,
+            30,
+            27,
+            21
+          ],
+          "initnum": 25,
+          "element_values": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "element_agreement": true,
+          "capacity": 4,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              251
+            ],
+            "bounds": [
+              [
+                50,
+                65
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 619,
+            "joint_distinct_panels": 1,
+            "joint_combinations": 659,
+            "first_witness": {
+              "offsets": [
+                -2,
+                -2,
+                0,
+                2
+              ],
+              "allocation_counts": [
+                2,
+                1,
+                2,
+                5
+              ],
+              "internal": [
+                800,
+                725,
+                725,
+                700
+              ],
+              "panel": [
+                53,
+                9,
+                9,
+                7
+              ]
+            },
+            "disjoint_fields": [],
+            "reported_bounds_within_marginals": true
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        180
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    },
+    {
+      "number": 104,
+      "family": "gerdon",
+      "lines": [
+        129,
+        144
+      ],
+      "source_observation": {
+        "name": "戈登尔顿",
+        "element_ratio": [
+          0,
+          0,
+          2,
+          8
+        ],
+        "birth_bounds": [
+          [
+            59,
+            59
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "birth_kind": "SINGLE_DISPLAYED_PANEL",
+        "growth_endpoints_source_order": null,
+        "skill_labels": [
+          "攻击",
+          "防御",
+          "破除防御2"
+        ],
+        "capacity": 5,
+        "level1_context": "玄黄洞窟10楼(38,27)(45,37)",
+        "encounter_context": null,
+        "level1_status": "REPORTED_NOT_VERIFIED",
+        "encounter_status": "TESTING_UNKNOWN",
+        "same_displayed_panel_as_other_name": null
+      },
+      "name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE",
+      "primary_template": 768,
+      "candidates": [
+        {
+          "template_id": 768,
+          "role": "PRIMARY_SOURCE_CANDIDATE",
+          "name": "戈登爾頓",
+          "graphic": 100863,
+          "row_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            252
+          ],
+          "base": [
+            26,
+            46,
+            24,
+            29
+          ],
+          "initnum": 28,
+          "element_values": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "element_agreement": true,
+          "capacity": 5,
+          "capacity_agreement": true,
+          "configured_skill_ids": [
+            1,
+            2,
+            543,
+            null,
+            null,
+            null,
+            null
+          ],
+          "skill_count_agreement": true,
+          "conditional": {
+            "birth_pointer": [
+              "rows",
+              252
+            ],
+            "bounds": [
+              [
+                55,
+                71
+              ],
+              [
+                14,
+                18
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                7,
+                11
+              ]
+            ],
+            "combinations": 178750,
+            "distinct_panels": 808,
+            "joint_distinct_panels": 0,
+            "joint_combinations": 0,
+            "first_witness": null,
+            "disjoint_fields": [
+              "ATK"
+            ],
+            "reported_bounds_within_marginals": false
+          }
+        }
+      ],
+      "existing_reward_pointer": null,
+      "existing_dated_catalogue_pointer": [
+        "rows",
+        181
+      ],
+      "official_release_verified": false,
+      "official_closure": false
+    }
+  ],
+  "summary": {
+    "source_pages": 3,
+    "previously_known_pages_in_checked_scope": 0,
+    "source_rows": 24,
+    "complete_birth_rows": 23,
+    "missing_birth_rows": 1,
+    "reported_growth_groups": 9,
+    "primary_element_agreement": 20,
+    "primary_capacity_agreement": 24,
+    "primary_skill_count_agreement": 24,
+    "primary_joint_intersections": 21,
+    "primary_joint_disjoint": 2,
+    "candidate_templates": 28,
+    "distinct_numeric_inputs": 25,
+    "actual_enumerated_combinations": 4468750,
+    "official_closures": 0
+  },
+  "limits": [
+    "Catalogue numbers not native IDs. Publication date and deployment unknown.",
+    "Row 96 printed 司卡特 vs candidate 可卡特 and element discrepancy: hypothesis only. Shared graphic with zoo-raised 拉斯基 not ordinary identity.",
+    "Row 94 birth panel absent; testing unknown. Rows 95/96 identical displayed numbers not proof of copying or identity.",
+    "No verified capture, official release, complete birth range or original assets."
+  ],
+  "next": "Avoid rereading unchanged pages 11–13. Continue unreviewed numerical pages, with original high-version master as preferred evidence.",
+  "original_assets_published": false
+}
