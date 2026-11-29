@@ -1,0 +1,285 @@
+{
+  "schema": "stoneage.pet.atlas_r123.wayi_event_projection.r1",
+  "date": "2026-11-29",
+  "parent": "e0b43164422f59873952614832dde8d47ce2b16c",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "prior_actions": [
+    46184698756,
+    46184698854,
+    46184698748
+  ],
+  "sources": {
+    "S1": {
+      "url": "https://games.sina.com.cn/o/n/2004-12-15/68221.shtml",
+      "publication_date": "2004-12-15",
+      "lines": [
+        5,
+        8
+      ],
+      "operator": "TW WAYI",
+      "version": null,
+      "grade": "CONTEMPORANEOUS_MEDIA_REPORTED_PROMOTION",
+      "correlated_index": "https://gnn.gamer.com.tw/detail.php?sn=18112",
+      "index_date": "2004-12-14",
+      "direct_read": "403"
+    },
+    "S2": {
+      "url": "https://games.sina.com.cn/o/n/2005-06-09/1552109910.shtml",
+      "publication_date": "2005-06-09",
+      "lines": [
+        5,
+        17
+      ],
+      "operator": "TW WAYI",
+      "version": "8.0",
+      "grade": "CONTEMPORANEOUS_GNN_REPRINT_REPORTED_LAUNCH_AND_PLANNED_PROMOTION",
+      "correlated_index": "https://gnn.gamer.com.tw/detail.php?sn=20167",
+      "index_date": "2005-06-08",
+      "direct_read": "403"
+    }
+  },
+  "rows": [
+    {
+      "name": "奈坎特",
+      "keys": [
+        "CN85:484",
+        "TW85:sa.exe:484",
+        "TW85:sb.exe:484",
+        "TW85:sd.exe:484",
+        "TW75:TW75-TEMPLATE-1186"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "第一重转蛋、第二重加抽"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "奈宇羅",
+      "keys": [
+        "CN85:485",
+        "TW85:sa.exe:485",
+        "TW85:sb.exe:485",
+        "TW85:sd.exe:485",
+        "TW75:TW75-TEMPLATE-1187"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "第二重加抽"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "哈沃恩",
+      "keys": [
+        "CN85:463",
+        "TW85:sa.exe:463",
+        "TW85:sb.exe:463",
+        "TW85:sc.exe:463",
+        "TW85:sd.exe:463",
+        "TW75:TW75-TEMPLATE-176"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "第一重转蛋"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "奇歐巴肯",
+      "keys": [
+        "CN50:OBS-CN50-SLOT-0299",
+        "CN85:299",
+        "TW85:sa.exe:299",
+        "TW85:sb.exe:299",
+        "TW85:sc.exe:299",
+        "TW85:sd.exe:299",
+        "TW75:TW75-TEMPLATE-984"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "第一重转蛋"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "布里薩爾",
+      "keys": [
+        "CN85:471",
+        "TW85:sa.exe:471",
+        "TW85:sb.exe:471",
+        "TW85:sd.exe:471",
+        "TW75:TW75-TEMPLATE-1177"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "指定水晶收集奖项"
+        },
+        {
+          "source": "S2",
+          "type": "PROMOTION_PLANNED",
+          "note": "全家便利商店相关产品抽奖"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "艾柏瑞",
+      "keys": [
+        "CN50:OBS-CN50-SLOT-0314",
+        "CN85:439",
+        "TW85:sa.exe:439",
+        "TW85:sb.exe:439",
+        "TW85:sc.exe:439",
+        "TW85:sd.exe:439",
+        "TW85:sc.exe:314",
+        "TW75:TW75-TEMPLATE-121",
+        "TW75:TW75-TEMPLATE-995"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "水晶奖项附加二选一"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "拉特利",
+      "keys": [
+        "CN50:OBS-CN50-SLOT-0315",
+        "CN85:315",
+        "TW85:sa.exe:315",
+        "TW85:sb.exe:315",
+        "TW85:sc.exe:315",
+        "TW85:sd.exe:315",
+        "TW75:TW75-TEMPLATE-996"
+      ],
+      "events": [
+        {
+          "source": "S1",
+          "type": "PROMOTION_REPORTED",
+          "note": "水晶奖项附加二选一"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "卡芙娜",
+      "keys": [
+        "CN85:486",
+        "TW85:sa.exe:486",
+        "TW85:sb.exe:486",
+        "TW85:sd.exe:486"
+      ],
+      "events": [
+        {
+          "source": "S2",
+          "type": "PROMOTION_PLANNED",
+          "note": "全家便利商店相关产品抽奖"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "史卡魯",
+      "keys": [
+        "CN85:363",
+        "TW85:sa.exe:363",
+        "TW85:sb.exe:363",
+        "TW85:sc.exe:363",
+        "TW85:sd.exe:363",
+        "TW75:TW75-TEMPLATE-1110"
+      ],
+      "events": [
+        {
+          "source": "S2",
+          "type": "RIDE_ANNOUNCED",
+          "note": "泪之海出现、新庄园族长发骑宠证；非精确捕捉"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    },
+    {
+      "name": "羅多克雷",
+      "keys": [
+        "CN85:407",
+        "TW85:sa.exe:407",
+        "TW85:sb.exe:407",
+        "TW85:sc.exe:407",
+        "TW85:sd.exe:407",
+        "TW75:TW75-TEMPLATE-1095"
+      ],
+      "events": [
+        {
+          "source": "S2",
+          "type": "RIDE_ANNOUNCED",
+          "note": "新增骑宠；取得条件未报道"
+        }
+      ],
+      "official_identity_verified": false,
+      "actual_delivery_verified": false
+    }
+  ],
+  "summary": {
+    "profiles": 10,
+    "event_references": 11,
+    "source_positions": 60,
+    "lanes": {
+      "CN85": 10,
+      "TW85": 37,
+      "TW75": 10,
+      "CN50": 3
+    },
+    "no_ref_positions": 16,
+    "new_documentary_union_positions": 0,
+    "documentary_union": 224,
+    "conditional_gap": 439,
+    "reverse_gap": 42,
+    "strict67": 67,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "artifact": {
+    "name": "StoneAge-PET-R123-WAYI-Events.zip",
+    "bytes": 194908192,
+    "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+    "members": 49414,
+    "prior_members_preserved": 49411,
+    "readback_crc_pass": true
+  },
+  "validation": {
+    "node_syntax": true,
+    "dom_simulated_exact_profile_links": 60,
+    "prior_structured_fields_equal": true,
+    "real_browser": false,
+    "user_inspection": false
+  },
+  "pet": "ACTIVE",
+  "npc": "LOCKED",
+  "original_assets_published": false
+}
