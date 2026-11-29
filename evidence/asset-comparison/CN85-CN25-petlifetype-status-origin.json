@@ -1,0 +1,99 @@
+{
+  "schema": "stoneage.pet.cn85.cn25.petlifetype.status_origin.r1",
+  "date": "2026-11-29",
+  "pet_base": "f549ff96c2ffde8b4abe7e8f3c5342581e55a2ed",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "prior_reader_blob": "afef16cc1f0ce30c72423604db91b0b7b4e3dbea",
+  "scope": "New bounded static data-flow trace from current original client pet-slot status to previously identified type-label lookup; not a repeat of loader trace.",
+  "input": {
+    "private_originals": "R18-originals-encrypted.zip",
+    "programs": [
+      {
+        "name": "sa_85_free.exe",
+        "sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+      },
+      {
+        "name": "sa_25_payment.exe",
+        "sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+      }
+    ],
+    "this_turn": "Reused local private original executables, both SHA256 rechecked; GNU objdump x86 Intel static disassembly. No execution or original-byte publication."
+  },
+  "archive_recovery": {
+    "directory_receipt": "1f07c9ad89d4506abf31ca8c8927b747a56c253a",
+    "outer_directory_receipt": "7449e7397e4fe6c1386b8c69008ee1eb46b83c8c",
+    "target_bytes": 303,
+    "target_sha256": "1439771b03afbaefa06b08d87586b3fca260a37f021bb483909201fd9cc15bad",
+    "outer_data2_cab": {
+      "method": 8,
+      "compressed_bytes": 1350028988,
+      "uncompressed_bytes": 1350226505,
+      "local_header_offset": 937247
+    },
+    "attempt": "One local HTTP request for previously authenticated header range 448925-937246; DNS resolution failed before response, zero bytes obtained. No retry. Full CAB is Deflate wrapped; cannot assume arbitrary inner offset is directly HTTP range addressable. Bounded prefix or independent exact member would need new evidence.",
+    "new_target_bytes": 0,
+    "public_exact_filename_search": "No results for two exact filename searches with simplified and traditional game names; not exhaustive."
+  },
+  "builds": [
+    {
+      "build": "CN85_FREE",
+      "record_stride": 2912,
+      "slot_presence_address": "0x0eddeb8e",
+      "status_value_address": "0x0eddf66c",
+      "category_index_address": "0x0eddf674",
+      "field_helper": "0x4a3f70",
+      "delimiter": 124,
+      "helper_argument_index": 25,
+      "source_write": "0x4721b5",
+      "direct_reads": [
+        "0x4784ec",
+        "0x47855a"
+      ],
+      "direct_lookup_consumers": [
+        "0x478500",
+        "0x478566"
+      ],
+      "exact_operand_refs": 3,
+      "complete_record_branch": "0x471f36–0x471f48"
+    },
+    {
+      "build": "CN25_PAYMENT",
+      "record_stride": 132,
+      "slot_presence_address": "0x0ed78870",
+      "status_value_address": "0x0ed78878",
+      "category_index_address": "0x0ed78880",
+      "field_helper": "0x48de00",
+      "delimiter": 124,
+      "helper_argument_index": 24,
+      "source_write": "0x461d85",
+      "direct_reads": [
+        "0x4665fc",
+        "0x46666a"
+      ],
+      "direct_lookup_consumers": [
+        "0x466610",
+        "0x466676"
+      ],
+      "exact_operand_refs": 3,
+      "complete_record_branch": "0x461b1d–0x461b2f"
+    }
+  ],
+  "findings": {
+    "paired_input": "Each full-record branch calls integer conversion helper with pipe-delimited input, passes build-specific field index and writes returned integer into per-slot record. Empty field helper returns -1; otherwise calls numeric parser. This is a static argument index, not a claim of wire token numbering or original server sender semantics.",
+    "consumer": "Direct slot path checks 0<=slot<5 and occupied flag==1; alternate path enumerates occupied slots. Both then read a neighboring status value, reject negative status or zero category index, scale category index by 256 and format label from prior table. Exact operand references: one write and two reads per executable; indirect aliases not excluded.",
+    "compatible_semantics_not_layout": "Both builds consume category label via pet status. The per-slot structure strides and source helper argument indices differ. Preserve two version-specific readers rather than treating category labels as species IDs or using shared binary layout.",
+    "network_origin_verified": false,
+    "actual_category_names": null,
+    "pet_to_category_mapping": null,
+    "original_server_master_verified": false
+  },
+  "prior_context": {
+    "tw10_and_later_2016_protocol_comparison_blob": "8b36b1f623d47ffe851fef7e3ab97231876e635b",
+    "boundary": "Earlier TW1 versus later community source protocol analysis is distinct. No assumption of cross-build packet compatibility or use of private-server data."
+  },
+  "official_field_closures": 0,
+  "strict_r124_positions": 215,
+  "strict_r25_positions": 14,
+  "original_assets_published": false,
+  "next": "Stop further petlifetype loader/status reanalysis absent new exact member or original deployment data. Prioritize new accessible official PC master or actual historical per-pet status data; no duplicate full archive transfer for single label table."
+}
