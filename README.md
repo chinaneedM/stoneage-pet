@@ -44,3 +44,5 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [CN2012 Qilin and Pixiu field delta](evidence/source-screen/CN2012-qilin-pixiu-field-delta.json): two newly checked direct reports, two qualitative element and advertised innate skill contexts, existing festival exchange location corroborated; exact client/master identity still absent, no new original bytes or official closure.
 
 - [CN2013 promotional panel delta](evidence/source-screen/CN2013-promotional-panel-delta.json): five directly rendered images attached to three already known reports; three previously unrecorded level-one four-stat specimens, high-level Taurus context and evolution dialog. Current/max HP separate, no image bytes/hash or population range claim. Snake source recheck yields no new fields; no official closure.
+
+- [CN2012 Uranos Christmas panel](evidence/source-screen/CN2012-uranos-christmas-panel.json): two directly read period reports, one new level-one panel and Christmas quest context; 2.5 reindeer preview joined only by exact label to prior carriers. Direct raw image access blocked by DNS; no raw hashes, original bytes or official closure.
