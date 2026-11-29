@@ -1,0 +1,210 @@
+{
+  "schema": "stoneage.pet.bovine_2004_2011_period_context.r1",
+  "date": "2026-11-29",
+  "pet_base": "0fe160a406457afaa8c5bef72ae2347dc2328c4f",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Named PC operator-associated promotional context; not exact same-deployment server evidence.",
+  "source_pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "prior_skill": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+    "prior_2004": "1907642781be40e6f870c22f6371c1832a35bef2",
+    "prior_2004_annual": "3bac4653e993d5b66d7dca817bf0f7e5ddfc7087"
+  },
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/o/n/2004-12-15/68221.shtml",
+      "publication_date": "2004-12-15",
+      "access": "SEARCH_INDEX_FULL_BODY_DIRECT_CACHE_MISS",
+      "source_kind": "CONTEMPORARY_OPERATOR_ASSOCIATED_EVENT_REPORT",
+      "region": "TW",
+      "operator": "Waei",
+      "claims": "Fire bovine advertised in first lottery phase and both bovines in second-stage draw; not actual account delivery or first release.",
+      "prior_event": "https://gnn.gamer.com.tw/detail.php?sn=18112",
+      "prior_event_registered": true,
+      "independent_event": false
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2011-02-22/1433476670.shtml",
+      "publication_date": "2011-02-22",
+      "access": "SEARCH_INDEX_FULL_BODY_DIRECT_CACHE_MISS",
+      "source_kind": "CONTEMPORARY_OPERATOR_ASSOCIATED_PROMOTION",
+      "region": "CN",
+      "operator": "CINS",
+      "build": null,
+      "claims": {
+        "redemption": "Both bovines offered for points exchange",
+        "fire_elements": [
+          0,
+          40,
+          60,
+          0
+        ],
+        "fire_birth_skill_explicit": true,
+        "skill_effect": {
+          "attack_increase_percent": 30,
+          "defense_decrease_literal": 50,
+          "defense_unit_unspecified": true,
+          "ignores_equipment_defense_claim": true
+        }
+      },
+      "limits": "Promotional text not runtime proof. No point price, actual delivery, exact build, skill ID, or original master."
+    },
+    {
+      "url": "https://news.yzz.cn/internalnews/2011%2C271302.shtml",
+      "publication_date": "2011-03-02",
+      "access": "SEARCH_RESULT_BODY",
+      "source_kind": "FOLLOWUP_PROMOTION",
+      "independent_deployment_evidence": false,
+      "claims": "Names both bovines in points-shop promotion; same campaign context, no independent server data."
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 1186,
+      "master_name": "奈坎特",
+      "row_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+      "master_elements": [
+        0,
+        40,
+        60,
+        0
+      ],
+      "master_graphic": 101881,
+      "master_configured_slots": [
+        1,
+        2,
+        640,
+        null,
+        null,
+        null,
+        null
+      ],
+      "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+      "tw85_name_slots": [
+        [
+          "sa.exe",
+          484
+        ],
+        [
+          "sb.exe",
+          484
+        ],
+        [
+          "sd.exe",
+          484
+        ]
+      ],
+      "tw85_names_at_master_graphic": {
+        "sa.exe": "奈宇羅",
+        "sb.exe": "奈宇羅",
+        "sd.exe": "奈宇羅"
+      },
+      "reported_2004_route": [
+        "first-stage lottery",
+        "second-stage drawing"
+      ],
+      "reported_2011_route": "points shop redemption",
+      "reported_2011_elements": [
+        0,
+        40,
+        60,
+        0
+      ],
+      "reported_2011_skill": "撼甲一击",
+      "reported_2011_skill_role": "EXPLICIT_INNATE_PROMOTIONAL_CLAIM",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_acquisition_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "template_id": 1187,
+      "master_name": "奈宇羅",
+      "row_sha256": "250cb22a52587535d94173e11ce7794d85922803989a4dfca58a929c910ba0df",
+      "master_elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "master_graphic": 101882,
+      "master_configured_slots": [
+        1,
+        2,
+        640,
+        null,
+        null,
+        null,
+        null
+      ],
+      "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+      "tw85_name_slots": [
+        [
+          "sa.exe",
+          485
+        ],
+        [
+          "sb.exe",
+          485
+        ],
+        [
+          "sd.exe",
+          485
+        ]
+      ],
+      "tw85_names_at_master_graphic": {
+        "sa.exe": "卡芙娜",
+        "sb.exe": "卡芙娜",
+        "sd.exe": "卡芙娜"
+      },
+      "reported_2004_route": [
+        "second-stage drawing"
+      ],
+      "reported_2011_route": "points shop redemption",
+      "reported_2011_elements": null,
+      "reported_2011_skill": "撼甲一击",
+      "reported_2011_skill_role": "SAME_SKILL_REPORTED_NO_EXPLICIT_INNATE_WORDING",
+      "same_deployment_verified": false,
+      "official_birth_skill_verified": false,
+      "official_acquisition_verified": false,
+      "official_identity_verified": false
+    }
+  ],
+  "skill_boundary": {
+    "master_id": 640,
+    "master_label": "憾甲一擊",
+    "period_label": "撼甲一击",
+    "qualification": "SPELLING_AND_NAMED_CLAIM_COMPATIBLE_NOT_IDENTITY_OR_RUNTIME_PROOF"
+  },
+  "dedup": {
+    "checked_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17",
+      "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "1907642781be40e6f870c22f6371c1832a35bef2",
+      "3bac4653e993d5b66d7dca817bf0f7e5ddfc7087",
+      "e6a6fce5f548203c09d9a8c1caca4a2c4dd0dbf4",
+      "63a2e9355befac9747c48e7733643307e51a614a",
+      "93affd3b80711fba50c02de5cc654ed1f229d84b",
+      "a18c6d69c49069f54e4139f916e64d90d387dbfd"
+    ],
+    "url_fragments_absent": [
+      "68221.shtml",
+      "1433476670",
+      "271302.shtml"
+    ],
+    "known_2004_event_not_counted_new": true,
+    "scope": "Bounded checked registry and relevant receipts, not exhaustive."
+  },
+  "summary": {
+    "new_url_contexts": 3,
+    "new_campaign_contexts": 1,
+    "template_positions": 2,
+    "explicit_innate_promotion_claims": 1,
+    "element_compatible_claims": 1,
+    "master_graphic_name_conflicts": 2,
+    "official_closures": 0
+  },
+  "original_assets_published": false
+}
