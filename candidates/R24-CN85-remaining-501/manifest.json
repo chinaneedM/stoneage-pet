@@ -1,0 +1,82 @@
+{
+  "schema": "stoneage.pet.candidate_import.r1",
+  "candidate": "R24-CN85-remaining-501",
+  "source": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "cf0979818ea34605531f243a0f37233e8e91ec3c",
+    "pr": 768,
+    "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+    "status": "CANDIDATE_NOT_ACCEPTED"
+  },
+  "report": {
+    "source_path": "docs/continuity/STONEAGE-PET-ATLAS-R24-CN85-REMAINING-501-20261127.md",
+    "source_blob_sha": "4026fbf9dd363c13ac3d52c11f4c8fb9b65c2b3d",
+    "target_path": "candidates/R24-CN85-remaining-501/STONEAGE-PET-ATLAS-R24-CN85-REMAINING-501-20261127.md"
+  },
+  "tool": {
+    "source_path": "tools/stoneage_pet_atlas_r24_cn85_remaining.py",
+    "source_blob_sha": "59fbc1b30bdd0496a762b1efe8ec42e7c4443e8a",
+    "target_path": "candidates/R24-CN85-remaining-501/stoneage_pet_atlas_r24_cn85_remaining.py"
+  },
+  "library_receipts": [
+    {
+      "source_name": "R24-atlas-build-audit.json",
+      "source_bytes": 8511,
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-atlas-build-audit.json"
+    },
+    {
+      "source_name": "R24-integration-receipt.json",
+      "source_bytes": 2873,
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-integration-receipt.json"
+    },
+    {
+      "source_name": "R24-library-retrieval-check.json",
+      "source_bytes": 2257,
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-library-retrieval-check.json"
+    },
+    {
+      "source_name": "R24-motion-logic-test.json",
+      "source_bytes": 862,
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-motion-logic-test.json"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+      "path": "tools/stoneage_pet_atlas_r13_cn85_original.py",
+      "blob_sha": "e58dd03dee5e0dd88941ca86a27bc16fd9e05fb9"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+      "path": "tools/stoneage_pet_atlas_r18_cn85_native_residual.py",
+      "blob_sha": "35d6445457b9c00957a724c332a5d6df8110341d"
+    }
+  ],
+  "dependency_closure": "DIRECT_R13_R18_PINS_ONLY; transitive extraction dependencies remain in governance repository",
+  "summary": {
+    "new_groups": 501,
+    "total_groups": 1504,
+    "named_positions": 548,
+    "compatible_routes": 1358,
+    "sequences": 18250,
+    "frames": 163897,
+    "new_png_files": 110579,
+    "reused_paths": 14,
+    "strict_images": 113611,
+    "bounded_images": 170,
+    "rejected_geometry": 2,
+    "ambiguous_bitmap_numbers": 64
+  },
+  "tests": {
+    "node_vm_dom_double": 11,
+    "passed": 11,
+    "actual_browser_navigation": false,
+    "actual_browser_playback": false
+  },
+  "official_identity_verified": false,
+  "official_closures": 0,
+  "original_assets_added_to_git": 0,
+  "private_payloads_added_to_git": 0
+}

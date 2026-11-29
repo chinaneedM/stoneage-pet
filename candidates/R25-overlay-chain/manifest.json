@@ -1,0 +1,108 @@
+{
+  "schema": "stoneage.pet.overlay_chain.r1",
+  "status": "RECIPE_RECEIPTS_MIRRORED_FULL_ZIPS_EXCLUDED",
+  "base": {
+    "name": "R24 integrated index",
+    "sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d"
+  },
+  "snapshots": [
+    {
+      "version": "R25-V1",
+      "name": "StoneAge-PET-R25-V1-Skill-Variants.zip",
+      "bytes": 4573756,
+      "sha256": "2fa02a1879fe40e871f1bff8119607cba898f63349696ce2636d7f76ba9c24bd",
+      "base_sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+      "summary": "9 template pairs; 8 saved configured-slot definitions, 1 comparison-only; 3 reward links; not birth-skill or official identity proof"
+    },
+    {
+      "version": "R25-V2",
+      "name": "StoneAge-PET-R25-V2-Growth-Endpoints.zip",
+      "bytes": 4577582,
+      "sha256": "d112663f0fac7b1b87a0d59c40a0029cae58ab79ee9d779c48047b596e38e8ae",
+      "base_sha256": "2fa02a1879fe40e871f1bff8119607cba898f63349696ce2636d7f76ba9c24bd",
+      "summary": "29 samples; 53 replay paths; 26 compatible with both conditional models; 1 claimed-only; 2 neither; 2 arithmetic conflicts"
+    },
+    {
+      "version": "R25-V3",
+      "name": "StoneAge-PET-R25-V3-Acquisition-Skills.zip",
+      "bytes": 4587115,
+      "sha256": "9985c4818d00bc31dc7a369cdabc72a0d06f0ae159a0f134e5a7d18caa720354",
+      "base_sha256": "d112663f0fac7b1b87a0d59c40a0029cae58ab79ee9d779c48047b596e38e8ae",
+      "summary": "36 acquisition positions; 14 require new source; 7 late skill-role references; no official closure"
+    }
+  ],
+  "source_files": [
+    {
+      "source_name": "R25-V1-skill-variant-receipt.json",
+      "source_bytes": 14838,
+      "target_path": "candidates/R25-overlay-chain/R25-V1-skill-variant-receipt.json"
+    },
+    {
+      "source_name": "R25-V2-growth-receipt.json",
+      "source_bytes": 605,
+      "target_path": "candidates/R25-overlay-chain/R25-V2-growth-receipt.json"
+    },
+    {
+      "source_name": "R25-V3-acquisition-receipt.json",
+      "source_bytes": 954,
+      "target_path": "candidates/R25-overlay-chain/R25-V3-acquisition-receipt.json"
+    },
+    {
+      "source_name": "build_r25_variants.py",
+      "source_bytes": 10029,
+      "target_path": "candidates/R25-overlay-chain/build_r25_variants.py"
+    },
+    {
+      "source_name": "test_r25_variants.js",
+      "source_bytes": 2239,
+      "target_path": "candidates/R25-overlay-chain/test_r25_variants.js"
+    },
+    {
+      "source_name": "r25-fixture.json",
+      "source_bytes": 20034,
+      "target_path": "candidates/R25-overlay-chain/r25-fixture.json"
+    },
+    {
+      "source_name": "build_r25_growth.py",
+      "source_bytes": 8750,
+      "target_path": "candidates/R25-overlay-chain/build_r25_growth.py"
+    },
+    {
+      "source_name": "test_r25_growth.js",
+      "source_bytes": 1468,
+      "target_path": "candidates/R25-overlay-chain/test_r25_growth.js"
+    },
+    {
+      "source_name": "r25-growth-fixture.json",
+      "source_bytes": 23250,
+      "target_path": "candidates/R25-overlay-chain/r25-growth-fixture.json"
+    },
+    {
+      "source_name": "build_r25_acquisition.py",
+      "source_bytes": 10107,
+      "target_path": "candidates/R25-overlay-chain/build_r25_acquisition.py"
+    },
+    {
+      "source_name": "test_r25_acquisition.js",
+      "source_bytes": 2006,
+      "target_path": "candidates/R25-overlay-chain/test_r25_acquisition.js"
+    },
+    {
+      "source_name": "r25-v3-functions.js",
+      "source_bytes": 2727,
+      "target_path": "candidates/R25-overlay-chain/r25-v3-functions.js"
+    },
+    {
+      "source_name": "r25-v3-fixture.json",
+      "source_bytes": 53794,
+      "target_path": "candidates/R25-overlay-chain/r25-v3-fixture.json"
+    }
+  ],
+  "policy": {
+    "full_zip_snapshots_not_copied": true,
+    "reason": "successive full offline index snapshots duplicate the same base; keep build recipes, exact fixtures and receipts, store full snapshot hashes off-Git",
+    "browser_verified": false,
+    "official_closures": 0,
+    "original_assets_added_to_git": 0
+  }
+}
