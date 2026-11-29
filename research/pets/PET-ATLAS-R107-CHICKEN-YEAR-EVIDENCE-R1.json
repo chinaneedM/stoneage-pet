@@ -1,0 +1,226 @@
+{
+  "schema": "stoneage.pet.atlas_r107.chicken_year_evidence.r1",
+  "date": "2026-11-29",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "parent": "fe970eff612aa4f01e225c5db20cd429462bad99",
+  "prior_actions": [
+    46176129674,
+    46176129611,
+    46176129608
+  ],
+  "source_pins": {
+    "R106": "fe970eff612aa4f01e225c5db20cd429462bad99",
+    "HF15": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "HF21": "9fce8211744aa2d1e76e63975942add7c1fdaff8",
+    "R99": "9b3b1efcaf323d37be797a7227b6d487e1395459"
+  },
+  "rows": [
+    {
+      "name": "瓦奇肯",
+      "web_id": 433,
+      "client_keys": [
+        "CN85:489",
+        "TW85:sa.exe:489",
+        "TW85:sb.exe:489",
+        "TW85:sd.exe:489"
+      ],
+      "elements": [
+        0,
+        80,
+        20,
+        0
+      ],
+      "capacity": 6,
+      "initial_skills": [
+        "攻击",
+        "防御"
+      ],
+      "source_url": "https://welovesa.com/pet.php?pet_id=433&pet_type=30&trans=0",
+      "samples": 19,
+      "unique": 16,
+      "conflicts": 6,
+      "official_identity_verified": false
+    },
+    {
+      "name": "弗奇肯",
+      "web_id": 434,
+      "client_keys": [
+        "CN85:490",
+        "TW85:sa.exe:490",
+        "TW85:sb.exe:490",
+        "TW85:sd.exe:490"
+      ],
+      "elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "capacity": 6,
+      "initial_skills": [
+        "攻击",
+        "防御"
+      ],
+      "source_url": "https://welovesa.com/pet.php?pet_id=434&pet_type=30&trans=0",
+      "samples": 12,
+      "unique": 11,
+      "conflicts": 6,
+      "official_identity_verified": false
+    },
+    {
+      "name": "歐奇肯",
+      "web_id": 435,
+      "client_keys": [
+        "CN85:491",
+        "TW85:sa.exe:491",
+        "TW85:sb.exe:491",
+        "TW85:sd.exe:491"
+      ],
+      "elements": [
+        20,
+        0,
+        0,
+        80
+      ],
+      "capacity": 6,
+      "initial_skills": [
+        "攻击",
+        "防御"
+      ],
+      "source_url": "https://welovesa.com/pet.php?pet_id=435&pet_type=30",
+      "samples": 14,
+      "unique": 9,
+      "conflicts": 8,
+      "official_identity_verified": false
+    },
+    {
+      "name": "波奇肯",
+      "web_id": 436,
+      "client_keys": [
+        "CN85:492",
+        "TW85:sa.exe:492",
+        "TW85:sb.exe:492",
+        "TW85:sd.exe:492"
+      ],
+      "elements": [
+        80,
+        20,
+        0,
+        0
+      ],
+      "capacity": 6,
+      "initial_skills": [
+        "攻击",
+        "防御"
+      ],
+      "source_url": "https://welovesa.com/pet.php?pet_id=436&pet_type=30&trans=0",
+      "samples": 14,
+      "unique": 12,
+      "conflicts": 8,
+      "official_identity_verified": false
+    }
+  ],
+  "summary": {
+    "names": 4,
+    "client_positions": 16,
+    "sample_rows": 59,
+    "distinct_within_name_tuples": 48,
+    "exact_cross_label_tuples": 2,
+    "range_conflict_fields": 28,
+    "conditional_gap": 439,
+    "reverse_gap": 42,
+    "source_positions": 3616,
+    "official_closures": 0
+  },
+  "cross_label": [
+    {
+      "names": [
+        "瓦奇肯",
+        "波奇肯"
+      ],
+      "values": [
+        51,
+        9,
+        7,
+        10,
+        10.5,
+        1.94,
+        1.42,
+        1.96,
+        5.31
+      ],
+      "lines": [
+        [
+          104,
+          105
+        ],
+        [
+          100
+        ]
+      ]
+    },
+    {
+      "names": [
+        "歐奇肯",
+        "波奇肯"
+      ],
+      "values": [
+        46,
+        9,
+        6,
+        11,
+        9.24,
+        1.91,
+        1.27,
+        2.3,
+        5.48
+      ],
+      "lines": [
+        [
+          98,
+          99,
+          100
+        ],
+        [
+          103,
+          104,
+          105
+        ]
+      ]
+    }
+  ],
+  "non_lv1_excluded": 2,
+  "christmas": {
+    "date": "2011-12-13",
+    "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=3965&sn=3964",
+    "grade": "SEARCH_INDEX_VISIBLE_DIRECT_FETCH_403",
+    "reported_earth_chicken_panel": [
+      54,
+      8,
+      6,
+      9
+    ],
+    "named_species_verified": false
+  },
+  "private_artifact": {
+    "name": "StoneAge-PET-R107-Chicken-Year-Evidence.zip",
+    "bytes": 185875389,
+    "sha256": "1c65f1b7d0d1bd207f2a5ef99022cbeca9a7d8b007d14825b4048dade8e0fa5f",
+    "members": 49369,
+    "prior_members_preserved": 49366,
+    "library_readback_crc_pass": true,
+    "receipt_sha256": "8434fb9cf4e1095b7f4f19bff796adcfffcc1fe2f5864af86daaf6b01819316a"
+  },
+  "browser": {
+    "actual_document_render": true,
+    "checks": 7,
+    "js_errors": 0,
+    "failed_requests": 0,
+    "direct_file_navigation_verified": false,
+    "receipt_sha256": "970b253689c834b71ca765a209f40a9e618b1c3ce829f7bcd4a30840f2c0c3e1"
+  },
+  "official_species_count": null,
+  "strict67": 67,
+  "pet": "ACTIVE",
+  "npc": "LOCKED"
+}

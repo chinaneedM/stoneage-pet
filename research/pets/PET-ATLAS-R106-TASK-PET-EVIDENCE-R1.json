@@ -1,0 +1,202 @@
+{
+  "schema": "stoneage.pet.atlas_r106.task_pet_evidence.r1",
+  "date": "2026-11-29",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "parent": "d9391b6647aaaf3cfd56c61df0ba9873b9d059c4",
+  "source_pins": {
+    "HF50": "4d0b31a7fa196cf8f227a7b0b1aea7183d9598f0",
+    "HF56_scan_1": "c2116d86e55c6d4eb10fcdac9f76e6ae168c557d",
+    "HF56_scan_2": "16a423f8eff4b7f1718f9bca7ae84548b0156cac",
+    "HF56_preflight": "d5a98f0711d36b17dca3fe5786f1fb9b63a3c5b9",
+    "HF58": "05abda998bd2ee7c7f24101468f14de96a1dbcea",
+    "R101": "ce2bea4fb5352738d076e70c4901accbd898b6d9",
+    "HF15": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "HF76": "0005e7d7943907c01024f5dd24132b126e4bb3f3"
+  },
+  "prior_actions": [
+    46175484544,
+    46175484524,
+    46175484517
+  ],
+  "trainer": {
+    "source_path": "sa60/newbie/m_tiger",
+    "sha256": "0a075f092b3b1e3f3b7c45e5ef18e4eb707392873cd67df1ebd500518f62674e",
+    "source_scope": "saved mixed 2.5 configuration; not authenticated official deployment",
+    "rows": [
+      {
+        "template": 161,
+        "instance": 2481,
+        "instance_line": 1936,
+        "lines": [
+          44,
+          54,
+          63
+        ],
+        "line_sha256": "c34a47d09b35e51df88eb8f6b86183b2e76a7dcbf5d05cae51c12e69fe6cb626"
+      },
+      {
+        "template": 162,
+        "instance": 2482,
+        "instance_line": 1937,
+        "lines": [
+          101,
+          110,
+          119
+        ],
+        "line_sha256": "416550d8cb0635345bd76e02cc662e5658737dde8cb178e064e1c427d8b75309"
+      },
+      {
+        "template": 163,
+        "instance": 2483,
+        "instance_line": 1938,
+        "lines": [
+          17,
+          26,
+          35
+        ],
+        "line_sha256": "047db8188e0e1b8a8eec5de6461c0f72fe8a3aa5627778a2f80368fb3c3944fd"
+      },
+      {
+        "template": 164,
+        "instance": 2484,
+        "instance_line": 1939,
+        "lines": [
+          73,
+          82,
+          91
+        ],
+        "line_sha256": "c6aa35d1d9be0dfab99e25379af166c4943971e2eea5575d016cd58d7eb9cc10"
+      }
+    ],
+    "create_floors": [
+      1040,
+      2030,
+      3030,
+      4030
+    ],
+    "all_level_one": true,
+    "all_positive_routes_zero": true,
+    "actual_grants_verified": false
+  },
+  "zoo": {
+    "later_required_templates": [
+      905,
+      786,
+      854
+    ],
+    "later_reward_instance": 1563,
+    "later_reward_template": 730,
+    "task_laski_instance": 1733,
+    "task_laski_template": 854,
+    "ordinary_laski_template": 758,
+    "ordinary_and_task_png_bytes_equal_pairs": 2,
+    "original_saved_zoo_paths_absent": true,
+    "same_deployment_verified": false,
+    "historical_sources": [
+      "https://news.17173.com/z/stoneage/content/2002-5-25/n686_602272.html",
+      "https://news.17173.com/z/stoneage/content/2003-4-7/n219_135231.html?_platform=PC",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-06-03/10646.shtml"
+    ],
+    "conflicts": [
+      "feed count",
+      "turn-in sequence",
+      "reported capture points",
+      "2002 source names Bu Yi Pang, 2003 distinguishes Lei Er Pang from reward"
+    ]
+  },
+  "pig_pairs": [
+    {
+      "role": 97,
+      "reference": 1,
+      "different_projected_fields": []
+    },
+    {
+      "role": 716,
+      "reference": 1,
+      "different_projected_fields": [
+        "base",
+        "level1",
+        "growth_numerators"
+      ]
+    },
+    {
+      "role": 717,
+      "reference": 3,
+      "different_projected_fields": []
+    },
+    {
+      "role": 717,
+      "reference": 586,
+      "different_projected_fields": []
+    }
+  ],
+  "pig_routes": {
+    "templates": [
+      716,
+      717
+    ],
+    "instances": [
+      1476,
+      1477
+    ],
+    "floors": [
+      11304,
+      11305
+    ],
+    "rectangles": [
+      [
+        0,
+        0,
+        49,
+        49
+      ],
+      [
+        1,
+        1,
+        59,
+        50
+      ]
+    ],
+    "level": [
+      1,
+      1
+    ],
+    "group": 776,
+    "count": 4,
+    "official_identity_verified": false
+  },
+  "summary": {
+    "starter_templates": 4,
+    "starter_addpet_lines": 12,
+    "trainer_create_refs": 4,
+    "zoo_profiles": 5,
+    "pig_role_pairs": 4,
+    "pig_routes": 4,
+    "hub_profiles": 15,
+    "source_positions": 3616,
+    "conditional_client_gap": 439,
+    "reverse_gap": 42,
+    "official_closures": 0
+  },
+  "private_artifact": {
+    "name": "StoneAge-PET-R106-Task-Pet-Evidence.zip",
+    "bytes": 185276675,
+    "sha256": "7310cb16eea46b54f384aaadf2518e6d970c214bf56c6c963df7c68309659979",
+    "members": 49366,
+    "prior_members_preserved": 49363,
+    "library_readback_crc_pass": true,
+    "receipt_sha256": "eff1f0c690f6513f645ac10f7b4245ae5f23f83e54b7fdc5c6024a14fc6501c3"
+  },
+  "browser": {
+    "actual_document_render": true,
+    "checks": 11,
+    "js_errors": 0,
+    "failed_requests": 0,
+    "direct_file_navigation_verified": false,
+    "receipt_sha256": "b35e8b06a9fff3eb77b8878a5d5384797e025cf3cc9d36c600df22a3814056fb"
+  },
+  "official_species_count": null,
+  "strict67": 67,
+  "pet": "ACTIVE",
+  "npc": "LOCKED"
+}
