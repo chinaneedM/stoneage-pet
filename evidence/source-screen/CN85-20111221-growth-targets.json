@@ -1,0 +1,238 @@
+{
+  "schema": "stoneage.pet.cn85.dec21_growth_targets.r1",
+  "date": "2026-11-29",
+  "pet_base": "f7404f682f747598b333c4b881364825268aefe3",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "CINS mainland classic PC 8.5 operator-associated contemporaneous report; announced deployment date and named targets, not actual deployed bytes.",
+  "source": {
+    "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "title": "惊喜来临《石器时代》宠物战力急速提升",
+    "publication_date": "2011-12-21",
+    "access": "DIRECT_READ",
+    "operator": "CINS",
+    "region": "CN",
+    "version": "8.5",
+    "kind": "CONTEMPORARY_OPERATOR_ASSOCIATED_REPORT",
+    "announced_update_date": "2011-12-21",
+    "named_families": [
+      "人龙系",
+      "老虎系",
+      "暴龙系"
+    ],
+    "family_list_exhaustive": false,
+    "actual_update_execution_verified": false,
+    "per_stat_changes": null,
+    "affected_master_ids": null
+  },
+  "prior": {
+    "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+    "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+    "relationship": "December 21 specific announcement supplements December 28 general growth adjustment; not counted as independent second patch. Prior unknown planned date and explicit affected names superseded only at report level; numerical and execution unknowns remain."
+  },
+  "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "rows": [
+    {
+      "name": "奧卡洛斯",
+      "reportName": "奥卡洛斯",
+      "elementClaim": "earth predominant",
+      "reportedSkill": "一击必杀",
+      "routeKind": "habitat",
+      "route": "阿斯玛鲁矿坑",
+      "candidate_master_rows": [
+        {
+          "template_id": 100,
+          "row_sha256": "a0898adbad7e06b47f7951de3d2cd3e023c37f25838f8d9807c341a4312db0c0",
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "lvup_literal": "4.50",
+          "skill_slots": [
+            1,
+            2,
+            40,
+            80,
+            null,
+            null,
+            null
+          ],
+          "element_claim_compatible": true
+        },
+        {
+          "template_id": 301,
+          "row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302",
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "lvup_literal": "4.50",
+          "skill_slots": [
+            1,
+            2,
+            40,
+            null,
+            null,
+            null,
+            null
+          ],
+          "element_claim_compatible": true
+        }
+      ],
+      "identity_join": "NAME_AND_ELEMENT_COMPATIBLE_CROSS_DEPLOYMENT",
+      "affected_pet_name_explicit": true,
+      "affected_template_id_verified": false,
+      "official_initial_or_growth_verified": false,
+      "official_skill_slot_mapping_verified": false,
+      "actual_capture_or_reward_verified": false
+    },
+    {
+      "name": "加格",
+      "reportName": "加格",
+      "elementClaim": "water only",
+      "reportedSkill": "背水之战其之一",
+      "routeKind": "encounter",
+      "route": "南岛海底隧道",
+      "candidate_master_rows": [
+        {
+          "template_id": 223,
+          "row_sha256": "b292f36aba1f7f3ccb993c4c0be6a6dd8af50853b1847d92e9f146a6c6d4f1a8",
+          "graphic": 100341,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "base": [
+            30,
+            27,
+            13,
+            16
+          ],
+          "initnum": 23,
+          "lvup_literal": "4.50",
+          "skill_slots": [
+            1,
+            50,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "element_claim_compatible": true
+        }
+      ],
+      "identity_join": "NAME_AND_ELEMENT_COMPATIBLE_CROSS_DEPLOYMENT",
+      "affected_pet_name_explicit": true,
+      "affected_template_id_verified": false,
+      "official_initial_or_growth_verified": false,
+      "official_skill_slot_mapping_verified": false,
+      "actual_capture_or_reward_verified": false
+    },
+    {
+      "name": "邦奇諾",
+      "reportName": "邦奇诺",
+      "elementClaim": "fire only",
+      "reportedSkill": null,
+      "routeKind": "quest reward choice",
+      "route": "五兄弟之谜（五兄弟的山寨地下）",
+      "candidate_master_rows": [
+        {
+          "template_id": 94,
+          "row_sha256": "1340995134b9d6386c42476f45054d73a0edb56db316519a7de9fb37ab4e4d3a",
+          "graphic": 100290,
+          "elements": [
+            0,
+            0,
+            100,
+            0
+          ],
+          "base": [
+            24,
+            38,
+            16,
+            20
+          ],
+          "initnum": 26,
+          "lvup_literal": "4.50",
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "element_claim_compatible": true
+        }
+      ],
+      "identity_join": "NAME_AND_ELEMENT_COMPATIBLE_CROSS_DEPLOYMENT",
+      "affected_pet_name_explicit": true,
+      "affected_template_id_verified": false,
+      "official_initial_or_growth_verified": false,
+      "official_skill_slot_mapping_verified": false,
+      "actual_capture_or_reward_verified": false
+    }
+  ],
+  "dedup": {
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "ee173909f47b1b7d5a46f1040eb853126b224d17",
+      "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    ],
+    "url_fragment": "1614564323",
+    "absent_in_checked_blobs": true,
+    "scope": "Bounded relevant sources, not exhaustive. Prior Dec28 receipt linked, not duplicated."
+  },
+  "summary": {
+    "new_direct_period_sources": 1,
+    "explicit_named_update_targets": 3,
+    "candidate_template_positions": 4,
+    "element_compatible_positions": 4,
+    "named_talent_claims": 2,
+    "habitat_contexts": 1,
+    "encounter_contexts": 1,
+    "quest_reward_contexts": 1,
+    "exact_affected_master_ids": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "December 21 article announces an update; not a successful patch deployment receipt.",
+    "Both December reports concern early-pet enhancement; do not infer distinct patches or exact magnitude.",
+    "Habitat and encounter are not proof of capture or level-one spawn.",
+    "Quest reward claim is not an observed delivery or authenticated reward ID.",
+    "Claimed 7.5 master attribution remains bounded; matching values are not same-deployment proof."
+  ],
+  "next": "Stop repeating December promotion searches. Reopen on authenticated pre/post CINS master, patch manifest, exact skill IDs or actual quest reward/capture evidence. PET ACTIVE NPC LOCKED.",
+  "original_assets_published": false
+}
