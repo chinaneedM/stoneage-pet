@@ -265,6 +265,8 @@ PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac26476
 
 PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f306a5768b836cf2c5532c92a7085ed")
 
+PERIOD_CN2011_2012_EVENTS = ("CN2011-2012-event-reward-context.json", "ed920fac2227a918567ccbf9e541f4b35b4424cc")
+
 
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
@@ -398,6 +400,25 @@ def period_numeric_rows(read=read_local):
             require(c["element_exact"]==(None if e is None else e==c["elements"]),"family element comparison")
             refs.append({"template_id":c["template_id"],"row_sha256":c["row_sha256"],"master_blob":MASTER,"role":c["role"],"element_exact":c["element_exact"]})
         add(PERIOD_CN2012_FAMILY,"rows",i,r,fs[r["source_id"]],"OPERATOR_FAMILY_CONTEXT",r["name"],refs)
+    events=load(PREFIX+PERIOD_CN2011_2012_EVENTS[0],PERIOD_CN2011_2012_EVENTS[1],read)
+    require(events["pins"]["master"]==MASTER,"event master pin")
+    es={r["id"]:r for r in events["sources"]}
+    require(len(es)==3,"event article source count")
+    for i,r in enumerate(events["rows"]):
+        refs=[]
+        if r["panel"] is not None:
+            require(r["level"]==1 and r["rebirth_count"] is None,"event screenshot context")
+            v=[r["panel"][k] for k in ranges["panel_order"]]
+            require(all(type(x) is int and x>0 for x in v),"event panel")
+            for c in r["candidate_comparisons"]:
+                require(c["master_blob"]==MASTER and re.fullmatch("[0-9a-f]{64}",c["row_sha256"]),"event candidate pin")
+                require(c["joint_compatibility_verified"] is False and c["panel_inside_all_marginals"]==all(lo<=x<=hi for x,(lo,hi) in zip(v,c["conditional_initial_marginals"])),"event comparison")
+                refs.append({"template_id":c["template_id"],"row_sha256":c["row_sha256"],"master_blob":MASTER,"role":c["role"]})
+            kind="OPERATOR_PROMO_PANEL"
+        else:
+            require(not r["candidate_comparisons"],"unproved event candidate join")
+            kind="OPERATOR_EVENT_CONTEXT"
+        add(PERIOD_CN2011_2012_EVENTS,"rows",i,r,es[r["source_id"]],kind,r["name"],refs)
     return out
 
 
@@ -409,12 +430,12 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":8,"OPERATOR_FAMILY_CONTEXT":10}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==87,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":9,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":9}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==97,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
-    require(len(gold)==2 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
-    require(len(select_period_numeric(rows,template=812))==1,"do not join player panel to candidate")
+    require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
+    require(len(select_period_numeric(rows,template=812))==2,"do not join player panel to candidate")
     conflict=select_period_numeric(rows,template=968)
     require(len(conflict)==1 and conflict[0]["candidate_references"][0]["element_exact"] is False,"element conflict retained")
     require(not select_period_numeric(rows,name="摩门斯") and len(select_period_numeric(rows,name="摩門斯"))==1,"no inferred spelling alias")
@@ -444,6 +465,12 @@ def verify_period_numeric(rows):
     require(select_period_numeric(family,name="卡达鲁卡斯")[0]["record"]["acquisition_kind"]=="CAPTURE_EXPLICIT","capture explicit")
     require(select_period_numeric(family,name="阿伊萨")[0]["record"]["acquisition_kind"]=="HABITAT_NOT_EXACT_CAPTURE","habitat not capture")
     require(select_period_numeric(family,name="阔米尔")[0]["record"]["reported_elements"]==[0,0,80,20],"explicit wolf ratio")
+    evt=[r for r in rows if r["source"]["git_blob"]==PERIOD_CN2011_2012_EVENTS[1]]
+    require(len(evt)==10 and Counter(r["kind"] for r in evt)=={"OPERATOR_PROMO_PANEL":1,"OPERATOR_EVENT_CONTEXT":9},"event context counts")
+    require(sum(len(r["candidate_references"]) for r in evt)==2,"event gold candidate ambiguity")
+    quest=select_period_numeric(evt,name="玛丽娜丝")[0]["record"]
+    require(quest["quest"]["final_reward_name"] is None and quest["panel"] is None and quest["partial_image_observation"]["level"] is None,"unresolved quest role preserved")
+    require(len([r for r in evt if r["record"]["acquisition_kind"]=="RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY"])==4,"new route not new pet")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -453,7 +480,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
