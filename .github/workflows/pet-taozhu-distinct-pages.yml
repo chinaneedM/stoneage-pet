@@ -1,0 +1,45 @@
+name: PET Taozhu distinct page receipt validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_taozhu_distinct_pages.py'
+      - 'evidence/source-screen/TW-taozhu-distinct-download-pages.json'
+      - '.github/workflows/pet-taozhu-distinct-pages.yml'
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m py_compile tools/pet_taozhu_distinct_pages.py
+          python3 - <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from pet_taozhu_distinct_pages import jobs,key,PINS
+          p=Path("evidence/source-screen/TW-taozhu-distinct-download-pages.json")
+          a=json.loads(p.read_text())
+          expected,known=jobs()
+          assert a["pins"]==PINS
+          assert [x["cdx"] for x in a["pages"]]==expected
+          assert len(a["pages"])==12
+          assert sum(x["digest_matches"] is True for x in a["pages"])==11
+          for x in a["pages"]:
+              assert x["digest_matches"]==(x["cdx"]["digest"]==x["recomputed_payload_digest"])
+          routes=a["routes"]
+          assert len(routes)==len({key(x["origin"]["url"]) for x in routes})==5
+          assert not ({key(x["origin"]["url"]) for x in routes}&known)
+          for x in routes:
+              assert x["origin"]["url"]==x["probe"]["historical_url"]
+              assert x["probe"]["response"]["http"]==200 and x["probe"]["rows"]==[]
+              assert any(y["digest_matches"] is True for y in x["origin"]["pages"])
+          assert a["original_assets_published"] is False
+          assert a["summary"]["official_closures"]==a["summary"]["original_binary_bytes"]==0
+          print("TAOZHU_DISTINCT_RECEIPT_PASS: 12 replays, 11 digest matches, 5 new exact routes, 0 binary bytes")
+          PY

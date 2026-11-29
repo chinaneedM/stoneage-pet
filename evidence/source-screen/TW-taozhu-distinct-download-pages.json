@@ -1,0 +1,567 @@
+{
+  "schema": "stoneage.pet.taozhu.distinct_download_pages.r1",
+  "date": "2026-11-29",
+  "pet_base": "b9b74b27e67b21527205d1ac45cd3b7adbdb0c1e",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "TW-taozhu-archive-route-screen.json": "7a8c3a24136fd602ab9bbdb593ba482baa03419b",
+    "TW-taozhu-discovered-binary-route-screen.json": "281fc5c355e6dcb2fc0eb9280497da36ac6c83d4"
+  },
+  "actual_run": {
+    "head": "ad59656f533710726889c3697cd52a6d9a789a27",
+    "run": 46272339857,
+    "job": 141375818426,
+    "conclusion": "success"
+  },
+  "scope": "Remaining distinct CDX HTML digests from prior two exact official download page indexes. Dedup by digest; normalized host www/default port/scheme equivalence only for query dedup, not binary identity.",
+  "pages": [
+    {
+      "cdx": {
+        "timestamp": "20120119011216",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "KH437PLED7TKMC6BZW7SDI4WL7LBSUPG",
+        "length": "2071"
+      },
+      "url": "https://web.archive.org/web/20120119011216id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 8706,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "b70217e161ca92ebd04b40c93b2e62fdd9a44502c4249c1a28cb4649afddf957"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://113.196.169.158/Sa_Setup_20120113.exe",
+          "resolved": "http://113.196.169.158/Sa_Setup_20120113.exe"
+        },
+        {
+          "literal": "http://122.147.86.123/Sa_Setup_20120113.exe",
+          "resolved": "http://122.147.86.123/Sa_Setup_20120113.exe"
+        }
+      ],
+      "recomputed_payload_digest": "KH437PLED7TKMC6BZW7SDI4WL7LBSUPG"
+    },
+    {
+      "cdx": {
+        "timestamp": "20120213062424",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "YN7VIXOBEXHRZT2H7EF6SEQ55634TWBR",
+        "length": "2054"
+      },
+      "url": "https://web.archive.org/web/20120213062424id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7874,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "f5da9ede2916e4d001707c4ab787fda8eb2d739152622daf25b2be9cd82543af"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://113.196.169.158/Sa_Setup_20120113.exe",
+          "resolved": "http://113.196.169.158/Sa_Setup_20120113.exe"
+        }
+      ],
+      "recomputed_payload_digest": "YN7VIXOBEXHRZT2H7EF6SEQ55634TWBR"
+    },
+    {
+      "cdx": {
+        "timestamp": "20120415235853",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "RY276W4JV3BGARR7JMSU6B4MVGYXSCD6",
+        "length": "2024"
+      },
+      "url": "https://web.archive.org/web/20120415235853id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7876,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "c1b6c6e268305bd2f52a06ae14ea8e4f23766ccd43e7e3491847ba8effd28c86"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://113.196.169.158/Sa_Setup_20120113.exe",
+          "resolved": "http://113.196.169.158/Sa_Setup_20120113.exe"
+        }
+      ],
+      "recomputed_payload_digest": "RY276W4JV3BGARR7JMSU6B4MVGYXSCD6"
+    },
+    {
+      "cdx": {
+        "timestamp": "20120515183124",
+        "original": "http://www.stoneage.tw/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "ZDWBOVR4WWEV5NRNZAQYKQUJI5SWBCW7",
+        "length": "2263"
+      },
+      "url": "https://web.archive.org/web/20120515183124id_/http://www.stoneage.tw/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 9561,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "978908afa45f3afbb7ce671f1868abd1a11e3ccea116e6de28b9777a42f4f37a"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://113.196.168.100/Sa_Free_installation.exe",
+          "resolved": "http://113.196.168.100/Sa_Free_installation.exe"
+        },
+        {
+          "literal": "http://113.196.169.158/Sa_Setup_20120113.exe",
+          "resolved": "http://113.196.169.158/Sa_Setup_20120113.exe"
+        },
+        {
+          "literal": "http://122.147.86.8/Sa_Free_installation.exe",
+          "resolved": "http://122.147.86.8/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "ZDWBOVR4WWEV5NRNZAQYKQUJI5SWBCW7"
+    },
+    {
+      "cdx": {
+        "timestamp": "20130115131338",
+        "original": "http://stoneage.tw/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "AQG4GEAA3BWO3ZKCQOHGN2HG2MG2T2OU",
+        "length": "2257"
+      },
+      "url": "https://web.archive.org/web/20130115131338id_/http://stoneage.tw/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 9561,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "978908afa45f3afbb7ce671f1868abd1a11e3ccea116e6de28b9777a42f4f37a"
+      },
+      "digest_matches": false,
+      "links": [
+        {
+          "literal": "http://113.196.168.100/Sa_Free_installation.exe",
+          "resolved": "http://113.196.168.100/Sa_Free_installation.exe"
+        },
+        {
+          "literal": "http://113.196.169.158/Sa_Setup_20120113.exe",
+          "resolved": "http://113.196.169.158/Sa_Setup_20120113.exe"
+        },
+        {
+          "literal": "http://122.147.86.8/Sa_Free_installation.exe",
+          "resolved": "http://122.147.86.8/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "ZDWBOVR4WWEV5NRNZAQYKQUJI5SWBCW7"
+    },
+    {
+      "cdx": {
+        "timestamp": "20131209045929",
+        "original": "http://stoneage.tw/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "Y37UQZTSCSCWCDMOOFAXSL4OOTEGXIVI",
+        "length": "2258"
+      },
+      "url": "https://web.archive.org/web/20131209045929id_/http://stoneage.tw/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7105,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "d0488c34cf37bd9c8ad48eebd7b73404ecdbc2cb060ea973a1bf0fabfb502843"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "/data/files/Sa_Free_installation.exe",
+          "resolved": "http://stoneage.tw/data/files/Sa_Free_installation.exe"
+        },
+        {
+          "literal": "http://stoneage.com.tw/Sa_Free_installation.exe",
+          "resolved": "http://stoneage.com.tw/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "Y37UQZTSCSCWCDMOOFAXSL4OOTEGXIVI"
+    },
+    {
+      "cdx": {
+        "timestamp": "20150401004519",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "POXUFK3HUHMTD7WXLV7ITO5FX2WWOIGS",
+        "length": "2169"
+      },
+      "url": "https://web.archive.org/web/20150401004519id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7883,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "e87ef1f1ede090d1a4714fa555b083a1a710dde64de10204b69782092a06e69c"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://118.163.219.95/Sa_Free_installation.exe",
+          "resolved": "http://118.163.219.95/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "POXUFK3HUHMTD7WXLV7ITO5FX2WWOIGS"
+    },
+    {
+      "cdx": {
+        "timestamp": "20160402171413",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "OI26QEGACTGVQBK5DBIW55OE7HX7K4YK",
+        "length": "2071"
+      },
+      "url": "https://web.archive.org/web/20160402171413id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7831,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "a2ef8556feeb62591e672b0293d31f9f7575309d4ca94c871fe7c5451080ea21"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://118.163.219.95/Sa_Free_installation.exe",
+          "resolved": "http://118.163.219.95/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "OI26QEGACTGVQBK5DBIW55OE7HX7K4YK"
+    },
+    {
+      "cdx": {
+        "timestamp": "20160602145624",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "DYWETI6ICYTY6QPYW32LV7B3F3LXGJCO",
+        "length": "2034"
+      },
+      "url": "https://web.archive.org/web/20160602145624id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7610,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "4e8cdaaedebe6984b0f36d245d923de1edf2ac426a6c4d5afd58197d15699c29"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://118.163.219.95/Sa_Free_installation.exe",
+          "resolved": "http://118.163.219.95/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "DYWETI6ICYTY6QPYW32LV7B3F3LXGJCO"
+    },
+    {
+      "cdx": {
+        "timestamp": "20160704115708",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "XRT3WCLXKOJIVNJ5QZ5ETTFZRRWUN55D",
+        "length": "2035"
+      },
+      "url": "https://web.archive.org/web/20160704115708id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7606,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "4eb411de12ae5a298d989751257ba35995cba206d1390fe9f3d61fa9c6c51a88"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://118.163.219.95/Sa_Free_installation.exe",
+          "resolved": "http://118.163.219.95/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "XRT3WCLXKOJIVNJ5QZ5ETTFZRRWUN55D"
+    },
+    {
+      "cdx": {
+        "timestamp": "20161123132609",
+        "original": "http://www.stoneage.tw:80/download.php?c=2",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "JS5VNNHSJ7BYJOJVVSZRKZ6T3YJGOSBC",
+        "length": "1969"
+      },
+      "url": "https://web.archive.org/web/20161123132609id_/http://www.stoneage.tw:80/download.php?c=2",
+      "response": {
+        "http": 200,
+        "bytes_read": 7559,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "01f6758a0059d5915637aac3ad6b0a40dcddd279ac88689d4809311fa1082fa3"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://118.163.219.95/Sa_Free_installation.exe",
+          "resolved": "http://118.163.219.95/Sa_Free_installation.exe"
+        }
+      ],
+      "recomputed_payload_digest": "JS5VNNHSJ7BYJOJVVSZRKZ6T3YJGOSBC"
+    },
+    {
+      "cdx": {
+        "timestamp": "20120120022659",
+        "original": "http://www.stoneage.tw:80/download.php?c=1",
+        "statuscode": "200",
+        "mimetype": "text/html",
+        "digest": "5ARAZLPLQRZ7LFVIHRWD2TBGXME4SWCM",
+        "length": "1935"
+      },
+      "url": "https://web.archive.org/web/20120120022659id_/http://www.stoneage.tw:80/download.php?c=1",
+      "response": {
+        "http": 200,
+        "bytes_read": 6862,
+        "truncated": false,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "d6f405f73e232c636dec0de6599a584ec6117efc456ffa4a53d58dc860138886"
+      },
+      "digest_matches": true,
+      "links": [
+        {
+          "literal": "http://122.147.86.8/updates_183.zip",
+          "resolved": "http://122.147.86.8/updates_183.zip"
+        },
+        {
+          "literal": "http://122.147.86.8/updates_184.zip",
+          "resolved": "http://122.147.86.8/updates_184.zip"
+        }
+      ],
+      "recomputed_payload_digest": "5ARAZLPLQRZ7LFVIHRWD2TBGXME4SWCM"
+    }
+  ],
+  "routes": [
+    {
+      "origin": {
+        "url": "http://113.196.169.158/Sa_Setup_20120113.exe",
+        "pages": [
+          {
+            "timestamp": "20120119011216",
+            "digest_matches": true,
+            "literal": "http://113.196.169.158/Sa_Setup_20120113.exe"
+          },
+          {
+            "timestamp": "20120213062424",
+            "digest_matches": true,
+            "literal": "http://113.196.169.158/Sa_Setup_20120113.exe"
+          },
+          {
+            "timestamp": "20120415235853",
+            "digest_matches": true,
+            "literal": "http://113.196.169.158/Sa_Setup_20120113.exe"
+          },
+          {
+            "timestamp": "20120515183124",
+            "digest_matches": true,
+            "literal": "http://113.196.169.158/Sa_Setup_20120113.exe"
+          },
+          {
+            "timestamp": "20130115131338",
+            "digest_matches": false,
+            "literal": "http://113.196.169.158/Sa_Setup_20120113.exe"
+          }
+        ]
+      },
+      "probe": {
+        "id": "new-1",
+        "historical_url": "http://113.196.169.158/Sa_Setup_20120113.exe",
+        "kind": "BINARY_METADATA",
+        "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F113.196.169.158%2FSa_Setup_20120113.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "rows": [],
+        "replay": null,
+        "result": "METADATA_PARSED"
+      }
+    },
+    {
+      "origin": {
+        "url": "http://122.147.86.123/Sa_Setup_20120113.exe",
+        "pages": [
+          {
+            "timestamp": "20120119011216",
+            "digest_matches": true,
+            "literal": "http://122.147.86.123/Sa_Setup_20120113.exe"
+          }
+        ]
+      },
+      "probe": {
+        "id": "new-2",
+        "historical_url": "http://122.147.86.123/Sa_Setup_20120113.exe",
+        "kind": "BINARY_METADATA",
+        "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F122.147.86.123%2FSa_Setup_20120113.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "rows": [],
+        "replay": null,
+        "result": "METADATA_PARSED"
+      }
+    },
+    {
+      "origin": {
+        "url": "http://113.196.168.100/Sa_Free_installation.exe",
+        "pages": [
+          {
+            "timestamp": "20120515183124",
+            "digest_matches": true,
+            "literal": "http://113.196.168.100/Sa_Free_installation.exe"
+          },
+          {
+            "timestamp": "20130115131338",
+            "digest_matches": false,
+            "literal": "http://113.196.168.100/Sa_Free_installation.exe"
+          }
+        ]
+      },
+      "probe": {
+        "id": "new-3",
+        "historical_url": "http://113.196.168.100/Sa_Free_installation.exe",
+        "kind": "BINARY_METADATA",
+        "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F113.196.168.100%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "rows": [],
+        "replay": null,
+        "result": "METADATA_PARSED"
+      }
+    },
+    {
+      "origin": {
+        "url": "http://122.147.86.8/Sa_Free_installation.exe",
+        "pages": [
+          {
+            "timestamp": "20120515183124",
+            "digest_matches": true,
+            "literal": "http://122.147.86.8/Sa_Free_installation.exe"
+          },
+          {
+            "timestamp": "20130115131338",
+            "digest_matches": false,
+            "literal": "http://122.147.86.8/Sa_Free_installation.exe"
+          }
+        ]
+      },
+      "probe": {
+        "id": "new-4",
+        "historical_url": "http://122.147.86.8/Sa_Free_installation.exe",
+        "kind": "BINARY_METADATA",
+        "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2F122.147.86.8%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "rows": [],
+        "replay": null,
+        "result": "METADATA_PARSED"
+      }
+    },
+    {
+      "origin": {
+        "url": "http://stoneage.com.tw/Sa_Free_installation.exe",
+        "pages": [
+          {
+            "timestamp": "20131209045929",
+            "digest_matches": true,
+            "literal": "http://stoneage.com.tw/Sa_Free_installation.exe"
+          }
+        ]
+      },
+      "probe": {
+        "id": "new-5",
+        "historical_url": "http://stoneage.com.tw/Sa_Free_installation.exe",
+        "kind": "BINARY_METADATA",
+        "query": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fstoneage.com.tw%2FSa_Free_installation.exe&matchType=exact&from=2011&to=2016&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=100",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "rows": [],
+        "replay": null,
+        "result": "METADATA_PARSED"
+      }
+    }
+  ],
+  "summary": {
+    "pages": 12,
+    "readable": 12,
+    "digest_matches": 11,
+    "new_paths": 5,
+    "parsed": 5,
+    "file_index_rows": 0,
+    "original_binary_bytes": 0,
+    "official_closures": 0
+  },
+  "conflicts": [
+    {
+      "timestamp": "20130115131338",
+      "expected_digest": "AQG4GEAA3BWO3ZKCQOHGN2HG2MG2T2OU",
+      "received_digest": "ZDWBOVR4WWEV5NRNZAQYKQUJI5SWBCW7",
+      "same_payload_as": "20120515183124",
+      "qualification": "REPLAY_PAYLOAD_DATE_UNCERTAIN_NOT_NEW_INDEPENDENT_PAGE",
+      "all_new_file_paths_also_supported_by_matching_other_snapshots": true
+    },
+    {
+      "timestamp": "20130123185617",
+      "prior_replay_sha256": "d6f405f73e232c636dec0de6599a584ec6117efc456ffa4a53d58dc860138886",
+      "expected_digest": "D4PTHTTBXQKBKAAF4CJB6IK7WAOBWOVY",
+      "observed_same_sha256_on": "20120120022659",
+      "actual_matching_digest": "5ARAZLPLQRZ7LFVIHRWD2TBGXME4SWCM",
+      "qualification": "PRIOR_2013_REPLAY_HASH_MATCHES_2012_PAGE; 183/184 FILE LINKS VERIFIED_ON_2012_PAGE_NOT_INDEPENDENT_2013_BODY"
+    }
+  ],
+  "limits": [
+    "12 new snapshot reads, 11 exact SHA1 base32 payload agreements. All five newly screened file URLs have at least one verified matching-page provenance.",
+    "All five exact CDX queries returned HTTP 200 empty arrays for 2011–2016; no proof of universal absence, archive file payload, version equivalence, or original pet data.",
+    "Dates embedded in installer names not authenticated build timestamps. Do not treat snapshots or mirrors as independent installations.",
+    "No original binaries, live historical hosts, paid sources or private server payloads."
+  ],
+  "next": "Close bounded exact download-page replay scope (16 CDX rows, 14 distinct digests, two previously replayed); do not repeat these 15 exact URL queries or snapshot replays. Reopen on distinct official update manifest or patch distribution route, authenticated retail media, or actual lawful payload.",
+  "original_assets_published": false
+}
