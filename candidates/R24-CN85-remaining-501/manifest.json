@@ -11,33 +11,39 @@
   "report": {
     "source_path": "docs/continuity/STONEAGE-PET-ATLAS-R24-CN85-REMAINING-501-20261127.md",
     "source_blob_sha": "4026fbf9dd363c13ac3d52c11f4c8fb9b65c2b3d",
-    "target_path": "candidates/R24-CN85-remaining-501/STONEAGE-PET-ATLAS-R24-CN85-REMAINING-501-20261127.md"
+    "target_path": "candidates/R24-CN85-remaining-501/STONEAGE-PET-ATLAS-R24-CN85-REMAINING-501-20261127.md",
+    "target_git_blob_sha": "4026fbf9dd363c13ac3d52c11f4c8fb9b65c2b3d"
   },
   "tool": {
     "source_path": "tools/stoneage_pet_atlas_r24_cn85_remaining.py",
     "source_blob_sha": "59fbc1b30bdd0496a762b1efe8ec42e7c4443e8a",
-    "target_path": "candidates/R24-CN85-remaining-501/stoneage_pet_atlas_r24_cn85_remaining.py"
+    "target_path": "candidates/R24-CN85-remaining-501/stoneage_pet_atlas_r24_cn85_remaining.py",
+    "target_git_blob_sha": "59fbc1b30bdd0496a762b1efe8ec42e7c4443e8a"
   },
   "library_receipts": [
     {
       "source_name": "R24-atlas-build-audit.json",
       "source_bytes": 8511,
-      "target_path": "candidates/R24-CN85-remaining-501/research/R24-atlas-build-audit.json"
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-atlas-build-audit.json",
+      "target_git_blob_sha": "76c06624ba5d6846730cefabf70ee50b1ddae4ca"
     },
     {
       "source_name": "R24-integration-receipt.json",
       "source_bytes": 2873,
-      "target_path": "candidates/R24-CN85-remaining-501/research/R24-integration-receipt.json"
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-integration-receipt.json",
+      "target_git_blob_sha": "11212d2819c57a1dbdc3f540b689133539041732"
     },
     {
       "source_name": "R24-library-retrieval-check.json",
       "source_bytes": 2257,
-      "target_path": "candidates/R24-CN85-remaining-501/research/R24-library-retrieval-check.json"
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-library-retrieval-check.json",
+      "target_git_blob_sha": "f53e91a541d8283bdc9bb73729955babbd42921b"
     },
     {
       "source_name": "R24-motion-logic-test.json",
       "source_bytes": 862,
-      "target_path": "candidates/R24-CN85-remaining-501/research/R24-motion-logic-test.json"
+      "target_path": "candidates/R24-CN85-remaining-501/research/R24-motion-logic-test.json",
+      "target_git_blob_sha": "213e0836b56bd11a4d9dcd9974dfad8ed7734bc0"
     }
   ],
   "dependency_pins": [
@@ -78,5 +84,13 @@
   "official_identity_verified": false,
   "official_closures": 0,
   "original_assets_added_to_git": 0,
-  "private_payloads_added_to_git": 0
+  "private_payloads_added_to_git": 0,
+  "import_readback": {
+    "date": "2026-11-29",
+    "library_receipts_verified": 4,
+    "github_candidate_files_verified": 2,
+    "content_equality": "PASS",
+    "target_blob_sha_recorded": true,
+    "private_payloads": 0
+  }
 }
