@@ -249,15 +249,104 @@ def verify_noel(rows):
     print("PET_KR_NOEL_QUERY_PASS", len(rows), "reference revisions;", len(noel_observations()), "reported observations; official closures=0")
 
 
+# Period numeric evidence is a distinct lane. Candidate template IDs are
+# source-scoped references, never resolved historical pet identities.
+PERIOD_RANGES = ("CN2002-2004-growth-range-comparison.json", "470092c2fff8a7b30c1638cfbe5de782c3c796f5")
+PERIOD_PANELS = ("R124-2007-nakuz-panel-reference.json", "95f77e95de472e3a573346a0c9845492252c5b9c")
+
+
+def period_numeric_rows(read=read_local):
+    ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
+    panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
+    require(ranges["pins"]["master"] == MASTER, "period candidate master mismatch")
+    require(ranges["pins"]["prior_gold_panel"] == PERIOD_PANELS[1], "cross-source panel pin")
+    require(ranges["panel_order"] == ["hp","attack","defense","agility"], "period panel order")
+    require(ranges["element_order"] == ["earth","water","fire","wind"], "period element order")
+    sources = {r["id"]:r for r in ranges["sources"]}
+    require(len(sources)==3, "period source ids")
+    out, seen = [], set()
+    def add(pin, array, i, row, source, kind, name, candidates=()):
+        no_promotion(row)
+        key=(pin[1],array,i)
+        require(key not in seen, "duplicate numeric evidence pointer")
+        seen.add(key)
+        require(isinstance(name,str) and bool(name), "period name missing")
+        out.append({"kind":kind,"name":name,
+                    "source":{"path":PREFIX+pin[0],"git_blob":pin[1],"pointer":[array,i],
+                              "url":source["url"],"date":source.get("date",source.get("post_date"))},
+                    "qualification":row["qualification"],"candidate_references":list(candidates),
+                    "official_identity_verified":False,"record":row})
+    for i,r in enumerate(ranges["rows"]):
+        c=r["candidate_comparisons"]
+        require(bool(c), "missing numeric candidate references")
+        require(len(r["initial"])==4 and all(len(x)==2 and x[0]<=x[1] for x in r["initial"]), "bad reported interval")
+        require(r["growth"] is None or (len(r["growth"])==4 and all(len(x)==2 and x[0]<=x[1] for x in r["growth"])), "bad growth interval")
+        refs=[]
+        for v in c:
+            require(type(v["template_id"]) is int and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]), "period template fingerprint")
+            require(v["element_exact"]==(v["elements"]==r["elements"]), "element conflict lost")
+            expected=[[max(a[0],b[0]),min(a[1],b[1])] for a,b in zip(r["initial"],v["conditional_initial_marginals"])]
+            require(v["intersection"]==expected, "bad marginal intersection")
+            require(v["joint_compatibility_verified"] is False, "marginal versus joint")
+            refs.append({"template_id":v["template_id"],"row_sha256":v["row_sha256"],
+                         "master_blob":MASTER,"role":"CONDITIONAL_RANGE_COMPARISON_NOT_IDENTITY",
+                         "element_exact":v["element_exact"]})
+        add(PERIOD_RANGES,"rows",i,r,sources[ranges["range_source"]],"REPORTED_RANGE",r["name"],refs)
+    for i,r in enumerate(ranges["trajectories"]):
+        require(r["template_join"] is None and r["endpoint_panel"] is None, "unverified trajectory pairing")
+        add(PERIOD_RANGES,"trajectories",i,r,sources[r["source_id"]],"REPORTED_TRAJECTORY",r["source_name"])
+    for i,r in enumerate(panels["rows"]):
+        require(r["template_join"] is None, "unverified panel identity")
+        require(type(r["level"]) is int and r["level"]>=1 and type(r["rebirth"]) is int and r["rebirth"]>=0, "invalid panel context")
+        require(set(r["panel"])=={"hp","attack","defense","agility"} and all(type(v) is int and v>0 for v in r["panel"].values()), "invalid panel stats")
+        require(r["reported_skill_label"] is not None or r["skill_null_semantics"]=="NOT_REPORTED_NOT_NO_SKILL", "missing skill misinterpretation")
+        add(PERIOD_PANELS,"rows",i,r,panels["source"],"REPORTED_PANEL",r["source_name"])
+    return out
+
+
+def select_period_numeric(rows, name=None, template=None, kind=None):
+    # Exact printed name only. No implicit regional alias or simplified/traditional join.
+    return [r for r in rows if (name is None or name==r["name"])
+            and (kind is None or kind==r["kind"])
+            and (template is None or any(c["template_id"]==template for c in r["candidate_references"]))]
+
+
+def verify_period_numeric(rows):
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==20,"period pointer uniqueness")
+    require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    gold=select_period_numeric(rows,name="斑尼迪克")
+    require(len(gold)==2 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
+    require(len(select_period_numeric(rows,template=812))==1,"do not join player panel to candidate")
+    conflict=select_period_numeric(rows,template=968)
+    require(len(conflict)==1 and conflict[0]["candidate_references"][0]["element_exact"] is False,"element conflict retained")
+    require(not select_period_numeric(rows,name="摩门斯") and len(select_period_numeric(rows,name="摩門斯"))==1,"no inferred spelling alias")
+    require(all(r["official_identity_verified"] is False for r in rows),"official identity promotion")
+    print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
-    p.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
+    mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
     p.add_argument("--skill",type=int)
     args = p.parse_args()
+    require(args.kind is None or args.period_numeric, "--kind requires --period-numeric")
+    if args.period_numeric:
+        require(args.catalogue is None and args.skill is None, "period evidence does not join catalogue or skill keys")
+        rows=period_numeric_rows()
+        if args.verify:
+            verify_period_numeric(rows)
+        else:
+            hits=select_period_numeric(rows,args.name,args.template,args.kind)
+            print(json.dumps({"official_closures":0,"official_species_count":None,"results":hits},ensure_ascii=False,indent=2))
+        return
     if args.kr_noel:
         require(args.catalogue is None and args.template is None and args.skill is None,
                 "KR evidence does not join TW catalogue or template keys")
@@ -273,6 +362,7 @@ def main():
     if args.verify:
         verify(rows)
         verify_noel(noel_rows())
+        verify_period_numeric(period_numeric_rows())
     else:
         require(any(x is not None for x in (args.catalogue,args.template,args.name,args.skill)),
                 "use a query filter or --verify")
