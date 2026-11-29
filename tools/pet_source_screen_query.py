@@ -183,17 +183,72 @@ def verify(rows):
     print("PET_SCREEN_QUERY_PASS " + json.dumps(summary(rows),sort_keys=True))
 
 
+
+# Separate Korean source namespace: no inferred join to the claimed TW master.
+NOEL_PARENT = ("KR-noel-2013-2015-growth-revisions.json", "74f8196f57f2fedb10537e7ece5996dda72f05af")
+NOEL_SUPPLEMENT = ("KR-noel-2013-2015-revision-supplement.json", "912373c7f5b8962f63d5c99435a8db60996b901f")
+NOEL_SEMANTICS = "CALCULATOR_REFERENCE_VALUE_NOT_RAW_MAXIMUM"
+
+
+def noel_rows(read=read_local):
+    parent = load(PREFIX + NOEL_PARENT[0], NOEL_PARENT[1], read)
+    supplement = load(PREFIX + NOEL_SUPPLEMENT[0], NOEL_SUPPLEMENT[1], read)
+    require(supplement["parent"]["blob"] == NOEL_PARENT[1], "Noel parent changed")
+    out, keys = [], set()
+    for (filename, blob), receipt, count in (
+        (NOEL_PARENT, parent, 28), (NOEL_SUPPLEMENT, supplement, 78)
+    ):
+        require(len(receipt["rows"]) == count, "Noel row count")
+        for i, r in enumerate(receipt["rows"]):
+            no_promotion(r)
+            require(r["template_join"] is None, "unproved KR identity join")
+            field = r["field"].removesuffix("_GRADE_S")
+            key = (r["date"], r["source_name"], field)
+            require(key not in keys, "duplicate Noel revision")
+            keys.add(key)
+            require(type(r["before"]) in (int, float) and type(r["after"]) in (int, float),
+                    "invalid reference values")
+            out.append({**r, "normalized_field":field,
+                        "value_semantics":NOEL_SEMANTICS,
+                        "source":{"path":PREFIX+filename, "git_blob":blob, "pointer":["rows",i]}})
+    return sorted(out, key=lambda r:(r["date"],r["source_name"],r["normalized_field"]))
+
+
+def verify_noel(rows):
+    require(len(rows) == 106 and len({r["source_name"] for r in rows}) == 68, "Noel counts")
+    ring = [r for r in rows if r["source_name"] == "링코링"]
+    require(len(ring)==1 and ring[0]["after"]==47 and ring[0]["reported_observed_max"]==49,
+            "reference versus measured maximum")
+    require(all(r["value_semantics"]==NOEL_SEMANTICS and r["template_join"] is None for r in rows),
+            "Noel qualification")
+    require(len([r for r in rows if r["source_name"]=="블루문"])==2, "dated chain")
+    require(not any(r["source_name"]=="흑기린" for r in rows), "no old/new conflation")
+    print("PET_KR_NOEL_QUERY_PASS", len(rows), "reference revisions; official closures=0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
+    p.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
     p.add_argument("--skill",type=int)
     args = p.parse_args()
+    if args.kr_noel:
+        require(args.catalogue is None and args.template is None and args.skill is None,
+                "KR evidence does not join TW catalogue or template keys")
+        rows = noel_rows()
+        if args.verify:
+            verify_noel(rows)
+        else:
+            hits = [r for r in rows if args.name is None or r["source_name"] == args.name]
+            print(json.dumps({"official_closures":0,"results":hits},ensure_ascii=False,indent=2))
+        return
     rows = build()
     if args.verify:
         verify(rows)
+        verify_noel(noel_rows())
     else:
         require(any(x is not None for x in (args.catalogue,args.template,args.name,args.skill)),
                 "use a query filter or --verify")
