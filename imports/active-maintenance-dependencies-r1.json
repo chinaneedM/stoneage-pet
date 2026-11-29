@@ -1,0 +1,141 @@
+{
+  "schema": "stoneage.pet.active_maintenance_dependency_extension.r1",
+  "scope": "Gap queue, whole-module review, historical/current coverage and exact final matrix regeneration; no new source extraction or acceptance.",
+  "base_manifests": [
+    {
+      "path": "imports/active-atlas-dependencies-r1.json",
+      "git_blob_sha": "6d259318216034684d22267b94ebf5ee2be53e4b"
+    },
+    {
+      "path": "imports/active-cli-dependencies-r1.json",
+      "git_blob_sha": "f8a88ac4933e8826d003335b764822b0930b98ff"
+    }
+  ],
+  "archive": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286",
+    "tree": "23deb7a09802e842050b86cbda81e2d9801c44ac",
+    "additional_files": [
+      {
+        "path": "research/pets/PET-DETAIL-EVIDENCE23-TW10-124-ORIGINAL-PRIVATE-VISUAL-ATLAS-R1.json",
+        "git_blob_sha": "a3e2584aec45262ebc91f98ec40f5e128e490dbe",
+        "bytes": 119693
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-102-TW85-EMBEDDED-MASTER-SCREEN-R1.json",
+        "git_blob_sha": "1535249fa4b2450a8522fba914e2aae06d28fedc",
+        "bytes": 13933
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-105-CN70-ARCHIVE-REPLAY-PREFLIGHT-R1.json",
+        "git_blob_sha": "802a6200640abb4721c07959118c01fffaf42eb0",
+        "bytes": 5491
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-11-PC-INDEXED-PIXEL-RECEIPTS-R1.json.gz",
+        "git_blob_sha": "6ba6e7f9772c90dd1bad05f012e330f43ea41158",
+        "bytes": 248563
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-113-CN75-TORRENT-IDENTITY-REVIEW-R1.json",
+        "git_blob_sha": "bec4bf24c737ac0e2510a010ac50e5c65a83f015",
+        "bytes": 4757
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-12-TW85-INDEXED-PIXELS-R1.json.gz",
+        "git_blob_sha": "1e384d3faf93502e4e91b124fcc1a49761ca7d97",
+        "bytes": 806321
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-125-CN85-RESIDUAL-CROSSCHECK-R1.json",
+        "git_blob_sha": "49ec91be55b8466db9b6d05a1f55ee4ebc71f853",
+        "bytes": 16490
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-13-TW85-LONG-AND-SPECIAL-R1.json.gz",
+        "git_blob_sha": "97fb8ffecda20d139ce0e72b7fb3548ef72d98dc",
+        "bytes": 105540
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-59-RESIDUAL-PIXEL-RECEIPTS-R1.json",
+        "git_blob_sha": "f8083ef6db6f6b2ac057a7b4c440fad5c0dde3a4",
+        "bytes": 34656
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-64-MODULE-COVERAGE-SUMMARY-R1.json",
+        "git_blob_sha": "177d51d3e27b0e7d2cec4143f35f1955acefb939",
+        "bytes": 7164
+      },
+      {
+        "path": "research/recovered/STONEAGE-KR-NETMARBLE120-R27-ACTUAL-SOURCE-R1.json",
+        "git_blob_sha": "8e414fe8db04a3ecdd1be31335d35cee9d575049",
+        "bytes": 1615
+      },
+      {
+        "path": "research/recovered/STONEAGE-MIXED25-SERVER-FULL-SOURCE-R18.json",
+        "git_blob_sha": "f4ac9b805724bcd847c9632cad3c35bc4309a526",
+        "bytes": 665112
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET126C-TW10-ORIGINAL-SOURCE-REACCESS-R1.json",
+        "git_blob_sha": "18c288f3b836a67f8a784d31999937e9899cac11",
+        "bytes": 4706
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET126F-SOURCE-CUSTODY-SEVEN-DIMENSION-RESIDUAL-R1.json",
+        "git_blob_sha": "c92bd2928ed1caaf155947a7e8245a28848b2fdc",
+        "bytes": 11498
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET126T-PC-MODULE-SOURCE-COVERAGE-AND-STOP-GATE-R1.json",
+        "git_blob_sha": "c8d103807d43bf9dd9cf34de9890184604bdbb60",
+        "bytes": 9621
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET38-CLIENT-FIRST-AVAILABLE-SOURCE-INVENTORY-R1.json",
+        "git_blob_sha": "47589bc59341a3ed83ecc7a7f360b8792a18a00e",
+        "bytes": 8973
+      },
+      {
+        "path": "research/recovered/STONEAGE-PET97-TW2014-TAOZHU-PC198-DOWNLOAD-AND-BYTE-CUSTODY-GATES-R1.json",
+        "git_blob_sha": "785928fa141c0375ed2c9cfa730cdc5ddde52ccb",
+        "bytes": 8579
+      }
+    ]
+  },
+  "active_code": [
+    {
+      "path": "tools/stoneage_pet_gap_queue.py",
+      "git_blob_sha": "3d6a6881a65edebef412f5b16c3c08fcba7f010a",
+      "bytes": 15019
+    },
+    {
+      "path": "tools/stoneage_pet_final_review_matrix.py",
+      "git_blob_sha": "1a2a309c72154ba7198dec8cff25864c49b167fe",
+      "bytes": 10480
+    },
+    {
+      "path": "tools/stoneage_pet_whole_module_review.py",
+      "git_blob_sha": "0e8e1521c1b3b5549f33db6f4888fc850b98af8d",
+      "bytes": 8657
+    },
+    {
+      "path": "tools/stoneage_pet_high_first_64_coverage.py",
+      "git_blob_sha": "bd820d02704666c2010dd85c970555524b14e109",
+      "bytes": 15802
+    }
+  ],
+  "expected": {
+    "prior_archive_files": 297,
+    "additional_archive_files": 17,
+    "archive_files": 314,
+    "archive_bytes": 28049162,
+    "historical_queue": 3015,
+    "current_queue": 3563,
+    "lookup_occurrences": 5924,
+    "matrix_path": "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json",
+    "matrix_git_blob": "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6",
+    "official_species_count": null
+  },
+  "policy": "Active maintenance originals copied exactly; historical helper imports staged recursively from immutable archive tree and independently checked. No permanent historic duplication, no original extraction."
+}
