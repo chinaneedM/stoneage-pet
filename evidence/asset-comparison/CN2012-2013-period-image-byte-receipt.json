@@ -1,0 +1,188 @@
+{
+  "schema": "stoneage.pet.period_image_byte_probe.r1",
+  "date": "2026-11-29",
+  "pet_base": "78305147d40ca9b975e5ca2be021b12afac0cd60",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "scope": "Recovery of exact HTTP response bytes for seven already recorded original period promotional image URLs; independent runner path after DNS failure. Not authenticated original game client assets or server data.",
+  "inputs": {
+    "CN2013": {
+      "path": "evidence/source-screen/CN2013-promotional-panel-delta.json",
+      "git_blob": "14d828ec7afb53633a65dbea19c19e9366594d59"
+    },
+    "CN2012": {
+      "path": "evidence/source-screen/CN2012-uranos-christmas-panel.json",
+      "git_blob": "0d77fde8a603351b459e5aa649f5fe9585616282"
+    }
+  },
+  "execution": {
+    "workflow": ".github/workflows/period-image-byte-probe.yml",
+    "workflow_git_blob": "e5a3ae5c7ad98963239d8c2e8cf910dbf81c3da0",
+    "head": "cfa7bfc47ef063fd8bd85a0d212fc9a9bb19d119",
+    "run_id": 46258642138,
+    "job_id": 141332986988,
+    "conclusion": "success",
+    "qualification": "Actual runner log receipt parsed and checked against seven previously recorded URLs. JPEG SOI/EOI and SOF dimensions, size and SHA-256 checked. Full pixel decoding and semantic readback not performed."
+  },
+  "rows": [
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100405.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "rows",
+        0,
+        "image"
+      ],
+      "name": "幻·佩露夏",
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100405.jpg",
+      "status": 200,
+      "bytes": 68539,
+      "sha256": "c7965743549edc5291fbe8b6750d2feda50ed123ae163f2b301c9eadd637b201",
+      "width": 531,
+      "height": 400,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i3.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100413.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "additional_image",
+        "url"
+      ],
+      "name": "幻·佩露夏进化对话",
+      "final_url": "https://i3.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100413.jpg",
+      "status": 200,
+      "bytes": 55844,
+      "sha256": "b9e31389b7009fecef7a62836a9f78fd4e312b6d15c519be87531492b0315aa8",
+      "width": 537,
+      "height": 400,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100421.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "failed_image",
+        "url"
+      ],
+      "name": "幻·佩露夏技能截图",
+      "final_url": "https://i2.sinaimg.cn/gm/2013/0320/U7233P115DT20130320100421.jpg",
+      "status": 200,
+      "bytes": 77745,
+      "sha256": "569dce2222d0bec09caf0c7a935d56d11f17a79efa8e1afc37afeda6a5b01fca",
+      "width": 533,
+      "height": 400,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143507.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "rows",
+        1,
+        "image"
+      ],
+      "name": "布鲁迪斑",
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143507.jpg",
+      "status": 200,
+      "bytes": 95880,
+      "sha256": "844ebd0b3f1f9b8eaf538f03ac368625926b4a198d77f65353a7bd71ca17ebeb",
+      "width": 531,
+      "height": 400,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143503.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "rows",
+        2,
+        "image"
+      ],
+      "name": "狻猊",
+      "final_url": "https://i0.sinaimg.cn/gm/2013/0314/U4511P115DT20130314143503.jpg",
+      "status": 200,
+      "bytes": 97463,
+      "sha256": "f5b1941c0152614b1410ac270e0cac5d9b739d055c57b3a3c6add34784756123",
+      "width": 533,
+      "height": 400,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i2.sinaimg.cn/gm/2013/0131/U4511P115DT20130131133517.jpg",
+      "source": "CN2013",
+      "pointer": [
+        "rows",
+        3,
+        "image"
+      ],
+      "name": "塔乌鲁斯",
+      "final_url": "https://i2.sinaimg.cn/gm/2013/0131/U4511P115DT20130131133517.jpg",
+      "status": 200,
+      "bytes": 59698,
+      "sha256": "04481c13a99e21ad63918ae0ee82a9aa3902a846ed179cf4a2fce95c17f3375b",
+      "width": 550,
+      "height": 393,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    },
+    {
+      "url": "https://i0.sinaimg.cn/gm/2012/1221/U4511P115DT20121221121213.jpg",
+      "source": "CN2012",
+      "pointer": [
+        "sources",
+        0,
+        "image"
+      ],
+      "name": "乌兰诺斯",
+      "final_url": "https://i0.sinaimg.cn/gm/2012/1221/U4511P115DT20121221121213.jpg",
+      "status": 200,
+      "bytes": 66819,
+      "sha256": "cb35239288a4603c895aff145a804d8b05f7000b0dba9355de6b83d94b78a100",
+      "width": 550,
+      "height": 398,
+      "content_type": "image/jpeg",
+      "result": "JPEG_HEADER_BOUNDARY_AND_HASH_VERIFIED",
+      "actual_image_decode_verified": false,
+      "payload_persisted": false
+    }
+  ],
+  "summary": {
+    "urls": 7,
+    "http_200": 7,
+    "verified_response_hashes": 7,
+    "unique_hashes": 7,
+    "bytes_read": 521988,
+    "prior_failed_url_now_byte_accessible": 1,
+    "new_stat_samples": 0,
+    "new_historical_articles": 0,
+    "new_game_client_bytes": 0,
+    "official_closures": 0,
+    "persisted_image_payloads": 0
+  },
+  "limits": [
+    "Response bytes were transient in runner memory, not stored or distributed. Fingerprint receipt is not private durable custody.",
+    "No proof response bytes were unchanged since publication date; identifies retrieval-time payload.",
+    "JPEG boundary and size checks are not full image decode or semantic verification.",
+    "Recovered skill image bytes do not yet establish its visual contents or exact skill effect.",
+    "No ordinary CI network repetition; workflow is scoped to changes to its own path or manual dispatch. Reopen old URLs only for an explicit verification or material evidence purpose."
+  ],
+  "next": "For genuinely new image evidence reuse bounded verified retrieval; keep source URL and SHA-256, retain private original payload only after owner-controlled custody destination selected. Do not publish raw images in public repository.",
+  "original_assets_published": false
+}
