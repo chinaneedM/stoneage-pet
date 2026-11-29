@@ -1,0 +1,277 @@
+{
+  "schema": "stoneage.pet.atlas_r116.rabbit_quest_roles.r1",
+  "date": "2026-11-29",
+  "parent": "8024379c2fdc0bba5d1ba4da9ede2c7b2ad1efa2",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "prior_actions": [
+    46181300861,
+    46181300963,
+    46181300859
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "date": "2011-02-10",
+      "url": "https://tech.sina.com.cn/e/2011-02-10/13471651343.shtml",
+      "lines": [
+        35,
+        64
+      ],
+      "grade": "CONTEMPORANEOUS_MEDIA_REPORTED_AVAILABILITY"
+    },
+    {
+      "id": "S2",
+      "date": null,
+      "url": "https://news.17173.com/z/stoneage/renwu/sa80_03.shtml",
+      "lines": [
+        56,
+        60
+      ],
+      "grade": "HISTORICAL_8_0_MEDIA_GUIDE"
+    },
+    {
+      "id": "S3",
+      "date": null,
+      "url": "https://news.17173.com/z/stoneage/renwu/sa80_04.shtml",
+      "lines": [
+        60,
+        65
+      ],
+      "grade": "HISTORICAL_8_0_MEDIA_GUIDE"
+    },
+    {
+      "id": "S4",
+      "date": "2011-02-18",
+      "url": "https://news.17173.com/content/2011-02-18/20110218102117434.shtml",
+      "lines": [
+        27,
+        35
+      ],
+      "grade": "CONTEMPORANEOUS_PROMOTIONAL_BOSS_DESCRIPTION"
+    },
+    {
+      "id": "S5",
+      "date": "2012-05-09",
+      "url": "https://news.17173.com/content/2012-05-09/20120509141012912.shtml",
+      "lines": [
+        15,
+        28
+      ],
+      "grade": "CONTEMPORANEOUS_TASK_CONTEXT_NOT_PET_REWARD_CONFIRMATION"
+    }
+  ],
+  "rows": [
+    {
+      "name": "皮朋",
+      "slot": 551,
+      "role": "商城换购报道",
+      "keys": [
+        "CN85:551",
+        "TW85:sa.exe:551"
+      ],
+      "portrait_sha256": "0444a9a576c79a1f505111fdb2dcb8fcd2040802a4f6033cd7758bee89481e6a",
+      "source_ids": [
+        "S1"
+      ],
+      "context": null,
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    },
+    {
+      "name": "皮拉迪",
+      "slot": 552,
+      "role": "商城换购报道",
+      "keys": [
+        "CN85:552",
+        "TW85:sa.exe:552"
+      ],
+      "portrait_sha256": "f885715cd25473c85cc871cb9216586e476ac6095bf6182a8ff8789729abff8c",
+      "source_ids": [
+        "S1"
+      ],
+      "context": null,
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    },
+    {
+      "name": "赫古德",
+      "slot": 531,
+      "role": "有条件任务奖励",
+      "keys": [
+        "CN85:531",
+        "TW85:sa.exe:531",
+        "TW85:sb.exe:531",
+        "TW85:sd.exe:531"
+      ],
+      "portrait_sha256": "9820e5fa241524200054d76c155e177e537f1d9a3558e164a6cbdb1f48a9cb2c",
+      "source_ids": [
+        "S2",
+        "S5"
+      ],
+      "context": {
+        "reward_level": 1,
+        "coordinates": [
+          39,
+          86
+        ],
+        "location": "瑞而亚斯之都",
+        "condition": "先取得研究书第五章，交家书与结界绳；攻略所述，非实测"
+      },
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    },
+    {
+      "name": "德古德贝特",
+      "slot": 528,
+      "role": "任务敌人",
+      "keys": [
+        "CN85:528",
+        "TW85:sa.exe:528",
+        "TW85:sb.exe:528",
+        "TW85:sd.exe:528"
+      ],
+      "portrait_sha256": "5ff8c9c48a1c6b46f1c0804f971cf699e9a4171345c03805dd1d1a7247421f8c",
+      "source_ids": [
+        "S3"
+      ],
+      "context": {
+        "enemy_level": 160,
+        "enemy_hp_approx": 6500,
+        "enemy_location": "无息之境",
+        "coordinates": [
+          163,
+          149
+        ],
+        "enemy_skills": [
+          "攻击",
+          "狂乱暴走",
+          "狂暴攻击",
+          "卸下装备",
+          "复活",
+          "调和"
+        ],
+        "drop": "迷之谷物"
+      },
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    },
+    {
+      "name": "普多那扥",
+      "slot": 519,
+      "role": "任务敌人",
+      "keys": [
+        "CN85:519",
+        "TW85:sa.exe:519",
+        "TW85:sb.exe:519",
+        "TW85:sd.exe:519"
+      ],
+      "portrait_sha256": "b67aa8b818126ec2d914ab0b5ae0b7a45c32e594c572b76b68cfbf3f9ef33bb6",
+      "source_ids": [
+        "S3"
+      ],
+      "context": {
+        "guide_name": "普多那托",
+        "enemy_location": "流冰回廊上层",
+        "drop": "木板"
+      },
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    },
+    {
+      "name": "艾斯卓恩",
+      "slot": 523,
+      "role": "首领",
+      "keys": [
+        "CN85:523",
+        "TW85:sa.exe:523",
+        "TW85:sb.exe:523",
+        "TW85:sd.exe:523"
+      ],
+      "portrait_sha256": "5024e3c9fb5f75dcc5e8ca7a59eaa94bd20a0ff76637e96ae236a71b3b5e9c5c",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "context": {
+        "enemy_location": "流冰回廊底层",
+        "task_reward": "罗多克雷的乘骑技巧说明"
+      },
+      "elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false,
+      "player_pet_status_verified": false
+    }
+  ],
+  "summary": {
+    "profiles": 6,
+    "new_overlay_positions": 20,
+    "prior_documentary_gap_keys": 173,
+    "current_documentary_gap_keys": 193,
+    "uncovered_gap_keys": 246,
+    "source_positions": 3616,
+    "conditional_gap": 439,
+    "reverse_gap": 42,
+    "official_closures": 0
+  },
+  "artifact": {
+    "name": "StoneAge-PET-R116-Rabbit-Quest-Roles.zip",
+    "bytes": 191284091,
+    "sha256": "a6a8cb35c3d9227c053b8107f268eff23b01dae5d52dd959d3ca862fa3051c3f",
+    "members": 49396,
+    "prior_members_preserved": 49393,
+    "library_readback_crc_pass": true
+  },
+  "validation": {
+    "node_syntax": true,
+    "node_vm_dom_double_exact_keys": 20,
+    "conditional_gap_filter": 439,
+    "role_specific_negative_guards": true,
+    "real_browser_acceptance": false,
+    "user_local_inspection": false
+  },
+  "strict67": 67,
+  "official_species_count": null,
+  "pet": "ACTIVE",
+  "npc": "LOCKED",
+  "original_assets_published": false
+}

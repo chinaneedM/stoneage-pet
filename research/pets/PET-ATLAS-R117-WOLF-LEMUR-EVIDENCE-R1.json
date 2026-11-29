@@ -1,0 +1,264 @@
+{
+  "schema": "stoneage.pet.atlas_r117.wolf_lemur.r1",
+  "date": "2026-11-29",
+  "parent": "9c1e84177a176dd71bf8b2e09c08ab7ef7b7ce1d",
+  "base_main": "6d1323d8560e60953657fa963cf6bc663fec82d9",
+  "prior_actions": [
+    46181790112,
+    46181790052,
+    46181790079
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "date": "2011-02-21",
+      "url": "https://tech.sina.com.cn/e/2011-02-21/13521661371.shtml?from=wap",
+      "lines": [
+        35,
+        47
+      ],
+      "grade": "CONTEMPORANEOUS_MEDIA_REPORTED_AVAILABILITY"
+    },
+    {
+      "id": "S2",
+      "date": "2011-02-23",
+      "url": "https://news.17173.com/content/2011-02-23/20110223103546623.shtml",
+      "lines": [
+        19,
+        40
+      ],
+      "grade": "CONTEMPORANEOUS_PROMOTIONAL_FIELDS"
+    },
+    {
+      "id": "S3",
+      "date": "2011-10-11",
+      "url": "https://news.17173.com/content/2011-10-11/20111011112901490.shtml",
+      "lines": [
+        19,
+        45
+      ],
+      "grade": "CONTEMPORANEOUS_PROMOTIONAL_CORROBORATION_NOT_INDEPENDENT_OPERATOR"
+    }
+  ],
+  "rows": [
+    {
+      "name": "维特",
+      "slot": 556,
+      "family": "狐猴",
+      "reported_elements": null,
+      "reported_talent": null,
+      "carriers": [
+        {
+          "key": "CN85:556",
+          "graphics": [
+            101981
+          ],
+          "portrait_sha256": "dbac28bdebc7cd79885cadb4a53f20f279be728aae9ce922530181b08871b68d"
+        },
+        {
+          "key": "TW85:sa.exe:556",
+          "graphics": [
+            101981,
+            102007
+          ],
+          "portrait_sha256": "dbac28bdebc7cd79885cadb4a53f20f279be728aae9ce922530181b08871b68d"
+        }
+      ],
+      "source_ids": [
+        "S1"
+      ],
+      "original_elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "name": "维奇",
+      "slot": 557,
+      "family": "狐猴",
+      "reported_elements": null,
+      "reported_talent": null,
+      "carriers": [
+        {
+          "key": "CN85:557",
+          "graphics": [
+            101982
+          ],
+          "portrait_sha256": "61e09d8e2b33e01e32b5ef5c1b1b90509d64556303e65361c4c9db23db348b76"
+        },
+        {
+          "key": "TW85:sa.exe:557",
+          "graphics": [
+            101982,
+            102008
+          ],
+          "portrait_sha256": "61e09d8e2b33e01e32b5ef5c1b1b90509d64556303e65361c4c9db23db348b76"
+        }
+      ],
+      "source_ids": [
+        "S1"
+      ],
+      "original_elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "name": "阔米尔",
+      "slot": 582,
+      "family": "红狼",
+      "reported_elements": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "reported_talent": {
+        "name": "爆裂攻击",
+        "hp_threshold_strict_gt_percent": 60,
+        "defense_change_percent": -30,
+        "accuracy_change_percent": 50,
+        "knock_off_mount_reported": true
+      },
+      "carriers": [
+        {
+          "key": "CN85:582",
+          "graphics": [
+            102033
+          ],
+          "portrait_sha256": "017e88906145b9c0c334d9d24066f2aae6c7942bae1668f29a553959c777e92d"
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3"
+      ],
+      "original_elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "name": "阔尔达",
+      "slot": 583,
+      "family": "黄狼",
+      "reported_elements": [
+        0,
+        0,
+        5,
+        5
+      ],
+      "reported_talent": {
+        "name": "爆裂攻击",
+        "hp_threshold_strict_gt_percent": 60,
+        "defense_change_percent": -30,
+        "accuracy_change_percent": 50,
+        "knock_off_mount_reported": true
+      },
+      "carriers": [
+        {
+          "key": "CN85:583",
+          "graphics": [
+            102034
+          ],
+          "portrait_sha256": "07aa3118a561b73fa811917cbb0f5184451597988bd3bdf38070b681989a7a43"
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3"
+      ],
+      "original_elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "name": "怀肯沃",
+      "slot": 599,
+      "family": "黑狼",
+      "reported_elements": [
+        0,
+        0,
+        10,
+        0
+      ],
+      "reported_talent": {
+        "name": "爆裂攻击",
+        "hp_threshold_strict_gt_percent": 60,
+        "defense_change_percent": -30,
+        "accuracy_change_percent": 50,
+        "knock_off_mount_reported": true
+      },
+      "carriers": [
+        {
+          "key": "CN85:599",
+          "graphics": [
+            102050
+          ],
+          "portrait_sha256": "8414ea86262104c0725577f9fc927d322934cf8ad8c97b4c061e28ce6be034fb"
+        }
+      ],
+      "source_ids": [
+        "S2",
+        "S3"
+      ],
+      "original_elements": null,
+      "level1_ranges": null,
+      "growth_ranges": null,
+      "innate_skills": null,
+      "learnable_skills": null,
+      "capture": null,
+      "native_identity_verified": false,
+      "official_delivery_verified": false
+    }
+  ],
+  "summary": {
+    "profiles": 5,
+    "new_overlay_positions": 7,
+    "prior_documentary_gap_keys": 193,
+    "current_documentary_gap_keys": 200,
+    "uncovered_gap_keys": 239,
+    "source_positions": 3616,
+    "conditional_gap": 439,
+    "reverse_gap": 42,
+    "official_closures": 0
+  },
+  "artifact": {
+    "name": "StoneAge-PET-R117-Wolf-Lemur-Evidence.zip",
+    "bytes": 191884612,
+    "sha256": "62ddb92ae5c58a50a8171ec36e4befb0ae3e73c4a3ae2652a2f8340b61725356",
+    "members": 49399,
+    "prior_members_preserved": 49396,
+    "library_readback_crc_pass": true
+  },
+  "validation": {
+    "node_syntax": true,
+    "node_vm_dom_double_exact_keys": 7,
+    "conditional_gap_filter": 439,
+    "negative_field_guards": true,
+    "real_browser_acceptance": false,
+    "user_local_inspection": false
+  },
+  "strict67": 67,
+  "official_species_count": null,
+  "pet": "ACTIVE",
+  "npc": "LOCKED",
+  "original_assets_published": false
+}
