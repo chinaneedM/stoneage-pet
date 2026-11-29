@@ -1,0 +1,79 @@
+{
+  "schema": "stoneage.pet.native_evidence_index.r1",
+  "scope": "OFFICIAL_PC_RESEARCH_CONTEXT_ONLY",
+  "policy": "Append only; existing archive and source bytes remain immutable; no official field promotion through this lane. Source-specific keys, not species IDs.",
+  "entries": [
+    {
+      "id": "r25-acquisition-pass1",
+      "operation": "INTEGRATE_EXISTING_ACCEPTED_EVIDENCE",
+      "scope": "R25_TW75_CLAIMED_TEMPLATE_ACQUISITION",
+      "source": {
+        "path": "research/pets/PET-R25-RESIDUAL-ACQUISITION-SOURCE-DELTA-R1.json",
+        "git_blob": "6fe5394925406fd94293de3053be856e2b70d79a",
+        "records_pointer": [
+          "rows"
+        ],
+        "name_field": "master_name",
+        "id_field": "template_id",
+        "fingerprint_field": "row_sha256"
+      },
+      "record_count": 14,
+      "role": "CONTEXT",
+      "qualification": "SOURCE_SCOPED_CONTEXT_NOT_OFFICIAL_IDENTITY_OR_ACQUISITION"
+    },
+    {
+      "id": "r25-acquisition-pass2",
+      "operation": "INTEGRATE_EXISTING_ACCEPTED_EVIDENCE",
+      "scope": "R25_TW75_CLAIMED_TEMPLATE_ACQUISITION",
+      "source": {
+        "path": "research/pets/PET-R25-RESIDUAL-SOURCE-DELTA2-R1.json",
+        "git_blob": "d280f8054920fed6d249f5add4f415dc1dcf4f27",
+        "records_pointer": [
+          "rows"
+        ],
+        "name_field": "master_name",
+        "id_field": "template_id",
+        "fingerprint_field": "row_sha256"
+      },
+      "record_count": 6,
+      "role": "CONTEXT",
+      "qualification": "SOURCE_SCOPED_CONTEXT_NOT_OFFICIAL_IDENTITY_OR_ACQUISITION"
+    },
+    {
+      "id": "r25-acquisition-pass3",
+      "operation": "INTEGRATE_EXISTING_ACCEPTED_EVIDENCE",
+      "scope": "R25_TW75_CLAIMED_TEMPLATE_ACQUISITION",
+      "source": {
+        "path": "research/pets/PET-R25-RESIDUAL-SOURCE-DELTA3-CONSOLIDATION-R1.json",
+        "git_blob": "d6d4448ff8f442cff75bf5c698b8e18569af1c41",
+        "records_pointer": [
+          "new_rows"
+        ],
+        "name_field": "master_name",
+        "id_field": "template_id",
+        "fingerprint_field": "row_sha256"
+      },
+      "record_count": 4,
+      "role": "CONTEXT",
+      "qualification": "SOURCE_SCOPED_CONTEXT_NOT_OFFICIAL_IDENTITY_OR_ACQUISITION"
+    },
+    {
+      "id": "r25-acquisition-consolidation",
+      "operation": "INTEGRATE_EXISTING_ACCEPTED_EVIDENCE",
+      "scope": "R25_TW75_CLAIMED_TEMPLATE_ACQUISITION",
+      "source": {
+        "path": "research/pets/PET-R25-RESIDUAL-SOURCE-DELTA3-CONSOLIDATION-R1.json",
+        "git_blob": "d6d4448ff8f442cff75bf5c698b8e18569af1c41",
+        "records_pointer": [
+          "consolidated_rows"
+        ],
+        "name_field": "name",
+        "id_field": "template_id",
+        "fingerprint_field": "row_sha256"
+      },
+      "record_count": 14,
+      "role": "GAP_SNAPSHOT",
+      "qualification": "SOURCE_SCOPED_CONTEXT_NOT_OFFICIAL_IDENTITY_OR_ACQUISITION"
+    }
+  ]
+}
