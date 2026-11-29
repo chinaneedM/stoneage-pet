@@ -61,20 +61,22 @@ def main():
     a = m["archive"]
     if (git(src, "rev-parse", "HEAD"), git(src, "rev-parse", "HEAD^{tree}")) != (a["commit"], a["tree"]):
         raise ValueError("archive revision mismatch")
+    print("MAINTENANCE_STAGE: read tree metadata without lazy blob size lookups", flush=True)
     tree = {}
-    for line in git(src, "ls-tree", "-r", "-l", "HEAD").splitlines():
+    for line in git(src, "ls-tree", "-r", "HEAD").splitlines():
         meta, path = line.split("\t", 1)
-        mode, kind, sha, size = meta.split()
+        mode, kind, sha = meta.split()
         if kind == "blob" and mode in ("100644", "100755"):
-            tree[path] = {"path": path, "git_blob_sha": sha, "bytes": int(size)}
+            tree[path] = sha
     with tempfile.TemporaryDirectory(prefix="pet-maintenance-") as temp:
         work = Path(temp)
         for row in rows:
-            if tree[row["path"]] != row:
+            if tree.get(row["path"]) != row["git_blob_sha"]:
                 raise ValueError("archive pin mismatch")
             stage(src, work, row)
         for row in active:
             stage(ROOT, work, row)
+        print(f"MAINTENANCE_STAGE: {len(rows)} pinned archive files and {len(active)} active files staged", flush=True)
         seen = {x["path"] for x in rows + active}
         queue = [x["path"] for x in active] + [x["path"] for x in rows if x["path"].endswith(".py")]
         scanned = set()
@@ -87,14 +89,17 @@ def main():
             scanned.add(path)
             for dep in imported(path, (work / path).read_bytes(), known):
                 if dep not in seen:
-                    stage(src, work, tree[dep])
+                    helper = {"path": dep, "git_blob_sha": tree[dep], "bytes": (src / dep).stat().st_size}
+                    stage(src, work, helper)
                     seen.add(dep)
-                    helpers.append(tree[dep])
+                    helpers.append(helper)
                 queue.append(dep)
+        print(f"MAINTENANCE_STAGE: {len(helpers)} historical helper imports checked", flush=True)
         env = dict(os.environ)
         env["PYTHONPATH"] = str(work)
         def run(path, *args):
-            return subprocess.check_output([sys.executable, "tools/stoneage_pet_" + path + ".py", *args], cwd=work, env=env, text=True)
+            print("MAINTENANCE_STAGE: run", path, *args, flush=True)
+            return subprocess.check_output([sys.executable, "tools/stoneage_pet_" + path + ".py", *args], cwd=work, env=env, text=True, timeout=90)
         queue_output = run("gap_queue", "--current", "--verify")
         if "PET124_CURRENT_GAP_QUEUE_PASS 3563 source positions; historical 3015 retained" not in queue_output:
             raise ValueError("gap queue verification failed")

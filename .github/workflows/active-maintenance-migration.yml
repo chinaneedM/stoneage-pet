@@ -8,11 +8,15 @@ on:
       - 'tools/stoneage_pet_*'
       - '.github/workflows/active-maintenance-migration.yml'
   workflow_dispatch:
+concurrency:
+  group: pet-maintenance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   maintenance:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
