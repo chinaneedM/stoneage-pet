@@ -1,0 +1,361 @@
+{
+  "schema": "stoneage.pet.cn2012.childrens_day_reward_context.r1",
+  "date": "2026-12-01",
+  "pet_base": "b25340a5756812f6a2b1b6e16ae01177555ced18",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+  },
+  "sources": [
+    {
+      "id": "MAY29",
+      "date": "2012-05-29",
+      "url": "https://news.17173.com/content/2012-05-29/20120529125308405.shtml",
+      "access": "DIRECT_WEB_TEXT_READ",
+      "qualification": "PERIOD_PROMOTIONAL_RELAY"
+    }
+  ],
+  "event": {
+    "announced_start_date": "2012-05-30",
+    "start_condition": "AFTER_ROUTINE_MAINTENANCE",
+    "training_pet_to_specified_level": true,
+    "training_level": null,
+    "collect_specified_items": true,
+    "item_ids": null,
+    "reward_probability": null,
+    "reward_npc": null,
+    "actual_deployment_verified": false,
+    "actual_grant_verified": false
+  },
+  "rows": [
+    {
+      "name": "阿米朵",
+      "version_lane": "CN85",
+      "printed_family": "土暴龙",
+      "source_id": "MAY29",
+      "acquisition_kind": "ANNOUNCED_CHANCE_EVENT_REWARD",
+      "qualification": "DATED_PERIOD_PROMOTIONAL_REWARD_NOT_VERIFIED_GRANT",
+      "panel": null,
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range": null,
+      "official_growth": null,
+      "first_release_date": null,
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            297
+          ],
+          "template_id": 813,
+          "master_name": "阿米朵",
+          "row_sha256": "c835dfb84d43b9d47bbed29a1de357f4d3466ef9cca275ec98a693f46b116055",
+          "elements": [
+            40,
+            0,
+            0,
+            60
+          ],
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "name_relation": "EXACT",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            269
+          ],
+          "ordinal": 269,
+          "face": 28307,
+          "source_record_sha256": "176bd592d720ecf0a5a8abebb35b6d48886007d304fc3683cd0efbc8169a7b60"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            269
+          ],
+          "ordinal": 269,
+          "face": 28307,
+          "source_record_sha256": "176bd592d720ecf0a5a8abebb35b6d48886007d304fc3683cd0efbc8169a7b60"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          212
+        ],
+        "rd_sha256": "9418965d55e25c1a69eb33efdb404da7efb1a66e08b9708ec34940aa5ece761e",
+        "native_selector_proven": false
+      },
+      "element_note": "Promotional label 土暴龙 differs from candidate earth40/wind60 predominance; do not infer an exact ratio or override either record."
+    },
+    {
+      "name": "迪基格斯",
+      "version_lane": "CN85",
+      "printed_family": "水蓝龙",
+      "source_id": "MAY29",
+      "acquisition_kind": "ANNOUNCED_CHANCE_EVENT_REWARD",
+      "qualification": "DATED_PERIOD_PROMOTIONAL_REWARD_NOT_VERIFIED_GRANT",
+      "panel": null,
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range": null,
+      "official_growth": null,
+      "first_release_date": null,
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            240
+          ],
+          "template_id": 756,
+          "master_name": "迪基格斯",
+          "row_sha256": "6c98a6be8ff0ff1b48d702a48fab69016f1681055538ea2a13afa11cf0445607",
+          "elements": [
+            20,
+            80,
+            0,
+            0
+          ],
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "name_relation": "EXACT",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            212
+          ],
+          "ordinal": 212,
+          "face": 28098,
+          "source_record_sha256": "b95b4af64879c2c6211535153df3cd63c5ef7ae0db8cde0569bac74061a42d99"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            212
+          ],
+          "ordinal": 212,
+          "face": 28098,
+          "source_record_sha256": "b95b4af64879c2c6211535153df3cd63c5ef7ae0db8cde0569bac74061a42d99"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          155
+        ],
+        "rd_sha256": "69ac15a842c264ef6c90684e33767d58cf9cbda56627ab99795c94682263db49",
+        "native_selector_proven": false
+      },
+      "element_note": "Printed descriptive label does not specify an exact four-element ratio."
+    },
+    {
+      "name": "葛雷马恩",
+      "version_lane": "CN25",
+      "printed_family": "风年兽",
+      "source_id": "MAY29",
+      "acquisition_kind": "ANNOUNCED_CHANCE_EVENT_REWARD",
+      "qualification": "DATED_PERIOD_PROMOTIONAL_REWARD_NOT_VERIFIED_GRANT",
+      "panel": null,
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range": null,
+      "official_growth": null,
+      "first_release_date": null,
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            313
+          ],
+          "template_id": 904,
+          "master_name": "葛雷馬恩",
+          "row_sha256": "5265aa40ff002553082e7d3727b6449ef69f982ea5340dbbcce9ff2079f5ee7d",
+          "elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "name_relation": "EXPLICIT_SIMPLIFIED_TRADITIONAL_VARIANT",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            284
+          ],
+          "ordinal": 284,
+          "face": 28344,
+          "source_record_sha256": "29b8eaa7cf4b04819165c5046b2a0b0459d0344415c3a7596cd52fce76e71c96"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            284
+          ],
+          "ordinal": 284,
+          "face": 28344,
+          "source_record_sha256": "29b8eaa7cf4b04819165c5046b2a0b0459d0344415c3a7596cd52fce76e71c96"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          227
+        ],
+        "rd_sha256": "7e012f7f7fc94254e404645bde657023774d1e2d632285e8dc389e2ee9b0a6dc",
+        "native_selector_proven": false
+      },
+      "element_note": "Printed descriptive label does not specify an exact four-element ratio."
+    },
+    {
+      "name": "司尔顿",
+      "version_lane": "CN25",
+      "printed_family": "黑猩猩",
+      "source_id": "MAY29",
+      "acquisition_kind": "ANNOUNCED_CHANCE_EVENT_REWARD",
+      "qualification": "DATED_PERIOD_PROMOTIONAL_REWARD_NOT_VERIFIED_GRANT",
+      "panel": null,
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range": null,
+      "official_growth": null,
+      "first_release_date": null,
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            249
+          ],
+          "template_id": 765,
+          "master_name": "司爾頓",
+          "row_sha256": "9ff3e0cf93b297aba998c29bdf716de35c7cadc2e485031d9b558cd280006c3c",
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "name_relation": "EXPLICIT_SIMPLIFIED_TRADITIONAL_VARIANT",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            221
+          ],
+          "ordinal": 221,
+          "face": 28145,
+          "source_record_sha256": "e98564975ac506aa78cab6f2e6779f785000fdd4dab24038db466cfe8ca96a43"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            221
+          ],
+          "ordinal": 221,
+          "face": 28145,
+          "source_record_sha256": "e98564975ac506aa78cab6f2e6779f785000fdd4dab24038db466cfe8ca96a43"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          164
+        ],
+        "rd_sha256": "588da38dfa23e2f79147c5d8767f7de24de5d0e91f87e67c10b315d9759976f2",
+        "native_selector_proven": false
+      },
+      "element_note": "Printed descriptive label does not specify an exact four-element ratio."
+    }
+  ],
+  "dedup": {
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "839026a4a853e6215a93eb01cd69206e3475ced3",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "1704776f7725daae9d3db076048ff9d69faee6c8"
+    ],
+    "prior_pet_receipts_checked": [
+      "CN2011-2012-event-reward-context.json",
+      "CN2011-2012-training-reward-context.json",
+      "CN2012-family-attribute-acquisition.json"
+    ],
+    "scope": "Source URL absent in bounded checked receipts and registry; wider PET scan exceeded connector call budget; no exhaustive novelty assertion. Existing master and album data reused by pointer."
+  },
+  "summary": {
+    "named_reward_contexts": 4,
+    "compiled_positions": 8,
+    "portrait_candidate_references": 4,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "original_assets_published": false,
+  "next": "Reopen with dated operator task rules or original same-deployment task script; no duplicate acquisition search without genuinely new evidence."
+}
