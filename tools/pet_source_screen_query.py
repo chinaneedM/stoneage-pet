@@ -1399,20 +1399,31 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids):
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False):
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
             src = sources[r["source_id"]]
             require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
-                    and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 6
-                    and len(r["reported_initial_skills"]) == 3 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
+                    and sum(r["reported_element_points"]) == 10 and len(r["reported_initial_skills"]) == 3, "family source")
+            if lions:
+                require(r["reported_capacity"] == (None if i==2 else 7)
+                        and r["reported_initial_skills"] == ["攻擊","防禦","獅吼" if i<4 else "狂獅怒吼"]
+                        and r["reported_acquisition_context"]["kind"] == ("PACK_AND_LOTTERY_REPORTED" if i<4 else "MALL_PACK_AND_POINTS_REPORTED")
+                        and r["reported_habitat"] is None, "lion source scope")
+            else:
+                require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
             require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat47 candidate count")
             c = r["candidate_comparisons"][0]
             require(c["template_id"] == template_ids[i] and c["master_name"] == r["name"] and c["master_blob"] == MASTER
                     and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                    and c["element_agreement"] and not c["capacity_agreement"] and c["master_capacity"] == 7
-                    and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
+                    and c["element_agreement"] and c["master_capacity"] == 7, "family candidate")
+            if lions:
+                require(c["capacity_agreement"] is (None if i==2 else True)
+                        and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
+                        and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i<4 else "TW85_NATIVE_GRAPHIC_OTHER_NAME"), "lion candidate boundary")
+            else:
+                require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
             tally = Counter()
             for offsets in product(range(-2,3),repeat=4):
                 for a in range(11):
@@ -1424,12 +1435,13 @@ def period_numeric_rows(read=read_local):
                                    int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
             require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
                     and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
-            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
+            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",3 if lions and i>=4 else 4,"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
+            start = (72 if i<4 else 71) if lions else 70
             seen47 = {}
             counts = Counter({k:0 for k in r["summary"]})
             for j,w in enumerate(r["samples"]):
-                require(w["line"] == 70+j, "cat47 line")
+                require(w["line"] == start+j, "cat47 line")
                 key = numeric_key55(w)
                 require(w["exact_duplicate_of_line"] == seen47.get(key), "cat47 duplicate")
                 seen47.setdefault(key,w["line"])
@@ -1450,7 +1462,7 @@ def period_numeric_rows(read=read_local):
                 counts["joint_matches"] += match is not None and match>0
                 counts["joint_exclusions"] += match == 0
             counts["distinct_tuples"] = len(seen47)
-            require(dict(counts) == r["summary"] and src["sample_lines"] == [70,69+len(r["samples"])], "cat47 totals")
+            require(dict(counts) == r["summary"] and src["sample_lines"] == [start,start+len(r["samples"])-1], "cat47 totals")
             totals47.update(counts)
             add(batch_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
         return totals47
@@ -1564,6 +1576,43 @@ def period_numeric_rows(read=read_local):
             "cross_label_equal_position_pairs":len(cross_all_beasts)}
             and cross_all_beasts == water_wind["cross_label_equal_positions"]
             and water_wind["category_summary"]["reported_rows"] == 247, "cat47 full category aggregate")
+    lion_pin = ("TW-catalogue-45-lions.json", "4b66a7c9e3bc486a813925c3a3e9130214a60d08")
+    lion = load(PREFIX + lion_pin[0], lion_pin[1], read)
+    no_promotion(lion)
+    require(lion["pins"] == beast["pins"] and lion["family_index"]["indexed_pages"] == lion["family_index"]["covered_pages"] == 6
+            and lion["family_index"]["page_coverage_complete"] and [r["web_id"] for r in lion["rows"]] == [385,386,387,388,421,422]
+            and [len(r["samples"]) for r in lion["rows"]] == [9,5,10,10,27,27], "lion complete source scope")
+    lion_counts = verify_elemental_beast_pair(lion,lion_pin,[117,118,119,120,178,179],lions=True)
+    require(all(lion["summary"][k] == v for k,v in lion_counts.items())
+            and lion_counts["reported_rows"] == 88 and lion_counts["distinct_tuples"] == 84
+            and lion_counts["joint_matches"] == 21 and lion_counts["joint_exclusions"] == 24
+            and lion["summary"]["unknown_capacity"] == 1 and lion["summary"]["capacity_conflicts"] == 0
+            and lion["summary"]["skill_count_conflicts"] == 4
+            and lion["summary"]["native_graphic_other_name_candidates"] == 2
+            and lion["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in lion["rows"]) == 12
+            and lion["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in lion["rows"]) == 22
+            and lion["summary"]["official_closures"] == 0, "lion aggregate")
+    lion_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(lion["rows"]) for b in lion["rows"][i+1:]
+                  for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    lion_rebirth = [[r["name"],w["line"],v["line"]] for r in lion["rows"] for i,w in enumerate(r["samples"]) for v in r["samples"][i+1:]
+                    if w["rebirth"] != v["rebirth"] and numeric_key55(w)[1:] == numeric_key55(v)[1:]]
+    require(lion_cross == lion["cross_label_equal_positions"] and len(lion_cross) == lion["summary"]["cross_label_equal_positions"] == 0
+            and lion_rebirth == lion["cross_rebirth_equal_positions"] == [["薩法萊歐",75,76]]
+            and lion["summary"]["cross_rebirth_equal_positions"] == 1, "lion duplicate boundaries")
+    unusual = lion["rows"][4]["samples"]
+    require([(w["line"],w["level"]) for w in unusual if w["level"] != 1] == [(90,107)]
+            and [w["line"] for w in unusual if w["reported_growth"][2] == 14] == [92], "lion literal anomalies")
+    def prior_lion_templates(value):
+        if isinstance(value,dict):
+            return ([value["template_id"]] if value.get("template_id") in (117,118,119,120,178,179) else []) + [v for child in value.values() for v in prior_lion_templates(child)]
+        if isinstance(value,list):
+            return [v for child in value for v in prior_lion_templates(child)]
+        return []
+    require(len(lion["r25_prior_scope"]) == 3, "lion bounded prior receipt count")
+    for prior_ref in lion["r25_prior_scope"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and not prior_lion_templates(json.loads(raw))
+                and not prior_ref["matching_template_positions"], "lion bounded prior template check")
     return out
 
 
@@ -1575,7 +1624,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":63}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":69}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1755,6 +1804,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
+    require(len(select_period_numeric(rows,name="貝里萊歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="萊恩洛克",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "lion query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
