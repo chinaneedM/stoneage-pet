@@ -877,14 +877,14 @@ def period_numeric_rows(read=read_local):
             key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
             require(w["exact_duplicate_of_line"] == sample_seen.get(key), "mermaid duplicate marker")
             sample_seen.setdefault(key,w["line"])
-            eligible = w["rebirth"] == 0 and w["level"] == 1
+            eligible = w["rebirth"] == 0
             zero = not any(w["reported_growth"])
             require(zero == w["zero_growth_unqualified"] and
                     sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"]) == w["total_delta_hundredths"],
                     "mermaid growth arithmetic")
             birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible and birth_known else None
             growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and growth_known and not zero else None
-            match = tally[tuple(w["panel"])] if eligible and candidates else None
+            match = tally[tuple(w["panel"])] if eligible else None
             require((birth,growth,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"]),
                     "mermaid range and joint result")
             counts["zero_rebirth_level1_rows"] += eligible
@@ -1006,11 +1006,11 @@ def period_numeric_rows(read=read_local):
             key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
             require(w["exact_duplicate_of_line"] == page_seen_samples.get(key), "category 54 full page full-page duplicate marker")
             page_seen_samples.setdefault(key,w["line"])
-            eligible = w["rebirth"] == 0
+            eligible = w["rebirth"] == 0 and w["level"] == 1
             zero = not any(w["reported_growth"])
             birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],prior["reported_birth_bounds"])] if eligible else None
             growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],prior["reported_growth_bounds"])] if eligible and not zero else None
-            match = tally[tuple(w["panel"])] if eligible else None
+            match = tally[tuple(w["panel"])] if eligible and candidates else None
             ar = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
             require((zero,birth,growth,match,ar) == (w["zero_growth_unqualified"],w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"],w["total_delta_hundredths"]),
                     "category 54 full page range/growth/joint replay")
