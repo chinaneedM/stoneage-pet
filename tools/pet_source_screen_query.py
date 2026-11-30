@@ -336,6 +336,9 @@ PERIOD_TW_PHOENIX = ("TW-catalogue-54-phoenix-full-sample-delta.json", "1b939680
 PERIOD_TW_ICE_DRAGON = ("TW-catalogue-54-ice-dragon-full-sample-delta.json", "18785b15978cf75bb9bfc895354d58879c6ee32a")
 
 
+PERIOD_TW_WHITE_TIGER = ("TW-catalogue-54-white-tiger-full-sample-delta.json", "318c220324f109acbb21d9368aa548860109fdbe")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -1028,6 +1031,8 @@ def period_numeric_rows(read=read_local):
         refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in candidates]
         add(pin,"new_samples",0,page,page["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",page["name"],refs)
         return page
+    white = verify_cat54_page(PERIOD_TW_WHITE_TIGER,0,276,(153,234),((72,3),(251,140),(274,0)))
+    require(white["level_exceptions"] == [[72,3],[251,140],[274,0]], "White Tiger level exceptions")
     kane = verify_cat54_page(PERIOD_TW_KANE,1,173,(113,133))
     phoenix = verify_cat54_page(PERIOD_TW_PHOENIX,2,159,(124,140,159))
     ice = verify_cat54_page(PERIOD_TW_ICE_DRAGON,3,187,(117,155),((73,0),))
@@ -1051,6 +1056,17 @@ def period_numeric_rows(read=read_local):
             and ice["cross_label_warning"]["same_numeric_tuple_lines"] == overlaps
             and overlaps == [{"kane":[168],"ice_dragon":[181]},{"kane":[169,170],"ice_dragon":[182]}],
             "Ice Dragon cross-label tuple reuse")
+    pages = (white,kane,phoenix,ice)
+    maps = [page_tuples(cat54["rows"][i],page) for i,page in enumerate(pages)]
+    shared = [(i,j,v,maps[j][key]) for i in range(4) for j in range(i+1,4)
+              for key,v in maps[i].items() if key in maps[j]]
+    require(shared == [(0,2,[152],[123]),(1,3,[168],[181]),(1,3,[169,170],[182])],
+            "category 54 all-pairs cross-label tuple overlaps")
+    require(sum(len(m) for m in maps)==463 and len(set().union(*maps))==460
+            and sum(p["summary"]["positions"] for p in pages)==523
+            and sum(p["summary"]["new_positions"] for p in pages)==486
+            and sum(p["summary"]["prior_positions"] for p in pages)==37,
+            "category 54 complete numeric source position partition")
     return out
 
 
@@ -1062,7 +1078,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":21}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":22}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1225,6 +1241,15 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="多奇",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2
             and all(w["conditional_matches"] is None for w in ice[0]["new_samples"]),
             "Ice Dragon query and absent conditional candidate")
+    white = [r["record"] for r in rows if r["source"]["git_blob"] == PERIOD_TW_WHITE_TIGER[1]]
+    require(len(white)==1 and white[0]["summary"] == {"positions":208,"unique_tuples":181,"prior_positions":12,"new_positions":196,
+            "rebirth_counts":[84,81,43],"zero_growth_rows":0,"birth_conflicts":11,"growth_conflicts":28,
+            "joint_matches":52,"joint_exclusions":31,"total_arithmetic_differences":65}, "White Tiger full-page totals")
+    require(len(select_period_numeric(rows,name="佩露夏",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2,
+            "White Tiger historical summary and distinct delta query")
+    pages = (white[0],kane[0],phoenix[0],ice[0])
+    require([sum(p["summary"][k] for p in pages) for k in ("positions","unique_tuples","prior_positions","new_positions","birth_conflicts","growth_conflicts","joint_matches","joint_exclusions","total_arithmetic_differences")]
+            == [523,463,37,486,20,43,71,111,181], "category 54 aggregate totals")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
