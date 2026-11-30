@@ -1170,6 +1170,77 @@ def period_numeric_rows(read=read_local):
     require(rest["summary"]["official_closures"] == rest["category_summary"]["official_closures"] == 0
             and rest["category_summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in wing["rows"]+rest["rows"])
             and rest["category_summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in wing["rows"]+rest["rows"]), "cat57 no official closure")
+    insect_pin = ("TW-catalogue-58-insect-family.json", "9bfcc0b7efce43523ee8f2ffaa12da464b4dd238")
+    insect = load(PREFIX + insect_pin[0], insect_pin[1], read)
+    no_promotion(insect)
+    require(insect["pins"]["master"] == MASTER and insect["family_index"]["indexed_pages"] == insect["family_index"]["covered_pages"] == 6
+            and insect["family_index"]["page_coverage_complete"], "cat58 coverage")
+    sources = {x["id"]:x for x in insect["sources"]}
+    require([r["web_id"] for r in insect["rows"]] == [416,417,418,419,426,427], "cat58 exact pages")
+    totals = Counter()
+    insects = []
+    for i,r in enumerate(insect["rows"]):
+        src = sources[r["source_id"]]
+        require(src["date"] is None and src["access"] == "DIRECT_WEB_TEXT_READ" and src["page_sample_coverage_complete"]
+                and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 7
+                and r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat58 source scope")
+        c = r["candidate_comparisons"][0]
+        require(c["template_id"] == [1178,1179,1180,1181,1185,1184][i] and c["master_name"] == r["name"]
+                and c["master_blob"] == MASTER and c["conditional_blob"] == insect["pins"]["conditional"]
+                and c["element_agreement"] and c["counts_are_probabilities"] is False
+                and c["capacity_agreement"] == (i in (2,3)) == (c["master_capacity"] == 7)
+                and c["master_positive_skill_slots"] == len(c["master_skill_ids"]) == (3 if i<4 else 2)
+                and c["reported_skill_count"] == len(r["reported_initial_skills"]) == 3, "cat58 candidate conflicts")
+        tally = Counter()
+        for offsets in product(range(-2,3),repeat=4):
+            for a in range(11):
+                for b in range(11-a):
+                    for d in range(11-a-b):
+                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat58 conditional replay")
+        for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",3,"tw_album")):
+            require(len(r[k]) == n and all(v["blob"] == insect["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat58 carrier pointer")
+        bb,gb = r["reported_birth_bounds"],r["reported_growth_bounds"]
+        require((bb is not None,gb is not None) == (r["birth_summary_available"],r["growth_summary_available"])
+                and (bb is None) == (gb is None) == (i>=4), "cat58 blank ranges")
+        seen_samples = {}
+        counts = Counter()
+        for j,w in enumerate(r["samples"]):
+            require(w["line"] == src["sample_lines"][0]+j, "cat58 sample position")
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "cat58 duplicate")
+            seen_samples.setdefault(key,w["line"])
+            insects.append((r["name"],w["line"],key))
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],bb)] if eligible and bb is not None else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],gb)] if eligible and not zero and gb is not None else None
+            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            match = tally[tuple(w["panel"])] if eligible else None
+            require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "cat58 numeric replay")
+            counts["reported_rows"] += 1
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["non_level1_rows"] += w["level"] != 1
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["printed_total_differences"] += delta != 0
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+        counts["distinct_tuples"] = len(seen_samples)
+        require(dict(counts) == r["summary"] and src["sample_lines"][1] == src["sample_lines"][0]+len(r["samples"])-1, "cat58 sample summary")
+        totals.update(counts)
+        add(insect_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+    cross58 = [[a,la,b,lb] for i,(a,la,ka) in enumerate(insects) for b,lb,kb in insects[i+1:] if a!=b and ka==kb]
+    require(all(insect["summary"][k] == v for k,v in totals.items())
+            and insect["summary"]["capacity_conflicts"] == sum(not r["candidate_comparisons"][0]["capacity_agreement"] for r in insect["rows"])
+            and insect["summary"]["skill_count_conflicts"] == sum(r["candidate_comparisons"][0]["master_positive_skill_slots"] != 3 for r in insect["rows"])
+            and cross58 == insect["cross_label"] and len(cross58) == insect["summary"]["cross_label_equal_positions"]
+            and insect["summary"]["official_closures"] == 0, "cat58 aggregate")
     return out
 
 
@@ -1181,7 +1252,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":34}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":40}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1355,6 +1426,7 @@ def verify_period_numeric(rows):
             == [523,463,37,486,20,43,71,111,181], "category 54 aggregate totals")
     require(len(select_period_numeric(rows,name="塔拉古德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 native query")
     require(len(select_period_numeric(rows,name="索維爾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 remaining query")
+    require(len(select_period_numeric(rows,name="布林特",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat58 query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
