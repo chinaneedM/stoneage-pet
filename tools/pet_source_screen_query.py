@@ -333,6 +333,9 @@ PERIOD_TW_KANE = ("TW-catalogue-54-kane-full-sample-delta.json", "eabdd8866caa69
 PERIOD_TW_PHOENIX = ("TW-catalogue-54-phoenix-full-sample-delta.json", "1b93968092ef541e9cdcfbedae68e581ba7c8b56")
 
 
+PERIOD_TW_ICE_DRAGON = ("TW-catalogue-54-ice-dragon-full-sample-delta.json", "18785b15978cf75bb9bfc895354d58879c6ee32a")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -962,7 +965,7 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_TW_CAT54,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
     require(cat54["summary"] == {k:sum(r["summary"][k] for r in cat54["rows"]) for k in cat54["summary"]},
             "category 54 summary")
-    def verify_cat54_page(pin,row_index,last_line,stage_starts):
+    def verify_cat54_page(pin,row_index,last_line,stage_starts,level_exceptions=()):
         page = load(PREFIX + pin[0], pin[1], read)
         no_promotion(page)
         prior = cat54["rows"][row_index]
@@ -970,9 +973,14 @@ def period_numeric_rows(read=read_local):
                 and page["prior"] == {"path":PREFIX+PERIOD_TW_CAT54[0],"blob":PERIOD_TW_CAT54[1],"row_pointer":["rows",row_index]}
                 and page["source"]["page_sample_coverage_complete"] is True
                 and page["source"]["sample_lines"] == [69,last_line], "category 54 full page prior/source scope")
-        c = prior["candidate_comparisons"][0]
+        candidates = prior["candidate_comparisons"]
         tally = cat54_tallies[row_index]
-        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "category 54 full page conditional replay")
+        require(len(candidates)<=1, "category 54 full page candidate count")
+        if candidates:
+            c = candidates[0]
+            require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "category 54 full page conditional replay")
+        else:
+            require(not tally, "category 54 missing candidate has no tally")
         require([p["line"] for p in page["sequence"]] == list(range(69,last_line+1)), "category 54 full page complete source positions")
         prior_used, new_used, page_seen_samples = set(), set(), {}
         counts = {"positions":0,"unique_tuples":0,"prior_positions":0,"new_positions":0,
@@ -992,17 +1000,17 @@ def period_numeric_rows(read=read_local):
                 new_used.add(idx)
                 w = page["new_samples"][idx]
                 counts["new_positions"] += 1
-            require(w["line"] == p["line"] and w["level"] == 1
+            require(w["line"] == p["line"] and w["level"] == dict(level_exceptions).get(w["line"],1)
                     and w["rebirth"] == sum(w["line"]>=x for x in stage_starts),
                     "category 54 full page source line and stage")
             key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
             require(w["exact_duplicate_of_line"] == page_seen_samples.get(key), "category 54 full page full-page duplicate marker")
             page_seen_samples.setdefault(key,w["line"])
-            eligible = w["rebirth"] == 0
+            eligible = w["rebirth"] == 0 and w["level"] == 1
             zero = not any(w["reported_growth"])
             birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],prior["reported_birth_bounds"])] if eligible else None
             growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],prior["reported_growth_bounds"])] if eligible and not zero else None
-            match = tally[tuple(w["panel"])] if eligible else None
+            match = tally[tuple(w["panel"])] if eligible and candidates else None
             ar = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
             require((zero,birth,growth,match,ar) == (w["zero_growth_unqualified"],w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"],w["total_delta_hundredths"]),
                     "category 54 full page range/growth/joint replay")
@@ -1017,11 +1025,12 @@ def period_numeric_rows(read=read_local):
         counts["unique_tuples"] = len(page_seen_samples)
         require(prior_used == set(range(len(prior["samples"]))) and new_used == set(range(len(page["new_samples"])))
                 and counts == page["summary"], "category 54 full page exact source partition and counts")
-        refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}]
+        refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in candidates]
         add(pin,"new_samples",0,page,page["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",page["name"],refs)
         return page
-    verify_cat54_page(PERIOD_TW_KANE,1,173,(113,133))
+    kane = verify_cat54_page(PERIOD_TW_KANE,1,173,(113,133))
     phoenix = verify_cat54_page(PERIOD_TW_PHOENIX,2,159,(124,140,159))
+    ice = verify_cat54_page(PERIOD_TW_ICE_DRAGON,3,187,(117,155),((73,0),))
     def sample_tuple(w):
         return (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
     cross = phoenix["cross_label_warning"]
@@ -1030,6 +1039,18 @@ def period_numeric_rows(read=read_local):
             and sample_tuple(next(w for w in phoenix["new_samples"] if w["line"]==123))
                 == sample_tuple(next(w for w in cat54["rows"][0]["samples"] if w["line"]==152)),
             "Phoenix cross-label tuple reuse")
+    def page_tuples(prior,page):
+        result = {}
+        for w in sorted(prior["samples"]+page["new_samples"],key=lambda w:w["line"]):
+            result.setdefault(sample_tuple(w),[]).append(w["line"])
+        return result
+    ktuples = page_tuples(cat54["rows"][1],kane)
+    ituples = page_tuples(cat54["rows"][3],ice)
+    overlaps = [{"kane":v,"ice_dragon":ituples[k]} for k,v in ktuples.items() if k in ituples]
+    require(ice["cross_label_warning"]["other_blob"] == PERIOD_TW_KANE[1]
+            and ice["cross_label_warning"]["same_numeric_tuple_lines"] == overlaps
+            and overlaps == [{"kane":[168],"ice_dragon":[181]},{"kane":[169,170],"ice_dragon":[182]}],
+            "Ice Dragon cross-label tuple reuse")
     return out
 
 
@@ -1041,7 +1062,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":20}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":21}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1197,6 +1218,13 @@ def verify_period_numeric(rows):
             "joint_matches":1,"joint_exclusions":54,"total_arithmetic_differences":33}, "Phoenix full-page totals")
     require(len(select_period_numeric(rows,name="菲奇亞",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2,
             "Phoenix historical summary and distinct delta query")
+    ice = [r["record"] for r in rows if r["source"]["git_blob"] == PERIOD_TW_ICE_DRAGON[1]]
+    require(len(ice)==1 and ice[0]["summary"] == {"positions":119,"unique_tuples":104,"prior_positions":10,"new_positions":109,
+            "rebirth_counts":[48,38,33],"zero_growth_rows":0,"birth_conflicts":5,"growth_conflicts":0,
+            "joint_matches":0,"joint_exclusions":0,"total_arithmetic_differences":42}, "Ice Dragon full-page totals")
+    require(len(select_period_numeric(rows,name="多奇",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2
+            and all(w["conditional_matches"] is None for w in ice[0]["new_samples"]),
+            "Ice Dragon query and absent conditional candidate")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
