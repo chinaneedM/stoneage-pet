@@ -1,0 +1,1053 @@
+{
+  "schema": "stoneage.pet.tw2015.robot_dragon_chicken_trajectories.r1",
+  "date": "2026-12-01",
+  "pet_base": "4d4aaab46fef13682322df574a09a3225d14fe39",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "panel_model": "364005a85983a93a286873bcd2f94b71a14da06b"
+  },
+  "sources": [
+    {
+      "id": "DRAGON",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=77959",
+      "date": "2015-07-08",
+      "date_kind": "INDEX_VISIBLE_EDIT_DATE",
+      "access": "INDEX_VISIBLE_DIRECT_403",
+      "acquisition_context": "Player reports earlier 大亂鬥 context and later 轉轉樂 distribution; no exact grant rule",
+      "individual_continuity_verified": false
+    },
+    {
+      "id": "CHICKEN",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=76517",
+      "date": "2015-03-15",
+      "date_kind": "INDEX_VISIBLE_EDIT_DATE",
+      "access": "INDEX_VISIBLE_DIRECT_403",
+      "reported_elements": [
+        0,
+        80,
+        20,
+        0
+      ],
+      "reported_catalogue_number": 433,
+      "reported_acquisition": "2011 Christmas quest",
+      "reported_skill": "肆無忌蛋",
+      "skill_acquisition": "石器轉轉樂",
+      "skill_effect_context": "reported defense reduction, all-enemy attack and sleep",
+      "skill_is_innate_verified": false,
+      "duplicate_relay": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=284113&subbsn=7"
+    }
+  ],
+  "groups": [
+    {
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "identity_relation": "NEAR_LABEL_CANDIDATE_ONLY_NOT_ALIAS_PROOF",
+      "master_exact_printed_label_matches": 0,
+      "master_candidate_count": 1,
+      "compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            466
+          ],
+          "program": "sa_85_free.exe",
+          "name": "帖伊诺斯",
+          "face": 28534,
+          "row_sha256": "6bc72003da5c57ca5df67097321e4a90fa9e1b2634f81f913639dd8099669c78"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            466
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "帖伊诺斯",
+          "face": 28534,
+          "row_sha256": "6bc72003da5c57ca5df67097321e4a90fa9e1b2634f81f913639dd8099669c78"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            409
+          ],
+          "program": "sa.exe",
+          "name": "帖伊諾斯",
+          "face": 28534,
+          "row_sha256": "3f2f7a1dc3e2bab64a861dc62b8424e23d856a1024df3facfc0565998cf5f766"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            409
+          ],
+          "program": "sb.exe",
+          "name": "帖伊諾斯",
+          "face": 28534,
+          "row_sha256": "3f2f7a1dc3e2bab64a861dc62b8424e23d856a1024df3facfc0565998cf5f766"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            409
+          ],
+          "program": "sd.exe",
+          "name": "帖伊諾斯",
+          "face": 28534,
+          "row_sha256": "3f2f7a1dc3e2bab64a861dc62b8424e23d856a1024df3facfc0565998cf5f766"
+        }
+      ],
+      "portrait_candidate": {
+        "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          409
+        ],
+        "rd_sha256": "a6353eb5bd116c537c1055a9fd7e0787e437313bd8905465462d478586dea791",
+        "native_selector_proven": false
+      },
+      "official_identity_verified": false
+    },
+    {
+      "name": "瓦奇肯",
+      "source_id": "CHICKEN",
+      "identity_relation": "EXACT_PRINTED_LABEL_ONLY",
+      "master_exact_printed_label_matches": 0,
+      "master_candidate_count": 0,
+      "compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            489
+          ],
+          "program": "sa_85_free.exe",
+          "name": "瓦奇肯",
+          "face": 28585,
+          "row_sha256": "fa25b13359d6a7e84ae9a7b451066e584396ca273dfe3c6aee7b06a6c14a4515"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            489
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "瓦奇肯",
+          "face": 28585,
+          "row_sha256": "fa25b13359d6a7e84ae9a7b451066e584396ca273dfe3c6aee7b06a6c14a4515"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            432
+          ],
+          "program": "sa.exe",
+          "name": "瓦奇肯",
+          "face": 28585,
+          "row_sha256": "568fbd72dcad6240beae8f4043847bc07d823a79119aae4246fe4ed853c6c584"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            432
+          ],
+          "program": "sb.exe",
+          "name": "瓦奇肯",
+          "face": 28585,
+          "row_sha256": "568fbd72dcad6240beae8f4043847bc07d823a79119aae4246fe4ed853c6c584"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            432
+          ],
+          "program": "sd.exe",
+          "name": "瓦奇肯",
+          "face": 28585,
+          "row_sha256": "568fbd72dcad6240beae8f4043847bc07d823a79119aae4246fe4ed853c6c584"
+        }
+      ],
+      "portrait_candidate": {
+        "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          432
+        ],
+        "rd_sha256": "3dfd8d5f8d6dbf625a863f23630b113e4272edff1b530a6792f1878cc90af128",
+        "native_selector_proven": false
+      },
+      "official_identity_verified": false
+    }
+  ],
+  "conditional_model": {
+    "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "master_pointer": [
+      "pet_flag_1_field_projections",
+      135
+    ],
+    "template_id": 203,
+    "master_name": "帖伊諾斯",
+    "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+    "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+    "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "conditional_pointer": [
+      "rows",
+      135
+    ],
+    "base": [
+      26,
+      46,
+      23,
+      36
+    ],
+    "initnum": 36,
+    "bounds": [
+      [
+        73,
+        94
+      ],
+      [
+        18,
+        23
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        12,
+        17
+      ]
+    ],
+    "compositions": 178750,
+    "distinct_panels": 1498,
+    "counts_are_probabilities": false
+  },
+  "rows": [
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 203,
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+          "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+          "matching_compositions": 842
+        }
+      ],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 0,
+      "rebirth": 0,
+      "initial": [
+        79,
+        20,
+        12,
+        13
+      ],
+      "level": 122,
+      "end": [
+        1322,
+        348,
+        202,
+        225
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1243,
+        328,
+        190,
+        212
+      ],
+      "levels_gained": 121,
+      "computed_total": {
+        "numerator": 730,
+        "denominator": 121
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 203,
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+          "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+          "matching_compositions": 306
+        }
+      ],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 1,
+      "rebirth": 0,
+      "initial": [
+        80,
+        19,
+        11,
+        14
+      ],
+      "level": 122,
+      "end": [
+        1376,
+        334,
+        202,
+        246
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1296,
+        315,
+        191,
+        232
+      ],
+      "levels_gained": 121,
+      "computed_total": {
+        "numerator": 738,
+        "denominator": 121
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 203,
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+          "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+          "matching_compositions": 361
+        }
+      ],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 2,
+      "rebirth": 0,
+      "initial": [
+        86,
+        19,
+        11,
+        13
+      ],
+      "level": 123,
+      "end": [
+        1412,
+        338,
+        215,
+        236
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1326,
+        319,
+        204,
+        223
+      ],
+      "levels_gained": 122,
+      "computed_total": {
+        "numerator": 746,
+        "denominator": 122
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 3,
+      "rebirth": 1,
+      "initial": [
+        91,
+        22,
+        14,
+        15
+      ],
+      "level": 123,
+      "end": [
+        1563,
+        363,
+        252,
+        266
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1472,
+        341,
+        238,
+        251
+      ],
+      "levels_gained": 122,
+      "computed_total": {
+        "numerator": 830,
+        "denominator": 122
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 4,
+      "rebirth": 1,
+      "initial": [
+        92,
+        21,
+        14,
+        15
+      ],
+      "level": 122,
+      "end": [
+        1588,
+        359,
+        239,
+        271
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1496,
+        338,
+        225,
+        256
+      ],
+      "levels_gained": 121,
+      "computed_total": {
+        "numerator": 819,
+        "denominator": 121
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 5,
+      "rebirth": 1,
+      "initial": [
+        96,
+        21,
+        15,
+        15
+      ],
+      "level": 123,
+      "end": [
+        1617,
+        352,
+        268,
+        266
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1521,
+        331,
+        253,
+        251
+      ],
+      "levels_gained": 122,
+      "computed_total": {
+        "numerator": 835,
+        "denominator": 122
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 6,
+      "rebirth": 2,
+      "initial": [
+        104,
+        22,
+        16,
+        17
+      ],
+      "level": null,
+      "end": null,
+      "endpoint_kind": "NOT_RETAINED",
+      "reported_total": "7.56",
+      "delta": null,
+      "levels_gained": null,
+      "computed_total": null,
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 7,
+      "rebirth": 2,
+      "initial": [
+        111,
+        23,
+        17,
+        18
+      ],
+      "level": 125,
+      "end": [
+        1898,
+        410,
+        302,
+        314
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1787,
+        387,
+        285,
+        296
+      ],
+      "levels_gained": 124,
+      "computed_total": {
+        "numerator": 968,
+        "denominator": 124
+      },
+      "forecast": {
+        "level": 140,
+        "panel": [
+          2114,
+          456,
+          336,
+          349
+        ],
+        "reported_total": "7.8",
+        "status": "SOURCE_PREDICTION_NOT_OBSERVED"
+      }
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 1,
+      "source_ordinal": 8,
+      "rebirth": 2,
+      "initial": [
+        103,
+        22,
+        17,
+        16
+      ],
+      "level": null,
+      "end": null,
+      "endpoint_kind": "NOT_RETAINED",
+      "reported_total": "7.2X",
+      "delta": null,
+      "levels_gained": null,
+      "computed_total": null,
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 203,
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+          "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+          "matching_compositions": 247
+        }
+      ],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 9,
+      "rebirth": 0,
+      "initial": [
+        84,
+        21,
+        12,
+        14
+      ],
+      "level": 121,
+      "end": [
+        1409,
+        349,
+        213,
+        231
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1325,
+        328,
+        201,
+        217
+      ],
+      "levels_gained": 120,
+      "computed_total": {
+        "numerator": 746,
+        "denominator": 120
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [
+        {
+          "template_id": 203,
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "row_sha256": "a8fb9b5aeec2da55b2a4eb85b9af70f02525ebb584bdf8be69fbaf3e777fed95",
+          "role": "NEAR_LABEL_CONDITIONAL_UNREBORN_ONLY",
+          "matching_compositions": 300
+        }
+      ],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 10,
+      "rebirth": 0,
+      "initial": [
+        85,
+        19,
+        12,
+        14
+      ],
+      "level": 121,
+      "end": [
+        1372,
+        337,
+        223,
+        246
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1287,
+        318,
+        211,
+        232
+      ],
+      "levels_gained": 120,
+      "computed_total": {
+        "numerator": 761,
+        "denominator": 120
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 11,
+      "rebirth": 1,
+      "initial": [
+        96,
+        23,
+        14,
+        15
+      ],
+      "level": 121,
+      "end": [
+        1670,
+        368,
+        257,
+        262
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1574,
+        345,
+        243,
+        247
+      ],
+      "levels_gained": 120,
+      "computed_total": {
+        "numerator": 835,
+        "denominator": 120
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 12,
+      "rebirth": 1,
+      "initial": [
+        98,
+        22,
+        16,
+        16
+      ],
+      "level": 121,
+      "end": [
+        1655,
+        371,
+        275,
+        274
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1557,
+        349,
+        259,
+        258
+      ],
+      "levels_gained": 120,
+      "computed_total": {
+        "numerator": 866,
+        "denominator": 120
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 13,
+      "rebirth": 2,
+      "initial": [
+        112,
+        22,
+        17,
+        16
+      ],
+      "level": 42,
+      "end": [
+        706,
+        145,
+        111,
+        105
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": "7.46",
+      "delta": [
+        594,
+        123,
+        94,
+        89
+      ],
+      "levels_gained": 41,
+      "computed_total": {
+        "numerator": 306,
+        "denominator": 41
+      },
+      "forecast": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "帖依諾斯",
+      "source_id": "DRAGON",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_SAMPLE_NOT_DIRECT_THREAD",
+      "batch": 2,
+      "source_ordinal": 14,
+      "rebirth": 2,
+      "initial": [
+        114,
+        24,
+        19,
+        18
+      ],
+      "level": 84,
+      "end": [
+        1362,
+        293,
+        232,
+        222
+      ],
+      "endpoint_kind": "REPORTED_OBSERVED",
+      "reported_total": null,
+      "delta": [
+        1248,
+        269,
+        213,
+        204
+      ],
+      "levels_gained": 83,
+      "computed_total": {
+        "numerator": 686,
+        "denominator": 83
+      },
+      "forecast": {
+        "level": 140,
+        "panel": [
+          2204,
+          474,
+          375,
+          359
+        ],
+        "reported_total": "8.26",
+        "status": "SOURCE_PREDICTION_NOT_OBSERVED"
+      }
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "瓦奇肯",
+      "source_id": "CHICKEN",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_INITIAL_AND_PREDICTION",
+      "rebirth": 0,
+      "initial": [
+        56,
+        11,
+        6,
+        10
+      ],
+      "level": null,
+      "end": null,
+      "endpoint_kind": "NO_ACTUAL_ENDPOINT_PROVIDED",
+      "reported_component_rates": [
+        "11.446",
+        "2.158",
+        "1.208",
+        "1.971"
+      ],
+      "reported_total": "5.338",
+      "forecast": {
+        "level": 140,
+        "panel": [
+          1647,
+          311,
+          174,
+          284
+        ],
+        "status": "SOURCE_PREDICTION_NOT_OBSERVED"
+      },
+      "forecast_total_delta": {
+        "numerator": 742,
+        "denominator": 139
+      },
+      "computed_total": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "瓦奇肯",
+      "source_id": "CHICKEN",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_INITIAL_AND_PREDICTION",
+      "rebirth": 1,
+      "initial": [
+        66,
+        12,
+        8,
+        11
+      ],
+      "level": null,
+      "end": null,
+      "endpoint_kind": "NO_ACTUAL_ENDPOINT_PROVIDED",
+      "reported_component_rates": [
+        "13.215",
+        "2.530",
+        "1.721",
+        "2.217"
+      ],
+      "reported_total": "6.469",
+      "forecast": {
+        "level": 140,
+        "panel": [
+          1903,
+          364,
+          247,
+          319
+        ],
+        "status": "SOURCE_PREDICTION_NOT_OBSERVED"
+      },
+      "forecast_total_delta": {
+        "numerator": 899,
+        "denominator": 139
+      },
+      "computed_total": null
+    },
+    {
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "candidate_comparisons": [],
+      "name": "瓦奇肯",
+      "source_id": "CHICKEN",
+      "qualification": "INDEX_VISIBLE_PLAYER_REPORTED_INITIAL_AND_PREDICTION",
+      "rebirth": 2,
+      "initial": [
+        78,
+        14,
+        10,
+        11
+      ],
+      "level": null,
+      "end": null,
+      "endpoint_kind": "NO_ACTUAL_ENDPOINT_PROVIDED",
+      "reported_component_rates": null,
+      "reported_total": "7.311",
+      "forecast": {
+        "level": 140,
+        "panel": [
+          2199,
+          416,
+          299,
+          337
+        ],
+        "status": "SOURCE_PREDICTION_NOT_OBSERVED"
+      },
+      "forecast_total_delta": {
+        "numerator": 1017,
+        "denominator": 139
+      },
+      "computed_total": null
+    }
+  ],
+  "prior_references": [
+    {
+      "path": "research/pets/PET-ATLAS-R107-CHICKEN-YEAR-EVIDENCE-R1.json",
+      "git_blob": "6df66b10a835b282fc7730d0a723605b7ca6e03d",
+      "pointer": [
+        "rows",
+        0
+      ],
+      "relation": "existing chicken-year source and name context; no claim of sample independence from inaccessible original archive"
+    }
+  ],
+  "summary": {
+    "source_rows": 18,
+    "dragon_rows": 15,
+    "reported_observed_endpoints": 13,
+    "dragon_missing_endpoints": 2,
+    "chicken_forecast_only": 3,
+    "forecast_panels": 5,
+    "unreborn_dragon_samples": 5,
+    "unreborn_joint_matches": 5,
+    "exact_printed_master_matches": 0,
+    "near_label_master_candidates": 1,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "dedup": {
+    "scope": "Bounded source URL search and exact pinned registry/timeline/crosswalk checks; no relevant source match. Chicken repost not a new sample. Private R107 sample-level duplication not exhaustively checked."
+  },
+  "original_assets_published": false,
+  "next": "Reopen exact original master or direct archived thread; preserve prediction/actual distinction and near-label mismatch; seek other independent source records without repeating these queries."
+}
