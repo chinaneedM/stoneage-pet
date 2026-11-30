@@ -312,7 +312,7 @@ PERIOD_TW_LATE = ("TW2015-robot-dragon-chicken-trajectories.json", "c43714753c9c
 PERIOD_TW_FAIRY_PHOENIX = ("TW2015-wind-fairy-phoenix-trajectories.json", "e8421374edef4a450d0aa2def01b50aead165695")
 
 
-PERIOD_TW_WOLF_RUDOLPH = ("TW2016-fire-wolf-rudolph-endpoint-scope.json", "4b5d3941d081edfb17b1e44f009a2c5325d97926")
+PERIOD_TW_WOLF_RUDOLPH = ("TW2016-fire-wolf-rudolph-endpoint-scope.json", "fb63e2d72ee305c7ab7c72b4c2d3ede7f9aa2d3b")
 
 
 def period_numeric_rows(read=read_local):
