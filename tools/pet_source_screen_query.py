@@ -312,6 +312,9 @@ PERIOD_TW_LATE = ("TW2015-robot-dragon-chicken-trajectories.json", "c43714753c9c
 PERIOD_TW_FAIRY_PHOENIX = ("TW2015-wind-fairy-phoenix-trajectories.json", "e8421374edef4a450d0aa2def01b50aead165695")
 
 
+PERIOD_TW_WOLF_RUDOLPH = ("TW2016-fire-wolf-rudolph-endpoint-scope.json", "fb63e2d72ee305c7ab7c72b4c2d3ede7f9aa2d3b")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -672,6 +675,33 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_TW_FAIRY_PHOENIX,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],[])
     require(all(r["level"] is None and r["initial"] is None for r in fp["unpaired_friend_reports"]),
             "unpaired reports remain out of numeric query")
+    wr = load(PREFIX + PERIOD_TW_WOLF_RUDOLPH[0], PERIOD_TW_WOLF_RUDOLPH[1], read)
+    no_promotion(wr)
+    require(wr["pins"]["master"] == MASTER, "wolf Rudolph source scope")
+    sources={x["id"]:x for x in wr["sources"]}
+    for i,r in enumerate(wr["rows"]):
+        delta=[b-a for a,b in zip(r["initial"],r["terminal_panel"])]
+        total=sum(delta[1:])
+        rounded=format(total/139,".2f")
+        require(delta==r["delta"] and r["comparison_denominator"]==139
+                and r["conditional_total"]=={"numerator":total,"denominator":139}
+                and rounded==r["conditional_total_rounded"]
+                and (rounded==r["reported_total"])==r["reported_total_rounded_matches"],
+                "wolf Rudolph conditional arithmetic")
+        if r["rebirth_at"] is not None:
+            require(r["conditional_total_at_rebirth_level"]==
+                    {"numerator":total,"denominator":r["rebirth_at"]-1}, "rebirth denominator distinct")
+        if r["terminal_kind"]=="UNQUALIFIED_TERMINAL_PANEL_NOT_CERTIFIED_OBSERVED":
+            require(r["terminal_level"] is None, "unqualified terminal level remains unknown")
+        elif r["terminal_kind"]=="PLAYER_REPORTED_LEVEL140_ENDPOINT":
+            require(r["source_id"]=="WOLF" and r["individual"]==1 and r["rebirth"]==2 and r["terminal_level"]==140,
+                    "one explicit wolf endpoint")
+        else:
+            require(r["source_id"]=="RUDOLPH" and r["terminal_kind"]=="SOURCE_PREDICTION_NOT_OBSERVED"
+                    and r["terminal_level"]==140, "Rudolph prediction boundary")
+        require(not r["candidate_comparisons"] and sources[r["source_id"]]["access"]=="INDEX_VISIBLE_DIRECT_403",
+                "wolf Rudolph no identity promotion")
+        add(PERIOD_TW_WOLF_RUDOLPH,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],[])
     return out
 
 
@@ -683,8 +713,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":22}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==136,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==146,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -779,6 +809,12 @@ def verify_period_numeric(rows):
             "fairy exceeds three catalogue growth maxima")
     require(sum(bool(r["forecast"]) for r in fp)==1 and not any(r["candidate_comparisons"] for r in fp),
             "fairy phoenix no master or forecast promotion")
+    wr=[r["record"] for r in rows if r["source"]["git_blob"]==PERIOD_TW_WOLF_RUDOLPH[1]]
+    require(len(wr)==10 and Counter(r["terminal_kind"] for r in wr)==
+            {"UNQUALIFIED_TERMINAL_PANEL_NOT_CERTIFIED_OBSERVED":8,"PLAYER_REPORTED_LEVEL140_ENDPOINT":1,
+             "SOURCE_PREDICTION_NOT_OBSERVED":1}, "wolf Rudolph endpoint counts")
+    require(sum(not r["reported_total_rounded_matches"] for r in wr)==5
+            and all(not r["candidate_comparisons"] for r in wr), "retain arithmetic discrepancies and identity gap")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
