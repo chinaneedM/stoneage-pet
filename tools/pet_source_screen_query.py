@@ -276,7 +276,7 @@ PERIOD_CN_TRAINING_IMAGES = (
 PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce619109d06bf1fa4d6ec18fd3702f750a")
 
 
-PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "8b8d122dacb513d256aa9dedd7fcec8d07a889df")
+PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
 
 
 def period_numeric_rows(read=read_local):
