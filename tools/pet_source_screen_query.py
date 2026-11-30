@@ -1112,6 +1112,64 @@ def period_numeric_rows(read=read_local):
     cross = [[a,la,b,lb] for i,(a,la,ka) in enumerate(all_keys) for b,lb,kb in all_keys[i+1:] if a != b and ka == kb]
     require(cross == wing["cross_label"] and len(cross) == wing["summary"]["cross_label_equal_positions"], "cat57 cross-label duplicates")
     require(wing["summary"]["official_closures"] == 0, "cat57 no official closure")
+    rest_pin = ("TW-catalogue-57-remaining-pages.json", "c80b9102621aa17b66e1720cb9f1b37e5ba93c7a")
+    rest = load(PREFIX + rest_pin[0], rest_pin[1], read)
+    no_promotion(rest)
+    require(rest["pins"] == wing["pins"] and rest["prior"]["blob"] == wing_pin[1]
+            and rest["prior"]["path"] == PREFIX+wing_pin[0] and rest["prior"]["web_ids"] == [r["web_id"] for r in wing["rows"]], "cat57 prior reuse")
+    require(rest["family_index"]["indexed_pages"] == rest["family_index"]["covered_pages"] == 12
+            and rest["family_index"]["remaining_pages"] == 0 and rest["family_index"]["page_coverage_complete"], "cat57 complete page scope")
+    sources = {x["id"]:x for x in rest["sources"]}
+    require([r["web_id"] for r in rest["rows"]] == [518,519,520,521,576,577,582,583], "cat57 remaining pages")
+    require(len({r["web_id"] for r in wing["rows"]+rest["rows"]}) == 12, "cat57 disjoint page partition")
+    aggregate2 = Counter()
+    for i,r in enumerate(rest["rows"]):
+        src = sources[r["source_id"]]
+        require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
+                and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == [5,5,5,5,4,4,7,7][i]
+                and not r["candidate_comparisons"] and r["master_exact_label_matches"] == 0, "cat57 remaining source scope")
+        require(r["reported_initial_skills"] == (["攻擊","防禦","空襲"] if i in (4,5) else ["攻擊","防禦"])
+                and r["reported_learnable_skills"] == (["狂野之心"] if i in (6,7) else []), "cat57 learned skill boundary")
+        require(r["reported_acquisition_context"]["kind"] == (["TASK_REWARD_REPORTED"]*4+["BOX_AND_HISTORICAL_LOTTERY_REPORTED"]*2+["DATED_EVENT_TASK_REPORTED"]*2)[i], "cat57 acquisition scope")
+        for k,n,pin in (("cn_compiled_positions",2 if i<4 else 0,"cn_album"),("tw_compiled_positions",0,"tw_album")):
+            require(len(r[k]) == n and all(v["blob"] == rest["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat57 remaining carrier pointer")
+        bb,gb = r["reported_birth_bounds"],r["reported_growth_bounds"]
+        require((bb is not None,gb is not None) == (r["birth_summary_available"],r["growth_summary_available"])
+                and (bb is None) == (i==6) and (gb is None) == (i==6), "cat57 blank ranges")
+        seen_samples = {}
+        counts = Counter()
+        for j,w in enumerate(r["samples"]):
+            require(w["line"] == src["sample_lines"][0]+j, "cat57 remaining sample line")
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "cat57 remaining duplicate pointer")
+            seen_samples.setdefault(key,w["line"])
+            all_keys.append((r["name"],w["line"],key))
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],bb)] if eligible and bb is not None else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],gb)] if eligible and not zero and gb is not None else None
+            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            require((birth,growth,zero,delta,None) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "cat57 remaining numeric scope")
+            counts["reported_rows"] += 1
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["non_level1_rows"] += w["level"] != 1
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["printed_total_differences"] += delta != 0
+        counts["distinct_tuples"] = len(seen_samples)
+        require(dict(counts) == r["summary"] and src["sample_lines"][1] == src["sample_lines"][0]+len(r["samples"])-1, "cat57 remaining summary")
+        aggregate2.update(counts)
+        add(rest_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[])
+    require(all(rest["summary"][k] == v for k,v in aggregate2.items())
+            and all(rest["category_summary"][k] == aggregate[k]+aggregate2[k] for k in aggregate), "cat57 complete numeric totals")
+    cross2 = [[a,la,b,lb] for i,(a,la,ka) in enumerate(all_keys) for b,lb,kb in all_keys[i+1:] if a != b and ka == kb]
+    stage2 = [[a,la,lb] for i,(a,la,ka) in enumerate(all_keys) for b,lb,kb in all_keys[i+1:] if a == b and ka[0] != kb[0] and ka[1:] == kb[1:]]
+    require(cross2 == rest["cross_label"] and len(cross2) == rest["category_summary"]["cross_label_equal_positions"]
+            and stage2 == rest["cross_rebirth"] and len(stage2) == rest["category_summary"]["cross_rebirth_equal_positions"], "cat57 complete cross comparisons")
+    require(rest["summary"]["official_closures"] == rest["category_summary"]["official_closures"] == 0
+            and rest["category_summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in wing["rows"]+rest["rows"])
+            and rest["category_summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in wing["rows"]+rest["rows"]), "cat57 no official closure")
     return out
 
 
@@ -1123,7 +1181,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":26}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":34}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1296,6 +1354,7 @@ def verify_period_numeric(rows):
     require([sum(p["summary"][k] for p in pages) for k in ("positions","unique_tuples","prior_positions","new_positions","birth_conflicts","growth_conflicts","joint_matches","joint_exclusions","total_arithmetic_differences")]
             == [523,463,37,486,20,43,71,111,181], "category 54 aggregate totals")
     require(len(select_period_numeric(rows,name="塔拉古德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 native query")
+    require(len(select_period_numeric(rows,name="索維爾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 remaining query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
