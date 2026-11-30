@@ -1496,13 +1496,13 @@ def period_numeric_rows(read=read_local):
     require(tallies[0]==tallies[1], "numeric equality not variant identity")
     for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
         require(len(r[k]) == n and all(v["blob"] == neutral["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "neutral carrier")
-    seen = {}
+    seen_neutral = {}
     counts = Counter({k:0 for k in r["summary"]})
     for j,w in enumerate(r["samples"]):
         require(w["line"] == 70+j, "neutral line")
         key = numeric_key55(w)
-        require(w["exact_duplicate_of_line"] == seen.get(key), "neutral duplicate")
-        seen.setdefault(key,w["line"])
+        require(w["exact_duplicate_of_line"] == seen_neutral.get(key), "neutral duplicate")
+        seen_neutral.setdefault(key,w["line"])
         eligible = w["rebirth"] == 0 and w["level"] == 1
         zero = not any(w["reported_growth"])
         birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
@@ -1519,7 +1519,7 @@ def period_numeric_rows(read=read_local):
         counts["printed_total_differences"] += delta != 0
         counts["joint_matches"] += match is not None and any(match)
         counts["joint_exclusions"] += match is not None and not any(match)
-    counts["distinct_tuples"] = len(seen)
+    counts["distinct_tuples"] = len(seen_neutral)
     cross_neutral = [[w["line"],old["name"],v["line"]] for w in r["samples"] for old in beast["rows"] for v in old["samples"] if numeric_key55(w)==numeric_key55(v)]
     require(dict(counts)==r["summary"] and counts["reported_rows"]==61
             and all(neutral["summary"][k]==v for k,v in counts.items())
