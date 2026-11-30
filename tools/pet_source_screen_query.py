@@ -321,6 +321,9 @@ PERIOD_TW_HALLOWEEN = ("TW-catalogue-halloween-family-batch.json", "78a11d438fd9
 PERIOD_TW_LAND_BIRD = ("TW-catalogue-land-bird-family-batch.json", "726a233d99c3ac5e75b9c75fb0270f720fcef1c1")
 
 
+PERIOD_TW_MERMAID = ("TW-catalogue-mermaid-family-batch.json", "a59000f7fc621ede6b7670a890c0dd52e44a7f9b")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -816,6 +819,75 @@ def period_numeric_rows(read=read_local):
                     cross.append({"names":[a["name"],b["name"]],"lines":[[w["line"]],matches],
                                   "qualification":"EXACT_NUMERIC_TUPLE_ACROSS_LABELS_NOT_INDEPENDENT_OR_ALIAS_PROOF"})
     require(cross==land["cross_label"],"land bird cross-label duplicates")
+    mermaid = load(PREFIX + PERIOD_TW_MERMAID[0], PERIOD_TW_MERMAID[1], read)
+    no_promotion(mermaid)
+    require(mermaid["pins"]["master"] == MASTER, "mermaid master scope")
+    sources = {x["id"]: x for x in mermaid["sources"]}
+    require([r["web_id"] for r in mermaid["rows"]] == [347,348,349,350], "mermaid page coverage")
+    for i,r in enumerate(mermaid["rows"]):
+        src = sources[r["source_id"]]
+        require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None
+                and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 7,
+                "mermaid source scope")
+        require(len(r["candidate_comparisons"]) == 1, "mermaid conditional candidate")
+        c = r["candidate_comparisons"][0]
+        require(c["template_id"] == 1116+i and c["master_blob"] == MASTER
+                and c["conditional_blob"] == mermaid["pins"]["conditional"]
+                and c["counts_are_probabilities"] is False and c["element_agreement"]
+                and c["capacity_agreement"] and c["master_positive_skill_slots"] == 2
+                and c["reported_skill_count"] == 3, "mermaid template/skill distinction")
+        require(r["master_exact_label_matches"] == int(r["name"] == c["master_name"])
+                and (r["name"] == c["master_name"]) == (i < 3)
+                and c["role"] == ("EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT" if i < 3 else
+                                  "NAME_CONFLICT_ELEMENT_FAMILY_CANDIDATE_NOT_ALIAS_PROOF"),
+                "mermaid name conflict")
+        tally = Counter()
+        for offsets in product(range(-2,3),repeat=4):
+            for a in range(11):
+                for b in range(11-a):
+                    for d in range(11-a-b):
+                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+        require(sum(tally.values()) == c["compositions"] == 178750
+                and len(tally) == c["distinct_panels"]
+                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"],
+                "mermaid conditional model replay")
+        birth_known = any(any(x) for x in r["reported_birth_bounds"])
+        growth_known = any(any(x) for x in r["reported_growth_bounds"])
+        require((birth_known,growth_known) == (r["birth_summary_available"],r["growth_summary_available"]),
+                "mermaid missing range sentinel")
+        sample_seen = {}
+        counts = Counter()
+        for j,w in enumerate(r["samples"]):
+            require(w["line"] == src["sample_lines"][0]+j and w["level"] == 1, "mermaid sample position")
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == sample_seen.get(key), "mermaid duplicate marker")
+            sample_seen.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0
+            zero = not any(w["reported_growth"])
+            require(zero == w["zero_growth_unqualified"] and
+                    sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"]) == w["total_delta_hundredths"],
+                    "mermaid growth arithmetic")
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible and birth_known else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and growth_known and not zero else None
+            match = tally[tuple(w["panel"])] if eligible else None
+            require((birth,growth,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"]),
+                    "mermaid range and joint result")
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+        require(src["sample_lines"][1] == src["sample_lines"][0]+len(r["samples"])-1
+                and r["summary"] == {"reported_rows":len(r["samples"]),"distinct_tuples":len(sample_seen),**counts},
+                "mermaid sample summary")
+        refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}]
+        add(PERIOD_TW_MERMAID,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
+    require(mermaid["summary"] == {k:sum(r["summary"][k] for r in mermaid["rows"]) for k in mermaid["summary"]},
+            "mermaid summary")
     return out
 
 
@@ -827,7 +899,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":10}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":14}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==156,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -947,6 +1019,15 @@ def verify_period_numeric(rows):
     require([c["template_id"] for r in land for c in r["candidate_comparisons"]]==[90,96]
             and sum(len(r["cn_compiled_positions"]) for r in land)==4
             and sum(len(r["tw_compiled_positions"]) for r in land)==8,"land bird carrier boundaries")
+    mermaid = [r["record"] for r in rows if r["source"]["git_blob"] == PERIOD_TW_MERMAID[1]]
+    require([r["web_id"] for r in mermaid] == [347,348,349,350], "mermaid query coverage")
+    expected = {"reported_rows":21,"distinct_tuples":21,"zero_rebirth_level1_rows":13,
+                "zero_growth_rows":2,"birth_conflict_rows":5,"growth_conflict_rows":4,
+                "joint_matches":0,"joint_exclusions":13}
+    require({k:sum(r["summary"][k] for r in mermaid) for k in expected} == expected,
+            "mermaid totals")
+    require(sum(len(r["cn_compiled_positions"]) for r in mermaid)==8
+            and sum(len(r["tw_compiled_positions"]) for r in mermaid)==16, "mermaid carrier boundaries")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
