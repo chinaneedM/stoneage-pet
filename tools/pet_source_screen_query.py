@@ -273,6 +273,9 @@ PERIOD_CN_TRAINING_IMAGES = (
 )
 
 
+PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce619109d06bf1fa4d6ec18fd3702f750a")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -504,6 +507,19 @@ def period_numeric_rows(read=read_local):
         }
         if comparison is not None:
             out[-1]["conditional_replay"] = replay
+    children = load(PREFIX + PERIOD_CN_CHILDREN[0], PERIOD_CN_CHILDREN[1], read)
+    require(children["pins"]["master"] == MASTER, "children reward master pin")
+    no_promotion(children)
+    source = children["sources"][0]
+    for i, r in enumerate(children["rows"]):
+        require(r["panel"] is None and r["acquisition_kind"] == "ANNOUNCED_CHANCE_EVENT_REWARD", "children reward context")
+        refs = []
+        for c in r["candidate_comparisons"]:
+            require(c["master_blob"] == MASTER and re.fullmatch("[0-9a-f]{64}", c["row_sha256"]), "children candidate pin")
+            refs.append({key:c[key] for key in ("template_id","row_sha256","master_blob","role")})
+        require(len(r["compiled_positions"]) == 2 and r["portrait_candidate"]["native_selector_proven"] is False, "children carrier context")
+        add(PERIOD_CN_CHILDREN,"rows",i,r,source,"OPERATOR_EVENT_CONTEXT",r["name"],refs)
+        out[-1]["event"] = children["event"]
     return out
 
 
@@ -515,8 +531,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":11}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==103,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":15}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==107,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -582,6 +598,9 @@ def verify_period_numeric(rows):
     require(len({r["sha256"] for r in images}) == len({r["pixel_sha256"] for r in images}) == 4
             and sum(len(r["republished_at"]) for r in images) == 2,
             "four distinct image payloads, two republished links")
+    children = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_CHILDREN[1]]
+    require({(r["name"],r["record"]["version_lane"]) for r in children} == {("阿米朵","CN85"),("迪基格斯","CN85"),("葛雷马恩","CN25"),("司尔顿","CN25")}, "children version-specific rewards")
+    require(all(r["event"]["training_level"] is None and r["event"]["reward_probability"] is None and r["record"]["official_acquisition_verified"] is False for r in children), "children unknowns retained")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
