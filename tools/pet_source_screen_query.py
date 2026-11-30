@@ -324,6 +324,9 @@ PERIOD_TW_LAND_BIRD = ("TW-catalogue-land-bird-family-batch.json", "726a233d99c3
 PERIOD_TW_MERMAID = ("TW-catalogue-mermaid-family-batch.json", "a59000f7fc621ede6b7670a890c0dd52e44a7f9b")
 
 
+PERIOD_TW_CAT54 = ("TW-catalogue-54-summary-conflicts.json", "b01b8981ccaa46b682e96b4c5d0e228e2f63295c")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -888,6 +891,69 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_TW_MERMAID,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
     require(mermaid["summary"] == {k:sum(r["summary"][k] for r in mermaid["rows"]) for k in mermaid["summary"]},
             "mermaid summary")
+    cat54 = load(PREFIX + PERIOD_TW_CAT54[0], PERIOD_TW_CAT54[1], read)
+    no_promotion(cat54)
+    require(cat54["pins"]["master"] == MASTER
+            and cat54["family_index"]["page_coverage_complete"] is True
+            and cat54["family_index"]["sample_coverage_complete"] is False,
+            "category 54 bounded coverage")
+    sources = {x["id"]:x for x in cat54["sources"]}
+    require([r["web_id"] for r in cat54["rows"]] == [126,230,358,517], "category 54 pages")
+    for i,r in enumerate(cat54["rows"]):
+        src = sources[r["source_id"]]
+        require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None
+                and sum(r["reported_element_points"]) == 10
+                and [w["line"] for w in r["samples"]] == src["selected_sample_lines"],
+                "category 54 source scope")
+        refs = []
+        tally = Counter()
+        require(len(r["candidate_comparisons"]) == int(i < 3), "category 54 candidate count")
+        for c in r["candidate_comparisons"]:
+            require(c["template_id"] == [777,918,933][i] and c["master_blob"] == MASTER
+                    and c["conditional_blob"] == cat54["pins"]["conditional"]
+                    and c["element_agreement"] and c["capacity_agreement"]
+                    and c["counts_are_probabilities"] is False, "category 54 candidate boundaries")
+            for offsets in product(range(-2,3),repeat=4):
+                for a in range(11):
+                    for b in range(11-a):
+                        for d in range(11-a-b):
+                            v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                            hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                            tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                                   int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+            require(sum(tally.values()) == c["compositions"] == 178750
+                    and len(tally) == c["distinct_panels"]
+                    and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"],
+                    "category 54 conditional model replay")
+            refs.append({k:c[k] for k in ("template_id","row_sha256","master_blob","role")})
+        seen_samples = {}
+        counts = Counter()
+        for w in r["samples"]:
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "category 54 duplicate marker")
+            seen_samples.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            require(zero == w["zero_growth_unqualified"]
+                    and sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"]) == w["total_delta_hundredths"],
+                    "category 54 growth arithmetic")
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+            match = tally[tuple(w["panel"])] if eligible and refs else None
+            require((birth,growth,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"]),
+                    "category 54 range and joint result")
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["non_level1_rows"] += w["level"] != 1
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+        require(r["summary"] == {"selected_rows":len(r["samples"]),"distinct_tuples":len(seen_samples),**counts},
+                "category 54 selected summary")
+        add(PERIOD_TW_CAT54,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
+    require(cat54["summary"] == {k:sum(r["summary"][k] for r in cat54["rows"]) for k in cat54["summary"]},
+            "category 54 summary")
     return out
 
 
@@ -899,7 +965,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":14}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":18}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1028,6 +1094,20 @@ def verify_period_numeric(rows):
             "mermaid totals")
     require(sum(len(r["cn_compiled_positions"]) for r in mermaid)==8
             and sum(len(r["tw_compiled_positions"]) for r in mermaid)==16, "mermaid carrier boundaries")
+    cat54 = [r["record"] for r in rows if r["source"]["git_blob"] == PERIOD_TW_CAT54[1]]
+    require([r["web_id"] for r in cat54] == [126,230,358,517], "category 54 query coverage")
+    expected = {"selected_rows":37,"distinct_tuples":32,"zero_rebirth_level1_rows":34,
+                "non_level1_rows":2,"zero_growth_rows":2,"birth_conflict_rows":8,"growth_conflict_rows":9,
+                "joint_matches":10,"joint_exclusions":15}
+    require({k:sum(r["summary"][k] for r in cat54) for k in expected} == expected,
+            "category 54 totals")
+    require(sum(len(r["cn_compiled_positions"]) for r in cat54)==10
+            and sum(len(r["tw_compiled_positions"]) for r in cat54)==17
+            and len({p["face"] for p in cat54[2]["cn_compiled_positions"]})==2,
+            "category 54 distinct client portraits")
+    require(cat54[2]["reported_birth_bounds"][0][0] == 1.4
+            and any(w["level"]==0 for w in cat54[3]["samples"])
+            and not cat54[3]["candidate_comparisons"], "category 54 anomalies preserved")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
