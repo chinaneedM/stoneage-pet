@@ -1460,6 +1460,80 @@ def period_numeric_rows(read=read_local):
             and beast["summary"]["capacity_conflicts"] == beast["summary"]["skill_count_conflicts"] == 2
             and cross47 == beast["cross_prior_equal_positions"] and len(cross47) == beast["summary"]["cross_prior_equal_positions"]
             and beast["summary"]["official_closures"] == 0, "cat47 aggregate")
+    neutral_pin = ("TW-catalogue-47-neutral-beast.json", "2bdbce0422d2c981a7c82fac2c033372fba1486f")
+    neutral = load(PREFIX + neutral_pin[0], neutral_pin[1], read)
+    no_promotion(neutral)
+    require(neutral["pins"] == beast["pins"] and neutral["prior"]["blob"] == beast_pin[1]
+            and neutral["prior"]["web_ids"] == [245,246] and neutral["family_index"]["covered_pages"] == 3
+            and neutral["family_index"]["indexed_pages"] == 5 and not neutral["family_index"]["page_coverage_complete"]
+            and neutral["family_index"]["remaining_web_ids"] == [250,251], "cat47 neutral partial scope")
+    require(len(neutral["rows"]) == len(neutral["sources"]) == 1, "neutral page count")
+    r,src = neutral["rows"][0],neutral["sources"][0]
+    require(r["name"] == "雷帝斯洛" and r["web_id"] == 306 and src["sample_lines"] == [70,130]
+            and src["page_sample_coverage_complete"] and src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None
+            and r["reported_element_points"] is None and r["reported_element_description"] == "無屬性"
+            and r["reported_capacity"] == 7 and len(r["reported_initial_skills"]) == 3, "neutral source boundaries")
+    cs = r["candidate_comparisons"]
+    require([c["template_id"] for c in cs] == [335,1060] and r["master_exact_label_matches"] == 2
+            and [c["master_elements"] for c in cs] == [[100]*4,[0]*4], "neutral variants")
+    tallies = []
+    for c in cs:
+        require(c["master_blob"] == MASTER and c["conditional_blob"] == neutral["pins"]["conditional"]
+                and c["master_name"] == r["name"] and c["counts_are_probabilities"] is False
+                and c["master_skill_ids"] == [1,2] and c["master_capacity"] == 7 and c["element_agreement"] is None, "neutral candidate")
+        tally = Counter()
+        for offsets in product(range(-2,3),repeat=4):
+            for a in range(11):
+                for b in range(11-a):
+                    for d in range(11-a-b):
+                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "neutral replay")
+        tallies.append(tally)
+    require(tallies[0]==tallies[1], "numeric equality not variant identity")
+    for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
+        require(len(r[k]) == n and all(v["blob"] == neutral["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "neutral carrier")
+    seen_neutral = {}
+    counts = Counter({k:0 for k in r["summary"]})
+    for j,w in enumerate(r["samples"]):
+        require(w["line"] == 70+j, "neutral line")
+        key = numeric_key55(w)
+        require(w["exact_duplicate_of_line"] == seen_neutral.get(key), "neutral duplicate")
+        seen_neutral.setdefault(key,w["line"])
+        eligible = w["rebirth"] == 0 and w["level"] == 1
+        zero = not any(w["reported_growth"])
+        birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+        growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+        delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+        match = [t[tuple(w["panel"])] for t in tallies] if eligible else None
+        require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches_by_candidate"]), "neutral numeric")
+        counts["reported_rows"] += 1
+        counts["zero_rebirth_level1_rows"] += eligible
+        counts["non_level1_rows"] += w["level"] != 1
+        counts["zero_growth_rows"] += zero
+        counts["birth_conflict_rows"] += bool(birth and any(birth))
+        counts["growth_conflict_rows"] += bool(growth and any(growth))
+        counts["printed_total_differences"] += delta != 0
+        counts["joint_matches"] += match is not None and any(match)
+        counts["joint_exclusions"] += match is not None and not any(match)
+    counts["distinct_tuples"] = len(seen_neutral)
+    cross_neutral = [[w["line"],old["name"],v["line"]] for w in r["samples"] for old in beast["rows"] for v in old["samples"] if numeric_key55(w)==numeric_key55(v)]
+    require(dict(counts)==r["summary"] and counts["reported_rows"]==61
+            and all(neutral["summary"][k]==v for k,v in counts.items())
+            and cross_neutral==neutral["cross_prior_equal_positions"]
+            and len(cross_neutral)==neutral["summary"]["cross_prior_equal_positions"]
+            and neutral["summary"]["official_closures"]==0, "neutral totals")
+    for prior_ref in neutral["r25_context_reuse"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw)==prior_ref["blob"], "neutral R25 prior blob")
+        obj = json.loads(raw)
+        for k in prior_ref["pointer"]:
+            obj = obj[k]
+        require(obj["template_id"]==335 and obj["retain_strict_gap"] and not obj["official_acquisition_verified"], "neutral retain R25 gap")
+    add(neutral_pin,"rows",0,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in cs])
     return out
 
 
@@ -1471,7 +1545,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":60}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":61}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1649,6 +1723,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="艾柏瑞",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat55 query")
     require(len(select_period_numeric(rows,name="司卡奇",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat51 query")
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
+    require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
