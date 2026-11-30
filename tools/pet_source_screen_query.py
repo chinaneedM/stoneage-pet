@@ -976,7 +976,7 @@ def period_numeric_rows(read=read_local):
                            int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
     require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "Kane conditional replay")
     require([p["line"] for p in kane["sequence"]] == list(range(69,174)), "Kane complete source positions")
-    prior_used, new_used, seen = set(), set(), {}
+    prior_used, new_used, kane_seen_samples = set(), set(), {}
     counts = {"positions":0,"unique_tuples":0,"prior_positions":0,"new_positions":0,
               "rebirth_counts":[0,0,0],"zero_growth_rows":0,"birth_conflicts":0,"growth_conflicts":0,
               "joint_matches":0,"joint_exclusions":0,"total_arithmetic_differences":0}
@@ -998,8 +998,8 @@ def period_numeric_rows(read=read_local):
                 and w["rebirth"] == (0 if w["line"]<113 else 1 if w["line"]<133 else 2),
                 "Kane source line and stage")
         key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
-        require(w["exact_duplicate_of_line"] == seen.get(key), "Kane full-page duplicate marker")
-        seen.setdefault(key,w["line"])
+        require(w["exact_duplicate_of_line"] == kane_seen_samples.get(key), "Kane full-page duplicate marker")
+        kane_seen_samples.setdefault(key,w["line"])
         eligible = w["rebirth"] == 0
         zero = not any(w["reported_growth"])
         birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],prior["reported_birth_bounds"])] if eligible else None
@@ -1016,7 +1016,7 @@ def period_numeric_rows(read=read_local):
         counts["joint_matches"] += match is not None and match>0
         counts["joint_exclusions"] += match == 0
         counts["total_arithmetic_differences"] += ar != 0
-    counts["unique_tuples"] = len(seen)
+    counts["unique_tuples"] = len(kane_seen_samples)
     require(prior_used == set(range(len(prior["samples"]))) and new_used == set(range(len(kane["new_samples"])))
             and counts == kane["summary"], "Kane exact source partition and counts")
     refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}]
