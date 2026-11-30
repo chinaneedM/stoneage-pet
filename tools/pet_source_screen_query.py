@@ -315,6 +315,9 @@ PERIOD_TW_FAIRY_PHOENIX = ("TW2015-wind-fairy-phoenix-trajectories.json", "e8421
 PERIOD_TW_WOLF_RUDOLPH = ("TW2016-fire-wolf-rudolph-endpoint-scope.json", "fb63e2d72ee305c7ab7c72b4c2d3ede7f9aa2d3b")
 
 
+PERIOD_TW_HALLOWEEN = ("TW-catalogue-halloween-family-batch.json", "78a11d438fd99fb40e81caa094c54f362108a18d")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -702,6 +705,47 @@ def period_numeric_rows(read=read_local):
         require(not r["candidate_comparisons"] and sources[r["source_id"]]["access"]=="INDEX_VISIBLE_DIRECT_403",
                 "wolf Rudolph no identity promotion")
         add(PERIOD_TW_WOLF_RUDOLPH,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],[])
+    hall = load(PREFIX + PERIOD_TW_HALLOWEEN[0], PERIOD_TW_HALLOWEEN[1], read)
+    no_promotion(hall)
+    require(hall["pins"]["master"] == MASTER, "Halloween master scope")
+    sources={x["id"]:x for x in hall["sources"]}
+    from decimal import Decimal, ROUND_HALF_UP
+    def cents(x):
+        return int((Decimal(str(x))*100).quantize(Decimal("1"),rounding=ROUND_HALF_UP))
+    for i,r in enumerate(hall["rows"]):
+        require(sum(r["reported_element_points"])==10 and r["reported_capacity"]==6
+                and r["master_exact_label_matches"]==0 and not r["candidate_comparisons"],
+                "Halloween source and master boundaries")
+        src=sources[r["source_id"]]
+        require(src["access"]=="DIRECT_WEB_TEXT_READ" and src["date"] is None, "catalogue date unknown")
+        if r["prior_summary"]:
+            ref=r["prior_summary"]
+            previous=load(ref["path"],ref["git_blob"],read)["sources"][2]
+            for key in ("name","reported_element_points","reported_capacity","reported_initial_skills",
+                        "reported_birth_bounds","reported_growth_bounds","reported_acquisition_contexts"):
+                require(previous[key]==r[key],"prior summary reuse")
+        seen={}
+        birth_conflicts=growth_conflicts=zero=0
+        for j,w in enumerate(r["samples"]):
+            require(w["line"]==71+j and w["level"]==1,"catalogue sample position")
+            key=(w["rebirth"],*w["initial"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"]==seen.get(key),"catalogue duplicate marker")
+            seen.setdefault(key,w["line"])
+            delta=sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            require(delta==w["reported_growth_total_delta_hundredths"],"catalogue printed total check")
+            if w["rebirth"]==0:
+                zero+=1
+                birth=[not lo<=x<=hi for x,(lo,hi) in zip(w["initial"],r["reported_birth_bounds"])]
+                growth=[not cents(lo)<=cents(x)<=cents(hi) for x,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])]
+                require(birth==w["zero_rebirth_birth_outside_fields"] and growth==w["zero_rebirth_growth_outside_rounded_fields"],"catalogue range conflict")
+                birth_conflicts+=any(birth)
+                growth_conflicts+=any(growth)
+            else:
+                require(w["zero_rebirth_birth_outside_fields"] is None and w["zero_rebirth_growth_outside_rounded_fields"] is None,"no rebirth comparison")
+        require(r["summary"]=={"reported_rows":len(r["samples"]),"distinct_tuples":len(seen),
+                "zero_rebirth_rows":zero,"birth_conflict_rows":birth_conflicts,"growth_conflict_rows":growth_conflicts},
+                "catalogue sample counts")
+        add(PERIOD_TW_HALLOWEEN,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[])
     return out
 
 
@@ -713,8 +757,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==146,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":6}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==152,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -815,6 +859,15 @@ def verify_period_numeric(rows):
              "SOURCE_PREDICTION_NOT_OBSERVED":1}, "wolf Rudolph endpoint counts")
     require(sum(not r["reported_total_rounded_matches"] for r in wr)==5
             and all(not r["candidate_comparisons"] for r in wr), "retain arithmetic discrepancies and identity gap")
+    hall=[r["record"] for r in rows if r["source"]["git_blob"]==PERIOD_TW_HALLOWEEN[1]]
+    require([r["web_id"] for r in hall]==[524,525,537,538,539,540],"complete category positions")
+    require(sum(r["summary"]["reported_rows"] for r in hall)==44
+            and sum(r["summary"]["distinct_tuples"] for r in hall)==43
+            and sum(r["summary"]["zero_rebirth_rows"] for r in hall)==17
+            and sum(r["summary"]["birth_conflict_rows"] for r in hall)==5
+            and sum(r["summary"]["growth_conflict_rows"] for r in hall)==5,"Halloween totals")
+    require(sum(len(r["cn_compiled_positions"]) for r in hall)==8 and not any(r["tw_compiled_positions"] for r in hall),
+            "Halloween carrier boundaries")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -824,7 +877,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
