@@ -276,6 +276,9 @@ PERIOD_CN_TRAINING_IMAGES = (
 PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce619109d06bf1fa4d6ec18fd3702f750a")
 
 
+PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -520,6 +523,21 @@ def period_numeric_rows(read=read_local):
         require(len(r["compiled_positions"]) == 2 and r["portrait_candidate"]["native_selector_proven"] is False, "children carrier context")
         add(PERIOD_CN_CHILDREN,"rows",i,r,source,"OPERATOR_EVENT_CONTEXT",r["name"],refs)
         out[-1]["event"] = children["event"]
+    national = load(PREFIX + PERIOD_CN_NATIONAL[0], PERIOD_CN_NATIONAL[1], read)
+    no_promotion(national)
+    require(national["pins"]["master"] == MASTER, "national day master pin")
+    sources = {x["id"]: x for x in national["sources"]}
+    for i, r in enumerate(national["rows"]):
+        refs = []
+        for c in r["candidate_comparisons"]:
+            require(c["master_blob"] == MASTER and re.fullmatch("[0-9a-f]{64}", c["row_sha256"]), "national day candidate pin")
+            refs.append({key:c[key] for key in ("template_id","row_sha256","master_blob","role")})
+        require(r["panel"] is None and all(c["source_id"] in sources for c in r["version_claims"]), "national day context")
+        for prior in r["prior_references"]:
+            require(git_blob(read(prior["path"])) == prior["git_blob"], "national day prior receipt")
+        add(PERIOD_CN_NATIONAL,"rows",i,r,sources[r["source_id"]],"OPERATOR_EVENT_CONTEXT",r["name"],refs)
+        out[-1]["event"] = national["events"]
+        out[-1]["version_claim_sources"] = sources
     return out
 
 
@@ -531,8 +549,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":15}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==107,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==111,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -601,6 +619,12 @@ def verify_period_numeric(rows):
     children = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_CHILDREN[1]]
     require({(r["name"],r["record"]["version_lane"]) for r in children} == {("阿米朵","CN85"),("迪基格斯","CN85"),("葛雷马恩","CN25"),("司尔顿","CN25")}, "children version-specific rewards")
     require(all(r["event"]["training_level"] is None and r["event"]["reward_probability"] is None and r["record"]["official_acquisition_verified"] is False for r in children), "children unknowns retained")
+    national = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_NATIONAL[1]]
+    require(len(national) == 4, "national day positions")
+    card = [r for r in national if r["record"]["version_lane"] == "CN25_CN85_CONFLICT"]
+    require(len(card) == 2 and all(r["record"]["resolved_version"] is None and len({c["version"] for c in r["record"]["version_claims"]}) == 2 for r in card), "card version conflicts retained")
+    require(not select_period_numeric(national,name="鸡年兽")[0]["candidate_references"], "unspecified chicken family must not join")
+    require(all(r["record"]["official_acquisition_verified"] is False for r in national), "national day grant boundary")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
