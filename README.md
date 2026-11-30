@@ -88,3 +88,11 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 - [Legacy catalogue pages 43–47 field screen](evidence/source-screen/legacy-catalogue-43-47-field-screen.json): 18 positions 280–297 including 17 pet candidates and one egg, all birth/growth blank; 17/18 attribute matches, all capacity and positive skill counts compatible. Preserve 佛/弗 spelling, 西顿克尔 element conflict and distinct egg graphic variant. No numeric replay or official closure; provisional catalogue coverage 307/366.
 
 - [Legacy catalogue pages 48–50 field screen](evidence/source-screen/legacy-catalogue-48-50-field-screen.json): 48 positions, birth/growth blank, 8 location claims including 3 equipment conditions, 43/46 known detail-name attribute matches. Preserve 322 index/detail conflict and missing elements; prior references linked. Provisional coverage 355/366; 51/52 inaccessible, no official closure.
+
+## 2026-12-01 PET continuation
+
+[Training reward evidence](evidence/source-screen/CN2011-2012-training-reward-context.json) records 怀肯沃 as the announced mainland 8.5 reward and 塔斯夫 as the announced mainland 2.5 reward. The December 28 and 31 articles give different training levels, 120 and 140. February establishes a participation deadline and the same version-specific rewards. The exact deployed rules, reward delivery and server templates remain open.
+
+The [image decode receipt](evidence/asset-comparison/CN2011-2012-training-image-decode-receipt.json) records four distinct level-one screenshots from six decoded links. Both February image links reuse December 31 bytes. The two wolf screenshots share four stats. The two 塔斯夫 displays are each inside the conditional template's separate stat ranges and only the later one fits the four stats jointly. Query by name or source-scoped template using `python tools/pet_source_screen_query.py --period-numeric --name 塔斯夫`.
+
+PET remains active. Reopen the training thresholds with an original mainland task script, dated operator rules or recorded completion. Reopen the older 塔斯夫 display mismatch with an exact mainland template and evidence of its screenshot state. Continue with new qualified high-version sources for the remaining acquisition, birth and growth fields.

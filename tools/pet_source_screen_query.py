@@ -266,6 +266,11 @@ PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac26476
 PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f306a5768b836cf2c5532c92a7085ed")
 
 PERIOD_CN2011_2012_EVENTS = ("CN2011-2012-event-reward-context.json", "ed920fac2227a918567ccbf9e541f4b35b4424cc")
+PERIOD_CN_TRAINING = ("CN2011-2012-training-reward-context.json", "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2")
+PERIOD_CN_TRAINING_IMAGES = (
+    "evidence/asset-comparison/CN2011-2012-training-image-decode-receipt.json",
+    "61c9100bbffa4222a1755d8123fdec3609e92298",
+)
 
 
 def period_numeric_rows(read=read_local):
@@ -419,6 +424,86 @@ def period_numeric_rows(read=read_local):
             require(not r["candidate_comparisons"],"unproved event candidate join")
             kind="OPERATOR_EVENT_CONTEXT"
         add(PERIOD_CN2011_2012_EVENTS,"rows",i,r,es[r["source_id"]],kind,r["name"],refs)
+
+    training = load(PREFIX + PERIOD_CN_TRAINING[0], PERIOD_CN_TRAINING[1], read)
+    require(training["pins"]["master"] == MASTER, "training master pin")
+    event = training["event"]
+    no_promotion(event)
+    require(event["resolved_minimum_training_level"] is None and event["round_identity_verified"] is False,
+            "training requirements must remain source-scoped")
+    ts = {r["id"]: r for r in training["sources"]}
+    require(len(ts) == len(training["sources"]), "duplicate training source ID")
+    announcements = [
+        {**a, "source": ts[a["source_id"]]} for a in event["announcements"]
+    ]
+    training_refs = {}
+    for i, r in enumerate(training["rows"]):
+        require(r["panel"] is None and r["acquisition_kind"] == "ANNOUNCED_TRAINING_TASK_REWARD",
+                "training reward context")
+        refs = []
+        for c in r["candidate_comparisons"]:
+            require(c["master_blob"] == MASTER and re.fullmatch("[0-9a-f]{64}", c["row_sha256"]),
+                    "training candidate pin")
+            refs.append({key: c[key] for key in ("template_id", "row_sha256", "master_blob", "role")})
+        for prior in r["prior_references"]:
+            raw = read(prior["path"])
+            require(git_blob(raw) == prior["git_blob"], "training prior receipt pin")
+            array, index = prior["pointer"]
+            previous = json.loads(raw)[array][index]
+            require(previous.get("name", previous.get("printed", {}).get("name")) == r["name"]
+                    or any(c["name"] == r["name"] and c["template_id"] in {ref["template_id"] for ref in refs}
+                           for c in previous.get("candidates", [])),
+                    "training prior receipt identity")
+        add(PERIOD_CN_TRAINING, "rows", i, r, ts[r["source_id"]], "OPERATOR_EVENT_CONTEXT", r["name"], refs)
+        out[-1]["event"] = {**event, "announcements": announcements}
+        training_refs[r["name"]] = refs
+    replay = training["conditional_replay"]
+    no_promotion(replay)
+    require(replay["counts_are_probabilities"] is False and replay["offset_allocation_compositions"] == 178750,
+            "training replay scope")
+    raw = read(PERIOD_CN_TRAINING_IMAGES[0])
+    require(git_blob(raw) == PERIOD_CN_TRAINING_IMAGES[1], "training image receipt blob mismatch")
+    image_receipt = json.loads(raw)
+    require(image_receipt["original_assets_published"] is False, "training image asset boundary")
+    image_rows = image_receipt["rows"]
+    images = {tuple(r["source"]["pointer"]): r for r in image_rows}
+    require(len(images) == len(image_rows) == 6
+            and all(r["source"]["blob"] == PERIOD_CN_TRAINING[1]
+                    and r["result"] == "JPEG_FULL_DECODE_AND_HASH_VERIFIED" for r in image_rows),
+            "training images provenance")
+    aliases = {}
+    for i, alias in enumerate(training["image_aliases"]):
+        image = images["image_aliases", i]
+        panel_image = images["panels", alias["panel_index"]]
+        require(image["url"] == alias["image_url"] and image["name"] == panel_image["name"]
+                and all(image[key] == panel_image[key] for key in ("sha256", "pixel_sha256")),
+                "training article reuse must match exact image bytes and pixels")
+        aliases.setdefault(alias["panel_index"], []).append({**alias, "source": ts[alias["source_id"]]})
+    for i, panel in enumerate(training["panels"]):
+        image = images["panels", i]
+        require(image["url"] == panel["image_url"] and image["name"] == panel["name"], "training panel image pointer")
+        values = [panel["panel"][field] for field in ranges["panel_order"]]
+        require(panel["level"] == 1 and panel["rebirth_count"] is None and panel["exact_image_element_ratio"] is None
+                and all(type(v) is int and v > 0 for v in values) and panel["current_hp"] <= values[0],
+                "training image panel context")
+        refs = training_refs[panel["name"]]
+        comparison = panel["conditional_candidate_result"]
+        require((comparison is not None) == bool(refs), "training image candidate scope")
+        if comparison is not None:
+            bounds = replay["conditional_initial_marginals"]
+            require(comparison["template_id"] == replay["template_id"] == refs[0]["template_id"]
+                    and comparison["panel_inside_all_marginals"] == all(lo <= v <= hi for v, (lo, hi) in zip(values, bounds))
+                    and 0 <= comparison["matching_compositions"] <= replay["offset_allocation_compositions"]
+                    and bool(comparison["matching_compositions"]) == bool(comparison["example_witness"]),
+                    "training image conditional replay")
+        add(PERIOD_CN_TRAINING, "panels", i, panel, ts[panel["source_id"]], "OPERATOR_PROMO_PANEL", panel["name"], refs)
+        out[-1]["image_evidence"] = {
+            **{key: image[key] for key in ("url", "sha256", "pixel_sha256", "width", "height")},
+            "receipt_blob": PERIOD_CN_TRAINING_IMAGES[1],
+            "republished_at": aliases.get(i, []),
+        }
+        if comparison is not None:
+            out[-1]["conditional_replay"] = replay
     return out
 
 
@@ -430,8 +515,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":9,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":9}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==97,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":11}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==103,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -471,6 +556,32 @@ def verify_period_numeric(rows):
     quest=select_period_numeric(evt,name="玛丽娜丝")[0]["record"]
     require(quest["quest"]["final_reward_name"] is None and quest["panel"] is None and quest["partial_image_observation"]["level"] is None,"unresolved quest role preserved")
     require(len([r for r in evt if r["record"]["acquisition_kind"]=="RANKING_REWARD_IN_ADDITION_TO_ALREADY_RECORDED_SHOP_AVAILABILITY"])==4,"new route not new pet")
+    training_rows = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_TRAINING[1]]
+    training = select_period_numeric(training_rows, kind="OPERATOR_EVENT_CONTEXT")
+    require({(r["name"], r["record"]["version_lane"]) for r in training}
+            == {("怀肯沃", "CN85"), ("塔斯夫", "CN25")}, "version-specific training rewards")
+    announcements = training[0]["event"]["announcements"]
+    require([a["minimum_training_level"] for a in announcements] == [120, 140, None]
+            and [a["training_limit_days"] for a in announcements] == [7, None, None]
+            and announcements[2]["participation_before_date"] == "2012-02-09",
+            "dated announcement requirements and February participation deadline")
+    wolf, bird = training
+    require(not wolf["candidate_references"] and not select_period_numeric(training, name="坏肯沃")
+            and wolf["record"]["reported_skill"] == "爆裂攻击", "black-wolf spelling and skill context")
+    require([c["template_id"] for c in bird["candidate_references"]] == [810]
+            and bird["record"]["reported_skill"] is None, "Tasufu candidate and unnamed advertised skill")
+    birds = select_period_numeric(training_rows, name="塔斯夫", kind="OPERATOR_PROMO_PANEL")
+    require([r["record"]["conditional_candidate_result"]["matching_compositions"] for r in birds] == [0, 70]
+            and all(r["record"]["conditional_candidate_result"]["panel_inside_all_marginals"] for r in birds),
+            "Tasufu marginal versus joint comparison")
+    wolves = [r["record"] for r in select_period_numeric(training_rows, name="怀肯沃", kind="OPERATOR_PROMO_PANEL")]
+    require(len(wolves) == 2 and wolves[0]["panel"] == wolves[1]["panel"]
+            and wolves[0]["image_portrait_color"] != wolves[1]["image_portrait_color"],
+            "wolf screenshots share displayed stats but differ visually")
+    images = [r["image_evidence"] for r in select_period_numeric(training_rows, kind="OPERATOR_PROMO_PANEL")]
+    require(len({r["sha256"] for r in images}) == len({r["pixel_sha256"] for r in images}) == 4
+            and sum(len(r["republished_at"]) for r in images) == 2,
+            "four distinct image payloads, two republished links")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

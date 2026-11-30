@@ -1,0 +1,440 @@
+{
+  "schema": "stoneage.pet.cn2011_2012.training_reward_context.r1",
+  "date": "2026-12-01",
+  "pet_base": "694d5677988307763ca220b50356409cd333ca7d",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional_model": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "birth_model": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "panel_model": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "cn_compiled_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+  },
+  "sources": [
+    {
+      "id": "DEC28",
+      "date": "2011-12-28",
+      "url": "https://games.sina.com.cn/o/n/2011-12-28/1414567122.shtml",
+      "lines": [
+        45,
+        58
+      ],
+      "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ",
+      "source_family": "CINS_PERIOD_PROMOTIONAL_RELAY"
+    },
+    {
+      "id": "DEC31",
+      "date": "2011-12-31",
+      "url": "https://games.sina.com.cn/o/n/2011-12-31/1418568954.shtml",
+      "lines": [
+        45,
+        58
+      ],
+      "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ",
+      "source_family": "CINS_PERIOD_PROMOTIONAL_RELAY"
+    },
+    {
+      "id": "FEB01",
+      "date": "2012-02-01",
+      "url": "https://games.sina.com.cn/o/n/2012-02-01/1203577848.shtml",
+      "lines": [
+        251,
+        266
+      ],
+      "access": "DIRECT_WEB_TEXT_AND_LINKED_IMAGE_READ",
+      "source_family": "CINS_PERIOD_PROMOTIONAL_RELAY"
+    }
+  ],
+  "duplicate_relays": [
+    {
+      "source_id": "DEC31",
+      "date": "2011-12-31",
+      "url": "https://news.17173.com/content/2011-12-31/20111231145625469.shtml",
+      "lines": [
+        23,
+        30
+      ],
+      "reason": "The same level requirement and version-specific reward wording were read directly. This is a repost witness to the 140 statement."
+    }
+  ],
+  "event": {
+    "name": "练宠达人",
+    "announcements": [
+      {
+        "source_id": "DEC28",
+        "reported_event_title": "练宠达人",
+        "minimum_training_level": 120,
+        "required_attribute_thresholds": null,
+        "specified_attributes_required": true,
+        "temporary_bound_pets": 3,
+        "training_limit_days": 7,
+        "additional_to_normal_starter": "凯比",
+        "place_as_printed": "玛丽娜斯的村长家",
+        "npc": "马戏团团长",
+        "participation_before_date": null
+      },
+      {
+        "source_id": "DEC31",
+        "reported_event_title": "练宠达人",
+        "minimum_training_level": 140,
+        "required_attribute_thresholds": null,
+        "specified_attributes_required": true,
+        "temporary_bound_pets": null,
+        "training_limit_days": null,
+        "additional_to_normal_starter": "凯比",
+        "place_as_printed": "玛丽娜丝长老家",
+        "npc": "马戏团团长",
+        "participation_before_date": null
+      },
+      {
+        "source_id": "FEB01",
+        "reported_event_title": "悠闲练宠",
+        "minimum_training_level": null,
+        "required_attribute_thresholds": null,
+        "specified_attributes_required": null,
+        "temporary_bound_pets": null,
+        "training_limit_days": null,
+        "additional_to_normal_starter": null,
+        "place_as_printed": "玛丽娜丝渔村",
+        "npc": "马戏团团长",
+        "participation_before_date": "2012-02-09",
+        "random_exchange_materials": [
+          "麒麟的牙骨",
+          "貔貅的牙骨"
+        ]
+      }
+    ],
+    "level_requirement_resolution": "120_AND_140_REPORTED_EXACT_DEPLOYED_RULE_UNKNOWN",
+    "resolved_minimum_training_level": null,
+    "round_identity_verified": false,
+    "official_event_script_verified": false,
+    "interpretation": "The three accounts agree on the version-specific rewards and NPC. The 120/140 requirements may reflect different rounds or a reporting discrepancy. The February deadline applies to participation in its reported event, and the random materials are intermediates for exchange."
+  },
+  "rows": [
+    {
+      "name": "怀肯沃",
+      "version_lane": "CN85",
+      "source_id": "DEC28",
+      "acquisition_kind": "ANNOUNCED_TRAINING_TASK_REWARD",
+      "panel": null,
+      "reported_skill": "爆裂攻击",
+      "skill_source_id": "FEB01",
+      "source_spelling_variant": "坏肯沃",
+      "spelling_variant_resolution": "FEB01 uses 怀肯沃 in the reward sentence and 坏肯沃 in the black-wolf skill description. The variant remains source-local.",
+      "prior_references": [
+        {
+          "path": "evidence/asset-comparison/CN85-2011-residual-name-bridge.json",
+          "git_blob": "d3bd7f324a3d80b774b04d8fe930d2b63d19da20",
+          "pointer": [
+            "rows",
+            6
+          ]
+        },
+        {
+          "path": "evidence/source-screen/CN2012-family-attribute-acquisition.json",
+          "git_blob": "5ce97d711f306a5768b836cf2c5532c92a7085ed",
+          "pointer": [
+            "rows",
+            3
+          ]
+        }
+      ],
+      "candidate_comparisons": [],
+      "qualification": "VERSION_SPECIFIC_PROMOTIONAL_REWARD_AND_UNRESOLVED_REQUIREMENTS",
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "塔斯夫",
+      "version_lane": "CN25",
+      "source_id": "DEC28",
+      "acquisition_kind": "ANNOUNCED_TRAINING_TASK_REWARD",
+      "panel": null,
+      "reported_skill": null,
+      "skill_source_id": null,
+      "skill_presence_source_id": "FEB01",
+      "reported_elements": [
+        "fire",
+        "wind"
+      ],
+      "exact_element_ratio_verified": false,
+      "prior_references": [
+        {
+          "path": "evidence/source-screen/legacy-flying-firebird-tyrannosaur-joint-birth.json",
+          "git_blob": "bb8914a97a74b1a6114f3321f7ed573bc19ce996",
+          "pointer": [
+            "rows",
+            15
+          ]
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 810,
+          "row_sha256": "0f8bddc4a72a1ef1db203309d23d08f14788f585255cd30695b7762ccbad7c3f",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "role": "EXACT_NAME_REFERENCE_NOT_SAME_DEPLOYMENT",
+          "official_same_deployment_verified": false
+        }
+      ],
+      "qualification": "VERSION_SPECIFIC_PROMOTIONAL_REWARD_AND_UNRESOLVED_REQUIREMENTS",
+      "official_identity_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "compiled_reference": {
+        "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "program_positions": [
+          {
+            "program": "sa_85_free.exe",
+            "pointer": [
+              "analysis",
+              "programs",
+              0,
+              "entries",
+              266
+            ]
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "pointer": [
+              "analysis",
+              "programs",
+              1,
+              "entries",
+              266
+            ]
+          }
+        ],
+        "resource_pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          209
+        ],
+        "ordinal": 266,
+        "slot": 191,
+        "face": 28298,
+        "source_record_sha256": "ac3b4ea18126d62ff416d697d353e5c6da42c430a5d8a80c68f7d18273b893af",
+        "native_selector_verified": false,
+        "official_same_deployment_verified": false
+      }
+    }
+  ],
+  "original_assets_published": false,
+  "next": "Reopen the level and attribute requirements with a dated same-deployment quest script, operator rules page or original recorded completion. Treat the established reward names as dated announcements and retain the specific live grant and numerical gaps. Reopen the incompatible Tasufu display with a dated original CN25 template and documented modifier or birth state.",
+  "conditional_replay": {
+    "template_id": 810,
+    "model_scope": "CLAIMED_TW75_TEMPLATE_WITH_LATER_PC_DEFAULT_MODEL",
+    "offset_span_per_component": [
+      -2,
+      2
+    ],
+    "allocation_total": 10,
+    "offset_allocation_compositions": 178750,
+    "distinct_panels": 260,
+    "conditional_initial_marginals": [
+      [
+        30,
+        41
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "counts_are_probabilities": false,
+    "official_same_deployment_verified": false
+  },
+  "panels": [
+    {
+      "source_id": "DEC28",
+      "name": "塔斯夫",
+      "line": 48,
+      "image_url": "https://i0.sinaimg.cn/gm/2011/1228/U4512P115DT20111228141331.jpg",
+      "version_lane": "CN25",
+      "lane_basis": "ARTICLE_REWARD_VERSION_SCREENSHOT_BUILD_UNVERIFIED",
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 32,
+        "attack": 7,
+        "defense": 4,
+        "agility": 9
+      },
+      "current_hp": 32,
+      "visible_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_image_element_ratio": null,
+      "image_portrait_color": "YELLOW_ORANGE",
+      "conditional_candidate_result": {
+        "template_id": 810,
+        "panel_inside_all_marginals": true,
+        "matching_compositions": 0,
+        "example_witness": null,
+        "nearest_panels_by_unit_absolute_distance": [
+          [
+            32,
+            6,
+            4,
+            9
+          ],
+          [
+            32,
+            7,
+            4,
+            8
+          ]
+        ],
+        "first_panel_exclusion": "ATTACK_7_DEFENSE_4_AGILITY_9_NEVER_CO_OCCUR"
+      },
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "source_id": "DEC28",
+      "name": "怀肯沃",
+      "line": 54,
+      "image_url": "https://i0.sinaimg.cn/gm/2011/1228/U4512P115DT20111228141348.jpg",
+      "version_lane": "CN85",
+      "lane_basis": "ARTICLE_REWARD_VERSION_SCREENSHOT_BUILD_UNVERIFIED",
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 61,
+        "attack": 17,
+        "defense": 8,
+        "agility": 9
+      },
+      "current_hp": 61,
+      "visible_element_bars": [
+        "fire"
+      ],
+      "exact_image_element_ratio": null,
+      "image_portrait_color": "REDDISH_BROWN",
+      "conditional_candidate_result": null,
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "source_id": "DEC31",
+      "name": "塔斯夫",
+      "line": 48,
+      "image_url": "https://i2.sinaimg.cn/gm/2011/1231/U7232P115DT20111231141726.jpg",
+      "version_lane": "CN25",
+      "lane_basis": "ARTICLE_REWARD_VERSION_SCREENSHOT_BUILD_UNVERIFIED",
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 38,
+        "attack": 6,
+        "defense": 4,
+        "agility": 8
+      },
+      "current_hp": 38,
+      "visible_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_image_element_ratio": null,
+      "image_portrait_color": "YELLOW_ORANGE",
+      "conditional_candidate_result": {
+        "template_id": 810,
+        "panel_inside_all_marginals": true,
+        "matching_compositions": 70,
+        "example_witness": {
+          "offsets": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "allocation_counts": [
+            7,
+            0,
+            0,
+            3
+          ],
+          "internal_stats": [
+            551,
+            494,
+            285,
+            817
+          ]
+        },
+        "nearest_panels_by_unit_absolute_distance": [],
+        "first_panel_exclusion": null
+      },
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "source_id": "DEC31",
+      "name": "怀肯沃",
+      "line": 54,
+      "image_url": "https://i2.sinaimg.cn/gm/2011/1231/U7232P115DT20111231141708.jpg",
+      "version_lane": "CN85",
+      "lane_basis": "ARTICLE_REWARD_VERSION_SCREENSHOT_BUILD_UNVERIFIED",
+      "level": 1,
+      "rebirth_count": null,
+      "panel": {
+        "hp": 61,
+        "attack": 17,
+        "defense": 8,
+        "agility": 9
+      },
+      "current_hp": 61,
+      "visible_element_bars": [
+        "fire"
+      ],
+      "exact_image_element_ratio": null,
+      "image_portrait_color": "BLUE_GRAY",
+      "conditional_candidate_result": null,
+      "qualification": "DATED_OPERATOR_PROMOTIONAL_SCREENSHOT_NOT_CERTIFIED_BIRTH_OR_GRANT",
+      "official_identity_verified": false,
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_release_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "image_aliases": [
+    {
+      "source_id": "FEB01",
+      "panel_index": 2,
+      "line": 260,
+      "image_url": "https://i3.sinaimg.cn/gm/2012/0201/U7233P115DT20120201120224.jpg"
+    },
+    {
+      "source_id": "FEB01",
+      "panel_index": 3,
+      "line": 255,
+      "image_url": "https://i2.sinaimg.cn/gm/2012/0201/U7233P115DT20120201120205.jpg"
+    }
+  ],
+  "panel_interpretation": "Four distinct screenshots and three distinct name/stat tuples. The two wolf screenshots have the same displayed stats and different palette/scene pixels, so the number of original game specimens is unknown. The February links are byte-identical republications of both December 31 images. Two bird panels fall inside all separate stat ranges, but only one is reachable by the full conditional model."
+}
