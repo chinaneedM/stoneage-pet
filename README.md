@@ -1,5 +1,9 @@
 # StoneAge PET module
 
+## Compact continuation
+
+Start with the [governance continuation protocol](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md). Read the live PET HEAD/tree and its recent substantive commits to select the active evidence receipt and next unresolved item. The governance lock and PET receipts serve different roles. Verify the scope and status of the actual receipt, and keep original-source, asset-custody and runtime gaps explicit.
+
 Public module for classic PC StoneAge historical restoration. Governance and accepted write authority are determined by the immutable [governance dependency lock](https://github.com/chinaneedM/stoneage-rebuild/blob/main/research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json). Operational PET-only writer activated by governance PR #784; platform-required branch protection and independent private asset custody remain unverified.
 
 - Historic metadata, R24 plan, R25 reconstructible index chain, read/query and maintenance replay are verified at pinned inputs; see imports and candidates. No official closure or original runtime acceptance is implied.
