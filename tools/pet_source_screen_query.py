@@ -1399,59 +1399,62 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    sources = {x["id"]:x for x in beast["sources"]}
-    totals47 = Counter()
-    for i,r in enumerate(beast["rows"]):
-        src = sources[r["source_id"]]
-        require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
-                and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 6
-                and len(r["reported_initial_skills"]) == 3 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
-        require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat47 candidate count")
-        c = r["candidate_comparisons"][0]
-        require(c["template_id"] == [986,985][i] and c["master_name"] == r["name"] and c["master_blob"] == MASTER
-                and c["conditional_blob"] == beast["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                and c["element_agreement"] and not c["capacity_agreement"] and c["master_capacity"] == 7
-                and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
-        tally = Counter()
-        for offsets in product(range(-2,3),repeat=4):
-            for a in range(11):
-                for b in range(11-a):
-                    for d in range(11-a-b):
-                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
-                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
-                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
-                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
-        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
-                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
-        for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
-            require(len(r[k]) == n and all(v["blob"] == beast["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
-        seen47 = {}
-        counts = Counter({k:0 for k in r["summary"]})
-        for j,w in enumerate(r["samples"]):
-            require(w["line"] == 70+j, "cat47 line")
-            key = numeric_key55(w)
-            require(w["exact_duplicate_of_line"] == seen47.get(key), "cat47 duplicate")
-            seen47.setdefault(key,w["line"])
-            eligible = w["rebirth"] == 0 and w["level"] == 1
-            zero = not any(w["reported_growth"])
-            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
-            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
-            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
-            match = tally[tuple(w["panel"])] if eligible else None
-            require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "cat47 numeric replay")
-            counts["reported_rows"] += 1
-            counts["zero_rebirth_level1_rows"] += eligible
-            counts["non_level1_rows"] += w["level"] != 1
-            counts["zero_growth_rows"] += zero
-            counts["birth_conflict_rows"] += bool(birth and any(birth))
-            counts["growth_conflict_rows"] += bool(growth and any(growth))
-            counts["printed_total_differences"] += delta != 0
-            counts["joint_matches"] += match is not None and match>0
-            counts["joint_exclusions"] += match == 0
-        counts["distinct_tuples"] = len(seen47)
-        require(dict(counts) == r["summary"] and src["sample_lines"] == [70,69+len(r["samples"])], "cat47 totals")
-        totals47.update(counts)
-        add(beast_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids):
+        sources = {x["id"]:x for x in batch["sources"]}
+        totals47 = Counter()
+        for i,r in enumerate(batch["rows"]):
+            src = sources[r["source_id"]]
+            require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
+                    and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 6
+                    and len(r["reported_initial_skills"]) == 3 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
+            require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat47 candidate count")
+            c = r["candidate_comparisons"][0]
+            require(c["template_id"] == template_ids[i] and c["master_name"] == r["name"] and c["master_blob"] == MASTER
+                    and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
+                    and c["element_agreement"] and not c["capacity_agreement"] and c["master_capacity"] == 7
+                    and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
+            tally = Counter()
+            for offsets in product(range(-2,3),repeat=4):
+                for a in range(11):
+                    for b in range(11-a):
+                        for d in range(11-a-b):
+                            v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                            hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                            tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                                   int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+            require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                    and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
+            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
+                require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
+            seen47 = {}
+            counts = Counter({k:0 for k in r["summary"]})
+            for j,w in enumerate(r["samples"]):
+                require(w["line"] == 70+j, "cat47 line")
+                key = numeric_key55(w)
+                require(w["exact_duplicate_of_line"] == seen47.get(key), "cat47 duplicate")
+                seen47.setdefault(key,w["line"])
+                eligible = w["rebirth"] == 0 and w["level"] == 1
+                zero = not any(w["reported_growth"])
+                birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+                growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+                delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+                match = tally[tuple(w["panel"])] if eligible else None
+                require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "cat47 numeric replay")
+                counts["reported_rows"] += 1
+                counts["zero_rebirth_level1_rows"] += eligible
+                counts["non_level1_rows"] += w["level"] != 1
+                counts["zero_growth_rows"] += zero
+                counts["birth_conflict_rows"] += bool(birth and any(birth))
+                counts["growth_conflict_rows"] += bool(growth and any(growth))
+                counts["printed_total_differences"] += delta != 0
+                counts["joint_matches"] += match is not None and match>0
+                counts["joint_exclusions"] += match == 0
+            counts["distinct_tuples"] = len(seen47)
+            require(dict(counts) == r["summary"] and src["sample_lines"] == [70,69+len(r["samples"])], "cat47 totals")
+            totals47.update(counts)
+            add(batch_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+        return totals47
+    totals47 = verify_elemental_beast_pair(beast, beast_pin, [986,985])
     prior47 = [(v,load(v["path"],v["blob"],read)) for v in beast["prior_comparison_scope"]]
     cross47 = [{"name":r["name"],"line":w["line"],"prior_path":v["path"],"prior_blob":v["blob"],"prior_name":rr["name"],"prior_line":ww["line"]}
                for r in beast["rows"] for w in r["samples"] for v,old in prior47 for rr in old["rows"] for ww in rr["samples"]
@@ -1534,6 +1537,33 @@ def period_numeric_rows(read=read_local):
             obj = obj[k]
         require(obj["template_id"]==335 and obj["retain_strict_gap"] and not obj["official_acquisition_verified"], "neutral retain R25 gap")
     add(neutral_pin,"rows",0,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in cs])
+    water_wind_pin = ("TW-catalogue-47-water-wind.json", "0e06195caf7467e69234597542495cafb3d45ec9")
+    water_wind = load(PREFIX + water_wind_pin[0], water_wind_pin[1], read)
+    no_promotion(water_wind)
+    require(water_wind["pins"] == beast["pins"]
+            and water_wind["prior"] == [{"path":PREFIX+beast_pin[0],"blob":beast_pin[1]},
+                                       {"path":PREFIX+neutral_pin[0],"blob":neutral_pin[1]}]
+            and water_wind["family_index"]["indexed_pages"] == water_wind["family_index"]["covered_pages"] == 5
+            and water_wind["family_index"]["page_coverage_complete"]
+            and not water_wind["family_index"]["remaining_web_ids"]
+            and [r["web_id"] for r in water_wind["rows"]] == [250,251], "cat47 complete page scope")
+    totals_water_wind = verify_elemental_beast_pair(water_wind, water_wind_pin, [1047,1048])
+    require(all(water_wind["summary"][k] == v for k,v in totals_water_wind.items())
+            and totals_water_wind["reported_rows"] == 122
+            and totals_water_wind["joint_matches"] == 49 and totals_water_wind["joint_exclusions"] == 19
+            and water_wind["summary"]["capacity_conflicts"] == water_wind["summary"]["skill_count_conflicts"] == 2
+            and water_wind["summary"]["cn_compiled_positions"] == 4 and water_wind["summary"]["tw_compiled_positions"] == 8
+            and water_wind["summary"]["official_closures"] == 0, "water wind totals")
+    all_beasts = beast["rows"] + neutral["rows"] + water_wind["rows"]
+    require({r["web_id"] for r in all_beasts} == {245,246,250,251,306}, "cat47 disjoint full pages")
+    cross_all_beasts = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(all_beasts) for b in all_beasts[i+1:]
+                        for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    require(water_wind["category_summary"] == {"reported_rows":sum(r["summary"]["reported_rows"] for r in all_beasts),
+            "within_label_distinct_tuples":sum(r["summary"]["distinct_tuples"] for r in all_beasts),
+            "across_label_distinct_tuples":len({numeric_key55(w) for r in all_beasts for w in r["samples"]}),
+            "cross_label_equal_position_pairs":len(cross_all_beasts)}
+            and cross_all_beasts == water_wind["cross_label_equal_positions"]
+            and water_wind["category_summary"]["reported_rows"] == 247, "cat47 full category aggregate")
     return out
 
 
@@ -1545,7 +1575,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":61}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":63}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1724,6 +1754,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="司卡奇",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat51 query")
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
+    require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
