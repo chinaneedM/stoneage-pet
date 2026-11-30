@@ -330,6 +330,9 @@ PERIOD_TW_CAT54 = ("TW-catalogue-54-summary-conflicts.json", "b01b8981ccaa46b682
 PERIOD_TW_KANE = ("TW-catalogue-54-kane-full-sample-delta.json", "eabdd8866caa6929985ccc8b40d275906f84d2a5")
 
 
+PERIOD_TW_PHOENIX = ("TW-catalogue-54-phoenix-full-sample-delta.json", "1b93968092ef541e9cdcfbedae68e581ba7c8b56")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -902,6 +905,7 @@ def period_numeric_rows(read=read_local):
             "category 54 bounded coverage")
     sources = {x["id"]:x for x in cat54["sources"]}
     require([r["web_id"] for r in cat54["rows"]] == [126,230,358,517], "category 54 pages")
+    cat54_tallies = {}
     for i,r in enumerate(cat54["rows"]):
         src = sources[r["source_id"]]
         require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None
@@ -929,6 +933,7 @@ def period_numeric_rows(read=read_local):
                     and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"],
                     "category 54 conditional model replay")
             refs.append({k:c[k] for k in ("template_id","row_sha256","master_blob","role")})
+        cat54_tallies[i] = tally
         seen_samples = {}
         counts = Counter()
         for w in r["samples"]:
@@ -957,70 +962,74 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_TW_CAT54,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
     require(cat54["summary"] == {k:sum(r["summary"][k] for r in cat54["rows"]) for k in cat54["summary"]},
             "category 54 summary")
-    kane = load(PREFIX + PERIOD_TW_KANE[0], PERIOD_TW_KANE[1], read)
-    no_promotion(kane)
-    prior = cat54["rows"][1]
-    require(kane["name"] == prior["name"] == "凱恩"
-            and kane["prior"] == {"path":PREFIX+PERIOD_TW_CAT54[0],"blob":PERIOD_TW_CAT54[1],"row_pointer":["rows",1]}
-            and kane["source"]["page_sample_coverage_complete"] is True
-            and kane["source"]["sample_lines"] == [69,173], "Kane prior/source scope")
-    c = prior["candidate_comparisons"][0]
-    tally = Counter()
-    for offsets in product(range(-2,3),repeat=4):
-        for a in range(11):
-            for b in range(11-a):
-                for d in range(11-a-b):
-                    v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
-                    hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
-                    tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
-                           int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
-    require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "Kane conditional replay")
-    require([p["line"] for p in kane["sequence"]] == list(range(69,174)), "Kane complete source positions")
-    prior_used, new_used, kane_seen_samples = set(), set(), {}
-    counts = {"positions":0,"unique_tuples":0,"prior_positions":0,"new_positions":0,
-              "rebirth_counts":[0,0,0],"zero_growth_rows":0,"birth_conflicts":0,"growth_conflicts":0,
-              "joint_matches":0,"joint_exclusions":0,"total_arithmetic_differences":0}
-    for p in kane["sequence"]:
-        require(("prior_sample_index" in p) != ("delta_index" in p), "Kane source pointer exclusivity")
-        if "prior_sample_index" in p:
-            idx = p["prior_sample_index"]
-            require(idx not in prior_used and 0<=idx<len(prior["samples"]), "Kane prior position reuse")
-            prior_used.add(idx)
-            w = prior["samples"][idx]
-            counts["prior_positions"] += 1
-        else:
-            idx = p["delta_index"]
-            require(idx not in new_used and 0<=idx<len(kane["new_samples"]), "Kane delta position reuse")
-            new_used.add(idx)
-            w = kane["new_samples"][idx]
-            counts["new_positions"] += 1
-        require(w["line"] == p["line"] and w["level"] == 1
-                and w["rebirth"] == (0 if w["line"]<113 else 1 if w["line"]<133 else 2),
-                "Kane source line and stage")
-        key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
-        require(w["exact_duplicate_of_line"] == kane_seen_samples.get(key), "Kane full-page duplicate marker")
-        kane_seen_samples.setdefault(key,w["line"])
-        eligible = w["rebirth"] == 0
-        zero = not any(w["reported_growth"])
-        birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],prior["reported_birth_bounds"])] if eligible else None
-        growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],prior["reported_growth_bounds"])] if eligible and not zero else None
-        match = tally[tuple(w["panel"])] if eligible else None
-        ar = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
-        require((zero,birth,growth,match,ar) == (w["zero_growth_unqualified"],w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"],w["total_delta_hundredths"]),
-                "Kane range/growth/joint replay")
-        counts["positions"] += 1
-        counts["rebirth_counts"][w["rebirth"]] += 1
-        counts["zero_growth_rows"] += zero
-        counts["birth_conflicts"] += bool(birth and any(birth))
-        counts["growth_conflicts"] += bool(growth and any(growth))
-        counts["joint_matches"] += match is not None and match>0
-        counts["joint_exclusions"] += match == 0
-        counts["total_arithmetic_differences"] += ar != 0
-    counts["unique_tuples"] = len(kane_seen_samples)
-    require(prior_used == set(range(len(prior["samples"]))) and new_used == set(range(len(kane["new_samples"])))
-            and counts == kane["summary"], "Kane exact source partition and counts")
-    refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}]
-    add(PERIOD_TW_KANE,"new_samples",0,kane,kane["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",kane["name"],refs)
+    def verify_cat54_page(pin,row_index,last_line,stage_starts):
+        page = load(PREFIX + pin[0], pin[1], read)
+        no_promotion(page)
+        prior = cat54["rows"][row_index]
+        require(page["name"] == prior["name"]
+                and page["prior"] == {"path":PREFIX+PERIOD_TW_CAT54[0],"blob":PERIOD_TW_CAT54[1],"row_pointer":["rows",row_index]}
+                and page["source"]["page_sample_coverage_complete"] is True
+                and page["source"]["sample_lines"] == [69,last_line], "category 54 full page prior/source scope")
+        c = prior["candidate_comparisons"][0]
+        tally = cat54_tallies[row_index]
+        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "category 54 full page conditional replay")
+        require([p["line"] for p in page["sequence"]] == list(range(69,last_line+1)), "category 54 full page complete source positions")
+        prior_used, new_used, page_seen_samples = set(), set(), {}
+        counts = {"positions":0,"unique_tuples":0,"prior_positions":0,"new_positions":0,
+                  "rebirth_counts":[0]*(len(stage_starts)+1),"zero_growth_rows":0,"birth_conflicts":0,"growth_conflicts":0,
+                  "joint_matches":0,"joint_exclusions":0,"total_arithmetic_differences":0}
+        for p in page["sequence"]:
+            require(("prior_sample_index" in p) != ("delta_index" in p), "category 54 full page source pointer exclusivity")
+            if "prior_sample_index" in p:
+                idx = p["prior_sample_index"]
+                require(idx not in prior_used and 0<=idx<len(prior["samples"]), "category 54 full page prior position reuse")
+                prior_used.add(idx)
+                w = prior["samples"][idx]
+                counts["prior_positions"] += 1
+            else:
+                idx = p["delta_index"]
+                require(idx not in new_used and 0<=idx<len(page["new_samples"]), "category 54 full page delta position reuse")
+                new_used.add(idx)
+                w = page["new_samples"][idx]
+                counts["new_positions"] += 1
+            require(w["line"] == p["line"] and w["level"] == 1
+                    and w["rebirth"] == sum(w["line"]>=x for x in stage_starts),
+                    "category 54 full page source line and stage")
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == page_seen_samples.get(key), "category 54 full page full-page duplicate marker")
+            page_seen_samples.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],prior["reported_birth_bounds"])] if eligible else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],prior["reported_growth_bounds"])] if eligible and not zero else None
+            match = tally[tuple(w["panel"])] if eligible else None
+            ar = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            require((zero,birth,growth,match,ar) == (w["zero_growth_unqualified"],w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"],w["total_delta_hundredths"]),
+                    "category 54 full page range/growth/joint replay")
+            counts["positions"] += 1
+            counts["rebirth_counts"][w["rebirth"]] += 1
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflicts"] += bool(birth and any(birth))
+            counts["growth_conflicts"] += bool(growth and any(growth))
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+            counts["total_arithmetic_differences"] += ar != 0
+        counts["unique_tuples"] = len(page_seen_samples)
+        require(prior_used == set(range(len(prior["samples"]))) and new_used == set(range(len(page["new_samples"])))
+                and counts == page["summary"], "category 54 full page exact source partition and counts")
+        refs = [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}]
+        add(pin,"new_samples",0,page,page["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",page["name"],refs)
+        return page
+    verify_cat54_page(PERIOD_TW_KANE,1,173,(113,133))
+    phoenix = verify_cat54_page(PERIOD_TW_PHOENIX,2,159,(124,140,159))
+    def sample_tuple(w):
+        return (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+    cross = phoenix["cross_label_warning"]
+    require(cross["other_prior_row_pointer"] == ["rows",0]
+            and cross["same_numeric_tuple_lines"] == [{"phoenix":[123],"other":[152]}]
+            and sample_tuple(next(w for w in phoenix["new_samples"] if w["line"]==123))
+                == sample_tuple(next(w for w in cat54["rows"][0]["samples"] if w["line"]==152)),
+            "Phoenix cross-label tuple reuse")
     return out
 
 
@@ -1032,7 +1041,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":19}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":20}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1182,6 +1191,12 @@ def verify_period_numeric(rows):
             "Kane full-page totals")
     require(len(select_period_numeric(rows,name="凱恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2,
             "Kane historical summary and distinct delta query")
+    phoenix = [r["record"] for r in rows if r["source"]["git_blob"] == PERIOD_TW_PHOENIX[1]]
+    require(len(phoenix)==1 and phoenix[0]["summary"] == {"positions":91,"unique_tuples":84,"prior_positions":7,"new_positions":84,
+            "rebirth_counts":[55,16,19,1],"zero_growth_rows":1,"birth_conflicts":0,"growth_conflicts":7,
+            "joint_matches":1,"joint_exclusions":54,"total_arithmetic_differences":33}, "Phoenix full-page totals")
+    require(len(select_period_numeric(rows,name="菲奇亞",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"))==2,
+            "Phoenix historical summary and distinct delta query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
