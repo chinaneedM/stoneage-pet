@@ -724,13 +724,13 @@ def period_numeric_rows(read=read_local):
             for key in ("name","reported_element_points","reported_capacity","reported_initial_skills",
                         "reported_birth_bounds","reported_growth_bounds","reported_acquisition_contexts"):
                 require(previous[key]==r[key],"prior summary reuse")
-        seen={}
+        sample_seen={}
         birth_conflicts=growth_conflicts=zero=0
         for j,w in enumerate(r["samples"]):
             require(w["line"]==71+j and w["level"]==1,"catalogue sample position")
             key=(w["rebirth"],*w["initial"],*w["reported_growth"],w["reported_total"])
-            require(w["exact_duplicate_of_line"]==seen.get(key),"catalogue duplicate marker")
-            seen.setdefault(key,w["line"])
+            require(w["exact_duplicate_of_line"]==sample_seen.get(key),"catalogue duplicate marker")
+            sample_seen.setdefault(key,w["line"])
             delta=sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
             require(delta==w["reported_growth_total_delta_hundredths"],"catalogue printed total check")
             if w["rebirth"]==0:
@@ -742,7 +742,7 @@ def period_numeric_rows(read=read_local):
                 growth_conflicts+=any(growth)
             else:
                 require(w["zero_rebirth_birth_outside_fields"] is None and w["zero_rebirth_growth_outside_rounded_fields"] is None,"no rebirth comparison")
-        require(r["summary"]=={"reported_rows":len(r["samples"]),"distinct_tuples":len(seen),
+        require(r["summary"]=={"reported_rows":len(r["samples"]),"distinct_tuples":len(sample_seen),
                 "zero_rebirth_rows":zero,"birth_conflict_rows":birth_conflicts,"growth_conflict_rows":growth_conflicts},
                 "catalogue sample counts")
         add(PERIOD_TW_HALLOWEEN,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[])
