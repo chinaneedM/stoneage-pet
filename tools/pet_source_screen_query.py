@@ -1241,6 +1241,85 @@ def period_numeric_rows(read=read_local):
             and insect["summary"]["skill_count_conflicts"] == sum(r["candidate_comparisons"][0]["master_positive_skill_slots"] != 3 for r in insect["rows"])
             and cross58 == insect["cross_label"] and len(cross58) == insect["summary"]["cross_label_equal_positions"]
             and insect["summary"]["official_closures"] == 0, "cat58 aggregate")
+    monaca_pin = ("TW-catalogue-55-monaca-family.json", "6b3e8d238b91bd2b638efa7a82a264de219ca763")
+    monaca = load(PREFIX + monaca_pin[0], monaca_pin[1], read)
+    no_promotion(monaca)
+    require(monaca["pins"]["master"] == MASTER and monaca["family_index"]["indexed_pages"] == monaca["family_index"]["covered_pages"] == 12
+            and monaca["family_index"]["page_coverage_complete"], "cat55 scope")
+    require([r["web_id"] for r in monaca["rows"]] == [337,338,343,344,383,384,511,512,567,568,569,570], "cat55 exact pages")
+    sources = {x["id"]:x for x in monaca["sources"]}
+    totals = Counter()
+    for i,r in enumerate(monaca["rows"]):
+        src = sources[r["source_id"]]
+        require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
+                and sum(r["reported_element_points"]) == 10 and r["reported_initial_skills"] == ["攻擊","防禦"], "cat55 source")
+        cs = r["candidate_comparisons"]
+        require([c["template_id"] for c in cs] == [[1066],[1065],[1067],[1068],[121,995],[122],[],[],[],[],[],[]][i]
+                and r["master_exact_label_matches"] == len(cs), "cat55 ambiguous/missing candidates")
+        tallies = []
+        for c in cs:
+            require(c["master_blob"] == MASTER and c["conditional_blob"] == monaca["pins"]["conditional"]
+                    and c["counts_are_probabilities"] is False and c["master_positive_skill_slots"] == 2
+                    and c["element_agreement"] == (c["template_id"] != 995)
+                    and c["capacity_agreement"] == (None if r["reported_capacity"] is None else r["reported_capacity"] == c["master_capacity"]), "cat55 candidate qualification")
+            tally = Counter()
+            for offsets in product(range(-2,3),repeat=4):
+                for a in range(11):
+                    for b in range(11-a):
+                        for d in range(11-a-b):
+                            v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                            hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                            tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                                   int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+            require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                    and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat55 conditional replay")
+            tallies.append(tally)
+        for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",[4,4,4,4,5,4,1,1,0,0,0,0][i],"tw_album")):
+            require(len(r[k]) == n and all(v["blob"] == monaca["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat55 carrier")
+        bb,gb = r["reported_birth_bounds"],r["reported_growth_bounds"]
+        require((bb is None) == (gb is None) == (2<=i<=5), "cat55 blank ranges")
+        require((not r["samples"]) == (src["sample_lines"] is None) == (1<=i<=5), "cat55 empty samples")
+        if i>=6:
+            require(r["reported_acquisition_context"]["coordinates"] == ([311,416] if i<8 else [415,249]), "cat55 encounter coordinates")
+        seen_samples = {}
+        counts = Counter({k:0 for k in r["summary"]})
+        for j,w in enumerate(r["samples"]):
+            require(w["line"] == 77+j, "cat55 line")
+            key = (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "cat55 duplicate")
+            seen_samples.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],bb)] if eligible and bb is not None else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],gb)] if eligible and not zero and gb is not None else None
+            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            match = [t[tuple(w["panel"])] for t in tallies] if eligible and tallies else None
+            require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches_by_candidate"]), "cat55 sample replay")
+            counts["reported_rows"] += 1
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["printed_total_differences"] += delta != 0
+            counts["joint_matches"] += match is not None and any(match)
+            counts["joint_exclusions"] += match is not None and not any(match)
+        counts["distinct_tuples"] = len(seen_samples)
+        require(dict(counts) == r["summary"] and (src["sample_lines"] is None or src["sample_lines"] == [77,76+len(r["samples"])]), "cat55 totals")
+        totals.update(counts)
+        add(monaca_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in cs])
+    def numeric_key55(w):
+        return (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+    prior55 = [(v,load(v["path"],v["blob"],read)) for v in monaca["prior_comparison_scope"]]
+    cross55 = [{"name":r["name"],"line":w["line"],"prior_path":v["path"],"prior_blob":v["blob"],"prior_name":rr["name"],"prior_line":ww["line"]}
+               for r in monaca["rows"] for w in r["samples"] for v,old in prior55 for rr in old["rows"] for ww in rr["samples"]
+               if r["name"] != rr["name"] and numeric_key55(w) == numeric_key55(ww)]
+    require(all(monaca["summary"][k] == v for k,v in totals.items())
+            and monaca["summary"]["no_samples"] == 5 and monaca["summary"]["blank_ranges"] == 4
+            and monaca["summary"]["matched_names"] == 6 and monaca["summary"]["master_candidates"] == 7
+            and monaca["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in monaca["rows"])
+            and monaca["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in monaca["rows"])
+            and cross55 == monaca["cross_prior_equal_positions"] and len(cross55) == monaca["summary"]["cross_prior_equal_positions"]
+            and monaca["summary"]["official_closures"] == 0, "cat55 aggregate")
     return out
 
 
@@ -1252,7 +1331,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":40}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":52}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1427,6 +1506,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="塔拉古德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 native query")
     require(len(select_period_numeric(rows,name="索維爾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat57 remaining query")
     require(len(select_period_numeric(rows,name="布林特",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat58 query")
+    require(len(select_period_numeric(rows,name="艾柏瑞",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat55 query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
