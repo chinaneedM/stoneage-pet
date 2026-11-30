@@ -306,6 +306,9 @@ def replay_goat_birth(candidate, initial):
             "goat independent joint birth replay")
 
 
+PERIOD_TW_LATE = ("TW2015-robot-dragon-chicken-trajectories.json", "c43714753c9c7b41d4a2b6a6d841df05905c73cd")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -588,6 +591,53 @@ def period_numeric_rows(read=read_local):
             require(r["prediction"]["status"] == "SOURCE_PREDICTION_NOT_OBSERVED",
                     "goat prediction boundary")
         add(PERIOD_TW_GOAT,"rows",i,r,goat["sources"][0],"REPORTED_REBIRTH_TRAJECTORY",r["name"],refs)
+    late = load(PREFIX + PERIOD_TW_LATE[0], PERIOD_TW_LATE[1], read)
+    no_promotion(late)
+    model = late["conditional_model"]
+    require(model["master_blob"] == MASTER and model["master_name"] == "帖伊諾斯"
+            and model["counts_are_probabilities"] is False, "late master scope")
+    sources = {x["id"]:x for x in late["sources"]}
+    require(all(x["access"] == "INDEX_VISIBLE_DIRECT_403" for x in sources.values()), "late source boundary")
+    from itertools import product
+    from struct import pack, unpack
+    tally = Counter()
+    for offsets in product(range(-2,3),repeat=4):
+        for a in range(11):
+            for b in range(11-a):
+                for d in range(11-a-b):
+                    alloc=(a,b,d,10-a-b-d)
+                    v,s,t,q=[(x+y+z)*model["initnum"] for x,y,z in zip(model["base"],offsets,alloc)]
+                    hp=unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                    panel=(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                           int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))
+                    tally[panel]+=1
+    bounds=[[min(p[i] for p in tally),max(p[i] for p in tally)] for i in range(4)]
+    require(sum(tally.values())==model["compositions"] and len(tally)==model["distinct_panels"]
+            and bounds==model["bounds"], "late model replay")
+    for prior in late["prior_references"]:
+        require(git_blob(read(prior["path"]))==prior["git_blob"], "late prior receipt pin")
+    for i,r in enumerate(late["rows"]):
+        refs=[]
+        if r["end"] is not None:
+            n=r["level"]-1
+            delta=[b-a for a,b in zip(r["initial"],r["end"])]
+            require(r["endpoint_kind"]=="REPORTED_OBSERVED" and delta==r["delta"] and
+                    r["levels_gained"]==n and r["computed_total"]=={"numerator":sum(delta[1:]),"denominator":n},
+                    "late actual arithmetic")
+        else:
+            require(r["computed_total"] is None and r["level"] is None, "no observed growth without endpoint")
+        for c in r["candidate_comparisons"]:
+            require(r["source_id"]=="DRAGON" and r["rebirth"]==0 and c["master_blob"]==MASTER
+                    and c["row_sha256"]==model["row_sha256"] and c["template_id"]==model["template_id"]
+                    and c["matching_compositions"]==tally[tuple(r["initial"])], "late candidate comparison")
+            refs.append({k:c[k] for k in ("template_id","row_sha256","master_blob","role")})
+        if r.get("forecast"):
+            require(r["forecast"]["status"]=="SOURCE_PREDICTION_NOT_OBSERVED", "forecast boundary")
+        if r["source_id"]=="CHICKEN":
+            require(not refs and r["end"] is None and r["forecast_total_delta"]==
+                    {"numerator":sum(b-a for a,b in zip(r["initial"][1:],r["forecast"]["panel"][1:])),"denominator":139},
+                    "chicken forecast arithmetic")
+        add(PERIOD_TW_LATE,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],refs)
     return out
 
 
@@ -599,8 +649,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==114,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":18}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==132,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -681,6 +731,13 @@ def verify_period_numeric(rows):
             "goat rebirth separation")
     require(len(goats[0]["candidate_references"]) == 1 and not any(r["candidate_references"] for r in goats[1:]),
             "goat candidate restriction")
+    late = [r["record"] for r in rows if r["source"]["git_blob"]==PERIOD_TW_LATE[1]]
+    require(len(late)==18 and sum(r["end"] is not None for r in late)==13
+            and sum(bool(r.get("forecast")) for r in late)==5,"late actual and forecast counts")
+    require([r["candidate_comparisons"][0]["matching_compositions"] for r in late if r["candidate_comparisons"]]
+            ==[842,306,361,247,300],"five conditional unreborn matches")
+    require(all(not r["candidate_comparisons"] for r in late if r["rebirth"]!=0 or r["source_id"]=="CHICKEN"),
+            "no rebirth or chicken model join")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -690,7 +747,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
