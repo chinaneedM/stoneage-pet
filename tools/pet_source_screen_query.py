@@ -309,6 +309,9 @@ def replay_goat_birth(candidate, initial):
 PERIOD_TW_LATE = ("TW2015-robot-dragon-chicken-trajectories.json", "c43714753c9c7b41d4a2b6a6d841df05905c73cd")
 
 
+PERIOD_TW_FAIRY_PHOENIX = ("TW2015-wind-fairy-phoenix-trajectories.json", "e8421374edef4a450d0aa2def01b50aead165695")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -638,6 +641,37 @@ def period_numeric_rows(read=read_local):
                     {"numerator":sum(b-a for a,b in zip(r["initial"][1:],r["forecast"]["panel"][1:])),"denominator":139},
                     "chicken forecast arithmetic")
         add(PERIOD_TW_LATE,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],refs)
+    fp = load(PREFIX + PERIOD_TW_FAIRY_PHOENIX[0], PERIOD_TW_FAIRY_PHOENIX[1], read)
+    no_promotion(fp)
+    require(fp["pins"]["master"] == MASTER, "fairy phoenix master scope")
+    sources = {s["id"]:s for s in fp["sources"]}
+    require(sum(sources["FAIRY"]["reported_element_points"]) == 4
+            and sum(sources["FAIRY_CATALOGUE"]["reported_element_points"]) == 10,
+            "fairy literal element conflict")
+    require(all(g["master_exact_label_matches"] == 0 and not g["official_identity_verified"] for g in fp["groups"]),
+            "no master identity promotion")
+    for i,r in enumerate(fp["rows"]):
+        n=r["level"]-1
+        delta=[b-a for a,b in zip(r["initial"],r["end"])]
+        total=sum(delta[1:])
+        rounded=format(total/n,".2f")
+        require(n==r["levels_gained"] and delta==r["delta"] and
+                r["computed_total"]=={"numerator":total,"denominator":n}
+                and rounded==r["computed_total_rounded"] and
+                (rounded==r["reported_total"])==r["rounded_total_matches"], "fairy phoenix arithmetic")
+        require(not r["candidate_comparisons"] and sources[r["source_id"]]["access"]=="INDEX_VISIBLE_DIRECT_403",
+                "fairy phoenix evidence boundary")
+        if r["source_id"]=="FAIRY":
+            cat=sources["FAIRY_CATALOGUE"]
+            require(all(lo<=v<=hi for v,(lo,hi) in zip(r["initial"],cat["reported_birth_bounds"]))
+                    ==r["catalogue_birth_inside_all"], "fairy birth bounds")
+            require([lo<=v/n<=hi for v,(lo,hi) in zip(delta,cat["reported_growth_bounds"])]
+                    ==r["catalogue_growth_inside_by_field"], "fairy growth boundary")
+        if r["forecast"]:
+            require(r["forecast"]["status"]=="SOURCE_PREDICTION_NOT_OBSERVED", "phoenix forecast")
+        add(PERIOD_TW_FAIRY_PHOENIX,"rows",i,r,sources[r["source_id"]],"REPORTED_LATE_PET_TRAJECTORY",r["name"],[])
+    require(all(r["level"] is None and r["initial"] is None for r in fp["unpaired_friend_reports"]),
+            "unpaired reports remain out of numeric query")
     return out
 
 
@@ -649,8 +683,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":18}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==132,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":22}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==136,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -738,6 +772,13 @@ def verify_period_numeric(rows):
             ==[842,306,361,247,300],"five conditional unreborn matches")
     require(all(not r["candidate_comparisons"] for r in late if r["rebirth"]!=0 or r["source_id"]=="CHICKEN"),
             "no rebirth or chicken model join")
+    fp = [r["record"] for r in rows if r["source"]["git_blob"]==PERIOD_TW_FAIRY_PHOENIX[1]]
+    require(len(fp)==4 and [r["rounded_total_matches"] for r in fp]==[False,False,True,True],
+            "preserve source rounding mismatches")
+    require(fp[0]["catalogue_birth_inside_all"] and fp[0]["catalogue_growth_inside_by_field"]==[False,False,False,True],
+            "fairy exceeds three catalogue growth maxima")
+    require(sum(bool(r["forecast"]) for r in fp)==1 and not any(r["candidate_comparisons"] for r in fp),
+            "fairy phoenix no master or forecast promotion")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
