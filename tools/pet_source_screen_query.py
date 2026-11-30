@@ -318,6 +318,9 @@ PERIOD_TW_WOLF_RUDOLPH = ("TW2016-fire-wolf-rudolph-endpoint-scope.json", "fb63e
 PERIOD_TW_HALLOWEEN = ("TW-catalogue-halloween-family-batch.json", "78a11d438fd99fb40e81caa094c54f362108a18d")
 
 
+PERIOD_TW_LAND_BIRD = ("TW-catalogue-land-bird-family-batch.json", "726a233d99c3ac5e75b9c75fb0270f720fcef1c1")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -746,6 +749,73 @@ def period_numeric_rows(read=read_local):
                 "zero_rebirth_rows":zero,"birth_conflict_rows":birth_conflicts,"growth_conflict_rows":growth_conflicts},
                 "catalogue sample counts")
         add(PERIOD_TW_HALLOWEEN,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[])
+    land = load(PREFIX + PERIOD_TW_LAND_BIRD[0], PERIOD_TW_LAND_BIRD[1], read)
+    no_promotion(land)
+    require(land["pins"]["master"]==MASTER,"land bird master scope")
+    sources={x["id"]:x for x in land["sources"]}
+    for i,r in enumerate(land["rows"]):
+        src=sources[r["source_id"]]
+        require(src["access"]=="DIRECT_WEB_TEXT_READ" and src["date"] is None
+                and sum(r["reported_element_points"])==10 and r["reported_capacity"]==6,
+                "land bird catalogue scope")
+        refs=[]
+        tally=Counter()
+        require(r["master_exact_label_matches"]==len(r["candidate_comparisons"])<=1,"land bird candidate count")
+        for c in r["candidate_comparisons"]:
+            require(c["master_blob"]==MASTER and c["counts_are_probabilities"] is False
+                    and c["conditional_blob"]==land["pins"]["conditional"] and c["element_agreement"]
+                    and c["capacity_agreement"],"land bird candidate boundary")
+            for offsets in product(range(-2,3),repeat=4):
+                for a in range(11):
+                    for b in range(11-a):
+                        for d in range(11-a-b):
+                            v,s,t,q=[(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                            hp=unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                            panel=(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                                   int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))
+                            tally[panel]+=1
+            require(sum(tally.values())==c["compositions"] and len(tally)==c["distinct_panels"]
+                    and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)]==c["bounds"],
+                    "land bird independent model replay")
+            refs.append({k:c[k] for k in ("template_id","row_sha256","master_blob","role")})
+        sample_seen={}
+        counts=Counter()
+        for j,w in enumerate(r["samples"]):
+            require(w["line"]==src["sample_lines"][0]+j and w["level"]>=1,"land bird sample position")
+            key=(w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+            require(w["exact_duplicate_of_line"]==sample_seen.get(key),"land bird duplicate marker")
+            sample_seen.setdefault(key,w["line"])
+            zero=not any(w["reported_growth"])
+            eligible=w["rebirth"]==0 and w["level"]==1
+            require(zero==w["zero_growth_unqualified"] and
+                    sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])==w["total_delta_hundredths"],
+                    "land bird growth arithmetic")
+            birth=[not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+            growth=[not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+            match=tally[tuple(w["panel"])] if eligible and refs else None
+            require((birth,growth,match)==(w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_matches"]),
+                    "land bird range and joint result")
+            counts["zero_rebirth_level1_rows"]+=eligible
+            counts["non_level1_rows"]+=w["level"]!=1
+            counts["zero_growth_rows"]+=zero
+            counts["birth_conflict_rows"]+=bool(birth and any(birth))
+            counts["growth_conflict_rows"]+=bool(growth and any(growth))
+            counts["joint_matches"]+=match is not None and match>0
+            counts["joint_exclusions"]+=match==0
+        require(src["sample_lines"][1]==src["sample_lines"][0]+len(r["samples"])-1
+                and r["summary"]=={"reported_rows":len(r["samples"]),"distinct_tuples":len(sample_seen),**counts},
+                "land bird sample summary")
+        add(PERIOD_TW_LAND_BIRD,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],refs)
+    cross=[]
+    for i,a in enumerate(land["rows"]):
+        for b in land["rows"][i+1:]:
+            for w in a["samples"]:
+                key=(w["rebirth"],w["level"],w["panel"],w["reported_growth"],w["reported_total"])
+                matches=[x["line"] for x in b["samples"] if (x["rebirth"],x["level"],x["panel"],x["reported_growth"],x["reported_total"])==key]
+                if matches:
+                    cross.append({"names":[a["name"],b["name"]],"lines":[[w["line"]],matches],
+                                  "qualification":"EXACT_NUMERIC_TUPLE_ACROSS_LABELS_NOT_INDEPENDENT_OR_ALIAS_PROOF"})
+    require(cross==land["cross_label"],"land bird cross-label duplicates")
     return out
 
 
@@ -757,8 +827,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":6}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==152,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":10}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==156,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -868,6 +938,15 @@ def verify_period_numeric(rows):
             and sum(r["summary"]["growth_conflict_rows"] for r in hall)==5,"Halloween totals")
     require(sum(len(r["cn_compiled_positions"]) for r in hall)==8 and not any(r["tw_compiled_positions"] for r in hall),
             "Halloween carrier boundaries")
+    land=[r["record"] for r in rows if r["source"]["git_blob"]==PERIOD_TW_LAND_BIRD[1]]
+    require([r["web_id"] for r in land]==[363,364,586,587],"land bird category coverage")
+    expected={"reported_rows":217,"distinct_tuples":209,"zero_rebirth_level1_rows":135,
+              "non_level1_rows":2,"zero_growth_rows":1,"birth_conflict_rows":29,"growth_conflict_rows":32,
+              "joint_matches":17,"joint_exclusions":6}
+    require({k:sum(r["summary"][k] for r in land) for k in expected}==expected,"land bird totals")
+    require([c["template_id"] for r in land for c in r["candidate_comparisons"]]==[90,96]
+            and sum(len(r["cn_compiled_positions"]) for r in land)==4
+            and sum(len(r["tw_compiled_positions"]) for r in land)==8,"land bird carrier boundaries")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
