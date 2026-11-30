@@ -279,6 +279,33 @@ PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce61910
 PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
 
 
+PERIOD_TW_GOAT = ("TW2015-goat-growth-witness.json", "b8948c7189a33dea5f3ef5e3f65138ba7ed6e954")
+
+
+def replay_goat_birth(candidate, initial):
+    # Independent exact enumeration of the pinned conditional work-panel model.
+    from itertools import product
+    from struct import pack, unpack
+    c = candidate["conditional_birth"]
+    base, scale = c["base"], c["initnum"]
+    allocs = [(a,b,d,10-a-b-d) for a in range(11) for b in range(11-a)
+              for d in range(11-a-b)]
+    panels, matches, count = set(), 0, 0
+    for offsets in product(range(-2,3), repeat=4):
+        for alloc in allocs:
+            v,s,t,q = [(x+y+z)*scale for x,y,z in zip(base,offsets,alloc)]
+            hp = unpack("<f",pack("<f",(4*v+s+t+q)*0.01))[0]
+            panel = (int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                     int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))
+            count += 1
+            panels.add(panel)
+            matches += panel == tuple(initial)
+    bounds = [[min(p[i] for p in panels),max(p[i] for p in panels)] for i in range(4)]
+    require((count,len(panels),matches,bounds) ==
+            (c["compositions"],c["distinct_panels"],c["matching_compositions"],c["bounds"]),
+            "goat independent joint birth replay")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -538,6 +565,29 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_CN_NATIONAL,"rows",i,r,sources[r["source_id"]],"OPERATOR_EVENT_CONTEXT",r["name"],refs)
         out[-1]["event"] = national["events"]
         out[-1]["version_claim_sources"] = sources
+    goat = load(PREFIX + PERIOD_TW_GOAT[0], PERIOD_TW_GOAT[1], read)
+    no_promotion(goat)
+    require(goat["pins"]["master"] == MASTER and goat["sources"][0]["access"] ==
+            "SEARCH_INDEX_VISIBLE_DIRECT_HTTP_403", "goat source boundary")
+    for i,r in enumerate(goat["rows"]):
+        n = r["level"]-1
+        delta = [b-a for a,b in zip(r["initial"],r["end"])]
+        require(n == r["levels_gained"] and delta == r["delta"], "goat endpoint arithmetic")
+        require(r["component_rates"] == [{"numerator":v,"denominator":n} for v in delta]
+                and r["total_rate"] == {"numerator":sum(delta[1:]),"denominator":n}
+                and format(sum(delta[1:])/n,".2f") == r["reported_total"],
+                "goat growth arithmetic")
+        refs=[]
+        for c in r["candidate_comparisons"]:
+            require(r["rebirth"] == 0 and c["master_blob"] == MASTER and
+                    re.fullmatch("[0-9a-f]{64}",c["row_sha256"]), "goat unreborn candidate only")
+            replay_goat_birth(c,r["initial"])
+            refs.append({key:c[key] for key in ("template_id","row_sha256","master_blob","role")})
+        require(r["rebirth"] == 0 or not refs, "goat rebirth must not join old birth model")
+        if "prediction" in r:
+            require(r["prediction"]["status"] == "SOURCE_PREDICTION_NOT_OBSERVED",
+                    "goat prediction boundary")
+        add(PERIOD_TW_GOAT,"rows",i,r,goat["sources"][0],"REPORTED_REBIRTH_TRAJECTORY",r["name"],refs)
     return out
 
 
@@ -549,8 +599,8 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19}, "period counts")
-    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==111,"period pointer uniqueness")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3}, "period counts")
+    require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==114,"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
@@ -625,6 +675,12 @@ def verify_period_numeric(rows):
     require(len(card) == 2 and all(r["record"]["resolved_version"] is None and len({c["version"] for c in r["record"]["version_claims"]}) == 2 for r in card), "card version conflicts retained")
     require(not select_period_numeric(national,name="鸡年兽")[0]["candidate_references"], "unspecified chicken family must not join")
     require(all(r["record"]["official_acquisition_verified"] is False for r in national), "national day grant boundary")
+    goats = [r for r in rows if r["source"]["git_blob"] == PERIOD_TW_GOAT[1]]
+    require([r["record"]["rebirth"] for r in goats] == [0,1,2] and
+            [r["record"]["reported_total"] for r in goats] == ["5.81","6.54","7.18"],
+            "goat rebirth separation")
+    require(len(goats[0]["candidate_references"]) == 1 and not any(r["candidate_references"] for r in goats[1:]),
+            "goat candidate restriction")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -634,7 +690,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
