@@ -1,0 +1,390 @@
+{
+  "schema": "stoneage.pet.cn2011.national_day_reward_conflict.r1",
+  "date": "2026-12-01",
+  "pet_base": "845d807be97b8e271b2e6dcfa0ad465d2079b541",
+  "governance": "b808dc7b98e459abbcd84d5320f0cddb6ee88f1c",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+  },
+  "sources": [
+    {
+      "id": "SEP30",
+      "date": "2011-09-30",
+      "url": "https://games.sina.com.cn/o/n/2011-09-30/1245535139.shtml",
+      "lines": [
+        45,
+        63
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    },
+    {
+      "id": "OCT03",
+      "date": "2011-10-03",
+      "url": "https://games.sina.com.cn/n/2011-10-03/1521535524.shtml",
+      "lines": [
+        42,
+        50
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    },
+    {
+      "id": "OCT11",
+      "date": "2011-10-11",
+      "url": "https://news.17173.com/content/2011-10-11/20111011112901490.shtml",
+      "lines": [
+        13,
+        17
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    }
+  ],
+  "duplicate_relays": [
+    {
+      "source_id": "SEP30",
+      "url": "https://news.17173.com/content/2011-09-30/20110930161920461.shtml",
+      "lines": [
+        17,
+        36
+      ],
+      "qualification": "SAME_PROMOTIONAL_WORDING_NOT_INDEPENDENT"
+    }
+  ],
+  "events": {
+    "starter_card": {
+      "npc": "胜思大财神",
+      "location": "玛丽娜丝的村长家",
+      "requires_card_activation": true,
+      "resolved_version_assignment": null,
+      "actual_grant_verified": false,
+      "interpretation": "Later reports favor CN25 贝洛金 and CN85 戈登尔顿; earlier same-day separate family panel receipt also favors CN85 戈登尔顿. Source discrepancy retained; no actual grant proof."
+    },
+    "competition": {
+      "version": "CN85",
+      "announced_registration_date": "2011-10-01",
+      "reward_rank": null,
+      "actual_grant_verified": false
+    }
+  },
+  "rows": [
+    {
+      "qualification": "PERIOD_PROMOTIONAL_CONTEXT_NOT_VERIFIED_GRANT",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_identity_verified": false,
+      "official_growth": null,
+      "official_birth_range": null,
+      "panel": null,
+      "name": "贝洛金",
+      "source_id": "SEP30",
+      "version_lane": "CN25_CN85_CONFLICT",
+      "acquisition_kind": "ANNOUNCED_STARTER_CARD_REWARD_CONFLICT",
+      "version_claims": [
+        {
+          "source_id": "SEP30",
+          "version": "CN85"
+        },
+        {
+          "source_id": "OCT03",
+          "version": "CN25"
+        },
+        {
+          "source_id": "OCT11",
+          "version": "CN25"
+        }
+      ],
+      "resolved_version": null,
+      "reported_skill": null,
+      "skill_source_id": null,
+      "reported_habitat": "蒙达山地下通道",
+      "habitat_is_capture_location_verified": false,
+      "prior_references": [],
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            223
+          ],
+          "template_id": 739,
+          "master_name": "貝洛金",
+          "row_sha256": "c31482b8937038b2ca5ca66cf50b1bd1c7a785d8c54215abd89740170748deba",
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            195
+          ],
+          "ordinal": 195,
+          "face": 28045,
+          "source_record_sha256": "099079a99c990f94fb7b0ac37c176e3b932da781009b7976029ab2524df27ea3"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            195
+          ],
+          "ordinal": 195,
+          "face": 28045,
+          "source_record_sha256": "099079a99c990f94fb7b0ac37c176e3b932da781009b7976029ab2524df27ea3"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          138
+        ],
+        "rd_sha256": "6eee19eb32ef2dbf18d040b622995906a227c76ecc90129ddecd4617c1db46b8",
+        "native_selector_proven": false
+      }
+    },
+    {
+      "qualification": "PERIOD_PROMOTIONAL_CONTEXT_NOT_VERIFIED_GRANT",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_identity_verified": false,
+      "official_growth": null,
+      "official_birth_range": null,
+      "panel": null,
+      "name": "戈登尔顿",
+      "source_id": "SEP30",
+      "version_lane": "CN25_CN85_CONFLICT",
+      "acquisition_kind": "ANNOUNCED_STARTER_CARD_REWARD_CONFLICT",
+      "version_claims": [
+        {
+          "source_id": "SEP30",
+          "version": "CN25"
+        },
+        {
+          "source_id": "OCT03",
+          "version": "CN85"
+        },
+        {
+          "source_id": "OCT11",
+          "version": "CN85"
+        }
+      ],
+      "resolved_version": null,
+      "reported_skill": "破除防御2",
+      "skill_source_id": "OCT03",
+      "reported_habitat": null,
+      "habitat_is_capture_location_verified": false,
+      "prior_references": [
+        {
+          "path": "evidence/source-screen/CN2011-operator-promo-panels.json",
+          "git_blob": "356b8ad1e8dbac2647604f67208693e50e1de315",
+          "pointer": [
+            "rows",
+            4
+          ],
+          "relation": "EXISTING_CN85_PANEL_AND_ACQUISITION_DO_NOT_DUPLICATE"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            252
+          ],
+          "template_id": 768,
+          "master_name": "戈登爾頓",
+          "row_sha256": "c6c88a9de28a98d8f146219fb2c2ffe4206413d3713a02058d53cecae4f75c",
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            224
+          ],
+          "ordinal": 224,
+          "face": 28148,
+          "source_record_sha256": "f4c66daeb32de879b35aa883d013199b9c3d0b86ae062b73288ec0b57f359071"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            224
+          ],
+          "ordinal": 224,
+          "face": 28148,
+          "source_record_sha256": "f4c66daeb32de879b35aa883d013199b9c3d0b86ae062b73288ec0b57f359071"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          167
+        ],
+        "rd_sha256": "24ac390974ade9dbe1a531427377a6bf8e0e0e8641061202b3a424d4de8ddc4b",
+        "native_selector_proven": false
+      }
+    },
+    {
+      "qualification": "PERIOD_PROMOTIONAL_CONTEXT_NOT_VERIFIED_GRANT",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_identity_verified": false,
+      "official_growth": null,
+      "official_birth_range": null,
+      "panel": null,
+      "name": "洛奇斯德",
+      "source_id": "SEP30",
+      "version_lane": "CN85",
+      "acquisition_kind": "ANNOUNCED_COMPETITION_REWARD",
+      "version_claims": [
+        {
+          "source_id": "SEP30",
+          "version": "CN85"
+        }
+      ],
+      "resolved_version": "CN85",
+      "reported_skill": null,
+      "skill_source_id": null,
+      "reported_habitat": null,
+      "habitat_is_capture_location_verified": false,
+      "prior_references": [],
+      "candidate_comparisons": [
+        {
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            388
+          ],
+          "template_id": 1047,
+          "master_name": "洛奇斯德",
+          "row_sha256": "ab640f96ffaf6e3f9efea509074a02dc30cb6de115dc664d6ee302474d8479e3",
+          "role": "NAME_OR_EXPLICIT_SCRIPT_VARIANT_ONLY",
+          "same_deployment_verified": false
+        }
+      ],
+      "compiled_positions": [
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            306
+          ],
+          "ordinal": 306,
+          "face": 28370,
+          "source_record_sha256": "640684490d9a0e22f4979e7afe3758e3d8c6fbbadba8ab2f0515541116441a66"
+        },
+        {
+          "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            306
+          ],
+          "ordinal": 306,
+          "face": 28370,
+          "source_record_sha256": "640684490d9a0e22f4979e7afe3758e3d8c6fbbadba8ab2f0515541116441a66"
+        }
+      ],
+      "portrait_candidate": {
+        "album_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          249
+        ],
+        "rd_sha256": "3ad86f279601cba6ef7baa235e9bd4b8e2af474304f68d18d4d6fb627c5a2305",
+        "native_selector_proven": false
+      }
+    },
+    {
+      "qualification": "PERIOD_PROMOTIONAL_CONTEXT_NOT_VERIFIED_GRANT",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_identity_verified": false,
+      "official_growth": null,
+      "official_birth_range": null,
+      "panel": null,
+      "name": "鸡年兽",
+      "source_id": "SEP30",
+      "version_lane": "CN85",
+      "acquisition_kind": "ANNOUNCED_COMPETITION_REWARD_UNSPECIFIED_FAMILY",
+      "version_claims": [
+        {
+          "source_id": "SEP30",
+          "version": "CN85"
+        }
+      ],
+      "resolved_version": "CN85",
+      "specific_pet_identified": false,
+      "candidate_comparisons": [],
+      "compiled_positions": [],
+      "portrait_candidate": null,
+      "prior_references": [
+        {
+          "path": "research/pets/PET-ATLAS-R107-CHICKEN-YEAR-EVIDENCE-R1.json",
+          "git_blob": "6df66b10a835b282fc7730d0a723605b7ca6e03d",
+          "relation": "FAMILY_CONTEXT_ONLY_NO_EXACT_NAME_JOIN"
+        }
+      ]
+    }
+  ],
+  "dedup": {
+    "checked_governance_blobs": [
+      "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "839026a4a853e6215a93eb01cd69206e3475ced3",
+      "14350e55aa4ea3269c741088e51a21cfcad57e85",
+      "46364ecdb9c75791c1b11a4901e5191fbd701868"
+    ],
+    "checked_pet_receipts": [
+      "CN2011-operator-promo-panels.json",
+      "CN2011-2012-event-reward-context.json",
+      "CN2012-family-attribute-acquisition.json",
+      "CN85-2011-los-family-field-delta.json",
+      "PET-ATLAS-R107-CHICKEN-YEAR-EVIDENCE-R1.json"
+    ],
+    "scope": "Bounded checked source identifiers and contextual receipts. Prior Gordon panel and CN85 card context reused; no claim of exhaustive novel source or new species."
+  },
+  "summary": {
+    "source_scoped_reward_contexts": 4,
+    "named_candidate_templates": 3,
+    "compiled_position_references": 6,
+    "portrait_candidate_references": 3,
+    "ambiguous_family_labels": 1,
+    "version_conflicts": 2,
+    "official_closures": 0,
+    "new_original_bytes": 0
+  },
+  "original_assets_published": false,
+  "next": "Reopen with exact operator card/competition rules or original deployment grant configuration; no repeat of same promotion search."
+}
