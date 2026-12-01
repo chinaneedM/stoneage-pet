@@ -2739,6 +2739,23 @@ def period_numeric_rows(read=read_local):
         add(cat25_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],
             [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in candidates])
     require(sum(expected_counts)==2286 and cat25["summary"]["official_closures"]==0,"cat25 full totals")
+    cat24_pin = ("TW-catalogue-24-birds.json","76c5a6c6b283ced6ccbfafe96e841cdf37e176d1")
+    cat24 = load(PREFIX+cat24_pin[0],cat24_pin[1],read)
+    check24 = load(PREFIX+"TW-catalogue-24-independent-replay.json","d57b0681ecf10a8c81167b891c3e2e30c2052162",read)
+    no_promotion(cat24)
+    no_promotion(check24)
+    require(check24["source_receipt"]["blob"]==cat24_pin[1] and check24["pins"]==cat24["pins"], "cat24 replay provenance")
+    require([r["web_id"] for r in cat24["rows"]]==list(range(185,193)), "cat24 index")
+    require([r["numeric_positions"] for r in cat24["rows"]]==[33,11,948,205,1,6,36,5], "cat24 page counts")
+    require(cat24["summary"]["official_closures"]==check24["official_closures"]==0, "cat24 boundary")
+    for i, original in enumerate(cat24["rows"]):
+        r=dict(original)
+        require(r["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE", "cat24 coverage")
+        require(len(r["cn_compiled_positions"])==2 and len(r["tw_compiled_positions"])==4, "cat24 carriers")
+        r["query_coverage"]={"complete_displayed_numeric_table":True,"sample_positions":r["numeric_positions"],"official_deployment_verified":False}
+        r["independent_replay"]={"path":PREFIX+"TW-catalogue-24-independent-replay.json","git_blob":"d57b0681ecf10a8c81167b891c3e2e30c2052162","pointer":["rows",i]}
+        add(cat24_pin,"rows",i,r,r["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],
+            [dict({k:c[k] for k in ("template_id","row_sha256","role")},master_blob=cat24["pins"]["master"]) for c in r["candidate_comparisons"]])
     return out
 
 
@@ -2949,6 +2966,9 @@ def verify_period_numeric(rows):
             and all(r["record"]["query_coverage"]["complete_displayed_numeric_table"] for r in cat25), "cat25 query coverage")
     require(len([r for r in select_period_numeric(rows,template=724) if r in cat25])==1
             and len([r for r in select_period_numeric(rows,name="巴朵蘭恩") if r in cat25])==1, "cat25 red candidate query")
+    cat24 = [r for r in rows if r["source"]["git_blob"]=="76c5a6c6b283ced6ccbfafe96e841cdf37e176d1"]
+    require(len(cat24)==8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat24)==1245, "cat24 query coverage")
+    require(len([r for r in select_period_numeric(rows,template=293) if r in cat24])==1 and len([r for r in select_period_numeric(rows,name="霍爾克") if r in cat24])==1, "cat24 query identity")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
