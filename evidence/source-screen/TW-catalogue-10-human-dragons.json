@@ -27362,7 +27362,7 @@
           79,
           169
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "expected_last_line_if_standard_footer": 169,
         "continuation_receipt": {
           "date": "2026-12-01",
@@ -27386,6 +27386,17 @@
           ],
           "footer_confirmed": true,
           "scope": "Numeric columns only, manual transcription from opened source rendering, independent suffix readback pending."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "range": [
+            79,
+            169
+          ],
+          "positions": 91,
+          "matched": 91,
+          "full_numeric_table": true
         }
       },
       "reported_element_points": [
@@ -34889,7 +34900,7 @@
           80,
           100
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "reported_rebirth_input_convention": "Source asks modified-pet contributors to enter rebirth 2 for identification; preserve literal submitted value, not actual rebirth proof.",
         "current_independent_readback": {
           "date": "2026-12-01",
@@ -34903,6 +34914,17 @@
           "numeric_summary_and_initial_skill_match": true,
           "full_numeric_table": true,
           "method": "Separate web open returned numbered numeric rows; re-transcribed run tuples and compared every expanded position with pinned draft blob c1ab21f096eed3edd0d3e4417ba7c0994d4ad35e. Contributor field omitted."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "range": [
+            80,
+            100
+          ],
+          "positions": 21,
+          "matched": 21,
+          "full_numeric_table": true
         }
       },
       "reported_element_points": [
@@ -35379,7 +35401,7 @@
           80,
           113
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "reported_rebirth_input_convention": "Source asks modified-pet contributors to enter rebirth 2 for identification; preserve literal submitted value, not actual rebirth proof.",
         "current_independent_readback": {
           "date": "2026-12-01",
@@ -35399,6 +35421,17 @@
           "literal": 951,
           "source_line": 70,
           "qualification": "Literal player catalogue summary; not official cap; no normalization."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "range": [
+            80,
+            113
+          ],
+          "positions": 34,
+          "matched": 34,
+          "full_numeric_table": true
         }
       },
       "reported_element_points": [
@@ -36065,7 +36098,7 @@
           80,
           96
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "reported_rebirth_input_convention": "Source asks modified-pet contributors to enter rebirth 2 for identification; preserve literal submitted value, not actual rebirth proof.",
         "current_independent_readback": {
           "date": "2026-12-01",
@@ -36079,6 +36112,17 @@
           "numeric_summary_and_initial_skill_match": true,
           "full_numeric_table": true,
           "method": "Separate web open returned numbered numeric rows; re-transcribed run tuples and compared every expanded position with pinned draft blob c1ab21f096eed3edd0d3e4417ba7c0994d4ad35e. Contributor field omitted."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "range": [
+            80,
+            96
+          ],
+          "positions": 17,
+          "matched": 17,
+          "full_numeric_table": true
         }
       },
       "reported_element_points": [
@@ -36384,7 +36428,7 @@
           80,
           92
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "reported_rebirth_input_convention": "Source asks modified-pet contributors to enter rebirth 2 for identification; preserve literal submitted value, not actual rebirth proof.",
         "current_independent_readback": {
           "date": "2026-12-01",
@@ -36398,6 +36442,17 @@
           "numeric_summary_and_initial_skill_match": true,
           "full_numeric_table": true,
           "method": "Separate web open returned numbered numeric rows; re-transcribed run tuples and compared every expanded position with pinned draft blob c1ab21f096eed3edd0d3e4417ba7c0994d4ad35e. Contributor field omitted."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "range": [
+            80,
+            92
+          ],
+          "positions": 13,
+          "matched": 13,
+          "full_numeric_table": true
         }
       },
       "reported_element_points": [
@@ -36743,9 +36798,9 @@
     "independent_readback_positions": 238,
     "full_numeric_readback_pages": 5,
     "pending_independent_readback_positions": 2308,
-    "traceable_verified_positions": 460,
-    "traceable_verified_full_pages": 3,
-    "traceable_pending_positions": 2086
+    "traceable_verified_positions": 746,
+    "traceable_verified_full_pages": 8,
+    "traceable_pending_positions": 1800
   },
   "source_readback": {
     "scope": "All fourteen tables stored as complete transcriptions; latest live retrieval confirms page 74 lines 589–656 against stored numeric positions and appends 374 through actual footer. Prior source receipts not independently established by current comparison; full source readback required before acceptance.",
@@ -36890,9 +36945,133 @@
           "source_blob": "d766fc8c12b70ecea012c8d7985ade6a489c25f0",
           "source_line_count": 128,
           "method": "Separate live numbered source render, independently transcribed all numeric columns, expanded and compared every position to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 79,
+          "url": "https://welovesa.com/pet.php?pet_id=079&pet_type=10",
+          "range": [
+            79,
+            169
+          ],
+          "positions": 91,
+          "matched_before_correction": 91,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 173,
+          "windows": [
+            [
+              79,
+              150
+            ],
+            [
+              147,
+              169
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 412,
+          "url": "https://welovesa.com/pet.php?pet_id=412&pet_type=10",
+          "range": [
+            80,
+            100
+          ],
+          "positions": 21,
+          "matched_before_correction": 21,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 104,
+          "windows": [
+            [
+              80,
+              100
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 413,
+          "url": "https://welovesa.com/pet.php?pet_id=413&pet_type=10",
+          "range": [
+            80,
+            113
+          ],
+          "positions": 34,
+          "matched_before_correction": 34,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 117,
+          "windows": [
+            [
+              80,
+              113
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 414,
+          "url": "https://welovesa.com/pet.php?pet_id=414&pet_type=10",
+          "range": [
+            80,
+            96
+          ],
+          "positions": 17,
+          "matched_before_correction": 17,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 100,
+          "windows": [
+            [
+              80,
+              96
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 423,
+          "url": "https://welovesa.com/pet.php?pet_id=423&pet_type=10",
+          "range": [
+            80,
+            92
+          ],
+          "positions": 13,
+          "matched_before_correction": 13,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 96,
+          "windows": [
+            [
+              80,
+              92
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 74,
+          "url": "https://welovesa.com/pet.php?pet_id=074&pet_type=10",
+          "range": [
+            419,
+            528
+          ],
+          "positions": 110,
+          "matched_before_correction": 110,
+          "corrections": [],
+          "source_blob": "711937426aa5be009cecd68b915b4444b48c42c8",
+          "source_line_count": 1034,
+          "windows": [
+            [
+              419,
+              528
+            ]
+          ],
+          "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
         }
       ],
-      "verified_positions": 460,
+      "verified_positions": 746,
       "qualification": "Only current independently retrievable source windows count in this audit. Historical readback claims retained separately, not sufficient for acceptance without corroboration."
     }
   },
@@ -38114,7 +38293,7 @@
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Continue traceable independent source readback for the remaining 2086 numeric positions, prioritizing page 74 after line 418 and remaining ordinary tables. Refresh provisional replay after source corrections, verify and integrate query only after the source gate. Five modified labels retain distinct identity gaps; no official closures.",
+  "next": "Continue traceable independent source readback of remaining 1800 numeric positions, starting with page 74 line 529. All five modified-name tables have complete traceable numeric readback; their original template identities remain unverified. Refresh provisional replay, then integrate query only after source gate. No official closures.",
   "modified_identity_probe": {
     "date": "2026-12-01",
     "scope": "Five distinct modified catalogue labels; ten image/portrait link targets checked, all main-host fetches HTTP 403. One alternate-host trial inaccessible. Cross-check same-base-label compiled portrait aliases against existing pinned pointers, not image identity.",
