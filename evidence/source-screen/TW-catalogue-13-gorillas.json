@@ -967,7 +967,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 205
+      "numeric_positions": 205,
+      "source_numeric_summary": {
+        "eligible": 67,
+        "birth_summary_conflicts": 16,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 63
+      }
     },
     {
       "web_id": 98,
@@ -1232,7 +1238,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 10
+      "numeric_positions": 10,
+      "source_numeric_summary": {
+        "eligible": 7,
+        "birth_summary_conflicts": 1,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 5
+      }
     },
     {
       "web_id": 99,
@@ -1897,7 +1909,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 154
+      "numeric_positions": 154,
+      "source_numeric_summary": {
+        "eligible": 94,
+        "birth_summary_conflicts": 68,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 53
+      }
     },
     {
       "web_id": 100,
@@ -1914,7 +1932,9 @@
         "sample_lines": [
           75,
           147
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_RUNS_AND_BOUNDARIES; ENDPOINTS_PROGRAMMATICALLY_CHECKED",
+        "readback_date": "2026-12-01"
       },
       "reported_element_points": [
         0,
@@ -2525,7 +2545,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 73
+      "numeric_positions": 73,
+      "source_numeric_summary": {
+        "eligible": 65,
+        "birth_summary_conflicts": 3,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 20
+      }
     },
     {
       "web_id": 101,
@@ -2542,7 +2568,9 @@
         "sample_lines": [
           73,
           103
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_RUNS_AND_BOUNDARIES; ENDPOINTS_PROGRAMMATICALLY_CHECKED",
+        "readback_date": "2026-12-01"
       },
       "reported_element_points": [
         7,
@@ -3019,7 +3047,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 31
+      "numeric_positions": 31,
+      "source_numeric_summary": {
+        "eligible": 27,
+        "birth_summary_conflicts": 1,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 15
+      }
     },
     {
       "web_id": 102,
@@ -3036,7 +3070,9 @@
         "sample_lines": [
           73,
           99
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_RUNS_AND_BOUNDARIES; ENDPOINTS_PROGRAMMATICALLY_CHECKED",
+        "readback_date": "2026-12-01"
       },
       "reported_element_points": [
         0,
@@ -3608,7 +3644,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 27
+      "numeric_positions": 27,
+      "source_numeric_summary": {
+        "eligible": 13,
+        "birth_summary_conflicts": 0,
+        "zero_growth_eligible": 1,
+        "printed_total_discrepancy_positions": 9
+      }
     },
     {
       "web_id": 103,
@@ -3718,7 +3760,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 2
+      "numeric_positions": 2,
+      "source_numeric_summary": {
+        "eligible": 1,
+        "birth_summary_conflicts": 1,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 2
+      }
     },
     {
       "web_id": 104,
@@ -3735,7 +3783,9 @@
         "sample_lines": [
           73,
           118
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_RUNS_AND_BOUNDARIES; ENDPOINTS_PROGRAMMATICALLY_CHECKED",
+        "readback_date": "2026-12-01"
       },
       "reported_element_points": [
         0,
@@ -4477,7 +4527,13 @@
         }
       ],
       "official_deployment_verified": false,
-      "numeric_positions": 46
+      "numeric_positions": 46,
+      "source_numeric_summary": {
+        "eligible": 40,
+        "birth_summary_conflicts": 2,
+        "zero_growth_eligible": 0,
+        "printed_total_discrepancy_positions": 12
+      }
     }
   ],
   "summary": {
@@ -4487,21 +4543,28 @@
     "recorded_numeric_positions": 548,
     "official_field_closures": 0,
     "recorded_numeric_runs": 198,
-    "full_numeric_readback_pages": 2,
-    "unique_numeric_tuples_by_label": 198
+    "full_numeric_readback_pages": 6,
+    "unique_numeric_tuples_by_label": 198,
+    "full_numeric_readback_positions": 189,
+    "source_numeric_summary": {
+      "eligible": 314,
+      "birth_summary_conflicts": 92,
+      "zero_growth_eligible": 1,
+      "printed_total_discrepancy_positions": 179
+    }
   },
   "source_readback": {
     "status": "SUMMARIES_DIRECTLY_READ; INDEPENDENT_FULL_TABLE_REPLAY_PENDING",
     "direct_http_environment": "DNS_RESOLUTION_FAILED",
     "web_rendering": "ALL_EIGHT_PAGES_REACHED; some rendering line numbers shift by one",
-    "alternate_host": "welovesa.com reached all eight pages; 98/103 full independent readback already matched; 97/99 complete transcription now acquired and all four earlier anchors match (97 shift -1, 99 shift 0). Remaining six independent full readbacks pending."
+    "alternate_host": "welovesa.com reached all eight; 98/103 earlier full readback; 100/101/102/104 reopened and visually compared runs and boundaries, endpoints checked by script. 97/99 complete transcription and prior anchors match; independent full numeric comparison still pending for these two. No contributor handles collected."
   },
   "replay": {
-    "status": "NOT_RUN",
+    "status": "SOURCE_RUN_STRUCTURE_AND_SUMMARY_ARITHMETIC_VERIFIED_IN_CONNECTOR_JS; CONDITIONAL_MASTER_REPLAY_PENDING",
     "candidate_master_join": "PENDING",
     "conditional_bounds": "PENDING",
     "portrait_pointer_checks": "PENDING"
   },
   "original_assets_published": false,
-  "next": "Independently reread six pending tables and verify exact pinned master, conditional and portrait pointers for all eight; integrate existing query/verifier and require exact-head CI before merge."
+  "next": "Independently reread 97/99 (359 positions) then verify exact pinned master, conditional and portrait pointers for all eight; integrate existing query/verifier and require exact-head CI before merge."
 }
