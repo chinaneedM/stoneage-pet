@@ -1,0 +1,1361 @@
+{
+  "schema": "TW_CN_SHEEP_YEAR_AND_HONOR_SHOP_R1",
+  "date": "2026-12-02",
+  "pet_base": "dc7e4d54b916d1766ff75b84cf703b2f5ae3086b",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "original_assets_published": false,
+  "official_same_deployment_verified": false,
+  "scope": "Classic PC sheep-year historical catalogue evidence and related named mainland honor-shop material.",
+  "archive_pins": {
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob_sha": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "bytes": 332828
+    },
+    "conditional": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob_sha": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "bytes": 172451
+    },
+    "cn_album": {
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob_sha": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+      "bytes": 980339
+    },
+    "tw_album": {
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "git_blob_sha": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+      "bytes": 663407
+    }
+  },
+  "prior_context": {
+    "legacy": {
+      "path": "evidence/source-screen/legacy-catalogue-33-37-field-screen.json",
+      "git_blob": "6cf92cb1286d10c55a283d3a4081ad465d48a1bf"
+    },
+    "fire_2015": {
+      "path": "evidence/source-screen/TW2015-goat-growth-witness.json",
+      "git_blob": "b8948c7189a33dea5f3ef5e3f65138ba7ed6e954"
+    },
+    "horse_history": {
+      "path": "evidence/source-screen/CN2002-2012-horse-year-history.json",
+      "git_blob": "5200b54457cd19cdc5e32f89adf2aed164e1bf6a"
+    },
+    "feb24_laifu": {
+      "path": "evidence/sources/R124-CN-20120224-laifu.json",
+      "git_blob": "664c496fe9d584301d8f7a84a93c76f3f2a04c92"
+    }
+  },
+  "sources": {
+    "geo": {
+      "url": "https://www.oocities.org/hk/c0c0c2004/new_page_14.htm",
+      "date": null,
+      "title": "其他系・羊年年獸系",
+      "qualification": "LEGACY_PLAYER_CATALOGUE_DIRECT_MIRROR",
+      "bytes": 44806,
+      "html_sha256": "a9f8b28b0099e3939e6ff7f5fba98eca3d1ad1d3cd890ec9e642ec19caa4ccca",
+      "encoding": "big5"
+    },
+    "market_launch": {
+      "url": "https://games.sina.com.cn/o/n/2011-08-27/1804525989.shtml",
+      "date": "2011-08-27",
+      "title": "《石器时代》双版本公测今日开启 一游两制",
+      "qualification": "CINS_VERSION_LAUNCH_PROMOTION",
+      "bytes": 72161,
+      "html_sha256": "3a51ff917062d3be73aa68fbb73b33c8230bf8076459d77cdd259d79b78f0e1d",
+      "encoding": "gb18030"
+    },
+    "market_task": {
+      "url": "https://games.sina.com.cn/o/n/2011-09-28/1726534557.shtml",
+      "date": "2011-09-28",
+      "title": "石器时代8.5挑战勇者灵魂 拿荣誉值",
+      "qualification": "CINS_8_5_TASK_AND_SHOP_PROMOTION",
+      "bytes": 69959,
+      "html_sha256": "8fb1668a4713e9752ed604bf7c0f4d508cd7aae7241975d412e2618717aa5356",
+      "encoding": "gb18030"
+    },
+    "market_dec": {
+      "url": "https://games.sina.com.cn/o/n/2011-12-08/1607559247.shtml",
+      "date": "2011-12-08",
+      "title": "刺激天天来《石器时代》活动邀你同享",
+      "qualification": "CINS_8_5_TASK_AND_SHOP_PROMOTION",
+      "bytes": 68438,
+      "html_sha256": "74a63429f38418529e133da508c903e1b18b178239be9972a8ee959d3b27dab2",
+      "encoding": "gb18030"
+    },
+    "cn_card_launch": {
+      "url": "https://news.17173.com/content/2003-5-21/n857_773384.html",
+      "date": "2003-05-21",
+      "title": "《石器时代》：超级来吉卡闪亮登场！",
+      "qualification": "BEIJING_WAEI_PRODUCT_PROMOTION_RELAY",
+      "bytes": 44234,
+      "html_sha256": "3cc6212ce42a1f07d1ea082a9b665392019185223305c8f58a41df4bdfe4c8fa",
+      "encoding": "utf-8"
+    },
+    "cn_card_july": {
+      "url": "https://news.17173.com/content/2003-7-10/n824_740898.html",
+      "date": "2003-07-10",
+      "title": "石器超级集卡大行动 轻松组合梦宠属你!",
+      "qualification": "BEIJING_WAEI_CARD_EVENT_PROMOTION_RELAY",
+      "bytes": 45428,
+      "html_sha256": "06e694b67b52b53acf665b90fe9e0593689ddbd0573155bc8d97f887877752c4",
+      "encoding": "utf-8"
+    },
+    "cn_card_august": {
+      "url": "https://news.17173.com/content/2003-8-5/n642_558632.html",
+      "date": "2003-08-05",
+      "title": "华义石器超级来吉卡新一轮抽奖活动展开",
+      "qualification": "BEIJING_WAEI_REVISED_CARD_EVENT_PROMOTION_RELAY",
+      "bytes": 44727,
+      "html_sha256": "13f4a923fe6e4ba6495fbd17f48d122e7ecba4549a0fc7561506d4a3fcdcc3dd",
+      "encoding": "utf-8"
+    },
+    "named_feb24": {
+      "url": "https://news.17173.com/content/2012-02-24/20120224104625785.shtml",
+      "date": "2012-02-24",
+      "title": "实力超群《石器时代》豪宠一览",
+      "qualification": "DATED_PORTAL_PROMOTIONAL_REPORT_UNATTRIBUTED",
+      "bytes": 48310,
+      "html_sha256": "794ee8c03ed067c7ecff4c8485aaffeb80b5b4fad89f405f50c7067aad086001",
+      "encoding": "utf-8",
+      "prior_url_reference": {
+        "pin": "feb24_laifu",
+        "pointer": [
+          "source"
+        ]
+      }
+    }
+  },
+  "hf11_preserved_reference": {
+    "path": "research/pets/PET-HIGH-FIRST-11-2003-SHEEP-YEAR-PC-SOURCES-R1.json",
+    "git_blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "portal_pointer": [
+      "catalogue"
+    ],
+    "mainland_rollout_pointer": [
+      "dated_reports",
+      0
+    ],
+    "unreborn_compilation_pointer": [
+      "dated_reports",
+      3,
+      "reported_samples"
+    ],
+    "unchanged_growth_observations": 6
+  },
+  "existing_fire_sheep_trajectory_pointer": {
+    "pin": "fire_2015",
+    "pointers": [
+      [
+        "rows",
+        0
+      ],
+      [
+        "rows",
+        1
+      ],
+      [
+        "rows",
+        2
+      ]
+    ]
+  },
+  "honor_shop_version_evidence": {
+    "source_ids": [
+      "market_launch",
+      "market_task",
+      "market_dec"
+    ],
+    "version_where_shop_is_explicitly_advertised": "CN85",
+    "market_launch_body_lines": [
+      50,
+      54
+    ],
+    "fee_currency_label": "荣誉值",
+    "item_lanes_proven": false,
+    "cn25_shop_availability_verified": false,
+    "disjoint_shop_availability_verified": false,
+    "archived_horse_route_pointers": [
+      [
+        "honor_rows",
+        0
+      ],
+      [
+        "honor_rows",
+        1
+      ],
+      [
+        "honor_rows",
+        2
+      ],
+      [
+        "honor_rows",
+        3
+      ]
+    ],
+    "item_level_exact_version": null,
+    "item_level_cost": null,
+    "source_route_cost_note": "The August launch and later notices identify the 8.5 shop feature; the named horse and February 24 items have no version-scoped or price-bearing shop list.",
+    "honor_earning_examples_feb24": [
+      "海底寻宝",
+      "历练金刚阵",
+      "急速练宠"
+    ]
+  },
+  "mainland_card_program": {
+    "launch_source_id": "cn_card_launch",
+    "operator": "北京华义",
+    "printed_product": "超级来吉卡",
+    "announced_release_date": "2003-05-19",
+    "distinct_task_card_types_reported": 30,
+    "same_program_as_legacy_sheep_table_verified": false,
+    "source_july": [
+      "cn_card_july",
+      24
+    ],
+    "source_august": [
+      "cn_card_august",
+      18,
+      22
+    ],
+    "unchanged_draw_window": [
+      "2003-08-01",
+      "2003-09-15"
+    ],
+    "unchanged_nine_card_set": [
+      "龙洞之迷",
+      "恐龙博士",
+      "黄金羚羊",
+      "小猪爱情故事",
+      "采矿权之争",
+      "五兄弟任务",
+      "四宝玉之迷",
+      "心之手环",
+      "风城小猪"
+    ],
+    "august_report_explicitly_announces_rule_and_prize_revision": true,
+    "august_announced_winner_count": 600,
+    "actual_award_name_verified": false,
+    "sheep_entitlement_named_in_these_notices": false
+  },
+  "legacy_rows": [
+    {
+      "name": "查洛奇斯",
+      "cn_catalogue_label": "查洛奇斯",
+      "source_id": "geo",
+      "qualification": "LEGACY_PLAYER_CATALOGUE_DIRECT_MIRROR",
+      "catalogue_number": 302,
+      "element_points": [
+        80,
+        20,
+        0,
+        0
+      ],
+      "collection_claim": {
+        "card_set": "超級來吉卡",
+        "window": [
+          "2003-01",
+          "2003-03"
+        ],
+        "printed_count": 56,
+        "printed_suffix": "四系",
+        "count_per_pet_verified": false,
+        "award_verified": false
+      },
+      "display_field": "lv1一般能力",
+      "panel": [
+        63,
+        14,
+        11,
+        8
+      ],
+      "habitat_as_printed": "尚未出現",
+      "reported_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_skill_capacity": 6,
+      "prior_legacy_pointer": [
+        "rows",
+        5
+      ],
+      "hf11_unreborn_pointers": [
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          1
+        ],
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          2
+        ]
+      ],
+      "candidate_reference": {
+        "name": "查洛奇斯",
+        "template_id": 1056,
+        "row_sha256": "12d033e9cea9e89a1f4351503dee515104a3bc98ef5a359575f0597ab27c0f67",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          397
+        ]
+      },
+      "graphics_group": 101607,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            358
+          ],
+          "ordinal": 358,
+          "compiled_slot": 301,
+          "portrait_id": 28425,
+          "row_sha256": "1215fecaf1f2764ab9727a40e3fd7d91c9c82d65393f9b2d4d341029e2796028"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            358
+          ],
+          "ordinal": 358,
+          "compiled_slot": 301,
+          "portrait_id": 28425,
+          "row_sha256": "1215fecaf1f2764ab9727a40e3fd7d91c9c82d65393f9b2d4d341029e2796028"
+        }
+      ],
+      "tw_album_positions": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            301
+          ],
+          "grid_slot": 358,
+          "first_i32": 301,
+          "portrait_id": 28425,
+          "row_sha256": "b5fd48d6d15d4de3ec57342ea99d7cfcf1eb9435378c5f327944fd6b52f1f198"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            301
+          ],
+          "grid_slot": 358,
+          "first_i32": 301,
+          "portrait_id": 28425,
+          "row_sha256": "b5fd48d6d15d4de3ec57342ea99d7cfcf1eb9435378c5f327944fd6b52f1f198"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            301
+          ],
+          "grid_slot": 358,
+          "first_i32": 301,
+          "portrait_id": 28425,
+          "row_sha256": "b5fd48d6d15d4de3ec57342ea99d7cfcf1eb9435378c5f327944fd6b52f1f198"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            301
+          ],
+          "grid_slot": 358,
+          "first_i32": 301,
+          "portrait_id": 28425,
+          "row_sha256": "b5fd48d6d15d4de3ec57342ea99d7cfcf1eb9435378c5f327944fd6b52f1f198"
+        }
+      ],
+      "saved_level1_model": {
+        "base": [
+          23,
+          43,
+          28,
+          28
+        ],
+        "initnum": 29,
+        "bounds": [
+          [
+            54,
+            71
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "compositions": 178750,
+        "distinct_panels": 771
+      },
+      "matching_compositions": 1142,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_grant_verified": false
+    },
+    {
+      "name": "查洛可利",
+      "cn_catalogue_label": "查洛可利",
+      "source_id": "geo",
+      "qualification": "LEGACY_PLAYER_CATALOGUE_DIRECT_MIRROR",
+      "catalogue_number": 303,
+      "element_points": [
+        0,
+        80,
+        20,
+        0
+      ],
+      "collection_claim": {
+        "card_set": "超級來吉卡",
+        "window": [
+          "2003-01",
+          "2003-03"
+        ],
+        "printed_count": 56,
+        "printed_suffix": "四系",
+        "count_per_pet_verified": false,
+        "award_verified": false
+      },
+      "display_field": "lv1一般能力",
+      "panel": [
+        68,
+        14,
+        9,
+        9
+      ],
+      "habitat_as_printed": "尚未出現",
+      "reported_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_skill_capacity": 6,
+      "prior_legacy_pointer": [
+        "rows",
+        6
+      ],
+      "hf11_unreborn_pointers": [
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          3
+        ],
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          4
+        ]
+      ],
+      "candidate_reference": {
+        "name": "查洛可利",
+        "template_id": 1057,
+        "row_sha256": "796c3998557ba8c6b252704b33546969a7e4d6cf4e075cc32b574cadd6cce8c8",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          398
+        ]
+      },
+      "graphics_group": 101608,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            359
+          ],
+          "ordinal": 359,
+          "compiled_slot": 302,
+          "portrait_id": 28426,
+          "row_sha256": "0d34cca05065c50402ba55109eb1cfd01ba138398d4358faa3ee4a54f2471827"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            359
+          ],
+          "ordinal": 359,
+          "compiled_slot": 302,
+          "portrait_id": 28426,
+          "row_sha256": "0d34cca05065c50402ba55109eb1cfd01ba138398d4358faa3ee4a54f2471827"
+        }
+      ],
+      "tw_album_positions": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            302
+          ],
+          "grid_slot": 359,
+          "first_i32": 302,
+          "portrait_id": 28426,
+          "row_sha256": "4557706c1c862709ed12606d6eecf981bce9495c9f691839d3670f3701c5a757"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            302
+          ],
+          "grid_slot": 359,
+          "first_i32": 302,
+          "portrait_id": 28426,
+          "row_sha256": "4557706c1c862709ed12606d6eecf981bce9495c9f691839d3670f3701c5a757"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            302
+          ],
+          "grid_slot": 359,
+          "first_i32": 302,
+          "portrait_id": 28426,
+          "row_sha256": "4557706c1c862709ed12606d6eecf981bce9495c9f691839d3670f3701c5a757"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            302
+          ],
+          "grid_slot": 359,
+          "first_i32": 302,
+          "portrait_id": 28426,
+          "row_sha256": "4557706c1c862709ed12606d6eecf981bce9495c9f691839d3670f3701c5a757"
+        }
+      ],
+      "saved_level1_model": {
+        "base": [
+          32,
+          42,
+          22,
+          28
+        ],
+        "initnum": 29,
+        "bounds": [
+          [
+            62,
+            79
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "compositions": 178750,
+        "distinct_panels": 930
+      },
+      "matching_compositions": 1842,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_grant_verified": false
+    },
+    {
+      "name": "查洛畢爾",
+      "cn_catalogue_label": "查洛毕尔",
+      "source_id": "geo",
+      "qualification": "LEGACY_PLAYER_CATALOGUE_DIRECT_MIRROR",
+      "catalogue_number": 304,
+      "element_points": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "collection_claim": {
+        "card_set": "超級來吉卡",
+        "window": [
+          "2003-01",
+          "2003-03"
+        ],
+        "printed_count": 56,
+        "printed_suffix": "四系",
+        "count_per_pet_verified": false,
+        "award_verified": false
+      },
+      "display_field": "lv1一般能力",
+      "panel": [
+        62,
+        16,
+        8,
+        9
+      ],
+      "habitat_as_printed": "尚未出現",
+      "reported_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_skill_capacity": 6,
+      "prior_legacy_pointer": [
+        "rows",
+        7
+      ],
+      "hf11_unreborn_pointers": [
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          5
+        ]
+      ],
+      "candidate_reference": {
+        "name": "查洛畢爾",
+        "template_id": 1058,
+        "row_sha256": "fcbe0f4ec62c468dc695597affb6ab378820b4febd42489ab1fbf856ad72c460",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          399
+        ]
+      },
+      "graphics_group": 101609,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            360
+          ],
+          "ordinal": 360,
+          "compiled_slot": 303,
+          "portrait_id": 28427,
+          "row_sha256": "b3127db0f2b1bcdd231c13f09130bcad4f967e668bf353451d8b7d95732447ab"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            360
+          ],
+          "ordinal": 360,
+          "compiled_slot": 303,
+          "portrait_id": 28427,
+          "row_sha256": "b3127db0f2b1bcdd231c13f09130bcad4f967e668bf353451d8b7d95732447ab"
+        }
+      ],
+      "tw_album_positions": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            303
+          ],
+          "grid_slot": 360,
+          "first_i32": 303,
+          "portrait_id": 28427,
+          "row_sha256": "9ccede3986b024f3d0034e1ae86b242d3c807ff25b963a63a5a25a0b16882a28"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            303
+          ],
+          "grid_slot": 360,
+          "first_i32": 303,
+          "portrait_id": 28427,
+          "row_sha256": "9ccede3986b024f3d0034e1ae86b242d3c807ff25b963a63a5a25a0b16882a28"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            303
+          ],
+          "grid_slot": 360,
+          "first_i32": 303,
+          "portrait_id": 28427,
+          "row_sha256": "9ccede3986b024f3d0034e1ae86b242d3c807ff25b963a63a5a25a0b16882a28"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            303
+          ],
+          "grid_slot": 360,
+          "first_i32": 303,
+          "portrait_id": 28427,
+          "row_sha256": "9ccede3986b024f3d0034e1ae86b242d3c807ff25b963a63a5a25a0b16882a28"
+        }
+      ],
+      "saved_level1_model": {
+        "base": [
+          25,
+          47,
+          21,
+          29
+        ],
+        "initnum": 29,
+        "bounds": [
+          [
+            55,
+            72
+          ],
+          [
+            14,
+            19
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "compositions": 178750,
+        "distinct_panels": 829
+      },
+      "matching_compositions": 1167,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_grant_verified": false
+    },
+    {
+      "name": "查洛比克",
+      "cn_catalogue_label": "查洛比克",
+      "source_id": "geo",
+      "qualification": "LEGACY_PLAYER_CATALOGUE_DIRECT_MIRROR",
+      "catalogue_number": 305,
+      "element_points": [
+        20,
+        0,
+        0,
+        80
+      ],
+      "collection_claim": {
+        "card_set": "超級來吉卡",
+        "window": [
+          "2003-01",
+          "2003-03"
+        ],
+        "printed_count": 56,
+        "printed_suffix": "四系",
+        "count_per_pet_verified": false,
+        "award_verified": false
+      },
+      "display_field": "lv1一般能力",
+      "panel": [
+        59,
+        14,
+        8,
+        10
+      ],
+      "habitat_as_printed": "尚未出現",
+      "reported_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_skill_capacity": 6,
+      "prior_legacy_pointer": [
+        "rows",
+        8
+      ],
+      "hf11_unreborn_pointers": [
+        [
+          "dated_reports",
+          3,
+          "reported_samples",
+          0
+        ]
+      ],
+      "candidate_reference": {
+        "name": "查洛比克",
+        "template_id": 1059,
+        "row_sha256": "e1667558452f3c380ee39fd71c472094fdeb543c7afd09530b5163747672280b",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          400
+        ]
+      },
+      "graphics_group": 101610,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            361
+          ],
+          "ordinal": 361,
+          "compiled_slot": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8a5cf2ad386438802e41aeca4d08dd997d7c1f5f9b57cf7483ff5121ac0a9d3f"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            361
+          ],
+          "ordinal": 361,
+          "compiled_slot": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8a5cf2ad386438802e41aeca4d08dd997d7c1f5f9b57cf7483ff5121ac0a9d3f"
+        }
+      ],
+      "tw_album_positions": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            304
+          ],
+          "grid_slot": 361,
+          "first_i32": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8b1250fcc28a5ffa235b5c600f3b0f49959a5efefc21d0ca08eb171048533a9a"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            304
+          ],
+          "grid_slot": 361,
+          "first_i32": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8b1250fcc28a5ffa235b5c600f3b0f49959a5efefc21d0ca08eb171048533a9a"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            304
+          ],
+          "grid_slot": 361,
+          "first_i32": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8b1250fcc28a5ffa235b5c600f3b0f49959a5efefc21d0ca08eb171048533a9a"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            304
+          ],
+          "grid_slot": 361,
+          "first_i32": 304,
+          "portrait_id": 28428,
+          "row_sha256": "8b1250fcc28a5ffa235b5c600f3b0f49959a5efefc21d0ca08eb171048533a9a"
+        }
+      ],
+      "saved_level1_model": {
+        "base": [
+          24,
+          43,
+          20,
+          35
+        ],
+        "initnum": 29,
+        "bounds": [
+          [
+            55,
+            71
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "compositions": 178750,
+        "distinct_panels": 958
+      },
+      "matching_compositions": 530,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_grant_verified": false
+    }
+  ],
+  "honor_rows": [
+    {
+      "name": "查洛可利",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_article_lines": [
+        34,
+        40
+      ],
+      "route": "HONOR_SHOP_EXCHANGE",
+      "announced_version": null,
+      "honor_cost": null,
+      "advertised_skill_labels": null,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            359
+          ],
+          "ordinal": 359,
+          "compiled_slot": 302,
+          "portrait_id": 28426,
+          "row_sha256": "0d34cca05065c50402ba55109eb1cfd01ba138398d4358faa3ee4a54f2471827"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            359
+          ],
+          "ordinal": 359,
+          "compiled_slot": 302,
+          "portrait_id": 28426,
+          "row_sha256": "0d34cca05065c50402ba55109eb1cfd01ba138398d4358faa3ee4a54f2471827"
+        }
+      ],
+      "candidate_references": [
+        {
+          "name": "查洛可利",
+          "template_id": 1057,
+          "row_sha256": "796c3998557ba8c6b252704b33546969a7e4d6cf4e075cc32b574cadd6cce8c8",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            398
+          ]
+        }
+      ],
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "翟贝里恩",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_article_lines": [
+        29,
+        40
+      ],
+      "route": "HONOR_SHOP_EXCHANGE",
+      "announced_version": null,
+      "honor_cost": null,
+      "advertised_skill_labels": null,
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            301
+          ],
+          "ordinal": 301,
+          "compiled_slot": 244,
+          "portrait_id": 28368,
+          "row_sha256": "b6b973963ec83432a889cb32b63535bc6198e15529f02ef8291b6581c86daf06"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            301
+          ],
+          "ordinal": 301,
+          "compiled_slot": 244,
+          "portrait_id": 28368,
+          "row_sha256": "b6b973963ec83432a889cb32b63535bc6198e15529f02ef8291b6581c86daf06"
+        }
+      ],
+      "candidate_references": [
+        {
+          "name": "翟貝里恩",
+          "template_id": 986,
+          "row_sha256": "a98522c81716ed77088ba55ffd401407a94c543299da0a052a204fc78c90b822",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            339
+          ]
+        }
+      ],
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "夏克",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_article_lines": [
+        23,
+        40
+      ],
+      "route": "HONOR_SHOP_EXCHANGE",
+      "announced_version": null,
+      "honor_cost": null,
+      "advertised_skill_labels": [
+        "航海",
+        "涌泉"
+      ],
+      "cn_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            549
+          ],
+          "ordinal": 549,
+          "compiled_slot": 492,
+          "portrait_id": 28646,
+          "row_sha256": "471e90ebf662adfb001b39906214d442b2c643e7e7ddcc58e9d608e5c520c25c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            549
+          ],
+          "ordinal": 549,
+          "compiled_slot": 492,
+          "portrait_id": 28646,
+          "row_sha256": "471e90ebf662adfb001b39906214d442b2c643e7e7ddcc58e9d608e5c520c25c"
+        }
+      ],
+      "candidate_references": [],
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "panel_rows": [
+    {
+      "name": "查洛可利",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_article_lines": [
+        34,
+        40
+      ],
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/02/24/y0224cu01.jpg",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 304841,
+        "sha256": "d50bfdcd30ebd95032095374929b67745c4801c698d5c68d8c37cf131dbb6456",
+        "linked_origin_https_url": "https://images.17173.com/2012/news/2012/02/24/y0224cu01.jpg",
+        "origin_bytes_match": true,
+        "file_edit_timestamp": "2012:02:23 14:36:25",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "current_hp": 66,
+      "max_hp": 66,
+      "attack": 14,
+      "defense": 9,
+      "agility": 8,
+      "visible_element_bars": [
+        "水",
+        "火"
+      ],
+      "rebirth_count": null,
+      "candidate_references": [
+        {
+          "name": "查洛可利",
+          "template_id": 1057,
+          "row_sha256": "796c3998557ba8c6b252704b33546969a7e4d6cf4e075cc32b574cadd6cce8c8",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            398
+          ]
+        }
+      ],
+      "matching_compositions": 1304,
+      "initial_growth_calculated": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "翟贝里恩",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_article_lines": [
+        29,
+        40
+      ],
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/02/24/y0224cu02.jpg",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 262292,
+        "sha256": "0b40ff73100fe75c34a030cb970211f8e5f81acdfcf5f4a94064d79404be7f69",
+        "linked_origin_https_url": "https://images.17173.com/2012/news/2012/02/24/y0224cu02.jpg",
+        "origin_bytes_match": true,
+        "file_edit_timestamp": "2012:02:23 14:35:44",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 140,
+      "current_hp": 3508,
+      "max_hp": 3508,
+      "attack": 750,
+      "defense": 575,
+      "agility": 470,
+      "visible_element_bars": [
+        "火"
+      ],
+      "rebirth_count": null,
+      "candidate_references": [
+        {
+          "name": "翟貝里恩",
+          "template_id": 986,
+          "row_sha256": "a98522c81716ed77088ba55ffd401407a94c543299da0a052a204fc78c90b822",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            339
+          ]
+        }
+      ],
+      "matching_compositions": null,
+      "initial_growth_calculated": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "夏克",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_article_lines": [
+        23,
+        40
+      ],
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/02/24/y0224cu03.jpg",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 272013,
+        "sha256": "e070cb23ed045fa6cc283117f8bcda4a527f9f42983f6a2968aa96655fb5d181",
+        "linked_origin_https_url": "https://images.17173.com/2012/news/2012/02/24/y0224cu03.jpg",
+        "origin_bytes_match": true,
+        "file_edit_timestamp": "2012:02:23 14:36:55",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "current_hp": 78,
+      "max_hp": 78,
+      "attack": 17,
+      "defense": 9,
+      "agility": 10,
+      "visible_element_bars": [
+        "水"
+      ],
+      "rebirth_count": null,
+      "candidate_references": [],
+      "matching_compositions": null,
+      "initial_growth_calculated": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "莱福",
+      "source_id": "named_feb24",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_article_lines": [
+        17,
+        21
+      ],
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/02/24/y0224cu04.jpg",
+        "dimensions": [
+          640,
+          480
+        ],
+        "bytes": 237352,
+        "sha256": "92dbeb6dce84dd16e978dd8493600e521b63ae792264fefaa2af99f0ffd50ddf",
+        "linked_origin_https_url": "https://images.17173.com/2012/news/2012/02/24/y0224cu04.jpg",
+        "origin_bytes_match": true,
+        "file_edit_timestamp": "2012:02:23 14:35:09",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "current_hp": 56,
+      "max_hp": 56,
+      "attack": 13,
+      "defense": 9,
+      "agility": 8,
+      "visible_element_bars": [
+        "地",
+        "风"
+      ],
+      "rebirth_count": null,
+      "candidate_references": [],
+      "matching_compositions": null,
+      "initial_growth_calculated": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "prior_open_panel_pointer": [
+        "row",
+        "initial_panel"
+      ]
+    }
+  ],
+  "card_prize_rows": [
+    {
+      "name": "帖拉所伊朵",
+      "source_id": "cn_card_july",
+      "source_article_lines": [
+        24,
+        24
+      ],
+      "qualification": "BEIJING_WAEI_DATED_CARD_DRAW_ANNOUNCEMENT",
+      "role": "ANNOUNCED_DRAW_PRIZE",
+      "draw_window": [
+        "2003-08-01",
+        "2003-09-15"
+      ],
+      "exact_template_id": null,
+      "delivery_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "蒙奇",
+      "source_id": "cn_card_august",
+      "source_article_lines": [
+        22,
+        22
+      ],
+      "qualification": "BEIJING_WAEI_DATED_CARD_DRAW_ANNOUNCEMENT",
+      "role": "ANNOUNCED_DRAW_PRIZE",
+      "draw_window": [
+        "2003-08-01",
+        "2003-09-15"
+      ],
+      "exact_template_id": null,
+      "delivery_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "new_level1_catalogue_examples": 4,
+    "joint_compatible_catalogue_examples": 4,
+    "new_feb24_level1_screens": 3,
+    "new_feb24_level140_screens": 1,
+    "new_feb24_named_route_positions": 3,
+    "prior_laifu_route_positions_reused": 1,
+    "source_scoped_sheep_cn_album_positions": 8,
+    "source_scoped_sheep_tw_album_positions": 16,
+    "prior_2003_growth_observations_reused": 6,
+    "same_card_set_draw_announcements": 2,
+    "official_field_closures": 0
+  },
+  "next": "Seek an original honor-shop listing with server and honor costs, and a dated primary Super Lucky Card redemption rule that clarifies four-series entitlement. Keep conditional outputs and player examples scoped to their models and sources."
+}

@@ -8,7 +8,7 @@ from hashlib import sha256
 from itertools import product
 import json
 from struct import pack, unpack
-from pet_source_screen_query import load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY
+from pet_source_screen_query import load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY, PERIOD_SHEEP_HONOR
 from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
@@ -1005,6 +1005,32 @@ def verify_mainland_horse_panels():
     print("PET_MAINLAND_HORSE_PANEL_REPLAY_PASS panels=8 joint_matches=3 marginal_exclusions=4 joint_only_exclusions=1")
 
 
+def verify_sheep_honor_panels():
+    filename, blob = PERIOD_SHEEP_HONOR
+    data = load(PREFIX + filename, blob, read_local)
+    no_promotion(data)
+    tallies = {}
+    for i, row in enumerate(data["legacy_rows"]):
+        tally = replay(row["saved_level1_model"])
+        require(row["candidate_reference"]["template_id"] == 1056 + i
+                and tally[tuple(row["panel"])] == row["matching_compositions"] > 0,
+                "sheep catalogue example replay")
+        tallies[row["name"]] = tally
+    require(len(tallies) == 4, "four sheep candidates")
+    rows = data["panel_rows"]
+    require([r["level"] for r in rows] == [1, 140, 1, 1]
+            and [len(r["candidate_references"]) for r in rows] == [1, 1, 0, 0]
+            and len({r["image"]["sha256"] for r in rows}) == 4
+            and all(r["current_hp"] == r["max_hp"] and r["rebirth_count"] is None for r in rows),
+            "February 24 promotion panels and scope")
+    water, *other = rows
+    panel = tuple(water[key] for key in ("max_hp", "attack", "defense", "agility"))
+    require(water["name"] == "查洛可利" and tallies[water["name"]][panel] == water["matching_compositions"] == 1304
+            and all(r["matching_compositions"] is None and not r["initial_growth_calculated"] for r in other),
+            "February 24 water sheep joint match and remaining model limits")
+    print("PET_SHEEP_HONOR_PANEL_REPLAY_PASS catalogue=4 matched=4 promotional_panels=4 comparable=1 matched=1")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1029,3 +1055,4 @@ if __name__ == "__main__":
     verify_category_1()
     verify_category_28_full_table()
     verify_mainland_horse_panels()
+    verify_sheep_honor_panels()
