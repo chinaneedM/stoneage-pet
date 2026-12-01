@@ -10,7 +10,8 @@ from pet_source_screen_query import load, no_promotion, PREFIX
 from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
-RED_SEGMENTS = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2cb88423d59e43070d572656")]
+RED_SEGMENTS = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2cb88423d59e43070d572656"),
+                ("TW-catalogue-25-red-current-263-415.json", "cb4df808d9bdda680531f01ac6f67f73e9061632")]
 
 def cents(v):
     return int((Decimal(str(v))*100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
@@ -91,6 +92,7 @@ def verify():
         total.update(counts)
     require(total["sample_positions"]==data["summary"]["numeric_sample_positions"]==1809 and total["group_count"]==data["summary"]["numeric_groups"]==1321 and data["summary"]["official_closures"]==0, "base totals")
     pos=161
+    previous_segment=None
     red=data["rows"][2]
     for name,pin in RED_SEGMENTS:
         part=load(PREFIX+name,pin,read_local)
@@ -99,6 +101,8 @@ def verify():
         prefix=part["prefix_reuse"]
         require(prefix["old_snapshot_lines"]==red["source"]["sample_lines"] and prefix["new_snapshot_lines"]==[73,160] and prefix["offset"]==3 and prefix["positions"]==88 and prefix["exact_numeric_tuples_verified"] is True, "prefix relation")
         require(part["source"]["rendered_line_count"]==641 and part["segment"]["lines"][0]==pos, "current snapshot")
+        if previous_segment is not None:
+            require(part["previous_segment"] == previous_segment, "segment predecessor and anchor")
         counts=Counter({k:0 for k in part["segment"]["counts"]})
         patterns=Counter()
         seen=set()
@@ -122,8 +126,9 @@ def verify():
                 counts["any_match"]+=n*(pattern!="NONE")
                 counts["no_match"]+=n*(pattern=="NONE")
         require(pos==part["segment"]["lines"][1]+1==part["source"]["next_sample_line"] and dict(counts)==part["segment"]["counts"] and dict(patterns)==part["segment"]["patterns"] and len(seen)==part["segment"]["distinct_tuples"] and part["official_closures"]==0, "segment totals")
-    require(pos==263,"remaining red cursor")
-    print("PET_TYRANNO_STAGED_REPLAY_PASS base_positions=1809 new_red_positions=102 next_red_line=263 official_closures=0")
+        previous_segment={"path":PREFIX+name,"blob":pin,"last_line":pos-1,"anchor_values":part["segment"]["groups"][-1]["values"]}
+    require(pos==416,"remaining red cursor")
+    print("PET_TYRANNO_STAGED_REPLAY_PASS base_positions=1809 new_red_positions=255 next_red_line=416 official_closures=0")
 
 if __name__ == "__main__":
     verify()
