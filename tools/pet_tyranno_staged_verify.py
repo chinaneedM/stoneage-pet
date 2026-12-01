@@ -4,7 +4,9 @@ segments. This checks arithmetic and integrity, not official deployment or sourc
 """
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
+from hashlib import sha256
 from itertools import product
+import json
 from struct import pack, unpack
 from pet_source_screen_query import load, no_promotion, PREFIX
 from pet_native_evidence import read_local, require
@@ -718,6 +720,58 @@ def verify_category_5():
     print("PET_BELO_REPLAY_PASS positions=365 eligible=167 matches=21 exclusions=146 official_closures=0")
 
 
+def verify_category_4():
+    data = load(PREFIX + "TW-catalogue-04-wubaby.json", "32c81c316fc1960a28c2ef48ae6cffc3c07e3a60", read_local)
+    verify_compact_family(data, range(25, 33), [[31], [32], [33], [34, 1064], [735], [736], [737], [738]], "Wubaby")
+    readback = data["source_readback"]
+    audit = readback["traceable_audit"]
+    require(readback["staged_input"]["git_blob"] == "c0069efbb9c8d4ff49ad7b0fe538a3785c1045ec"
+            and len(audit["receipts"]) == len(data["rows"]), "Wubaby staged receipt and page coverage")
+    counts = Counter()
+    for row, proof in zip(data["rows"], audit["receipts"]):
+        source = row["source"]
+        start, end = source["sample_lines"]
+        staged_start, staged_end = proof["staged_prefix_range"]
+        values = [group["values"] for group in row["sample_groups"]
+                  for _ in range(group["lines"][0], group["lines"][1] + 1)]
+        prefix_count = staged_end - staged_start + 1
+        require(start == staged_start and staged_end <= end
+                and row["web_id"] == proof["web_id"] and source["url"] == proof["url"]
+                and proof["range"] == proof["live_range"] == [start, end]
+                and proof["live_line_count"] == source["rendered_line_count"] and proof["stored_line_offset"] == 0
+                and proof["positions"] == len(values) and proof["staged_prefix_positions"] == prefix_count
+                and proof["summary_matches"] and proof["footer_confirmed"] and not proof["corrections"]
+                and source["traceable_full_numeric_readback"] == proof, "Wubaby readback positions")
+        for key, records in (("staged_numeric_sha256", values[:prefix_count]), ("verified_numeric_sha256", values)):
+            digest = sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
+            require(digest == proof[key], "Wubaby numeric receipt digest")
+        cn, tw = row["cn_compiled_positions"], row["tw_compiled_positions"]
+        require(len(cn) == 2 and len(tw) == 4
+                and all(c["blob"] == data["pins"]["cn_album"] for c in cn)
+                and all(c["blob"] == data["pins"]["tw_album"] for c in tw)
+                and len({c["portrait_alias"] for c in cn + tw}) == 1, "Wubaby compiled carrier scope")
+        counts.update(positions=len(values), staged=prefix_count, cn=len(cn), tw=len(tw))
+    require(counts == {"positions": 945, "staged": 223, "cn": 16, "tw": 32}
+            and audit["verified_positions"] == counts["positions"]
+            and audit["corrected_positions"] == 0
+            and readback["staged_input"]["verified_positions"] == counts["staged"],
+            "Wubaby cumulative readback scope")
+    rows = data["rows"]
+    require(rows[0]["sample_groups"][0]["values"] == [0] * 11
+            and any(g["lines"] == [75, 77] and g["values"][3] == 77 for g in rows[2]["sample_groups"])
+            and any(g["lines"] == [78, 80] and g["values"][4] == 45 for g in rows[2]["sample_groups"]),
+            "Wubaby literal sentinel and Ukalu anomalies")
+    two_templates = rows[3]["candidate_comparisons"]
+    require(two_templates[0]["row_sha256"] != two_templates[1]["row_sha256"]
+            and rows[3]["eligible_candidate_match_patterns"] == {"34+1064": 2},
+            "Wubaby same-label master ambiguity")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 160 and summary["matches"] == 34 and summary["exclusions"] == 126
+            and summary["zero_growth"] == 3 and summary["printed_total_difference"] == 267,
+            "Wubaby replay totals")
+    print("PET_WUBABY_REPLAY_PASS positions=945 eligible=160 matches=34 exclusions=126 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -736,3 +790,4 @@ if __name__ == "__main__":
     verify_category_7()
     verify_category_6()
     verify_category_5()
+    verify_category_4()
