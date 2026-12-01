@@ -484,6 +484,54 @@ def verify_category_10():
     print("PET_HUMAN_DRAGON_REPLAY_PASS positions=2546 eligible=1386 matches=1076 exclusions=310 official_closures=0")
 
 
+
+def verify_category_9():
+    data = load(PREFIX + "TW-catalogue-09-skateboards.json", "789c4565e840ceaa278a51b2bea97db057cf9ab0", read_local)
+    verify_compact_family(data, range(65, 73), [[n] for n in range(81, 89)], "skateboards")
+    audit = data["source_readback"]["traceable_audit"]
+    full = count = 0
+    for row in data["rows"]:
+        source = row["source"]
+        bounds = source["sample_lines"]
+        expected = set(range(bounds[0], bounds[1] + 1)) if bounds else set()
+        covered = set()
+        receipts = [p for p in audit["receipts"] if p["web_id"] == row["web_id"]]
+        require(bool(receipts), "cat9 missing source receipt")
+        for proof in receipts:
+            span = proof["range"]
+            positions = set(range(span[0], span[1] + 1)) if span else set()
+            require(not (covered & positions) and positions <= expected
+                    and len(positions) == proof["positions"] == proof["matched_before_correction"]
+                    and not proof["corrections"] and proof["source_line_count"] == source["rendered_line_count"],
+                    "cat9 receipt coverage")
+            covered.update(positions)
+        require(covered == expected and len(covered) == row["numeric_positions"]
+                and source["traceable_full_numeric_readback"]["positions"] == len(expected)
+                and receipts[-1]["footer_confirmed"], "cat9 full readback")
+        count += len(covered)
+        full += 1
+        require(len(row["cn_compiled_positions"]) == 2 and len(row["tw_compiled_positions"]) == 4,
+                "cat9 portrait scope")
+        require(len({r["portrait_alias"] for r in row["cn_compiled_positions"] + row["tw_compiled_positions"]}) == 1,
+                "cat9 portrait alias")
+    require(count == audit["verified_positions"] == data["summary"]["traceable_verified_positions"] == 1955
+            and full == data["summary"]["traceable_verified_full_pages"] == 8
+            and data["summary"]["traceable_pending_positions"] == 0, "cat9 cumulative scope")
+    require([r["web_id"] for r in data["rows"] if not r["numeric_positions"]] == [70, 72],
+            "cat9 literal empty tables")
+    row = data["rows"][-1]
+    require(row["reported_element_points"] == [2, 0, 8, 0]
+            and row["candidate_comparisons"][0]["master_elements"] == [20, 0, 0, 80]
+            and not row["candidate_comparisons"][0]["element_agreement"], "cat9 element conflict")
+    require(any(g["lines"] == [1376, 1385] and g["values"][8] == 6.98 for g in data["rows"][1]["sample_groups"]),
+            "cat9 literal high defense growth")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 994 and summary["matches"] == 881 and summary["exclusions"] == 113
+            and summary["growth_conflict"] == 927 and summary["printed_total_difference"] == 625,
+            "cat9 replay totals")
+    print("PET_SKATEBOARD_REPLAY_PASS positions=1955 eligible=994 matches=881 exclusions=113 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -497,3 +545,4 @@ if __name__ == "__main__":
     verify_category_12()
     verify_category_11()
     verify_category_10()
+    verify_category_9()
