@@ -2781,6 +2781,8 @@ def period_numeric_rows(read=read_local):
          range(97, 105), [205, 10, 154, 73, 31, 27, 2, 46]),
         (("TW-catalogue-12-kebit.json", "9b2beb1d52427d7b55dc93ec98fb2f33060d5ef3"),
          range(89, 97), [51, 13, 129, 237, 1, 0, 1, 1]),
+        (("TW-catalogue-11-rabbits.json", "bee1ab7082b9aeb4c12ca8fc6c74040dff205799"),
+         range(81, 89), [76, 1, 4, 850, 6, 5, 14, 5]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -2814,7 +2816,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":312}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":320}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3071,6 +3073,13 @@ def verify_period_numeric(rows):
     empty = select_period_numeric(cat12, name="昆依特")
     require(len(empty) == 1 and empty[0]["record"]["query_coverage"]["sample_positions"] == 0,
             "cat12 empty table remains queryable")
+    cat11 = [r for r in rows if r["source"]["git_blob"] == "bee1ab7082b9aeb4c12ca8fc6c74040dff205799"]
+    require(len(cat11) == 8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat11) == 961,
+            "cat11 exact source coverage")
+    for label, ids in (("克克爾", [102, 1063]), ("里斯基", [104, 589])):
+        pair = select_period_numeric(cat11, name=label)
+        require(len(pair) == 1 and [c["template_id"] for c in pair[0]["candidate_references"]] == ids,
+                "cat11 same-name candidate identities")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

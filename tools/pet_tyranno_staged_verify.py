@@ -377,6 +377,22 @@ def verify_category_12():
     print("PET_KEBI_REPLAY_PASS positions=433 matches=149 exclusions=252 official_closures=0")
 
 
+def verify_category_11():
+    data = load(PREFIX + "TW-catalogue-11-rabbits.json", "bee1ab7082b9aeb4c12ca8fc6c74040dff205799", read_local)
+    verify_compact_family(data, range(81, 89), [[101], [102, 1063], [103], [104, 589], [757], [758], [759], [760]], "rabbits")
+    require(data["summary"]["numeric_positions"] == 961 and data["source_readback"]["full_numeric_positions"] == 961
+            and data["source_readback"]["full_numeric_pages"] == 8, "rabbit source scope")
+    require(data["source_readback"]["rows"] == [[r["web_id"], r["source"]["rendered_line_count"], *r["source"]["sample_lines"], r["numeric_positions"]] for r in data["rows"]], "rabbit readback boundaries")
+    for row in (data["rows"][1], data["rows"][3]):
+        require(replay(row["candidate_comparisons"][0]) == replay(row["candidate_comparisons"][1]), "rabbit dual conditional equivalence")
+    row = data["rows"][3]
+    require(row["source"]["independent_suffix_readback"]["positions"] == 401 and row["source"]["independent_prefix_readback"]["positions"] == 449, "rabbit split readback")
+    require(row["reported_element_points"] == [2, 9, 0, 0] and all(c["master_elements"] == [20, 80, 0, 0] and not c["element_agreement"] for c in row["candidate_comparisons"]), "rabbit element conflict")
+    require(row["source"]["boundary_corrections"][0]["lines"] == [475, 476] and any(g["lines"] == [475, 503] and g["values"][6] == 9 for g in row["sample_groups"]), "rabbit boundary correction")
+    require(data["replay"]["summary"]["matches"] == 838 and data["replay"]["summary"]["exclusions"] == 26, "rabbit panel replay totals")
+    print("PET_RABBITS_REPLAY_PASS positions=961 matches=838 exclusions=26 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -388,3 +404,4 @@ if __name__ == "__main__":
     verify_categories_14_and_15()
     verify_category_13()
     verify_category_12()
+    verify_category_11()
