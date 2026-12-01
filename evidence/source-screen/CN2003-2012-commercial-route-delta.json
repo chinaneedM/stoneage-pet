@@ -1,0 +1,257 @@
+{
+  "schema": "CN2003_2012_COMMERCIAL_ROUTE_DELTA_R1",
+  "date": "2026-12-02",
+  "pet_base": "2571860dec0e9125cd8a3fa46452b540a2f76456",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC only: additional contemporaneous player reports and dated honor-shop corroboration; prior claims linked, not re-imported.",
+  "original_assets_published": false,
+  "official_same_deployment_verified": false,
+  "prior_pins": [
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-PET85-YEAR2011-CN85-TW-OFFICIAL-PET-EVENT-CANDIDATES-R1.json",
+      "blob": "e6a6fce5f548203c09d9a8c1caca4a2c4dd0dbf4",
+      "pointers": [
+        [
+          "sources",
+          4
+        ],
+        [
+          "sources",
+          5
+        ],
+        [
+          "exact_event_contracts",
+          "2011_CN_JUN_JUL_SHOP"
+        ]
+      ]
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-34-CN2011-2012-PERIOD-FIELD-WITNESSES-R1.json",
+      "blob": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+      "pointers": [
+        [
+          "sources",
+          "DEC01"
+        ],
+        [
+          "rows",
+          10
+        ],
+        [
+          "rows",
+          11
+        ],
+        [
+          "rows",
+          12
+        ],
+        [
+          "rows",
+          13
+        ]
+      ]
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-11-2003-SHEEP-YEAR-PC-SOURCES-R1.json",
+      "blob": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+      "pointers": [
+        [
+          "dated_reports",
+          0
+        ],
+        [
+          "dated_reports",
+          2
+        ],
+        [
+          "dated_reports",
+          3
+        ]
+      ]
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "2571860dec0e9125cd8a3fa46452b540a2f76456",
+      "path": "evidence/source-screen/TW-CN-sheep-year-and-honor-shop.json",
+      "blob": "4ab41131f1172fd3836f184bab366a4bccb913d8",
+      "pointers": [
+        [
+          "legacy_rows"
+        ],
+        [
+          "honor_shop_version_evidence"
+        ],
+        [
+          "mainland_card_program"
+        ]
+      ]
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "2571860dec0e9125cd8a3fa46452b540a2f76456",
+      "path": "evidence/source-screen/CN2002-2012-horse-year-history.json",
+      "blob": "5200b54457cd19cdc5e32f89adf2aed164e1bf6a",
+      "pointers": [
+        [
+          "profile_rows"
+        ],
+        [
+          "product_date_context"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "CN20030704",
+      "date": "2003-07-04",
+      "url": "https://news.17173.com/z/stoneage/content/2003-7-4/n30_947121.html?_platform=PC",
+      "title": "论石器商业宠",
+      "grade": "CONTEMPORARY_PLAYER_FIRST_PERSON_AND_COMMENTARY",
+      "rendered_lines": [
+        13,
+        25
+      ],
+      "raw_html_sha256": null,
+      "claims": {
+        "server_as_reported": "北京电信2",
+        "old_horse_four_purchases_reported": true,
+        "price_at_purchase_cny_each": 100,
+        "level_as_reported": "100多级",
+        "growth_order_source": "wind fire water earth",
+        "growth_observations": [
+          {
+            "element": "wind",
+            "as_printed": "5.6几"
+          },
+          {
+            "element": "fire",
+            "as_printed": "近5.3"
+          },
+          {
+            "element": "water",
+            "as_printed": "5.0几"
+          },
+          {
+            "element": "earth",
+            "as_printed": "5.2"
+          }
+        ],
+        "rebirth_count": null,
+        "initial_panel": null,
+        "exact_level": null,
+        "exact_name_or_template": null,
+        "new_year_family_context": {
+          "four_colors_reported": true,
+          "contemporaneous_with_werewolf_and_magic_beast_market": true,
+          "reported_high_growth": "5.9",
+          "upper_bound_verified": false
+        }
+      },
+      "limit": "First-person old-year account, not named horse/template identity; new-year statement is family commentary, not a measured range."
+    },
+    {
+      "id": "CN20030820",
+      "date": "2003-08-20",
+      "url": "https://games.sina.com.cn/z/2003-08-20/37158.shtml",
+      "title": "石器出宠〓走向灭亡",
+      "grade": "CONTEMPORARY_PLAYER_REPRODUCED_PRODUCT_LIST",
+      "rendered_lines": [
+        25,
+        25
+      ],
+      "raw_html_sha256": null,
+      "claims": {
+        "product": "石器时代宠物进化史新年兽卡",
+        "reported_launch": "2003-01-20",
+        "reported_retail_price_cny": 198,
+        "super_lucky_card_launch": "2003-05-19",
+        "super_lucky_card_price_cny": 3,
+        "product_dates_corroboration_only": true,
+        "per_pet_entitlement": null
+      },
+      "limit": "Author attributes list to operator site; original product entitlement not recovered; not proof of a second campaign or named sheep award."
+    },
+    {
+      "id": "CN20120129",
+      "date": "2012-01-29",
+      "url": "https://games.sina.com.cn/o/n/2012-01-29/1138576746.shtml",
+      "title": "畅享寒假《石器时代》精彩活动加豪礼",
+      "grade": "DATED_PORTAL_PROMOTION",
+      "rendered_lines": [
+        259,
+        268
+      ],
+      "raw_html_sha256": null,
+      "claims": {
+        "label": "洛奇斯德",
+        "route": "HONOR_SHOP",
+        "currency": "荣誉值",
+        "cost": null,
+        "version": null,
+        "actual_delivery_verified": false
+      },
+      "limit": "Later dated name-level corroboration; not assumed continuous uninterrupted availability or independent same-deployment verification."
+    },
+    {
+      "id": "CN20111205",
+      "date": "2011-12-05",
+      "url": "https://news.yzz.cn/internalnews/2011%2C404664.shtml",
+      "title": "战宠来袭《石器时代》三大活动给力上线",
+      "grade": "INDEXED_OPERATOR_CREDITED_PROMOTION_DIRECT_OPEN_REDIRECT_LOOP",
+      "raw_html_sha256": null,
+      "claims": {
+        "version": "CN8.5",
+        "names": [
+          "洛斯恩",
+          "洛斯德",
+          "洛斯奈",
+          "洛斯奇"
+        ],
+        "route": "HONOR_AND_VOUCHER_SHOPS",
+        "reported_discount_honor": 300,
+        "wording": "本周结束前",
+        "exact_end_date": null,
+        "actual_price_verified": false
+      },
+      "limit": "Search-index text only; Dec 1 prior receipt already contains 300/888. Different publication date and relative week wording do not establish an extended effective deadline."
+    }
+  ],
+  "deduplication": {
+    "bounded_repo_search": [
+      "n30_947121",
+      "37158.shtml",
+      "1138576746",
+      "404664",
+      "1017512198",
+      "20110620094300212",
+      "2624988",
+      "n978_894203",
+      "guide/11.htm"
+    ],
+    "prior_results_not_new": [
+      "June 2011 shop announcement",
+      "July 2011 three permanent shop pets",
+      "December 2011 Los family advertised 300 and later 888",
+      "2003 card direct redemption",
+      "WGS points reward table"
+    ],
+    "last_turn_correction": "July 2011 named route was already archived in PET85; do not count as new."
+  },
+  "summary": {
+    "new_player_old_year_growth_observations": 4,
+    "new_rendered_pages": 3,
+    "new_indexed_corroboration": 1,
+    "new_named_template_field_closures": 0,
+    "new_official_species": 0,
+    "original_shop_table_acquired": false,
+    "official_card_entitlement_acquired": false
+  },
+  "next": "Stop repeating same honor-shop/card search absent primary new lead. Prioritize original PC pet master or source-bounded unresolved R124 identity/skill/acquisition rows; use prior receipts via pointer. Keep exact shop costs and four-series card entitlement open."
+}
