@@ -6095,7 +6095,7 @@
           385
         ],
         "expected_last_line_if_standard_footer": 385,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "footer_confirmed": true,
         "continuation_receipts": [
           {
@@ -6138,7 +6138,21 @@
             "footer_confirmed": true,
             "scope": "Live numbered source transcription, numeric columns only; overlapping anchor checked. Independent readback pending."
           }
-        ]
+        ],
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "868cc91baf2a29f34c882dd2c102cd990cf3a7d7",
+          "range": [
+            73,
+            385
+          ],
+          "positions": 313,
+          "matched_after_correction": 313,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         8,
@@ -8087,11 +8101,11 @@
     "exact_master_candidates": 8,
     "official_closures": 0,
     "numeric_groups": 356,
-    "traceable_verified_positions": 329,
-    "traceable_verified_full_pages": 6,
-    "traceable_pending_positions": 1626
+    "traceable_verified_positions": 642,
+    "traceable_verified_full_pages": 7,
+    "traceable_pending_positions": 1313
   },
-  "next": "Independently verify remaining pages 66 (1313 positions) and 68 (313 positions), then resource pointers, conditional replay and query integration. Pages 65,67,69,70,71,72 complete readback; do not repeat.",
+  "next": "Independently verify page 66 (1313 positions, lines 73–1385). Other seven pages fully read back including two empty tables; do not repeat. Then resource pointers, conditional replay and query integration.",
   "source_readback": {
     "traceable_audit": {
       "receipts": [
@@ -8184,9 +8198,39 @@
           "summary_matches": true,
           "footer_confirmed": true,
           "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 68,
+          "url": "https://welovesa.com/pet.php?pet_id=068&pet_type=9",
+          "range": [
+            73,
+            385
+          ],
+          "positions": 313,
+          "matched_before_correction": 313,
+          "corrections": [],
+          "source_blob": "868cc91baf2a29f34c882dd2c102cd990cf3a7d7",
+          "source_line_count": 389,
+          "windows": [
+            [
+              64,
+              172
+            ],
+            [
+              75,
+              298
+            ],
+            [
+              294,
+              388
+            ]
+          ],
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of actual numbered live source numeric columns and summary; every expanded position compared; contributor identifiers omitted."
         }
       ],
-      "verified_positions": 329
+      "verified_positions": 642
     },
     "scope": "Only independently re-opened and transcribed live source positions; empty tables recorded separately."
   }
