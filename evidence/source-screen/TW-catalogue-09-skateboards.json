@@ -41,7 +41,7 @@
           381
         ],
         "expected_last_line_if_standard_footer": 381,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "footer_confirmed": true,
         "continuation_receipts": [
           {
@@ -74,7 +74,21 @@
             "footer_confirmed": true,
             "scope": "Numbered live source transcription, eleven numeric fields only; overlapping anchor checked. Independent suffix readback pending."
           }
-        ]
+        ],
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": [
+            74,
+            381
+          ],
+          "positions": 308,
+          "matched_after_correction": 308,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         10,
@@ -5810,8 +5824,22 @@
           80
         ],
         "expected_last_line_if_standard_footer": 80,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
-        "footer_confirmed": true
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "footer_confirmed": true,
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": [
+            73,
+            80
+          ],
+          "positions": 8,
+          "matched_after_correction": 8,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         0,
@@ -7278,8 +7306,22 @@
           83
         ],
         "expected_last_line_if_standard_footer": 83,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
-        "footer_confirmed": true
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "footer_confirmed": true,
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": [
+            73,
+            83
+          ],
+          "positions": 11,
+          "matched_after_correction": 11,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         5,
@@ -7607,7 +7649,18 @@
         "sample_lines": null,
         "expected_last_line_if_standard_footer": null,
         "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE",
-        "footer_confirmed": true
+        "footer_confirmed": true,
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": null,
+          "positions": 0,
+          "matched_after_correction": 0,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         5,
@@ -7729,8 +7782,22 @@
           74
         ],
         "expected_last_line_if_standard_footer": 74,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
-        "footer_confirmed": true
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "footer_confirmed": true,
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": [
+            73,
+            74
+          ],
+          "positions": 2,
+          "matched_after_correction": 2,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         0,
@@ -7889,7 +7956,18 @@
         "sample_lines": null,
         "expected_last_line_if_standard_footer": null,
         "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE",
-        "footer_confirmed": true
+        "footer_confirmed": true,
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "range": null,
+          "positions": 0,
+          "matched_after_correction": 0,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         2,
@@ -8008,7 +8086,108 @@
     "pending_expected_positions": 0,
     "exact_master_candidates": 8,
     "official_closures": 0,
-    "numeric_groups": 356
+    "numeric_groups": 356,
+    "traceable_verified_positions": 329,
+    "traceable_verified_full_pages": 6,
+    "traceable_pending_positions": 1626
   },
-  "next": "All eight displayed tables transcribed, including two empty tables and 1955 positions. Independently read back all numeric positions and source summaries; verify portrait and master pointers, conditional replay and query integration. No further first-pass extraction needed."
+  "next": "Independently verify remaining pages 66 (1313 positions) and 68 (313 positions), then resource pointers, conditional replay and query integration. Pages 65,67,69,70,71,72 complete readback; do not repeat.",
+  "source_readback": {
+    "traceable_audit": {
+      "receipts": [
+        {
+          "web_id": 65,
+          "url": "https://welovesa.com/pet.php?pet_id=065&pet_type=9",
+          "range": [
+            74,
+            381
+          ],
+          "positions": 308,
+          "matched_before_correction": 308,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 385,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 67,
+          "url": "https://welovesa.com/pet.php?pet_id=067&pet_type=9",
+          "range": [
+            73,
+            80
+          ],
+          "positions": 8,
+          "matched_before_correction": 8,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 84,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 69,
+          "url": "https://welovesa.com/pet.php?pet_id=069&pet_type=9",
+          "range": [
+            73,
+            83
+          ],
+          "positions": 11,
+          "matched_before_correction": 11,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 87,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 70,
+          "url": "https://welovesa.com/pet.php?pet_id=070&pet_type=9",
+          "range": null,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 77,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 71,
+          "url": "https://welovesa.com/pet.php?pet_id=071&pet_type=9",
+          "range": [
+            73,
+            74
+          ],
+          "positions": 2,
+          "matched_before_correction": 2,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 78,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        },
+        {
+          "web_id": 72,
+          "url": "https://welovesa.com/pet.php?pet_id=072&pet_type=9",
+          "range": null,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "049bc50697b5dc015a283a419cbfaa444d2a23d9",
+          "source_line_count": 77,
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of live numbered source numeric columns and summary, including empty table where applicable; contributor names omitted."
+        }
+      ],
+      "verified_positions": 329
+    },
+    "scope": "Only independently re-opened and transcribed live source positions; empty tables recorded separately."
+  }
 }
