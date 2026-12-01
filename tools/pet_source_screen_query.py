@@ -2773,6 +2773,10 @@ def period_numeric_rows(read=read_local):
          range(129, 137), [6, 0, 1, 0, 2, 1, 514, 0]),
         (('TW-catalogue-16-tigers.json', '4792578c3a2f7256e390c202fc3ce8444a2a8929'),
          [121, 122, 123, 124, 125, 127, 128, 1000], [312, 377, 114, 157, 58, 66, 18, 19]),
+        (('TW-catalogue-15-kakels.json', '9abbc61968e0a9c68f88bb30408430f45c92097a'),
+         range(113, 121), [8, 28, 7, 44, 0, 15, 1, 0]),
+        (('TW-catalogue-14-buke.json', '205974fbd29a1c0ad92e5b36686ac34955905151'),
+         range(105, 113), [6, 6, 6, 309, 1, 1, 3, 0]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -2806,7 +2810,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":280}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":296}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3037,6 +3041,15 @@ def verify_period_numeric(rows):
     require(len(tiger) == 1 and [c["template_id"] for c in tiger[0]["candidate_references"]] == [524]
             and tiger[0]["record"]["other_name_graphic_reference"]["template_id"] == 193,
             "cat16 shared graphic and separate tiger names")
+    kakel = [r for r in select_period_numeric(rows, name="卡克爾", template=181)
+             if r["source"]["git_blob"] == "9abbc61968e0a9c68f88bb30408430f45c92097a"]
+    require(len(kakel) == 1 and kakel[0]["record"]["query_coverage"]["sample_positions"] == 8
+            and kakel[0]["record"]["reported_level1_acquisition_context"][0]["reported_coordinates"] == [[81, 1140]],
+            "cat15 exact name and coordinates")
+    buke = [r for r in select_period_numeric(rows, name="多洛加", template=174)
+            if r["source"]["git_blob"] == "205974fbd29a1c0ad92e5b36686ac34955905151"]
+    require(len(buke) == 1 and buke[0]["record"]["query_coverage"]["sample_positions"] == 309,
+            "cat14 full table")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
