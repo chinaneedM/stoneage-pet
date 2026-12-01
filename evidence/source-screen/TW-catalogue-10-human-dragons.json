@@ -22747,7 +22747,7 @@
           80,
           297
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "expected_last_line_if_standard_footer": 297,
         "prior_rendered_line_count": 302,
         "prior_sample_lines": [
@@ -22794,6 +22794,20 @@
           ],
           "footer_confirmed": true,
           "scope": "Numeric columns only; manually transcribed from actual reopened web rendering. New suffix independent readback pending."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "ceb5d798eafa5a91835c32c9b1f8d54caf6c6cc8",
+          "range": [
+            80,
+            297
+          ],
+          "positions": 218,
+          "matched_after_correction": 218,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
         }
       },
       "reported_element_points": [
@@ -30213,7 +30227,7 @@
           79,
           312
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "expected_last_line_if_standard_footer": 312,
         "prior_rendered_line_count": 316,
         "prior_sample_lines": [
@@ -30260,6 +30274,20 @@
           ],
           "footer_confirmed": true,
           "scope": "Numeric columns only; manually transcribed from actual reopened web rendering. New suffix independent readback pending."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "ceb5d798eafa5a91835c32c9b1f8d54caf6c6cc8",
+          "range": [
+            79,
+            312
+          ],
+          "positions": 234,
+          "matched_after_correction": 234,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
         }
       },
       "reported_element_points": [
@@ -36852,9 +36880,9 @@
     "independent_readback_positions": 238,
     "full_numeric_readback_pages": 5,
     "pending_independent_readback_positions": 2308,
-    "traceable_verified_positions": 1672,
-    "traceable_verified_full_pages": 11,
-    "traceable_pending_positions": 874
+    "traceable_verified_positions": 2124,
+    "traceable_verified_full_pages": 13,
+    "traceable_pending_positions": 422
   },
   "source_readback": {
     "scope": "All fourteen tables stored as complete transcriptions; latest live retrieval confirms page 74 lines 589–656 against stored numeric positions and appends 374 through actual footer. Prior source receipts not independently established by current comparison; full source readback required before acceptance.",
@@ -37279,9 +37307,85 @@
           "footer_confirmed": true,
           "summary_matches": true,
           "method": "Independent transcription of every visible numbered numeric source tuple and comparison against pinned draft. Exact source corrections only; contributor field omitted."
+        },
+        {
+          "web_id": 77,
+          "url": "https://welovesa.com/pet.php?pet_id=077&pet_type=10",
+          "range": [
+            80,
+            297
+          ],
+          "positions": 218,
+          "matched_before_correction": 218,
+          "corrections": [],
+          "source_blob": "ceb5d798eafa5a91835c32c9b1f8d54caf6c6cc8",
+          "source_line_count": 301,
+          "windows": [
+            [
+              80,
+              141
+            ],
+            [
+              106,
+              179
+            ],
+            [
+              180,
+              262
+            ],
+            [
+              252,
+              300
+            ]
+          ],
+          "footer_confirmed": true,
+          "summary_matches": true,
+          "method": "Independent transcription of the eleven factual numeric columns from live numbered webpage rendering, complete contiguous positions and footer, compared to expanded pinned Git draft; contributor identifiers excluded. Direct HTTP download unavailable due to DNS in local execution environment."
+        },
+        {
+          "web_id": 410,
+          "url": "https://welovesa.com/pet.php?pet_id=410&pet_type=10",
+          "range": [
+            79,
+            312
+          ],
+          "positions": 234,
+          "matched_before_correction": 234,
+          "corrections": [],
+          "source_blob": "ceb5d798eafa5a91835c32c9b1f8d54caf6c6cc8",
+          "source_line_count": 316,
+          "windows": [
+            [
+              79,
+              143
+            ],
+            [
+              112,
+              180
+            ],
+            [
+              144,
+              258
+            ],
+            [
+              177,
+              253
+            ],
+            [
+              221,
+              315
+            ],
+            [
+              265,
+              315
+            ]
+          ],
+          "footer_confirmed": true,
+          "summary_matches": true,
+          "method": "Independent transcription of the eleven factual numeric columns from live numbered webpage rendering, complete contiguous positions and footer, compared to expanded pinned Git draft; contributor identifiers excluded. Direct HTTP download unavailable due to DNS in local execution environment."
         }
       ],
-      "verified_positions": 1672,
+      "verified_positions": 2124,
       "qualification": "Only current independently retrievable source windows count in this audit. Historical readback claims retained separately, not sufficient for acceptance without corroboration."
     }
   },
@@ -38503,7 +38607,7 @@
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Complete independent source readback for remaining three ordinary tables: 76 (422), 77 (218), 410 (234), total 874. Pages 73 and 75 verified, two source corrections on page 73 retained; no repeat. Refresh provisional replay and integrate query after source gate. Five modified labels retain exact-master identity gaps; no official closures.",
+  "next": "Complete independent source readback for last ordinary table 76 (422 positions, lines 80–501). Pages 77 and 410 verified end-to-end with zero corrections, no repeat. Refresh provisional replay on corrected numeric rows and integrate query only after source gate. Five modified labels retain exact-master identity gaps; no official closures.",
   "modified_identity_probe": {
     "date": "2026-12-01",
     "scope": "Five distinct modified catalogue labels; ten image/portrait link targets checked, all main-host fetches HTTP 403. One alternate-host trial inaccessible. Cross-check same-base-label compiled portrait aliases against existing pinned pointers, not image identity.",
