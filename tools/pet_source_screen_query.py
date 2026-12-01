@@ -2797,6 +2797,8 @@ def period_numeric_rows(read=read_local):
          range(25, 33), [18, 7, 878, 2, 34, 1, 4, 1]),
         (("TW-catalogue-03-kami.json", "9a6fbfeb6d75a7e6217413e8e85ebc5aa24ceacd"),
          range(17, 25), [20, 4, 148, 1, 0, 0, 0, 1]),
+        (("TW-catalogue-02-bui.json", "33a4e5b95b627f65c89cc31c09aa013f8a3a5560"),
+         [*range(9, 17), 425], [315, 10, 14, 4, 2, 79, 1, 2, 7]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -2811,7 +2813,7 @@ def period_numeric_rows(read=read_local):
             r = dict(original)
             require(r["source"]["sample_coverage"] in ("COMPLETE_DISPLAYED_NUMERIC_TABLE", "EMPTY_DISPLAYED_NUMERIC_TABLE"),
                     "catalogue family coverage")
-            expected_carriers = (0, 0) if r["web_id"] == 1000 else (2, 4)
+            expected_carriers = {425: (2, 3), 1000: (0, 0)}.get(r["web_id"], (2, 4))
             require((len(r["cn_compiled_positions"]), len(r["tw_compiled_positions"])) == expected_carriers,
                     "catalogue family carriers")
             r["query_coverage"] = {"complete_displayed_numeric_table": True,
@@ -2861,7 +2863,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":390}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":399}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3194,6 +3196,13 @@ def verify_period_numeric(rows):
             "Kami exact source coverage")
     require([r["name"] for r in cat3 if r["record"]["query_coverage"]["sample_positions"] == 0]
             == ["加加", "加斯奧", "加格雷依"], "Kami empty source tables remain queryable")
+    cat2 = [r for r in rows if r["source"]["git_blob"] == "33a4e5b95b627f65c89cc31c09aa013f8a3a5560"]
+    bui_ku = select_period_numeric(cat2, name="布伊酷", template=1182)
+    require(len(cat2) == 9 and len(bui_ku) == 1 and bui_ku[0]["record"]["query_coverage"]["sample_positions"] == 7
+            and bui_ku[0]["record"]["reported_capacity"] is None, "Bui exact source coverage")
+    bu_bi = select_period_numeric(cat2, name="布比")
+    require(len(bu_bi) == 1 and [c["template_id"] for c in bu_bi[0]["candidate_references"]] == [11, 587],
+            "Bui same-label candidates remain separate")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
