@@ -4,7 +4,7 @@
   "category": 9,
   "family_label": "滑板系 (descriptive family label)",
   "source_index": "https://welovesa.com/pet.php?pet_type=9",
-  "status": "COMPLETE_DISPLAYED_TABLE_TRANSCRIPTION_PENDING_INDEPENDENT_READBACK",
+  "status": "COMPLETE_SOURCE_READBACK_PENDING_RESOURCE_AND_CONDITIONAL_REPLAY",
   "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
   "original_assets_published": false,
   "pins": {
@@ -2569,7 +2569,7 @@
           1385
         ],
         "expected_last_line_if_standard_footer": 1385,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "footer_confirmed": true,
         "continuation_receipts": [
           {
@@ -2718,7 +2718,21 @@
             "footer_confirmed": true,
             "scope": "Live numbered numeric source columns with previous anchor corroborated in preceding window; footer checked. Contributor identifiers excluded. Independent readback pending."
           }
-        ]
+        ],
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "6e0866fdee0cd8b2c6b18fabfbde707b1df0857f",
+          "range": [
+            73,
+            1385
+          ],
+          "positions": 1313,
+          "matched_after_correction": 1313,
+          "corrections": 0,
+          "summary_matches": true,
+          "full_numeric_table": true,
+          "footer_confirmed": true
+        }
       },
       "reported_element_points": [
         8,
@@ -8101,11 +8115,11 @@
     "exact_master_candidates": 8,
     "official_closures": 0,
     "numeric_groups": 356,
-    "traceable_verified_positions": 1522,
-    "traceable_verified_full_pages": 7,
-    "traceable_pending_positions": 433
+    "traceable_verified_positions": 1955,
+    "traceable_verified_full_pages": 8,
+    "traceable_pending_positions": 0
   },
-  "next": "Continue page 66 independent numeric readback from line 953 through 1385 (433 positions). Prior seven pages complete, page 66 summary and lines 73–952 checked. Then resource pointers, conditional replay and query integration.",
+  "next": "All eight source pages independently verified (1955 numeric positions, two empty tables, zero corrections in cumulative receipts). Verify pinned master and compiled portrait pointers, enumerate conditional birth panels, integrate query and independent Python replay. Do not repeat source readback.",
   "source_readback": {
     "traceable_audit": {
       "receipts": [
@@ -8306,9 +8320,39 @@
           "summary_matches": true,
           "footer_confirmed": false,
           "method": "Independent transcription of actual numbered live source numeric columns; all eleven fields compared; contributor identifiers omitted."
+        },
+        {
+          "web_id": 66,
+          "url": "https://welovesa.com/pet.php?pet_id=066&pet_type=9",
+          "range": [
+            953,
+            1385
+          ],
+          "positions": 433,
+          "matched_before_correction": 433,
+          "corrections": [],
+          "source_blob": "6e0866fdee0cd8b2c6b18fabfbde707b1df0857f",
+          "source_line_count": 1389,
+          "windows": [
+            [
+              953,
+              1099
+            ],
+            [
+              965,
+              1184
+            ],
+            [
+              1173,
+              1388
+            ]
+          ],
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Independent transcription of actual numbered live source numeric columns; all eleven fields compared; contributor identifiers omitted."
         }
       ],
-      "verified_positions": 1522
+      "verified_positions": 1955
     },
     "scope": "Only independently re-opened and transcribed live source positions; empty tables recorded separately."
   }
