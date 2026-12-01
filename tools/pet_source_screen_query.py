@@ -2758,19 +2758,27 @@ def period_numeric_rows(read=read_local):
             [dict({k:c[k] for k in ("template_id","row_sha256","role")},master_blob=cat24["pins"]["master"]) for c in r["candidate_comparisons"]])
     compact_families = (
         (("TW-catalogue-23-flying-dragons.json", "953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d"),
-         177, [15, 14, 6, 116, 19, 4, 1, 21]),
+         range(177, 185), [15, 14, 6, 116, 19, 4, 1, 21]),
         (("TW-catalogue-22-elephants.json", "7a61c7be5955e266d26147f01a6b724a6b5e380b"),
-         169, [100, 15, 5, 41, 1, 2, 1, 2]),
+         range(169, 177), [100, 15, 5, 41, 1, 2, 1, 2]),
         (("TW-catalogue-21-thunder-dragons.json", "e3644d1922a486ef5f6a90d994c0bac9565b865d"),
-         161, [109, 49, 388, 18, 64, 4, 4, 16]),
+         range(161, 169), [109, 49, 388, 18, 64, 4, 4, 16]),
         (("TW-catalogue-20-sea-masters.json", "fc8072bb767dd5ef490f626395f9d022ee602410"),
-         153, [354, 54, 1, 8, 0, 3, 2, 1]),
+         range(153, 161), [354, 54, 1, 8, 0, 3, 2, 1]),
+        (('TW-catalogue-19-flying-frogs.json', '0d92efe01faa8c0c9e809022225624f977718505'),
+         range(145, 153), [87, 5, 732, 19, 1, 3, 1, 21]),
+        (('TW-catalogue-18-sharks.json', '42d4bece1c2d03b9d495be9b5b192ab565c2b617'),
+         range(137, 145), [180, 3, 542, 0, 0, 2, 2, 130]),
+        (('TW-catalogue-17-rhinoceroses.json', 'eaebdf25592b82335f65781a10e38fa67906b86a'),
+         range(129, 137), [6, 0, 1, 0, 2, 1, 514, 0]),
+        (('TW-catalogue-16-tigers.json', '4792578c3a2f7256e390c202fc3ce8444a2a8929'),
+         [121, 122, 123, 124, 125, 127, 128, 1000], [312, 377, 114, 157, 58, 66, 18, 19]),
     )
-    for family_pin, first_web_id, page_counts in compact_families:
+    for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
         no_promotion(family)
         records = family["rows"]
-        require([r["web_id"] for r in records] == list(range(first_web_id, first_web_id + len(page_counts))),
+        require([r["web_id"] for r in records] == list(web_ids),
                 "catalogue family index: " + family_pin[0])
         require([r["numeric_positions"] for r in records] == page_counts, "catalogue family page counts")
         require(family["summary"]["official_closures"] == family["replay"]["official_closures"] == 0,
@@ -2779,7 +2787,8 @@ def period_numeric_rows(read=read_local):
             r = dict(original)
             require(r["source"]["sample_coverage"] in ("COMPLETE_DISPLAYED_NUMERIC_TABLE", "EMPTY_DISPLAYED_NUMERIC_TABLE"),
                     "catalogue family coverage")
-            require(len(r["cn_compiled_positions"]) == 2 and len(r["tw_compiled_positions"]) == 4,
+            expected_carriers = (0, 0) if r["web_id"] == 1000 else (2, 4)
+            require((len(r["cn_compiled_positions"]), len(r["tw_compiled_positions"])) == expected_carriers,
                     "catalogue family carriers")
             r["query_coverage"] = {"complete_displayed_numeric_table": True,
                                    "sample_positions": r["numeric_positions"], "official_deployment_verified": False}
@@ -2797,7 +2806,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":248}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":280}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3018,6 +3027,16 @@ def verify_period_numeric(rows):
     sea = select_period_numeric(cat20, name="莫拉司")
     require(len(sea) == 1 and [c["template_id"] for c in sea[0]["candidate_references"]] == [793, 908],
             "cat20 dual candidate identity")
+    frog = [r for r in select_period_numeric(rows, name="尤里蛙") if r["source"]["git_blob"] == "0d92efe01faa8c0c9e809022225624f977718505"]
+    require(len(frog) == 1 and [c["template_id"] for c in frog[0]["candidate_references"]] == [788, 917],
+            "cat19 separate frog candidates")
+    rhino = [r for r in select_period_numeric(rows, name="貝恩達斯") if r["source"]["git_blob"] == "eaebdf25592b82335f65781a10e38fa67906b86a"]
+    require(len(rhino) == 1 and rhino[0]["record"]["query_coverage"]["sample_positions"] == 0,
+            "cat17 empty table remains queryable")
+    tiger = [r for r in select_period_numeric(rows, name="卡特利奴") if r["source"]["git_blob"] == "4792578c3a2f7256e390c202fc3ce8444a2a8929"]
+    require(len(tiger) == 1 and [c["template_id"] for c in tiger[0]["candidate_references"]] == [524]
+            and tiger[0]["record"]["other_name_graphic_reference"]["template_id"] == 193,
+            "cat16 shared graphic and separate tiger names")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
