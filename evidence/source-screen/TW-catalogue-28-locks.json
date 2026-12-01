@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.tw.catalogue.28.locks.source-screen.candidate.r1",
-  "status": "CANDIDATE_PENDING_INDEPENDENT_CI_REPLAY",
+  "status": "BOUNDED_SOURCE_SCREEN_PENDING_CI",
   "date": "2026-12-01",
   "pet_base": "0f08a2dd10c1f935af7e047b3a4efcefe1922aa7",
   "pins": {
@@ -560,7 +560,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 218,
@@ -894,7 +895,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 219,
@@ -1133,7 +1135,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 220,
@@ -1447,7 +1450,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 221,
@@ -1719,7 +1723,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 222,
@@ -1991,7 +1996,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     },
     {
       "web_id": 223,
@@ -2201,7 +2207,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "FINAL_CHARACTER_DIFFERENCE_CANDIDATE_ONLY"
     },
     {
       "web_id": 224,
@@ -2548,7 +2555,8 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "legacy_name_join": "EXACT_OR_EXPLICIT_SCRIPT_EQUIVALENCE"
     }
   ],
   "summary": {
@@ -2559,7 +2567,11 @@
     "exact_name_candidate_pages": 8,
     "cn_positions": 16,
     "tw_positions": 32,
-    "official_closures": 0
+    "official_closures": 0,
+    "distinct_within_label_tuples": 26,
+    "birth_conflict_rows": 5,
+    "growth_conflict_rows": 9,
+    "printed_total_differences": 11
   },
   "cross_page_selected_tuple_conflict": {
     "pages": [
@@ -2578,5 +2590,14 @@
     "Zero endpoints and zero growth ranges remain literal; no population interpretation, no inferred capture proof.",
     "Source is undated player catalogue. Do not transfer TW1.0 graphic-other-name or TW85 name-only evidence to official identity. CN script variants explicit; no inferred missing matches."
   ],
-  "next": "Independently verify candidate numeric replay and source pointers. Treat page 217 sample table as partial; prefer automated extraction/dedup if authorized reachable source, otherwise bounded gap rather than repeated manual copies."
+  "next": "After numerical verification, advance next uncovered PC category. Reopen page 217 full-table gap only with reachable original source or lawful raw copy; do not claim full sample coverage.",
+  "source_retry": {
+    "date": "2026-12-01",
+    "page": 217,
+    "web_access": "NOT_ACCESSIBLE",
+    "local_direct": "DNS_TEMPORARY_FAILURE",
+    "full_sample_table_recovered": false,
+    "qualified_alternate_full_table_found": false,
+    "stop_condition": "No identical retries. Reopen on a reachable public source response or lawfully retained raw page; keep existing ten positions and seven completed sample tables."
+  }
 }
