@@ -393,6 +393,97 @@ def verify_category_11():
     print("PET_RABBITS_REPLAY_PASS positions=961 matches=838 exclusions=26 official_closures=0")
 
 
+
+def verify_category_10():
+    data = load(PREFIX + "TW-catalogue-10-human-dragons.json", "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0", read_local)
+    no_promotion(data)
+    require(data["summary"]["traceable_pending_positions"] == 0, "cat10 source gate")
+    ids = [91, 92, 93, 94, 95, 754, 755, 756, 203, None, None, None, None, None]
+    web_ids = [73, 74, 75, 76, 77, 78, 79, 80, 410, 411, 412, 413, 414, 423]
+    require([r["web_id"] for r in data["rows"]] == web_ids, "cat10 index")
+    audit = data["source_readback"]["traceable_audit"]
+    receipt = data["replay"]
+    total = Counter()
+    for row, tid, expected in zip(data["rows"], ids, receipt["rows"]):
+        source = row["source"]
+        start, end = source["sample_lines"]
+        require(end == source["rendered_line_count"] - 4 and start == source["table_header_line"] + 1,
+                "cat10 source bounds")
+        values = {}
+        pos = start
+        groups = row["sample_groups"]
+        for group in groups:
+            lo, hi = group["lines"]
+            value = tuple(group["values"])
+            require(lo == pos and hi >= lo and len(value) == 11, "cat10 numeric continuity")
+            for n in range(lo, hi + 1):
+                values[n] = value
+            pos = hi + 1
+        require(pos == end + 1 and len(values) == row["numeric_positions"], "cat10 row count")
+        covered = set()
+        for proof in audit["receipts"]:
+            if proof["web_id"] != row["web_id"]:
+                continue
+            lo, hi = proof["range"]
+            lines = set(range(lo, hi + 1))
+            require(lines <= values.keys() and not (lines & covered)
+                    and len(lines) == proof["positions"]
+                    and proof["matched_before_correction"] + len(proof["corrections"]) == len(lines),
+                    "cat10 readback receipt")
+            covered.update(lines)
+            for correction in proof["corrections"]:
+                require(correction["line"] in lines and tuple(correction["new"]) == values[correction["line"]]
+                        and correction["old"] != correction["new"], "cat10 correction")
+        require(covered == values.keys(), "cat10 full readback")
+        candidates = row["master_exact_label_candidates"]
+        require([c["template_id"] for c in candidates] == ([] if tid is None else [tid]), "cat10 exact candidates")
+        tally = replay(candidates[0]) if tid is not None else None
+        eligible = matched = zero = zg = delta = 0
+        excluded = []
+        for group in groups:
+            lo, hi = group["lines"]
+            n = hi - lo + 1
+            value = group["values"]
+            zg += n * (not any(value[6:10]))
+            delta += n * (sum(cents(x) for x in value[7:10]) != cents(value[10]))
+            if value[0:2] == [0, 1]:
+                if not any(value[2:6]):
+                    zero += n
+                else:
+                    eligible += n
+                    if tally is not None:
+                        if tally[tuple(value[2:6])]:
+                            matched += n
+                        else:
+                            excluded.append([lo, hi])
+        row_counts = {"web_id": row["web_id"], "template_id": tid, "positions": len(values),
+                      "distinct": len(set(values.values())), "zero_panel_label0_level1": zero,
+                      "zero_growth": zg, "printed_total_difference": delta,
+                      "level1_label0_nonzero": eligible,
+                      "conditional_matches": matched if tally is not None else None,
+                      "conditional_exclusions": eligible - matched if tally is not None else None,
+                      "excluded_line_ranges": excluded if tally is not None else None,
+                      "candidate_panel_count": len(tally) if tally is not None else None,
+                      "compositions": 178750 if tally is not None else 0}
+        require(all(expected[k] == val for k, val in row_counts.items()), "cat10 replay " + row["name"])
+        total.update({"positions": len(values), "distinct_tuples_within_labels": row_counts["distinct"],
+                      "zero_panels": zero, "zero_growth": zg, "printed_total_difference": delta})
+        if tally is not None:
+            total.update({"ordinary_eligible": eligible, "ordinary_matches": matched,
+                          "ordinary_exclusions": eligible - matched, "enumerated_compositions": 178750})
+        else:
+            require(not row["cn_exact_label_positions"] and not row["tw_exact_label_positions"]
+                    and row["base_name_candidate_web_id"] in web_ids[:9], "cat10 modified identity boundary")
+            total.update({"modified_positions": len(values), "modified_level1_label0": eligible})
+    require(dict(total) == receipt["summary"], "cat10 replay totals")
+    require(total["positions"] == audit["verified_positions"] == 2546
+            and data["summary"]["official_closures"] == receipt["official_closures"] == 0,
+            "cat10 scope and official boundary")
+    require(sum(len(r["cn_exact_label_positions"]) for r in data["rows"]) == 28
+            and sum(len(r["tw_exact_label_positions"]) for r in data["rows"]) == 45, "cat10 portrait scope")
+    print("PET_HUMAN_DRAGON_REPLAY_PASS positions=2546 eligible=1386 matches=1076 exclusions=310 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -405,3 +496,4 @@ if __name__ == "__main__":
     verify_category_13()
     verify_category_12()
     verify_category_11()
+    verify_category_10()
