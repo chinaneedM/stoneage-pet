@@ -277,6 +277,7 @@ PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce61910
 
 
 PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
+PERIOD_CN_SEASONAL = ("CN2011-2012-seasonal-pet-routes.json", "6c6b0dea276bd71553cc12c243f1efcbc0628bbc")
 
 
 PERIOD_TW_GOAT = ("TW2015-goat-growth-witness.json", "b8948c7189a33dea5f3ef5e3f65138ba7ed6e954")
@@ -2924,6 +2925,68 @@ def period_numeric_rows(read=read_local):
                     or printed_name.replace("伊", "依") == ref["name"]
                     and ref["role"] == "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE", "TW2019 printed name relation")
         add(pig_pin, "rows", i, row, source, "REPORTED_EVENT_CONTEXT", row["name"], [candidate])
+    seasonal = load(PREFIX + PERIOD_CN_SEASONAL[0], PERIOD_CN_SEASONAL[1], read)
+    no_promotion(seasonal)
+    require(seasonal["master_blob"] == MASTER and seasonal["archive"] == {
+        k: archive[k] for k in ("repository", "commit", "tree")
+    }, "seasonal archive scope")
+    for field in ("saved_skill_definition_source", "conditional_panel_source"):
+        pin = seasonal[field]
+        require(archive_files[pin["path"]] == (pin["git_blob_sha"], pin["bytes"]),
+                "seasonal archive field pin")
+    prior = {key: load(pin["path"], pin["git_blob"], read)
+             for key, pin in seasonal["existing_context_pins"].items()}
+    sources = seasonal["sources"]
+    for source in sources.values():
+        require(source["http_status"] == 200 and source["html_bytes"] > 0
+                and re.fullmatch("[0-9a-f]{64}", source["html_sha256"]), "seasonal source receipt")
+        if "prior_reference" in source:
+            pin = source["prior_reference"]
+            section, index = pin["pointer"]
+            require(load(pin["path"], pin["git_blob"], read)[section][index]["url"] == source["url"],
+                    "seasonal previously recorded source")
+    images = seasonal["promotion_images"]
+    used_images = set()
+    for i, row in enumerate(seasonal["rows"]):
+        event = seasonal["events"][row["event_id"]]
+        source = sources[row["source_id"]]
+        require(row["source_id"] in event["source_ids"] and row["qualification"] == source["qualification"],
+                "seasonal event source")
+        candidates = row["candidate_comparisons"]
+        require(bool(candidates) == bool(row["accepted_context"])
+                and all(c["master_blob"] == MASTER for c in candidates), "seasonal candidate master scope")
+        for key in ("accepted_context", "related_prior_context", "separate_dated_acquisition_context"):
+            ref = row.get(key)
+            if ref is None:
+                continue
+            section, index = ref["pointer"]
+            prior_row = prior[ref["pin"]][section][index]
+            if key == "accepted_context":
+                previous = {(c["template_id"], c["row_sha256"], tuple(c["master_pointer"]))
+                            for c in prior_row["candidate_comparisons"]}
+                require(all((c["template_id"], c["row_sha256"], tuple(c["master_pointer"])) in previous
+                            for c in candidates), "seasonal previously pinned template")
+            elif key == "related_prior_context":
+                require(row["name"] == "黑暴" + prior_row["name"] and not candidates,
+                        "seasonal black variant stays distinct")
+            else:
+                require(row["name"] == prior_row["name"], "seasonal separate same-name route")
+        proofs = {}
+        for image_id in row.get("promotion_image_ids", []):
+            proof = images[image_id]
+            require(image_id not in used_images and proof["name"] == row["name"]
+                    and proof["original_asset_published"] is False
+                    and re.fullmatch("[0-9a-f]{64}", proof["sha256"])
+                    and all(item["source_id"] in event["source_ids"] for item in proof["source_images"]),
+                    "seasonal screenshot provenance")
+            used_images.add(image_id)
+            proofs[image_id] = proof
+        add(PERIOD_CN_SEASONAL, "rows", i, row, source, "OPERATOR_EVENT_CONTEXT", row["name"], candidates)
+        out[-1]["event"] = event
+        if proofs:
+            out[-1]["promotion_images"] = proofs
+    require(used_images == set(images) and len({proof["sha256"] for proof in images.values()}) == len(images),
+            "seasonal distinct screenshot coverage")
     return out
 
 
@@ -2935,7 +2998,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":32,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3013,6 +3076,43 @@ def verify_period_numeric(rows):
     require(len(card) == 2 and all(r["record"]["resolved_version"] is None and len({c["version"] for c in r["record"]["version_claims"]}) == 2 for r in card), "card version conflicts retained")
     require(not select_period_numeric(national,name="鸡年兽")[0]["candidate_references"], "unspecified chicken family must not join")
     require(all(r["record"]["official_acquisition_verified"] is False for r in national), "national day grant boundary")
+    seasonal = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_SEASONAL[1]]
+    require(len(seasonal) == 13 and sum(bool(r["candidate_references"]) for r in seasonal) == 12
+            and sum(len(r["candidate_references"]) for r in seasonal) == 13,
+            "seasonal named and candidate positions")
+    scorpions = [r for r in seasonal if r["record"]["role"] == "SCORPION_CHANCE_REWARD"]
+    require([r["name"] for r in scorpions] == scorpions[0]["event"]["scorpion_exchange"]["random_one_from"]
+            and [r["candidate_references"][0]["template_id"] for r in scorpions] == [35, 36, 37, 38]
+            and all(r["record"]["candidate_comparisons"][0]["saved_positive_skill_ids"] == [1, 2] for r in scorpions)
+            and scorpions[0]["promotion_images"]["scorpion_skills"]["observations"]["visible_skill_labels"]
+            == {"3": "精准", "4": "深层注射"}
+            and not any(r.get("promotion_images") for r in scorpions[1:]), "scorpion named versus family skill scope")
+    tyranno, = select_period_numeric(seasonal, name="朵巴奈特")
+    black, = select_period_numeric(seasonal, name="黑暴朵巴奈特")
+    require(not black["candidate_references"] and black["record"]["version_scope"] == "CN85"
+            and tyranno["record"]["version_scope"] == "CN_PC_VERSION_UNSPECIFIED"
+            and tyranno["record"]["saved_skill_definition"]["skill_id"] == 541
+            and tyranno["record"]["saved_skill_definition"]["candidate_template_with_slot"] == 979
+            and [c["saved_positive_skill_ids"] for c in tyranno["record"]["candidate_comparisons"]]
+            == [[1, 2], [1, 2, 541]], "seasonal tyranno skill and variant scope")
+    tyranno_panel = tyranno["promotion_images"]["tyranno_status"]
+    require(tyranno_panel["observations"]
+            == {"level": 1, "current_hp": 61, "max_hp": 61, "attack": 13, "defense": 8, "agility": 8, "rebirth_count": None}
+            and tyranno_panel["conditional_panel_comparison"]["compared_fields"] == ["max_hp", "attack", "defense", "agility"]
+            and [c["matching_compositions"] for c in tyranno_panel["conditional_panel_comparison"]["candidate_results"]]
+            == [754, 754], "seasonal full-size screen and tied candidates")
+    uribo, = select_period_numeric(seasonal, name="乌力莱德")
+    panel = uribo["promotion_images"]["uribo_status"]
+    require(len(panel["source_images"]) == 2 and panel["observations"]
+            == {"level": 1, "current_hp": 46, "max_hp": 46, "attack": 8, "defense": 6, "agility": 6, "rebirth_count": None}
+            and panel["conditional_panel_comparison"]["candidate_results"][0]["matching_compositions"] == 1894,
+            "seasonal deduplicated level-one panel")
+    adoption = [r for r in seasonal if r["record"]["role"] == "ADOPTION_BOOK_EXCHANGE_CANDIDATE"]
+    capture = adoption[0]["event"]
+    require(len(adoption) == 4 and all(r["record"]["version_scope"] == "CN25" for r in adoption)
+            and [r["name"] for r in adoption] == capture["version_rewards"]["CN25"]["possible_adoption_book_exchange_names"]
+            and capture["version_rewards"]["CN85"] == {"advertised_reward": "宠物装备", "advertised_quantity": 1}
+            and not capture["round_target_names"], "seasonal adoption versus capture target and version scope")
     goats = [r for r in rows if r["source"]["git_blob"] == PERIOD_TW_GOAT[1]]
     require([r["record"]["rebirth"] for r in goats] == [0,1,2] and
             [r["record"]["reported_total"] for r in goats] == ["5.81","6.54","7.18"],
