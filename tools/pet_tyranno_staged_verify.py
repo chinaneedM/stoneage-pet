@@ -1,4 +1,4 @@
-"""Independent replay for staged category 25 numeric evidence.
+"""Independent replay for staged and compact Taiwan catalogue numeric evidence.
 The current red snapshot is an explicitly verified prefix reference plus append-only
 segments. This checks arithmetic and integrity, not official deployment or source truth.
 """
@@ -181,26 +181,24 @@ def verify_birds():
     print("PET_BIRDS_REPLAY_PASS complete_tables=8 total_positions=1245 official_closures=0")
 
 
-def verify_flying_dragons():
-    data=load(PREFIX+"TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",read_local)
+def verify_single_candidate_family(data, first_web_id, ids, label):
     no_promotion(data)
     receipt=data["replay"]
-    require([r["web_id"] for r in data["rows"]]==list(range(177,185)), "flying dragon index")
-    ids=[271,272,273,274,803,804,805,806]
+    require([r["web_id"] for r in data["rows"]]==list(range(first_web_id, first_web_id + len(ids))), label + " index")
     totals=Counter()
     for i,row in enumerate(data["rows"]):
         candidates=row["candidate_comparisons"]
-        require([c["template_id"] for c in candidates]==[ids[i]],"flying dragon candidate identity")
+        require([c["template_id"] for c in candidates]==[ids[i]],label + " candidate identity")
         tally=replay(candidates[0])
         pos,end=row["source"]["sample_lines"]
-        require(end==row["source"]["rendered_line_count"]-4 and row["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE","flying dragon table boundary")
+        require(end==row["source"]["rendered_line_count"]-4 and row["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE",label + " table boundary")
         counts=Counter()
         seen=set()
         for group in row["sample_groups"]:
             lo,hi=group["lines"]
             v=group["values"]
             n=hi-lo+1
-            require(lo==pos and n>0 and len(v)==11,"flying dragon line continuity")
+            require(lo==pos and n>0 and len(v)==11,label + " line continuity")
             pos=hi+1
             seen.add(tuple(v))
             zg=not any(v[6:10])
@@ -220,18 +218,45 @@ def verify_flying_dragons():
         counts["groups"]=len(row["sample_groups"])
         counts["distinct"]=len(seen)
         counts["distinct_candidate_panels"]=len(tally)
-        require(pos==end+1 and counts["positions"]==row["numeric_positions"],"flying dragon page counts")
-        require([row["web_id"]]+[counts[k] for k in receipt["columns"][1:]]==receipt["rows"][i],"flying dragon independent per-page totals")
+        require(pos==end+1 and counts["positions"]==row["numeric_positions"],label + " page counts")
+        require([row["web_id"]]+[counts[k] for k in receipt["columns"][1:]]==receipt["rows"][i],label + " independent per-page totals")
         totals.update(counts)
-    require(all(totals[k]==v for k,v in receipt["summary"].items()),"flying dragon family totals")
+    require(all(totals[k]==v for k,v in receipt["summary"].items()),label + " family totals")
+    require(data["summary"]["official_closures"] == receipt["official_closures"] == 0, label + " official boundary")
+
+
+def verify_flying_dragons():
+    data = load(PREFIX+"TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",read_local)
+    verify_single_candidate_family(data, 177, [271, 272, 273, 274, 803, 804, 805, 806], "flying dragon")
     require(data["rows"][1]["sample_groups"][-1]["values"][0]==10,"literal rebirth sentinel")
     require(data["rows"][3]["reported_growth_bounds"][0][1]==1199,"literal HP growth maximum")
     require(data["rows"][6]["reported_growth_bounds"]==[[0,0]]*4,"zero reported growth range")
-    require(data["summary"]["official_closures"]==receipt["official_closures"]==0,"flying dragon official boundary")
     print("PET_FLYING_DRAGON_REPLAY_PASS complete_tables=8 total_positions=196 eligible=132 zero_panel=9 official_closures=0")
+
+
+def verify_elephants():
+    data = load(PREFIX+"TW-catalogue-22-elephants.json","7a61c7be5955e266d26147f01a6b724a6b5e380b",read_local)
+    verify_single_candidate_family(data, 169, [261, 262, 263, 264, 799, 800, 801, 802], "elephant")
+    readback_rows = []
+    for row in data["rows"]:
+        source = row["source"]
+        start, end = source["sample_lines"]
+        readback_rows.append([row["web_id"], source["rendered_line_count"] - 1,
+                              start - 1, end - 1, row["numeric_positions"]])
+    require(readback_rows == data["source_readback"]["rows"], "elephant readback boundaries")
+    require(sum(row[-1] for row in readback_rows) == data["summary"]["numeric_positions"] == 167,
+            "elephant positions")
+    require(data["replay"]["summary"]["zero_panel"] == 3, "elephant zero panels")
+    for i in (4, 6):
+        require(data["rows"][i]["reported_growth_bounds"] == [[0, 0]] * 4,
+                "elephant literal zero growth bounds")
+    require(data["rows"][6]["reported_level1_acquisition_context"] is None,
+            "elephant missing acquisition preserved")
+    print("PET_ELEPHANT_REPLAY_PASS complete_tables=8 total_positions=167 eligible=42 zero_panel=3 official_closures=0")
 
 
 if __name__ == "__main__":
     verify()
     verify_birds()
     verify_flying_dragons()
+    verify_elephants()
