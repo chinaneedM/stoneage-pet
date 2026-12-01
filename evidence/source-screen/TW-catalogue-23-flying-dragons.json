@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.tw.catalogue.23.flying-dragon-source-intake.r1",
-  "status": "DRAFT_COMPLETE_NUMERIC_TRANSCRIPTION_PENDING_INDEPENDENT_REPLAY",
+  "status": "DRAFT_COMPLETE_NUMERIC_TRANSCRIPTION_WITH_INDEPENDENT_JS_REPLAY_PENDING_CI",
   "date": "2026-12-01",
   "pet_base": "a753d8c77672c12a7cfde64e231358acf9cfec97",
   "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
@@ -5011,5 +5011,201 @@
     "tw_positions": 32
   },
   "original_assets_published": false,
-  "next": "Independent arithmetic replay and source spot check, with zero-panel samples (page 181), literal rebirth 10 (page 178), HP growth maximum 1199 (page 180), zero reported range (page 183) explicitly guarded. Integrate query only after exact-head CI."
+  "next": "Integrate indexed category 23 query and independent Python regression using existing replay helper; exact-head CI before merge. No promotion to official release.",
+  "replay": {
+    "method": "Independent JS enumeration of 178750 offset/allocation compositions per candidate; exact bounds checked. Nonzero unreborn level-one panels eligible; zero panel sentinel preserved separately. Zero growth excluded from rounded growth comparisons. Multiplicity retained; not independent observations or probabilities.",
+    "summary": {
+      "positions": 196,
+      "groups": 167,
+      "distinct": 165,
+      "eligible": 132,
+      "zero_panel": 9,
+      "matches": 103,
+      "exclusions": 29,
+      "birth_conflict": 8,
+      "growth_conflict": 8,
+      "zero_growth": 3,
+      "printed_total_difference": 65
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        177,
+        15,
+        7,
+        7,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        10,
+        693
+      ],
+      [
+        178,
+        14,
+        14,
+        14,
+        13,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        3,
+        748
+      ],
+      [
+        179,
+        6,
+        5,
+        5,
+        5,
+        0,
+        3,
+        2,
+        2,
+        2,
+        0,
+        1,
+        466
+      ],
+      [
+        180,
+        116,
+        103,
+        101,
+        90,
+        0,
+        71,
+        19,
+        0,
+        1,
+        3,
+        38,
+        419
+      ],
+      [
+        181,
+        19,
+        18,
+        18,
+        7,
+        9,
+        5,
+        2,
+        1,
+        2,
+        0,
+        6,
+        800
+      ],
+      [
+        182,
+        4,
+        4,
+        4,
+        4,
+        0,
+        3,
+        1,
+        0,
+        2,
+        0,
+        2,
+        913
+      ],
+      [
+        183,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        559
+      ],
+      [
+        184,
+        21,
+        15,
+        15,
+        10,
+        0,
+        5,
+        5,
+        4,
+        0,
+        0,
+        5,
+        792
+      ]
+    ],
+    "source_read_scope": "All eight displayed table endpoints and line totals were read in source snapshots. Overlap reads of page 180 used a consistent 193-line snapshot. Numeric transcription is not a second full independent transcription.",
+    "anomalies": [
+      {
+        "web_id": 178,
+        "line": 86,
+        "field": "rebirth",
+        "value": 10
+      },
+      {
+        "web_id": 180,
+        "summary_line": 64,
+        "field": "reported_hp_growth_upper",
+        "value": 1199
+      },
+      {
+        "web_id": 181,
+        "field": "zero_panel",
+        "positions": 9
+      },
+      {
+        "web_id": 183,
+        "field": "reported_growth_bounds",
+        "value": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "official_closures": 0
+  }
 }
