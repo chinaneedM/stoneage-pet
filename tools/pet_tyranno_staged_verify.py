@@ -532,6 +532,61 @@ def verify_category_9():
     print("PET_SKATEBOARD_REPLAY_PASS positions=1955 eligible=994 matches=881 exclusions=113 official_closures=0")
 
 
+
+def verify_category_8():
+    data = load(PREFIX + "TW-catalogue-08-dogs.json", "ba11c988b29e717789e94278f383a97f42298bfb", read_local)
+    verify_compact_family(data, range(57, 65), [[71, 99], [72], [73], [74], [750], [751], [752], [753]], "dogs")
+    audit = data["source_readback"]["traceable_audit"]
+    require(len(audit["receipts"]) == 8, "cat8 receipt count")
+    total = 0
+    for row, proof in zip(data["rows"], audit["receipts"]):
+        source = row["source"]
+        lo, hi = source["sample_lines"]
+        offset = 1 if row["web_id"] == 57 else 0
+        require(proof["web_id"] == row["web_id"] and proof["range"] == [lo, hi]
+                and proof["live_range"] == [lo - offset, hi - offset]
+                and proof["live_line_count"] == source["rendered_line_count"] - offset
+                and proof["stored_line_offset"] == offset
+                and proof["positions"] == proof["matched_before_correction"] == hi - lo + 1 == row["numeric_positions"]
+                and proof["footer_confirmed"] and proof["summary_matches"] and not proof["corrections"],
+                "cat8 independent source receipt")
+        require(source["traceable_full_numeric_readback"]["positions"] == row["numeric_positions"],
+                "cat8 row receipt")
+        require(len(row["cn_compiled_positions"]) == 2 and len(row["tw_compiled_positions"]) == 4
+                and len({r["portrait_alias"] for r in row["cn_compiled_positions"] + row["tw_compiled_positions"]}) == 1,
+                "cat8 portrait scope")
+        total += row["numeric_positions"]
+    require(total == audit["verified_positions"] == data["summary"]["traceable_verified_positions"] == 285
+            and data["summary"]["traceable_pending_positions"] == 0
+            and data["summary"]["traceable_verified_full_pages"] == 8 and audit["corrected_positions"] == 0,
+            "cat8 cumulative source scope")
+    first = data["rows"][0]
+    a, b = first["candidate_comparisons"]
+    require(replay(a) == replay(b) and first["candidate_panel_union_count"] == 473
+            and first["eligible_candidate_match_patterns"] == {"71+99": 22, "NONE": 35}, "cat8 same-label dual identity")
+    alias = data["rows"][2]
+    c = alias["candidate_comparisons"][0]
+    require(alias["name"] == "薩多金格" and c["master_name"] == "多薩金格"
+            and c["label_relation"] == "EXPLICIT_NAME_ORDER_VARIANT_CANDIDATE"
+            and alias["identity_boundary"]["exact_name_candidates"] == 0
+            and c["element_agreement"] and c["capacity_agreement"]
+            and alias["reported_initial_skills"] == ["攻擊", "防禦", "一擊必殺"]
+            and all(x["name"] == "多薩金格" for x in alias["tw_compiled_positions"]),
+            "cat8 non-exact identity boundary")
+    require(all(row["reported_growth_bounds"] == [[0, 0]] * 4 for row in data["rows"][4:]),
+            "cat8 literal zero summary growth")
+    require(data["rows"][6]["source"]["blank_lines_before_footer"] == 1
+            and data["rows"][6]["reported_habitat"] is None
+            and data["rows"][6]["reported_level1_acquisition_context"] is None, "cat8 literal blank source fields")
+    require(any(g["lines"] == [146, 151] and g["values"][9] == 1.51 for g in data["rows"][4]["sample_groups"]),
+            "cat8 agility growth unchanged")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 106 and summary["matches"] == 52 and summary["exclusions"] == 54
+            and summary["growth_conflict"] == 72 and summary["printed_total_difference"] == 99,
+            "cat8 replay totals")
+    print("PET_DOG_REPLAY_PASS positions=285 eligible=106 matches=52 exclusions=54 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -546,3 +601,4 @@ if __name__ == "__main__":
     verify_category_11()
     verify_category_10()
     verify_category_9()
+    verify_category_8()
