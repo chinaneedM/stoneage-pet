@@ -4,7 +4,7 @@
   "category": 7,
   "family_label": "特洛昆系 (descriptive family label)",
   "source_index": "https://welovesa.com/pet.php?pet_type=7",
-  "status": "COMPLETE_DISPLAYED_TABLE_TRANSCRIPTION_PENDING_INDEPENDENT_READBACK",
+  "status": "SOURCE_READBACK_AND_CONDITIONAL_REPLAY_COMPLETE_PYTHON_GATE_PENDING",
   "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
   "original_assets_published": false,
   "pins": {
@@ -41,9 +41,30 @@
           77
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 49,
+          "url": "https://welovesa.com/pet.php?pet_id=049&pet_type=7",
+          "range": [
+            73,
+            77
+          ],
+          "live_range": [
+            73,
+            77
+          ],
+          "live_line_count": 81,
+          "stored_line_offset": 0,
+          "positions": 5,
+          "matched_before_correction": 5,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         0,
@@ -178,7 +199,7 @@
       ],
       "numeric_positions": 5,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 61,
           "master_pointer": [
@@ -223,9 +244,125 @@
           ],
           "master_capacity": 6,
           "master_graphic": 100275,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "阿哥亞",
+          "master_skill_slots": [
+            100,
+            30,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            25
+          ],
+          "program": "sa.exe",
+          "name": "阿哥亞",
+          "slot": 25,
+          "portrait_alias": 28062,
+          "row_sha256": "97aea1b00b10c9ad106551d94bce3e1077d27c1279516b0b1baa0d7282b6a4a7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            25
+          ],
+          "program": "sb.exe",
+          "name": "阿哥亞",
+          "slot": 25,
+          "portrait_alias": 28062,
+          "row_sha256": "97aea1b00b10c9ad106551d94bce3e1077d27c1279516b0b1baa0d7282b6a4a7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            25
+          ],
+          "program": "sc.exe",
+          "name": "阿哥亞",
+          "slot": 25,
+          "portrait_alias": 28062,
+          "row_sha256": "97aea1b00b10c9ad106551d94bce3e1077d27c1279516b0b1baa0d7282b6a4a7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            25
+          ],
+          "program": "sd.exe",
+          "name": "阿哥亞",
+          "slot": 25,
+          "portrait_alias": 28062,
+          "row_sha256": "97aea1b00b10c9ad106551d94bce3e1077d27c1279516b0b1baa0d7282b6a4a7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            25
+          ],
+          "program": "sa_85_free.exe",
+          "name": "阿哥亚",
+          "slot": 48,
+          "portrait_alias": 28062,
+          "row_sha256": "f89832d7f226511c3d1f0467175847434c507f1beba59030d9400610b9fc4b3c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            25
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "阿哥亚",
+          "slot": 48,
+          "portrait_alias": 28062,
+          "row_sha256": "f89832d7f226511c3d1f0467175847434c507f1beba59030d9400610b9fc4b3c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "61": 1,
+        "NONE": 2
+      },
+      "candidate_panel_union_count": 238
     },
     {
       "web_id": 50,
@@ -241,9 +378,30 @@
           85
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 50,
+          "url": "https://welovesa.com/pet.php?pet_id=050&pet_type=7",
+          "range": [
+            74,
+            85
+          ],
+          "live_range": [
+            75,
+            86
+          ],
+          "live_line_count": 90,
+          "stored_line_offset": -1,
+          "positions": 12,
+          "matched_before_correction": 12,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         4,
@@ -474,7 +632,7 @@
       ],
       "numeric_positions": 12,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 62,
           "master_pointer": [
@@ -519,9 +677,125 @@
           ],
           "master_capacity": 6,
           "master_graphic": 100276,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "尼可斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": false,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            26
+          ],
+          "program": "sa.exe",
+          "name": "尼可斯",
+          "slot": 26,
+          "portrait_alias": 28061,
+          "row_sha256": "837cf6254daa4bc3c6ae6530dc72266cb0d2f585095ae81cf18be3a091e67b28",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            26
+          ],
+          "program": "sb.exe",
+          "name": "尼可斯",
+          "slot": 26,
+          "portrait_alias": 28061,
+          "row_sha256": "837cf6254daa4bc3c6ae6530dc72266cb0d2f585095ae81cf18be3a091e67b28",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            26
+          ],
+          "program": "sc.exe",
+          "name": "尼可斯",
+          "slot": 26,
+          "portrait_alias": 28061,
+          "row_sha256": "837cf6254daa4bc3c6ae6530dc72266cb0d2f585095ae81cf18be3a091e67b28",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            26
+          ],
+          "program": "sd.exe",
+          "name": "尼可斯",
+          "slot": 26,
+          "portrait_alias": 28061,
+          "row_sha256": "837cf6254daa4bc3c6ae6530dc72266cb0d2f585095ae81cf18be3a091e67b28",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            26
+          ],
+          "program": "sa_85_free.exe",
+          "name": "尼可斯",
+          "slot": 49,
+          "portrait_alias": 28061,
+          "row_sha256": "e3cc5345f7cd681d3ae27b901f4f8ec887464a45bc8bdb54d11b766d01022a18",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            26
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "尼可斯",
+          "slot": 49,
+          "portrait_alias": 28061,
+          "row_sha256": "e3cc5345f7cd681d3ae27b901f4f8ec887464a45bc8bdb54d11b766d01022a18",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "62": 3,
+        "NONE": 8
+      },
+      "candidate_panel_union_count": 215
     },
     {
       "web_id": 51,
@@ -537,9 +811,30 @@
           79
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 51,
+          "url": "https://welovesa.com/pet.php?pet_id=051&pet_type=7",
+          "range": [
+            76,
+            79
+          ],
+          "live_range": [
+            77,
+            80
+          ],
+          "live_line_count": 84,
+          "stored_line_offset": -1,
+          "positions": 4,
+          "matched_before_correction": 4,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         7,
@@ -658,7 +953,7 @@
       ],
       "numeric_positions": 4,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 63,
           "master_pointer": [
@@ -703,9 +998,125 @@
           ],
           "master_capacity": 6,
           "master_graphic": 100277,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "特洛昆",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            27
+          ],
+          "program": "sa.exe",
+          "name": "特洛昆",
+          "slot": 27,
+          "portrait_alias": 28063,
+          "row_sha256": "f3dea71edf34e3c56e7ed85ebf6f29fd9db0c1a4a3526460dc1af2aa5345349c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            27
+          ],
+          "program": "sb.exe",
+          "name": "特洛昆",
+          "slot": 27,
+          "portrait_alias": 28063,
+          "row_sha256": "f3dea71edf34e3c56e7ed85ebf6f29fd9db0c1a4a3526460dc1af2aa5345349c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            27
+          ],
+          "program": "sc.exe",
+          "name": "特洛昆",
+          "slot": 27,
+          "portrait_alias": 28063,
+          "row_sha256": "f3dea71edf34e3c56e7ed85ebf6f29fd9db0c1a4a3526460dc1af2aa5345349c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            27
+          ],
+          "program": "sd.exe",
+          "name": "特洛昆",
+          "slot": 27,
+          "portrait_alias": 28063,
+          "row_sha256": "f3dea71edf34e3c56e7ed85ebf6f29fd9db0c1a4a3526460dc1af2aa5345349c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            27
+          ],
+          "program": "sa_85_free.exe",
+          "name": "特洛昆",
+          "slot": 50,
+          "portrait_alias": 28063,
+          "row_sha256": "95ff9515faaac75695897753ce6289d60cf690531a9ecef951fb1995c42c3e30",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            27
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "特洛昆",
+          "slot": 50,
+          "portrait_alias": 28063,
+          "row_sha256": "95ff9515faaac75695897753ce6289d60cf690531a9ecef951fb1995c42c3e30",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "63": 2,
+        "NONE": 2
+      },
+      "candidate_panel_union_count": 176
     },
     {
       "web_id": 52,
@@ -721,9 +1132,30 @@
           93
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 52,
+          "url": "https://welovesa.com/pet.php?pet_id=052&pet_type=7",
+          "range": [
+            74,
+            93
+          ],
+          "live_range": [
+            75,
+            94
+          ],
+          "live_line_count": 98,
+          "stored_line_offset": -1,
+          "positions": 20,
+          "matched_before_correction": 20,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         0,
@@ -916,7 +1348,7 @@
       ],
       "numeric_positions": 20,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 64,
           "master_pointer": [
@@ -961,9 +1393,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100278,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "達克爾",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            28
+          ],
+          "program": "sa.exe",
+          "name": "達克爾",
+          "slot": 28,
+          "portrait_alias": 28064,
+          "row_sha256": "5325c6d8a97d74fc8003d998a973575c791d1aaf7049fb6225a123859ca8b532",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            28
+          ],
+          "program": "sb.exe",
+          "name": "達克爾",
+          "slot": 28,
+          "portrait_alias": 28064,
+          "row_sha256": "5325c6d8a97d74fc8003d998a973575c791d1aaf7049fb6225a123859ca8b532",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            28
+          ],
+          "program": "sc.exe",
+          "name": "達克爾",
+          "slot": 28,
+          "portrait_alias": 28064,
+          "row_sha256": "5325c6d8a97d74fc8003d998a973575c791d1aaf7049fb6225a123859ca8b532",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            28
+          ],
+          "program": "sd.exe",
+          "name": "達克爾",
+          "slot": 28,
+          "portrait_alias": 28064,
+          "row_sha256": "5325c6d8a97d74fc8003d998a973575c791d1aaf7049fb6225a123859ca8b532",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            28
+          ],
+          "program": "sa_85_free.exe",
+          "name": "达克尔",
+          "slot": 51,
+          "portrait_alias": 28064,
+          "row_sha256": "f375527b2171c2f6cf24c3a2e9819552f814945a0e4b2911c11ea63e6bfd0b7a",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            28
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "达克尔",
+          "slot": 51,
+          "portrait_alias": 28064,
+          "row_sha256": "f375527b2171c2f6cf24c3a2e9819552f814945a0e4b2911c11ea63e6bfd0b7a",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "64": 2,
+        "NONE": 18
+      },
+      "candidate_panel_union_count": 272
     },
     {
       "web_id": 53,
@@ -979,9 +1527,30 @@
           86
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 53,
+          "url": "https://welovesa.com/pet.php?pet_id=053&pet_type=7",
+          "range": [
+            73,
+            86
+          ],
+          "live_range": [
+            74,
+            87
+          ],
+          "live_line_count": 91,
+          "stored_line_offset": -1,
+          "positions": 14,
+          "matched_before_correction": 14,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         0,
@@ -1116,7 +1685,7 @@
       ],
       "numeric_positions": 14,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 65,
           "master_pointer": [
@@ -1161,9 +1730,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100393,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "柏克爾",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            119
+          ],
+          "program": "sa.exe",
+          "name": "柏克爾",
+          "slot": 143,
+          "portrait_alias": 28065,
+          "row_sha256": "d7c14f7193480a9b41425c359d599d6c815da5d00f0ab24c7cbe001ef9f3f449",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            119
+          ],
+          "program": "sb.exe",
+          "name": "柏克爾",
+          "slot": 143,
+          "portrait_alias": 28065,
+          "row_sha256": "d7c14f7193480a9b41425c359d599d6c815da5d00f0ab24c7cbe001ef9f3f449",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            119
+          ],
+          "program": "sc.exe",
+          "name": "柏克爾",
+          "slot": 143,
+          "portrait_alias": 28065,
+          "row_sha256": "d7c14f7193480a9b41425c359d599d6c815da5d00f0ab24c7cbe001ef9f3f449",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            119
+          ],
+          "program": "sd.exe",
+          "name": "柏克爾",
+          "slot": 143,
+          "portrait_alias": 28065,
+          "row_sha256": "d7c14f7193480a9b41425c359d599d6c815da5d00f0ab24c7cbe001ef9f3f449",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            143
+          ],
+          "program": "sa_85_free.exe",
+          "name": "柏克尔",
+          "slot": 52,
+          "portrait_alias": 28065,
+          "row_sha256": "8f05ed031fc4fed144f305eabb8de68e310170dd324d5d6b843d0e5df91e9845",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            143
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "柏克尔",
+          "slot": 52,
+          "portrait_alias": 28065,
+          "row_sha256": "8f05ed031fc4fed144f305eabb8de68e310170dd324d5d6b843d0e5df91e9845",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "65": 1,
+        "NONE": 1
+      },
+      "candidate_panel_union_count": 310
     },
     {
       "web_id": 54,
@@ -1179,9 +1864,30 @@
           75
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 54,
+          "url": "https://welovesa.com/pet.php?pet_id=054&pet_type=7",
+          "range": [
+            73,
+            75
+          ],
+          "live_range": [
+            73,
+            75
+          ],
+          "live_line_count": 79,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         4,
@@ -1278,7 +1984,7 @@
       ],
       "numeric_positions": 3,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 747,
           "master_pointer": [
@@ -1323,9 +2029,122 @@
           ],
           "master_capacity": 6,
           "master_graphic": 100842,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "尼加斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            146
+          ],
+          "program": "sa.exe",
+          "name": "尼加斯",
+          "slot": 203,
+          "portrait_alias": 28066,
+          "row_sha256": "39e07bdce0703821873c00a66ae67f134aaf3c8180b2ff9189819f56340e8317",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            146
+          ],
+          "program": "sb.exe",
+          "name": "尼加斯",
+          "slot": 203,
+          "portrait_alias": 28066,
+          "row_sha256": "39e07bdce0703821873c00a66ae67f134aaf3c8180b2ff9189819f56340e8317",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            146
+          ],
+          "program": "sc.exe",
+          "name": "尼加斯",
+          "slot": 203,
+          "portrait_alias": 28066,
+          "row_sha256": "39e07bdce0703821873c00a66ae67f134aaf3c8180b2ff9189819f56340e8317",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            146
+          ],
+          "program": "sd.exe",
+          "name": "尼加斯",
+          "slot": 203,
+          "portrait_alias": 28066,
+          "row_sha256": "39e07bdce0703821873c00a66ae67f134aaf3c8180b2ff9189819f56340e8317",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            203
+          ],
+          "program": "sa_85_free.exe",
+          "name": "尼加斯",
+          "slot": 53,
+          "portrait_alias": 28066,
+          "row_sha256": "205209a63546d7262545b2d68248a3f5caea1b7d90fb3334c58f2f68a829ca5d",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            203
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "尼加斯",
+          "slot": 53,
+          "portrait_alias": 28066,
+          "row_sha256": "205209a63546d7262545b2d68248a3f5caea1b7d90fb3334c58f2f68a829ca5d",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {},
+      "candidate_panel_union_count": 306
     },
     {
       "web_id": 55,
@@ -1341,9 +2160,30 @@
           73
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 55,
+          "url": "https://welovesa.com/pet.php?pet_id=055&pet_type=7",
+          "range": [
+            73,
+            73
+          ],
+          "live_range": [
+            73,
+            73
+          ],
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 1,
+          "matched_before_correction": 1,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         7,
@@ -1419,7 +2259,7 @@
       ],
       "numeric_positions": 1,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 748,
           "master_pointer": [
@@ -1464,9 +2304,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100843,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "尼基斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            147
+          ],
+          "program": "sa.exe",
+          "name": "尼基斯",
+          "slot": 204,
+          "portrait_alias": 28067,
+          "row_sha256": "b589cd9fd87a12c4ae3930f7c6b4afce2309a4aca1632fc3e6200d1e11a90411",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            147
+          ],
+          "program": "sb.exe",
+          "name": "尼基斯",
+          "slot": 204,
+          "portrait_alias": 28067,
+          "row_sha256": "b589cd9fd87a12c4ae3930f7c6b4afce2309a4aca1632fc3e6200d1e11a90411",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            147
+          ],
+          "program": "sc.exe",
+          "name": "尼基斯",
+          "slot": 204,
+          "portrait_alias": 28067,
+          "row_sha256": "b589cd9fd87a12c4ae3930f7c6b4afce2309a4aca1632fc3e6200d1e11a90411",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            147
+          ],
+          "program": "sd.exe",
+          "name": "尼基斯",
+          "slot": 204,
+          "portrait_alias": 28067,
+          "row_sha256": "b589cd9fd87a12c4ae3930f7c6b4afce2309a4aca1632fc3e6200d1e11a90411",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            204
+          ],
+          "program": "sa_85_free.exe",
+          "name": "尼基斯",
+          "slot": 54,
+          "portrait_alias": 28067,
+          "row_sha256": "16eb7d011b65ff1c7c1984354620a752f2418873044f11880c584b20f53367b7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            204
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "尼基斯",
+          "slot": 54,
+          "portrait_alias": 28067,
+          "row_sha256": "16eb7d011b65ff1c7c1984354620a752f2418873044f11880c584b20f53367b7",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "748": 1
+      },
+      "candidate_panel_union_count": 258
     },
     {
       "web_id": 56,
@@ -1478,10 +2433,25 @@
         "summary_start": 64,
         "table_header_line": 72,
         "sample_lines": null,
-        "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "blank_lines_before_footer": 1,
+        "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
-        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset."
+        "rendering_note": "Current direct rendering without URL line 0; earlier rendering has URL line and +1 offset.",
+        "traceable_full_numeric_readback": {
+          "web_id": 56,
+          "url": "https://welovesa.com/pet.php?pet_id=056&pet_type=7",
+          "range": null,
+          "live_range": null,
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
       },
       "reported_element_points": [
         0,
@@ -1535,7 +2505,7 @@
       "sample_groups": [],
       "numeric_positions": 0,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 749,
           "master_pointer": [
@@ -1580,9 +2550,122 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100844,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "特洛可斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            148
+          ],
+          "program": "sa.exe",
+          "name": "特洛可斯",
+          "slot": 205,
+          "portrait_alias": 28068,
+          "row_sha256": "f74d998903f73302373c13e7c9e9760e03433a4628126f1b9f9623ba6393f213",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            148
+          ],
+          "program": "sb.exe",
+          "name": "特洛可斯",
+          "slot": 205,
+          "portrait_alias": 28068,
+          "row_sha256": "f74d998903f73302373c13e7c9e9760e03433a4628126f1b9f9623ba6393f213",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            148
+          ],
+          "program": "sc.exe",
+          "name": "特洛可斯",
+          "slot": 205,
+          "portrait_alias": 28068,
+          "row_sha256": "f74d998903f73302373c13e7c9e9760e03433a4628126f1b9f9623ba6393f213",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            148
+          ],
+          "program": "sd.exe",
+          "name": "特洛可斯",
+          "slot": 205,
+          "portrait_alias": 28068,
+          "row_sha256": "f74d998903f73302373c13e7c9e9760e03433a4628126f1b9f9623ba6393f213",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            205
+          ],
+          "program": "sa_85_free.exe",
+          "name": "特洛可斯",
+          "slot": 55,
+          "portrait_alias": 28068,
+          "row_sha256": "13c43425c60adea75c0a50ddd6679a97637a8c06a466981d9ad10798a6febbb3",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            205
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "特洛可斯",
+          "slot": 55,
+          "portrait_alias": 28068,
+          "row_sha256": "13c43425c60adea75c0a50ddd6679a97637a8c06a466981d9ad10798a6febbb3",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {},
+      "candidate_panel_union_count": 389
     }
   ],
   "summary": {
@@ -1592,7 +2675,339 @@
     "numeric_positions": 59,
     "numeric_groups": 30,
     "exact_master_candidates": 8,
-    "official_closures": 0
+    "official_closures": 0,
+    "traceable_verified_positions": 59,
+    "traceable_verified_full_pages": 8,
+    "traceable_pending_positions": 0,
+    "corrected_positions": 0,
+    "cn_compiled_positions": 16,
+    "tw_compiled_positions": 32,
+    "enumerated_compositions": 1430000
   },
-  "next": "Independently re-transcribe and compare all 59 numeric positions and 8 summaries, verify page 56 empty table; preserve page 50 element sum 9 versus master 100 and page 53 literal descending HP 6538~25; verify compiled portrait pointers, conditional replay and query integration. Exact-head CI before merge. No official closures."
+  "next": "Exact-blob query and independent Python CI integration; then category 6. No official closures.",
+  "source_readback": {
+    "traceable_audit": {
+      "receipts": [
+        {
+          "web_id": 49,
+          "url": "https://welovesa.com/pet.php?pet_id=049&pet_type=7",
+          "range": [
+            73,
+            77
+          ],
+          "live_range": [
+            73,
+            77
+          ],
+          "live_line_count": 81,
+          "stored_line_offset": 0,
+          "positions": 5,
+          "matched_before_correction": 5,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 50,
+          "url": "https://welovesa.com/pet.php?pet_id=050&pet_type=7",
+          "range": [
+            74,
+            85
+          ],
+          "live_range": [
+            75,
+            86
+          ],
+          "live_line_count": 90,
+          "stored_line_offset": -1,
+          "positions": 12,
+          "matched_before_correction": 12,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 51,
+          "url": "https://welovesa.com/pet.php?pet_id=051&pet_type=7",
+          "range": [
+            76,
+            79
+          ],
+          "live_range": [
+            77,
+            80
+          ],
+          "live_line_count": 84,
+          "stored_line_offset": -1,
+          "positions": 4,
+          "matched_before_correction": 4,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 52,
+          "url": "https://welovesa.com/pet.php?pet_id=052&pet_type=7",
+          "range": [
+            74,
+            93
+          ],
+          "live_range": [
+            75,
+            94
+          ],
+          "live_line_count": 98,
+          "stored_line_offset": -1,
+          "positions": 20,
+          "matched_before_correction": 20,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 53,
+          "url": "https://welovesa.com/pet.php?pet_id=053&pet_type=7",
+          "range": [
+            73,
+            86
+          ],
+          "live_range": [
+            74,
+            87
+          ],
+          "live_line_count": 91,
+          "stored_line_offset": -1,
+          "positions": 14,
+          "matched_before_correction": 14,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 54,
+          "url": "https://welovesa.com/pet.php?pet_id=054&pet_type=7",
+          "range": [
+            73,
+            75
+          ],
+          "live_range": [
+            73,
+            75
+          ],
+          "live_line_count": 79,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 55,
+          "url": "https://welovesa.com/pet.php?pet_id=055&pet_type=7",
+          "range": [
+            73,
+            73
+          ],
+          "live_range": [
+            73,
+            73
+          ],
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 1,
+          "matched_before_correction": 1,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        },
+        {
+          "web_id": 56,
+          "url": "https://welovesa.com/pet.php?pet_id=056&pet_type=7",
+          "range": null,
+          "live_range": null,
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "15b04249453456c11c2eb1b7f2cc4d4e55b008d3",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct page reopened and numeric tuples compared independently, including repeated positions; contributor identifiers omitted."
+        }
+      ],
+      "verified_positions": 59,
+      "corrected_positions": 0
+    },
+    "scope": "All eight pages directly reopened; complete numeric tables including empty page; literal anomalies retained."
+  },
+  "replay": {
+    "method": "Pinned master and conditional rows; 178750 compositions per candidate; float32 HP, displayed multiplicity, rounded growth bounds; conditional matches not official identity; independent Python CI pending.",
+    "summary": {
+      "positions": 59,
+      "groups": 30,
+      "distinct": 30,
+      "eligible": 41,
+      "zero_panel": 0,
+      "matches": 10,
+      "exclusions": 31,
+      "birth_conflict": 32,
+      "growth_conflict": 39,
+      "zero_growth": 1,
+      "printed_total_difference": 8
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        49,
+        5,
+        4,
+        4,
+        3,
+        0,
+        1,
+        2,
+        2,
+        3,
+        0,
+        2,
+        238
+      ],
+      [
+        50,
+        12,
+        9,
+        9,
+        11,
+        0,
+        3,
+        8,
+        8,
+        10,
+        0,
+        5,
+        215
+      ],
+      [
+        51,
+        4,
+        3,
+        3,
+        4,
+        0,
+        2,
+        2,
+        2,
+        4,
+        0,
+        0,
+        176
+      ],
+      [
+        52,
+        20,
+        7,
+        7,
+        20,
+        0,
+        2,
+        18,
+        18,
+        20,
+        0,
+        0,
+        272
+      ],
+      [
+        53,
+        14,
+        4,
+        4,
+        2,
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        310
+      ],
+      [
+        54,
+        3,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        306
+      ],
+      [
+        55,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        258
+      ],
+      [
+        56,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        389
+      ]
+    ],
+    "official_closures": 0
+  }
 }
