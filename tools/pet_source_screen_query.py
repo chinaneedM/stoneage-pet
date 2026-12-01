@@ -2805,6 +2805,25 @@ def period_numeric_rows(read=read_local):
             candidates = [{"template_id": c["template_id"], "row_sha256": c["row_sha256"], "role": c["role"],
                            "master_blob": family["pins"]["master"]} for c in r["candidate_comparisons"]]
             add(family_pin, "rows", i, r, r["source"], "PLAYER_CATALOGUE_FAMILY_CONTEXT", r["name"], candidates)
+    human_pin = ("TW-catalogue-10-human-dragons.json", "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0")
+    human = load(PREFIX + human_pin[0], human_pin[1], read)
+    no_promotion(human)
+    require(human["pins"]["master"] == MASTER and human["summary"]["traceable_verified_positions"] == 2546
+            and human["summary"]["traceable_verified_full_pages"] == 14
+            and human["summary"]["traceable_pending_positions"] == 0, "human-dragon readback")
+    require([r["web_id"] for r in human["rows"]] == [73, 74, 75, 76, 77, 78, 79, 80, 410, 411, 412, 413, 414, 423],
+            "human-dragon index")
+    for i, original in enumerate(human["rows"]):
+        r = dict(original)
+        candidates = [{"template_id": c["template_id"], "row_sha256": c["row_sha256"],
+                       "role": c["role"], "master_blob": human["pins"]["master"]}
+                      for c in r["master_exact_label_candidates"]]
+        require(len(candidates) == (1 if i < 9 else 0), "human-dragon exact-name identity")
+        require(r["source"]["traceable_full_numeric_readback"]["positions"] == r["numeric_positions"],
+                "human-dragon table scope")
+        r["query_coverage"] = {"complete_displayed_numeric_table": True,
+                               "sample_positions": r["numeric_positions"], "official_deployment_verified": False}
+        add(human_pin, "rows", i, r, r["source"], "PLAYER_CATALOGUE_FAMILY_CONTEXT", r["name"], candidates)
     return out
 
 
@@ -2816,7 +2835,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":320}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":334}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3080,6 +3099,15 @@ def verify_period_numeric(rows):
         pair = select_period_numeric(cat11, name=label)
         require(len(pair) == 1 and [c["template_id"] for c in pair[0]["candidate_references"]] == ids,
                 "cat11 same-name candidate identities")
+    cat10 = [r for r in rows if r["source"]["git_blob"] == "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0"]
+    require(len(cat10) == 14 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat10) == 2546,
+            "cat10 exact source coverage")
+    for name, tid in (("利則諾頓", 91), ("揚奇洛斯", 92), ("邦浦洛斯", 93), ("邦奇諾", 94),
+                      ("布魯頓", 95), ("邦諾斯娜", 754), ("楊格斯", 755), ("迪基格斯", 756), ("帖伊諾斯", 203)):
+        require(len(select_period_numeric(cat10, name=name, template=tid)) == 1, "cat10 ordinary lookup")
+    for name in ("利則諾頓改", "揚奇洛斯改", "邦奇諾改", "布魯頓改", "邦浦洛斯改"):
+        modified = select_period_numeric(cat10, name=name)
+        require(len(modified) == 1 and not modified[0]["candidate_references"], "cat10 modified identity boundary")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
