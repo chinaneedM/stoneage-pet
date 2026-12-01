@@ -2248,6 +2248,73 @@ def period_numeric_rows(read=read_local):
             and [w["line"] for w in negative] == [123,125]
             and all(w["conditional_matches"] is None and w["birth_outside_fields"] is None for w in negative), "special44 sentinel boundary")
     require([[x["name"] for x in r["cn_compiled_positions"]] for r in special["rows"]] == [["艾迪希洛"]*2,["米鲁多"]*2,["多鲁多"]*2], "special44 CN aliases")
+    special2_pin = ("TW-catalogue-44-special-second.json", "5d055b4e45e3517e42ef016f9e0db739f96aa2da")
+    special2 = load(PREFIX + special2_pin[0], special2_pin[1], read)
+    no_promotion(special2)
+    require(special2["prior"]["blob"] == special_pin[1] and special2["pins"] == special["pins"]
+            and special2["family_index"]["covered_pages"] == 6 and special2["family_index"]["remaining_pages"] == 20
+            and not special2["family_index"]["page_coverage_complete"], "special44 second index")
+    require([r["web_id"] for r in special2["rows"]] == [249,373,379], "special44 second pages")
+    total44b=Counter()
+    for i,r in enumerate(special2["rows"]):
+        src=special2["sources"][i]
+        cs=r["candidate_comparisons"]
+        require(src["id"]==r["source_id"] and src["page_sample_coverage_complete"] and src["date"] is None
+                and src["access"]=="DIRECT_WEB_TEXT_READ" and src["summary_lines"]==[83,88], "special44 second source")
+        require(r["reported_capacity"]==[5,None,None][i] and r["reported_initial_skills"]==["攻擊","防禦"]+(["狂暴攻擊"] if i==0 else [])
+                and r["reported_acquisition_context"]=={"kind":"EVENT_OR_DOJO_REPORTED","literal":["勇者大亂鬥活動取得、魔法道館二取得","魔法道場二","魔法道場一"][i],"capture_verified":False}, "special44 second fields")
+        require([c["template_id"] for c in cs]==[[169,1051],[109],[108]][i] and r["master_exact_label_matches"]==len(cs), "special44 second candidates")
+        ts=[]
+        for j,c in enumerate(cs):
+            require(c["master_blob"]==MASTER and c["conditional_blob"]==special2["pins"]["conditional"] and c["master_name"]==r["name"]
+                    and c["element_agreement"] is True and c["counts_are_probabilities"] is False
+                    and c["master_skill_ids"]==([1,2,541] if i==j==0 else [1,2])
+                    and c["master_capacity"]==[5,6,6][i] and c["capacity_agreement"] is (True if i==0 else None)
+                    and c["master_client_join_status"]==("NAME_ONLY_IN_TW85_GRID" if i==0 else "TW85_NATIVE_SAME_GRAPHIC_NAME"), "special44 second candidate boundary")
+            t=Counter()
+            for offsets in product(range(-2,3),repeat=4):
+                for a in range(11):
+                    for b in range(11-a):
+                        for d in range(11-a-b):
+                            v,s1,t1,q=[(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                            hp=unpack("<f",pack("<f",(4*v+s1+t1+q)*.01))[0]
+                            t[(int(hp),int(s1*.01+t1*.01*.1+v*.01*.1+q*.01*.05),int(t1*.01+s1*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))]+=1
+            require(sum(t.values())==c["compositions"]==178750 and len(t)==c["distinct_panels"]
+                    and [[min(p[k] for p in t),max(p[k] for p in t)] for k in range(4)]==c["bounds"], "special44 second replay")
+            ts.append(t)
+        require(i!=0 or ts[0]==ts[1], "special44 bull numeric variants")
+        for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",4,"tw_album")):
+            require(len(r[k])==n and all(v["blob"]==special2["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "special44 second carriers")
+        seen44b={}
+        counts=Counter({k:0 for k in r["summary"]})
+        for j,w in enumerate(r["samples"]):
+            require(w["line"]==92+j, "special44 second line")
+            key=numeric_key55(w)
+            require(w["exact_duplicate_of_line"]==seen44b.get(key), "special44 second duplicate")
+            seen44b.setdefault(key,w["line"])
+            eligible=w["rebirth"]==0 and w["level"]==1
+            zero=not any(w["reported_growth"])
+            birth=[not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+            growth=[not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+            delta=sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            match=[t[tuple(w["panel"])] for t in ts] if eligible else None
+            require((birth,growth,zero,delta,match)==(w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches_by_candidate"]), "special44 second numeric")
+            counts["reported_rows"]+=1
+            counts["zero_rebirth_level1_rows"]+=eligible
+            counts["non_level1_rows"]+=w["level"]!=1
+            counts["zero_growth_rows"]+=zero
+            counts["birth_conflict_rows"]+=bool(birth and any(birth))
+            counts["growth_conflict_rows"]+=bool(growth and any(growth))
+            counts["printed_total_differences"]+=delta!=0
+            counts["joint_matches"]+=match is not None and any(match)
+            counts["joint_exclusions"]+=match is not None and not any(match)
+        counts["distinct_tuples"]=len(seen44b)
+        require(dict(counts)==r["summary"] and src["sample_lines"]==[92,91+len(r["samples"])], "special44 second totals")
+        total44b.update(counts)
+        add(special2_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in cs])
+    require(all(special2["summary"][k]==v for k,v in total44b.items()) and total44b["reported_rows"]==23
+            and special2["summary"]["master_candidates"]==4 and special2["summary"]["blank_capacity_pages"]==2
+            and special2["summary"]["official_closures"]==0, "special44 second aggregate")
     return out
 
 
@@ -2259,7 +2326,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":134}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":137}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
