@@ -2819,7 +2819,19 @@ def period_numeric_rows(read=read_local):
                        "role": c["role"], "master_blob": human["pins"]["master"]}
                       for c in r["master_exact_label_candidates"]]
         require(len(candidates) == (1 if i < 9 else 0), "human-dragon exact-name identity")
-        require(r["source"]["traceable_full_numeric_readback"]["positions"] == r["numeric_positions"],
+        # The cumulative receipt is authoritative; older rows need not duplicate it
+        # in a per-page summary (e.g. modified page 411).
+        start, end = r["source"]["sample_lines"]
+        covered = set()
+        for proof in human["source_readback"]["traceable_audit"]["receipts"]:
+            if proof["web_id"] != r["web_id"]:
+                continue
+            lo, hi = proof["range"]
+            positions = set(range(lo, hi + 1))
+            require(not (covered & positions) and len(positions) == proof["positions"],
+                    "human-dragon readback overlap")
+            covered.update(positions)
+        require(covered == set(range(start, end + 1)) and len(covered) == r["numeric_positions"],
                 "human-dragon table scope")
         r["query_coverage"] = {"complete_displayed_numeric_table": True,
                                "sample_positions": r["numeric_positions"], "official_deployment_verified": False}
