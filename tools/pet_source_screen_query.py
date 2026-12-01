@@ -2791,6 +2791,8 @@ def period_numeric_rows(read=read_local):
          range(49, 57), [5, 12, 4, 20, 14, 3, 1, 0]),
         (("TW-catalogue-06-turtles.json", "d9f3ebf4ac2ec027796f3b38e98983d1be550706"),
          range(41, 49), [89, 32, 9, 73, 10, 165, 1047, 10]),
+        (("TW-catalogue-05-belo.json", "161d17ee28905a1fe86db33636749babb68e7dd6"),
+         range(33, 41), [251, 7, 84, 3, 3, 0, 1, 16]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -2855,7 +2857,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":366}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":374}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3047,6 +3049,14 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="葛雷基歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="葛雷洛比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "horse-year exact name query")
     require(len(select_period_numeric(rows,name="羅多克雷",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="羅特克拉",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "sea29 final exact-name queries")
     require(any(r["source"]["git_blob"] == "e133e455c09ea1f02d057218a88e64ed08a9dcb5" for r in select_period_numeric(rows,name="諾克斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "locks exact-name query")
+    cat5 = [r for r in rows if r["source"]["git_blob"] == "161d17ee28905a1fe86db33636749babb68e7dd6"]
+    require(len(cat5) == 8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat5) == 365,
+            "cat5 exact source coverage")
+    for name, tid in zip(("貝洛恩", "貝洛洛克", "貝洛寶克爾", "貝洛寶利", "貝洛金", "貝洛格", "貝洛貝", "貝洛波波"),
+                         (41, 42, 43, 44, 739, 740, 741, 742)):
+        require(len(select_period_numeric(cat5, name=name, template=tid)) == 1, "cat5 exact lookup")
+    require(select_period_numeric(cat5, name="貝洛格")[0]["record"]["query_coverage"]["sample_positions"] == 0,
+            "cat5 empty source remains queryable")
     cat6 = [r for r in rows if r["source"]["git_blob"] == "d9f3ebf4ac2ec027796f3b38e98983d1be550706"]
     require(len(cat6) == 8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat6) == 1435,
             "cat6 exact source coverage")

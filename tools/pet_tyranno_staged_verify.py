@@ -674,6 +674,50 @@ def verify_category_6():
     print("PET_TURTLE_REPLAY_PASS positions=1435 eligible=117 matches=67 exclusions=50 official_closures=0")
 
 
+def verify_category_5():
+    data = load(PREFIX + "TW-catalogue-05-belo.json", "161d17ee28905a1fe86db33636749babb68e7dd6", read_local)
+    verify_compact_family(data, range(33, 41), [[41], [42], [43], [44], [739], [740], [741], [742]], "belo")
+    audit = data["source_readback"]["traceable_audit"]
+    require(len(audit["receipts"]) == 8, "cat5 readback receipt count")
+    total = 0
+    for row, proof in zip(data["rows"], audit["receipts"]):
+        source = row["source"]
+        stored = source["sample_lines"]
+        require(proof["web_id"] == row["web_id"] and proof["url"] == source["url"]
+                and proof["range"] == proof["live_range"] == stored
+                and proof["stored_line_offset"] == 0
+                and proof["live_line_count"] == source["rendered_line_count"]
+                and proof["positions"] == proof["matched_before_correction"] == row["numeric_positions"]
+                and proof["summary_matches"] and proof["footer_confirmed"] and not proof["corrections"]
+                and source["traceable_full_numeric_readback"] == proof, "cat5 source coverage")
+        require(len(row["cn_compiled_positions"]) == 2 and len(row["tw_compiled_positions"]) == 4
+                and len({x["portrait_alias"] for x in row["cn_compiled_positions"] + row["tw_compiled_positions"]}) == 1,
+                "cat5 carrier scope")
+        require(row["candidate_comparisons"][0]["label_relation"] == "EXACT_WRITTEN_LABEL", "cat5 label")
+        total += row["numeric_positions"]
+    require(total == audit["verified_positions"] == data["summary"]["traceable_verified_positions"] == 365
+            and audit["corrected_positions"] == 0 and data["summary"]["traceable_verified_full_pages"] == 8
+            and data["summary"]["traceable_pending_positions"] == 0, "cat5 cumulative source scope")
+    rows = data["rows"]
+    require(rows[1]["reported_capacity"] is None and rows[1]["candidate_comparisons"][0]["capacity_agreement"] is None,
+            "cat5 literal blank capacity")
+    require(rows[4]["reported_element_points"] == [0, 0, 5, 6]
+            and not rows[4]["candidate_comparisons"][0]["element_agreement"], "cat5 elemental conflict")
+    require(rows[5]["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE"
+            and rows[5]["source"]["blank_lines_before_footer"] == 1
+            and rows[5]["reported_level1_acquisition_context"] is None
+            and rows[5]["reported_growth_bounds"] == [[0, 0]] * 4, "cat5 empty source")
+    require(any(g["lines"] == [306, 306] and g["values"][2:6] == [0, 0, 0, 0] for g in rows[0]["sample_groups"])
+            and any(g["lines"] == [319, 319] and g["values"][8] == 4.96 for g in rows[0]["sample_groups"]),
+            "cat5 literal Belo anomalies")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 167 and summary["matches"] == 21 and summary["exclusions"] == 146
+            and summary["zero_panel"] == 1 and summary["zero_growth"] == 2
+            and summary["birth_conflict"] == 73 and summary["growth_conflict"] == 150
+            and summary["printed_total_difference"] == 142, "cat5 replay totals")
+    print("PET_BELO_REPLAY_PASS positions=365 eligible=167 matches=21 exclusions=146 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -691,3 +735,4 @@ if __name__ == "__main__":
     verify_category_8()
     verify_category_7()
     verify_category_6()
+    verify_category_5()
