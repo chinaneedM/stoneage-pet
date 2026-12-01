@@ -1399,7 +1399,8 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False):
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False):
+        require(not (lions and lizards), "exclusive family modes")
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
@@ -1411,17 +1412,26 @@ def period_numeric_rows(read=read_local):
                         and r["reported_initial_skills"] == ["攻擊","防禦","獅吼" if i<4 else "狂獅怒吼"]
                         and r["reported_acquisition_context"]["kind"] == ("PACK_AND_LOTTERY_REPORTED" if i<4 else "MALL_PACK_AND_POINTS_REPORTED")
                         and r["reported_habitat"] is None, "lion source scope")
+            elif lizards:
+                require(r["reported_capacity"] == 6 and r["reported_initial_skills"] == ["攻擊","防禦","怯戰"]
+                        and r["reported_acquisition_context"] == {"kind":"PACK_AND_LOTTERY_REPORTED","pack":"元氣Ｑ寵包",
+                        "discontinued":["時來運轉轉轉樂","夏季轉轉樂","歡慶週年轉轉樂","稀奇古怪箱包"]}
+                        and r["reported_habitat"] is None, "dragon lizard source scope")
             else:
                 require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
             require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat47 candidate count")
             c = r["candidate_comparisons"][0]
             require(c["template_id"] == template_ids[i] and c["master_name"] == r["name"] and c["master_blob"] == MASTER
                     and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                    and c["element_agreement"] and c["master_capacity"] == 7, "family candidate")
+                    and c["element_agreement"] and c["master_capacity"] == (6 if lizards else 7), "family candidate")
             if lions:
                 require(c["capacity_agreement"] is (None if i==2 else True)
                         and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
                         and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i<4 else "TW85_NATIVE_GRAPHIC_OTHER_NAME"), "lion candidate boundary")
+            elif lizards:
+                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                        and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID"
+                        and not c["master_native_graphic_names"], "dragon lizard candidate boundary")
             else:
                 require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
             tally = Counter()
@@ -1613,6 +1623,32 @@ def period_numeric_rows(read=read_local):
         raw = read(prior_ref["path"])
         require(git_blob(raw) == prior_ref["blob"] and not prior_lion_templates(json.loads(raw))
                 and not prior_ref["matching_template_positions"], "lion bounded prior template check")
+    lizard_pin = ("TW-catalogue-39-dragon-lizards.json", "26973c2db139a08d40c9f7425d48ae1713c7fe06")
+    lizard = load(PREFIX + lizard_pin[0], lizard_pin[1], read)
+    no_promotion(lizard)
+    require(lizard["pins"] == beast["pins"] and lizard["family_index"]["indexed_pages"] == lizard["family_index"]["covered_pages"] == 4
+            and lizard["family_index"]["page_coverage_complete"] and [r["web_id"] for r in lizard["rows"]] == [298,299,300,301]
+            and [len(r["samples"]) for r in lizard["rows"]] == [8,9,11,5], "dragon lizard complete source scope")
+    lizard_counts = verify_elemental_beast_pair(lizard,lizard_pin,[1052,1053,1054,1055],lizards=True)
+    require(all(lizard["summary"][k] == v for k,v in lizard_counts.items())
+            and lizard_counts["reported_rows"] == 33 and lizard_counts["distinct_tuples"] == 31
+            and lizard_counts["joint_matches"] == 10 and lizard_counts["joint_exclusions"] == 14
+            and lizard["summary"]["capacity_conflicts"] == 0 and lizard["summary"]["skill_count_conflicts"] == 4
+            and lizard["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in lizard["rows"]) == 8
+            and lizard["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in lizard["rows"]) == 16
+            and lizard["summary"]["official_closures"] == 0, "dragon lizard aggregate")
+    lizard_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(lizard["rows"]) for b in lizard["rows"][i+1:]
+                    for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    require(lizard_cross == lizard["cross_label_equal_positions"] and len(lizard_cross) == lizard["summary"]["cross_label_equal_positions"] == 0,
+            "dragon lizard cross-label duplicates")
+    require([b[0] for b in lizard["rows"][0]["reported_growth_bounds"]] == [0.008]*4
+            and [(w["line"],w["level"],w["reported_growth"][0],w["conditional_matches"]) for w in lizard["rows"][2]["samples"] if w["level"] != 1]
+            == [(70,2,0.46,None),(71,2,0.46,None)], "dragon lizard literal anomalies")
+    require(len(lizard["prior_scope"]) == 4, "dragon lizard bounded prior scope")
+    for prior_ref in lizard["prior_scope"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and not re.search(r'帖尼[布貝恩斯贝]|"template_id"\s*:\s*105[2-5]\b', raw.decode("utf-8"))
+                and prior_ref["matching_labels_or_template_ids"] == 0, "dragon lizard prior scope")
     return out
 
 
@@ -1624,7 +1660,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":69}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":73}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1805,6 +1841,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
     require(len(select_period_numeric(rows,name="貝里萊歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="萊恩洛克",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "lion query")
+    require(len(select_period_numeric(rows,name="帖尼布",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="帖尼斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "dragon lizard query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
