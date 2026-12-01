@@ -1452,11 +1452,11 @@ def period_numeric_rows(read=read_local):
                 require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
             cs = r["candidate_comparisons"]
             expected_count = int(template_ids[i] is not None)
-            require(r["master_exact_label_matches"] == (0 if gp and i==1 else expected_count)
+            require(r["master_exact_label_matches"] == (0 if (gp and i==1) or (horses and r["web_id"]==227) else expected_count)
                     and len(cs) == expected_count and (cetaceans or expected_count == 1), "family candidate count")
             tally = Counter()
             for c in cs:
-                require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else r["name"]) and c["master_blob"] == MASTER
+                require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else ("葛雷吉魯" if horses and r["web_id"]==227 else r["name"])) and c["master_blob"] == MASTER
                         and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
                         and c["element_agreement"] and c["master_capacity"] == (5 if crowned or cetaceans else (6 if holy or lizards or (gp and i>0) else 7)), "family candidate")
                 if lions:
@@ -1504,7 +1504,7 @@ def period_numeric_rows(read=read_local):
                         and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
             for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",([4,4,4,2,2,0,0,0][i] if cetaceans else (3 if holy or (lions and i>=4) else 4)),"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
-            start = 95 if horses else (74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))))
+            start = (94 if r["web_id"] in (227,228) else 95) if horses else (74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))))
             seen47 = {}
             counts = Counter({k:0 for k in r["summary"]})
             for j,w in enumerate(r["samples"]):
@@ -1895,6 +1895,45 @@ def period_numeric_rows(read=read_local):
                 and old["name"] == prior_ref["legacy_name"] and old["source"]["birth"] is None and old["source"]["growth"] is None
                 and old["source"]["acquisition"] == "马年卡片赠品" and old["candidate_templates"][0]["template_id"] == r["candidate_comparisons"][0]["template_id"]
                 and old["dated_pointers"] == prior_ref["dated_pointers"], "horse-year distinct prior acquisition and numeric delta")
+    horse2_pin = ("TW-catalogue-30-horse-year-part2.json", "751fb93bb40dc19f089c79595b36e59ec3a07603")
+    horse2 = load(PREFIX + horse2_pin[0], horse2_pin[1], read)
+    no_promotion(horse2)
+    require(horse2["pins"] == horse["pins"] and horse2["prior"]["blob"] == horse_pin[1]
+            and horse2["family_index"]["covered_pages"] == 4 and horse2["family_index"]["remaining_pages"] == 25
+            and not horse2["family_index"]["page_coverage_complete"] and [r["web_id"] for r in horse2["rows"]] == [227,228]
+            and [len(r["samples"]) for r in horse2["rows"]] == [64,52], "horse-year remaining pages")
+    horse2_counts = verify_elemental_beast_pair(horse2,horse2_pin,[903,904],horses=True)
+    require(all(horse2["summary"][k] == v for k,v in horse2_counts.items())
+            and horse2_counts["reported_rows"] == 116 and horse2["summary"]["official_closures"] == 0, "horse-year part2 totals")
+    require(horse2["rows"][0]["candidate_comparisons"][0]["role"] == "EXPLICIT_SCRIPT_VARIANT_CANDIDATE_NOT_DEPLOYMENT"
+            and horse2["rows"][0]["reported_element_points"] == [0,0,8,2]
+            and horse2["rows"][1]["reported_element_points"] == [0,0,2,8], "horse-year source spelling and element boundary")
+    for i,r in enumerate(horse2["rows"]):
+        prior_ref = r["prior_legacy_ref"]
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and prior_ref["pointer"] == ["rows",i+2], "horse2 prior pointer")
+        old = json.loads(raw)["rows"][i+2]
+        require(old["number"] == r["web_id"] == prior_ref["legacy_number"] and old["name"] == prior_ref["legacy_name"]
+                and old["source"]["birth"] is None and old["source"]["growth"] is None
+                and old["source"]["acquisition"] == "马年卡片赠品" and old["dated_pointers"] == prior_ref["dated_pointers"]
+                and old["candidate_templates"][0]["template_id"] == r["candidate_comparisons"][0]["template_id"], "horse2 old source boundary")
+    horse2_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(horse2["rows"]) for b in horse2["rows"][i+1:]
+                    for w in a["samples"] for v in b["samples"] if numeric_key55(w)==numeric_key55(v)]
+    horse2_prior_cross = [[a["name"],w["line"],b["name"],v["line"]] for a in horse2["rows"] for w in a["samples"]
+                          for b in horse["rows"] for v in b["samples"] if numeric_key55(w)==numeric_key55(v)]
+    require(horse2_cross == horse2["cross_label_equal_positions"] and horse2_prior_cross == horse2["cross_prior_equal_positions"]
+            and len(horse2_cross)==horse2["summary"]["cross_label_equal_positions"]
+            and len(horse2_prior_cross)==horse2["summary"]["cross_prior_equal_positions"], "horse2 duplicate scope")
+    rr=horse2["r25_growth_conflicts"]
+    raw=read(rr["path"])
+    require(git_blob(raw)==rr["blob"], "horse2 R25 fixture pin")
+    original=json.loads(raw)["data"]["TW75-TEMPLATE-904"]["samples"]
+    expected=[(i,x) for i,x in enumerate(original) if x["conflict"]]
+    require(len(rr["conflicts"])==len(expected)==2, "R25 two conflicts")
+    for c,(i,x) in zip(rr["conflicts"],expected):
+        require(c["pointer"]==["data","TW75-TEMPLATE-904","samples",i] and c["hf91_index"]==x["hf91_index"]
+                and c["conflict"]==x["conflict"] and c["resolved"] is False
+                and c["exact_initial_panel_current_lines"]==[w["line"] for w in horse2["rows"][1]["samples"] if w["rebirth"]==0 and w["panel"]==x["initial"]], "R25 arithmetic conflict retained")
     return out
 
 
@@ -1906,7 +1945,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":94}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":96}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
