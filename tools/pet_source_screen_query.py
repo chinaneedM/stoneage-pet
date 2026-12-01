@@ -2536,10 +2536,22 @@ def period_numeric_rows(read=read_local):
             "tw_carrier_pages":sum(bool(r["tw_compiled_positions"]) for r in all_sea),"official_closures":0}, "sea29 full coverage")
     locks_pin = ("TW-catalogue-28-locks.json","e133e455c09ea1f02d057218a88e64ed08a9dcb5")
     locks_full_pin = ("TW-catalogue-28-217-full-sample-delta.json", "d0a7aea2534f7f951dc7efe442598a714ce92758")
+    locks_acquisition_pin = ("TW-catalogue-28-saved-acquisition-crosscheck.json", "0d210fde8b80ce60c390b56f05cfec51fcb0c98e")
     locks = load(PREFIX + locks_pin[0],locks_pin[1],read)
     locks_full = load(PREFIX + locks_full_pin[0], locks_full_pin[1], read)
+    locks_acquisition = load(PREFIX + locks_acquisition_pin[0], locks_acquisition_pin[1], read)
     no_promotion(locks)
     no_promotion(locks_full)
+    no_promotion(locks_acquisition)
+    acquisition_inputs = locks_acquisition["inputs"]
+    archive = json.loads(read("imports/active-atlas-dependencies-r1.json"))["archive"]
+    archive_files = {pin["path"]: (pin["git_blob_sha"], pin["bytes"]) for pin in archive["files"]}
+    require(acquisition_inputs["catalogue"] == {"path": PREFIX + locks_pin[0], "git_blob": locks_pin[1]}
+            and acquisition_inputs["archive"] == {k: archive[k] for k in ("repository", "commit", "tree")}
+            and len(acquisition_inputs["archive_files"]) == 6
+            and all(archive_files.get(pin["path"]) == (pin["git_blob_sha"], pin["bytes"])
+                    for pin in acquisition_inputs["archive_files"].values())
+            and len(locks_acquisition["rows"]) == len(locks["rows"]), "locks acquisition source pins")
     require(locks_full["prior"]["path"] == PREFIX + locks_pin[0]
             and locks_full["prior"]["git_blob"] == locks_pin[1]
             and locks_full["prior"]["row_pointer"] == ["rows", 0]
@@ -2609,8 +2621,17 @@ def period_numeric_rows(read=read_local):
         counts["exact_name_candidate_pages"] += 1
         counts["cn_positions"] += len(r["cn_compiled_positions"])
         counts["tw_positions"] += len(r["tw_compiled_positions"])
+        acquisition = locks_acquisition["rows"][i]
+        require((acquisition["web_id"], acquisition["name"], acquisition["catalogue_position"],
+                 acquisition["template_id"], acquisition["row_sha256"], acquisition["master_graphic"])
+                == (r["web_id"], r["name"], ["rows", i], c["template_id"], c["row_sha256"], c["master_graphic"])
+                and acquisition["catalogue_context"] == r["reported_acquisition_context"],
+                "locks acquisition catalogue and template identity")
+        r = dict(r)
+        r["saved_acquisition_crosscheck"] = {"path": PREFIX + locks_acquisition_pin[0],
+                                             "git_blob": locks_acquisition_pin[1], "pointer": ["rows", i],
+                                             "record": acquisition}
         if i == 0:
-            r = dict(r)
             r["current_full_sample_table"] = {"path": PREFIX + locks_full_pin[0], "git_blob": locks_full_pin[1],
                                               "record": locks_full}
             r["query_coverage"] = {"complete_displayed_numeric_table": True, "sample_positions": 2508,
@@ -3231,6 +3252,24 @@ def verify_period_numeric(rows):
             and locks[0]["record"]["query_coverage"]["sample_positions"] == 2508
             and locks[0]["record"]["current_full_sample_table"]["record"]["web_id"] == 217,
             "Locks current full table and prior selection stay in one query record")
+    by_page = {r["record"]["web_id"]: r["record"]["saved_acquisition_crosscheck"]["record"]
+               for r in rows if "saved_acquisition_crosscheck" in r["record"]}
+    require(sorted(by_page) == list(range(217, 225)), "Locks acquisition query pages")
+    for page, floor, instance, other_level in ((217, 100, 153, [10, 10]), (218, 10702, 523, [27, 30]),
+                                               (219, 20405, 469, [13, 15])):
+        saved = by_page[page]["mixed25"]["level_one_route"]
+        require((saved["floor_id"], saved["instance_id"], saved["level"]) == (floor, instance, [1, 1])
+                and saved["other_levels_same_area"][0]["level"] == other_level
+                and saved["older_guide_point_inside_rectangle"], "Locks distinct levels in same area")
+    for page, instance, script in ((219, 365, "oev_ed1"), (220, 366, "oev_edb")):
+        reward = by_page[page]["mixed25"]["reward_candidate"]
+        require(reward["instance_id"] == instance and reward["script_path"] == "jaruga/event/" + script
+                and reward["instance_level"] == [1, 1] and not reward["actual_award_verified"], "Locks scripted reward candidates")
+    require([by_page[p]["mixed25"]["positive_routes"] for p in range(221, 225)] == [0, 0, 0, 0]
+            and [by_page[p]["later_comparison"]["positive_routes"] for p in range(221, 225)] == [37, 0, 25, 10]
+            and by_page[224]["later_comparison"]["printed_point_relation"]["rectangle_has_reversed_x_bounds"]
+            and not by_page[224]["later_comparison"]["printed_point_relation"]["native_coordinate_matching_verified"],
+            "Locks comparison-only routes and reversed coordinate bounds")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

@@ -1,0 +1,662 @@
+{
+  "schema": "TW_CATALOGUE_28_SAVED_ACQUISITION_CROSSCHECK_R1",
+  "date": "2026-12-01",
+  "scope": "Classic PC source research; catalogue witness, saved mixed 2.5 server configurations and later comparison records retain their source version and separate qualifications.",
+  "original_assets_published": false,
+  "official_deployment_verified": false,
+  "runtime_executed": false,
+  "original_raw_members_newly_retrieved": false,
+  "inputs": {
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-28-locks.json",
+      "git_blob": "e133e455c09ea1f02d057218a88e64ed08a9dcb5"
+    },
+    "archive": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "tree": "8555efe6aec6890438efab85cd6358233f0bd050"
+    },
+    "archive_files": {
+      "mixed25": {
+        "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+        "git_blob_sha": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808",
+        "bytes": 1145765
+      },
+      "floor": {
+        "path": "research/pets/PET-HIGH-FIRST-45-FLOOR-REFERENCES-R1.json",
+        "git_blob_sha": "fa15a2a93ed820160571aef28294c029d5196666",
+        "bytes": 187244
+      },
+      "comparison": {
+        "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+        "git_blob_sha": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+        "bytes": 271484
+      },
+      "reward_index": {
+        "path": "research/pets/PET-HIGH-FIRST-42-REWARD-INSTANCE-INDEX-R1.json",
+        "git_blob_sha": "449eaf2d74fda469a05a46781da1824096c2926c",
+        "bytes": 73036
+      },
+      "reward_replay": {
+        "path": "research/pets/PET-HIGH-FIRST-42-ORIGINAL-MEMBER-REPLAY-R1.json",
+        "git_blob_sha": "779077c98b745f6045733d4ba1410768e989f73e",
+        "bytes": 82025
+      },
+      "reward_crosswalk": {
+        "path": "research/pets/PET-HIGH-FIRST-42-EXACT-TEMPLATE-CROSSWALK-R1.json",
+        "git_blob_sha": "c6667a6190283f4ec3ad3813c570357b18906ccc",
+        "bytes": 18834
+      }
+    },
+    "period_guide": {
+      "url": "https://news.17173.com/z/stoneage/content/2001-6-14/n182_98793.html",
+      "date": "2001-06-14",
+      "read_positions": [
+        121,
+        122,
+        123,
+        124
+      ],
+      "qualification": "PERIOD_PLAYER_CAPTURE_OR_REWARD_REFERENCE"
+    },
+    "comparison": {
+      "repo": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "qualification": "LATER_COMMUNITY_CONFIGURATION_REFERENCE"
+    },
+    "raw_archive_readback": {
+      "attempted_part": 2,
+      "http_status": 403,
+      "current_work_read_exact_pinned_derived_receipts": true
+    }
+  },
+  "rows": [
+    {
+      "web_id": 217,
+      "name": "邦洛洛克斯",
+      "catalogue_position": [
+        "rows",
+        0
+      ],
+      "template_id": 331,
+      "row_sha256": "37d7e5854e85f8a200ae37c31f48e5628ba660e577ab26f984aa66c58472462f",
+      "master_graphic": 100384,
+      "catalogue_context": "龍的巢穴，20級段；北島中央通道森林，1級，(365,440)–(416,486)",
+      "master_graphic_name_context": [
+        "巴洛洛克斯"
+      ],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          183
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 25,
+        "both_pet_markers_routes": 25,
+        "level_one_routes": 1,
+        "level_one_route": {
+          "route_pointer": [
+            "projection",
+            "mixed25_template_routes",
+            101,
+            "routes",
+            0
+          ],
+          "area_pointer": [
+            "projection",
+            "area_metadata",
+            15
+          ],
+          "instance_pointer": [
+            "projection",
+            "instance_metadata",
+            27
+          ],
+          "area_id": 37,
+          "floor_id": 100,
+          "rectangle": [
+            365,
+            440,
+            416,
+            486
+          ],
+          "instance_id": 153,
+          "level": [
+            1,
+            1
+          ],
+          "group_id": 118,
+          "area_group_weight": 1,
+          "group_enemy_weight": 1,
+          "other_levels_same_area": [
+            {
+              "route_index": 1,
+              "instance_pointer": [
+                "projection",
+                "instance_metadata",
+                26
+              ],
+              "instance_id": 152,
+              "level": [
+                10,
+                10
+              ],
+              "group_id": 119
+            }
+          ],
+          "floor_pointer": [
+            "rows",
+            2
+          ],
+          "same_archive_dat_available": false,
+          "floor_name_candidate": null,
+          "catalogue_rectangle_relation": "EXACT_RECTANGLE_GEOMETRY",
+          "older_guide_point_inside_rectangle": true
+        }
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          183
+        ],
+        "positive_routes": 25,
+        "level_one_routes": 1
+      },
+      "official_acquisition_verified": false,
+      "period_guide": {
+        "guide_position": 121,
+        "rendered_line": 169,
+        "written_name": "巴洛洛克斯",
+        "point": [
+          392,
+          463
+        ],
+        "name_relation": "DIFFERENT_WRITTEN_NAME"
+      }
+    },
+    {
+      "web_id": 218,
+      "name": "蘭貝魯斯",
+      "catalogue_position": [
+        "rows",
+        1
+      ],
+      "template_id": 332,
+      "row_sha256": "0ee92bddf20ae43d2cc46884bb6b45ed20f0af275a57f651ca8c8146aa3f6090",
+      "master_graphic": 100385,
+      "catalogue_context": "盜賊洞窟20級段；碧青洞窟50級段；北島盜賊洞窟地下2樓，1級，(0,0)–(49,49)",
+      "master_graphic_name_context": [
+        "蘭貝魯斯"
+      ],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          184
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 47,
+        "both_pet_markers_routes": 47,
+        "level_one_routes": 1,
+        "level_one_route": {
+          "route_pointer": [
+            "projection",
+            "mixed25_template_routes",
+            102,
+            "routes",
+            2
+          ],
+          "area_pointer": [
+            "projection",
+            "area_metadata",
+            216
+          ],
+          "instance_pointer": [
+            "projection",
+            "instance_metadata",
+            217
+          ],
+          "area_id": 243,
+          "floor_id": 10702,
+          "rectangle": [
+            0,
+            0,
+            49,
+            49
+          ],
+          "instance_id": 523,
+          "level": [
+            1,
+            1
+          ],
+          "group_id": 379,
+          "area_group_weight": 1,
+          "group_enemy_weight": 1,
+          "other_levels_same_area": [
+            {
+              "route_index": 1,
+              "instance_pointer": [
+                "projection",
+                "instance_metadata",
+                219
+              ],
+              "instance_id": 525,
+              "level": [
+                27,
+                30
+              ],
+              "group_id": 381
+            }
+          ],
+          "floor_pointer": [
+            "rows",
+            47
+          ],
+          "same_archive_dat_available": true,
+          "floor_name_candidate": "盜賊的洞窟地下２樓",
+          "catalogue_rectangle_relation": "EXACT_RECTANGLE_GEOMETRY",
+          "older_guide_point_inside_rectangle": true
+        }
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          184
+        ],
+        "positive_routes": 47,
+        "level_one_routes": 1
+      },
+      "official_acquisition_verified": false,
+      "period_guide": {
+        "guide_position": 122,
+        "rendered_line": 170,
+        "written_name": "兰贝鲁斯",
+        "point": [
+          30,
+          34
+        ],
+        "name_relation": "EXPLICIT_SCRIPT_VARIANT"
+      }
+    },
+    {
+      "web_id": 219,
+      "name": "可利多洛斯",
+      "catalogue_position": [
+        "rows",
+        2
+      ],
+      "template_id": 333,
+      "row_sha256": "16ef0a7e7cd3c78b48d7d05f5ce61c6891fb5531b16e0eebf48c790ad14bf6e0",
+      "master_graphic": 100386,
+      "catalogue_context": "哥亞山洞窟10級段；龍的巢穴20級段；漆黑洞窟90級段；JOT A路線獎品；南島哥亞山洞窟5樓，1級，(0,0)–(49,49)",
+      "master_graphic_name_context": [
+        "可利多洛斯"
+      ],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          185
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 49,
+        "both_pet_markers_routes": 49,
+        "level_one_routes": 1,
+        "level_one_route": {
+          "route_pointer": [
+            "projection",
+            "mixed25_template_routes",
+            103,
+            "routes",
+            5
+          ],
+          "area_pointer": [
+            "projection",
+            "area_metadata",
+            193
+          ],
+          "instance_pointer": [
+            "projection",
+            "instance_metadata",
+            179
+          ],
+          "area_id": 220,
+          "floor_id": 20405,
+          "rectangle": [
+            0,
+            0,
+            49,
+            49
+          ],
+          "instance_id": 469,
+          "level": [
+            1,
+            1
+          ],
+          "group_id": 345,
+          "area_group_weight": 1,
+          "group_enemy_weight": 1,
+          "other_levels_same_area": [
+            {
+              "route_index": 4,
+              "instance_pointer": [
+                "projection",
+                "instance_metadata",
+                182
+              ],
+              "instance_id": 472,
+              "level": [
+                13,
+                15
+              ],
+              "group_id": 348
+            }
+          ],
+          "floor_pointer": [
+            "rows",
+            100
+          ],
+          "same_archive_dat_available": true,
+          "floor_name_candidate": "哥亞山洞窟５樓",
+          "catalogue_rectangle_relation": "EXACT_RECTANGLE_GEOMETRY",
+          "older_guide_point_inside_rectangle": true
+        },
+        "reward_candidate": {
+          "template_replay_pointer": [
+            "rows",
+            27
+          ],
+          "script_replay_pointer": [
+            "scripts",
+            7,
+            "commands",
+            0
+          ],
+          "instance_id": 365,
+          "instance_level": [
+            1,
+            1
+          ],
+          "script_path": "jaruga/event/oev_ed1",
+          "script_sha256": "169693318607445365974327825fbd4c491b6161a68b7e1e552ca04a69bf2cc5",
+          "source_line": 19,
+          "reported_route": "JOT_A",
+          "qualification": "SAVED_SCRIPT_CONFIGURED_REWARD_CANDIDATE",
+          "actual_award_verified": false
+        }
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          185
+        ],
+        "positive_routes": 49,
+        "level_one_routes": 1
+      },
+      "official_acquisition_verified": false,
+      "period_guide": {
+        "guide_position": 123,
+        "rendered_line": 171,
+        "written_name": "可利多洛斯",
+        "point": [
+          39,
+          15
+        ],
+        "name_relation": "EXACT_WRITTEN_NAME",
+        "reported_reward_route": "JOT_A"
+      }
+    },
+    {
+      "web_id": 220,
+      "name": "諾斯多洛斯",
+      "catalogue_position": [
+        "rows",
+        3
+      ],
+      "template_id": 334,
+      "row_sha256": "4d551e350e0be57c38444c127f9789d0279e034d99753cee2d76b68adb5b89a9",
+      "master_graphic": 100387,
+      "catalogue_context": "深紅洞窟50級段；無名洞地下1樓80級段；JOT B路線獎品",
+      "master_graphic_name_context": [
+        "諾斯多洛斯"
+      ],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          186
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 18,
+        "both_pet_markers_routes": 18,
+        "level_one_routes": 0,
+        "reward_candidate": {
+          "template_replay_pointer": [
+            "rows",
+            28
+          ],
+          "script_replay_pointer": [
+            "scripts",
+            8,
+            "commands",
+            0
+          ],
+          "instance_id": 366,
+          "instance_level": [
+            1,
+            1
+          ],
+          "script_path": "jaruga/event/oev_edb",
+          "script_sha256": "0fd527bd0817d0362b1cab22828b8f2c963e4ca88b088af6f736a6a4a254b423",
+          "source_line": 21,
+          "reported_route": "JOT_B",
+          "qualification": "SAVED_SCRIPT_CONFIGURED_REWARD_CANDIDATE",
+          "actual_award_verified": false
+        }
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          186
+        ],
+        "positive_routes": 18,
+        "level_one_routes": 0
+      },
+      "official_acquisition_verified": false,
+      "period_guide": {
+        "guide_position": 124,
+        "rendered_line": 172,
+        "written_name": "诺斯多洛斯",
+        "point": null,
+        "name_relation": "EXPLICIT_SCRIPT_VARIANT",
+        "reported_reward_route": "JOT_B"
+      }
+    },
+    {
+      "web_id": 221,
+      "name": "立杜魯斯",
+      "catalogue_position": [
+        "rows",
+        4
+      ],
+      "template_id": 821,
+      "row_sha256": "3a693bf1db968a61afef4970f7d5de273f523dad0ba40f15c2d56abc50c228cb",
+      "master_graphic": 100916,
+      "catalogue_context": "伊甸大陸東方、亞伊歐城區",
+      "master_graphic_name_context": [],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          305
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 0,
+        "both_pet_markers_routes": 0,
+        "level_one_routes": 0
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          305
+        ],
+        "positive_routes": 37,
+        "level_one_routes": 15,
+        "first_level_one_reference": {
+          "floor": 704,
+          "rect": [
+            244,
+            272,
+            248,
+            277
+          ],
+          "encounter_index": 744,
+          "group_id": 896,
+          "enemy_id": 1654,
+          "level": [
+            1,
+            1
+          ]
+        }
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "web_id": 222,
+      "name": "諾克斯",
+      "catalogue_position": [
+        "rows",
+        5
+      ],
+      "template_id": 822,
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "master_graphic": 100917,
+      "catalogue_context": null,
+      "master_graphic_name_context": [],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          306
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 0,
+        "both_pet_markers_routes": 0,
+        "level_one_routes": 0
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          306
+        ],
+        "positive_routes": 0,
+        "level_one_routes": 0
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "web_id": 223,
+      "name": "巴克亞司",
+      "catalogue_position": [
+        "rows",
+        6
+      ],
+      "template_id": 823,
+      "row_sha256": "a8b6993f39157d192e3b7e45389fd41341254a69d31cec6cb9dbcfb1ec6c2cfb",
+      "master_graphic": 100918,
+      "catalogue_context": "伊甸大陸東方沙漠洞穴通道、亞伊歐城區；EOT E路線獎品",
+      "master_graphic_name_context": [],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          307
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 0,
+        "both_pet_markers_routes": 0,
+        "level_one_routes": 0
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          307
+        ],
+        "positive_routes": 25,
+        "level_one_routes": 0
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "web_id": 224,
+      "name": "雷德力克斯",
+      "catalogue_position": [
+        "rows",
+        7
+      ],
+      "template_id": 824,
+      "row_sha256": "3241425dab78358b2cae0c742856ef1923d9731158dc760298c663642a2b7037",
+      "master_graphic": 100919,
+      "catalogue_context": "伊甸大陸蒙達山，1級，(85,14)",
+      "master_graphic_name_context": [],
+      "mixed25": {
+        "template_pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          308
+        ],
+        "row_match": "EXACT_SHARED_TEMPLATE_ROW",
+        "positive_routes": 0,
+        "both_pet_markers_routes": 0,
+        "level_one_routes": 0
+      },
+      "later_comparison": {
+        "row_pointer": [
+          "rows",
+          308
+        ],
+        "positive_routes": 10,
+        "level_one_routes": 1,
+        "first_level_one_reference": {
+          "floor": 7352,
+          "rect": [
+            86,
+            11,
+            73,
+            18
+          ],
+          "encounter_index": 857,
+          "group_id": 1051,
+          "enemy_id": 1657,
+          "level": [
+            1,
+            1
+          ]
+        },
+        "printed_point_relation": {
+          "point": [
+            85,
+            14
+          ],
+          "rectangle_has_reversed_x_bounds": true,
+          "inside_after_geometric_normalization": true,
+          "native_coordinate_matching_verified": false
+        }
+      },
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "catalogue_positions": 8,
+    "exact_shared_template_fingerprints": 8,
+    "mixed25_positive_route_candidates": 4,
+    "mixed25_level_one_candidates": 3,
+    "catalogue_rectangle_agreements": 3,
+    "mixed25_script_reward_candidates": 2,
+    "comparison_only_positive_routes": 3,
+    "no_positive_routes_in_both": 1,
+    "official_acquisition_closures": 0
+  },
+  "next": "Prioritize original same-deployment files or dated operator records for the missing acquisition methods, template identity, and capture behavior. Keep the saved configuration and later comparison coordinates scoped to their sources."
+}
