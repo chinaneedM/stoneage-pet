@@ -181,10 +181,10 @@ def verify_birds():
     print("PET_BIRDS_REPLAY_PASS complete_tables=8 total_positions=1245 official_closures=0")
 
 
-def verify_compact_family(data, first_web_id, candidate_ids, label):
+def verify_compact_family(data, web_ids, candidate_ids, label):
     no_promotion(data)
     receipt=data["replay"]
-    require([r["web_id"] for r in data["rows"]]==list(range(first_web_id, first_web_id + len(candidate_ids))), label + " index")
+    require([r["web_id"] for r in data["rows"]]==list(web_ids), label + " index")
     totals=Counter()
     for i,row in enumerate(data["rows"]):
         candidates = row["candidate_comparisons"]
@@ -242,7 +242,7 @@ def verify_compact_family(data, first_web_id, candidate_ids, label):
 
 def verify_flying_dragons():
     data = load(PREFIX+"TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",read_local)
-    verify_compact_family(data, 177, [[271], [272], [273], [274], [803], [804], [805], [806]], "flying dragon")
+    verify_compact_family(data, range(177, 185), [[271], [272], [273], [274], [803], [804], [805], [806]], "flying dragon")
     require(data["rows"][1]["sample_groups"][-1]["values"][0]==10,"literal rebirth sentinel")
     require(data["rows"][3]["reported_growth_bounds"][0][1]==1199,"literal HP growth maximum")
     require(data["rows"][6]["reported_growth_bounds"]==[[0,0]]*4,"zero reported growth range")
@@ -263,7 +263,7 @@ def verify_rendered_line_readback(data, expected_positions):
 
 def verify_elephants():
     data = load(PREFIX+"TW-catalogue-22-elephants.json","7a61c7be5955e266d26147f01a6b724a6b5e380b",read_local)
-    verify_compact_family(data, 169, [[261], [262], [263], [264], [799], [800], [801], [802]], "elephant")
+    verify_compact_family(data, range(169, 177), [[261], [262], [263], [264], [799], [800], [801], [802]], "elephant")
     verify_rendered_line_readback(data, 167)
     require(data["replay"]["summary"]["zero_panel"] == 3, "elephant zero panels")
     for i in (4, 6):
@@ -276,7 +276,7 @@ def verify_elephants():
 
 def verify_thunder_dragons():
     data = load(PREFIX + "TW-catalogue-21-thunder-dragons.json", "e3644d1922a486ef5f6a90d994c0bac9565b865d", read_local)
-    verify_compact_family(data, 161, [[251], [252], [253], [254], [255], [796], [797], [798]], "thunder dragon")
+    verify_compact_family(data, range(161, 169), [[251], [252], [253], [254], [255], [796], [797], [798]], "thunder dragon")
     verify_rendered_line_readback(data, 652)
     limits = data["source_readback"]
     require(limits["two_rendering_numeric_matches"] == 479 and limits["page_163_overlap_positions"] == 215
@@ -290,7 +290,7 @@ def verify_thunder_dragons():
 def verify_sea_masters():
     data = load(PREFIX + "TW-catalogue-20-sea-masters.json", "fc8072bb767dd5ef490f626395f9d022ee602410", read_local)
     ids = [[241], [242], [243], [244], [792], [793, 908], [794], [795]]
-    verify_compact_family(data, 153, ids, "sea master")
+    verify_compact_family(data, range(153, 161), ids, "sea master")
     limits = data["source_readback"]
     require(limits["page_153_overlap_positions"] == 265 and limits["page_153_reopened_only_positions"] == 85
             and data["rows"][0]["numeric_positions"] == 354, "sea master long table")
@@ -304,6 +304,32 @@ def verify_sea_masters():
     print("PET_SEA_MASTER_REPLAY_PASS complete_tables=8 total_positions=423 eligible=57 official_closures=0")
 
 
+def verify_categories_16_to_19():
+    families = (
+        (('TW-catalogue-19-flying-frogs.json', '0d92efe01faa8c0c9e809022225624f977718505'),
+         range(145, 153), [[231], [232], [233], [234], [788, 917], [789], [790], [791]], 869, (147, 76, 489)),
+        (('TW-catalogue-18-sharks.json', '42d4bece1c2d03b9d495be9b5b192ab565c2b617'),
+         range(137, 145), [[221], [222], [223], [224], [784], [785], [786], [787]], 859, (139, 88, 453)),
+        (('TW-catalogue-17-rhinoceroses.json', 'eaebdf25592b82335f65781a10e38fa67906b86a'),
+         range(129, 137), [[211, 559], [212], [213], [214], [780], [781], [782], [783]], 524, (135, 267, 118)),
+        (('TW-catalogue-16-tigers.json', '4792578c3a2f7256e390c202fc3ce8444a2a8929'),
+         [121, 122, 123, 124, 125, 127, 128, 1000], [[191], [192], [193], [194], [776], [778], [779], [524]], 1121, (122, 24, 353)),
+    )
+    for (name, blob), web_ids, candidates, positions, (long_page, overlap, reopened) in families:
+        data = load(PREFIX + name, blob, read_local)
+        verify_compact_family(data, web_ids, candidates, name)
+        summary = data["summary"]
+        require(summary["numeric_positions"] == data["replay"]["summary"]["positions"] == positions,
+                name + " position count")
+        require(summary["summary_pages"] == summary["complete_numeric_pages"] == len(data["rows"])
+                and summary["empty_numeric_pages"] == sum(not r["sample_groups"] for r in data["rows"]),
+                name + " empty table count")
+        readback = [{"web_id": long_page, "overlap_numeric_positions": overlap,
+                     "shifted_reopened_only_positions": reopened, "reopened_line_offset": -1}]
+        require(data["source_readback"]["rows"] == readback, name + " shifted overlap readback")
+        print(f"PET_COMPACT_CATALOGUE_REPLAY_PASS {name} positions={positions} official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -311,3 +337,4 @@ if __name__ == "__main__":
     verify_elephants()
     verify_thunder_dragons()
     verify_sea_masters()
+    verify_categories_16_to_19()

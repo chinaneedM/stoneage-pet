@@ -1,0 +1,5203 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.19.flying-frogs.source-intake.r1",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION",
+  "date": "2026-12-01",
+  "pet_base": "3c6d32d5d4938ad75a41648a56d161ac25985e23",
+  "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "family_index": {
+    "url": "https://ab.welovesa.com/pet.php?pet_type=19",
+    "lines": [
+      57,
+      64
+    ],
+    "labels": [
+      "奇卡洛斯",
+      "奇娜",
+      "奇卡寶斯",
+      "卡卡金寶",
+      "尤里蛙",
+      "裘里蛙",
+      "艾爾蛙",
+      "里昂蛙"
+    ]
+  },
+  "field_order": [
+    "rebirth",
+    "level",
+    "hp",
+    "attack",
+    "defense",
+    "agility",
+    "hp_growth",
+    "attack_growth",
+    "defense_growth",
+    "agility_growth",
+    "reported_total"
+  ],
+  "rows": [
+    {
+      "web_id": 145,
+      "name": "奇卡洛斯",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=145&pet_type=19",
+        "rendered_line_count": 164,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          160
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        3,
+        0,
+        0,
+        7
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          48,
+          61
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          6.984,
+          11.2
+        ],
+        [
+          1.946,
+          9.219
+        ],
+        [
+          1.35,
+          10.797
+        ],
+        [
+          0.871,
+          7.75
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_PRODUCT_PACK",
+          "reported_context": "石器520寵愛包"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 231,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            144
+          ],
+          "row_sha256": "e8b8bb1461923631b27516afe385b63f96fe7a927092bdb7fd35b295a1f527a7",
+          "conditional_pointer": [
+            "rows",
+            144
+          ],
+          "base": [
+            28,
+            29,
+            30,
+            18
+          ],
+          "initnum": 28,
+          "bounds": [
+            [
+              51,
+              68
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "master_elements": [
+            30,
+            0,
+            0,
+            70
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100343,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "NONE": 8,
+        "231": 4
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            48,
+            9,
+            8,
+            3,
+            11.2,
+            2.1,
+            1.35,
+            0.9,
+            4.35
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            9.43,
+            2.1,
+            1.64,
+            0.66,
+            4.39
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            10,
+            10,
+            4,
+            10.25,
+            1.95,
+            1.9,
+            0.87,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            77,
+            87
+          ],
+          "values": [
+            0,
+            63,
+            606,
+            121,
+            114,
+            40,
+            10.21,
+            2.11,
+            2.05,
+            0.7,
+            4.85
+          ]
+        },
+        {
+          "lines": [
+            88,
+            98
+          ],
+          "values": [
+            0,
+            62,
+            605,
+            122,
+            110,
+            37,
+            10.3,
+            2.18,
+            1.97,
+            0.74,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            99,
+            109
+          ],
+          "values": [
+            0,
+            60,
+            532,
+            115,
+            113,
+            49,
+            10,
+            2.09,
+            1.97,
+            0.88,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            110,
+            110
+          ],
+          "values": [
+            0,
+            1,
+            60,
+            11,
+            12,
+            6,
+            10.33,
+            1.95,
+            1.94,
+            1.06,
+            4.95
+          ]
+        },
+        {
+          "lines": [
+            111,
+            111
+          ],
+          "values": [
+            0,
+            1,
+            63,
+            11,
+            11,
+            6,
+            10.41,
+            1.94,
+            1.99,
+            1.06,
+            4.99
+          ]
+        },
+        {
+          "lines": [
+            112,
+            124
+          ],
+          "values": [
+            0,
+            63,
+            592,
+            126,
+            111,
+            46,
+            10.08,
+            2.16,
+            2.06,
+            0.78,
+            5
+          ]
+        },
+        {
+          "lines": [
+            125,
+            125
+          ],
+          "values": [
+            0,
+            1,
+            61,
+            11,
+            11,
+            6,
+            10.11,
+            1.94,
+            1.99,
+            1.08,
+            5.01
+          ]
+        },
+        {
+          "lines": [
+            126,
+            131
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            11,
+            11,
+            3,
+            10.4,
+            2.19,
+            2.05,
+            0.78,
+            5.02
+          ]
+        },
+        {
+          "lines": [
+            132,
+            142
+          ],
+          "values": [
+            0,
+            61,
+            551,
+            125,
+            118,
+            39,
+            9.88,
+            2.25,
+            2.03,
+            0.73,
+            5.02
+          ]
+        },
+        {
+          "lines": [
+            143,
+            150
+          ],
+          "values": [
+            0,
+            61,
+            590,
+            121,
+            116,
+            45,
+            10.51,
+            2.16,
+            2,
+            0.87,
+            5.03
+          ]
+        },
+        {
+          "lines": [
+            151,
+            156
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            118,
+            106,
+            54,
+            9.99,
+            2.21,
+            2.02,
+            0.88,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            157,
+            157
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            10,
+            9,
+            4,
+            6.98,
+            9.22,
+            10.8,
+            7.75,
+            27.77
+          ]
+        },
+        {
+          "lines": [
+            158,
+            158
+          ],
+          "values": [
+            1,
+            110,
+            1394,
+            249,
+            265,
+            156,
+            12.15,
+            2.17,
+            2.32,
+            1.37,
+            5.86
+          ]
+        },
+        {
+          "lines": [
+            159,
+            159
+          ],
+          "values": [
+            2,
+            1,
+            84,
+            15,
+            15,
+            10,
+            13.77,
+            2.6,
+            2.55,
+            1.76,
+            6.91
+          ]
+        },
+        {
+          "lines": [
+            160,
+            160
+          ],
+          "values": [
+            2,
+            1,
+            61,
+            11,
+            11,
+            6,
+            13.72,
+            2.63,
+            2.72,
+            1.8,
+            7.15
+          ]
+        }
+      ],
+      "numeric_positions": 87,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            93
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇卡洛斯",
+          "slot": 144,
+          "portrait_alias": 28231,
+          "row_sha256": "cc68297712529e92924d530382db9e0e2ddaa1fd8637290079fa3236c5fc317e",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            93
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇卡洛斯",
+          "slot": 144,
+          "portrait_alias": 28231,
+          "row_sha256": "cc68297712529e92924d530382db9e0e2ddaa1fd8637290079fa3236c5fc317e",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            73
+          ],
+          "program": "sa.exe",
+          "name": "奇卡洛斯",
+          "slot": 93,
+          "portrait_alias": 28231,
+          "row_sha256": "a6e07662bf51786a6c59b1436af9dcb1125c75d6eee3a93f1184d192a818ac70"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            73
+          ],
+          "program": "sb.exe",
+          "name": "奇卡洛斯",
+          "slot": 93,
+          "portrait_alias": 28231,
+          "row_sha256": "a6e07662bf51786a6c59b1436af9dcb1125c75d6eee3a93f1184d192a818ac70"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            73
+          ],
+          "program": "sc.exe",
+          "name": "奇卡洛斯",
+          "slot": 93,
+          "portrait_alias": 28231,
+          "row_sha256": "a6e07662bf51786a6c59b1436af9dcb1125c75d6eee3a93f1184d192a818ac70"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            73
+          ],
+          "program": "sd.exe",
+          "name": "奇卡洛斯",
+          "slot": 93,
+          "portrait_alias": 28231,
+          "row_sha256": "a6e07662bf51786a6c59b1436af9dcb1125c75d6eee3a93f1184d192a818ac70"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 146,
+      "name": "奇娜",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=146&pet_type=19",
+        "rendered_line_count": 82,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          78
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        4,
+        6,
+        0,
+        0
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "石化攻擊"
+      ],
+      "reported_birth_bounds": [
+        [
+          49,
+          58
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.98,
+          11.02
+        ],
+        [
+          1.79,
+          2.01
+        ],
+        [
+          1.8,
+          2.03
+        ],
+        [
+          0.573,
+          0.81
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_CHARACTER_REBIRTH_REWARD",
+          "reported_context": "轉生後贈送寵物"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 232,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            145
+          ],
+          "row_sha256": "5802e3cd97d6157d01333f6cb77b821429f55a28562cadd8de3c3ce08227f008",
+          "conditional_pointer": [
+            "rows",
+            145
+          ],
+          "base": [
+            33,
+            28,
+            31,
+            11
+          ],
+          "initnum": 24,
+          "bounds": [
+            [
+              47,
+              61
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "master_elements": [
+            40,
+            60,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            80,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100344,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "232": 2
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            9,
+            10,
+            3,
+            10.81,
+            1.82,
+            1.99,
+            0.62,
+            4.43
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            9,
+            10,
+            3,
+            11,
+            1.84,
+            2.04,
+            0.73,
+            4.6
+          ]
+        },
+        {
+          "lines": [
+            76,
+            78
+          ],
+          "values": [
+            0,
+            69,
+            810,
+            152,
+            155,
+            50,
+            10.96,
+            2.06,
+            2.1,
+            0.69,
+            4.85
+          ]
+        }
+      ],
+      "numeric_positions": 5,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            94
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇娜",
+          "slot": 145,
+          "portrait_alias": 28232,
+          "row_sha256": "e28161345513bb8e837806091cce94e184c25d2cdbb04bc41b9a5afb31dfeaaa",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            94
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇娜",
+          "slot": 145,
+          "portrait_alias": 28232,
+          "row_sha256": "e28161345513bb8e837806091cce94e184c25d2cdbb04bc41b9a5afb31dfeaaa",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            74
+          ],
+          "program": "sa.exe",
+          "name": "奇娜",
+          "slot": 94,
+          "portrait_alias": 28232,
+          "row_sha256": "3b9d4bd92bd64e3adfcac6fc4df16d5218b5cc57ff4c8097a030a6c440a84b78"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            74
+          ],
+          "program": "sb.exe",
+          "name": "奇娜",
+          "slot": 94,
+          "portrait_alias": 28232,
+          "row_sha256": "3b9d4bd92bd64e3adfcac6fc4df16d5218b5cc57ff4c8097a030a6c440a84b78"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            74
+          ],
+          "program": "sc.exe",
+          "name": "奇娜",
+          "slot": 94,
+          "portrait_alias": 28232,
+          "row_sha256": "3b9d4bd92bd64e3adfcac6fc4df16d5218b5cc57ff4c8097a030a6c440a84b78"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            74
+          ],
+          "program": "sd.exe",
+          "name": "奇娜",
+          "slot": 94,
+          "portrait_alias": 28232,
+          "row_sha256": "3b9d4bd92bd64e3adfcac6fc4df16d5218b5cc57ff4c8097a030a6c440a84b78"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 147,
+      "name": "奇卡寶斯",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=147&pet_type=19",
+        "rendered_line_count": 809,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          805
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        0,
+        3,
+        7
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "猛毒攻擊"
+      ],
+      "reported_birth_bounds": [
+        [
+          47,
+          58
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.239,
+          10.884
+        ],
+        [
+          1.9,
+          2.233
+        ],
+        [
+          1.69,
+          2.058
+        ],
+        [
+          0.662,
+          0.965
+        ]
+      ],
+      "reported_habitat": [
+        "阿斯瑪魯礦山6樓 5X等"
+      ],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "吉魯島阿斯瑪魯礦山六樓(3.5)~(7.9)",
+          "reported_coordinates": [
+            [
+              3,
+              5
+            ],
+            [
+              7,
+              9
+            ]
+          ]
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 233,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            146
+          ],
+          "row_sha256": "8668f6403a9a5d6a2f910fbde9022d8dff9d52f878c4d5ade652641706646cee",
+          "conditional_pointer": [
+            "rows",
+            146
+          ],
+          "base": [
+            28,
+            33,
+            28,
+            14
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              45,
+              60
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "master_elements": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            61,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100345,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "233": 137,
+        "NONE": 17
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            82
+          ],
+          "values": [
+            0,
+            53,
+            589,
+            126,
+            106,
+            49,
+            8.84,
+            1.91,
+            1.67,
+            0.67,
+            4.24
+          ]
+        },
+        {
+          "lines": [
+            83,
+            89
+          ],
+          "values": [
+            0,
+            61,
+            522,
+            118,
+            104,
+            39,
+            9.36,
+            2.09,
+            1.88,
+            0.68,
+            4.65
+          ]
+        },
+        {
+          "lines": [
+            90,
+            98
+          ],
+          "values": [
+            0,
+            63,
+            586,
+            123,
+            105,
+            38,
+            10.06,
+            2.11,
+            1.94,
+            0.67,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            99,
+            105
+          ],
+          "values": [
+            0,
+            61,
+            540,
+            111,
+            106,
+            42,
+            9.43,
+            2.06,
+            1.9,
+            0.77,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            106,
+            109
+          ],
+          "values": [
+            0,
+            60,
+            566,
+            120,
+            104,
+            36,
+            10.01,
+            2.19,
+            1.9,
+            0.67,
+            4.76
+          ]
+        },
+        {
+          "lines": [
+            110,
+            114
+          ],
+          "values": [
+            0,
+            60,
+            550,
+            118,
+            108,
+            39,
+            10.04,
+            2.07,
+            2.03,
+            0.67,
+            4.77
+          ]
+        },
+        {
+          "lines": [
+            115,
+            119
+          ],
+          "values": [
+            0,
+            62,
+            546,
+            113,
+            116,
+            43,
+            9.67,
+            2.08,
+            1.97,
+            0.73,
+            4.78
+          ]
+        },
+        {
+          "lines": [
+            120,
+            128
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.22,
+            2.06,
+            1.9,
+            0.83,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            129,
+            136
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.22,
+            2.07,
+            1.9,
+            0.82,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            137,
+            146
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.25,
+            2.06,
+            1.91,
+            0.82,
+            4.8
+          ]
+        },
+        {
+          "lines": [
+            147,
+            157
+          ],
+          "values": [
+            0,
+            60,
+            576,
+            120,
+            106,
+            33,
+            10.29,
+            2.13,
+            1.96,
+            0.74,
+            4.83
+          ]
+        },
+        {
+          "lines": [
+            158,
+            164
+          ],
+          "values": [
+            0,
+            62,
+            575,
+            114,
+            116,
+            40,
+            10.03,
+            2.11,
+            2.05,
+            0.68,
+            4.83
+          ]
+        },
+        {
+          "lines": [
+            165,
+            172
+          ],
+          "values": [
+            0,
+            61,
+            553,
+            117,
+            110,
+            47,
+            10.1,
+            2.1,
+            1.96,
+            0.78,
+            4.84
+          ]
+        },
+        {
+          "lines": [
+            173,
+            182
+          ],
+          "values": [
+            0,
+            63,
+            606,
+            121,
+            114,
+            40,
+            10.22,
+            2.1,
+            2.05,
+            0.69,
+            4.84
+          ]
+        },
+        {
+          "lines": [
+            183,
+            188
+          ],
+          "values": [
+            0,
+            61,
+            569,
+            120,
+            108,
+            42,
+            10.34,
+            2.15,
+            1.93,
+            0.77,
+            4.84
+          ]
+        },
+        {
+          "lines": [
+            189,
+            211
+          ],
+          "values": [
+            0,
+            62,
+            578,
+            114,
+            119,
+            40,
+            10.18,
+            2.09,
+            2,
+            0.77,
+            4.85
+          ]
+        },
+        {
+          "lines": [
+            212,
+            220
+          ],
+          "values": [
+            0,
+            61,
+            535,
+            112,
+            112,
+            53,
+            9.79,
+            2.07,
+            1.99,
+            0.81,
+            4.87
+          ]
+        },
+        {
+          "lines": [
+            221,
+            224
+          ],
+          "values": [
+            0,
+            61,
+            561,
+            122,
+            108,
+            42,
+            9.99,
+            2.12,
+            1.99,
+            0.77,
+            4.87
+          ]
+        },
+        {
+          "lines": [
+            225,
+            229
+          ],
+          "values": [
+            0,
+            63,
+            559,
+            121,
+            121,
+            40,
+            9.74,
+            2.11,
+            1.99,
+            0.79,
+            4.88
+          ]
+        },
+        {
+          "lines": [
+            230,
+            240
+          ],
+          "values": [
+            0,
+            62,
+            562,
+            124,
+            114,
+            40,
+            9.9,
+            2.16,
+            1.99,
+            0.73,
+            4.88
+          ]
+        },
+        {
+          "lines": [
+            241,
+            251
+          ],
+          "values": [
+            0,
+            63,
+            589,
+            126,
+            106,
+            49,
+            10.2,
+            2.2,
+            1.92,
+            0.77,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            252,
+            257
+          ],
+          "values": [
+            0,
+            1,
+            50,
+            11,
+            11,
+            3,
+            9.97,
+            2.12,
+            2.09,
+            0.68,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            258,
+            270
+          ],
+          "values": [
+            0,
+            62,
+            546,
+            116,
+            114,
+            53,
+            9.76,
+            2.08,
+            1.96,
+            0.87,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            271,
+            280
+          ],
+          "values": [
+            0,
+            62,
+            546,
+            116,
+            114,
+            53,
+            9.77,
+            2.07,
+            1.96,
+            0.87,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            281,
+            291
+          ],
+          "values": [
+            0,
+            62,
+            559,
+            121,
+            114,
+            40,
+            9.56,
+            2.15,
+            2.03,
+            0.72,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            292,
+            292
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            10,
+            9,
+            5,
+            10.17,
+            2.12,
+            1.91,
+            0.87,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            293,
+            300
+          ],
+          "values": [
+            0,
+            62,
+            546,
+            116,
+            114,
+            53,
+            9.76,
+            2.07,
+            1.96,
+            0.87,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            301,
+            312
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.35,
+            2.26,
+            1.93,
+            0.72,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            313,
+            323
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.34,
+            2.26,
+            1.94,
+            0.71,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            324,
+            334
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            11,
+            9,
+            4,
+            10.35,
+            2.26,
+            1.93,
+            0.71,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            335,
+            340
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            10.02,
+            2.18,
+            1.92,
+            0.82,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            341,
+            341
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            10.02,
+            2.17,
+            1.92,
+            0.82,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            342,
+            353
+          ],
+          "values": [
+            0,
+            62,
+            556,
+            134,
+            110,
+            40,
+            9.99,
+            2.26,
+            1.94,
+            0.71,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            354,
+            357
+          ],
+          "values": [
+            0,
+            63,
+            559,
+            125,
+            113,
+            43,
+            9.77,
+            2.18,
+            2.05,
+            0.68,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            358,
+            358
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            10.02,
+            2.18,
+            1.91,
+            0.82,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            359,
+            362
+          ],
+          "values": [
+            0,
+            61,
+            527,
+            110,
+            124,
+            45,
+            9.66,
+            2.09,
+            2.07,
+            0.76,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            363,
+            370
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            10.02,
+            2.18,
+            1.92,
+            0.82,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            371,
+            380
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            11,
+            10,
+            4,
+            10.04,
+            2.08,
+            2.01,
+            0.82,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            381,
+            395
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            9.99,
+            2.08,
+            2.02,
+            0.82,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            396,
+            404
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            11,
+            10,
+            4,
+            10.01,
+            2.08,
+            2.01,
+            0.83,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            405,
+            409
+          ],
+          "values": [
+            0,
+            63,
+            589,
+            129,
+            114,
+            38,
+            9.95,
+            2.22,
+            2.05,
+            0.68,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            410,
+            417
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            113,
+            108,
+            46,
+            9.77,
+            2.17,
+            1.99,
+            0.79,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            418,
+            424
+          ],
+          "values": [
+            0,
+            63,
+            562,
+            120,
+            113,
+            51,
+            9.78,
+            2.16,
+            1.99,
+            0.79,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            425,
+            435
+          ],
+          "values": [
+            0,
+            61,
+            575,
+            123,
+            113,
+            39,
+            10.19,
+            2.13,
+            2.07,
+            0.74,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            436,
+            440
+          ],
+          "values": [
+            0,
+            60,
+            535,
+            122,
+            103,
+            44,
+            9.62,
+            2.23,
+            1.99,
+            0.73,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            441,
+            446
+          ],
+          "values": [
+            0,
+            63,
+            584,
+            121,
+            119,
+            46,
+            10.25,
+            2.09,
+            2.09,
+            0.77,
+            4.95
+          ]
+        },
+        {
+          "lines": [
+            447,
+            461
+          ],
+          "values": [
+            0,
+            62,
+            602,
+            115,
+            115,
+            48,
+            10.4,
+            2.09,
+            2,
+            0.87,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            462,
+            470
+          ],
+          "values": [
+            0,
+            62,
+            554,
+            124,
+            117,
+            40,
+            9.79,
+            2.17,
+            2.05,
+            0.74,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            471,
+            475
+          ],
+          "values": [
+            0,
+            63,
+            584,
+            121,
+            119,
+            46,
+            10.24,
+            2.09,
+            2.09,
+            0.77,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            476,
+            481
+          ],
+          "values": [
+            0,
+            61,
+            580,
+            125,
+            106,
+            39,
+            10.06,
+            2.24,
+            1.92,
+            0.79,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            482,
+            482
+          ],
+          "values": [
+            0,
+            62,
+            602,
+            115,
+            115,
+            48,
+            10.4,
+            2.09,
+            2,
+            0.87,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            483,
+            487
+          ],
+          "values": [
+            0,
+            61,
+            556,
+            122,
+            110,
+            45,
+            10.03,
+            2.18,
+            1.96,
+            0.82,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            488,
+            492
+          ],
+          "values": [
+            0,
+            61,
+            556,
+            120,
+            115,
+            42,
+            9.87,
+            2.15,
+            2.03,
+            0.78,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            493,
+            493
+          ],
+          "values": [
+            0,
+            63,
+            562,
+            120,
+            113,
+            51,
+            9.79,
+            2.17,
+            2,
+            0.79,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            494,
+            500
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            10,
+            12,
+            3,
+            10.38,
+            2.13,
+            2.09,
+            0.74,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            501,
+            510
+          ],
+          "values": [
+            0,
+            61,
+            559,
+            117,
+            115,
+            47,
+            10.19,
+            2.09,
+            2.1,
+            0.78,
+            4.97
+          ]
+        },
+        {
+          "lines": [
+            511,
+            520
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            10,
+            12,
+            3,
+            10.4,
+            2.14,
+            2.1,
+            0.74,
+            4.98
+          ]
+        },
+        {
+          "lines": [
+            521,
+            525
+          ],
+          "values": [
+            0,
+            60,
+            540,
+            118,
+            108,
+            49,
+            9.83,
+            2.2,
+            1.94,
+            0.84,
+            4.99
+          ]
+        },
+        {
+          "lines": [
+            526,
+            536
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            11,
+            9,
+            4,
+            10.41,
+            2.13,
+            2.13,
+            0.74,
+            4.99
+          ]
+        },
+        {
+          "lines": [
+            537,
+            557
+          ],
+          "values": [
+            0,
+            62,
+            570,
+            119,
+            114,
+            43,
+            9.68,
+            2.13,
+            2.07,
+            0.79,
+            5
+          ]
+        },
+        {
+          "lines": [
+            558,
+            568
+          ],
+          "values": [
+            0,
+            61,
+            561,
+            127,
+            113,
+            42,
+            10.39,
+            2.23,
+            2.07,
+            0.7,
+            5
+          ]
+        },
+        {
+          "lines": [
+            569,
+            572
+          ],
+          "values": [
+            0,
+            63,
+            576,
+            134,
+            114,
+            40,
+            10.05,
+            2.21,
+            2.05,
+            0.74,
+            5
+          ]
+        },
+        {
+          "lines": [
+            573,
+            576
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            11,
+            10,
+            4,
+            10.44,
+            2.22,
+            1.97,
+            0.83,
+            5.02
+          ]
+        },
+        {
+          "lines": [
+            577,
+            586
+          ],
+          "values": [
+            0,
+            60,
+            555,
+            116,
+            119,
+            46,
+            10.46,
+            2.24,
+            2.06,
+            0.74,
+            5.04
+          ]
+        },
+        {
+          "lines": [
+            587,
+            597
+          ],
+          "values": [
+            0,
+            60,
+            582,
+            124,
+            110,
+            44,
+            10.54,
+            2.2,
+            1.97,
+            0.87,
+            5.04
+          ]
+        },
+        {
+          "lines": [
+            598,
+            602
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            114,
+            118,
+            46,
+            10.3,
+            2.15,
+            2.06,
+            0.84,
+            5.04
+          ]
+        },
+        {
+          "lines": [
+            603,
+            607
+          ],
+          "values": [
+            0,
+            61,
+            540,
+            122,
+            115,
+            45,
+            9.77,
+            2.27,
+            2.06,
+            0.72,
+            5.04
+          ]
+        },
+        {
+          "lines": [
+            608,
+            612
+          ],
+          "values": [
+            0,
+            61,
+            551,
+            120,
+            115,
+            47,
+            9.96,
+            2.21,
+            2.01,
+            0.83,
+            5.06
+          ]
+        },
+        {
+          "lines": [
+            613,
+            623
+          ],
+          "values": [
+            0,
+            60,
+            537,
+            138,
+            109,
+            36,
+            10.09,
+            2.26,
+            2.07,
+            0.73,
+            5.06
+          ]
+        },
+        {
+          "lines": [
+            624,
+            634
+          ],
+          "values": [
+            0,
+            63,
+            606,
+            129,
+            112,
+            46,
+            10.29,
+            2.26,
+            1.97,
+            0.83,
+            5.06
+          ]
+        },
+        {
+          "lines": [
+            635,
+            638
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            11,
+            10,
+            4,
+            10.31,
+            2.29,
+            2.02,
+            0.77,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            639,
+            648
+          ],
+          "values": [
+            0,
+            62,
+            597,
+            125,
+            120,
+            37,
+            10.32,
+            2.29,
+            2.11,
+            0.68,
+            5.08
+          ]
+        },
+        {
+          "lines": [
+            649,
+            653
+          ],
+          "values": [
+            0,
+            60,
+            558,
+            123,
+            111,
+            39,
+            9.93,
+            2.28,
+            2.07,
+            0.74,
+            5.09
+          ]
+        },
+        {
+          "lines": [
+            654,
+            666
+          ],
+          "values": [
+            0,
+            63,
+            584,
+            128,
+            111,
+            46,
+            10.03,
+            2.27,
+            2.03,
+            0.79,
+            5.09
+          ]
+        },
+        {
+          "lines": [
+            667,
+            670
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            123,
+            109,
+            46,
+            9.99,
+            2.24,
+            1.97,
+            0.89,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            671,
+            686
+          ],
+          "values": [
+            0,
+            63,
+            584,
+            128,
+            111,
+            46,
+            10.03,
+            2.29,
+            2.03,
+            0.79,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            687,
+            696
+          ],
+          "values": [
+            0,
+            60,
+            537,
+            125,
+            111,
+            46,
+            9.94,
+            2.17,
+            2.1,
+            0.83,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            697,
+            702
+          ],
+          "values": [
+            0,
+            62,
+            575,
+            122,
+            120,
+            51,
+            10.33,
+            2.24,
+            2.06,
+            0.81,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            703,
+            707
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            118,
+            106,
+            54,
+            10,
+            2.22,
+            2.01,
+            0.88,
+            5.11
+          ]
+        },
+        {
+          "lines": [
+            708,
+            713
+          ],
+          "values": [
+            0,
+            60,
+            566,
+            121,
+            112,
+            49,
+            10.41,
+            2.19,
+            2.1,
+            0.83,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            714,
+            719
+          ],
+          "values": [
+            0,
+            60,
+            553,
+            118,
+            106,
+            54,
+            9.99,
+            2.22,
+            2.02,
+            0.88,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            720,
+            729
+          ],
+          "values": [
+            0,
+            63,
+            603,
+            125,
+            122,
+            49,
+            10.58,
+            2.14,
+            2.11,
+            0.88,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            730,
+            734
+          ],
+          "values": [
+            0,
+            60,
+            545,
+            123,
+            109,
+            49,
+            9.79,
+            2.27,
+            2,
+            0.86,
+            5.14
+          ]
+        },
+        {
+          "lines": [
+            735,
+            745
+          ],
+          "values": [
+            0,
+            63,
+            603,
+            125,
+            122,
+            49,
+            10.58,
+            2.15,
+            2.12,
+            0.88,
+            5.15
+          ]
+        },
+        {
+          "lines": [
+            746,
+            759
+          ],
+          "values": [
+            0,
+            62,
+            575,
+            132,
+            118,
+            43,
+            10.19,
+            2.27,
+            2.12,
+            0.76,
+            5.15
+          ]
+        },
+        {
+          "lines": [
+            760,
+            770
+          ],
+          "values": [
+            0,
+            63,
+            611,
+            130,
+            120,
+            43,
+            10.42,
+            2.28,
+            2.09,
+            0.79,
+            5.15
+          ]
+        },
+        {
+          "lines": [
+            771,
+            780
+          ],
+          "values": [
+            0,
+            61,
+            572,
+            123,
+            118,
+            42,
+            9.8,
+            2.26,
+            2.09,
+            0.83,
+            5.17
+          ]
+        },
+        {
+          "lines": [
+            781,
+            784
+          ],
+          "values": [
+            0,
+            63,
+            576,
+            137,
+            117,
+            46,
+            10.21,
+            2.28,
+            2.1,
+            0.79,
+            5.18
+          ]
+        },
+        {
+          "lines": [
+            785,
+            789
+          ],
+          "values": [
+            0,
+            63,
+            603,
+            129,
+            112,
+            54,
+            10.24,
+            2.27,
+            2.06,
+            0.87,
+            5.19
+          ]
+        },
+        {
+          "lines": [
+            790,
+            794
+          ],
+          "values": [
+            0,
+            61,
+            567,
+            125,
+            113,
+            50,
+            10.25,
+            2.28,
+            2.13,
+            0.8,
+            5.2
+          ]
+        },
+        {
+          "lines": [
+            795,
+            797
+          ],
+          "values": [
+            0,
+            60,
+            574,
+            126,
+            110,
+            44,
+            9.9,
+            2.25,
+            2.09,
+            0.87,
+            5.21
+          ]
+        },
+        {
+          "lines": [
+            798,
+            805
+          ],
+          "values": [
+            0,
+            62,
+            605,
+            128,
+            116,
+            48,
+            10.48,
+            2.24,
+            2.12,
+            0.88,
+            5.24
+          ]
+        }
+      ],
+      "numeric_positions": 732,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            95
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇卡宝斯",
+          "slot": 146,
+          "portrait_alias": 28233,
+          "row_sha256": "e207a018c189b33ffbe327b1643c3c08d7f981d49aa8703f9f28059be3797861",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            95
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇卡宝斯",
+          "slot": 146,
+          "portrait_alias": 28233,
+          "row_sha256": "e207a018c189b33ffbe327b1643c3c08d7f981d49aa8703f9f28059be3797861",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            75
+          ],
+          "program": "sa.exe",
+          "name": "奇卡寶斯",
+          "slot": 95,
+          "portrait_alias": 28233,
+          "row_sha256": "de679353975e751239aa3734aaba698b198e9ebf4169951a680592025248dac6"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            75
+          ],
+          "program": "sb.exe",
+          "name": "奇卡寶斯",
+          "slot": 95,
+          "portrait_alias": 28233,
+          "row_sha256": "de679353975e751239aa3734aaba698b198e9ebf4169951a680592025248dac6"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            75
+          ],
+          "program": "sc.exe",
+          "name": "奇卡寶斯",
+          "slot": 95,
+          "portrait_alias": 28233,
+          "row_sha256": "de679353975e751239aa3734aaba698b198e9ebf4169951a680592025248dac6"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            75
+          ],
+          "program": "sd.exe",
+          "name": "奇卡寶斯",
+          "slot": 95,
+          "portrait_alias": 28233,
+          "row_sha256": "de679353975e751239aa3734aaba698b198e9ebf4169951a680592025248dac6"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 148,
+      "name": "卡卡金寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=148&pet_type=19",
+        "rendered_line_count": 97,
+        "summary_lines": [
+          65,
+          71
+        ],
+        "sample_lines": [
+          75,
+          93
+        ],
+        "table_header_line": 74,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        2,
+        8,
+        0
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "混亂攻擊"
+      ],
+      "reported_birth_bounds": [
+        [
+          52,
+          58
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.5,
+          10.78
+        ],
+        [
+          1.95,
+          2.142
+        ],
+        [
+          1.78,
+          2
+        ],
+        [
+          0.59,
+          0.81
+        ]
+      ],
+      "reported_habitat": [
+        "蛙洞 3X等"
+      ],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "蛙洞一樓(73.27),蛙洞二樓(57.36),蛙洞三樓(70.40),蛙洞四樓毒蛙王前",
+          "reported_coordinates": [
+            [
+              73,
+              27
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              70,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "REPORTED_RIDING_GIFT_BOX",
+          "reported_context": "卡卡金寶騎乘禮盒"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 234,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            147
+          ],
+          "row_sha256": "08e78d23763b45c2116179b02295be39da6fbccc2f04c7a07899453fd78c6896",
+          "conditional_pointer": [
+            "rows",
+            147
+          ],
+          "base": [
+            30,
+            33,
+            30,
+            12
+          ],
+          "initnum": 26,
+          "bounds": [
+            [
+              49,
+              64
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "master_elements": [
+            0,
+            20,
+            80,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            90,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100346,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "234": 9,
+        "NONE": 2
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            10,
+            10,
+            3,
+            9.53,
+            1.96,
+            1.88,
+            0.59,
+            4.43
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            56,
+            11,
+            10,
+            4,
+            10.35,
+            2.08,
+            1.86,
+            0.78,
+            4.73
+          ]
+        },
+        {
+          "lines": [
+            77,
+            77
+          ],
+          "values": [
+            0,
+            1,
+            56,
+            12,
+            10,
+            3,
+            10.71,
+            2.09,
+            1.9,
+            0.79,
+            4.78
+          ]
+        },
+        {
+          "lines": [
+            78,
+            78
+          ],
+          "values": [
+            0,
+            1,
+            58,
+            11,
+            10,
+            4,
+            10.41,
+            2.14,
+            1.87,
+            0.78,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            79,
+            79
+          ],
+          "values": [
+            0,
+            1,
+            59,
+            11,
+            10,
+            4,
+            10.62,
+            2.01,
+            2.01,
+            0.78,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            80,
+            80
+          ],
+          "values": [
+            0,
+            1,
+            57,
+            11,
+            10,
+            4,
+            10.32,
+            2.12,
+            1.96,
+            0.79,
+            4.87
+          ]
+        },
+        {
+          "lines": [
+            81,
+            81
+          ],
+          "values": [
+            0,
+            1,
+            57,
+            12,
+            10,
+            3,
+            10.5,
+            2.14,
+            1.97,
+            0.78,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            82,
+            82
+          ],
+          "values": [
+            0,
+            1,
+            59,
+            11,
+            11,
+            3,
+            10.67,
+            2.14,
+            2.02,
+            0.73,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            83,
+            83
+          ],
+          "values": [
+            0,
+            1,
+            57,
+            10,
+            11,
+            4,
+            10.3,
+            2.14,
+            2,
+            0.77,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            84,
+            84
+          ],
+          "values": [
+            0,
+            1,
+            63,
+            13,
+            11,
+            5,
+            10.9,
+            2.23,
+            1.98,
+            0.87,
+            5.08
+          ]
+        },
+        {
+          "lines": [
+            85,
+            85
+          ],
+          "values": [
+            0,
+            1,
+            66,
+            13,
+            13,
+            5,
+            12.49,
+            2.62,
+            2.47,
+            0.97,
+            6.06
+          ]
+        },
+        {
+          "lines": [
+            86,
+            86
+          ],
+          "values": [
+            1,
+            1,
+            65,
+            13,
+            12,
+            6,
+            12.07,
+            2.48,
+            2.27,
+            1.07,
+            5.82
+          ]
+        },
+        {
+          "lines": [
+            87,
+            87
+          ],
+          "values": [
+            1,
+            1,
+            67,
+            12,
+            13,
+            6,
+            12.3,
+            2.26,
+            2.39,
+            1.22,
+            5.86
+          ]
+        },
+        {
+          "lines": [
+            88,
+            88
+          ],
+          "values": [
+            1,
+            1,
+            63,
+            11,
+            12,
+            6,
+            12.25,
+            2.33,
+            2.38,
+            1.17,
+            5.88
+          ]
+        },
+        {
+          "lines": [
+            89,
+            89
+          ],
+          "values": [
+            1,
+            1,
+            69,
+            13,
+            12,
+            6,
+            12.41,
+            2.49,
+            2.37,
+            1.15,
+            6.02
+          ]
+        },
+        {
+          "lines": [
+            90,
+            90
+          ],
+          "values": [
+            1,
+            1,
+            76,
+            14,
+            15,
+            7,
+            14.54,
+            2.87,
+            2.92,
+            1.3,
+            7.09
+          ]
+        },
+        {
+          "lines": [
+            91,
+            91
+          ],
+          "values": [
+            1,
+            1,
+            75,
+            15,
+            14,
+            6,
+            14.17,
+            2.98,
+            2.87,
+            1.25,
+            7.1
+          ]
+        },
+        {
+          "lines": [
+            92,
+            92
+          ],
+          "values": [
+            2,
+            1,
+            76,
+            14,
+            14,
+            8,
+            13.84,
+            2.56,
+            2.65,
+            1.54,
+            6.75
+          ]
+        },
+        {
+          "lines": [
+            93,
+            93
+          ],
+          "values": [
+            2,
+            1,
+            82,
+            16,
+            14,
+            8,
+            15.1,
+            2.95,
+            2.65,
+            1.57,
+            7.17
+          ]
+        }
+      ],
+      "numeric_positions": 19,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            96
+          ],
+          "program": "sa_85_free.exe",
+          "name": "卡卡金宝",
+          "slot": 147,
+          "portrait_alias": 28234,
+          "row_sha256": "5fa041363f3c0cb8411919d05cb88a773da785b80b30798b0c6ced7ea7eac43d",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            96
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "卡卡金宝",
+          "slot": 147,
+          "portrait_alias": 28234,
+          "row_sha256": "5fa041363f3c0cb8411919d05cb88a773da785b80b30798b0c6ced7ea7eac43d",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            76
+          ],
+          "program": "sa.exe",
+          "name": "卡卡金寶",
+          "slot": 96,
+          "portrait_alias": 28234,
+          "row_sha256": "1575773905ec7d76155eb612374d0a59997e9dd898ae65d4e1c0ac3596ae0c43"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            76
+          ],
+          "program": "sb.exe",
+          "name": "卡卡金寶",
+          "slot": 96,
+          "portrait_alias": 28234,
+          "row_sha256": "1575773905ec7d76155eb612374d0a59997e9dd898ae65d4e1c0ac3596ae0c43"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            76
+          ],
+          "program": "sc.exe",
+          "name": "卡卡金寶",
+          "slot": 96,
+          "portrait_alias": 28234,
+          "row_sha256": "1575773905ec7d76155eb612374d0a59997e9dd898ae65d4e1c0ac3596ae0c43"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            76
+          ],
+          "program": "sd.exe",
+          "name": "卡卡金寶",
+          "slot": 96,
+          "portrait_alias": 28234,
+          "row_sha256": "1575773905ec7d76155eb612374d0a59997e9dd898ae65d4e1c0ac3596ae0c43"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 149,
+      "name": "尤里蛙",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=149&pet_type=19",
+        "rendered_line_count": 78,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          74
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        7,
+        3,
+        0,
+        0
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          59,
+          59
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_QUEST_REWARD",
+          "reported_context": "水怪任務獎勵"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 788,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            272
+          ],
+          "row_sha256": "6a3849d2b2c4467fd96f7b278bcc118dae2725eea95780a3e25ba131d2cfdec0",
+          "conditional_pointer": [
+            "rows",
+            272
+          ],
+          "base": [
+            36,
+            30,
+            34,
+            13
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              49,
+              63
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "master_elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100883,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        },
+        {
+          "template_id": 917,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            319
+          ],
+          "row_sha256": "d13d0e75cb68b97ee9b53b915521cd65e164daf446ae8d8d2060c193793a6c8f",
+          "conditional_pointer": [
+            "rows",
+            319
+          ],
+          "base": [
+            36,
+            28,
+            48,
+            12
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              57,
+              71
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              13,
+              16
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "master_elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100883,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "788": 1
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            9,
+            10,
+            4,
+            11.16,
+            1.91,
+            2.09,
+            0.83,
+            4.84
+          ]
+        }
+      ],
+      "numeric_positions": 1,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            244
+          ],
+          "program": "sa_85_free.exe",
+          "name": "尤里蛙",
+          "slot": 148,
+          "portrait_alias": 28235,
+          "row_sha256": "5e7b563c68d6716a36526521f38fc9b4c7866b653da40c203274175cb2ea04d3",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            244
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "尤里蛙",
+          "slot": 148,
+          "portrait_alias": 28235,
+          "row_sha256": "5e7b563c68d6716a36526521f38fc9b4c7866b653da40c203274175cb2ea04d3",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            187
+          ],
+          "program": "sa.exe",
+          "name": "尤里蛙",
+          "slot": 244,
+          "portrait_alias": 28235,
+          "row_sha256": "ed60e47dcbd7d49d230739e8e2bfba08d8f3d02db464631ef810e8c7a1c617a9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            187
+          ],
+          "program": "sb.exe",
+          "name": "尤里蛙",
+          "slot": 244,
+          "portrait_alias": 28235,
+          "row_sha256": "ed60e47dcbd7d49d230739e8e2bfba08d8f3d02db464631ef810e8c7a1c617a9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            187
+          ],
+          "program": "sc.exe",
+          "name": "尤里蛙",
+          "slot": 244,
+          "portrait_alias": 28235,
+          "row_sha256": "ed60e47dcbd7d49d230739e8e2bfba08d8f3d02db464631ef810e8c7a1c617a9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            187
+          ],
+          "program": "sd.exe",
+          "name": "尤里蛙",
+          "slot": 244,
+          "portrait_alias": 28235,
+          "row_sha256": "ed60e47dcbd7d49d230739e8e2bfba08d8f3d02db464631ef810e8c7a1c617a9"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY",
+      "earlier_acquisition_references": [
+        {
+          "path": "research/pets/PET-HIGH-FIRST-47-PERIOD-ACQUISITION-GAP-R1.json",
+          "blob": "3b1b236017469dc0cd83e94d1a646a8080d486a3",
+          "pointer": [
+            "period_links",
+            18
+          ],
+          "reported_elements": [
+            30,
+            70,
+            0,
+            0
+          ],
+          "qualification": "NAME_MATCH_ELEMENT_CONFLICT_DO_NOT_ASSIGN",
+          "official_acquisition_verified": false
+        },
+        {
+          "path": "research/pets/PET-HIGH-FIRST-49-DATED-PC-ACQUISITION-GAP-R1.json",
+          "blob": "3ae127ef6bee449a472b7b4323b09f930e1c8684",
+          "pointer": [
+            "rows",
+            1
+          ],
+          "reported_elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "qualification": "COMPATIBLE_HISTORICAL_ACQUISITION_REFERENCE_NOT_SAME_DEPLOYMENT",
+          "official_acquisition_verified": false
+        }
+      ]
+    },
+    {
+      "web_id": 150,
+      "name": "裘里蛙",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=150&pet_type=19",
+        "rendered_line_count": 80,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          76
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        5,
+        0,
+        0,
+        5
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          52,
+          55
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.859,
+          11.39
+        ],
+        [
+          1.845,
+          2.16
+        ],
+        [
+          1.563,
+          2.07
+        ],
+        [
+          0.676,
+          0.88
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": null,
+      "candidate_comparisons": [
+        {
+          "template_id": 789,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            273
+          ],
+          "row_sha256": "5933eb82ee4606417ee8558130543bb633767b3180a6311bbb682014adc9c0be",
+          "conditional_pointer": [
+            "rows",
+            273
+          ],
+          "base": [
+            33,
+            34,
+            31,
+            15
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              47,
+              61
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "master_elements": [
+            50,
+            0,
+            0,
+            50
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100884,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "789": 3
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            10,
+            10,
+            4,
+            9.86,
+            1.85,
+            1.56,
+            0.68,
+            4.09
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            10,
+            10,
+            4,
+            11.11,
+            2.19,
+            2.03,
+            0.89,
+            5.11
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            55,
+            10,
+            10,
+            4,
+            11.39,
+            2.16,
+            2.07,
+            0.88,
+            5.11
+          ]
+        }
+      ],
+      "numeric_positions": 3,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            245
+          ],
+          "program": "sa_85_free.exe",
+          "name": "裘里蛙",
+          "slot": 149,
+          "portrait_alias": 28236,
+          "row_sha256": "23ae165805e8ffa7c3cf2a0428a35f57e580b87c898ce950d61cb957be4c5a3f",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            245
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "裘里蛙",
+          "slot": 149,
+          "portrait_alias": 28236,
+          "row_sha256": "23ae165805e8ffa7c3cf2a0428a35f57e580b87c898ce950d61cb957be4c5a3f",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            188
+          ],
+          "program": "sa.exe",
+          "name": "裘里蛙",
+          "slot": 245,
+          "portrait_alias": 28236,
+          "row_sha256": "e9ae8757ee79305d0b59c66daf3397da8fe69f31bcbf5ba4365ffb38279ed947"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            188
+          ],
+          "program": "sb.exe",
+          "name": "裘里蛙",
+          "slot": 245,
+          "portrait_alias": 28236,
+          "row_sha256": "e9ae8757ee79305d0b59c66daf3397da8fe69f31bcbf5ba4365ffb38279ed947"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            188
+          ],
+          "program": "sc.exe",
+          "name": "裘里蛙",
+          "slot": 245,
+          "portrait_alias": 28236,
+          "row_sha256": "e9ae8757ee79305d0b59c66daf3397da8fe69f31bcbf5ba4365ffb38279ed947"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            188
+          ],
+          "program": "sd.exe",
+          "name": "裘里蛙",
+          "slot": 245,
+          "portrait_alias": 28236,
+          "row_sha256": "e9ae8757ee79305d0b59c66daf3397da8fe69f31bcbf5ba4365ffb38279ed947"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 151,
+      "name": "艾爾蛙",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=151&pet_type=19",
+        "rendered_line_count": 79,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          74
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 1,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          47,
+          52
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_EVENT_RANDOM_REWARD",
+          "reported_context": "2011年暑假任務隨機取得"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 790,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            274
+          ],
+          "row_sha256": "f4964ba9044ec36325725646197271d20f30d42b01b74e17935df5d49ebad75c",
+          "conditional_pointer": [
+            "rows",
+            274
+          ],
+          "base": [
+            33,
+            33,
+            29,
+            18
+          ],
+          "initnum": 22,
+          "bounds": [
+            [
+              45,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "master_elements": [
+            20,
+            0,
+            0,
+            80
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100885,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "790": 1
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            9,
+            5,
+            11.27,
+            2.11,
+            1.89,
+            1.06,
+            5.06
+          ]
+        }
+      ],
+      "numeric_positions": 1,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            246
+          ],
+          "program": "sa_85_free.exe",
+          "name": "艾尔蛙",
+          "slot": 150,
+          "portrait_alias": 28237,
+          "row_sha256": "571c117583d4e678bf7a7069c04b66511d9846af3f271df13126ff460934adde",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            246
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "艾尔蛙",
+          "slot": 150,
+          "portrait_alias": 28237,
+          "row_sha256": "571c117583d4e678bf7a7069c04b66511d9846af3f271df13126ff460934adde",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            189
+          ],
+          "program": "sa.exe",
+          "name": "艾爾蛙",
+          "slot": 246,
+          "portrait_alias": 28237,
+          "row_sha256": "85d429c21d60ecd6d4bb005bed6acd7d7a462fee9e2a0ca45be4b675cfdeda3f"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            189
+          ],
+          "program": "sb.exe",
+          "name": "艾爾蛙",
+          "slot": 246,
+          "portrait_alias": 28237,
+          "row_sha256": "85d429c21d60ecd6d4bb005bed6acd7d7a462fee9e2a0ca45be4b675cfdeda3f"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            189
+          ],
+          "program": "sc.exe",
+          "name": "艾爾蛙",
+          "slot": 246,
+          "portrait_alias": 28237,
+          "row_sha256": "85d429c21d60ecd6d4bb005bed6acd7d7a462fee9e2a0ca45be4b675cfdeda3f"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            189
+          ],
+          "program": "sd.exe",
+          "name": "艾爾蛙",
+          "slot": 246,
+          "portrait_alias": 28237,
+          "row_sha256": "85d429c21d60ecd6d4bb005bed6acd7d7a462fee9e2a0ca45be4b675cfdeda3f"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 152,
+      "name": "里昂蛙",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=152&pet_type=19",
+        "rendered_line_count": 98,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          94
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          56,
+          66
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          11.11,
+          12.32
+        ],
+        [
+          1.79,
+          2.02
+        ],
+        [
+          2,
+          2.24
+        ],
+        [
+          0.622,
+          0.84
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "天空之島火之界"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 791,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            275
+          ],
+          "row_sha256": "6c8a5557df8bcf404950dbd964b55f077acea8ab09249ff9e8d6b4fc18bd145f",
+          "conditional_pointer": [
+            "rows",
+            275
+          ],
+          "base": [
+            38,
+            29,
+            34,
+            13
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              56,
+              70
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "master_elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100886,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "791": 8
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            62,
+            10,
+            10,
+            4,
+            11.97,
+            1.94,
+            2.02,
+            0.73,
+            4.69
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            62,
+            9,
+            10,
+            4,
+            11.52,
+            1.95,
+            2.03,
+            0.78,
+            4.77
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            16,
+            237,
+            40,
+            41,
+            13,
+            11.55,
+            2,
+            2.08,
+            0.69,
+            4.78
+          ]
+        },
+        {
+          "lines": [
+            77,
+            77
+          ],
+          "values": [
+            0,
+            1,
+            59,
+            10,
+            10,
+            4,
+            11.41,
+            1.93,
+            2.12,
+            0.74,
+            4.78
+          ]
+        },
+        {
+          "lines": [
+            78,
+            78
+          ],
+          "values": [
+            0,
+            1,
+            62,
+            11,
+            11,
+            4,
+            11.91,
+            2,
+            2.17,
+            0.73,
+            4.9
+          ]
+        },
+        {
+          "lines": [
+            79,
+            79
+          ],
+          "values": [
+            0,
+            1,
+            62,
+            9,
+            11,
+            5,
+            11.94,
+            1.95,
+            2.16,
+            0.83,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            80,
+            80
+          ],
+          "values": [
+            0,
+            1,
+            62,
+            10,
+            12,
+            4,
+            12.01,
+            2,
+            2.2,
+            0.79,
+            4.99
+          ]
+        },
+        {
+          "lines": [
+            81,
+            81
+          ],
+          "values": [
+            0,
+            1,
+            63,
+            10,
+            12,
+            4,
+            12.07,
+            2,
+            2.22,
+            0.82,
+            5.03
+          ]
+        },
+        {
+          "lines": [
+            82,
+            82
+          ],
+          "values": [
+            0,
+            1,
+            61,
+            10,
+            11,
+            4,
+            11.96,
+            2.02,
+            2.23,
+            0.83,
+            5.08
+          ]
+        },
+        {
+          "lines": [
+            83,
+            83
+          ],
+          "values": [
+            1,
+            1,
+            68,
+            11,
+            12,
+            6,
+            12.76,
+            2.18,
+            2.35,
+            1.26,
+            5.78
+          ]
+        },
+        {
+          "lines": [
+            84,
+            84
+          ],
+          "values": [
+            1,
+            1,
+            70,
+            12,
+            13,
+            5,
+            13.53,
+            2.19,
+            2.51,
+            1.11,
+            5.81
+          ]
+        },
+        {
+          "lines": [
+            85,
+            85
+          ],
+          "values": [
+            1,
+            1,
+            74,
+            11,
+            13,
+            5,
+            13.95,
+            2.27,
+            2.51,
+            1.11,
+            5.89
+          ]
+        },
+        {
+          "lines": [
+            86,
+            87
+          ],
+          "values": [
+            2,
+            1,
+            78,
+            12,
+            13,
+            7,
+            14.69,
+            2.43,
+            2.55,
+            1.35,
+            6.32
+          ]
+        },
+        {
+          "lines": [
+            88,
+            88
+          ],
+          "values": [
+            2,
+            1,
+            78,
+            12,
+            12,
+            8,
+            14.89,
+            2.45,
+            2.53,
+            1.49,
+            6.47
+          ]
+        },
+        {
+          "lines": [
+            89,
+            89
+          ],
+          "values": [
+            2,
+            1,
+            76,
+            13,
+            12,
+            8,
+            14.68,
+            2.51,
+            2.42,
+            1.53,
+            6.47
+          ]
+        },
+        {
+          "lines": [
+            90,
+            90
+          ],
+          "values": [
+            2,
+            1,
+            73,
+            12,
+            13,
+            7,
+            13.79,
+            2.47,
+            2.63,
+            1.4,
+            6.5
+          ]
+        },
+        {
+          "lines": [
+            91,
+            91
+          ],
+          "values": [
+            2,
+            1,
+            76,
+            12,
+            14,
+            8,
+            14.27,
+            2.39,
+            2.65,
+            1.59,
+            6.62
+          ]
+        },
+        {
+          "lines": [
+            92,
+            92
+          ],
+          "values": [
+            2,
+            126,
+            2007,
+            332,
+            355,
+            208,
+            15.42,
+            2.55,
+            2.73,
+            1.6,
+            6.88
+          ]
+        },
+        {
+          "lines": [
+            93,
+            93
+          ],
+          "values": [
+            2,
+            1,
+            78,
+            14,
+            14,
+            8,
+            14.75,
+            2.72,
+            2.72,
+            1.53,
+            6.97
+          ]
+        },
+        {
+          "lines": [
+            94,
+            94
+          ],
+          "values": [
+            2,
+            1,
+            81,
+            14,
+            14,
+            9,
+            15.45,
+            2.69,
+            2.73,
+            1.72,
+            7.14
+          ]
+        }
+      ],
+      "numeric_positions": 21,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            247
+          ],
+          "program": "sa_85_free.exe",
+          "name": "里昂蛙",
+          "slot": 151,
+          "portrait_alias": 28238,
+          "row_sha256": "f3cd347094bb655ccc6c908f800c233f3d1ad786722d978dc18fb9c23f1e8f8b",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            247
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "里昂蛙",
+          "slot": 151,
+          "portrait_alias": 28238,
+          "row_sha256": "f3cd347094bb655ccc6c908f800c233f3d1ad786722d978dc18fb9c23f1e8f8b",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            190
+          ],
+          "program": "sa.exe",
+          "name": "里昂蛙",
+          "slot": 247,
+          "portrait_alias": 28238,
+          "row_sha256": "30611ad399bb91a4e6a4f9cda9a0e880422e926f7c5be599187eadc4c4251a3a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            190
+          ],
+          "program": "sb.exe",
+          "name": "里昂蛙",
+          "slot": 247,
+          "portrait_alias": 28238,
+          "row_sha256": "30611ad399bb91a4e6a4f9cda9a0e880422e926f7c5be599187eadc4c4251a3a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            190
+          ],
+          "program": "sc.exe",
+          "name": "里昂蛙",
+          "slot": 247,
+          "portrait_alias": 28238,
+          "row_sha256": "30611ad399bb91a4e6a4f9cda9a0e880422e926f7c5be599187eadc4c4251a3a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            190
+          ],
+          "program": "sd.exe",
+          "name": "里昂蛙",
+          "slot": 247,
+          "portrait_alias": 28238,
+          "row_sha256": "30611ad399bb91a4e6a4f9cda9a0e880422e926f7c5be599187eadc4c4251a3a"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    }
+  ],
+  "summary": {
+    "summary_pages": 8,
+    "complete_numeric_pages": 8,
+    "numeric_positions": 869,
+    "numeric_groups": 157,
+    "candidate_templates": 9,
+    "empty_numeric_pages": 0,
+    "cn_positions": 16,
+    "tw_positions": 32,
+    "official_closures": 0
+  },
+  "source_readback": {
+    "scope": "Contiguous numeric segments checked against exact overlapping positions. The other seven pages have a complete single rendering.",
+    "rows": [
+      {
+        "web_id": 147,
+        "overlap_numeric_positions": 76,
+        "shifted_reopened_only_positions": 489,
+        "reopened_line_offset": -1
+      }
+    ]
+  },
+  "replay": {
+    "method": "178750 offset/allocation compositions per candidate. Exclude all-zero panels from unreborn level-one comparison and zero growth from rounded growth checks. Counts retain displayed multiplicity.",
+    "summary": {
+      "positions": 869,
+      "groups": 157,
+      "distinct": 156,
+      "eligible": 192,
+      "zero_panel": 1,
+      "matches": 165,
+      "exclusions": 27,
+      "birth_conflict": 25,
+      "growth_conflict": 88,
+      "zero_growth": 0,
+      "printed_total_difference": 324
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        145,
+        87,
+        18,
+        18,
+        12,
+        1,
+        4,
+        8,
+        2,
+        8,
+        0,
+        29,
+        845
+      ],
+      [
+        146,
+        5,
+        3,
+        3,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        467
+      ],
+      [
+        147,
+        732,
+        92,
+        91,
+        154,
+        0,
+        137,
+        17,
+        17,
+        72,
+        0,
+        280,
+        464
+      ],
+      [
+        148,
+        19,
+        19,
+        19,
+        11,
+        0,
+        9,
+        2,
+        5,
+        4,
+        0,
+        4,
+        591
+      ],
+      [
+        149,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        940
+      ],
+      [
+        150,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        475
+      ],
+      [
+        151,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        411
+      ],
+      [
+        152,
+        21,
+        20,
+        20,
+        8,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        9,
+        656
+      ]
+    ],
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Category 18. Keep original deployment and official acquisition unresolved without qualified version evidence."
+}
