@@ -1804,9 +1804,10 @@
       ],
       "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
       "eligible_candidate_match_patterns": {
-        "71,99": 22,
+        "71+99": 22,
         "NONE": 35
-      }
+      },
+      "candidate_panel_union_count": 473
     },
     {
       "web_id": 58,
@@ -5034,7 +5035,7 @@
     "scope": "All displayed numeric positions and summary fields independently transcribed and compared in preceding validation; original coordinate offset explicit."
   },
   "replay": {
-    "method": "Pinned source-scoped master and conditional row SHA checks. Eight exact-label candidates plus separately qualified name-order variant 73. 178750 compositions per candidate; float32 HP; union of attainable panels across candidates, displayed multiplicities, rounded growth bounds; independent Python gate pending. Conditional matches do not prove official identity.",
+    "method": "Pinned source-scoped master and conditional row SHA checks. Eight exact-label candidates plus separately qualified name-order variant 73. 178750 compositions per candidate; float32 HP; union of attainable panels across candidates, displayed multiplicities, rounded growth bounds; independent Python gate pending. Conditional matches do not prove official identity. Match patterns use '+' between simultaneous candidate IDs; distinct_candidate_panels is the sum of per-candidate panel-set sizes, not their union. For 71/99 both identical panel sets contain 473 panels.",
     "summary": {
       "positions": 285,
       "groups": 141,
@@ -5077,7 +5078,7 @@
         26,
         1,
         22,
-        473
+        946
       ],
       [
         58,
