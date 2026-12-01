@@ -1,0 +1,639 @@
+{
+  "schema": "TW2019_SPRING_PIG_EVENT_SOURCE_CONTEXT_R1",
+  "date": "2026-12-01",
+  "qualification": "CLASSIC_PC_TAIWAN_DATED_INDEXED_EVENT_CONTEXT",
+  "original_assets_published": false,
+  "official_deployment_verified": false,
+  "inputs": {
+    "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "prior": {
+      "uribo": {
+        "path": "evidence/source-screen/TW-catalogue-01-uribo.json",
+        "git_blob": "912ac438bd7a8501f83043a4b2d606b34b6a976e"
+      },
+      "bui": {
+        "path": "evidence/source-screen/TW-catalogue-02-bui.json",
+        "git_blob": "33a4e5b95b627f65c89cc31c09aa013f8a3a5560"
+      },
+      "kami": {
+        "path": "evidence/source-screen/TW-catalogue-03-kami.json",
+        "git_blob": "9a6fbfeb6d75a7e6217413e8e85ebc5aa24ceacd"
+      },
+      "r103": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "git_blob": "b769cfda8f230c4ede4e56edd5d2878153cdc028"
+      },
+      "r113": {
+        "path": "research/pets/PET-ATLAS-R113-PENGUIN-SNOWMAN-EVIDENCE-R1.json",
+        "git_blob": "d5715a27a98978dd26c9a30d2ee82614d662004a"
+      },
+      "r124": {
+        "path": "research/pets/PET-R124-GRAPHIC-CROSSCHECK-R1.json",
+        "git_blob": "f7677eac5e8a6ad19ec0915fa3c1ad8197341d20"
+      }
+    },
+    "prior_event_source_refs": [
+      {
+        "source_pin": "r113",
+        "pointer": [
+          "sources",
+          2
+        ],
+        "scope": "EXCHANGE_INPUTS_ALREADY_REFERENCED"
+      },
+      {
+        "source_pin": "r124",
+        "pointer": [
+          "source_screen",
+          1
+        ],
+        "scope": "ITEM_ROLES_ALREADY_REFERENCED"
+      }
+    ],
+    "current_thread_url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+    "preserved_alias_url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=6&parent=5139&sn=5327",
+    "direct_http_status": 403,
+    "source_access": "INDEXED_NOTICE_AND_REPLIES"
+  },
+  "sources": {
+    "notice": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+      "date": "2019-01-29",
+      "post": 1,
+      "qualification": "INDEXED_RELAY_OF_DATED_OPERATOR_NOTICE"
+    },
+    "training": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+      "date": "2019-02-15",
+      "post": 2,
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY"
+    },
+    "limit": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+      "date": "2019-01-30",
+      "post": 3,
+      "qualification": "INDEXED_PLAYER_REPLY"
+    },
+    "opening": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+      "date": "2019-01-31",
+      "posts": [
+        4,
+        5
+      ],
+      "qualification": "INDEXED_PLAYER_REWARD_REPORT"
+    },
+    "skills": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81196",
+      "date": "2019-03-11",
+      "post": 6,
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY"
+    }
+  },
+  "event": {
+    "region": "TW",
+    "operator_label_as_relayed": "台灣石器時代",
+    "client_build": null,
+    "date_from_notice": "2019-01-29",
+    "window": [
+      "2019-01-30",
+      "2019-02-20"
+    ],
+    "announced_quest_giver": "黑烏力王",
+    "quest_map_label": "薩姆吉爾村",
+    "announced_pig_serum": true,
+    "announced_bag_label": "豬年寵物袋",
+    "bag_chance_categories": [
+      "烏力王",
+      "黑烏力王",
+      "豬年"
+    ],
+    "reported_starting_pet_labels": [
+      "初心者烏力",
+      "初心者烏力烏力",
+      "初心者烏力布魯",
+      "初心者烏力固力"
+    ],
+    "training_level_reported": 140,
+    "training_level_sources": [
+      "training",
+      "opening"
+    ],
+    "starter_master_identity_verified": false,
+    "reported_opening_witness": "WIND_YEAR_PIG_REPORTED",
+    "random_reward_probabilities": null,
+    "actual_grant_verified": false
+  },
+  "rows": [
+    {
+      "name": "烏力王",
+      "role": "ANNOUNCED_CHANCE_BAG_REWARD",
+      "source_id": "notice",
+      "qualification": "INDEXED_RELAY_OF_DATED_OPERATOR_NOTICE",
+      "candidate_reference": {
+        "name": "烏力王",
+        "template_id": 170,
+        "row_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          117
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          8
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "advertised_enhanced_skill": "烏力化改",
+      "strengthened_form_player_report_source": "training"
+    },
+    {
+      "name": "黑烏力王",
+      "role": "ANNOUNCED_CHANCE_BAG_REWARD",
+      "source_id": "notice",
+      "qualification": "INDEXED_RELAY_OF_DATED_OPERATOR_NOTICE",
+      "candidate_reference": {
+        "name": "黑烏力王",
+        "template_id": 1147,
+        "row_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          455
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "r103",
+        "source_pointer": [
+          "rows",
+          4
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "advertised_enhanced_skill": "黑烏力化改",
+      "quest_giver_role_claim": "NPC_IN_SAMGIR_VILLAGE",
+      "player_reward_and_skill_source": "opening",
+      "player_reported_reward_skill_literal": "黑烏利化"
+    },
+    {
+      "name": "黑烏力",
+      "role": "PLAYER_REPORTED_ENHANCED_SKILL",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "黑烏力",
+        "template_id": 5,
+        "row_sha256": "d0d8e7c8d4fe39e2777a424232b8fa76ddd1b8e661ca22dcaeecf3fe0427294d",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          4
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          4
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "鐵壁改",
+      "repeated_enhancements_same_skill_reported": true
+    },
+    {
+      "name": "布伊酷",
+      "role": "PLAYER_REPORTED_ENHANCED_SKILL",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "布伊酷",
+        "template_id": 1182,
+        "row_sha256": "857ea382bb238722ca669c9902df0fb5cd12f6aa3c6bfe8a0430ceb9b3ecc652",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          462
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          8
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "鐵壁改",
+      "repeated_enhancements_same_skill_reported": true,
+      "earlier_acquisition_context_preserved": true,
+      "strengthened_form_player_report_source": "training"
+    },
+    {
+      "name": "烏力布魯",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "烏力布魯",
+        "template_id": 4,
+        "row_sha256": "783cd2fc89e6733e2d0112bac81a2d20b3420fe5bfab0f2f2929c15328117a3d",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          3
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          3
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "金布伊",
+      "target_candidate_reference": {
+        "name": "金布伊",
+        "template_id": 12,
+        "row_sha256": "aa62363ce42c388d16cfc25ae2661f57dc51d4fc8eb40e7f6646044ab0c57b85",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          7
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          1
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "烏力固力",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "烏力固力",
+        "template_id": 727,
+        "row_sha256": "1ff08ebfd495e1cc4a450aae4742cd44951395112ce16aaa7acb98be6b9d6cc8",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          211
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          6
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "布伊布伊",
+      "target_candidate_reference": {
+        "name": "布依布依",
+        "template_id": 729,
+        "row_sha256": "19cc15122e5dcdeb4831f9ae1ab91d1584426fbd498dd86549a41a460a948d08",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          213
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          6
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": true
+    },
+    {
+      "name": "烏力萊德",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "烏力萊德",
+        "template_id": 726,
+        "row_sha256": "b5df5d0656e8b2d1c2735f4140175e188b29444a109cdadb5d00032669c43ad3",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          210
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          7
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "布伊布魯",
+      "target_candidate_reference": {
+        "name": "布依布魯",
+        "template_id": 728,
+        "row_sha256": "50b2a61ea0c4345e240c1f848b35f12f7f2b37c6b28b3dc1ab2c19effeb87e6d",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          212
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          5
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": true
+    },
+    {
+      "name": "布伊比",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "布伊比",
+        "template_id": 14,
+        "row_sha256": "2aef55a0adc47b00d14bbd3003565b6c349f0a445ac5e91a052f796eb531b0fa",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          9
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          3
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "加美",
+      "target_candidate_reference": {
+        "name": "加美",
+        "template_id": 21,
+        "row_sha256": "ba9f931dcfddb0a9fbcc2d90bb85281c9bedb6c7afad8e64606d5e5bbe65dea4",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          11
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "kami",
+        "source_pointer": [
+          "rows",
+          0
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "布伊布魯",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "布依布魯",
+        "template_id": 728,
+        "row_sha256": "50b2a61ea0c4345e240c1f848b35f12f7f2b37c6b28b3dc1ab2c19effeb87e6d",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          212
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          5
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "布伊胖",
+      "target_candidate_reference": {
+        "name": "布依胖",
+        "template_id": 730,
+        "row_sha256": "495484aeb0df897c9c3056101b756233897e660bbfa5b6aa9f200d9aaeb24688",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          214
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          7
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "布伊布伊",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "布依布依",
+        "template_id": 729,
+        "row_sha256": "19cc15122e5dcdeb4831f9ae1ab91d1584426fbd498dd86549a41a460a948d08",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          213
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          6
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "加加",
+      "target_candidate_reference": {
+        "name": "加加",
+        "template_id": 731,
+        "row_sha256": "acf42d4298030521a0e023cd22bed38b425663aca35ebe97ca649706a7af2791",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          215
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "kami",
+        "source_pointer": [
+          "rows",
+          4
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "布伊胖",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "布依胖",
+        "template_id": 730,
+        "row_sha256": "495484aeb0df897c9c3056101b756233897e660bbfa5b6aa9f200d9aaeb24688",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          214
+        ],
+        "role": "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          7
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "加斯奧",
+      "target_candidate_reference": {
+        "name": "加斯奧",
+        "template_id": 732,
+        "row_sha256": "336bbdb4116aa4b413534a9a13c4e12415043100c2317dc9642df0c43a194577",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          216
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "kami",
+        "source_pointer": [
+          "rows",
+          5
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "卡布伊",
+      "role": "PLAYER_REPORTED_TRANSFORMATION",
+      "source_id": "skills",
+      "qualification": "INDEXED_EDITED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "卡布伊",
+        "template_id": 15,
+        "row_sha256": "c8d5313691e8bdb2ed53345faf6b0e4d8a62b9efa7749102e7ed61712f066e9a",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          10
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          4
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false,
+      "reported_enhanced_skill": "變身",
+      "printed_target": "加比",
+      "target_candidate_reference": {
+        "name": "加比",
+        "template_id": 22,
+        "row_sha256": "5ac8b50eee5e6ecaca3a69f7f655439d95fbb3fb4f77c3b95409680c636b3830",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          12
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "kami",
+        "source_pointer": [
+          "rows",
+          1
+        ]
+      },
+      "repeated_enhancements_same_skill_reported": false
+    },
+    {
+      "name": "撲滿烏力",
+      "role": "PLAYER_REPORTED_ENHANCEMENT_EXCLUSION",
+      "source_id": "limit",
+      "qualification": "INDEXED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "撲滿烏力",
+        "template_id": 725,
+        "row_sha256": "59b35383afe337ab7379793b4daffe21bcd055eb27a096297187474816618fbd",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          209
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "uribo",
+        "source_pointer": [
+          "rows",
+          5
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "金布伊",
+      "role": "PLAYER_REPORTED_ENHANCEMENT_EXCLUSION",
+      "source_id": "limit",
+      "qualification": "INDEXED_PLAYER_REPLY",
+      "candidate_reference": {
+        "name": "金布伊",
+        "template_id": 12,
+        "row_sha256": "aa62363ce42c388d16cfc25ae2661f57dc51d4fc8eb40e7f6646044ab0c57b85",
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          7
+        ],
+        "role": "EXACT_NAME_REFERENCE",
+        "source_pin": "bui",
+        "source_pointer": [
+          "rows",
+          1
+        ]
+      },
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "summary": {
+    "referenced_subjects": 14,
+    "announced_named_bag_rewards": 2,
+    "player_named_enhanced_skill_subjects": 2,
+    "player_transformations": 8,
+    "player_enhancement_exclusions": 2,
+    "official_acquisition_closures": 0,
+    "official_skill_closures": 0
+  },
+  "next": "Reopen with the original patch notice, exact server quest configuration, or verified progression evidence. Keep the event-enhanced state distinct from any undated catalogue sample."
+}
