@@ -279,6 +279,7 @@ PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce61910
 PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
 PERIOD_CN_SEASONAL = ("CN2011-2012-seasonal-pet-routes.json", "6c6b0dea276bd71553cc12c243f1efcbc0628bbc")
 PERIOD_CN_HORSE_HISTORY = ("CN2002-2012-horse-year-history.json", "5200b54457cd19cdc5e32f89adf2aed164e1bf6a")
+PERIOD_SHEEP_HONOR = ("TW-CN-sheep-year-and-honor-shop.json", "4ab41131f1172fd3836f184bab366a4bccb913d8")
 
 
 PERIOD_TW_GOAT = ("TW2015-goat-growth-witness.json", "b8948c7189a33dea5f3ef5e3f65138ba7ed6e954")
@@ -2988,6 +2989,16 @@ def period_numeric_rows(read=read_local):
             out[-1]["promotion_images"] = proofs
     require(used_images == set(images) and len({proof["sha256"] for proof in images.values()}) == len(images),
             "seasonal distinct screenshot coverage")
+    sheep = load(PREFIX + PERIOD_SHEEP_HONOR[0], PERIOD_SHEEP_HONOR[1], read)
+    no_promotion(sheep)
+    shop_scope = sheep["honor_shop_version_evidence"]
+    require(shop_scope["version_where_shop_is_explicitly_advertised"] == "CN85"
+            and shop_scope["item_level_exact_version"] is None and shop_scope["item_level_cost"] is None
+            and shop_scope["item_lanes_proven"] is False, "honor shop feature versus item version scope")
+    shop_reference = {"path": PREFIX + PERIOD_SHEEP_HONOR[0], "git_blob": PERIOD_SHEEP_HONOR[1],
+                      "pointer": ["honor_shop_version_evidence"],
+                      "feature_advertised_for": shop_scope["version_where_shop_is_explicitly_advertised"],
+                      "item_exact_version_verified": shop_scope["item_lanes_proven"]}
     horse_history = load(PREFIX + PERIOD_CN_HORSE_HISTORY[0], PERIOD_CN_HORSE_HISTORY[1], read)
     no_promotion(horse_history)
     horse_sources = horse_history["sources"]
@@ -3028,11 +3039,61 @@ def period_numeric_rows(read=read_local):
             "OPERATOR_EVENT_CONTEXT", row["name"], candidates_by_name[row["name"]])
         out[-1]["earlier_capture_context"] = {"version": earlier_row["version_scope"],
                                                 "role": earlier_row["role"], "update": capture_update}
+        out[-1]["shop_feature_context"] = shop_reference
     require(capture_event["round_target_names"] == [] and capture_update["capture_targets"] is None,
             "horse history capture target remains unknown")
     for i, row in enumerate(horse_history["panel_rows"]):
         add(PERIOD_CN_HORSE_HISTORY, "panel_rows", i, row, horse_sources[row["source_id"]],
             "OPERATOR_PROMO_PANEL", row["name"], candidates_by_name[row["name"]])
+    require(sheep["archive_pins"]["master"]["git_blob_sha"] == MASTER
+            and all(archive_files[p["path"]] == (p["git_blob_sha"], p["bytes"])
+                    for p in sheep["archive_pins"].values()), "sheep archive inputs")
+    prior_sheep = sheep["prior_context"]
+    require(prior_sheep["horse_history"] == {"path": PREFIX + PERIOD_CN_HORSE_HISTORY[0],
+                                           "git_blob": PERIOD_CN_HORSE_HISTORY[1]}
+            and shop_scope["archived_horse_route_pointers"] == [["honor_rows", i] for i in range(len(horse_history["honor_rows"]))],
+            "pinned older horse shop items")
+    legacy = load(prior_sheep["legacy"]["path"], prior_sheep["legacy"]["git_blob"], read)
+    before = prior_sheep["feb24_laifu"]
+    raw = read(before["path"])
+    require(git_blob(raw) == before["git_blob"], "previous February 24 article pin")
+    laifu = json.loads(raw)
+    sheep_sources = sheep["sources"]
+    require(laifu["source"]["url"] == sheep_sources["named_feb24"]["url"], "February 24 source reused")
+    for i, row in enumerate(sheep["legacy_rows"]):
+        section, index = row["prior_legacy_pointer"]
+        old = legacy[section][index]
+        candidate = row["candidate_reference"]
+        saved = old["candidate_templates"][0]
+        require(old["name"] == row["cn_catalogue_label"] and old["number"] == row["catalogue_number"]
+                and old["source"]["birth"] is None
+                and (saved["template_id"], saved["row_sha256"], saved["pointer"]) ==
+                    (candidate["template_id"], candidate["row_sha256"], candidate["master_pointer"]),
+                "sheep source-local old labels and newly available example")
+        require(len(row["cn_album_positions"]) == 2 and len(row["tw_album_positions"]) == 4
+                and len({p["portrait_id"] for p in row["cn_album_positions"] + row["tw_album_positions"]}) == 1,
+                "sheep portrait identifiers agree across pinned lanes")
+        add(PERIOD_SHEEP_HONOR, "legacy_rows", i, row, sheep_sources[row["source_id"]], "REPORTED_BENCHMARK", row["name"])
+    for i, row in enumerate(sheep["honor_rows"]):
+        require(row["route"] == "HONOR_SHOP_EXCHANGE" and row["announced_version"] is None and row["honor_cost"] is None,
+                "named February 24 shop item does not inherit a version")
+        add(PERIOD_SHEEP_HONOR, "honor_rows", i, row, sheep_sources[row["source_id"]],
+            "OPERATOR_EVENT_CONTEXT", row["name"], row["candidate_references"])
+        out[-1]["shop_feature_context"] = shop_reference
+    for i, row in enumerate(sheep["panel_rows"]):
+        if "prior_open_panel_pointer" in row:
+            section, field = row["prior_open_panel_pointer"]
+            require(laifu[section]["name"] == row["name"] and laifu[section][field] is None,
+                    "new readback for earlier Laifu source")
+        add(PERIOD_SHEEP_HONOR, "panel_rows", i, row, sheep_sources[row["source_id"]],
+            "OPERATOR_PROMO_PANEL", row["name"], row["candidate_references"])
+    card_program = sheep["mainland_card_program"]
+    for i, row in enumerate(sheep["card_prize_rows"]):
+        require(row["draw_window"] == card_program["unchanged_draw_window"]
+                and row["exact_template_id"] is None and row["delivery_verified"] is False,
+                "mainland card announcement scope")
+        add(PERIOD_SHEEP_HONOR, "card_prize_rows", i, row, sheep_sources[row["source_id"]], "OPERATOR_EVENT_CONTEXT", row["name"])
+        out[-1]["same_card_set_context"] = card_program
     return out
 
 
@@ -3044,7 +3105,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":19,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":21,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":36,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":25,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":41,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3172,6 +3233,27 @@ def verify_period_numeric(rows):
     require([r["name"] for r in honor] == [r["name"] for r in history]
             and all(r["earlier_capture_context"]["update"]["reported_end_date"] == "2012-02-08" for r in honor),
             "horse history reported capture deadline and four honor shop positions")
+    sheep = [r for r in rows if r["source"]["git_blob"] == PERIOD_SHEEP_HONOR[1]]
+    offers = [r for r in sheep if r["source"]["pointer"][0] == "honor_rows"]
+    require([r["name"] for r in offers] == ["查洛可利", "翟贝里恩", "夏克"]
+            and all(r["shop_feature_context"]["feature_advertised_for"] == "CN85"
+                    and not r["shop_feature_context"]["item_exact_version_verified"] for r in honor + offers),
+            "honor shop feature scope and independent named items")
+    benchmarks = select_period_numeric(sheep, kind="REPORTED_BENCHMARK")
+    require([r["record"]["catalogue_number"] for r in benchmarks] == [302, 303, 304, 305]
+            and [len(r["record"]["hf11_unreborn_pointers"]) for r in benchmarks] == [2, 2, 1, 1]
+            and all(r["record"]["collection_claim"]["printed_count"] == 56
+                    and not r["record"]["collection_claim"]["count_per_pet_verified"] for r in benchmarks),
+            "sheep reported card count and reuse of growth pointers")
+    card_revisions = [r for r in sheep if r["source"]["pointer"][0] == "card_prize_rows"]
+    card_context = card_revisions[0]["same_card_set_context"]
+    require([(r["source"]["date"], r["name"]) for r in card_revisions]
+            == [("2003-07-10", "帖拉所伊朵"), ("2003-08-05", "蒙奇")]
+            and card_context["announced_release_date"] == "2003-05-19"
+            and len(card_context["unchanged_nine_card_set"]) == 9
+            and card_context["distinct_task_card_types_reported"] == 30
+            and card_context["same_program_as_legacy_sheep_table_verified"] is False,
+            "mainland same-card-set prize revision stays separate from older sheep catalogue")
     goats = [r for r in rows if r["source"]["git_blob"] == PERIOD_TW_GOAT[1]]
     require([r["record"]["rebirth"] for r in goats] == [0,1,2] and
             [r["record"]["reported_total"] for r in goats] == ["5.81","6.54","7.18"],
