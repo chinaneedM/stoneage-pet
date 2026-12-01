@@ -2457,6 +2457,83 @@ def period_numeric_rows(read=read_local):
             and sea29_second["sources"][4]["summary_lines"] == [63,66]
             and sea29_second["rows"][0]["reported_birth_bounds"][0][1] < sea29_second["rows"][0]["candidate_comparisons"][0]["bounds"][0][0]
             and not sea29_second["rows"][5]["samples"], "sea29 second script variant and missing or conflicting range")
+    sea29_final_pin = ("TW-catalogue-29-lost-sea-final.json", "f3000329f928ffb33e839dcb21290a885c80af84")
+    final = load(PREFIX + sea29_final_pin[0], sea29_final_pin[1], read)
+    no_promotion(final)
+    require(final["pins"] == sea29_first["pins"] and [p["blob"] for p in final["prior"]] == [sea29_pin[1],sea29b_pin[1]], "sea29 final dependencies")
+    require([r["web_id"] for r in final["rows"]] == [330,331,332,335,336,339,340,341,351,352], "sea29 final pages")
+    all_sea = sea29_first["rows"] + sea29_second["rows"] + final["rows"]
+    require(final["family_index"]["labels"] == [r["name"] for r in all_sea] and len({r["web_id"] for r in all_sea}) == 19
+            and final["family_index"]["page_coverage_complete"] and final["family_index"]["remaining_pages"] == 0, "sea29 full index")
+    sources = {x["id"]:x for x in final["sources"]}
+    totals = Counter()
+    for i, r in enumerate(final["rows"]):
+        src = sources[r["source_id"]]
+        require(src["url"] == r["url"] and sum(r["reported_element_points"]) == 10 and r["reported_initial_skills"] == ["攻擊","防禦"], "sea29 final source")
+        require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "sea29 final candidate count")
+        c = r["candidate_comparisons"][0]
+        require(c["template_id"] == [1091,1089,1090,1072,1071,1105,1106,1097,1095,1096][i]
+                and c["master_pointer"] == ["pet_flag_1_field_projections",[430,428,429,413,412,440,441,434,432,433][i]]
+                and c["conditional_pointer"] == ["rows",c["master_pointer"][1]]
+                and c["master_name"] == r["name"] and c["master_blob"] == MASTER
+                and c["conditional_blob"] == final["pins"]["conditional"] and c["counts_are_probabilities"] is False
+                and c["master_skill_ids"] == [1,2] and c["element_agreement"] is True
+                and c["master_elements"] == [10*v for v in r["reported_element_points"]], "sea29 final candidate pins")
+        require(c["master_capacity"] == [6,4,4,5,5,6,6,6,5,5][i]
+                and c["capacity_agreement"] is (None if r["reported_capacity"] is None else r["reported_capacity"] == c["master_capacity"])
+                and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                and c["master_native_graphic_names"] == {p:r["name"] for p in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "sea29 final capacity/graphic boundary")
+        tally = Counter()
+        for offsets in product(range(-2,3),repeat=4):
+            for a in range(11):
+                for b in range(11-a):
+                    for d in range(11-a-b):
+                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "sea29 final conditional replay")
+        cn_name = {"瑪那斯":"玛那斯","羅多克雷":"罗多克雷","羅特克拉":"罗特克拉"}.get(r["name"],r["name"])
+        for key,n,pin,name in (("cn_compiled_positions",2,"cn_album",cn_name),("tw_compiled_positions",4,"tw_album",r["name"])):
+            require(len(r[key]) == n and all(v["blob"] == final["pins"][pin] and v["name"] == name
+                    and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[key]), "sea29 final carrier")
+        seen_samples = {}
+        counts = Counter({k:0 for k in r["summary"]})
+        start = 85 if r["web_id"] == 351 else 84
+        for j,w in enumerate(r["samples"]):
+            require(w["line"] == start+j, "sea29 final source line")
+            key = numeric_key55(w)
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "sea29 final duplicate")
+            seen_samples.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible and r["reported_birth_bounds"] is not None else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero and r["reported_growth_bounds"] is not None else None
+            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            match = tally[tuple(w["panel"])] if eligible else None
+            require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "sea29 final sample replay")
+            counts["reported_rows"] += 1
+            counts["zero_rebirth_level1_rows"] += eligible
+            counts["non_level1_rows"] += w["level"] != 1
+            counts["zero_growth_rows"] += zero
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["printed_total_differences"] += delta != 0
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+        counts["distinct_tuples"] = len(seen_samples)
+        require(dict(counts) == r["summary"] and src["sample_lines"] == ([start,start+len(r["samples"])-1] if r["samples"] else None), "sea29 final page counts")
+        totals.update(counts)
+        add(sea29_final_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+    require(all(final["summary"][k] == v for k,v in totals.items())
+            and (totals["reported_rows"],totals["distinct_tuples"],totals["joint_matches"],totals["joint_exclusions"]) == (117,111,57,10)
+            and final["summary"]["official_closures"] == 0, "sea29 final totals")
+    require(final["full_family_summary"] == {"pages":19,"sample_positions":sum(len(r["samples"]) for r in all_sea),
+            "distinct_within_label_tuples":sum(r["summary"]["distinct_tuples"] for r in all_sea),
+            "candidate_pages":sum(bool(r["candidate_comparisons"]) for r in all_sea),
+            "cn_carrier_pages":sum(bool(r["cn_compiled_positions"]) for r in all_sea),
+            "tw_carrier_pages":sum(bool(r["tw_compiled_positions"]) for r in all_sea),"official_closures":0}, "sea29 full coverage")
     return out
 
 
@@ -2468,7 +2545,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":166}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":176}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -2658,6 +2735,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="克雷多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="培羅多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "crowned dragon exact name query")
     require(len(select_period_numeric(rows,name="多芬",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="夏樂地",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cetacean exact name query")
     require(len(select_period_numeric(rows,name="葛雷基歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="葛雷洛比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "horse-year exact name query")
+    require(len(select_period_numeric(rows,name="羅多克雷",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="羅特克拉",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "sea29 final exact-name queries")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
