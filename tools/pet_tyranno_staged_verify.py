@@ -851,6 +851,46 @@ def verify_category_2():
     print("PET_BUI_REPLAY_PASS positions=434 eligible=125 matches=96 exclusions=29 official_closures=0")
 
 
+def verify_category_1():
+    data = load(PREFIX + "TW-catalogue-01-uribo.json", "912ac438bd7a8501f83043a4b2d606b34b6a976e", read_local)
+    ids = [[1], [2, 1061], [3, 6, 586], [4], [5], [725], [727], [726], [170]]
+    verify_compact_family(data, [*range(1, 9), 399], ids, "Uribo")
+    require(verify_html_family_readback(data, [(2, 4)] * 9, "Uribo") == 515, "Uribo readback positions")
+    rows = data["rows"]
+    legacy = rows[0]["legacy_catalogue_context"]
+    accepted = load(legacy["path"], legacy["git_blob"], read_local)
+    for row in rows[:8]:
+        ref = row["legacy_catalogue_context"]
+        prior = accepted["rows"][ref["pointer"][1]]
+        require(ref["path"] == legacy["path"] and ref["git_blob"] == legacy["git_blob"]
+                and ref["pointer"][0] == "rows" and prior["number"] == row["web_id"]
+                and prior["family"] == "uribo" and prior["source_observation"]["name"] == ref["source_name"],
+                "Uribo previous catalogue context")
+    require("legacy_catalogue_context" not in rows[8], "Uribo King has no legacy row link")
+    stan = rows[2]
+    require(stan["eligible_candidate_match_patterns"] == {"3+586": 156, "6": 4, "NONE": 12}
+            and not stan["candidate_comparisons"][1]["element_agreement"]
+            and not stan["candidate_comparisons"][1]["capacity_agreement"]
+            and stan["reported_level1_acquisition_context"] == ["瑪麗娜斯漁村外", "轉生寵物(地5風5)"],
+            "Uribo Stan catalogue and rebirth candidate differences")
+    require(rows[1]["eligible_candidate_match_patterns"] == {"2+1061": 90, "NONE": 43}
+            and rows[1]["candidate_comparisons"][0]["master_skill_slots"]
+                != rows[1]["candidate_comparisons"][1]["master_skill_slots"]
+            and not rows[3]["candidate_comparisons"][0]["element_agreement"]
+            and not rows[3]["candidate_comparisons"][0]["capacity_agreement"],
+            "Uribo same-name and source field conflicts")
+    require(any(g["ordinals"] == [19, 100] and g["values"][:6] == [1, 0, 1, 1, 1, 1]
+                for g in rows[0]["sample_groups"])
+            and any(g["ordinals"] == [149, 168] and g["values"][:6] == [1, 0, 1, 1, 1, 1]
+                for g in rows[1]["sample_groups"])
+            and rows[6]["reported_capacity"] is None and rows[6]["reported_growth_bounds"] == [[0, 0]] * 4,
+            "Uribo repeated level-zero positions and unfilled capacity")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 360 and summary["matches"] == 287 and summary["exclusions"] == 73
+            and summary["printed_total_difference"] == 162, "Uribo replay totals")
+    print("PET_URIBO_REPLAY_PASS positions=515 eligible=360 matches=287 exclusions=73 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -872,3 +912,4 @@ if __name__ == "__main__":
     verify_category_4()
     verify_category_3()
     verify_category_2()
+    verify_category_1()
