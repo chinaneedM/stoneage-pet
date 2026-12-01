@@ -1,0 +1,778 @@
+{
+  "schema": "CN2002_2012_HORSE_YEAR_HISTORY_R1",
+  "date": "2026-12-02",
+  "scope": "Mainland PC horse year beasts compared to source-scoped saved Taiwan references.",
+  "pet_base": "36fb8d4bf314941bbc159b46f7111c93ec2a6af0",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "original_assets_published": false,
+  "official_deployment_verified": false,
+  "archive_pins": {
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob_sha": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "bytes": 332828
+    },
+    "conditional": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob_sha": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "bytes": 172451
+    }
+  },
+  "prior_context": {
+    "tw_part1": {
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part1.json",
+      "git_blob": "cfc8a9133dc73c91848154a8021856df3d79d1e1"
+    },
+    "tw_part2": {
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part2.json",
+      "git_blob": "751fb93bb40dc19f089c79595b36e59ec3a07603"
+    },
+    "seasonal": {
+      "path": "evidence/source-screen/CN2011-2012-seasonal-pet-routes.json",
+      "git_blob": "6c6b0dea276bd71553cc12c243f1efcbc0628bbc"
+    }
+  },
+  "sources": {
+    "2002": {
+      "url": "https://news.17173.com/z/stoneage/content/2002-8-28/n738_654198.html",
+      "date": "2002-08-28",
+      "qualification": "CONTEMPORANEOUS_PLAYER_BENCHMARK",
+      "title": "现在石器宠物的评论",
+      "web_readback_lines": [
+        13,
+        31
+      ],
+      "response_bytes": 41995,
+      "response_sha256": "09da15bd45a9bcfc71aafb716363b602fd5e4b705a9f4487d0b9caf16e0aa77d",
+      "decoding": "utf-8"
+    },
+    "2003": {
+      "url": "https://news.17173.com/z/stoneage/content/2003-9-24/n973_890114.html",
+      "date": "2003-09-24",
+      "qualification": "CONTEMPORANEOUS_PLAYER_COMPILATION",
+      "title": "各C极品成长",
+      "web_readback_lines": [
+        [
+          16,
+          31
+        ],
+        [
+          206,
+          211
+        ]
+      ],
+      "response_bytes": 53636,
+      "response_sha256": "98e903cd4cfc16e7595f5ab5120ac21a6ac0e89da2fd47569f4bbe905a6f48cf",
+      "decoding": "utf-8"
+    },
+    "sina_index": {
+      "url": "https://games.sina.com.cn/zhqu/sta/cwzl/chongwu03.shtml",
+      "date": null,
+      "qualification": "HISTORICAL_PORTAL_CATALOGUE",
+      "title": "石器宠物",
+      "web_readback_lines": [
+        160,
+        163
+      ],
+      "response_bytes": 73292,
+      "response_sha256": "4bd30515dab24b1734417ddd2d7e39e320948bf20a1b502269240e2bc1ccdf72",
+      "decoding": "gb18030"
+    },
+    "sina_dates": {
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-05-01/3953.shtml",
+      "date": "2003-05-01",
+      "qualification": "CONTEMPORANEOUS_PLAYER_PRODUCT_CHRONOLOGY",
+      "title": "征文我与<石器时代>",
+      "web_readback_lines": [
+        18,
+        27
+      ],
+      "response_bytes": 50384,
+      "response_sha256": "6d7a707425b8eaed2db49192453cca7a7d95098ea13c90bca5d9c41f169e73b1",
+      "decoding": "gb18030"
+    },
+    "2010": {
+      "url": "https://news.17173.com/content/2010-12-21/20101221114242975.shtml",
+      "date": "2010-12-21",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_ASSOCIATED_PROMOTION",
+      "title": "超猛PK梦宠 《石器时代》经典年兽盘点",
+      "web_readback_lines": [
+        16,
+        40
+      ],
+      "response_bytes": 49457,
+      "response_sha256": "9e3d2c4ce3af66e20833f6ce4a5f8dabbc5cc08cfaad89feb86f39b1962e0be0",
+      "decoding": "utf-8"
+    },
+    "feb06": {
+      "url": "https://games.sina.com.cn/o/n/2012-02-06/1002579226.shtml",
+      "date": "2012-02-06",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_ASSOCIATED_PROMOTION",
+      "title": "激情不断 石器时代四大活动精彩呈现",
+      "web_readback_lines": [
+        270,
+        273
+      ],
+      "response_bytes": 146910,
+      "response_sha256": "f50afed07ecf9e32818ebeac82b9734734c058bd6cb66be6eb681caff8bebdb6",
+      "decoding": "gb18030"
+    },
+    "mar09": {
+      "url": "https://news.cntv.cn/20120309/117671.shtml",
+      "date": "2012-03-09",
+      "qualification": "CNTV_RELAY_CREDITED_TO_PEOPLE_DOT_CN",
+      "title": "那些年网游《石器时代》梦幻般宠物",
+      "web_readback_lines": [
+        162,
+        187
+      ],
+      "response_bytes": 96075,
+      "response_sha256": "a4eca193ca2e58585262390316dbe9cdcd4ff22e2537f2f7d868e5a10cfb8813",
+      "decoding": "gb18030",
+      "encoding_scope": "GBK-declared document; three replacement characters in archived page outside the horse-year excerpts"
+    },
+    "jun05": {
+      "url": "https://news.17173.com/content/2012-06-05/20120605115452497.shtml",
+      "date": "2012-06-05",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_ASSOCIATED_PROMOTION",
+      "title": "珍奇稀宠《石器时代》梦幻年兽一览",
+      "web_readback_lines": [
+        13,
+        32
+      ],
+      "response_bytes": 47793,
+      "response_sha256": "7cc9a71669bf53816a80567181653a88ab8d9553783d7e14da390f9fd529c6bd",
+      "decoding": "utf-8"
+    }
+  },
+  "product_date_context": {
+    "source_id": "sina_dates",
+    "operator_in_player_report": "北京华义",
+    "reported_products": [
+      {
+        "product": "2.5延年益兽包",
+        "date": "2002-02-09"
+      },
+      {
+        "product": "3.0年兽卡",
+        "date": "2002-04-20"
+      },
+      {
+        "product": "年兽卡",
+        "date": "2003-01-20"
+      }
+    ],
+    "specific_pet_entitlements_and_first_release_verified": false
+  },
+  "capture_window_update": {
+    "source_id": "feb06",
+    "reported_end_date": "2012-02-08",
+    "hour_and_server_schedule": null,
+    "prior_event_pointer": [
+      "events",
+      "capture2012"
+    ],
+    "capture_targets": null,
+    "actual_operating_window_verified": false
+  },
+  "profile_rows": [
+    {
+      "name": "葛雷基欧",
+      "qualification": "CONTEMPORANEOUS_PLAYER_BENCHMARK",
+      "source_id": "2002",
+      "catalogue": {
+        "source_id": "sina_index",
+        "source_catalogue_number": 225,
+        "elements_as_printed": "地8风2",
+        "route_as_printed": "延年益兽包&年兽卡",
+        "innate_skill_slot": null
+      },
+      "benchmark": {
+        "author_claimed_context": "3.0",
+        "elements_as_printed": "地8风2",
+        "element_points": [
+          8,
+          0,
+          0,
+          2
+        ],
+        "growth_as_printed": "5.6",
+        "growth_claim_kind": "APPROXIMATE",
+        "attack_growth_as_printed": null,
+        "rebirth_count": null,
+        "level_span": null
+      },
+      "growth_compilation": {
+        "source_id": "2003",
+        "unreborn": [
+          {
+            "web_line": 28,
+            "three_stat_growth_printed": "5.66",
+            "hp_growth_printed": "10.06"
+          },
+          {
+            "web_line": 29,
+            "three_stat_growth_printed": "5.6094",
+            "hp_growth_printed": "10.3333"
+          }
+        ],
+        "reborn_rebirth_count_unspecified": [
+          {
+            "web_line": 210,
+            "three_stat_growth_printed": "6.3741",
+            "hp_growth_printed": "11.41"
+          },
+          {
+            "web_line": 211,
+            "three_stat_growth_printed": "6.303",
+            "hp_growth_printed": "11.613"
+          }
+        ],
+        "sample_pairs_identified": false,
+        "starting_and_ending_panels": null
+      },
+      "accepted_tw_catalogue": {
+        "source_id": "tw_part1",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_reference": {
+        "master_name": "葛雷基歐",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          310
+        ],
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "template_id": 901,
+        "row_sha256": "448b6d664c3084910b474d35c43cad5e5d25cf2dec8dafa7689c25c3df768909",
+        "role": "SAVED_TW75_NAME_REFERENCE"
+      },
+      "archived_elements_agree": true,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "葛雷洛比",
+      "qualification": "CONTEMPORANEOUS_PLAYER_BENCHMARK",
+      "source_id": "2002",
+      "catalogue": {
+        "source_id": "sina_index",
+        "source_catalogue_number": 226,
+        "elements_as_printed": "水8火2",
+        "route_as_printed": "延年益兽包&年兽卡",
+        "innate_skill_slot": null
+      },
+      "benchmark": {
+        "author_claimed_context": "3.0",
+        "elements_as_printed": "水8火2",
+        "element_points": [
+          0,
+          8,
+          2,
+          0
+        ],
+        "growth_as_printed": "5.5",
+        "growth_claim_kind": "APPROXIMATE",
+        "attack_growth_as_printed": null,
+        "rebirth_count": null,
+        "level_span": null
+      },
+      "growth_compilation": {
+        "source_id": "2003",
+        "unreborn": [
+          {
+            "web_line": 30,
+            "three_stat_growth_printed": "5.46",
+            "hp_growth_printed": "10.43"
+          }
+        ],
+        "reborn_rebirth_count_unspecified": [
+          {
+            "web_line": 208,
+            "three_stat_growth_printed": "6.5827",
+            "hp_growth_printed": "13"
+          }
+        ],
+        "sample_pairs_identified": false,
+        "starting_and_ending_panels": null
+      },
+      "accepted_tw_catalogue": {
+        "source_id": "tw_part1",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidate_reference": {
+        "master_name": "葛雷洛比",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          311
+        ],
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "template_id": 902,
+        "row_sha256": "1063648c3709a71ca6ea1d68d119e400ef1d35c099549dd8a0af5331885c3f71",
+        "role": "SAVED_TW75_NAME_REFERENCE"
+      },
+      "archived_elements_agree": true,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "葛雷吉鲁",
+      "qualification": "CONTEMPORANEOUS_PLAYER_BENCHMARK",
+      "source_id": "2002",
+      "catalogue": {
+        "source_id": "sina_index",
+        "source_catalogue_number": 227,
+        "elements_as_printed": "火8风2",
+        "route_as_printed": "延年益兽包&年兽卡",
+        "innate_skill_slot": null
+      },
+      "benchmark": {
+        "author_claimed_context": "3.0",
+        "elements_as_printed": "火8风2",
+        "element_points": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "growth_as_printed": "5.6",
+        "growth_claim_kind": "SELECTED_HIGH",
+        "attack_growth_as_printed": "2.6",
+        "rebirth_count": null,
+        "level_span": null
+      },
+      "growth_compilation": {
+        "source_id": "2003",
+        "unreborn": [
+          {
+            "web_line": 31,
+            "three_stat_growth_printed": "5.68",
+            "hp_growth_printed": "10.312"
+          }
+        ],
+        "reborn_rebirth_count_unspecified": [
+          {
+            "web_line": 206,
+            "three_stat_growth_printed": "6.6",
+            "hp_growth_printed": "12.46"
+          },
+          {
+            "web_line": 207,
+            "three_stat_growth_printed": "6.7109",
+            "hp_growth_printed": "12.0156"
+          }
+        ],
+        "sample_pairs_identified": false,
+        "starting_and_ending_panels": null
+      },
+      "accepted_tw_catalogue": {
+        "source_id": "tw_part2",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_reference": {
+        "master_name": "葛雷吉魯",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          312
+        ],
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "template_id": 903,
+        "row_sha256": "6b7299f1dd6a0be0b8c327f07439003e61c828007b1807eb67a8aa382aeeab2b",
+        "role": "SAVED_TW75_NAME_REFERENCE"
+      },
+      "archived_elements_agree": true,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "葛雷马恩",
+      "qualification": "CONTEMPORANEOUS_PLAYER_BENCHMARK",
+      "source_id": "2002",
+      "catalogue": {
+        "source_id": "sina_index",
+        "source_catalogue_number": 228,
+        "elements_as_printed": "火2风8",
+        "route_as_printed": "延年益兽包&年兽卡",
+        "innate_skill_slot": null
+      },
+      "benchmark": {
+        "author_claimed_context": "3.0",
+        "elements_as_printed": "风8火2",
+        "element_points": [
+          0,
+          0,
+          2,
+          8
+        ],
+        "growth_as_printed": "5.7",
+        "growth_claim_kind": "REPORTED_HIGHEST_IN_FAMILY",
+        "attack_growth_as_printed": null,
+        "rebirth_count": null,
+        "level_span": null
+      },
+      "growth_compilation": {
+        "source_id": "2003",
+        "unreborn": [
+          {
+            "web_line": 27,
+            "three_stat_growth_printed": "5.75",
+            "hp_growth_printed": "10.25"
+          }
+        ],
+        "reborn_rebirth_count_unspecified": [
+          {
+            "web_line": 209,
+            "three_stat_growth_printed": "6.61",
+            "hp_growth_printed": "12.07"
+          }
+        ],
+        "sample_pairs_identified": false,
+        "starting_and_ending_panels": null
+      },
+      "accepted_tw_catalogue": {
+        "source_id": "tw_part2",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidate_reference": {
+        "master_name": "葛雷馬恩",
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          313
+        ],
+        "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+        "template_id": 904,
+        "row_sha256": "5265aa40ff002553082e7d3727b6449ef69f982ea5340dbbcce9ff2079f5ee7d",
+        "role": "SAVED_TW75_NAME_REFERENCE"
+      },
+      "archived_elements_agree": true,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "honor_rows": [
+    {
+      "name": "葛雷基欧",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_id": "mar09",
+      "corroborating_source_id": "jun05",
+      "route": "HONOR_SHOP_EXCHANGE",
+      "exact_version": null,
+      "honor_cost": null,
+      "npc": null,
+      "prior_capture_source_pointer": [
+        "rows",
+        9
+      ],
+      "official_delivery_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "葛雷洛比",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_id": "mar09",
+      "corroborating_source_id": "jun05",
+      "route": "HONOR_SHOP_EXCHANGE",
+      "exact_version": null,
+      "honor_cost": null,
+      "npc": null,
+      "prior_capture_source_pointer": [
+        "rows",
+        10
+      ],
+      "official_delivery_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "葛雷吉鲁",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_id": "mar09",
+      "corroborating_source_id": "jun05",
+      "route": "HONOR_SHOP_EXCHANGE",
+      "exact_version": null,
+      "honor_cost": null,
+      "npc": null,
+      "prior_capture_source_pointer": [
+        "rows",
+        11
+      ],
+      "official_delivery_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "葛雷马恩",
+      "qualification": "CONTEMPORANEOUS_HONOR_SHOP_PROMOTION",
+      "source_id": "mar09",
+      "corroborating_source_id": "jun05",
+      "route": "HONOR_SHOP_EXCHANGE",
+      "exact_version": null,
+      "honor_cost": null,
+      "npc": null,
+      "prior_capture_source_pointer": [
+        "rows",
+        12
+      ],
+      "official_delivery_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "panel_rows": [
+    {
+      "name": "葛雷基欧",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "2010",
+      "image": {
+        "url": "https://images.17173cdn.com/2010/news/2010/12/21/y1221sqsdy02.jpg",
+        "sha256": "ea242bf6c588f015d726a32746286819c3028ef6e99513166be92d29ad7688ad",
+        "bytes": 49089,
+        "dimensions": [
+          269,
+          332
+        ],
+        "file_edit_timestamp": null,
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 78,
+      "max_hp": 78,
+      "attack": 16,
+      "defense": 13,
+      "agility": 8,
+      "saved_model_joint_match_count": 0,
+      "saved_model_marginal_exclusions": [
+        "attack"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷基欧",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "jun05",
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/06/05/y0605fl04.jpg",
+        "sha256": "999d6cf15f9911ba263af2ff68359966c95d19142605fe5bd93d06eab7eb0d5f",
+        "bytes": 293042,
+        "dimensions": [
+          640,
+          480
+        ],
+        "file_edit_timestamp": "2012:03:05 16:51:20",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 78,
+      "max_hp": 78,
+      "attack": 18,
+      "defense": 14,
+      "agility": 8,
+      "saved_model_joint_match_count": 518,
+      "saved_model_marginal_exclusions": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷洛比",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "2010",
+      "image": {
+        "url": "https://images.17173cdn.com/2010/news/2010/12/21/y1221sqsdy03.jpg",
+        "sha256": "de16b28f93d21fe0041eedd73a1c6700db9cbc4f2677974955ba0462827bae20",
+        "bytes": 49800,
+        "dimensions": [
+          269,
+          332
+        ],
+        "file_edit_timestamp": null,
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 72,
+      "max_hp": 72,
+      "attack": 18,
+      "defense": 13,
+      "agility": 8,
+      "saved_model_joint_match_count": 0,
+      "saved_model_marginal_exclusions": [
+        "max_hp"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷洛比",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "jun05",
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/06/05/y0605fl01.jpg",
+        "sha256": "34c59537d079c45ee3d5031c2c9507b656e551834924fcf21828cca2d9e23329",
+        "bytes": 288994,
+        "dimensions": [
+          640,
+          480
+        ],
+        "file_edit_timestamp": "2012:03:05 16:53:16",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 83,
+      "max_hp": 83,
+      "attack": 17,
+      "defense": 14,
+      "agility": 10,
+      "saved_model_joint_match_count": 130,
+      "saved_model_marginal_exclusions": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷吉鲁",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "2010",
+      "image": {
+        "url": "https://images.17173cdn.com/2010/news/2010/12/21/y1221sqsdy04.jpg",
+        "sha256": "ce3601ea2e683004d116e680b2c664aa80b639aa342b83735f2a6171c418b87d",
+        "bytes": 49351,
+        "dimensions": [
+          269,
+          332
+        ],
+        "file_edit_timestamp": null,
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 72,
+      "max_hp": 72,
+      "attack": 17,
+      "defense": 12,
+      "agility": 9,
+      "saved_model_joint_match_count": 0,
+      "saved_model_marginal_exclusions": [
+        "attack"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷吉鲁",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "jun05",
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/06/05/y0605fl02.jpg",
+        "sha256": "6d49a4716ee81061cadbb2255376a529ce2119a444f67480cef3ffc55992f13e",
+        "bytes": 284196,
+        "dimensions": [
+          640,
+          480
+        ],
+        "file_edit_timestamp": "2012:03:05 16:51:54",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 82,
+      "max_hp": 82,
+      "attack": 19,
+      "defense": 13,
+      "agility": 9,
+      "saved_model_joint_match_count": 247,
+      "saved_model_marginal_exclusions": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷马恩",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "2010",
+      "image": {
+        "url": "https://images.17173cdn.com/2010/news/2010/12/21/y1221sqsdy05.jpg",
+        "sha256": "539fc589f8fa353415367a1cba1bdc4cee30ef6c741bea033426616c2e2f5b96",
+        "bytes": 54599,
+        "dimensions": [
+          269,
+          332
+        ],
+        "file_edit_timestamp": null,
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 70,
+      "max_hp": 70,
+      "attack": 16,
+      "defense": 12,
+      "agility": 10,
+      "saved_model_joint_match_count": 0,
+      "saved_model_marginal_exclusions": [
+        "attack"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "葛雷马恩",
+      "qualification": "CONTEMPORANEOUS_OPERATOR_STATUS_SCREENSHOT",
+      "source_id": "jun05",
+      "image": {
+        "url": "https://images.17173cdn.com/2012/news/2012/06/05/y0605fl03.jpg",
+        "sha256": "62be55134e771d8c941ea838d699c938daccba5ed42f2d99ca02c956eaee6d25",
+        "bytes": 298972,
+        "dimensions": [
+          640,
+          480
+        ],
+        "file_edit_timestamp": "2012:03:05 16:52:40",
+        "file_edit_timestamp_is_capture_date": false
+      },
+      "level": 1,
+      "rebirth_count": null,
+      "current_hp": 78,
+      "max_hp": 78,
+      "attack": 18,
+      "defense": 10,
+      "agility": 12,
+      "saved_model_joint_match_count": 0,
+      "saved_model_marginal_exclusions": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    }
+  ],
+  "photo_relays": {
+    "jun05_images": "Four distinct full images have March 5 JPEG edit timestamps. Read as June-publication evidence only.",
+    "mar09_images": "People.com.cn source image URLs returned HTTP 404 through HTTPS; no visual or independent-shot count assigned.",
+    "honor_shop_accounting": "March and June accounts support one reported route per pet; exact earliest availability unknown."
+  },
+  "birth_model_comparison": {
+    "condition": "Saved TW75 unmodified level-one panel model, not a confirmation of season/game version.",
+    "tested_compositions_per_template": 178750,
+    "counts_are_probabilities": false
+  },
+  "summary": {
+    "named_horses": 4,
+    "direct_text_pages": 8,
+    "early_player_growth_observations": 11,
+    "unreborn": 5,
+    "reborn_unspecified_count": 6,
+    "distinct_level1_screenshots": 8,
+    "joint_match_panels": 3,
+    "marginal_exclusions": 4,
+    "joint_only_exclusions": 1,
+    "official_acquisition_closures": 0
+  },
+  "next": "Seek dated honor-shop price/version tables or original production sources. Preserve earlier cards, seasonal adoption, later honor exchange and the five configuration discrepancies as distinct evidence."
+}

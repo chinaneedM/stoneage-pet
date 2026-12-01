@@ -8,7 +8,7 @@ from hashlib import sha256
 from itertools import product
 import json
 from struct import pack, unpack
-from pet_source_screen_query import load, no_promotion, PREFIX
+from pet_source_screen_query import load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY
 from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
@@ -971,6 +971,40 @@ def verify_category_28_full_table():
     print("PET_LOCKS_FULL_REPLAY_PASS positions=2508 reused=10 added=2498 eligible=163 matches=4 exclusions=159")
 
 
+def verify_mainland_horse_panels():
+    filename, blob = PERIOD_CN_HORSE_HISTORY
+    data = load(PREFIX + filename, blob, read_local)
+    no_promotion(data)
+    catalogues = {}
+    for key in ("tw_part1", "tw_part2"):
+        pin = data["prior_context"][key]
+        catalogues[key] = load(pin["path"], pin["git_blob"], read_local)
+    templates = {}
+    for profile in data["profile_rows"]:
+        ref = profile["accepted_tw_catalogue"]
+        field, index = ref["pointer"]
+        candidate, = catalogues[ref["source_id"]][field][index]["candidate_comparisons"]
+        templates[profile["name"]] = (candidate, replay(candidate))
+    fields = ("max_hp", "attack", "defense", "agility")
+    images = set()
+    outcomes = Counter()
+    for row in data["panel_rows"]:
+        candidate, tally = templates[row["name"]]
+        panel = tuple(row[key] for key in fields)
+        outside = [key for key, value, (low, high) in zip(fields, panel, candidate["bounds"])
+                   if not low <= value <= high]
+        require(row["level"] == 1 and row["current_hp"] == panel[0] and row["rebirth_count"] is None
+                and tally[panel] == row["saved_model_joint_match_count"]
+                and outside == row["saved_model_marginal_exclusions"], "mainland horse specimen replay")
+        require(row["image"]["sha256"] not in images, "mainland horse image repeated")
+        images.add(row["image"]["sha256"])
+        outcome = "outside_marginal" if outside else "joint_match" if tally[panel] else "joint_only_exclusion"
+        outcomes[row["source_id"], outcome] += 1
+    require(len(images) == 8 and outcomes == {("2010", "outside_marginal"): 4,
+            ("jun05", "joint_match"): 3, ("jun05", "joint_only_exclusion"): 1}, "mainland horse cohort totals")
+    print("PET_MAINLAND_HORSE_PANEL_REPLAY_PASS panels=8 joint_matches=3 marginal_exclusions=4 joint_only_exclusions=1")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -994,3 +1028,4 @@ if __name__ == "__main__":
     verify_category_2()
     verify_category_1()
     verify_category_28_full_table()
+    verify_mainland_horse_panels()
