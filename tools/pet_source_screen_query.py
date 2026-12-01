@@ -2890,6 +2890,40 @@ def period_numeric_rows(read=read_local):
         r["query_coverage"] = {"complete_displayed_numeric_table": True,
                                "sample_positions": r["numeric_positions"], "official_deployment_verified": False}
         add(human_pin, "rows", i, r, r["source"], "PLAYER_CATALOGUE_FAMILY_CONTEXT", r["name"], candidates)
+    pig_pin = ("TW2019-spring-pig-event-context.json", "a0a4398caa0d23fd4816a22d32c65ebb0189a1d1")
+    event = load(PREFIX + pig_pin[0], pig_pin[1], read)
+    no_promotion(event)
+    inputs = event["inputs"]
+    require(inputs["master_blob"] == MASTER and inputs["direct_http_status"] == 403, "TW2019 indexed source scope")
+    prior = {}
+    for key, pin in inputs["prior"].items():
+        raw = read(pin["path"])
+        require(git_blob(raw) == pin["git_blob"], "TW2019 prior source pin")
+        prior[key] = json.loads(raw)
+    for ref in inputs["prior_event_source_refs"]:
+        section, position = ref["pointer"]
+        require(prior[ref["source_pin"]][section][position]["url"] == inputs["preserved_alias_url"],
+                "TW2019 previously recorded event link")
+    for i, row in enumerate(event["rows"]):
+        source = event["sources"][row["source_id"]]
+        require(source["url"] == inputs["current_thread_url"] and row["qualification"] == source["qualification"],
+                "TW2019 source role")
+        candidate = row["candidate_reference"]
+        target = row.get("target_candidate_reference")
+        refs = [(candidate, row["name"])]
+        if target:
+            refs.append((target, row["printed_target"]))
+        for ref, printed_name in refs:
+            section, position = ref["source_pointer"]
+            old = prior[ref["source_pin"]][section][position]
+            identity = old if ref["source_pin"] == "r103" else old["candidate_comparisons"][0]
+            require(old["name"] == ref["name"] and identity["template_id"] == ref["template_id"]
+                    and identity["row_sha256"] == ref["row_sha256"] and ref["master_blob"] == MASTER,
+                    "TW2019 exact prior candidate identity")
+            require(printed_name == ref["name"] and ref["role"] == "EXACT_NAME_REFERENCE"
+                    or printed_name.replace("伊", "依") == ref["name"]
+                    and ref["role"] == "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE", "TW2019 printed name relation")
+        add(pig_pin, "rows", i, row, source, "REPORTED_EVENT_CONTEXT", row["name"], [candidate])
     return out
 
 
@@ -2901,7 +2935,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3270,6 +3304,20 @@ def verify_period_numeric(rows):
             and by_page[224]["later_comparison"]["printed_point_relation"]["rectangle_has_reversed_x_bounds"]
             and not by_page[224]["later_comparison"]["printed_point_relation"]["native_coordinate_matching_verified"],
             "Locks comparison-only routes and reversed coordinate bounds")
+    pig = {r["name"]: r["record"] for r in select_period_numeric(rows, kind="REPORTED_EVENT_CONTEXT")}
+    require(len(pig) == 14 and set(pig) >= {"布伊酷", "黑烏力", "烏力王", "黑烏力王"}, "TW2019 event subject coverage")
+    require(Counter(row["role"] for row in pig.values()) == {
+        "ANNOUNCED_CHANCE_BAG_REWARD": 2, "PLAYER_REPORTED_ENHANCED_SKILL": 2,
+        "PLAYER_REPORTED_TRANSFORMATION": 8, "PLAYER_REPORTED_ENHANCEMENT_EXCLUSION": 2},
+        "TW2019 distinct event roles")
+    require(pig["布伊酷"]["reported_enhanced_skill"] == pig["黑烏力"]["reported_enhanced_skill"] == "鐵壁改"
+            and pig["黑烏力王"]["player_reported_reward_skill_literal"] == "黑烏利化"
+            and pig["黑烏力王"]["advertised_enhanced_skill"] == "黑烏力化改", "TW2019 skill-state boundary")
+    require(pig["烏力固力"]["printed_target"] == "布伊布伊"
+            and pig["烏力固力"]["target_candidate_reference"]["name"] == "布依布依"
+            and not select_period_numeric(rows, name="布依布魯", kind="REPORTED_EVENT_CONTEXT")
+            and select_period_numeric(rows, name="布伊布魯", template=728, kind="REPORTED_EVENT_CONTEXT"),
+            "TW2019 reported target and spelling preserved")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -3279,7 +3327,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
