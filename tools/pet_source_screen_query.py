@@ -1399,14 +1399,14 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False, crowned=False):
-        require(sum((lions,lizards,scorpions,gp,holy,crowned)) <= 1, "exclusive family modes")
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False, crowned=False, cetaceans=False):
+        require(sum((lions,lizards,scorpions,gp,holy,crowned,cetaceans)) <= 1, "exclusive family modes")
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
             src = sources[r["source_id"]]
             require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
-                    and sum(r["reported_element_points"]) == 10 and len(r["reported_initial_skills"]) == (2 if holy or crowned or (gp and i==1) else 3), "family source")
+                    and sum(r["reported_element_points"]) == 10 and len(r["reported_initial_skills"]) == (2 if holy or crowned or (gp and i==1) or (cetaceans and i==2) else 3), "family source")
             if lions:
                 require(r["reported_capacity"] == (None if i==2 else 7)
                         and r["reported_initial_skills"] == ["攻擊","防禦","獅吼" if i<4 else "狂獅怒吼"]
@@ -1433,53 +1433,72 @@ def period_numeric_rows(read=read_local):
                 require(r["reported_capacity"] == 5 and r["reported_initial_skills"] == ["攻擊","防禦"]
                         and r["reported_habitat"] == {"level":1,"location":["拉多拉的大洞窟八樓","柯爾克的大坑道７Ｆ"][i],"required_item":["JBA證明","SBC證明"][i]}
                         and r["reported_acquisition_context"] == {"kind":"CONDITIONAL_ENCOUNTER_REPORTED","capture_verified":False}, "crowned dragon encounter scope")
+            elif cetaceans:
+                skill = ["元氣","元氣",None,"湧泉","炙烈","凰嵐","自然","調和"][i]
+                packs = ["元氣海豚包(絕版)","元氣海豚包(絕版)","勇者大亂鬥活動取得",
+                         "夏季轉轉樂、歡慶週年轉轉樂(絕版)、迷失之海衝浪包(絕版)",
+                         "夏季轉轉樂、歡慶週年轉轉樂(絕版)、夏日衝浪包(絕版)",
+                         "夏季轉轉樂、歡慶週年轉轉樂(絕版)、夏日衝浪包(絕版)",
+                         "夏季轉轉樂、歡慶週年轉轉樂(絕版)、迷失之海衝浪包(絕版)",
+                         "歡慶週年轉轉樂、夏日衝浪包(絕版)"]
+                require(r["reported_capacity"] == [5,5,None,6,6,6,6,6][i]
+                        and r["reported_initial_skills"] == ["攻擊","防禦"] + ([skill] if skill else [])
+                        and r["reported_habitat"] is None
+                        and r["reported_acquisition_context"] == {"kind":"EVENT_REWARD_REPORTED" if i==2 else "PACK_OR_LOTTERY_REPORTED","literal":packs[i]}, "cetacean source scope")
             else:
                 require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
-            require(r["master_exact_label_matches"] == (0 if gp and i==1 else 1) and len(r["candidate_comparisons"]) == 1, "family candidate count")
-            c = r["candidate_comparisons"][0]
-            require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else r["name"]) and c["master_blob"] == MASTER
-                    and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                    and c["element_agreement"] and c["master_capacity"] == (5 if crowned else (6 if holy or lizards or (gp and i>0) else 7)), "family candidate")
-            if lions:
-                require(c["capacity_agreement"] is (None if i==2 else True)
-                        and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
-                        and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i<4 else "TW85_NATIVE_GRAPHIC_OTHER_NAME"), "lion candidate boundary")
-            elif lizards:
-                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
-                        and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID"
-                        and not c["master_native_graphic_names"], "dragon lizard candidate boundary")
-            elif scorpions:
-                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
-                        and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
-                        and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "scorpion candidate boundary")
-            elif gp:
-                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [[1,2,210],[1,2,541],[1,2,580]][i]
-                        and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID" and not c["master_native_graphic_names"]
-                        and c["role"] == ("EXPLICIT_SCRIPT_VARIANT_CANDIDATE_NOT_DEPLOYMENT" if i==1 else "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT"), "GP candidate boundary")
-            elif holy:
-                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
-                        and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i==0 else "TW85_NATIVE_GRAPHIC_OTHER_NAME")
-                        and c["master_native_graphic_names"] == {prog:(r["name"] if i==0 else "奧斯卡") for prog in ("sa.exe","sb.exe","sd.exe")}, "holy dragon graphic-name boundary")
-            elif crowned:
-                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
-                        and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
-                        and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "crowned dragon native boundary")
-            else:
-                require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
+            cs = r["candidate_comparisons"]
+            expected_count = int(template_ids[i] is not None)
+            require(r["master_exact_label_matches"] == (0 if gp and i==1 else expected_count)
+                    and len(cs) == expected_count and (cetaceans or expected_count == 1), "family candidate count")
             tally = Counter()
-            for offsets in product(range(-2,3),repeat=4):
-                for a in range(11):
-                    for b in range(11-a):
-                        for d in range(11-a-b):
-                            v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
-                            hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
-                            tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
-                                   int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
-            require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
-                    and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
-            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",3 if holy or (lions and i>=4) else 4,"tw_album")):
+            for c in cs:
+                require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else r["name"]) and c["master_blob"] == MASTER
+                        and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
+                        and c["element_agreement"] and c["master_capacity"] == (5 if crowned or cetaceans else (6 if holy or lizards or (gp and i>0) else 7)), "family candidate")
+                if lions:
+                    require(c["capacity_agreement"] is (None if i==2 else True)
+                            and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
+                            and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i<4 else "TW85_NATIVE_GRAPHIC_OTHER_NAME"), "lion candidate boundary")
+                elif lizards:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                            and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID"
+                            and not c["master_native_graphic_names"], "dragon lizard candidate boundary")
+                elif scorpions:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                            and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                            and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "scorpion candidate boundary")
+                elif gp:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [[1,2,210],[1,2,541],[1,2,580]][i]
+                            and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID" and not c["master_native_graphic_names"]
+                            and c["role"] == ("EXPLICIT_SCRIPT_VARIANT_CANDIDATE_NOT_DEPLOYMENT" if i==1 else "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT"), "GP candidate boundary")
+                elif holy:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                            and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i==0 else "TW85_NATIVE_GRAPHIC_OTHER_NAME")
+                            and c["master_native_graphic_names"] == {prog:(r["name"] if i==0 else "奧斯卡") for prog in ("sa.exe","sb.exe","sd.exe")}, "holy dragon graphic-name boundary")
+                elif crowned:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                            and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                            and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "crowned dragon native boundary")
+                elif cetaceans:
+                    require(c["capacity_agreement"] is (None if i==2 else True) and c["master_skill_ids"] == [1,2]
+                            and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                            and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "cetacean native boundary")
+                else:
+                    require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
+                for offsets in product(range(-2,3),repeat=4):
+                    for a in range(11):
+                        for b in range(11-a):
+                            for d in range(11-a-b):
+                                v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                                hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                                tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                                       int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+                require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                        and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
+            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",([4,4,4,2,2,0,0,0][i] if cetaceans else (3 if holy or (lions and i>=4) else 4)),"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
-            start = (72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))
+            start = 74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70)))
             seen47 = {}
             counts = Counter({k:0 for k in r["summary"]})
             for j,w in enumerate(r["samples"]):
@@ -1492,7 +1511,7 @@ def period_numeric_rows(read=read_local):
                 birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
                 growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
                 delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
-                match = tally[tuple(w["panel"])] if eligible else None
+                match = tally[tuple(w["panel"])] if eligible and cs else None
                 require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "cat47 numeric replay")
                 counts["reported_rows"] += 1
                 counts["zero_rebirth_level1_rows"] += eligible
@@ -1506,7 +1525,7 @@ def period_numeric_rows(read=read_local):
             counts["distinct_tuples"] = len(seen47)
             require(dict(counts) == r["summary"] and src["sample_lines"] == [start,start+len(r["samples"])-1], "cat47 totals")
             totals47.update(counts)
-            add(batch_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+            add(batch_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in cs])
         return totals47
     totals47 = verify_elemental_beast_pair(beast, beast_pin, [986,985])
     prior47 = [(v,load(v["path"],v["blob"],read)) for v in beast["prior_comparison_scope"]]
@@ -1798,6 +1817,45 @@ def period_numeric_rows(read=read_local):
         raw = read(prior_ref["path"])
         require(git_blob(raw) == prior_ref["blob"] and not re.search(r'克雷多|培羅多|培罗多',raw.decode("utf-8"))
                 and prior_ref["matching_labels"] == 0, "crowned dragon prior scope")
+    cetacean_pin = ("TW-catalogue-31-cetaceans.json", "506300a2cdda296554573db825c85c58d3028bde")
+    cetacean = load(PREFIX + cetacean_pin[0], cetacean_pin[1], read)
+    no_promotion(cetacean)
+    require(cetacean["pins"] == beast["pins"] and cetacean["family_index"]["indexed_pages"] == cetacean["family_index"]["covered_pages"] == 8
+            and cetacean["family_index"]["page_coverage_complete"]
+            and [r["web_id"] for r in cetacean["rows"]] == [365,366,371,493,494,556,557,558]
+            and [r["name"] for r in cetacean["rows"]] == ["多芬","溫多芬","貝路卡","夏克","夏基","夏莫","夏波","夏樂地"]
+            and [len(r["samples"]) for r in cetacean["rows"]] == [6,18,11,8,5,10,6,7], "cetacean complete source scope")
+    cetacean_counts = verify_elemental_beast_pair(cetacean,cetacean_pin,[123,124,129,None,None,None,None,None],cetaceans=True)
+    require(all(cetacean["summary"][k] == v for k,v in cetacean_counts.items())
+            and cetacean_counts["reported_rows"] == 71 and cetacean_counts["distinct_tuples"] == 64
+            and cetacean_counts["zero_rebirth_level1_rows"] == 47 and cetacean_counts["joint_matches"] == 21 and cetacean_counts["joint_exclusions"] == 3
+            and cetacean_counts["zero_growth_rows"] == 7 and cetacean["summary"]["candidate_backed_eligible"] == 24
+            and cetacean["summary"]["master_candidates"] == 3 and cetacean["summary"]["missing_master_names"] == 5
+            and cetacean["summary"]["unknown_capacity"] == 1 and cetacean["summary"]["capacity_conflicts"] == 0
+            and cetacean["summary"]["skill_count_conflicts"] == 2
+            and cetacean["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in cetacean["rows"]) == 16
+            and cetacean["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in cetacean["rows"]) == 16
+            and cetacean["summary"]["official_closures"] == 0, "cetacean aggregate")
+    cetacean_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(cetacean["rows"]) for b in cetacean["rows"][i+1:]
+                     for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    require(cetacean_cross == cetacean["cross_label_equal_positions"] and len(cetacean_cross) == cetacean["summary"]["cross_label_equal_positions"] == 0,
+            "cetacean cross-label duplicates")
+    require(all(w["conditional_matches"] is None for r in cetacean["rows"][3:] for w in r["samples"])
+            and cetacean["rows"][2]["reported_capacity"] is None and cetacean["rows"][2]["candidate_comparisons"][0]["master_capacity"] == 5,
+            "cetacean missing is not exclusion and blank is not inferred")
+    require(len(cetacean["prior_scope"]) == 9, "cetacean bounded prior scope")
+    def cetacean_prior_hit(value):
+        if isinstance(value,dict):
+            return any((isinstance(v,str) and re.fullmatch(r'多芬|[溫温]多芬|[貝贝]路卡|夏克|夏基|夏莫|夏波|夏[樂乐]地',v))
+                       or (k=="template_id" and type(v) is int and v in (123,124,129))
+                       or cetacean_prior_hit(v) for k,v in value.items())
+        if isinstance(value,list):
+            return any(cetacean_prior_hit(v) for v in value)
+        return False
+    for prior_ref in cetacean["prior_scope"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and not cetacean_prior_hit(json.loads(raw))
+                and prior_ref["matching_exact_labels_or_template_ids"] == 0, "cetacean prior scope")
     return out
 
 
@@ -1809,7 +1867,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":84}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":92}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1995,6 +2053,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="吉比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="鲁比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and not select_period_numeric(rows,name="魯比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"), "GP exact label query")
     require(len(select_period_numeric(rows,name="哈利恩斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="布里薩爾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "holy dragon exact name query")
     require(len(select_period_numeric(rows,name="克雷多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="培羅多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "crowned dragon exact name query")
+    require(len(select_period_numeric(rows,name="多芬",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="夏樂地",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cetacean exact name query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
