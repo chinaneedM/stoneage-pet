@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.tw.catalogue.11.rabbits.source-intake.r1",
-  "status": "PARTIAL_SOURCE_INTAKE_NOT_ACCEPTED",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION_PENDING_REPLAY",
   "date": "2026-12-01",
   "pet_base": "b8dab129ce8c114ab5545a5c17655c9690b8428f",
   "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
@@ -662,10 +662,9 @@
         "table_header_line": 73,
         "sample_lines": [
           74,
-          522
+          923
         ],
-        "sample_coverage": "PARTIAL_CONTIGUOUS_PREFIX",
-        "next_sample_line": 523,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
         "expected_last_line_if_standard_footer": 923,
         "prior_rendered_line_count": 928,
         "prior_sample_lines": [
@@ -674,7 +673,19 @@
         ],
         "prior_line_offset": -1,
         "prior_prefix_positions": 13,
-        "readback_status": "13 prior positions matched after -1 offset; positions 74–522 transcribed from current 927-line rendering, full independent replay pending"
+        "readback_status": "927-line main-host rendering confirmed; final 401 positions 523–923 transcribed; boundary correction at 475–476; 74–923 full independent readback still pending.",
+        "boundary_corrections": [
+          {
+            "lines": [
+              475,
+              476
+            ],
+            "field": "hp_growth",
+            "previous": 9.01,
+            "corrected": 9,
+            "reason": "Direct reopened same-host numeric rendering; source lines 472–474 retain 9.01, 475–503 report 9."
+          }
+        ]
       },
       "reported_element_points": [
         2,
@@ -2197,7 +2208,7 @@
         {
           "lines": [
             472,
-            476
+            474
           ],
           "values": [
             0,
@@ -2215,7 +2226,7 @@
         },
         {
           "lines": [
-            477,
+            475,
             503
           ],
           "values": [
@@ -2273,7 +2284,7 @@
         {
           "lines": [
             516,
-            522
+            525
           ],
           "values": [
             0,
@@ -2288,9 +2299,921 @@
             1.58,
             4.3
           ]
+        },
+        {
+          "lines": [
+            526,
+            530
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            4,
+            8.6,
+            1.26,
+            1.52,
+            1.52,
+            4.3
+          ]
+        },
+        {
+          "lines": [
+            531,
+            544
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            3,
+            4,
+            4,
+            8.64,
+            1.25,
+            1.48,
+            1.59,
+            4.31
+          ]
+        },
+        {
+          "lines": [
+            545,
+            551
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            9.06,
+            1.28,
+            1.58,
+            1.46,
+            4.32
+          ]
+        },
+        {
+          "lines": [
+            552,
+            571
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            3,
+            4,
+            4,
+            8.56,
+            1.33,
+            1.41,
+            1.59,
+            4.33
+          ]
+        },
+        {
+          "lines": [
+            572,
+            583
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            3,
+            4,
+            4,
+            8.62,
+            1.48,
+            1.43,
+            1.42,
+            4.33
+          ]
+        },
+        {
+          "lines": [
+            584,
+            590
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            9.07,
+            1.28,
+            1.59,
+            1.46,
+            4.33
+          ]
+        },
+        {
+          "lines": [
+            591,
+            598
+          ],
+          "values": [
+            0,
+            1,
+            23,
+            3,
+            4,
+            5,
+            8.21,
+            1.25,
+            1.52,
+            1.57,
+            4.33
+          ]
+        },
+        {
+          "lines": [
+            599,
+            599
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            4,
+            4,
+            4,
+            8.74,
+            1.48,
+            1.47,
+            1.39,
+            4.34
+          ]
+        },
+        {
+          "lines": [
+            600,
+            602
+          ],
+          "values": [
+            0,
+            3,
+            37,
+            6,
+            6,
+            6,
+            8.41,
+            1.37,
+            1.53,
+            1.46,
+            4.36
+          ]
+        },
+        {
+          "lines": [
+            603,
+            623
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            9.15,
+            1.26,
+            1.54,
+            1.56,
+            4.36
+          ]
+        },
+        {
+          "lines": [
+            624,
+            624
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            8.91,
+            1.38,
+            1.64,
+            1.36,
+            4.37
+          ]
+        },
+        {
+          "lines": [
+            625,
+            644
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            9.14,
+            1.27,
+            1.54,
+            1.57,
+            4.37
+          ]
+        },
+        {
+          "lines": [
+            645,
+            648
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            9.12,
+            1.5,
+            1.55,
+            1.33,
+            4.37
+          ]
+        },
+        {
+          "lines": [
+            649,
+            668
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            8.89,
+            1.4,
+            1.63,
+            1.34,
+            4.38
+          ]
+        },
+        {
+          "lines": [
+            669,
+            689
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            5,
+            4,
+            8.89,
+            1.41,
+            1.64,
+            1.33,
+            4.38
+          ]
+        },
+        {
+          "lines": [
+            690,
+            700
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            8.93,
+            1.37,
+            1.43,
+            1.58,
+            4.38
+          ]
+        },
+        {
+          "lines": [
+            701,
+            714
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            4,
+            4,
+            4,
+            8.28,
+            1.37,
+            1.47,
+            1.58,
+            4.42
+          ]
+        },
+        {
+          "lines": [
+            715,
+            715
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            4,
+            3,
+            4,
+            8.28,
+            1.47,
+            1.43,
+            1.53,
+            4.43
+          ]
+        },
+        {
+          "lines": [
+            716,
+            720
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            4,
+            8.76,
+            1.28,
+            1.59,
+            1.57,
+            4.44
+          ]
+        },
+        {
+          "lines": [
+            721,
+            723
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            3,
+            4,
+            4,
+            8.75,
+            1.28,
+            1.59,
+            1.57,
+            4.44
+          ]
+        },
+        {
+          "lines": [
+            724,
+            731
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            4,
+            4,
+            4,
+            8.62,
+            1.38,
+            1.63,
+            1.46,
+            4.46
+          ]
+        },
+        {
+          "lines": [
+            732,
+            741
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            4,
+            4,
+            4,
+            9.18,
+            1.39,
+            1.67,
+            1.4,
+            4.46
+          ]
+        },
+        {
+          "lines": [
+            742,
+            742
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            4,
+            4,
+            4,
+            8.55,
+            1.37,
+            1.58,
+            1.53,
+            4.48
+          ]
+        },
+        {
+          "lines": [
+            743,
+            775
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            4,
+            8.37,
+            1.32,
+            1.59,
+            1.57,
+            4.48
+          ]
+        },
+        {
+          "lines": [
+            776,
+            778
+          ],
+          "values": [
+            0,
+            3,
+            40,
+            6,
+            6,
+            6,
+            9.01,
+            1.37,
+            1.54,
+            1.56,
+            4.48
+          ]
+        },
+        {
+          "lines": [
+            779,
+            779
+          ],
+          "values": [
+            0,
+            1,
+            23,
+            3,
+            4,
+            4,
+            8.37,
+            1.27,
+            1.63,
+            1.59,
+            4.49
+          ]
+        },
+        {
+          "lines": [
+            780,
+            780
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            4,
+            8.36,
+            1.27,
+            1.63,
+            1.59,
+            4.49
+          ]
+        },
+        {
+          "lines": [
+            781,
+            793
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            8.95,
+            1.39,
+            1.64,
+            1.47,
+            4.5
+          ]
+        },
+        {
+          "lines": [
+            794,
+            795
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            8.94,
+            1.39,
+            1.63,
+            1.47,
+            4.5
+          ]
+        },
+        {
+          "lines": [
+            796,
+            799
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            4,
+            4,
+            4,
+            8.56,
+            1.43,
+            1.49,
+            1.58,
+            4.5
+          ]
+        },
+        {
+          "lines": [
+            800,
+            808
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            4,
+            4,
+            4,
+            9.2,
+            1.45,
+            1.61,
+            1.46,
+            4.52
+          ]
+        },
+        {
+          "lines": [
+            809,
+            810
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            5,
+            4,
+            3,
+            9.07,
+            1.51,
+            1.6,
+            1.45,
+            4.56
+          ]
+        },
+        {
+          "lines": [
+            811,
+            835
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            5,
+            4,
+            3,
+            9.07,
+            1.5,
+            1.6,
+            1.46,
+            4.56
+          ]
+        },
+        {
+          "lines": [
+            836,
+            836
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            3,
+            4,
+            4,
+            8.86,
+            1.35,
+            1.66,
+            1.56,
+            4.57
+          ]
+        },
+        {
+          "lines": [
+            837,
+            837
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            4,
+            8.88,
+            1.35,
+            1.66,
+            1.56,
+            4.57
+          ]
+        },
+        {
+          "lines": [
+            838,
+            851
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            3,
+            4,
+            3,
+            8.88,
+            1.35,
+            1.66,
+            1.57,
+            4.58
+          ]
+        },
+        {
+          "lines": [
+            852,
+            863
+          ],
+          "values": [
+            0,
+            3,
+            40,
+            6,
+            6,
+            6,
+            9.09,
+            1.51,
+            1.56,
+            1.51,
+            4.58
+          ]
+        },
+        {
+          "lines": [
+            864,
+            869
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            9.36,
+            1.52,
+            1.61,
+            1.47,
+            4.6
+          ]
+        },
+        {
+          "lines": [
+            870,
+            879
+          ],
+          "values": [
+            0,
+            1,
+            25,
+            4,
+            4,
+            4,
+            8.92,
+            1.4,
+            1.65,
+            1.58,
+            4.64
+          ]
+        },
+        {
+          "lines": [
+            880,
+            894
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            4,
+            4,
+            5,
+            9.36,
+            1.46,
+            1.69,
+            1.51,
+            4.65
+          ]
+        },
+        {
+          "lines": [
+            895,
+            895
+          ],
+          "values": [
+            0,
+            1,
+            37,
+            9,
+            4,
+            5,
+            9.01,
+            2.27,
+            1.14,
+            1.25,
+            4.66
+          ]
+        },
+        {
+          "lines": [
+            896,
+            896
+          ],
+          "values": [
+            0,
+            1,
+            28,
+            4,
+            5,
+            4,
+            9.41,
+            1.52,
+            1.66,
+            1.51,
+            4.69
+          ]
+        },
+        {
+          "lines": [
+            897,
+            917
+          ],
+          "values": [
+            0,
+            1,
+            26,
+            4,
+            4,
+            4,
+            8.68,
+            1.45,
+            1.67,
+            1.58,
+            4.7
+          ]
+        },
+        {
+          "lines": [
+            918,
+            918
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            4,
+            4,
+            4,
+            9.29,
+            1.51,
+            1.69,
+            1.58,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            919,
+            919
+          ],
+          "values": [
+            0,
+            1,
+            24,
+            5,
+            5,
+            3,
+            9.72,
+            1.58,
+            1.75,
+            1.6,
+            4.93
+          ]
+        },
+        {
+          "lines": [
+            920,
+            920
+          ],
+          "values": [
+            0,
+            1,
+            27,
+            3,
+            4,
+            4,
+            8.64,
+            1.48,
+            1.73,
+            1.86,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            921,
+            921
+          ],
+          "values": [
+            0,
+            3,
+            36,
+            5,
+            6,
+            6,
+            8.48,
+            1.97,
+            2.04,
+            2.02,
+            6.03
+          ]
+        },
+        {
+          "lines": [
+            922,
+            923
+          ],
+          "values": [
+            0,
+            26,
+            4,
+            4,
+            4,
+            4,
+            14.48,
+            2.28,
+            2.42,
+            2.2,
+            6.9
+          ]
         }
       ],
-      "numeric_positions": 449,
+      "numeric_positions": 850,
       "official_deployment_verified": false
     },
     {
@@ -3137,19 +4060,19 @@
   ],
   "summary": {
     "summary_pages": 8,
-    "complete_numeric_pages": 7,
-    "partial_numeric_pages": 1,
-    "numeric_positions": 560,
-    "numeric_groups": 132,
+    "complete_numeric_pages": 8,
+    "partial_numeric_pages": 0,
+    "numeric_positions": 961,
+    "numeric_groups": 180,
     "official_closures": 0
   },
   "source_readback": {
-    "scope": "All eight source pages opened on welovesa.com. Seven numeric tables complete in one rendering; page 84 only displayed prefix 75–87 in initial tool result. Contributor handles and descriptive prose not retained."
+    "scope": "All eight source tables transcribed. Page 84 final suffix directly read from overlapping main-host rendered windows through footer, 401 new positions; previous 475–476 boundary corrected. Full source readback and candidate replay pending. Only first eleven numeric columns retained; contributor fields excluded."
   },
   "replay": {
     "status": "PENDING_MASTER_CONDITIONAL_CARRIER_AND_INDEPENDENT_SOURCE_READBACK",
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Continue page 84 at line 523, check line 522 anchor; expected 401 remaining positions through line 923 if footer standard. Other seven tables still pending readback."
+  "next": "Independently verify all page 84 runs against reopened rendering (prior boundary correction demonstrates necessity); seven short tables also require readback. Then pinned master/conditional/portrait references, query/verifier and exact-head CI."
 }
