@@ -36718,7 +36718,10 @@
     "official_closures": 0,
     "independent_readback_positions": 238,
     "full_numeric_readback_pages": 5,
-    "pending_independent_readback_positions": 2308
+    "pending_independent_readback_positions": 2308,
+    "traceable_verified_positions": 358,
+    "traceable_verified_full_pages": 1,
+    "traceable_pending_positions": 2188
   },
   "source_readback": {
     "scope": "All fourteen tables stored as complete transcriptions; latest live retrieval confirms page 74 lines 589–656 against stored numeric positions and appends 374 through actual footer. Prior source receipts not independently established by current comparison; full source readback required before acceptance.",
@@ -36773,10 +36776,62 @@
       "full_numeric_pages": 5,
       "pending_positions": 2308,
       "qualification": "This independently verified pass counts only newly retrieved numbered source rows; earlier reported overlap not counted without fresh verification."
+    },
+    "traceable_audit": {
+      "date": "2026-12-01",
+      "base_blob": "cd5b906f2578d81866092ccf678ea55b387b6f03",
+      "receipts": [
+        {
+          "web_id": 74,
+          "url": "https://welovesa.com/pet.php?pet_id=074&pet_type=10",
+          "range": [
+            82,
+            418
+          ],
+          "positions": 337,
+          "matched_before_correction": 337,
+          "corrections": [],
+          "windows": [
+            [
+              82,
+              156
+            ],
+            [
+              93,
+              313
+            ],
+            [
+              205,
+              418
+            ]
+          ],
+          "method": "Live numbered webpage lines independently transcribed and compared to expanded Git positions; no contributor data."
+        },
+        {
+          "web_id": 411,
+          "url": "https://welovesa.com/pet.php?pet_id=411&pet_type=10",
+          "range": [
+            80,
+            100
+          ],
+          "positions": 21,
+          "matched_before_correction": 21,
+          "corrections": [],
+          "windows": [
+            [
+              70,
+              103
+            ]
+          ],
+          "method": "Live numbered webpage lines independently transcribed and compared to expanded Git positions; no contributor data."
+        }
+      ],
+      "verified_positions": 358,
+      "qualification": "Only current independently retrievable source windows count in this audit. Historical readback claims retained separately, not sufficient for acceptance without corroboration."
     }
   },
   "replay": {
-    "status": "PROVISIONAL_STORED_DRAFT_REPLAY_COMPLETE_SOURCE_READBACK_PENDING",
+    "status": "PROVISIONAL_REPLAY_REQUIRES_REFRESH_AFTER_SOURCE_CORRECTION",
     "method": "Pinned master and conditional source row SHA; enumerate 625 offset combinations × 286 allocation compositions (178750 per ordinary candidate), compare exact joint level1 work panel; no assumption of probabilities or official deployment. Five modified labels have no exact master candidates; no base-name substitution. Source independent readback gate remains open.",
     "summary": {
       "positions": 2546,
@@ -37993,7 +38048,7 @@
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Independent source readback remains the primary gate: page 74 line 214 onward, eight ordinary/special pages not yet freshly verified; provisional stored-row conditional replay complete, must rerun after any corrections. Modified identity unresolved; no official closure.",
+  "next": "Traceable source audit page 74 resume 419; other pages except 411 require corroboration. Refresh provisional replay before acceptance; modified identities unresolved.",
   "modified_identity_probe": {
     "date": "2026-12-01",
     "scope": "Five distinct modified catalogue labels; ten image/portrait link targets checked, all main-host fetches HTTP 403. One alternate-host trial inaccessible. Cross-check same-base-label compiled portrait aliases against existing pinned pointers, not image identity.",
