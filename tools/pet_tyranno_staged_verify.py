@@ -1031,6 +1031,19 @@ def verify_sheep_honor_panels():
     print("PET_SHEEP_HONOR_PANEL_REPLAY_PASS catalogue=4 matched=4 promotional_panels=4 comparable=1 matched=1")
 
 
+def verify_evolution_panels():
+    data = load(PREFIX + "CN2003-2004-evolution-panel-conflicts.json", "994220513a8fa9b5e28b676e42bbad8642a3c6a6", read_local)
+    no_promotion(data)
+    rows = data["rows"]
+    require(len(rows) == 12 and sum(r["duplicate_older_panel"] for r in rows) == 1, "new versus repeated panels")
+    require(sum(not r["candidate_references"][0]["element_exact"] for r in rows) == 3, "element conflicts")
+    for row in rows:
+        tally = replay(row["model"])
+        require(tally[tuple(row["panel"])] == row["matching_compositions"] > 0, "evolution panel replay")
+    require([rows[i]["candidate_references"][0]["template_id"] for i in (0,11)] == [995,121], "same-name distinct templates")
+    print("PET_EVOLUTION_PANEL_REPLAY_PASS panels=12 new_source_panels=11 repeated=1 element_conflicts=3 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1056,3 +1069,4 @@ if __name__ == "__main__":
     verify_category_28_full_table()
     verify_mainland_horse_panels()
     verify_sheep_honor_panels()
+    verify_evolution_panels()

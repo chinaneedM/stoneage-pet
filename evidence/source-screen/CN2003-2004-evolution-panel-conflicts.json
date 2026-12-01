@@ -1,0 +1,1054 @@
+{
+  "schema": "CN2003_2004_EVOLUTION_PANEL_CONFLICTS_R1",
+  "date": "2026-12-02",
+  "pet_base": "72689ffc3da166bb0afa55b73d27ec4cfcb1150c",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Historical PC player reported panels; conditional model only. Cross-carrier identity stays open.",
+  "original_assets_published": false,
+  "official_same_deployment_verified": false,
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "r124": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+  },
+  "sources": {
+    "evolution2003": {
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-05-19/6548.shtml?from=wap",
+      "title": "梦宠各类资料",
+      "date": "2003-01-24",
+      "url_path_date": "2003-05-19",
+      "date_discrepancy": true,
+      "author": "huangyueking123",
+      "rendered_lines": [
+        22,
+        24
+      ],
+      "raw_html_sha256": null,
+      "qualification": "DIRECT_RENDERED_CONTEMPORARY_PLAYER_SUBMISSION",
+      "level_context": "The evolution supplement calls these four-stat values; it does not explicitly restate level or rebirth. Conditional level-one comparison is a hypothesis."
+    },
+    "sea2004": {
+      "url": "https://games.sina.com.cn/z/sta/2004-09-03/170715.shtml",
+      "title": "石器国民宠物一览",
+      "date": "2004-09-03",
+      "author": "bolahe2003",
+      "rendered_lines": [
+        27,
+        29
+      ],
+      "raw_html_sha256": null,
+      "qualification": "DIRECT_RENDERED_PLAYER_COMPILATION",
+      "prior_matching_guide": "https://news.17173.com/z/stoneage/content/2003-12-25/n137_53826.html",
+      "independence_verified": false
+    }
+  },
+  "rows": [
+    {
+      "name": "艾柏瑞",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "三头蛇",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        60,
+        13,
+        10,
+        6
+      ],
+      "elements": [
+        0,
+        30,
+        70,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 995,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "conditional_pointer": [
+            "rows",
+            346
+          ],
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "艾柏瑞",
+          "graphic": 101450,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          28,
+          39,
+          23,
+          23
+        ],
+        "initnum": 27,
+        "bounds": [
+          [
+            52,
+            67
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 275,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "德拉斯",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "飞天龙",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        42,
+        7,
+        5,
+        11
+      ],
+      "elements": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1024,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            375
+          ],
+          "conditional_pointer": [
+            "rows",
+            375
+          ],
+          "row_sha256": "db60bacfc274d26d9412972d4ccae5e63f33e11e03f36c0e9e1ee3d12940a7c1",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "德拉斯",
+          "graphic": 101479,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          23,
+          25,
+          16,
+          44
+        ],
+        "initnum": 23,
+        "bounds": [
+          [
+            39,
+            53
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 2616,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "伊亞欧莱",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "甲龙",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        55,
+        11,
+        9,
+        8
+      ],
+      "elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1030,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            381
+          ],
+          "conditional_pointer": [
+            "rows",
+            381
+          ],
+          "row_sha256": "079c85eab20bd853f772a32515fbdcbb30c86470901e4a3f2d7c566c72d53379",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "伊亞歐萊",
+          "graphic": 101485,
+          "name_relation": "SCRIPT_VARIANT",
+          "elements": [
+            70,
+            0,
+            0,
+            30
+          ],
+          "element_exact": false,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          28,
+          30,
+          26,
+          28
+        ],
+        "initnum": 27,
+        "bounds": [
+          [
+            51,
+            67
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 2142,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "邦克普斯",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "胖恐龙",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        61,
+        13,
+        9,
+        7
+      ],
+      "elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1011,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            362
+          ],
+          "conditional_pointer": [
+            "rows",
+            362
+          ],
+          "row_sha256": "a33bedba5b7ef7a9d123ef9f81c6c07379431347b4fdb04ad8fc5554944932fe",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "邦克普斯",
+          "graphic": 101466,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            0,
+            80,
+            20
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          27,
+          39,
+          24,
+          28
+        ],
+        "initnum": 27,
+        "bounds": [
+          [
+            52,
+            68
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 1692,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "卡特法兹蒙特",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "冰山",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        54,
+        7,
+        10,
+        4
+      ],
+      "elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1001,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            352
+          ],
+          "conditional_pointer": [
+            "rows",
+            352
+          ],
+          "row_sha256": "de0df0202ab57571920b895288b7e2d2edf2b96d3b068fcd94fbb4a35769d1a8",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "法茲蒙特",
+          "graphic": 101456,
+          "name_relation": "PREFIX_AND_SCRIPT_VARIANT",
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          32,
+          20,
+          35,
+          16
+        ],
+        "initnum": 24,
+        "bounds": [
+          [
+            46,
+            60
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 4250,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "菲斯玛",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "狗熊",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        56,
+        12,
+        7,
+        6
+      ],
+      "elements": [
+        0,
+        80,
+        20,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 991,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            342
+          ],
+          "conditional_pointer": [
+            "rows",
+            342
+          ],
+          "row_sha256": "feba0bf451e0c3a224627395a0966ffa0a89dd8294613e786c63d1d417519079",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "菲斯瑪",
+          "graphic": 101446,
+          "name_relation": "SCRIPT_VARIANT",
+          "elements": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "element_exact": false,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          30,
+          39,
+          16,
+          23
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            50,
+            65
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 2816,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "加蕾",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "刺猬",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        54,
+        10,
+        6,
+        6
+      ],
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1027,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            378
+          ],
+          "conditional_pointer": [
+            "rows",
+            378
+          ],
+          "row_sha256": "6d743500a222236d3cfe92d1acf152cefe450e98315fd8ab0081ead606585061",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "加雷",
+          "graphic": 101482,
+          "name_relation": "SPELLING_VARIANT",
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          34,
+          31,
+          16,
+          23
+        ],
+        "initnum": 24,
+        "bounds": [
+          [
+            48,
+            62
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 3097,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "弗利修",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "飞碟兽",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        33,
+        5,
+        8,
+        2
+      ],
+      "elements": [
+        0,
+        40,
+        60,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1019,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            370
+          ],
+          "conditional_pointer": [
+            "rows",
+            370
+          ],
+          "row_sha256": "e625503b697bd8cd0952a4c7068348fe64b8072c8282156818c68fb89bc90b33",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "弗利修",
+          "graphic": 101474,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            40,
+            60,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          24,
+          26,
+          35,
+          13
+        ],
+        "initnum": 17,
+        "bounds": [
+          [
+            28,
+            38
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 799,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "迪亞古斯",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "怪蛙王",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        55,
+        10,
+        10,
+        3
+      ],
+      "elements": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1013,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            364
+          ],
+          "conditional_pointer": [
+            "rows",
+            364
+          ],
+          "row_sha256": "3c3201f21840f42ee0d26968f5e830173393aa70737fc4d2df2e7bab9c77ce06",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "迪亞古斯",
+          "graphic": 101468,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            50,
+            50,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          33,
+          30,
+          34,
+          13
+        ],
+        "initnum": 25,
+        "bounds": [
+          [
+            51,
+            65
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 2394,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "洛可洛斯",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "外星水龙",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        57,
+        10,
+        9,
+        5
+      ],
+      "elements": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "element_sum": 100,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1000,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            351
+          ],
+          "conditional_pointer": [
+            "rows",
+            351
+          ],
+          "row_sha256": "91822ab116bc634ddb66b81b48b1285b6d2a49417b1dc61d5a1f4eeaa49dd118",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "洛可洛斯",
+          "graphic": 101455,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            50,
+            50,
+            0,
+            0
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          33,
+          29,
+          25,
+          20
+        ],
+        "initnum": 25,
+        "bounds": [
+          [
+            50,
+            65
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 1304,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "卡力洛亞",
+      "source_id": "evolution2003",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "亞兽",
+      "level": null,
+      "rebirth": null,
+      "panel": [
+        55,
+        9,
+        8,
+        8
+      ],
+      "elements": [
+        0,
+        0,
+        20,
+        70
+      ],
+      "element_sum": 90,
+      "reported_location": null,
+      "duplicate_older_panel": false,
+      "candidate_references": [
+        {
+          "template_id": 1008,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            359
+          ],
+          "conditional_pointer": [
+            "rows",
+            359
+          ],
+          "row_sha256": "77e60b74337c4e67675265aede710f51575f078d9de321c1e70b2be967fe8869",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "卡力洛亞",
+          "graphic": 101463,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "element_exact": false,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          29,
+          28,
+          21,
+          31
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            49,
+            65
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 3731,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    },
+    {
+      "name": "艾柏瑞",
+      "source_id": "sea2004",
+      "qualification": "CONTEMPORARY_PLAYER_REPORTED_PANEL",
+      "printed_role": "伞蜥蝪",
+      "level": 1,
+      "rebirth": null,
+      "panel": [
+        69,
+        13,
+        10,
+        12
+      ],
+      "elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "element_sum": 100,
+      "reported_location": {
+        "map": "泪之海史东尔换气道",
+        "x": 44,
+        "y": 15
+      },
+      "duplicate_older_panel": true,
+      "candidate_references": [
+        {
+          "template_id": 121,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "conditional_pointer": [
+            "rows",
+            81
+          ],
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "master_name": "艾柏瑞",
+          "graphic": 101723,
+          "name_relation": "EXACT_LABEL",
+          "elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "element_exact": true,
+          "role": "CONDITIONAL_COMPARISON_NOT_IDENTITY"
+        }
+      ],
+      "model": {
+        "base": [
+          27,
+          35,
+          21,
+          36
+        ],
+        "initnum": 30,
+        "bounds": [
+          [
+            58,
+            76
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "compositions": 178750
+      },
+      "matching_compositions": 126,
+      "counts_are_probabilities": false,
+      "official_identity_verified": false,
+      "official_birth_range_verified": false
+    }
+  ],
+  "summary": {
+    "new_source_urls": 2,
+    "new_evolution_reported_panels": 11,
+    "repeated_sea_panel": 1,
+    "compared_templates": 12,
+    "all_numeric_joint_compatible": 12,
+    "element_conflicts": 3,
+    "composition_trials": 2145000,
+    "official_field_closures": 0
+  },
+  "residual_identity": {
+    "name": "艾比斯",
+    "r124_graphic": 101450,
+    "master_template": 995,
+    "master_name": "艾柏瑞",
+    "cross_carrier_identity_verified": false,
+    "notes": "Historical player report supports the master label and water/fire panel conditionally; not proof of identity of the TW85 compiled label 艾比斯. The distinct template 121 has fire/wind and a different graphic. Keep both."
+  },
+  "next": "Continue other R124 residual groups with original PC source or qualified material evidence. Do not reopen these panels without new evidence. Original server master and exact identities remain open."
+}
