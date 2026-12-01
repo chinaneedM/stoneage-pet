@@ -1,0 +1,1583 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.44.special.second.r1",
+  "date": "2026-12-01",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "prior": {
+    "path": "evidence/source-screen/TW-catalogue-44-special-first.json",
+    "blob": "1db3ec395d6c4c896f80afe21d8ebf229c1062f6",
+    "web_ids": [
+      240,
+      247,
+      248
+    ]
+  },
+  "family_index": {
+    "url": "https://welovesa.com/pet.php?pet_type=44",
+    "index_lines": [
+      57,
+      82
+    ],
+    "labels": [
+      "艾迪希洛",
+      "米魯多",
+      "多魯多",
+      "布爾摩",
+      "庫胖達",
+      "胖達利",
+      "里德爾",
+      "倫迪",
+      "哈沃斯",
+      "哈沃恩",
+      "奈坎特",
+      "奈宇羅",
+      "卡芙娜",
+      "卡蘿麗",
+      "卡克亞斯",
+      "卡克戴蒙",
+      "杜洛庫瑪",
+      "希庫瑪",
+      "戈力拉",
+      "戈力多",
+      "赫波亞",
+      "波波亞",
+      "艾諾多",
+      "艾爾朵",
+      "嘎嘎斯",
+      "嘎斯基"
+    ],
+    "indexed_pages": 26,
+    "covered_pages": 6,
+    "remaining_pages": 20,
+    "page_coverage_complete": false
+  },
+  "sources": [
+    {
+      "id": "CAT249",
+      "url": "https://welovesa.com/pet.php?pet_id=249&pet_type=44",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        83,
+        88
+      ],
+      "sample_lines": [
+        92,
+        112
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT373",
+      "url": "https://welovesa.com/pet.php?pet_id=373&pet_type=44",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        83,
+        88
+      ],
+      "sample_lines": [
+        92,
+        92
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT379",
+      "url": "https://welovesa.com/pet.php?pet_id=379&pet_type=44",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        83,
+        88
+      ],
+      "sample_lines": [
+        92,
+        92
+      ],
+      "page_sample_coverage_complete": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "布爾摩",
+      "source_id": "CAT249",
+      "web_id": 249,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "reported_capacity": 5,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "狂暴攻擊"
+      ],
+      "reported_birth_bounds": [
+        [
+          55,
+          57
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.676,
+          10.079
+        ],
+        [
+          2.406,
+          2.691
+        ],
+        [
+          1.799,
+          1.851
+        ],
+        [
+          1.584,
+          1.597
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "勇者大亂鬥活動取得、魔法道館二取得",
+        "capture_verified": false
+      },
+      "master_exact_label_matches": 2,
+      "candidate_comparisons": [
+        {
+          "template_id": 169,
+          "master_name": "布爾摩",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            116
+          ],
+          "row_sha256": "cc527ee40d798ece0f98d8f3f5487d0dbb42b0d53295f02418ca32b85752074f",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            116
+          ],
+          "base": [
+            22,
+            43,
+            28,
+            31
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              50,
+              65
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 675,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 5,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2,
+            541
+          ],
+          "master_graphic": 101441,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "master_native_graphic_names": {},
+          "master_elements": [
+            0,
+            0,
+            80,
+            20
+          ]
+        },
+        {
+          "template_id": 1051,
+          "master_name": "布爾摩",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            392
+          ],
+          "row_sha256": "62c0d4b217b347b5a0a3abf1245f14c10d3d6913faf55e8b55a3fcb23a76ade7",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            392
+          ],
+          "base": [
+            22,
+            43,
+            28,
+            31
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              50,
+              65
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 675,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 5,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101441,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "master_native_graphic_names": {},
+          "master_elements": [
+            0,
+            0,
+            80,
+            20
+          ]
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            305
+          ],
+          "program": "sa_85_free.exe",
+          "name": "布尔摩",
+          "face": 28374,
+          "row_sha256": "8ca08fe419f5579c482e6c6ad9c31c8d02b2e9456141f1a65ab5a6c31b1e5682"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            305
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "布尔摩",
+          "face": 28374,
+          "row_sha256": "8ca08fe419f5579c482e6c6ad9c31c8d02b2e9456141f1a65ab5a6c31b1e5682"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            248
+          ],
+          "name": "布爾摩",
+          "face": 28374,
+          "row_sha256": "4ff384c0745648a52f469beb296334d002fb0310fe89e5f528c1189fd793fc41"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            248
+          ],
+          "name": "布爾摩",
+          "face": 28374,
+          "row_sha256": "4ff384c0745648a52f469beb296334d002fb0310fe89e5f528c1189fd793fc41"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            248
+          ],
+          "name": "布爾摩",
+          "face": 28374,
+          "row_sha256": "4ff384c0745648a52f469beb296334d002fb0310fe89e5f528c1189fd793fc41"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            248
+          ],
+          "name": "布爾摩",
+          "face": 28374,
+          "row_sha256": "4ff384c0745648a52f469beb296334d002fb0310fe89e5f528c1189fd793fc41"
+        }
+      ],
+      "samples": [
+        {
+          "line": 92,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            57,
+            13,
+            10,
+            9
+          ],
+          "reported_growth": [
+            10.08,
+            2.41,
+            1.85,
+            1.58
+          ],
+          "reported_total": 5.84,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            1506,
+            1506
+          ]
+        },
+        {
+          "line": 93,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            77,
+            14,
+            10,
+            8
+          ],
+          "reported_growth": [
+            13.35,
+            2.53,
+            1.98,
+            1.53
+          ],
+          "reported_total": 6.05,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 94,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            77,
+            14,
+            10,
+            8
+          ],
+          "reported_growth": [
+            13.35,
+            2.54,
+            1.99,
+            1.53
+          ],
+          "reported_total": 6.06,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            77,
+            14,
+            10,
+            8
+          ],
+          "reported_growth": [
+            13.37,
+            2.54,
+            1.99,
+            1.54
+          ],
+          "reported_total": 6.06,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            55,
+            14,
+            10,
+            8
+          ],
+          "reported_growth": [
+            9.68,
+            2.69,
+            1.8,
+            1.6
+          ],
+          "reported_total": 6.09,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            3361,
+            3361
+          ]
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            68,
+            15,
+            11,
+            9
+          ],
+          "reported_growth": [
+            12.34,
+            2.62,
+            2.02,
+            1.64
+          ],
+          "reported_total": 6.28,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 98,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            67,
+            14,
+            11,
+            10
+          ],
+          "reported_growth": [
+            11.85,
+            2.66,
+            2.01,
+            1.68
+          ],
+          "reported_total": 6.34,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 99,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            68,
+            15,
+            11,
+            9
+          ],
+          "reported_growth": [
+            12.03,
+            2.66,
+            1.96,
+            1.73
+          ],
+          "reported_total": 6.35,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 100,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            66,
+            15,
+            10,
+            10
+          ],
+          "reported_growth": [
+            12.09,
+            2.76,
+            1.93,
+            1.7
+          ],
+          "reported_total": 6.38,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 101,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            67,
+            15,
+            11,
+            9
+          ],
+          "reported_growth": [
+            11.94,
+            2.74,
+            1.98,
+            1.78
+          ],
+          "reported_total": 6.5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 102,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            71,
+            15,
+            11,
+            10
+          ],
+          "reported_growth": [
+            12.66,
+            2.81,
+            2.05,
+            1.79
+          ],
+          "reported_total": 6.66,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches_by_candidate": [
+            0,
+            0
+          ]
+        },
+        {
+          "line": 103,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            62,
+            14,
+            11,
+            10
+          ],
+          "reported_growth": [
+            11.19,
+            2.59,
+            2,
+            1.86
+          ],
+          "reported_total": 6.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 104,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            83,
+            16,
+            14,
+            10
+          ],
+          "reported_growth": [
+            14.7,
+            2.98,
+            2.39,
+            1.92
+          ],
+          "reported_total": 7.29,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 105,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            83,
+            17,
+            13,
+            10
+          ],
+          "reported_growth": [
+            14.58,
+            3.03,
+            2.39,
+            1.97
+          ],
+          "reported_total": 7.39,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 106,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            74,
+            15,
+            12,
+            11
+          ],
+          "reported_growth": [
+            12.67,
+            2.85,
+            2.19,
+            2.16
+          ],
+          "reported_total": 7.19,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 107,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            79,
+            17,
+            14,
+            12
+          ],
+          "reported_growth": [
+            13.95,
+            3.11,
+            2.47,
+            2.11
+          ],
+          "reported_total": 7.68,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 108,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            80,
+            17,
+            13,
+            13
+          ],
+          "reported_growth": [
+            13.75,
+            3.1,
+            2.47,
+            2.32
+          ],
+          "reported_total": 7.89,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 109,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            83,
+            17,
+            15,
+            13
+          ],
+          "reported_growth": [
+            14.96,
+            3.02,
+            2.77,
+            2.19
+          ],
+          "reported_total": 7.99,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 110,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            93,
+            19,
+            16,
+            12
+          ],
+          "reported_growth": [
+            16.4,
+            3.41,
+            2.73,
+            2.3
+          ],
+          "reported_total": 8.43,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 111,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            97,
+            20,
+            16,
+            12
+          ],
+          "reported_growth": [
+            17.13,
+            3.47,
+            2.91,
+            2.37
+          ],
+          "reported_total": 8.75,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": null
+        },
+        {
+          "line": 112,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            92,
+            19,
+            16,
+            14
+          ],
+          "reported_growth": [
+            16.39,
+            3.49,
+            2.94,
+            2.55
+          ],
+          "reported_total": 8.97,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches_by_candidate": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 21,
+        "distinct_tuples": 21,
+        "zero_rebirth_level1_rows": 11,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 9,
+        "growth_conflict_rows": 9,
+        "printed_total_differences": 10,
+        "joint_matches": 2,
+        "joint_exclusions": 9
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "庫胖達",
+      "source_id": "CAT373",
+      "web_id": 373,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        5,
+        5,
+        0
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          54,
+          55
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          11.563,
+          11.576
+        ],
+        [
+          2.365,
+          2.504
+        ],
+        [
+          1.729,
+          1.975
+        ],
+        [
+          1.141,
+          1.185
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "魔法道場二",
+        "capture_verified": false
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 109,
+          "master_name": "庫胖達",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            69
+          ],
+          "row_sha256": "2e186aedc03231221df4a1e93b6ef25d8707aa8e44175313c061025d3a145959",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            69
+          ],
+          "base": [
+            33,
+            42,
+            26,
+            24
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              50,
+              63
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 390,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101713,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "庫胖達",
+            "sb.exe": "庫胖達",
+            "sc.exe": "庫胖達",
+            "sd.exe": "庫胖達"
+          },
+          "master_elements": [
+            0,
+            50,
+            50,
+            0
+          ]
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            429
+          ],
+          "program": "sa_85_free.exe",
+          "name": "库胖达",
+          "face": 28497,
+          "row_sha256": "ffaa3ecc5cc1ed561a00b597465d30159a0ec1fcbc712cccabdb612a61f0a77f"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            429
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "库胖达",
+          "face": 28497,
+          "row_sha256": "ffaa3ecc5cc1ed561a00b597465d30159a0ec1fcbc712cccabdb612a61f0a77f"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            372
+          ],
+          "name": "庫胖達",
+          "face": 28497,
+          "row_sha256": "020027e7ef723c9c3a70f1e112aab6ee03f1f56d2d2c42ea5ef0119bfc2a9d1e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            372
+          ],
+          "name": "庫胖達",
+          "face": 28497,
+          "row_sha256": "020027e7ef723c9c3a70f1e112aab6ee03f1f56d2d2c42ea5ef0119bfc2a9d1e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            372
+          ],
+          "name": "庫胖達",
+          "face": 28497,
+          "row_sha256": "020027e7ef723c9c3a70f1e112aab6ee03f1f56d2d2c42ea5ef0119bfc2a9d1e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            372
+          ],
+          "name": "庫胖達",
+          "face": 28497,
+          "row_sha256": "020027e7ef723c9c3a70f1e112aab6ee03f1f56d2d2c42ea5ef0119bfc2a9d1e"
+        }
+      ],
+      "samples": [
+        {
+          "line": 92,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            55,
+            11,
+            8,
+            6
+          ],
+          "reported_growth": [
+            11.58,
+            2.37,
+            1.73,
+            1.14
+          ],
+          "reported_total": 5.24,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            3603
+          ]
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 1,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 0,
+        "joint_matches": 1,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "胖達利",
+      "source_id": "CAT379",
+      "web_id": 379,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        0,
+        5,
+        5
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          52,
+          52
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          10.605,
+          10.605
+        ],
+        [
+          2.291,
+          2.291
+        ],
+        [
+          1.826,
+          1.826
+        ],
+        [
+          1.488,
+          1.488
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "魔法道場一",
+        "capture_verified": false
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 108,
+          "master_name": "胖達利",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            68
+          ],
+          "row_sha256": "e7617d882dc1b8e84a198540be6f31712ccec19f7c58ae871d8d54277501da42",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            68
+          ],
+          "base": [
+            27,
+            37,
+            25,
+            29
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              44,
+              58
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 397,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101719,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "胖達利",
+            "sb.exe": "胖達利",
+            "sc.exe": "胖達利",
+            "sd.exe": "胖達利"
+          },
+          "master_elements": [
+            0,
+            0,
+            50,
+            50
+          ]
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            435
+          ],
+          "program": "sa_85_free.exe",
+          "name": "胖达利",
+          "face": 28503,
+          "row_sha256": "f8fea621e5edb7fdbdac24fbd3d4e8f2e227decad5ba1842327474010570dc53"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            435
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "胖达利",
+          "face": 28503,
+          "row_sha256": "f8fea621e5edb7fdbdac24fbd3d4e8f2e227decad5ba1842327474010570dc53"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            378
+          ],
+          "name": "胖達利",
+          "face": 28503,
+          "row_sha256": "d7fd351167dfaa783553773cfb0da1beaaf29203125c97a155b25a9daa952b21"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            378
+          ],
+          "name": "胖達利",
+          "face": 28503,
+          "row_sha256": "d7fd351167dfaa783553773cfb0da1beaaf29203125c97a155b25a9daa952b21"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            378
+          ],
+          "name": "胖達利",
+          "face": 28503,
+          "row_sha256": "d7fd351167dfaa783553773cfb0da1beaaf29203125c97a155b25a9daa952b21"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            378
+          ],
+          "name": "胖達利",
+          "face": 28503,
+          "row_sha256": "d7fd351167dfaa783553773cfb0da1beaaf29203125c97a155b25a9daa952b21"
+        }
+      ],
+      "samples": [
+        {
+          "line": 92,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            52,
+            10,
+            8,
+            7
+          ],
+          "reported_growth": [
+            10.61,
+            2.29,
+            1.83,
+            1.49
+          ],
+          "reported_total": 5.61,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches_by_candidate": [
+            2384
+          ]
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 1,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 0,
+        "joint_matches": 1,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "summary": {
+    "reported_rows": 23,
+    "distinct_tuples": 23,
+    "zero_rebirth_level1_rows": 13,
+    "non_level1_rows": 0,
+    "zero_growth_rows": 0,
+    "birth_conflict_rows": 9,
+    "growth_conflict_rows": 9,
+    "printed_total_differences": 10,
+    "joint_matches": 4,
+    "joint_exclusions": 9,
+    "master_candidates": 4,
+    "blank_capacity_pages": 2,
+    "official_closures": 0
+  },
+  "limits": [
+    "Same-name bull variants 169 and 1051 have identical conditional tallies but distinct skill configuration; do not merge identities.",
+    "Panda skill capacities remain unknown in source; single sample is not population limit.",
+    "Event and dojo acquisition reports are not original capture proof."
+  ],
+  "original_assets_published": false,
+  "next": "Remaining 20 category 44 index labels beginning 里德爾、倫迪、哈沃斯."
+}
