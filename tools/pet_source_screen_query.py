@@ -2534,6 +2534,77 @@ def period_numeric_rows(read=read_local):
             "candidate_pages":sum(bool(r["candidate_comparisons"]) for r in all_sea),
             "cn_carrier_pages":sum(bool(r["cn_compiled_positions"]) for r in all_sea),
             "tw_carrier_pages":sum(bool(r["tw_compiled_positions"]) for r in all_sea),"official_closures":0}, "sea29 full coverage")
+    locks_pin = ("TW-catalogue-28-locks.json","e133e455c09ea1f02d057218a88e64ed08a9dcb5")
+    locks = load(PREFIX + locks_pin[0],locks_pin[1],read)
+    no_promotion(locks)
+    require(locks["pins"] == final["pins"] and locks["legacy_prior"]["blob"] == "5763173f41dd9c7216c548d86fcdc73240b42b84", "locks pins")
+    legacy = load(locks["legacy_prior"]["path"],locks["legacy_prior"]["blob"],read)
+    require([r["web_id"] for r in locks["rows"]] == list(range(217,225)) and locks["family_index"]["labels"] == [r["name"] for r in locks["rows"]], "locks index")
+    require(locks["family_index"]["summary_pages_read"] == 8 and locks["family_index"]["complete_sample_pages"] == 7
+            and locks["family_index"]["partial_sample_pages"] == [217] and not locks["source_retry"]["full_sample_table_recovered"], "locks partial coverage boundary")
+    counts = Counter()
+    for i,r in enumerate(locks["rows"]):
+        src = r["source"]
+        c, = r["candidate_comparisons"]
+        old = legacy["rows"][r["legacy_receipt_pointer"][1]]
+        require(r["legacy_receipt_pointer"] == ["rows",i] and old["catalogue_number"] == r["web_id"]
+                and old["template"]["id"] == c["template_id"] and old["template"]["row_sha256"] == c["row_sha256"]
+                and old["template"]["name_join"] == r["legacy_name_join"], "locks legacy pointer")
+        require(c["template_id"] == [331,332,333,334,821,822,823,824][i] and c["master_name"] == r["name"]
+                and c["master_blob"] == MASTER and c["conditional_blob"] == locks["pins"]["conditional"]
+                and c["master_pointer"] == ["pet_flag_1_field_projections",[183,184,185,186,305,306,307,308][i]]
+                and c["conditional_pointer"] == ["rows",c["master_pointer"][1]]
+                and c["counts_are_probabilities"] is False and c["element_agreement"] and c["capacity_agreement"]
+                and c["master_capacity"] == r["reported_capacity"] and c["master_skill_ids"] == [1,2], "locks candidate")
+        require(c["master_client_join_status"] == (["TW10_GRAPHIC_OTHER_NAME"]+["TW10_SAME_GRAPHIC_NAME"]*3+["NAME_ONLY_IN_TW85_GRID"]*4)[i]
+                and not c["master_native_graphic_names"]
+                and c["tw10_names_at_graphic"] == (["巴洛洛克斯"] if i==0 else [r["name"]] if i<4 else []), "locks native identity boundary")
+        require(src["sample_coverage"] == ("SELECTED_POSITIONS_ONLY" if i==0 else "COMPLETE_DISPLAYED_TABLE")
+                and src["sample_lines"] == [w["line"] for w in r["samples"]]
+                and len(r["samples"]) == [10,4,1,3,2,2,0,5][i], "locks sample coverage")
+        tally = Counter()
+        for offsets in product(range(-2,3),repeat=4):
+            for a in range(11):
+                for b in range(11-a):
+                    for d in range(11-a-b):
+                        v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+        require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
+                and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "locks panel replay")
+        cn_name = {"蘭貝魯斯":"兰贝鲁斯","諾斯多洛斯":"诺斯多洛斯","立杜魯斯":"立杜鲁斯","諾克斯":"诺克斯","巴克亞司":"巴克亚司"}.get(r["name"],r["name"])
+        for key,n,pin,name in (("cn_compiled_positions",2,"cn_album",cn_name),("tw_compiled_positions",4,"tw_album",r["name"])):
+            require(len(r[key]) == n and all(v["blob"] == locks["pins"][pin] and v["name"] == name
+                    and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[key]), "locks carrier")
+        seen_samples = {}
+        for w in r["samples"]:
+            key = numeric_key55(w)
+            require(w["exact_duplicate_of_line"] == seen_samples.get(key), "locks duplicate")
+            seen_samples.setdefault(key,w["line"])
+            eligible = w["rebirth"] == 0 and w["level"] == 1
+            zero = not any(w["reported_growth"])
+            birth = [not lo<=v<=hi for v,(lo,hi) in zip(w["panel"],r["reported_birth_bounds"])] if eligible else None
+            growth = [not cents(lo)<=cents(v)<=cents(hi) for v,(lo,hi) in zip(w["reported_growth"],r["reported_growth_bounds"])] if eligible and not zero else None
+            delta = sum(cents(x) for x in w["reported_growth"][1:])-cents(w["reported_total"])
+            match = tally[tuple(w["panel"])] if eligible else None
+            require((birth,growth,zero,delta,match) == (w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["zero_growth_unqualified"],w["total_delta_hundredths"],w["conditional_matches"]), "locks numeric replay")
+            counts["sample_positions"] += 1
+            counts["eligible_unreborn_level1"] += eligible
+            counts["joint_matches"] += match is not None and match>0
+            counts["joint_exclusions"] += match == 0
+            counts["birth_conflict_rows"] += bool(birth and any(birth))
+            counts["growth_conflict_rows"] += bool(growth and any(growth))
+            counts["printed_total_differences"] += delta != 0
+        counts["distinct_within_label_tuples"] += len(seen_samples)
+        counts["exact_name_candidate_pages"] += 1
+        counts["cn_positions"] += len(r["cn_compiled_positions"])
+        counts["tw_positions"] += len(r["tw_compiled_positions"])
+        add(locks_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
+    require(all(locks["summary"][k] == v for k,v in counts.items()) and locks["summary"]["official_closures"] == 0
+            and (counts["sample_positions"],counts["distinct_within_label_tuples"],counts["joint_matches"],counts["joint_exclusions"]) == (27,26,12,2), "locks totals")
+    require(numeric_key55(next(w for w in locks["rows"][0]["samples"] if w["line"]==117)) == numeric_key55(locks["rows"][2]["samples"][0])
+            and locks["rows"][6]["legacy_name_join"] == "FINAL_CHARACTER_DIFFERENCE_CANDIDATE_ONLY", "locks cross-label conflict")
     return out
 
 
@@ -2545,7 +2616,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":176}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":184}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -2736,6 +2807,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="多芬",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="夏樂地",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cetacean exact name query")
     require(len(select_period_numeric(rows,name="葛雷基歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="葛雷洛比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "horse-year exact name query")
     require(len(select_period_numeric(rows,name="羅多克雷",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="羅特克拉",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "sea29 final exact-name queries")
+    require(any(r["source"]["git_blob"] == "e133e455c09ea1f02d057218a88e64ed08a9dcb5" for r in select_period_numeric(rows,name="諾克斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "locks exact-name query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
