@@ -878,18 +878,30 @@
       "name": "霍爾克",
       "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
       "source": {
-        "url": "https://ab.welovesa.com/pet.php?pet_id=187&pet_type=24",
-        "rendered_line_count": 1025,
+        "url": "https://ww.welovesa.com/pet.php?pet_id=187&pet_type=24",
+        "rendered_line_count": 1024,
         "summary_lines": [
-          65,
-          70
+          64,
+          69
         ],
         "sample_lines": [
-          74,
-          95
+          73,
+          237
         ],
         "sample_coverage": "PARTIAL_CONTIGUOUS_PREFIX",
-        "next_sample_line": 96
+        "next_sample_line": 238,
+        "prior_snapshot_prefix_equivalence": {
+          "old_lines": [
+            74,
+            95
+          ],
+          "new_lines": [
+            73,
+            94
+          ],
+          "positions": 22,
+          "exact_numeric_match": true
+        }
       },
       "reported_element_points": [
         3,
@@ -1002,8 +1014,8 @@
       "sample_groups": [
         {
           "lines": [
-            74,
-            81
+            73,
+            80
           ],
           "values": [
             0,
@@ -1021,8 +1033,8 @@
         },
         {
           "lines": [
-            82,
-            82
+            81,
+            81
           ],
           "values": [
             0,
@@ -1040,8 +1052,8 @@
         },
         {
           "lines": [
-            83,
-            83
+            82,
+            82
           ],
           "values": [
             0,
@@ -1059,8 +1071,8 @@
         },
         {
           "lines": [
-            84,
-            84
+            83,
+            83
           ],
           "values": [
             0,
@@ -1078,8 +1090,8 @@
         },
         {
           "lines": [
-            85,
-            85
+            84,
+            84
           ],
           "values": [
             0,
@@ -1097,8 +1109,8 @@
         },
         {
           "lines": [
-            86,
-            86
+            85,
+            85
           ],
           "values": [
             0,
@@ -1116,8 +1128,8 @@
         },
         {
           "lines": [
-            87,
-            87
+            86,
+            86
           ],
           "values": [
             0,
@@ -1135,8 +1147,8 @@
         },
         {
           "lines": [
-            88,
-            95
+            87,
+            98
           ],
           "values": [
             0,
@@ -1151,10 +1163,651 @@
             2.39,
             4.55
           ]
+        },
+        {
+          "lines": [
+            99,
+            99
+          ],
+          "values": [
+            0,
+            15,
+            134,
+            21,
+            16,
+            29,
+            8.72,
+            1.5,
+            1.06,
+            2,
+            4.55
+          ]
+        },
+        {
+          "lines": [
+            100,
+            100
+          ],
+          "values": [
+            0,
+            12,
+            110,
+            18,
+            16,
+            24,
+            9.05,
+            1.41,
+            1.25,
+            2.01,
+            4.67
+          ]
+        },
+        {
+          "lines": [
+            101,
+            102
+          ],
+          "values": [
+            0,
+            1,
+            10,
+            7,
+            4,
+            4,
+            8.88,
+            1.49,
+            1.05,
+            2.18,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            103,
+            109
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            9,
+            5,
+            13,
+            9.94,
+            1.92,
+            0.37,
+            2.43,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            110,
+            110
+          ],
+          "values": [
+            0,
+            1,
+            30,
+            4,
+            3,
+            6,
+            9.51,
+            1.43,
+            1.26,
+            2.08,
+            4.76
+          ]
+        },
+        {
+          "lines": [
+            111,
+            111
+          ],
+          "values": [
+            0,
+            15,
+            138,
+            19,
+            20,
+            31,
+            9.17,
+            1.39,
+            1.26,
+            2.14,
+            4.78
+          ]
+        },
+        {
+          "lines": [
+            112,
+            112
+          ],
+          "values": [
+            0,
+            14,
+            126,
+            18,
+            17,
+            32,
+            8.96,
+            1.43,
+            1.21,
+            2.15,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            113,
+            113
+          ],
+          "values": [
+            0,
+            15,
+            136,
+            22,
+            17,
+            32,
+            9.02,
+            1.42,
+            1.2,
+            2.2,
+            4.82
+          ]
+        },
+        {
+          "lines": [
+            114,
+            114
+          ],
+          "values": [
+            0,
+            13,
+            118,
+            19,
+            13,
+            29,
+            8.63,
+            1.51,
+            1.11,
+            2.21,
+            4.82
+          ]
+        },
+        {
+          "lines": [
+            115,
+            115
+          ],
+          "values": [
+            0,
+            15,
+            138,
+            19,
+            20,
+            31,
+            9.26,
+            1.4,
+            1.27,
+            2.16,
+            4.83
+          ]
+        },
+        {
+          "lines": [
+            116,
+            116
+          ],
+          "values": [
+            0,
+            15,
+            135,
+            25,
+            15,
+            30,
+            9.09,
+            1.49,
+            1.18,
+            2.18,
+            4.85
+          ]
+        },
+        {
+          "lines": [
+            117,
+            120
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            10,
+            5,
+            11,
+            9.73,
+            1.84,
+            0.98,
+            2.24,
+            5.06
+          ]
+        },
+        {
+          "lines": [
+            121,
+            128
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            9,
+            4,
+            11,
+            9.92,
+            1.81,
+            1,
+            2.25,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            129,
+            129
+          ],
+          "values": [
+            0,
+            10,
+            139,
+            21,
+            12,
+            28,
+            10.32,
+            1.82,
+            1.01,
+            2.24,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            130,
+            141
+          ],
+          "values": [
+            0,
+            1,
+            54,
+            9,
+            4,
+            11,
+            9.92,
+            1.81,
+            1,
+            2.26,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            142,
+            144
+          ],
+          "values": [
+            0,
+            12,
+            138,
+            26,
+            15,
+            32,
+            9.64,
+            1.8,
+            0.98,
+            2.31,
+            5.09
+          ]
+        },
+        {
+          "lines": [
+            145,
+            150
+          ],
+          "values": [
+            0,
+            1,
+            49,
+            9,
+            6,
+            12,
+            9.83,
+            1.81,
+            1.02,
+            2.26,
+            5.09
+          ]
+        },
+        {
+          "lines": [
+            151,
+            163
+          ],
+          "values": [
+            0,
+            1,
+            49,
+            9,
+            6,
+            12,
+            9.56,
+            1.82,
+            1.03,
+            2.26,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            164,
+            174
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            9,
+            5,
+            11,
+            9.78,
+            1.81,
+            1.04,
+            2.25,
+            5.1
+          ]
+        },
+        {
+          "lines": [
+            175,
+            182
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            9,
+            6,
+            12,
+            10.21,
+            1.92,
+            0.95,
+            2.25,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            183,
+            184
+          ],
+          "values": [
+            0,
+            14,
+            150,
+            30,
+            15,
+            38,
+            9.62,
+            1.84,
+            1.04,
+            2.24,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            185,
+            185
+          ],
+          "values": [
+            0,
+            14,
+            150,
+            30,
+            15,
+            38,
+            9.62,
+            1.84,
+            1.03,
+            2.25,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            186,
+            190
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            9,
+            5,
+            12,
+            9.94,
+            1.79,
+            0.99,
+            2.34,
+            5.13
+          ]
+        },
+        {
+          "lines": [
+            191,
+            197
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            6,
+            11,
+            10,
+            1.8,
+            1.08,
+            2.26,
+            5.14
+          ]
+        },
+        {
+          "lines": [
+            198,
+            207
+          ],
+          "values": [
+            0,
+            1,
+            49,
+            9,
+            6,
+            12,
+            10.02,
+            1.8,
+            1.09,
+            2.25,
+            5.14
+          ]
+        },
+        {
+          "lines": [
+            208,
+            210
+          ],
+          "values": [
+            0,
+            1,
+            50,
+            9,
+            5,
+            12,
+            9.8,
+            1.89,
+            0.99,
+            2.26,
+            5.14
+          ]
+        },
+        {
+          "lines": [
+            211,
+            211
+          ],
+          "values": [
+            0,
+            1,
+            53,
+            9,
+            5,
+            12,
+            10.19,
+            1.81,
+            0.99,
+            2.34,
+            5.15
+          ]
+        },
+        {
+          "lines": [
+            212,
+            217
+          ],
+          "values": [
+            0,
+            15,
+            174,
+            33,
+            16,
+            39,
+            10.43,
+            1.86,
+            1,
+            2.3,
+            5.16
+          ]
+        },
+        {
+          "lines": [
+            218,
+            220
+          ],
+          "values": [
+            0,
+            14,
+            160,
+            28,
+            15,
+            40,
+            9.65,
+            1.8,
+            0.97,
+            2.4,
+            5.16
+          ]
+        },
+        {
+          "lines": [
+            221,
+            224
+          ],
+          "values": [
+            0,
+            15,
+            171,
+            31,
+            15,
+            39,
+            9.85,
+            1.85,
+            1,
+            2.31,
+            5.17
+          ]
+        },
+        {
+          "lines": [
+            225,
+            229
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            9,
+            5,
+            12,
+            10.02,
+            1.81,
+            1.09,
+            2.28,
+            5.18
+          ]
+        },
+        {
+          "lines": [
+            230,
+            234
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            5,
+            11,
+            9.86,
+            1.89,
+            1.05,
+            2.25,
+            5.19
+          ]
+        },
+        {
+          "lines": [
+            235,
+            237
+          ],
+          "values": [
+            0,
+            14,
+            159,
+            31,
+            16,
+            36,
+            9.89,
+            1.93,
+            0.99,
+            2.26,
+            5.19
+          ]
         }
       ],
-      "numeric_positions": 22,
-      "official_deployment_verified": false
+      "numeric_positions": 165,
+      "official_deployment_verified": false,
+      "previous_source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=187&pet_type=24",
+        "rendered_line_count": 1025,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          95
+        ],
+        "sample_coverage": "PARTIAL_CONTIGUOUS_PREFIX",
+        "next_sample_line": 96
+      }
     },
     {
       "web_id": 188,
@@ -3701,11 +4354,11 @@
   "summary": {
     "summary_pages": 8,
     "complete_numeric_pages": 7,
-    "numeric_positions": 319,
-    "numeric_groups": 131,
+    "numeric_positions": 462,
+    "numeric_groups": 164,
     "candidate_templates": 10,
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Continue page 187 from line 96 after checking same 1025-line snapshot; verify complete tables and replay all candidate compositions, join CN/TW compiled carrier positions. Keep reported context separate from actual deployment."
+  "next": "Continue page 187 on ww mirror from line 238; verify overlap at 235–237 and exact 1024-line snapshot. Last numeric line 1020 observed, remaining intermediate positions unverified. Replay and carrier cross-check before merge."
 }
