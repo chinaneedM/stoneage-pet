@@ -11,7 +11,8 @@ from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
 RED_SEGMENTS = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2cb88423d59e43070d572656"),
-                ("TW-catalogue-25-red-current-263-415.json", "cb4df808d9bdda680531f01ac6f67f73e9061632")]
+                ("TW-catalogue-25-red-current-263-415.json", "cb4df808d9bdda680531f01ac6f67f73e9061632"),
+                ("TW-catalogue-25-red-current-416-637.json", "63ed8cd7205d3ab5ab8b76fe545d738a08e99a53")]
 
 def cents(v):
     return int((Decimal(str(v))*100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
@@ -93,6 +94,7 @@ def verify():
     require(total["sample_positions"]==data["summary"]["numeric_sample_positions"]==1809 and total["group_count"]==data["summary"]["numeric_groups"]==1321 and data["summary"]["official_closures"]==0, "base totals")
     pos=161
     previous_segment=None
+    red_segment_positions=0
     red=data["rows"][2]
     for name,pin in RED_SEGMENTS:
         part=load(PREFIX+name,pin,read_local)
@@ -126,9 +128,11 @@ def verify():
                 counts["any_match"]+=n*(pattern!="NONE")
                 counts["no_match"]+=n*(pattern=="NONE")
         require(pos==part["segment"]["lines"][1]+1==part["source"]["next_sample_line"] and dict(counts)==part["segment"]["counts"] and dict(patterns)==part["segment"]["patterns"] and len(seen)==part["segment"]["distinct_tuples"] and part["official_closures"]==0, "segment totals")
+        red_segment_positions+=counts["positions"]
         previous_segment={"path":PREFIX+name,"blob":pin,"last_line":pos-1,"anchor_values":part["segment"]["groups"][-1]["values"]}
-    require(pos==416,"remaining red cursor")
-    print("PET_TYRANNO_STAGED_REPLAY_PASS base_positions=1809 new_red_positions=255 next_red_line=416 official_closures=0")
+    require(pos==638 and pos==part["source"]["rendered_line_count"]-3 and part["status"]=="DRAFT_COMPLETE_DISPLAYED_NUMERIC_TABLE", "final red coverage")
+    require(red_segment_positions==477 and prefix["positions"]+red_segment_positions==565 and total["sample_positions"]+red_segment_positions==2286, "full family coverage")
+    print("PET_TYRANNO_STAGED_REPLAY_PASS complete_tables=8 total_positions=2286 red_positions=565 official_closures=0")
 
 if __name__ == "__main__":
     verify()
