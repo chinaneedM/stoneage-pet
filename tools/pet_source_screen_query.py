@@ -278,6 +278,7 @@ PERIOD_CN_CHILDREN = ("CN2012-childrens-day-reward-context.json", "5dfa5bce61910
 
 PERIOD_CN_NATIONAL = ("CN2011-national-day-reward-conflict.json", "28825e1de20f68004e4426219e05da1233884a22")
 PERIOD_CN_SEASONAL = ("CN2011-2012-seasonal-pet-routes.json", "6c6b0dea276bd71553cc12c243f1efcbc0628bbc")
+PERIOD_CN_HORSE_HISTORY = ("CN2002-2012-horse-year-history.json", "5200b54457cd19cdc5e32f89adf2aed164e1bf6a")
 
 
 PERIOD_TW_GOAT = ("TW2015-goat-growth-witness.json", "b8948c7189a33dea5f3ef5e3f65138ba7ed6e954")
@@ -2987,6 +2988,51 @@ def period_numeric_rows(read=read_local):
             out[-1]["promotion_images"] = proofs
     require(used_images == set(images) and len({proof["sha256"] for proof in images.values()}) == len(images),
             "seasonal distinct screenshot coverage")
+    horse_history = load(PREFIX + PERIOD_CN_HORSE_HISTORY[0], PERIOD_CN_HORSE_HISTORY[1], read)
+    no_promotion(horse_history)
+    horse_sources = horse_history["sources"]
+    require(horse_history["archive_pins"]["master"]["git_blob_sha"] == MASTER
+            and all(archive_files[pin["path"]] == (pin["git_blob_sha"], pin["bytes"])
+                    for pin in horse_history["archive_pins"].values()), "horse history saved-model input pins")
+    earlier = horse_history["prior_context"]
+    require(earlier["seasonal"] == {"path": PREFIX + PERIOD_CN_SEASONAL[0], "git_blob": PERIOD_CN_SEASONAL[1]},
+            "horse history source release scope")
+    tw_catalogues = {key: load(earlier[key]["path"], earlier[key]["git_blob"], read)
+                     for key in ("tw_part1", "tw_part2")}
+    candidates_by_name = {}
+    for i, row in enumerate(horse_history["profile_rows"]):
+        context = row["accepted_tw_catalogue"]
+        section, index = context["pointer"]
+        archived = tw_catalogues[context["source_id"]][section][index]
+        candidate = row["candidate_reference"]
+        original, = archived["candidate_comparisons"]
+        keys = ("template_id", "row_sha256", "master_pointer", "master_name", "master_blob")
+        require(all(candidate[k] == original[k] for k in keys) and candidate["master_blob"] == MASTER
+                and row["benchmark"]["element_points"] == archived["reported_element_points"],
+                "horse history exact candidate and element scope")
+        candidates_by_name[row["name"]] = [candidate]
+        add(PERIOD_CN_HORSE_HISTORY, "profile_rows", i, row, horse_sources[row["source_id"]],
+            "REPORTED_BENCHMARK", row["name"])
+        out[-1]["product_date_context"] = horse_history["product_date_context"]
+    capture_update = horse_history["capture_window_update"]
+    section, event_id = capture_update["prior_event_pointer"]
+    capture_event = seasonal[section][event_id]
+    for i, row in enumerate(horse_history["honor_rows"]):
+        section, index = row["prior_capture_source_pointer"]
+        earlier_row = seasonal[section][index]
+        require(earlier_row["name"] == row["name"] and earlier_row["event_id"] == event_id
+                and earlier_row["version_scope"] == "CN25" and row["exact_version"] is None
+                and row["honor_cost"] is None and row["route"] == "HONOR_SHOP_EXCHANGE",
+                "horse honor shop and earlier exact-version acquisition stay distinct")
+        add(PERIOD_CN_HORSE_HISTORY, "honor_rows", i, row, horse_sources[row["source_id"]],
+            "OPERATOR_EVENT_CONTEXT", row["name"], candidates_by_name[row["name"]])
+        out[-1]["earlier_capture_context"] = {"version": earlier_row["version_scope"],
+                                                "role": earlier_row["role"], "update": capture_update}
+    require(capture_event["round_target_names"] == [] and capture_update["capture_targets"] is None,
+            "horse history capture target remains unknown")
+    for i, row in enumerate(horse_history["panel_rows"]):
+        add(PERIOD_CN_HORSE_HISTORY, "panel_rows", i, row, horse_sources[row["source_id"]],
+            "OPERATOR_PROMO_PANEL", row["name"], candidates_by_name[row["name"]])
     return out
 
 
@@ -2998,7 +3044,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":32,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":19,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":21,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":36,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3113,6 +3159,19 @@ def verify_period_numeric(rows):
             and [r["name"] for r in adoption] == capture["version_rewards"]["CN25"]["possible_adoption_book_exchange_names"]
             and capture["version_rewards"]["CN85"] == {"advertised_reward": "宠物装备", "advertised_quantity": 1}
             and not capture["round_target_names"], "seasonal adoption versus capture target and version scope")
+    mainland_horses = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_HORSE_HISTORY[1]]
+    history = select_period_numeric(mainland_horses, kind="REPORTED_BENCHMARK")
+    require([r["record"]["catalogue"]["source_catalogue_number"] for r in history] == [225, 226, 227, 228]
+            and [r["record"]["benchmark"]["growth_as_printed"] for r in history] == ["5.6", "5.5", "5.6", "5.7"],
+            "horse history 2002 catalogue and reported growth")
+    specimens = [r["record"]["growth_compilation"] for r in history]
+    require(sum(len(row["unreborn"]) for row in specimens) == 5
+            and sum(len(row["reborn_rebirth_count_unspecified"]) for row in specimens) == 6
+            and all(not row["sample_pairs_identified"] for row in specimens), "horse history unpaired growth cohorts")
+    honor = select_period_numeric(mainland_horses, kind="OPERATOR_EVENT_CONTEXT")
+    require([r["name"] for r in honor] == [r["name"] for r in history]
+            and all(r["earlier_capture_context"]["update"]["reported_end_date"] == "2012-02-08" for r in honor),
+            "horse history reported capture deadline and four honor shop positions")
     goats = [r for r in rows if r["source"]["git_blob"] == PERIOD_TW_GOAT[1]]
     require([r["record"]["rebirth"] for r in goats] == [0,1,2] and
             [r["record"]["reported_total"] for r in goats] == ["5.81","6.54","7.18"],
