@@ -1,0 +1,1935 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.30.monkeys.r1",
+  "date": "2026-12-01",
+  "pet_base": "240b6e34376f49143eb846a27213c6817e6d1cb8",
+  "governance": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "prior": [
+    {
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part1.json",
+      "blob": "cfc8a9133dc73c91848154a8021856df3d79d1e1",
+      "web_ids": [
+        225,
+        226
+      ]
+    },
+    {
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part2.json",
+      "blob": "751fb93bb40dc19f089c79595b36e59ec3a07603",
+      "web_ids": [
+        227,
+        228
+      ]
+    }
+  ],
+  "family_index": {
+    "url": "https://welovesa.com/pet.php?pet_type=30",
+    "indexed_pages": 29,
+    "covered_pages": 8,
+    "page_coverage_complete": false,
+    "remaining_pages": 21,
+    "monkey_pages": [
+      402,
+      403,
+      404,
+      405
+    ]
+  },
+  "sources": [
+    {
+      "id": "CAT402",
+      "url": "https://welovesa.com/pet.php?pet_id=402&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        102
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT403",
+      "url": "https://welovesa.com/pet.php?pet_id=403&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        100
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT404",
+      "url": "https://welovesa.com/pet.php?pet_id=404&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        104
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT405",
+      "url": "https://welovesa.com/pet.php?pet_id=405&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        103
+      ],
+      "page_sample_coverage_complete": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "奇朋菲德",
+      "source_id": "CAT402",
+      "web_id": 402,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "reported_birth_bounds": [
+        [
+          49,
+          53
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          10.022,
+          10.346
+        ],
+        [
+          2.246,
+          2.353
+        ],
+        [
+          1.723,
+          1.892
+        ],
+        [
+          1.397,
+          1.5
+        ]
+      ],
+      "summary_bounds_qualification": "REPORTED_NOT_OFFICIAL_RANGE",
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 165,
+          "master_name": "奇朋菲德",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            112
+          ],
+          "row_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            112
+          ],
+          "base": [
+            27,
+            41,
+            29,
+            28
+          ],
+          "initnum": 33,
+          "bounds": [
+            [
+              66,
+              85
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              11,
+              16
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 1283,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2,
+            583
+          ],
+          "master_graphic": 101762,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "奇朋菲德",
+            "sb.exe": "奇朋菲德",
+            "sc.exe": "奇朋菲德",
+            "sd.exe": "奇朋菲德"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            458
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "88d54a366ad80b2336a7bfbd48a32d7946cf94335078f05aa6c45c4a9bdad0c2"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            458
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "88d54a366ad80b2336a7bfbd48a32d7946cf94335078f05aa6c45c4a9bdad0c2"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            401
+          ],
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "98a6655bd724b17c12f22af1d199d84223739426836c232a062fa886c3db906a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            401
+          ],
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "98a6655bd724b17c12f22af1d199d84223739426836c232a062fa886c3db906a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            401
+          ],
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "98a6655bd724b17c12f22af1d199d84223739426836c232a062fa886c3db906a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            401
+          ],
+          "name": "奇朋菲德",
+          "face": 28526,
+          "row_sha256": "98a6655bd724b17c12f22af1d199d84223739426836c232a062fa886c3db906a"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            50,
+            10,
+            8,
+            7
+          ],
+          "reported_growth": [
+            10.35,
+            2.25,
+            1.72,
+            1.5
+          ],
+          "reported_total": 5.47,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            49,
+            11,
+            8,
+            6
+          ],
+          "reported_growth": [
+            10.02,
+            2.35,
+            1.86,
+            1.4
+          ],
+          "reported_total": 5.61,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            50,
+            11,
+            9,
+            7
+          ],
+          "reported_growth": [
+            10.33,
+            2.32,
+            1.89,
+            1.49
+          ],
+          "reported_total": 5.7,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 98,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            92,
+            19,
+            15,
+            12
+          ],
+          "reported_growth": [
+            12.44,
+            2.58,
+            2.07,
+            1.73
+          ],
+          "reported_total": 6.39,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 99,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            59,
+            11,
+            10,
+            8
+          ],
+          "reported_growth": [
+            12.32,
+            2.43,
+            2.14,
+            1.73
+          ],
+          "reported_total": 6.3,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 100,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            56,
+            12,
+            10,
+            8
+          ],
+          "reported_growth": [
+            11.66,
+            2.52,
+            2.13,
+            1.68
+          ],
+          "reported_total": 6.32,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 101,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            66,
+            13,
+            11,
+            9
+          ],
+          "reported_growth": [
+            13.58,
+            2.86,
+            2.3,
+            1.97
+          ],
+          "reported_total": 7.12,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 102,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            65,
+            14,
+            11,
+            8
+          ],
+          "reported_growth": [
+            13.46,
+            2.9,
+            2.39,
+            1.91
+          ],
+          "reported_total": 7.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 8,
+        "distinct_tuples": 8,
+        "zero_rebirth_level1_rows": 4,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 1,
+        "growth_conflict_rows": 1,
+        "printed_total_differences": 3,
+        "joint_matches": 0,
+        "joint_exclusions": 4
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "奇朋亞斯",
+      "source_id": "CAT403",
+      "web_id": 403,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "reported_birth_bounds": [
+        [
+          77,
+          77
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          11.367,
+          11.367
+        ],
+        [
+          2.561,
+          2.561
+        ],
+        [
+          1.669,
+          1.669
+        ],
+        [
+          1.403,
+          1.403
+        ]
+      ],
+      "summary_bounds_qualification": "REPORTED_NOT_OFFICIAL_RANGE",
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 166,
+          "master_name": "奇朋亞斯",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            113
+          ],
+          "row_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            113
+          ],
+          "base": [
+            31,
+            45,
+            23,
+            26
+          ],
+          "initnum": 33,
+          "bounds": [
+            [
+              70,
+              89
+            ],
+            [
+              16,
+              21
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 1343,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2,
+            583
+          ],
+          "master_graphic": 101763,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "奇朋亞斯",
+            "sb.exe": "奇朋亞斯",
+            "sc.exe": "奇朋亞斯",
+            "sd.exe": "奇朋亞斯"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            459
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇朋亚斯",
+          "face": 28527,
+          "row_sha256": "f3f82f57904c9b2e062b78bd161a9375b64beb66ac3d203840a1fca33a1a9e5b"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            459
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇朋亚斯",
+          "face": 28527,
+          "row_sha256": "f3f82f57904c9b2e062b78bd161a9375b64beb66ac3d203840a1fca33a1a9e5b"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            402
+          ],
+          "name": "奇朋亞斯",
+          "face": 28527,
+          "row_sha256": "903aa36bcb326ee4881150ed6060673b32ac1246b60dcb572f1330f615e81de3"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            402
+          ],
+          "name": "奇朋亞斯",
+          "face": 28527,
+          "row_sha256": "903aa36bcb326ee4881150ed6060673b32ac1246b60dcb572f1330f615e81de3"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            402
+          ],
+          "name": "奇朋亞斯",
+          "face": 28527,
+          "row_sha256": "903aa36bcb326ee4881150ed6060673b32ac1246b60dcb572f1330f615e81de3"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            402
+          ],
+          "name": "奇朋亞斯",
+          "face": 28527,
+          "row_sha256": "903aa36bcb326ee4881150ed6060673b32ac1246b60dcb572f1330f615e81de3"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            54,
+            11,
+            8,
+            5
+          ],
+          "reported_growth": [
+            10.98,
+            2.5,
+            1.64,
+            1.27
+          ],
+          "reported_total": 5.41,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            91,
+            19,
+            12,
+            12
+          ],
+          "reported_growth": [
+            12.63,
+            2.54,
+            1.6,
+            1.73
+          ],
+          "reported_total": 5.87,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 97,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            60,
+            13,
+            9,
+            7
+          ],
+          "reported_growth": [
+            12.48,
+            2.71,
+            2.08,
+            1.44
+          ],
+          "reported_total": 6.23,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 98,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            60,
+            13,
+            9,
+            7
+          ],
+          "reported_growth": [
+            12.48,
+            2.71,
+            2.08,
+            1.44
+          ],
+          "reported_total": 6.23,
+          "exact_duplicate_of_line": 97,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 99,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            58,
+            13,
+            10,
+            7
+          ],
+          "reported_growth": [
+            12.33,
+            2.7,
+            2.06,
+            1.54
+          ],
+          "reported_total": 6.31,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 100,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            69,
+            14,
+            12,
+            8
+          ],
+          "reported_growth": [
+            14.37,
+            3.02,
+            2.37,
+            1.92
+          ],
+          "reported_total": 7.32,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 6,
+        "distinct_tuples": 5,
+        "zero_rebirth_level1_rows": 2,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 2,
+        "growth_conflict_rows": 2,
+        "printed_total_differences": 2,
+        "joint_matches": 0,
+        "joint_exclusions": 2
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "奇朋德美",
+      "source_id": "CAT404",
+      "web_id": 404,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "reported_birth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "summary_bounds_qualification": "ALL_ZERO_LITERAL_NOT_USABLE_RANGE",
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 167,
+          "master_name": "奇朋德美",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            114
+          ],
+          "row_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            114
+          ],
+          "base": [
+            24,
+            48,
+            22,
+            31
+          ],
+          "initnum": 33,
+          "bounds": [
+            [
+              63,
+              82
+            ],
+            [
+              17,
+              21
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              9,
+              14
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 1270,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2,
+            583
+          ],
+          "master_graphic": 101764,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "奇朋德美",
+            "sb.exe": "奇朋德美",
+            "sc.exe": "奇朋德美",
+            "sd.exe": "奇朋德美"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            460
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "d4665f3c36f92aadc192da6185e7db1f4ac5d3ac0b15beccd144646766ba01fa"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            460
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "d4665f3c36f92aadc192da6185e7db1f4ac5d3ac0b15beccd144646766ba01fa"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            403
+          ],
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "e030f89abddedcce37da2b72d7cebe239042d374ded44087095f61929ad5e787"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            403
+          ],
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "e030f89abddedcce37da2b72d7cebe239042d374ded44087095f61929ad5e787"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            403
+          ],
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "e030f89abddedcce37da2b72d7cebe239042d374ded44087095f61929ad5e787"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            403
+          ],
+          "name": "奇朋德美",
+          "face": 28528,
+          "row_sha256": "e030f89abddedcce37da2b72d7cebe239042d374ded44087095f61929ad5e787"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            50,
+            11,
+            8,
+            7
+          ],
+          "reported_growth": [
+            10.26,
+            2.53,
+            1.59,
+            1.53
+          ],
+          "reported_total": 5.64,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            50,
+            11,
+            8,
+            7
+          ],
+          "reported_growth": [
+            10.26,
+            2.53,
+            1.59,
+            1.53
+          ],
+          "reported_total": 5.64,
+          "exact_duplicate_of_line": 95,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            21,
+            11,
+            12
+          ],
+          "reported_growth": [
+            11.78,
+            2.78,
+            1.6,
+            1.73
+          ],
+          "reported_total": 6.12,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 98,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            55,
+            13,
+            8,
+            8
+          ],
+          "reported_growth": [
+            11.58,
+            2.72,
+            1.88,
+            1.68
+          ],
+          "reported_total": 6.27,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 99,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            55,
+            13,
+            8,
+            8
+          ],
+          "reported_growth": [
+            11.58,
+            2.72,
+            1.88,
+            1.68
+          ],
+          "reported_total": 6.27,
+          "exact_duplicate_of_line": 98,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 100,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            58,
+            13,
+            9,
+            8
+          ],
+          "reported_growth": [
+            11.76,
+            2.83,
+            1.98,
+            1.83
+          ],
+          "reported_total": 6.65,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 101,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            58,
+            13,
+            9,
+            8
+          ],
+          "reported_growth": [
+            11.76,
+            2.83,
+            1.98,
+            1.83
+          ],
+          "reported_total": 6.65,
+          "exact_duplicate_of_line": 100,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 102,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            65,
+            14,
+            11,
+            8
+          ],
+          "reported_growth": [
+            13.46,
+            2.9,
+            2.39,
+            1.91
+          ],
+          "reported_total": 7.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 103,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            64,
+            15,
+            10,
+            9
+          ],
+          "reported_growth": [
+            13.37,
+            3.03,
+            2.18,
+            2.01
+          ],
+          "reported_total": 7.22,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 104,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            72,
+            14,
+            12,
+            10
+          ],
+          "reported_growth": [
+            14.84,
+            3.07,
+            2.4,
+            2.16
+          ],
+          "reported_total": 7.63,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 10,
+        "distinct_tuples": 7,
+        "zero_rebirth_level1_rows": 3,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 7,
+        "joint_matches": 0,
+        "joint_exclusions": 3
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "奇朋洛依",
+      "source_id": "CAT405",
+      "web_id": 405,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "reported_birth_bounds": [
+        [
+          48,
+          51
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.528,
+          10.529
+        ],
+        [
+          2.285,
+          2.434
+        ],
+        [
+          1.602,
+          1.838
+        ],
+        [
+          1.724,
+          1.831
+        ]
+      ],
+      "summary_bounds_qualification": "REPORTED_NOT_OFFICIAL_RANGE",
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 168,
+          "master_name": "奇朋洛依",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            115
+          ],
+          "row_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            115
+          ],
+          "base": [
+            23,
+            41,
+            25,
+            36
+          ],
+          "initnum": 33,
+          "bounds": [
+            [
+              62,
+              81
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              11,
+              15
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 1059,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 6,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2,
+            583
+          ],
+          "master_graphic": 101765,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "奇朋洛依",
+            "sb.exe": "奇朋洛依",
+            "sc.exe": "奇朋洛依",
+            "sd.exe": "奇朋洛依"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            461
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "25851c3eb77b89daaa85957cc10a2d5242fa40606bf4f26eef0c43f073dc4fc4"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            461
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "25851c3eb77b89daaa85957cc10a2d5242fa40606bf4f26eef0c43f073dc4fc4"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            404
+          ],
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "f45364ef03d5c933faf69a1c9264d816defb6ca57204e79f512a70f2fac9b674"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            404
+          ],
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "f45364ef03d5c933faf69a1c9264d816defb6ca57204e79f512a70f2fac9b674"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            404
+          ],
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "f45364ef03d5c933faf69a1c9264d816defb6ca57204e79f512a70f2fac9b674"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            404
+          ],
+          "name": "奇朋洛依",
+          "face": 28529,
+          "row_sha256": "f45364ef03d5c933faf69a1c9264d816defb6ca57204e79f512a70f2fac9b674"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            48,
+            10,
+            7,
+            8
+          ],
+          "reported_growth": [
+            9.53,
+            2.29,
+            1.6,
+            1.72
+          ],
+          "reported_total": 5.61,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            46,
+            11,
+            8,
+            8
+          ],
+          "reported_growth": [
+            9.62,
+            2.4,
+            1.78,
+            1.72
+          ],
+          "reported_total": 5.9,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            46,
+            11,
+            8,
+            8
+          ],
+          "reported_growth": [
+            9.62,
+            2.4,
+            1.72,
+            1.78
+          ],
+          "reported_total": 5.9,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 98,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            51,
+            11,
+            8,
+            8
+          ],
+          "reported_growth": [
+            10.53,
+            2.43,
+            1.84,
+            1.83
+          ],
+          "reported_total": 6.1,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 99,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            84,
+            19,
+            12,
+            15
+          ],
+          "reported_growth": [
+            11.48,
+            2.63,
+            1.73,
+            2.01
+          ],
+          "reported_total": 6.37,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 100,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            52,
+            12,
+            9,
+            8
+          ],
+          "reported_growth": [
+            11.11,
+            2.5,
+            1.99,
+            1.87
+          ],
+          "reported_total": 6.35,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 101,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            61,
+            12,
+            11,
+            10
+          ],
+          "reported_growth": [
+            12.5,
+            2.73,
+            2.28,
+            2.11
+          ],
+          "reported_total": 7.12,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 102,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            65,
+            13,
+            11,
+            10
+          ],
+          "reported_growth": [
+            13.32,
+            2.68,
+            2.42,
+            2.07
+          ],
+          "reported_total": 7.17,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 103,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            70,
+            14,
+            12,
+            10
+          ],
+          "reported_growth": [
+            14.22,
+            3.08,
+            2.51,
+            2.25
+          ],
+          "reported_total": 7.84,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 9,
+        "distinct_tuples": 9,
+        "zero_rebirth_level1_rows": 5,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 3,
+        "growth_conflict_rows": 1,
+        "printed_total_differences": 1,
+        "joint_matches": 0,
+        "joint_exclusions": 5
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "summary": {
+    "reported_rows": 33,
+    "distinct_tuples": 29,
+    "zero_rebirth_level1_rows": 14,
+    "non_level1_rows": 0,
+    "zero_growth_rows": 0,
+    "birth_conflict_rows": 6,
+    "growth_conflict_rows": 4,
+    "printed_total_differences": 13,
+    "joint_matches": 0,
+    "joint_exclusions": 14,
+    "master_candidates": 4,
+    "capacity_conflicts": 0,
+    "skill_count_conflicts": 0,
+    "cn_compiled_positions": 8,
+    "tw_compiled_positions": 16,
+    "cross_label_equal_positions": 1,
+    "cross_prior_equal_positions": 0,
+    "unqualified_all_zero_summary_pages": 1,
+    "official_closures": 0
+  },
+  "cross_label_equal_positions": [
+    [
+      "奇朋菲德",
+      102,
+      "奇朋德美",
+      102
+    ]
+  ],
+  "cross_prior_equal_positions": [],
+  "limits": [
+    "Direct web-text factual numerical transcription, contributor names omitted, no raw HTML or original binary.",
+    "All-zero summary for page 404 retained literally; actual initial and growth ranges remain unknown and comparisons against that summary are null.",
+    "All displayed samples are context, not independent specimens or proof of exact deployment. Conditional model counts are not probabilities.",
+    "Reported quest reward is not a verified acquisition script. Graphic name agreement is not release proof."
+  ],
+  "original_assets_published": false,
+  "next": "Category 30 remaining 21 pages, next chicken-year pages (瓦奇肯/弗奇肯/歐奇肯/波奇肯). Correct previous horse receipt's sheep-year NEXT in this successor; no repeat."
+}
