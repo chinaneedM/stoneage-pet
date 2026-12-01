@@ -2777,6 +2777,8 @@ def period_numeric_rows(read=read_local):
          range(113, 121), [8, 28, 7, 44, 0, 15, 1, 0]),
         (('TW-catalogue-14-buke.json', '205974fbd29a1c0ad92e5b36686ac34955905151'),
          range(105, 113), [6, 6, 6, 309, 1, 1, 3, 0]),
+        (("TW-catalogue-13-gorillas.json", "0f5d200d79c9ddc88284ac9e19d0a2d961455563"),
+         range(97, 105), [205, 10, 154, 73, 31, 27, 2, 46]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -3050,6 +3052,11 @@ def verify_period_numeric(rows):
             if r["source"]["git_blob"] == "205974fbd29a1c0ad92e5b36686ac34955905151"]
     require(len(buke) == 1 and buke[0]["record"]["query_coverage"]["sample_positions"] == 309,
             "cat14 full table")
+    gorilla = [r for r in select_period_numeric(rows, name="梅爾頓", template=767)
+               if r["source"]["git_blob"] == "0f5d200d79c9ddc88284ac9e19d0a2d961455563"]
+    require(len(gorilla) == 1 and gorilla[0]["record"]["query_coverage"]["sample_positions"] == 2
+            and gorilla[0]["record"]["carrier_name_conflict"]["tw_original_label"] == "梅爾頓 ",
+            "cat13 explicit trailing-space carrier distinction")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
