@@ -361,6 +361,22 @@ def verify_category_13():
     print("PET_GORILLA_REPLAY_PASS positions=548 matches=205 exclusions=109 official_closures=0")
 
 
+def verify_category_12():
+    data = load(PREFIX + "TW-catalogue-12-kebit.json", "9b2beb1d52427d7b55dc93ec98fb2f33060d5ef3", read_local)
+    verify_compact_family(data, range(89, 97), [[111], [112, 1062], [113], [114], [761], [762], [763], [764]], "kebi")
+    require(data["summary"]["numeric_positions"] == 433 and data["source_readback"]["full_numeric_positions"] == 433
+            and data["source_readback"]["full_numeric_pages"] == 8, "kebi source scope")
+    require(data["source_readback"]["rows"] == [[r["web_id"], r["source"]["rendered_line_count"], *(r["source"]["sample_lines"] or [None, None]), r["numeric_positions"]] for r in data["rows"]], "kebi readback boundaries")
+    require([data["rows"][i]["source"]["independent_suffix_readback"]["positions"] for i in (2, 3)] == [71, 156], "kebi suffix readback")
+    dual = data["rows"][1]
+    require(dual["eligible_candidate_match_patterns"] == {"112+1062": 11, "NONE": 1}
+            and replay(dual["candidate_comparisons"][0]) == replay(dual["candidate_comparisons"][1]), "kebi dual conditional equivalence")
+    require(data["rows"][5]["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE", "kebi empty table")
+    require(any(g["lines"] == [181, 191] and g["values"][6] == 1.76 for g in data["rows"][3]["sample_groups"]), "kebi literal HP growth outlier")
+    require(data["replay"]["summary"]["matches"] == 149 and data["replay"]["summary"]["exclusions"] == 252, "kebi panel replay totals")
+    print("PET_KEBI_REPLAY_PASS positions=433 matches=149 exclusions=252 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -371,3 +387,4 @@ if __name__ == "__main__":
     verify_categories_16_to_19()
     verify_categories_14_and_15()
     verify_category_13()
+    verify_category_12()
