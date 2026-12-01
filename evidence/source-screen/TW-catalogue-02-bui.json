@@ -1,10 +1,10 @@
 {
-  "schema": "TW_CATALOGUE_CATEGORY_NUMERIC_STAGED_R1",
+  "schema": "TW_CATALOGUE_CATEGORY_HTML_NUMERIC_FULL_R1",
   "date": "2026-12-01",
   "category": 2,
   "family_label": "布伊系",
   "source_index": "https://welovesa.com/pet.php?pet_type=2",
-  "status": "COMPLETE_NUMERIC_INTAKE_PENDING_PAGE_425_INDEPENDENT_READBACK",
+  "status": "ALL_HTML_TABLE_ROWS_VERIFIED_REFERENCE_ONLY",
   "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
   "original_assets_published": false,
   "pins": {
@@ -4055,35 +4055,37 @@
       "web_id": 425,
       "source": {
         "url": "https://welovesa.com/pet.php?pet_id=425&pet_type=2",
-        "position_basis": "RENDERED_LINE_NUMBERS",
-        "sample_lines": [
-          74,
-          80
+        "position_basis": "HTML_TABLE_DATA_ROW_1_BASED",
+        "html_data_rows": 7,
+        "sample_ordinals": [
+          1,
+          7
         ],
-        "sample_coverage": "COMPLETE_RENDERED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
-        "rendered_readback": {
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
+        "independent_html_readback": {
           "web_id": 425,
           "url": "https://welovesa.com/pet.php?pet_id=425&pet_type=2",
+          "html_sha256": "a47de48c960a6234a0dcd9d068c08ed68db0a0a7a5f8d7951d737bfa2396164e",
+          "verified_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261",
           "positions": 7,
-          "ranges": [
+          "summary_matches": true,
+          "table_header_verified": true,
+          "footer_confirmed": true,
+          "staged_rendered_range": [
             74,
             80
           ],
-          "rendered_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261",
-          "rendered_line_count": 84,
-          "raw_html_sha256": null,
-          "independent_readback_verified": false,
-          "footer_confirmed": true,
-          "open_issue": "Direct raw routes returned HTTP 503 or 406; rendered table read through the indexed webpage. Obtain independent readable source before final acceptance."
+          "staged_rendered_line_count": 84,
+          "staged_rendered_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261"
         }
       },
       "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
       "numeric_positions": 7,
       "sample_groups": [
         {
-          "lines": [
-            74,
-            74
+          "ordinals": [
+            1,
+            1
           ],
           "values": [
             0,
@@ -4100,9 +4102,9 @@
           ]
         },
         {
-          "lines": [
-            75,
-            75
+          "ordinals": [
+            2,
+            2
           ],
           "values": [
             0,
@@ -4119,9 +4121,9 @@
           ]
         },
         {
-          "lines": [
-            76,
-            76
+          "ordinals": [
+            3,
+            3
           ],
           "values": [
             0,
@@ -4138,9 +4140,9 @@
           ]
         },
         {
-          "lines": [
-            77,
-            77
+          "ordinals": [
+            4,
+            4
           ],
           "values": [
             0,
@@ -4157,9 +4159,9 @@
           ]
         },
         {
-          "lines": [
-            78,
-            78
+          "ordinals": [
+            5,
+            5
           ],
           "values": [
             0,
@@ -4176,9 +4178,9 @@
           ]
         },
         {
-          "lines": [
-            79,
-            79
+          "ordinals": [
+            6,
+            6
           ],
           "values": [
             0,
@@ -4195,9 +4197,9 @@
           ]
         },
         {
-          "lines": [
-            80,
-            80
+          "ordinals": [
+            7,
+            7
           ],
           "values": [
             2,
@@ -4449,10 +4451,8 @@
     }
   ],
   "source_readback": {
-    "method": "Pages 009–016 matched between independent parsers of original HTML. Page 425 recorded from a rendered snapshot; independent raw-source readback remains open. Position bases are explicit in each source.",
-    "independently_verified_positions": 427,
-    "pending_positions": 7,
-    "html_receipts": [
+    "method": "Two independent parsers matched the HTML on pages 009–016. On page 425, fetched HTML and staged rendered lines match on all eleven numeric fields for all seven positions and all recorded summary fields. Positions are one-based numeric table data ordinals.",
+    "receipts": [
       {
         "web_id": 9,
         "url": "https://welovesa.com/pet.php?pet_type=2&pet_id=009",
@@ -4532,34 +4532,40 @@
         "summary_matches": true,
         "table_header_verified": true,
         "footer_confirmed": true
+      },
+      {
+        "web_id": 425,
+        "url": "https://welovesa.com/pet.php?pet_id=425&pet_type=2",
+        "html_sha256": "a47de48c960a6234a0dcd9d068c08ed68db0a0a7a5f8d7951d737bfa2396164e",
+        "verified_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261",
+        "positions": 7,
+        "summary_matches": true,
+        "table_header_verified": true,
+        "footer_confirmed": true,
+        "staged_rendered_range": [
+          74,
+          80
+        ],
+        "staged_rendered_line_count": 84,
+        "staged_rendered_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261"
       }
     ],
-    "rendered_only_receipt": {
-      "web_id": 425,
-      "url": "https://welovesa.com/pet.php?pet_id=425&pet_type=2",
-      "positions": 7,
-      "ranges": [
-        74,
-        80
-      ],
-      "rendered_numeric_sha256": "57a6dc87bd28f49b3f12bfce9600d84f32cd6db09b472233b1c480589eedf261",
-      "rendered_line_count": 84,
-      "raw_html_sha256": null,
-      "independent_readback_verified": false,
-      "footer_confirmed": true,
-      "open_issue": "Direct raw routes returned HTTP 503 or 406; rendered table read through the indexed webpage. Obtain independent readable source before final acceptance."
-    }
+    "verified_positions": 434,
+    "staged_git_blob": "c880a62fec01daa386d29142285d8aa51703d182",
+    "staged_commit": "48cf4f1f2f5e9a13ae71d1c5e965bc47422ea4fd",
+    "staged_position_corrections": 0
   },
   "summary": {
     "summary_pages": 9,
-    "html_readback_pages": 8,
-    "rendered_only_pages": 1,
     "numeric_positions": 434,
     "numeric_groups": 111,
     "exact_master_candidates": 10,
     "official_closures": 0,
     "cn_compiled_positions": 18,
-    "tw_compiled_positions": 35
+    "tw_compiled_positions": 35,
+    "complete_numeric_pages": 9,
+    "empty_numeric_pages": 0,
+    "enumerated_compositions": 1787500
   },
   "replay": {
     "method": "Pinned master and conditional rows, 178750 compositions per candidate, binary32 HP and displayed multiplicity. Birth comparison is restricted to unreborn level 1 nonzero panels. Growth conflicts use the same displayed-cent convention as earlier catalogue batches.",
@@ -4730,5 +4736,5 @@
       "printed_total_difference": 154
     }
   },
-  "next": "Independently read page 425, including its blank capacity, seven rendered numeric positions and the footer. Preserve the R102 compiled/master graphic conflict. Finish the exact nine-record query and arithmetic gate on a separate accepted head. Continue category 1 only after category 2 acceptance."
+  "next": "After exact-head acceptance, continue category 1. Keep page 425 capacity unspecified and the exact name versus compiled graphic conflict open. Reopen for qualified operator/deployment evidence, changed source tables or original visual/runtime material."
 }

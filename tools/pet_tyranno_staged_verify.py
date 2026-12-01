@@ -782,14 +782,12 @@ def verify_category_4():
     print("PET_WUBABY_REPLAY_PASS positions=945 eligible=160 matches=34 exclusions=126 official_closures=0")
 
 
-def verify_category_3():
-    data = load(PREFIX + "TW-catalogue-03-kami.json", "9a6fbfeb6d75a7e6217413e8e85ebc5aa24ceacd", read_local)
-    verify_compact_family(data, range(17, 25), [[21], [22], [23], [24], [731], [732], [733], [734]], "Kami")
+def verify_html_family_readback(data, carrier_counts, label):
     rows = data["rows"]
     readback = data["source_readback"]
-    require(len(readback["receipts"]) == len(rows) == 8, "Kami readback page coverage")
+    require(len(readback["receipts"]) == len(rows) == len(carrier_counts), label + " readback page coverage")
     total = 0
-    for row, proof in zip(rows, readback["receipts"]):
+    for row, proof, expected in zip(rows, readback["receipts"], carrier_counts):
         source = row["source"]
         values = [group["values"] for group in row["sample_groups"]
                   for _ in range(group["ordinals"][0], group["ordinals"][1] + 1)]
@@ -799,15 +797,24 @@ def verify_category_3():
                 and proof["web_id"] == row["web_id"] and proof["url"] == source["url"]
                 and proof["positions"] == len(values) == source["html_data_rows"]
                 and proof["verified_numeric_sha256"] == digest and proof["summary_matches"]
-                and proof["table_header_verified"] and proof["footer_confirmed"], "Kami HTML readback")
+                and proof["table_header_verified"] and proof["footer_confirmed"], label + " HTML readback")
         cn, tw = row["cn_compiled_positions"], row["tw_compiled_positions"]
-        require(len(cn) == 2 and len(tw) == 4
+        require((len(cn), len(tw)) == expected
                 and all(c["blob"] == data["pins"]["cn_album"] for c in cn)
                 and all(c["blob"] == data["pins"]["tw_album"] for c in tw)
-                and len({c["portrait_alias"] for c in cn + tw}) == 1, "Kami compiled carrier scope")
+                and len({c["portrait_alias"] for c in cn + tw}) == 1, label + " compiled carrier scope")
         total += len(values)
+    require(total == readback["verified_positions"] == data["summary"]["numeric_positions"], label + " readback total")
+    return total
+
+
+def verify_category_3():
+    data = load(PREFIX + "TW-catalogue-03-kami.json", "9a6fbfeb6d75a7e6217413e8e85ebc5aa24ceacd", read_local)
+    verify_compact_family(data, range(17, 25), [[21], [22], [23], [24], [731], [732], [733], [734]], "Kami")
+    total = verify_html_family_readback(data, [(2, 4)] * 8, "Kami")
+    rows = data["rows"]
     empty = [r for r in rows if r["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE"]
-    require(total == readback["verified_positions"] == data["summary"]["numeric_positions"] == 174
+    require(total == 174
             and [r["web_id"] for r in empty] == [21, 22, 23]
             and all(r["reported_growth_bounds"] == [[0, 0]] * 4 for r in empty)
             and rows[4]["reported_level1_acquisition_context"] == rows[7]["reported_level1_acquisition_context"] == ["占卜婆婆簽筒"]
@@ -818,6 +825,30 @@ def verify_category_3():
     require(summary["eligible"] == 28 and summary["matches"] == 11 and summary["exclusions"] == 17
             and summary["printed_total_difference"] == 28, "Kami replay totals")
     print("PET_KAMI_REPLAY_PASS positions=174 eligible=28 matches=11 exclusions=17 official_closures=0")
+
+
+def verify_category_2():
+    data = load(PREFIX + "TW-catalogue-02-bui.json", "33a4e5b95b627f65c89cc31c09aa013f8a3a5560", read_local)
+    verify_compact_family(data, [*range(9, 17), 425], [[11, 587], [12], [13], [14], [15], [728], [729], [730], [1182]], "Bui")
+    require(verify_html_family_readback(data, [(2, 4)] * 8 + [(2, 3)], "Bui") == 434, "Bui readback positions")
+    first, last = data["rows"][0], data["rows"][-1]
+    require(first["candidate_comparisons"][0]["row_sha256"] != first["candidate_comparisons"][1]["row_sha256"]
+            and first["eligible_candidate_match_patterns"] == {"11+587": 1, "NONE": 13}, "Bui same-label ambiguity")
+    proof = last["source"]["independent_html_readback"]
+    require(proof["staged_rendered_range"] == [74, 80] and proof["positions"] == 7
+            and proof["staged_rendered_numeric_sha256"] == proof["verified_numeric_sha256"]
+            and data["source_readback"]["staged_position_corrections"] == 0
+            and last["reported_capacity"] is None and last["candidate_comparisons"][0]["capacity_agreement"] is None
+            and last["eligible_candidate_match_patterns"] == {"NONE": 6}, "Bu Yi Ku original readback and uncertainty")
+    prior = last["prior_context"]
+    require(prior["master_graphic"] == 101876
+            and set(prior["master_graphic_client_other_names"].values()) == {"懷沃夫"}
+            and {p["program"] for p in last["tw_compiled_positions"]} == {"sa.exe", "sb.exe", "sd.exe"},
+            "Bu Yi Ku original graphic and carrier conflict")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 125 and summary["matches"] == 96 and summary["exclusions"] == 29
+            and summary["printed_total_difference"] == 154, "Bui replay totals")
+    print("PET_BUI_REPLAY_PASS positions=434 eligible=125 matches=96 exclusions=29 official_closures=0")
 
 
 if __name__ == "__main__":
@@ -840,3 +871,4 @@ if __name__ == "__main__":
     verify_category_5()
     verify_category_4()
     verify_category_3()
+    verify_category_2()
