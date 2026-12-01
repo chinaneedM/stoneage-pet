@@ -2704,6 +2704,41 @@ def period_numeric_rows(read=read_local):
             and cat26["rows"][3]["sample_groups"][3]["panel"][0] == 111
             and cat26["rows"][3]["sample_groups"][3]["reported_growth"][0] == 32.17
             and cat26["rows"][6]["reported_growth_bounds"] == [[0,0]]*4, "cat26 anomalies")
+    # Category 25: retain the historical prefix and reference the exact current-snapshot segments.
+    cat25_pin = ("TW-catalogue-25-tyranno.json","41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
+    cat25 = load(PREFIX+cat25_pin[0],cat25_pin[1],read)
+    no_promotion(cat25)
+    require([r["web_id"] for r in cat25["rows"]]==list(range(193,201)), "cat25 index")
+    red_segments = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2cb88423d59e43070d572656"),
+                ("TW-catalogue-25-red-current-263-415.json", "cb4df808d9bdda680531f01ac6f67f73e9061632"),
+                ("TW-catalogue-25-red-current-416-637.json", "63ed8cd7205d3ab5ab8b76fe545d738a08e99a53")]
+    red_parts = [load(PREFIX+name,pin,read) for name,pin in red_segments]
+    require([p["segment"]["lines"] for p in red_parts]==[[161,262],[263,415],[416,637]]
+            and red_parts[-1]["status"]=="DRAFT_COMPLETE_DISPLAYED_NUMERIC_TABLE", "cat25 red coverage")
+    expected_ids = [[100,301],[105,302],[106,303,724],[304],[811,979],[812,1036],[813],[814]]
+    expected_counts = [224,204,565,374,570,246,44,59]
+    for i,original in enumerate(cat25["rows"]):
+        r = dict(original)
+        src = dict(r["source"])
+        candidates = r["candidate_comparisons"]
+        require([c["template_id"] for c in candidates]==expected_ids[i], "cat25 candidate set")
+        if i==2:
+            # The original rows remain historical evidence; never describe them as the current raw snapshot.
+            r["current_snapshot_segments"]=[{"path":PREFIX+name,"git_blob":pin,
+                 "lines":part["segment"]["lines"],"counts":part["segment"]["counts"]}
+                 for (name,pin),part in zip(red_segments,red_parts)]
+            r["current_snapshot_prefix"] = red_parts[0]["prefix_reuse"]
+            r["current_snapshot_source"] = red_parts[-1]["source"]
+            n = r["numeric_summary"]["sample_positions"]+sum(p["segment"]["counts"]["positions"] for p in red_parts)
+        else:
+            n = r["numeric_summary"]["sample_positions"]
+            require(src["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE", "cat25 complete table")
+        require(n==expected_counts[i] and len(r["cn_compiled_positions"])==2 and len(r["tw_compiled_positions"])==4, "cat25 counts")
+        r["query_coverage"]={"complete_displayed_numeric_table":True,"sample_positions":n,
+                             "official_deployment_verified":False}
+        add(cat25_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],
+            [{k:c[k] for k in ("template_id","row_sha256","master_blob","role")} for c in candidates])
+    require(sum(expected_counts)==2286 and cat25["summary"]["official_closures"]==0,"cat25 full totals")
     return out
 
 
@@ -2715,12 +2750,12 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":200}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":208}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
-    require(len(gold)==3 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
-    require(len(select_period_numeric(rows,template=812))==2,"do not join player panel to candidate")
+    require(len(gold)==4 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
+    require(len(select_period_numeric(rows,template=812))==3,"do not join player panel to candidate")
     conflict=select_period_numeric(rows,template=968)
     prior_conflict=[r for r in conflict if r["kind"]!="PLAYER_CATALOGUE_FAMILY_CONTEXT"]
     require(len(conflict)==2 and len(prior_conflict)==1 and prior_conflict[0]["candidate_references"][0]["element_exact"] is False,"element conflict retained")
@@ -2909,6 +2944,11 @@ def verify_period_numeric(rows):
     require(any(r["source"]["git_blob"] == "e133e455c09ea1f02d057218a88e64ed08a9dcb5" for r in select_period_numeric(rows,name="諾克斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "locks exact-name query")
     require(any(r["source"]["git_blob"] == "5fef701746d4d2bb75c88e81ecb95034458b1b4a" for r in select_period_numeric(rows,name="阿利給洛斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "cat27 compressed query")
     require(any(r["source"]["git_blob"] == "eb57707b0d7c99b0a4c3eb063fb8af28d3bca29e" for r in select_period_numeric(rows,name="摩娜西普",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "cat26 compressed query")
+    cat25 = [r for r in rows if r["source"]["git_blob"]=="41c766eb245ca04bd4f05b37c3ab6c9568f8d011"]
+    require(len(cat25)==8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat25)==2286
+            and all(r["record"]["query_coverage"]["complete_displayed_numeric_table"] for r in cat25), "cat25 query coverage")
+    require(len([r for r in select_period_numeric(rows,template=724) if r in cat25])==1
+            and len([r for r in select_period_numeric(rows,name="巴朵蘭恩") if r in cat25])==1, "cat25 red candidate query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

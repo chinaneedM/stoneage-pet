@@ -1,0 +1,138 @@
+"""Independent replay for staged category 25 numeric evidence.
+The current red snapshot is an explicitly verified prefix reference plus append-only
+segments. This checks arithmetic and integrity, not official deployment or source truth.
+"""
+from collections import Counter
+from decimal import Decimal, ROUND_HALF_UP
+from itertools import product
+from struct import pack, unpack
+from pet_source_screen_query import load, no_promotion, PREFIX
+from pet_native_evidence import read_local, require
+
+BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
+RED_SEGMENTS = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2cb88423d59e43070d572656"),
+                ("TW-catalogue-25-red-current-263-415.json", "cb4df808d9bdda680531f01ac6f67f73e9061632"),
+                ("TW-catalogue-25-red-current-416-637.json", "63ed8cd7205d3ab5ab8b76fe545d738a08e99a53")]
+
+def cents(v):
+    return int((Decimal(str(v))*100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+def replay(c):
+    tally = Counter()
+    for offsets in product(range(-2,3),repeat=4):
+        for a in range(11):
+            for b in range(11-a):
+                for d in range(11-a-b):
+                    v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
+                    hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+                    tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                           int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+    require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "composition count")
+    require([[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "panel bounds")
+    return tally
+
+def numeric_tuple(w):
+    return (w["rebirth"],w["level"],*w["panel"],*w["reported_growth"],w["reported_total"])
+
+def verify():
+    data = load(PREFIX+BASE[0],BASE[1],read_local)
+    no_promotion(data)
+    require([r["web_id"] for r in data["rows"]] == list(range(193,201)), "category index")
+    ids = [[100,301],[105,302],[106,303,724],[304],[811,979],[812,1036],[813],[814]]
+    total = Counter()
+    red_tallies = None
+    for i,row in enumerate(data["rows"]):
+        candidates = row["candidate_comparisons"]
+        require([c["template_id"] for c in candidates] == ids[i], "candidate set")
+        require(all(c["master_blob"]==data["pins"]["master"] and c["conditional_blob"]==data["pins"]["conditional"] and c["counts_are_probabilities"] is False for c in candidates), "candidate pin")
+        tallies = [replay(c) for c in candidates]
+        if i==2:
+            red_tallies=tallies
+        source=row["source"]
+        start,end=source["sample_lines"]
+        require(start == source["first_sample_line"], "first sample")
+        if i!=2:
+            require(source["sample_coverage"] == "COMPLETE_DISPLAYED_NUMERIC_TABLE" and end == source["rendered_line_count"]-4, "complete table boundary")
+        else:
+            require(source["sample_coverage"]=="PARTIAL_CONTIGUOUS_PREFIX" and (start,end)==(70,157), "old red boundary")
+        counts=Counter({k:0 for k in row["numeric_summary"]})
+        seen=set()
+        patterns=Counter()
+        pos=start
+        for w in row["sample_groups"]:
+            lo,hi=w["lines"]
+            n=hi-lo+1
+            require(lo==pos and n>0 and n==w["multiplicity"], "line continuity")
+            pos=hi+1
+            seen.add(numeric_tuple(w))
+            eligible=w["rebirth"]==0 and w["level"]==1
+            zero=not any(w["reported_growth"])
+            birth=[not l<=v<=h for v,(l,h) in zip(w["panel"],row["reported_birth_bounds"])] if eligible else None
+            growth=[not cents(l)<=cents(v)<=cents(h) for v,(l,h) in zip(w["reported_growth"],row["reported_growth_bounds"])] if eligible and not zero else None
+            matches=[{"template_id":c["template_id"],"compositions":t[tuple(w["panel"])]} for c,t in zip(candidates,tallies)] if eligible else None
+            delta=sum(cents(v) for v in w["reported_growth"][1:])-cents(w["reported_total"])
+            require((birth,growth,matches,zero,delta)==(w["birth_outside_fields"],w["growth_outside_rounded_fields"],w["conditional_candidate_matches"],w["zero_growth_unqualified"],w["total_delta_hundredths"]), "numeric replay: "+row["name"]+" line "+str(lo))
+            positive=[m["template_id"] for m in matches or [] if m["compositions"]>0]
+            if eligible:
+                patterns["+".join(map(str,positive)) or "NONE"]+=n
+            counts["sample_positions"]+=n
+            counts["eligible_unreborn_level1"]+=n*eligible
+            counts["any_candidate_matches"]+=n*(eligible and bool(positive))
+            counts["all_candidate_exclusions"]+=n*(eligible and not positive)
+            counts["multiple_candidate_matches"]+=n*(len(positive)>1)
+            counts["birth_conflict_rows"]+=n*bool(birth and any(birth))
+            counts["growth_conflict_rows"]+=n*bool(growth and any(growth))
+            counts["zero_growth_rows"]+=n*zero
+            counts["printed_total_differences"]+=n*(delta!=0)
+            counts["non_level1_rows"]+=n*(w["level"]!=1)
+        counts["group_count"]=len(row["sample_groups"])
+        counts["distinct_numeric_tuples"]=len(seen)
+        require(pos==end+1 and dict(counts)==row["numeric_summary"], "page counts: "+row["name"])
+        if "eligible_candidate_match_patterns" in row:
+            require(dict(patterns)==row["eligible_candidate_match_patterns"], "patterns: "+row["name"])
+        total.update(counts)
+    require(total["sample_positions"]==data["summary"]["numeric_sample_positions"]==1809 and total["group_count"]==data["summary"]["numeric_groups"]==1321 and data["summary"]["official_closures"]==0, "base totals")
+    pos=161
+    previous_segment=None
+    red_segment_positions=0
+    red=data["rows"][2]
+    for name,pin in RED_SEGMENTS:
+        part=load(PREFIX+name,pin,read_local)
+        no_promotion(part)
+        require(part["base_receipt"]=={"path":PREFIX+BASE[0],"blob":BASE[1],"pointer":["rows",2]}, "red base")
+        prefix=part["prefix_reuse"]
+        require(prefix["old_snapshot_lines"]==red["source"]["sample_lines"] and prefix["new_snapshot_lines"]==[73,160] and prefix["offset"]==3 and prefix["positions"]==88 and prefix["exact_numeric_tuples_verified"] is True, "prefix relation")
+        require(part["source"]["rendered_line_count"]==641 and part["segment"]["lines"][0]==pos, "current snapshot")
+        if previous_segment is not None:
+            require(part["previous_segment"] == previous_segment, "segment predecessor and anchor")
+        counts=Counter({k:0 for k in part["segment"]["counts"]})
+        patterns=Counter()
+        seen=set()
+        for w in part["segment"]["groups"]:
+            lo,hi=w["lines"]
+            n=hi-lo+1
+            v=w["values"]
+            require(lo==pos and n>0 and len(v)==11, "segment continuity")
+            pos=hi+1
+            seen.add(tuple(v))
+            eligible=v[0]==0 and v[1]==1
+            matches=[[c["template_id"],t[tuple(v[2:6])]] for c,t in zip(red["candidate_comparisons"],red_tallies)] if eligible else None
+            require(matches==w["conditional_candidate_matches"], "segment replay")
+            pattern="+".join(str(x[0]) for x in matches or [] if x[1]>0) or "NONE"
+            counts["positions"]+=n
+            counts["eligible"]+=n*eligible
+            counts["zero_panel"]+=n*(not any(v[2:6]))
+            counts["non_level1"]+=n*(v[1]!=1)
+            if eligible:
+                patterns[pattern]+=n
+                counts["any_match"]+=n*(pattern!="NONE")
+                counts["no_match"]+=n*(pattern=="NONE")
+        require(pos==part["segment"]["lines"][1]+1==part["source"]["next_sample_line"] and dict(counts)==part["segment"]["counts"] and dict(patterns)==part["segment"]["patterns"] and len(seen)==part["segment"]["distinct_tuples"] and part["official_closures"]==0, "segment totals")
+        red_segment_positions+=counts["positions"]
+        previous_segment={"path":PREFIX+name,"blob":pin,"last_line":pos-1,"anchor_values":part["segment"]["groups"][-1]["values"]}
+    require(pos==638 and pos==part["source"]["rendered_line_count"]-3 and part["status"]=="DRAFT_COMPLETE_DISPLAYED_NUMERIC_TABLE", "final red coverage")
+    require(red_segment_positions==477 and prefix["positions"]+red_segment_positions==565 and total["sample_positions"]+red_segment_positions==2286, "full family coverage")
+    print("PET_TYRANNO_STAGED_REPLAY_PASS complete_tables=8 total_positions=2286 red_positions=565 official_closures=0")
+
+if __name__ == "__main__":
+    verify()
