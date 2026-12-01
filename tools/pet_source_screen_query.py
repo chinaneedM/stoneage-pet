@@ -2793,6 +2793,8 @@ def period_numeric_rows(read=read_local):
          range(41, 49), [89, 32, 9, 73, 10, 165, 1047, 10]),
         (("TW-catalogue-05-belo.json", "161d17ee28905a1fe86db33636749babb68e7dd6"),
          range(33, 41), [251, 7, 84, 3, 3, 0, 1, 16]),
+        (("TW-catalogue-04-wubaby.json", "32c81c316fc1960a28c2ef48ae6cffc3c07e3a60"),
+         range(25, 33), [18, 7, 878, 2, 34, 1, 4, 1]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -2857,7 +2859,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":374}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":382}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -3175,6 +3177,15 @@ def verify_period_numeric(rows):
     for name, tid in (("呼拔拔", 72), ("魯尼帖斯", 74), ("呼波波", 750), ("呼魯魯", 751),
                       ("魯拉其斯", 752), ("拉奇斯斯", 753)):
         require(len(select_period_numeric(cat8, name=name, template=tid)) == 1, "cat8 exact lookup")
+    cat4 = [r for r in rows if r["source"]["git_blob"] == "32c81c316fc1960a28c2ef48ae6cffc3c07e3a60"]
+    ukalu = select_period_numeric(cat4, name="烏卡魯", template=33)
+    require(len(cat4) == 8 and len(ukalu) == 1
+            and ukalu[0]["record"]["query_coverage"]["sample_positions"] == 878,
+            "Wubaby exact source coverage")
+    wei_bo = select_period_numeric(cat4, name="威伯")
+    require(len(wei_bo) == 1 and [c["template_id"] for c in wei_bo[0]["candidate_references"]] == [34, 1064]
+            and select_period_numeric(cat4, template=34) == select_period_numeric(cat4, template=1064) == wei_bo,
+            "Wubaby same-label candidates remain separate")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
