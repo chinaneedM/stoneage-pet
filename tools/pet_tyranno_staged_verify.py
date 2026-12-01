@@ -181,17 +181,28 @@ def verify_birds():
     print("PET_BIRDS_REPLAY_PASS complete_tables=8 total_positions=1245 official_closures=0")
 
 
-def verify_single_candidate_family(data, first_web_id, ids, label):
+def verify_compact_family(data, first_web_id, candidate_ids, label):
     no_promotion(data)
     receipt=data["replay"]
-    require([r["web_id"] for r in data["rows"]]==list(range(first_web_id, first_web_id + len(ids))), label + " index")
+    require([r["web_id"] for r in data["rows"]]==list(range(first_web_id, first_web_id + len(candidate_ids))), label + " index")
     totals=Counter()
     for i,row in enumerate(data["rows"]):
-        candidates=row["candidate_comparisons"]
-        require([c["template_id"] for c in candidates]==[ids[i]],label + " candidate identity")
-        tally=replay(candidates[0])
-        pos,end=row["source"]["sample_lines"]
-        require(end==row["source"]["rendered_line_count"]-4 and row["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE",label + " table boundary")
+        candidates = row["candidate_comparisons"]
+        ids = [candidate["template_id"] for candidate in candidates]
+        require(ids == candidate_ids[i], label + " candidate identity")
+        tallies = [replay(candidate) for candidate in candidates]
+        source = row["source"]
+        blank_lines = source.get("blank_lines_before_footer", 0)
+        if source["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE":
+            require(source["sample_lines"] is None and not row["sample_groups"] and row["numeric_positions"] == 0,
+                    label + " empty table")
+            end = source["table_header_line"]
+            pos = end + 1
+        else:
+            require(source["sample_coverage"] == "COMPLETE_DISPLAYED_NUMERIC_TABLE", label + " table coverage")
+            pos, end = source["sample_lines"]
+        require(end == source["rendered_line_count"] - 4 - blank_lines, label + " table boundary")
+        patterns = Counter()
         counts=Counter()
         seen=set()
         for group in row["sample_groups"]:
@@ -209,7 +220,9 @@ def verify_single_candidate_family(data, first_web_id, ids, label):
             if v[0]==0 and v[1]==1:
                 counts["zero_panel"]+=n*zp
                 if not zp:
-                    match=tally[tuple(v[2:6])]>0
+                    hits = [template_id for template_id, tally in zip(ids, tallies) if tally[tuple(v[2:6])]]
+                    match = bool(hits)
+                    patterns["+".join(map(str, hits)) or "NONE"] += n
                     counts["eligible"]+=n
                     counts["matches"]+=n*match
                     counts["exclusions"]+=n*(not match)
@@ -217,7 +230,9 @@ def verify_single_candidate_family(data, first_web_id, ids, label):
                     counts["growth_conflict"]+=n*(not zg and any(not cents(l)<=cents(x)<=cents(h) for x,(l,h) in zip(v[6:10],row["reported_growth_bounds"])))
         counts["groups"]=len(row["sample_groups"])
         counts["distinct"]=len(seen)
-        counts["distinct_candidate_panels"]=len(tally)
+        counts["distinct_candidate_panels"] = sum(len(tally) for tally in tallies)
+        if "eligible_candidate_match_patterns" in row:
+            require(dict(patterns) == row["eligible_candidate_match_patterns"], label + " candidate patterns")
         require(pos==end+1 and counts["positions"]==row["numeric_positions"],label + " page counts")
         require([row["web_id"]]+[counts[k] for k in receipt["columns"][1:]]==receipt["rows"][i],label + " independent per-page totals")
         totals.update(counts)
@@ -227,7 +242,7 @@ def verify_single_candidate_family(data, first_web_id, ids, label):
 
 def verify_flying_dragons():
     data = load(PREFIX+"TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",read_local)
-    verify_single_candidate_family(data, 177, [271, 272, 273, 274, 803, 804, 805, 806], "flying dragon")
+    verify_compact_family(data, 177, [[271], [272], [273], [274], [803], [804], [805], [806]], "flying dragon")
     require(data["rows"][1]["sample_groups"][-1]["values"][0]==10,"literal rebirth sentinel")
     require(data["rows"][3]["reported_growth_bounds"][0][1]==1199,"literal HP growth maximum")
     require(data["rows"][6]["reported_growth_bounds"]==[[0,0]]*4,"zero reported growth range")
@@ -248,7 +263,7 @@ def verify_rendered_line_readback(data, expected_positions):
 
 def verify_elephants():
     data = load(PREFIX+"TW-catalogue-22-elephants.json","7a61c7be5955e266d26147f01a6b724a6b5e380b",read_local)
-    verify_single_candidate_family(data, 169, [261, 262, 263, 264, 799, 800, 801, 802], "elephant")
+    verify_compact_family(data, 169, [[261], [262], [263], [264], [799], [800], [801], [802]], "elephant")
     verify_rendered_line_readback(data, 167)
     require(data["replay"]["summary"]["zero_panel"] == 3, "elephant zero panels")
     for i in (4, 6):
@@ -261,7 +276,7 @@ def verify_elephants():
 
 def verify_thunder_dragons():
     data = load(PREFIX + "TW-catalogue-21-thunder-dragons.json", "e3644d1922a486ef5f6a90d994c0bac9565b865d", read_local)
-    verify_single_candidate_family(data, 161, [251, 252, 253, 254, 255, 796, 797, 798], "thunder dragon")
+    verify_compact_family(data, 161, [[251], [252], [253], [254], [255], [796], [797], [798]], "thunder dragon")
     verify_rendered_line_readback(data, 652)
     limits = data["source_readback"]
     require(limits["two_rendering_numeric_matches"] == 479 and limits["page_163_overlap_positions"] == 215
@@ -272,9 +287,27 @@ def verify_thunder_dragons():
     print("PET_THUNDER_DRAGON_REPLAY_PASS complete_tables=8 total_positions=652 eligible=393 official_closures=0")
 
 
+def verify_sea_masters():
+    data = load(PREFIX + "TW-catalogue-20-sea-masters.json", "fc8072bb767dd5ef490f626395f9d022ee602410", read_local)
+    ids = [[241], [242], [243], [244], [792], [793, 908], [794], [795]]
+    verify_compact_family(data, 153, ids, "sea master")
+    limits = data["source_readback"]
+    require(limits["page_153_overlap_positions"] == 265 and limits["page_153_reopened_only_positions"] == 85
+            and data["rows"][0]["numeric_positions"] == 354, "sea master long table")
+    row = data["rows"][5]
+    require(row["reported_capacity"] == 5
+            and [c["master_capacity"] for c in row["candidate_comparisons"]] == [5, 4]
+            and len({c["master_graphic"] for c in row["candidate_comparisons"]}) == 1
+            and row["eligible_candidate_match_patterns"] == {"908": 2}, "sea master conflicting matches")
+    require(data["rows"][4]["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE",
+            "sea master empty source table")
+    print("PET_SEA_MASTER_REPLAY_PASS complete_tables=8 total_positions=423 eligible=57 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
     verify_flying_dragons()
     verify_elephants()
     verify_thunder_dragons()
+    verify_sea_masters()
