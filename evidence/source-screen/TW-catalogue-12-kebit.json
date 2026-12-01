@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.tw.catalogue.12.kebit.source-intake.r1",
-  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION_PENDING_REPLAY",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION",
   "date": "2026-12-01",
   "pet_base": "80ab1b58d2317c2ebc8160b878580a081aef9b71",
   "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
@@ -1069,7 +1069,16 @@
         "prior_line_offset": -1,
         "prior_prefix_positions": 58,
         "prior_prefix_readback": "ALL_NUMERIC_POSITIONS_VISUALLY_MATCH_AFTER_OFFSET",
-        "readback_status": "PRIOR_PREFIX_VISUALLY_MATCHED; NEW_SUFFIX_TRANSCRIBED_ONCE"
+        "readback_status": "PRIOR_PREFIX_AND_NEW_SUFFIX_ALL_NUMERIC_POSITIONS_MATCH",
+        "independent_suffix_readback": {
+          "date": "2026-12-01",
+          "lines": [
+            131,
+            201
+          ],
+          "positions": 71,
+          "method": "Reopened web rendering, manually transcribed run comparison with programmatic equality."
+        }
       },
       "reported_element_points": [
         0,
@@ -1689,7 +1698,16 @@
         "prior_line_offset": 0,
         "prior_prefix_positions": 81,
         "prior_prefix_readback": "ALL_NUMERIC_POSITIONS_VISUALLY_MATCH_AFTER_OFFSET",
-        "readback_status": "PRIOR_PREFIX_VISUALLY_MATCHED; NEW_SUFFIX_TRANSCRIBED_ONCE"
+        "readback_status": "PRIOR_PREFIX_AND_NEW_SUFFIX_ALL_NUMERIC_POSITIONS_MATCH",
+        "independent_suffix_readback": {
+          "date": "2026-12-01",
+          "lines": [
+            155,
+            310
+          ],
+          "positions": 156,
+          "method": "Reopened web rendering, manually transcribed run comparison with programmatic equality."
+        }
       },
       "reported_element_points": [
         0,
@@ -3555,10 +3573,11 @@
     "official_closures": 0,
     "candidate_templates": 9,
     "cn_positions": 16,
-    "tw_positions": 32
+    "tw_positions": 32,
+    "new_positions_verified": 227
   },
   "source_readback": {
-    "scope": "All prior 206 numerical positions and boundaries visually checked against current main host rendering; 91 and 92 appended suffixes from directly opened source. Retain exact offsets; seven pages shifted -1, page 92 unchanged. New suffixes require independent readback; no contributor handles.",
+    "scope": "All eight displayed tables and boundaries checked. Prior 206 positions matched reopened rendering; remaining 227 positions separately re-transcribed and matched exact numeric run intervals and tuples. No contributor handles recorded.",
     "rows": [
       [
         89,
@@ -3616,7 +3635,9 @@
         73,
         1
       ]
-    ]
+    ],
+    "full_numeric_positions": 433,
+    "full_numeric_pages": 8
   },
   "replay": {
     "method": "Read pinned source blobs; exact master and conditional row SHA equality, explicit CN variants and TW label joins; 178750 compositions per source-scoped candidate with float32 HP and displayed multiplicities. JS replay; independent Python gate pending.",
@@ -3773,7 +3794,7 @@
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Independently reread 91/92 new suffixes (227 positions), then integrate existing query/verifier with exact period count increment and exact-head CI. Preserve both same-name candidates 112/1062. No official closures.",
+  "next": "Integrate query/verifier, verify exact-head CI before merge; next category 11. Official closure remains zero.",
   "pins": {
     "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
     "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
