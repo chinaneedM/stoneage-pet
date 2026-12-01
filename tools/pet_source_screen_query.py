@@ -1399,8 +1399,8 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False, crowned=False, cetaceans=False, horses=False, monkeys=False, chickens=False, dogs=False, pigs=False, rats=False, dragons=False):
-        require(sum((lions,lizards,scorpions,gp,holy,crowned,cetaceans,horses,monkeys,chickens,dogs,pigs,rats,dragons)) <= 1, "exclusive family modes")
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False, crowned=False, cetaceans=False, horses=False, monkeys=False, chickens=False, dogs=False, pigs=False, rats=False, dragons=False, wolves=False):
+        require(sum((lions,lizards,scorpions,gp,holy,crowned,cetaceans,horses,monkeys,chickens,dogs,pigs,rats,dragons,wolves)) <= 1, "exclusive family modes")
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
@@ -1445,6 +1445,8 @@ def period_numeric_rows(read=read_local):
                         and r["reported_initial_skills"] == ["攻擊","防禦"] + ([skill] if skill else [])
                         and r["reported_habitat"] is None
                         and r["reported_acquisition_context"] == {"kind":"EVENT_REWARD_REPORTED" if i==2 else "PACK_OR_LOTTERY_REPORTED","literal":packs[i]}, "cetacean source scope")
+            elif wolves:
+                require(r["reported_capacity"] == 4 and r["reported_initial_skills"] == ["攻擊","防禦","暗月變身"] and r["reported_habitat"] is None and r["reported_acquisition_context"]["kind"] == "EVENT_POINTS_LOTTERY_OR_QUEST_REPORTED", "wolf source")
             elif dragons:
                 require(r["reported_capacity"] == 6 and r["reported_initial_skills"] == ["攻擊","防禦"] + [["龍吻-火","龍吻-風"],["龍吻-風"],["龍吻-地"],["龍吻-水"],["龍吻-火"]][i]
                         and r["reported_habitat"] is None and r["reported_acquisition_context"] == {"kind":"PACK_POINTS_OR_LOTTERY_REPORTED","source":"商城積分兌換" if i==0 else "龍蛋包(絕版)","lotteries":["歡慶週年轉轉樂(絕版)","夏季轉轉樂"]}, "dragon-year source")
@@ -1480,7 +1482,7 @@ def period_numeric_rows(read=read_local):
             for c in cs:
                 require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else ("葛雷吉魯" if horses and r["web_id"]==227 else r["name"])) and c["master_blob"] == MASTER
                         and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                        and c["element_agreement"] and c["master_capacity"] == (5 if crowned or cetaceans else (6 if holy or lizards or monkeys or (gp and i>0) else 7)), "family candidate")
+                        and c["element_agreement"] and c["master_capacity"] == (4 if wolves else (5 if crowned or cetaceans else (6 if holy or lizards or monkeys or (gp and i>0) else 7))), "family candidate")
                 if lions:
                     require(c["capacity_agreement"] is (None if i==2 else True)
                             and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
@@ -1509,6 +1511,8 @@ def period_numeric_rows(read=read_local):
                     require(c["capacity_agreement"] is (None if i==2 else True) and c["master_skill_ids"] == [1,2]
                             and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
                             and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "cetacean native boundary")
+                elif wolves:
+                    require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2,600] and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID" and not c["master_native_graphic_names"], "wolf candidate boundary")
                 elif monkeys:
                     require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2,583]
                             and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
@@ -1530,7 +1534,7 @@ def period_numeric_rows(read=read_local):
                         and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
             for k,n,pin in (("cn_compiled_positions",0 if dragons else 2,"cn_album"),("tw_compiled_positions",([4,4,4,2,2,0,0,0][i] if cetaceans else (0 if pigs or rats or dragons else (1 if dogs else (3 if holy or chickens or (lions and i>=4) else 4)))),"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
-            start = (94 if r["web_id"] in (227,228) else 95) if horses else (95 if i<2 else 94) if dragons else 95 if monkeys or pigs or rats else (94 if i==3 else 95) if chickens or dogs else (74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))))
+            start = (94 if r["web_id"] in (227,228) else 95) if horses else 77 if wolves else (95 if i<2 else 94) if dragons else 95 if monkeys or pigs or rats else (94 if i==3 else 95) if chickens or dogs else (74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))))
             seen47 = {}
             counts = Counter({k:0 for k in r["summary"]})
             for j,w in enumerate(r["samples"]):
@@ -2142,6 +2146,20 @@ def period_numeric_rows(read=read_local):
                   "pages_with_cn_compiled_positions":sum(bool(r["cn_compiled_positions"]) for r in category30_rows),
                   "pages_with_tw_compiled_positions":sum(bool(r["tw_compiled_positions"]) for r in category30_rows),"official_closures":0}
     require(coverage30 == dragon["coverage"] and len(set(coverage30["web_ids"])) == 29 and coverage30["reported_rows"] == 653, "category30 source reconciliation")
+    wolf_pin = ("TW-catalogue-35-wolf-water.json", "dadccab8971b3f33dc1f3d8da76713bcbe8e3a77")
+    wolf = load(PREFIX + wolf_pin[0], wolf_pin[1], read)
+    no_promotion(wolf)
+    require(wolf["prior_completed_category"]["blob"] == dragon_pin[1]
+            and wolf["family_index"]["indexed_pages"] == 10 and wolf["family_index"]["covered_pages"] == 1
+            and wolf["family_index"]["remaining_pages"] == 9 and not wolf["family_index"]["page_coverage_complete"], "wolf index coverage")
+    wolf_counts = verify_elemental_beast_pair(wolf,wolf_pin,[982],wolves=True)
+    require(all(wolf["summary"][k] == v for k,v in wolf_counts.items())
+            and wolf_counts["reported_rows"] == 82 and wolf_counts["zero_rebirth_level1_rows"] == 46
+            and wolf_counts["joint_matches"] == 26 and wolf_counts["joint_exclusions"] == 20
+            and wolf_counts["non_level1_rows"] == 4 and wolf["summary"]["official_closures"] == 0, "wolf aggregate")
+    w=wolf["rows"][0]
+    require(w["web_id"]==241 and w["samples"][-1]["level"]==0 and w["samples"][-1]["panel"]==[0]*4
+            and w["samples"][-1]["conditional_matches"] is None and w["samples"][37]["reported_growth"][0]==4.29, "wolf anomalies")
     return out
 
 
@@ -2153,7 +2171,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":121}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":122}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
