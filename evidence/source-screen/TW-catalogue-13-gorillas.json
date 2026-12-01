@@ -1,14 +1,14 @@
 {
   "schema": "stoneage.pet.tw.catalogue.13.gorillas.source-intake.r1",
-  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION_PENDING_REPLAY",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION",
   "date": "2026-12-01",
   "pet_base": "7f21ba15f3cc66650890845053d47c39eaeb6de7",
   "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
   "family_index": {
     "url": "https://ab.welovesa.com/pet.php?pet_type=13",
     "lines": [
-      57,
-      64
+      56,
+      63
     ],
     "labels": [
       "格爾頓",
@@ -19,6 +19,10 @@
       "格爾希洛",
       "梅爾頓",
       "戈登爾頓"
+    ],
+    "prior_lines": [
+      57,
+      64
     ]
   },
   "field_order": [
@@ -41,10 +45,10 @@
       "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
       "source": {
         "url": "https://ab.welovesa.com/pet.php?pet_id=097&pet_type=13",
-        "rendered_line_count": 283,
-        "summary_start": 65,
+        "rendered_line_count": 282,
+        "summary_start": 64,
         "table_header_line": 73,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "previous_selected_anchors": [
           {
             "lines": [
@@ -110,7 +114,10 @@
         "sample_lines": [
           74,
           278
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_POSITIONS_AND_BOUNDARIES",
+        "readback_date": "2026-12-01",
+        "prior_rendered_line_count": 283
       },
       "reported_element_points": [
         10,
@@ -973,7 +980,164 @@
         "birth_summary_conflicts": 16,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 63
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 141,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            97
+          ],
+          "row_sha256": "0745807f664cca6283a8291da80685ea6aedb71b0bbd0cd6f0a1f6d4b443f6fb",
+          "conditional_pointer": [
+            "rows",
+            97
+          ],
+          "base": [
+            28,
+            28,
+            26,
+            18
+          ],
+          "initnum": 28,
+          "bounds": [
+            [
+              50,
+              66
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "master_elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100307,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "141": 49,
+        "NONE": 18
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            57
+          ],
+          "program": "sa_85_free.exe",
+          "name": "格尔顿",
+          "slot": 96,
+          "portrait_alias": 28141,
+          "row_sha256": "546cfe48d7e723532970d0f0dd5d93a704b3cbbbaf56be23abb8503b9c91bdca",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            57
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "格尔顿",
+          "slot": 96,
+          "portrait_alias": 28141,
+          "row_sha256": "546cfe48d7e723532970d0f0dd5d93a704b3cbbbaf56be23abb8503b9c91bdca",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            49
+          ],
+          "program": "sa.exe",
+          "name": "格爾頓",
+          "slot": 57,
+          "portrait_alias": 28141,
+          "row_sha256": "afa69380c1a2bf1fc239345f0d868344a29af824918a496ed0d45cbf27b4db5a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            49
+          ],
+          "program": "sb.exe",
+          "name": "格爾頓",
+          "slot": 57,
+          "portrait_alias": 28141,
+          "row_sha256": "afa69380c1a2bf1fc239345f0d868344a29af824918a496ed0d45cbf27b4db5a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            49
+          ],
+          "program": "sc.exe",
+          "name": "格爾頓",
+          "slot": 57,
+          "portrait_alias": 28141,
+          "row_sha256": "afa69380c1a2bf1fc239345f0d868344a29af824918a496ed0d45cbf27b4db5a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            49
+          ],
+          "program": "sd.exe",
+          "name": "格爾頓",
+          "slot": 57,
+          "portrait_alias": 28141,
+          "row_sha256": "afa69380c1a2bf1fc239345f0d868344a29af824918a496ed0d45cbf27b4db5a"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 98,
@@ -984,7 +1148,7 @@
         "rendered_line_count": 87,
         "summary_start": 64,
         "table_header_line": 73,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=098&pet_type=13",
         "readback_rendered_line_count": 87,
         "sample_lines": [
@@ -1244,7 +1408,164 @@
         "birth_summary_conflicts": 1,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 5
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 142,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            98
+          ],
+          "row_sha256": "5f79bfc4b7e4fb5b431b68f587151b3cf8c8c0eb0eff9f2f637e513d49fa8fec",
+          "conditional_pointer": [
+            "rows",
+            98
+          ],
+          "base": [
+            28,
+            27,
+            23,
+            19
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              40,
+              54
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "master_elements": [
+            80,
+            20,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100308,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "142": 5,
+        "NONE": 2
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            58
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奇拉顿",
+          "slot": 97,
+          "portrait_alias": 28142,
+          "row_sha256": "ca50ff2de8612776e0484a0b54b1783c5ca0c3897e441689b4070b77b85db199",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            58
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奇拉顿",
+          "slot": 97,
+          "portrait_alias": 28142,
+          "row_sha256": "ca50ff2de8612776e0484a0b54b1783c5ca0c3897e441689b4070b77b85db199",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            50
+          ],
+          "program": "sa.exe",
+          "name": "奇拉頓",
+          "slot": 58,
+          "portrait_alias": 28142,
+          "row_sha256": "55f004a3f3722424ff2597ee320a5a2384b00cd03fdb5cd45c24c61e49012cf5"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            50
+          ],
+          "program": "sb.exe",
+          "name": "奇拉頓",
+          "slot": 58,
+          "portrait_alias": 28142,
+          "row_sha256": "55f004a3f3722424ff2597ee320a5a2384b00cd03fdb5cd45c24c61e49012cf5"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            50
+          ],
+          "program": "sc.exe",
+          "name": "奇拉頓",
+          "slot": 58,
+          "portrait_alias": 28142,
+          "row_sha256": "55f004a3f3722424ff2597ee320a5a2384b00cd03fdb5cd45c24c61e49012cf5"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            50
+          ],
+          "program": "sd.exe",
+          "name": "奇拉頓",
+          "slot": 58,
+          "portrait_alias": 28142,
+          "row_sha256": "55f004a3f3722424ff2597ee320a5a2384b00cd03fdb5cd45c24c61e49012cf5"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 99,
@@ -1255,7 +1576,7 @@
         "rendered_line_count": 230,
         "summary_start": 64,
         "table_header_line": 72,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "previous_selected_anchors": [
           {
             "lines": [
@@ -1283,7 +1604,9 @@
         "sample_lines": [
           73,
           226
-        ]
+        ],
+        "independent_numeric_readback": "REOPENED_RENDERING_VISUALLY_COMPARED_ALL_POSITIONS_AND_BOUNDARIES",
+        "readback_date": "2026-12-01"
       },
       "reported_element_points": [
         0,
@@ -1915,7 +2238,164 @@
         "birth_summary_conflicts": 68,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 53
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 143,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            99
+          ],
+          "row_sha256": "9de61cab5324fce7176585e628ffc31e13ea7375fe18c98531a26c7ff86d3f43",
+          "conditional_pointer": [
+            "rows",
+            99
+          ],
+          "base": [
+            28,
+            29,
+            21,
+            20
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              48,
+              63
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "master_elements": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100309,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "143": 57,
+        "NONE": 37
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            59
+          ],
+          "program": "sa_85_free.exe",
+          "name": "齐尔格尔顿",
+          "slot": 98,
+          "portrait_alias": 28143,
+          "row_sha256": "b45fc3f8fe7523e0bb528c6b0b53d6cfde248ad8f15324a12a9e88eafef615ab",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            59
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "齐尔格尔顿",
+          "slot": 98,
+          "portrait_alias": 28143,
+          "row_sha256": "b45fc3f8fe7523e0bb528c6b0b53d6cfde248ad8f15324a12a9e88eafef615ab",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            51
+          ],
+          "program": "sa.exe",
+          "name": "齊爾格爾頓",
+          "slot": 59,
+          "portrait_alias": 28143,
+          "row_sha256": "19321e43e2baeac49bc6133602a4b78ecb219ababe3b25cdb63ed2769d0405bf"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            51
+          ],
+          "program": "sb.exe",
+          "name": "齊爾格爾頓",
+          "slot": 59,
+          "portrait_alias": 28143,
+          "row_sha256": "19321e43e2baeac49bc6133602a4b78ecb219ababe3b25cdb63ed2769d0405bf"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            51
+          ],
+          "program": "sc.exe",
+          "name": "齊爾格爾頓",
+          "slot": 59,
+          "portrait_alias": 28143,
+          "row_sha256": "19321e43e2baeac49bc6133602a4b78ecb219ababe3b25cdb63ed2769d0405bf"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            51
+          ],
+          "program": "sd.exe",
+          "name": "齊爾格爾頓",
+          "slot": 59,
+          "portrait_alias": 28143,
+          "row_sha256": "19321e43e2baeac49bc6133602a4b78ecb219ababe3b25cdb63ed2769d0405bf"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 100,
@@ -1926,7 +2406,7 @@
         "rendered_line_count": 151,
         "summary_start": 64,
         "table_header_line": 74,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=100&pet_type=13",
         "readback_rendered_line_count": 151,
         "sample_lines": [
@@ -2551,7 +3031,164 @@
         "birth_summary_conflicts": 3,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 20
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 144,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            100
+          ],
+          "row_sha256": "43dd64da8ab4df55e0a8e96c51e95afc0cc6aacf552fafd1c78ab18b64071266",
+          "conditional_pointer": [
+            "rows",
+            100
+          ],
+          "base": [
+            25,
+            30,
+            20,
+            21
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              45,
+              60
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "master_elements": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100310,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "144": 54,
+        "NONE": 11
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            60
+          ],
+          "program": "sa_85_free.exe",
+          "name": "格尔格",
+          "slot": 99,
+          "portrait_alias": 28144,
+          "row_sha256": "a7024d269555ffaa95ea785a897498154bec045f92952723551838ab7bed4e98",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            60
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "格尔格",
+          "slot": 99,
+          "portrait_alias": 28144,
+          "row_sha256": "a7024d269555ffaa95ea785a897498154bec045f92952723551838ab7bed4e98",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            52
+          ],
+          "program": "sa.exe",
+          "name": "格爾格",
+          "slot": 60,
+          "portrait_alias": 28144,
+          "row_sha256": "75ce8b78f6da024a589de674e1fd69e661575f5b09048cc607dd52de0ea0b6c9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            52
+          ],
+          "program": "sb.exe",
+          "name": "格爾格",
+          "slot": 60,
+          "portrait_alias": 28144,
+          "row_sha256": "75ce8b78f6da024a589de674e1fd69e661575f5b09048cc607dd52de0ea0b6c9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            52
+          ],
+          "program": "sc.exe",
+          "name": "格爾格",
+          "slot": 60,
+          "portrait_alias": 28144,
+          "row_sha256": "75ce8b78f6da024a589de674e1fd69e661575f5b09048cc607dd52de0ea0b6c9"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            52
+          ],
+          "program": "sd.exe",
+          "name": "格爾格",
+          "slot": 60,
+          "portrait_alias": 28144,
+          "row_sha256": "75ce8b78f6da024a589de674e1fd69e661575f5b09048cc607dd52de0ea0b6c9"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 101,
@@ -2562,7 +3199,7 @@
         "rendered_line_count": 107,
         "summary_start": 64,
         "table_header_line": 72,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=101&pet_type=13",
         "readback_rendered_line_count": 107,
         "sample_lines": [
@@ -3053,7 +3690,164 @@
         "birth_summary_conflicts": 1,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 15
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 765,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            249
+          ],
+          "row_sha256": "9ff3e0cf93b297aba998c29bdf716de35c7cadc2e485031d9b558cd280006c3c",
+          "conditional_pointer": [
+            "rows",
+            249
+          ],
+          "base": [
+            31,
+            30,
+            28,
+            21
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              49,
+              64
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "master_elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100860,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "765": 11,
+        "NONE": 16
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            221
+          ],
+          "program": "sa_85_free.exe",
+          "name": "司尔顿",
+          "slot": 100,
+          "portrait_alias": 28145,
+          "row_sha256": "e98564975ac506aa78cab6f2e6779f785000fdd4dab24038db466cfe8ca96a43",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            221
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "司尔顿",
+          "slot": 100,
+          "portrait_alias": 28145,
+          "row_sha256": "e98564975ac506aa78cab6f2e6779f785000fdd4dab24038db466cfe8ca96a43",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            164
+          ],
+          "program": "sa.exe",
+          "name": "司爾頓",
+          "slot": 221,
+          "portrait_alias": 28145,
+          "row_sha256": "917b45cbc679afed333e1b9d4ce29134329c19df4f8c64da93776f3ca3968ffb"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            164
+          ],
+          "program": "sb.exe",
+          "name": "司爾頓",
+          "slot": 221,
+          "portrait_alias": 28145,
+          "row_sha256": "917b45cbc679afed333e1b9d4ce29134329c19df4f8c64da93776f3ca3968ffb"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            164
+          ],
+          "program": "sc.exe",
+          "name": "司爾頓",
+          "slot": 221,
+          "portrait_alias": 28145,
+          "row_sha256": "917b45cbc679afed333e1b9d4ce29134329c19df4f8c64da93776f3ca3968ffb"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            164
+          ],
+          "program": "sd.exe",
+          "name": "司爾頓",
+          "slot": 221,
+          "portrait_alias": 28145,
+          "row_sha256": "917b45cbc679afed333e1b9d4ce29134329c19df4f8c64da93776f3ca3968ffb"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 102,
@@ -3064,7 +3858,7 @@
         "rendered_line_count": 103,
         "summary_start": 64,
         "table_header_line": 72,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=102&pet_type=13",
         "readback_rendered_line_count": 103,
         "sample_lines": [
@@ -3650,7 +4444,163 @@
         "birth_summary_conflicts": 0,
         "zero_growth_eligible": 1,
         "printed_total_discrepancy_positions": 9
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 766,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            250
+          ],
+          "row_sha256": "451987dcd4dac4af8faceeda218844a03e74e44adf775728ffe142a8e91acd41",
+          "conditional_pointer": [
+            "rows",
+            250
+          ],
+          "base": [
+            26,
+            42,
+            28,
+            21
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              51,
+              67
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "master_elements": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100861,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "766": 13
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            222
+          ],
+          "program": "sa_85_free.exe",
+          "name": "格尔希洛",
+          "slot": 101,
+          "portrait_alias": 28146,
+          "row_sha256": "9b1b2fe78aea8347ac234e88923a27008e5b0e6331d1293ca8faafe227122629",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            222
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "格尔希洛",
+          "slot": 101,
+          "portrait_alias": 28146,
+          "row_sha256": "9b1b2fe78aea8347ac234e88923a27008e5b0e6331d1293ca8faafe227122629",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            165
+          ],
+          "program": "sa.exe",
+          "name": "格爾希洛",
+          "slot": 222,
+          "portrait_alias": 28146,
+          "row_sha256": "f4636091e8c8a3fcc57daebdf89416093ad909fbe67f817aea25444ba290a55a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            165
+          ],
+          "program": "sb.exe",
+          "name": "格爾希洛",
+          "slot": 222,
+          "portrait_alias": 28146,
+          "row_sha256": "f4636091e8c8a3fcc57daebdf89416093ad909fbe67f817aea25444ba290a55a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            165
+          ],
+          "program": "sc.exe",
+          "name": "格爾希洛",
+          "slot": 222,
+          "portrait_alias": 28146,
+          "row_sha256": "f4636091e8c8a3fcc57daebdf89416093ad909fbe67f817aea25444ba290a55a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            165
+          ],
+          "program": "sd.exe",
+          "name": "格爾希洛",
+          "slot": 222,
+          "portrait_alias": 28146,
+          "row_sha256": "f4636091e8c8a3fcc57daebdf89416093ad909fbe67f817aea25444ba290a55a"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     },
     {
       "web_id": 103,
@@ -3661,7 +4611,7 @@
         "rendered_line_count": 78,
         "summary_start": 64,
         "table_header_line": 72,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=103&pet_type=13",
         "readback_rendered_line_count": 78,
         "sample_lines": [
@@ -3766,6 +4716,173 @@
         "birth_summary_conflicts": 1,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 2
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 767,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            251
+          ],
+          "row_sha256": "e46a283bc6ca4a876d71519ceb82fd70e399fcd8dbb9fc8dfd89f95c0c1b8253",
+          "conditional_pointer": [
+            "rows",
+            251
+          ],
+          "base": [
+            32,
+            30,
+            27,
+            21
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              50,
+              65
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "master_elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100862,
+          "master_client_join_status": "NO_QUALIFIED_NAME_GRAPHIC_LINK",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "767": 1
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            223
+          ],
+          "program": "sa_85_free.exe",
+          "name": "梅尔顿 ",
+          "slot": 102,
+          "portrait_alias": 28147,
+          "row_sha256": "4d17c27fc34deded438709de749110ec79129ee78b8cd73794e702c85c48731e",
+          "label_relation": "EXPLICIT_CN_SCRIPT_AND_TRAILING_SPACE_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            223
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "梅尔顿 ",
+          "slot": 102,
+          "portrait_alias": 28147,
+          "row_sha256": "4d17c27fc34deded438709de749110ec79129ee78b8cd73794e702c85c48731e",
+          "label_relation": "EXPLICIT_CN_SCRIPT_AND_TRAILING_SPACE_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            166
+          ],
+          "program": "sa.exe",
+          "name": "梅爾頓 ",
+          "slot": 223,
+          "portrait_alias": 28147,
+          "row_sha256": "1b1a013ba02f8187b45b5aee1ca8f1d7cada1a7daa1be661295bf27ba34e240b",
+          "label_relation": "EXPLICIT_TRAILING_SPACE_VARIANT"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            166
+          ],
+          "program": "sb.exe",
+          "name": "梅爾頓 ",
+          "slot": 223,
+          "portrait_alias": 28147,
+          "row_sha256": "1b1a013ba02f8187b45b5aee1ca8f1d7cada1a7daa1be661295bf27ba34e240b",
+          "label_relation": "EXPLICIT_TRAILING_SPACE_VARIANT"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            166
+          ],
+          "program": "sc.exe",
+          "name": "梅爾頓 ",
+          "slot": 223,
+          "portrait_alias": 28147,
+          "row_sha256": "1b1a013ba02f8187b45b5aee1ca8f1d7cada1a7daa1be661295bf27ba34e240b",
+          "label_relation": "EXPLICIT_TRAILING_SPACE_VARIANT"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            166
+          ],
+          "program": "sd.exe",
+          "name": "梅爾頓 ",
+          "slot": 223,
+          "portrait_alias": 28147,
+          "row_sha256": "1b1a013ba02f8187b45b5aee1ca8f1d7cada1a7daa1be661295bf27ba34e240b",
+          "label_relation": "EXPLICIT_TRAILING_SPACE_VARIANT"
+        }
+      ],
+      "carrier_qualification": "EXPLICIT_TRAILING_SPACE_VARIANT_ONLY_NOT_EXACT_LABEL_OR_OFFICIAL_IDENTITY",
+      "carrier_name_conflict": {
+        "catalogue_label": "梅爾頓",
+        "cn_original_label": "梅尔顿 ",
+        "tw_original_label": "梅爾頓 ",
+        "master_join": "NO_QUALIFIED_NAME_GRAPHIC_LINK",
+        "qualification": "Explicit trailing-space candidate only; do not trim globally or promote graphic identity."
       }
     },
     {
@@ -3777,7 +4894,7 @@
         "rendered_line_count": 122,
         "summary_start": 64,
         "table_header_line": 72,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "readback_url": "https://welovesa.com/pet.php?pet_id=104&pet_type=13",
         "readback_rendered_line_count": 122,
         "sample_lines": [
@@ -4533,38 +5650,415 @@
         "birth_summary_conflicts": 2,
         "zero_growth_eligible": 0,
         "printed_total_discrepancy_positions": 12
-      }
+      },
+      "candidate_comparisons": [
+        {
+          "template_id": 768,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            252
+          ],
+          "row_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+          "conditional_pointer": [
+            "rows",
+            252
+          ],
+          "base": [
+            26,
+            46,
+            24,
+            29
+          ],
+          "initnum": 28,
+          "bounds": [
+            [
+              55,
+              71
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "master_elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "master_capacity": 5,
+          "master_skill_slots": [
+            1,
+            2,
+            543,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100863,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "768": 15,
+        "NONE": 25
+      },
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            224
+          ],
+          "program": "sa_85_free.exe",
+          "name": "戈登尔顿",
+          "slot": 103,
+          "portrait_alias": 28148,
+          "row_sha256": "f4c66daeb32de879b35aa883d013199b9c3d0b86ae062b73288ec0b57f359071",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            224
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "戈登尔顿",
+          "slot": 103,
+          "portrait_alias": 28148,
+          "row_sha256": "f4c66daeb32de879b35aa883d013199b9c3d0b86ae062b73288ec0b57f359071",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            167
+          ],
+          "program": "sa.exe",
+          "name": "戈登爾頓",
+          "slot": 224,
+          "portrait_alias": 28148,
+          "row_sha256": "2f56af8dde73e149400e2e7b479eb85f5697dd2bd7af5f9a79b63d3cbb283050"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            167
+          ],
+          "program": "sb.exe",
+          "name": "戈登爾頓",
+          "slot": 224,
+          "portrait_alias": 28148,
+          "row_sha256": "2f56af8dde73e149400e2e7b479eb85f5697dd2bd7af5f9a79b63d3cbb283050"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            167
+          ],
+          "program": "sc.exe",
+          "name": "戈登爾頓",
+          "slot": 224,
+          "portrait_alias": 28148,
+          "row_sha256": "2f56af8dde73e149400e2e7b479eb85f5697dd2bd7af5f9a79b63d3cbb283050"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            167
+          ],
+          "program": "sd.exe",
+          "name": "戈登爾頓",
+          "slot": 224,
+          "portrait_alias": 28148,
+          "row_sha256": "2f56af8dde73e149400e2e7b479eb85f5697dd2bd7af5f9a79b63d3cbb283050"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
     }
   ],
   "summary": {
     "summary_pages": 8,
-    "complete_numeric_tables_pending_replay": 8,
+    "complete_numeric_tables_pending_replay": 0,
     "selected_anchor_pages": 0,
     "recorded_numeric_positions": 548,
     "official_field_closures": 0,
     "recorded_numeric_runs": 198,
-    "full_numeric_readback_pages": 6,
+    "full_numeric_readback_pages": 8,
     "unique_numeric_tuples_by_label": 198,
-    "full_numeric_readback_positions": 189,
+    "full_numeric_readback_positions": 548,
     "source_numeric_summary": {
       "eligible": 314,
       "birth_summary_conflicts": 92,
       "zero_growth_eligible": 1,
       "printed_total_discrepancy_positions": 179
-    }
+    },
+    "complete_numeric_pages": 8,
+    "numeric_positions": 548,
+    "numeric_groups": 198,
+    "candidate_templates": 8,
+    "empty_numeric_pages": 0,
+    "cn_positions": 16,
+    "tw_positions": 32,
+    "official_closures": 0
   },
   "source_readback": {
-    "status": "SUMMARIES_DIRECTLY_READ; INDEPENDENT_FULL_TABLE_REPLAY_PENDING",
-    "direct_http_environment": "DNS_RESOLUTION_FAILED",
-    "web_rendering": "ALL_EIGHT_PAGES_REACHED; some rendering line numbers shift by one",
-    "alternate_host": "welovesa.com reached all eight; 98/103 earlier full readback; 100/101/102/104 reopened and visually compared runs and boundaries, endpoints checked by script. 97/99 complete transcription and prior anchors match; independent full numeric comparison still pending for these two. No contributor handles collected."
+    "scope": "All eight tables reopened and manually visually compared; 97/99 full numeric ranges compared 2026-12-01, earlier 98/103 full tuple comparisons and 100/101/102/104 manual run comparisons plus scripted endpoints preserved. Page 97 one-line shift from prior anchors. No contributor handles collected.",
+    "rows": [
+      [
+        97,
+        282,
+        74,
+        278,
+        205
+      ],
+      [
+        98,
+        87,
+        74,
+        83,
+        10
+      ],
+      [
+        99,
+        230,
+        73,
+        226,
+        154
+      ],
+      [
+        100,
+        151,
+        75,
+        147,
+        73
+      ],
+      [
+        101,
+        107,
+        73,
+        103,
+        31
+      ],
+      [
+        102,
+        103,
+        73,
+        99,
+        27
+      ],
+      [
+        103,
+        78,
+        73,
+        74,
+        2
+      ],
+      [
+        104,
+        122,
+        73,
+        118,
+        46
+      ]
+    ],
+    "full_numeric_positions": 548,
+    "full_numeric_pages": 8,
+    "method": "Manual web-rendering readback, not automated byte-for-byte HTTP retranscription."
   },
   "replay": {
-    "status": "SOURCE_RUN_STRUCTURE_AND_SUMMARY_ARITHMETIC_VERIFIED_IN_CONNECTOR_JS; CONDITIONAL_MASTER_REPLAY_PENDING",
-    "candidate_master_join": "PENDING",
-    "conditional_bounds": "PENDING",
-    "portrait_pointer_checks": "PENDING"
+    "method": "178750 offset/allocation compositions per candidate; JS replay with float32 HP; count displayed multiplicity, exclude all-zero panels and zero growth from rounded checks. Pinned governance blobs read and row SHA equality checked; conditional bounds independently enumerated. Python CI pending.",
+    "summary": {
+      "positions": 548,
+      "groups": 198,
+      "distinct": 198,
+      "eligible": 314,
+      "zero_panel": 0,
+      "matches": 205,
+      "exclusions": 109,
+      "birth_conflict": 92,
+      "growth_conflict": 133,
+      "zero_growth": 1,
+      "printed_total_difference": 179
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        97,
+        205,
+        42,
+        42,
+        67,
+        0,
+        49,
+        18,
+        16,
+        13,
+        0,
+        63,
+        769
+      ],
+      [
+        98,
+        10,
+        10,
+        10,
+        7,
+        0,
+        5,
+        2,
+        1,
+        3,
+        0,
+        5,
+        459
+      ],
+      [
+        99,
+        154,
+        30,
+        30,
+        94,
+        0,
+        57,
+        37,
+        68,
+        93,
+        0,
+        53,
+        630
+      ],
+      [
+        100,
+        73,
+        29,
+        29,
+        65,
+        0,
+        54,
+        11,
+        3,
+        11,
+        0,
+        20,
+        616
+      ],
+      [
+        101,
+        31,
+        22,
+        22,
+        27,
+        0,
+        11,
+        16,
+        1,
+        11,
+        0,
+        15,
+        638
+      ],
+      [
+        102,
+        27,
+        27,
+        27,
+        13,
+        0,
+        13,
+        0,
+        0,
+        0,
+        1,
+        9,
+        618
+      ],
+      [
+        103,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        619
+      ],
+      [
+        104,
+        46,
+        36,
+        36,
+        40,
+        0,
+        15,
+        25,
+        2,
+        1,
+        0,
+        12,
+        808
+      ]
+    ],
+    "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Independently reread 97/99 (359 positions) then verify exact pinned master, conditional and portrait pointers for all eight; integrate existing query/verifier and require exact-head CI before merge."
+  "next": "After query/verifier integration and exact-head CI acceptance, next uncovered PC catalogue category 12; category 28 page 217 remains separate source gap. No official closures.",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  }
 }
