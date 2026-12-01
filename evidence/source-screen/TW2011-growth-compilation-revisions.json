@@ -1,0 +1,1291 @@
+{
+  "schema": "TW2011_GROWTH_COMPILATION_REVISIONS_R1",
+  "date": "2026-12-02",
+  "pet_base": "e91e1912bb5f13484487708497795d73dcb3f752",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Six selected high-version families from indexed 2011 player compilation; not entire post transcription or official master. Original post and earlier archived revision directly blocked.",
+  "original_assets_published": false,
+  "official_same_deployment_verified": false,
+  "sources": [
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=56374",
+      "edited": "2011-08-29T13:32:48",
+      "author": "star0258",
+      "access": "SEARCH_INDEX_TEXT_DIRECT_403",
+      "attributed_upstream": "17Play player submissions",
+      "sample_bounds_only": true
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=3940",
+      "edited": "2011-08-27T19:06:13",
+      "access": "SEARCH_INDEX_TEXT_DIRECT_403",
+      "relationship": "earlier revision of same titled compilation, not independent observations"
+    }
+  ],
+  "pins": {
+    "master": {
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "tw_album": {
+      "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "holy": {
+      "blob": "8ca7ce916fb2a290bab721bcee27470350a876b6",
+      "path": "evidence/source-screen/TW-catalogue-33-holy-dragons.json",
+      "pointer": [
+        "rows",
+        1
+      ]
+    },
+    "scorp": {
+      "blob": "04704a89f65da17c612d50cee661a403d7067b02",
+      "path": "evidence/source-screen/TW-catalogue-34-scorpions.json",
+      "pointers": [
+        [
+          "rows",
+          0
+        ],
+        [
+          "rows",
+          1
+        ],
+        [
+          "rows",
+          2
+        ],
+        [
+          "rows",
+          3
+        ]
+      ]
+    }
+  },
+  "holy_revision": {
+    "name": "布里薩爾",
+    "earlier_total": [
+      5.3,
+      5.46
+    ],
+    "earlier_attack": [
+      2.02,
+      2.18
+    ],
+    "later_total": [
+      5.2,
+      5.61
+    ],
+    "later_attack": [
+      2.02,
+      2.24
+    ],
+    "sample_independence_verified": false,
+    "master_graphic": 101866,
+    "conflicting_compiled_name": "奧斯卡",
+    "identity_verified": false
+  },
+  "acquisition_contexts": [
+    {
+      "family": "holy_dragon",
+      "points": 3999,
+      "kind": "REPORTED_POINTS_EXCHANGE"
+    },
+    {
+      "family": "scorpion",
+      "reported_pack": "天蠍座好運包",
+      "reported_price": 99,
+      "price_currency": null,
+      "random": true
+    },
+    {
+      "family": "dragon_boat_snake",
+      "kind": "REPORTED_DRAGON_BOAT_EVENT"
+    },
+    {
+      "family": "rat_year",
+      "kind": "REPORTED_JULY_SUMMER_EVENT_PANDORA_BOX"
+    },
+    {
+      "family": "pig_year",
+      "kind": "REPORTED_JULY_LAST_HUMAN_PET_AND_AUGUST_PANDORA_BOX"
+    },
+    {
+      "family": "orca",
+      "kind": "REPORTED_SURF_PACKS",
+      "reported_pack_values": [
+        299,
+        99
+      ],
+      "price_currency": null,
+      "first_pack_random_earth_water_and_tear_sea": true,
+      "second_pack_collect_characters_fire_wind_black": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "布里薩爾",
+      "family": "holy_dragon",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        5.2,
+        5.61
+      ],
+      "reported_attack_growth_min_max": [
+        2.02,
+        2.24
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 1177,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            457
+          ],
+          "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "史卡皮諾",
+      "family": "scorpion",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": null,
+      "reported_attack_growth_min_max": null,
+      "reported_sample_count": 0,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 35,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            19
+          ],
+          "row_sha256": "2aa99f92cfdb7c05a3bcd565e371f5435370c180e1f3f6875827df73e3825189",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            353
+          ],
+          "slot": 410,
+          "portrait_alias": 28478,
+          "row_sha256": "860733c0e9e09b36c459b5ea43b06eac6f5bd3be13a874a82036dfe06ffc1a23"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            353
+          ],
+          "slot": 410,
+          "portrait_alias": 28478,
+          "row_sha256": "860733c0e9e09b36c459b5ea43b06eac6f5bd3be13a874a82036dfe06ffc1a23"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            353
+          ],
+          "slot": 410,
+          "portrait_alias": 28478,
+          "row_sha256": "860733c0e9e09b36c459b5ea43b06eac6f5bd3be13a874a82036dfe06ffc1a23"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            353
+          ],
+          "slot": 410,
+          "portrait_alias": 28478,
+          "row_sha256": "860733c0e9e09b36c459b5ea43b06eac6f5bd3be13a874a82036dfe06ffc1a23"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "史卡皮克",
+      "family": "scorpion",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        90,
+        10,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        5.13,
+        5.13
+      ],
+      "reported_attack_growth_min_max": [
+        2.29,
+        2.29
+      ],
+      "reported_sample_count": 1,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 36,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            20
+          ],
+          "row_sha256": "c8fe353d217f831524fdd268f45d0f571795145e3f92d64b8fa3fd0c55b72385",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            354
+          ],
+          "slot": 411,
+          "portrait_alias": 28479,
+          "row_sha256": "84a4533a677d3185d4759cf84d8fde3398ea59fee550cc85fd811f26a3bcd18d"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            354
+          ],
+          "slot": 411,
+          "portrait_alias": 28479,
+          "row_sha256": "84a4533a677d3185d4759cf84d8fde3398ea59fee550cc85fd811f26a3bcd18d"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            354
+          ],
+          "slot": 411,
+          "portrait_alias": 28479,
+          "row_sha256": "84a4533a677d3185d4759cf84d8fde3398ea59fee550cc85fd811f26a3bcd18d"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            354
+          ],
+          "slot": 411,
+          "portrait_alias": 28479,
+          "row_sha256": "84a4533a677d3185d4759cf84d8fde3398ea59fee550cc85fd811f26a3bcd18d"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "史卡皮奧",
+      "family": "scorpion",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "reported_total_growth_min_max": [
+        5.34,
+        5.36
+      ],
+      "reported_attack_growth_min_max": [
+        2.56,
+        2.58
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 37,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            21
+          ],
+          "row_sha256": "e7819cff2cf18daf57dfc3f3e5139576c22cbc5fa14e956702a1b87b9c81698d",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            355
+          ],
+          "slot": 412,
+          "portrait_alias": 28480,
+          "row_sha256": "4ba3d4fa3fefb65d016d45577ca1d9803cbf7ac2800c411b89776de7eb409a73"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            355
+          ],
+          "slot": 412,
+          "portrait_alias": 28480,
+          "row_sha256": "4ba3d4fa3fefb65d016d45577ca1d9803cbf7ac2800c411b89776de7eb409a73"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            355
+          ],
+          "slot": 412,
+          "portrait_alias": 28480,
+          "row_sha256": "4ba3d4fa3fefb65d016d45577ca1d9803cbf7ac2800c411b89776de7eb409a73"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            355
+          ],
+          "slot": 412,
+          "portrait_alias": 28480,
+          "row_sha256": "4ba3d4fa3fefb65d016d45577ca1d9803cbf7ac2800c411b89776de7eb409a73"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "史卡皮頓",
+      "family": "scorpion",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        10,
+        90
+      ],
+      "reported_total_growth_min_max": null,
+      "reported_attack_growth_min_max": null,
+      "reported_sample_count": 0,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 38,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            22
+          ],
+          "row_sha256": "b4c0de854abf4ce45c7e83a57664feaa50582726989df413c37087677bfaa4e0",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            356
+          ],
+          "slot": 413,
+          "portrait_alias": 28481,
+          "row_sha256": "50e02638f5cfa0bdafcbad03d68fadbca799cdae0da4e5a7a890f8ae83937583"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            356
+          ],
+          "slot": 413,
+          "portrait_alias": 28481,
+          "row_sha256": "50e02638f5cfa0bdafcbad03d68fadbca799cdae0da4e5a7a890f8ae83937583"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            356
+          ],
+          "slot": 413,
+          "portrait_alias": 28481,
+          "row_sha256": "50e02638f5cfa0bdafcbad03d68fadbca799cdae0da4e5a7a890f8ae83937583"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            356
+          ],
+          "slot": 413,
+          "portrait_alias": 28481,
+          "row_sha256": "50e02638f5cfa0bdafcbad03d68fadbca799cdae0da4e5a7a890f8ae83937583"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "卡恩格登",
+      "family": "dragon_boat_snake",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.87,
+        5.4
+      ],
+      "reported_attack_growth_min_max": [
+        1.88,
+        2.12
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 957,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            323
+          ],
+          "row_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            232
+          ],
+          "slot": 289,
+          "portrait_alias": 28358,
+          "row_sha256": "9c9ed0b35ca978d9a8b3f88c6758897c22ddb27689cc547e49cf71493a5e85a2"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            232
+          ],
+          "slot": 289,
+          "portrait_alias": 28358,
+          "row_sha256": "9c9ed0b35ca978d9a8b3f88c6758897c22ddb27689cc547e49cf71493a5e85a2"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            232
+          ],
+          "slot": 289,
+          "portrait_alias": 28358,
+          "row_sha256": "9c9ed0b35ca978d9a8b3f88c6758897c22ddb27689cc547e49cf71493a5e85a2"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            232
+          ],
+          "slot": 289,
+          "portrait_alias": 28358,
+          "row_sha256": "9c9ed0b35ca978d9a8b3f88c6758897c22ddb27689cc547e49cf71493a5e85a2"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "卡恩米茲",
+      "family": "dragon_boat_snake",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        70,
+        30,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.64,
+        5.15
+      ],
+      "reported_attack_growth_min_max": [
+        1.83,
+        2.06
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 958,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            324
+          ],
+          "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            233
+          ],
+          "slot": 290,
+          "portrait_alias": 28356,
+          "row_sha256": "5d16a11e33fd5ee4ce97262f6d947ac25149b3789af8efd5dbe381e821728c9d"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            233
+          ],
+          "slot": 290,
+          "portrait_alias": 28356,
+          "row_sha256": "5d16a11e33fd5ee4ce97262f6d947ac25149b3789af8efd5dbe381e821728c9d"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            233
+          ],
+          "slot": 290,
+          "portrait_alias": 28356,
+          "row_sha256": "5d16a11e33fd5ee4ce97262f6d947ac25149b3789af8efd5dbe381e821728c9d"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            233
+          ],
+          "slot": 290,
+          "portrait_alias": 28356,
+          "row_sha256": "5d16a11e33fd5ee4ce97262f6d947ac25149b3789af8efd5dbe381e821728c9d"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "卡恩法爾",
+      "family": "dragon_boat_snake",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        70,
+        30
+      ],
+      "reported_total_growth_min_max": [
+        4.77,
+        5.36
+      ],
+      "reported_attack_growth_min_max": [
+        2.08,
+        2.31
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 959,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            325
+          ],
+          "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            234
+          ],
+          "slot": 291,
+          "portrait_alias": 28357,
+          "row_sha256": "3d689e90d8d0d285e55b66309ce111b4dc15aa29c7f4a31c49e8fd98389811e9"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            234
+          ],
+          "slot": 291,
+          "portrait_alias": 28357,
+          "row_sha256": "3d689e90d8d0d285e55b66309ce111b4dc15aa29c7f4a31c49e8fd98389811e9"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            234
+          ],
+          "slot": 291,
+          "portrait_alias": 28357,
+          "row_sha256": "3d689e90d8d0d285e55b66309ce111b4dc15aa29c7f4a31c49e8fd98389811e9"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            234
+          ],
+          "slot": 291,
+          "portrait_alias": 28357,
+          "row_sha256": "3d689e90d8d0d285e55b66309ce111b4dc15aa29c7f4a31c49e8fd98389811e9"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "卡恩修比",
+      "family": "dragon_boat_snake",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        30,
+        0,
+        0,
+        70
+      ],
+      "reported_total_growth_min_max": [
+        4.84,
+        5.45
+      ],
+      "reported_attack_growth_min_max": [
+        1.9,
+        2.15
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [
+        {
+          "template_id": 960,
+          "pointer": [
+            "pet_flag_1_field_projections",
+            326
+          ],
+          "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+          "element_exact": true
+        }
+      ],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            235
+          ],
+          "slot": 292,
+          "portrait_alias": 28359,
+          "row_sha256": "ccd8d90282fea56caaa1f064b8a7e8a397edf12ff9ab2356bf1d95852d11ffcc"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            235
+          ],
+          "slot": 292,
+          "portrait_alias": 28359,
+          "row_sha256": "ccd8d90282fea56caaa1f064b8a7e8a397edf12ff9ab2356bf1d95852d11ffcc"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            235
+          ],
+          "slot": 292,
+          "portrait_alias": 28359,
+          "row_sha256": "ccd8d90282fea56caaa1f064b8a7e8a397edf12ff9ab2356bf1d95852d11ffcc"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            235
+          ],
+          "slot": 292,
+          "portrait_alias": 28359,
+          "row_sha256": "ccd8d90282fea56caaa1f064b8a7e8a397edf12ff9ab2356bf1d95852d11ffcc"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "米多亞",
+      "family": "rat_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        60,
+        40,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.97,
+        5.41
+      ],
+      "reported_attack_growth_min_max": [
+        2.07,
+        2.23
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "米樂多",
+      "family": "rat_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        60,
+        40,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.66,
+        5.2
+      ],
+      "reported_attack_growth_min_max": [
+        1.99,
+        2.21
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "米多多",
+      "family": "rat_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        60,
+        40
+      ],
+      "reported_total_growth_min_max": [
+        4.95,
+        5.34
+      ],
+      "reported_attack_growth_min_max": [
+        2.25,
+        2.39
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "米尼樂",
+      "family": "rat_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        40,
+        0,
+        0,
+        60
+      ],
+      "reported_total_growth_min_max": [
+        4.95,
+        5.43
+      ],
+      "reported_attack_growth_min_max": [
+        2.07,
+        2.29
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "烏薩高登",
+      "family": "pig_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.79,
+        5.27
+      ],
+      "reported_attack_growth_min_max": [
+        1.95,
+        2.15
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "烏圖高登",
+      "family": "pig_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.67,
+        5.11
+      ],
+      "reported_attack_growth_min_max": [
+        2.02,
+        2.24
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "烏米高登",
+      "family": "pig_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.83,
+        5.38
+      ],
+      "reported_attack_growth_min_max": [
+        2.17,
+        2.4
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "烏多高登",
+      "family": "pig_year",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        0,
+        100
+      ],
+      "reported_total_growth_min_max": [
+        4.99,
+        5.37
+      ],
+      "reported_attack_growth_min_max": [
+        2.13,
+        2.3
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "夏波",
+      "family": "orca",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "reported_total_growth_min_max": [
+        4.55,
+        4.97
+      ],
+      "reported_attack_growth_min_max": [
+        1.89,
+        2.07
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "夏克",
+      "family": "orca",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.5,
+        5.18
+      ],
+      "reported_attack_growth_min_max": [
+        1.9,
+        2.15
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            489
+          ],
+          "slot": 549,
+          "portrait_alias": 28646,
+          "row_sha256": "31cbbefc3f87a739d009ccb04a95e32bbf5cd85ef12e281cb77f8a3d6d9bfdb8"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            489
+          ],
+          "slot": 549,
+          "portrait_alias": 28646,
+          "row_sha256": "31cbbefc3f87a739d009ccb04a95e32bbf5cd85ef12e281cb77f8a3d6d9bfdb8"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "夏基",
+      "family": "orca",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        20,
+        80,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        4.76,
+        5.02
+      ],
+      "reported_attack_growth_min_max": [
+        2.22,
+        2.27
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            490
+          ],
+          "slot": 550,
+          "portrait_alias": 28647,
+          "row_sha256": "efdb3329ba8a0622266e32b9e257dd3b0410add6b7bf03cdf862e293e63b0488"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            490
+          ],
+          "slot": 550,
+          "portrait_alias": 28647,
+          "row_sha256": "efdb3329ba8a0622266e32b9e257dd3b0410add6b7bf03cdf862e293e63b0488"
+        }
+      ],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "夏莫",
+      "family": "orca",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "reported_total_growth_min_max": [
+        4.61,
+        5.15
+      ],
+      "reported_attack_growth_min_max": [
+        1.97,
+        2.14
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    },
+    {
+      "name": "夏樂地",
+      "family": "orca",
+      "qualification": "INDEXED_PERIOD_PLAYER_COMPILATION_DIRECT_403",
+      "elements": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "reported_total_growth_min_max": [
+        5.01,
+        5.51
+      ],
+      "reported_attack_growth_min_max": [
+        2.07,
+        2.29
+      ],
+      "reported_sample_count": null,
+      "rebirth_scope": null,
+      "reported_bounds_are_theoretical": false,
+      "master_candidates": [],
+      "tw_album_candidates": [],
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "actual_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "selected_rows": 22,
+    "rows_with_numeric_context": 20,
+    "explicit_no_samples": 2,
+    "one_sample": 1,
+    "exact_master_label_rows": 9,
+    "exact_tw_album_label_rows": 11,
+    "exact_tw_album_positions": 39,
+    "official_field_closures": 0
+  },
+  "next": "Continue original-source field gaps. Reopen these indexed observations only with direct source or independently attributable measurements, and do not repeat full catalogue replay."
+}
