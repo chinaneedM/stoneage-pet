@@ -1081,7 +1081,7 @@ def period_numeric_rows(read=read_local):
         require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
                 and sum(r["reported_element_points"]) == 10 and r["reported_capacity"] == 4
                 and not r["candidate_comparisons"] and r["master_exact_label_matches"] == 0, "cat57 source and missing master")
-        for k,n,pin in (("cn_compiled_positions",0 if dragons else 2,"cn_album"),("tw_compiled_positions",3,"tw_album")):
+        for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",3,"tw_album")):
             require(len(r[k]) == n and all(v["blob"] == wing["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat57 carrier pointer")
         seen_samples = {}
         counts = Counter()
@@ -1528,7 +1528,7 @@ def period_numeric_rows(read=read_local):
                                        int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
                 require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"]
                         and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
-            for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",([4,4,4,2,2,0,0,0][i] if cetaceans else (0 if pigs or rats or dragons else (1 if dogs else (3 if holy or chickens or (lions and i>=4) else 4)))),"tw_album")):
+            for k,n,pin in (("cn_compiled_positions",0 if dragons else 2,"cn_album"),("tw_compiled_positions",([4,4,4,2,2,0,0,0][i] if cetaceans else (0 if pigs or rats or dragons else (1 if dogs else (3 if holy or chickens or (lions and i>=4) else 4)))),"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
             start = (94 if r["web_id"] in (227,228) else 95) if horses else (95 if i<2 else 94) if dragons else 95 if monkeys or pigs or rats else (94 if i==3 else 95) if chickens or dogs else (74 if cetaceans else ((72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))))
             seen47 = {}
