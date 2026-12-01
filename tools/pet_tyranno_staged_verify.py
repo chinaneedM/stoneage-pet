@@ -181,6 +181,57 @@ def verify_birds():
     print("PET_BIRDS_REPLAY_PASS complete_tables=8 total_positions=1245 official_closures=0")
 
 
+def verify_flying_dragons():
+    data=load(PREFIX+"TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",read_local)
+    no_promotion(data)
+    receipt=data["replay"]
+    require([r["web_id"] for r in data["rows"]]==list(range(177,185)), "flying dragon index")
+    ids=[271,272,273,274,803,804,805,806]
+    totals=Counter()
+    for i,row in enumerate(data["rows"]):
+        candidates=row["candidate_comparisons"]
+        require([c["template_id"] for c in candidates]==[ids[i]],"flying dragon candidate identity")
+        tally=replay(candidates[0])
+        pos,end=row["source"]["sample_lines"]
+        require(end==row["source"]["rendered_line_count"]-4 and row["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE","flying dragon table boundary")
+        counts=Counter()
+        seen=set()
+        for group in row["sample_groups"]:
+            lo,hi=group["lines"]
+            v=group["values"]
+            n=hi-lo+1
+            require(lo==pos and n>0 and len(v)==11,"flying dragon line continuity")
+            pos=hi+1
+            seen.add(tuple(v))
+            zg=not any(v[6:10])
+            zp=not any(v[2:6])
+            counts["positions"]+=n
+            counts["zero_growth"]+=n*zg
+            counts["printed_total_difference"]+=n*(sum(cents(x) for x in v[7:10])!=cents(v[10]))
+            if v[0]==0 and v[1]==1:
+                counts["zero_panel"]+=n*zp
+                if not zp:
+                    match=tally[tuple(v[2:6])]>0
+                    counts["eligible"]+=n
+                    counts["matches"]+=n*match
+                    counts["exclusions"]+=n*(not match)
+                    counts["birth_conflict"]+=n*any(not l<=x<=h for x,(l,h) in zip(v[2:6],row["reported_birth_bounds"]))
+                    counts["growth_conflict"]+=n*(not zg and any(not cents(l)<=cents(x)<=cents(h) for x,(l,h) in zip(v[6:10],row["reported_growth_bounds"])))
+        counts["groups"]=len(row["sample_groups"])
+        counts["distinct"]=len(seen)
+        counts["distinct_candidate_panels"]=len(tally)
+        require(pos==end+1 and counts["positions"]==row["numeric_positions"],"flying dragon page counts")
+        require([row["web_id"]]+[counts[k] for k in receipt["columns"][1:]]==receipt["rows"][i],"flying dragon independent per-page totals")
+        totals.update(counts)
+    require(all(totals[k]==v for k,v in receipt["summary"].items()),"flying dragon family totals")
+    require(data["rows"][1]["sample_groups"][-1]["values"][0]==10,"literal rebirth sentinel")
+    require(data["rows"][3]["reported_growth_bounds"][0][1]==1199,"literal HP growth maximum")
+    require(data["rows"][6]["reported_growth_bounds"]==[[0,0]]*4,"zero reported growth range")
+    require(data["summary"]["official_closures"]==receipt["official_closures"]==0,"flying dragon official boundary")
+    print("PET_FLYING_DRAGON_REPLAY_PASS complete_tables=8 total_positions=196 eligible=132 zero_panel=9 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
+    verify_flying_dragons()
