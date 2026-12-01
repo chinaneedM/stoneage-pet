@@ -1,0 +1,4332 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.30.horses.part1.r1",
+  "date": "2026-12-01",
+  "pet_base": "e73d444b848ec49cf5bafe17241074be45cd139d",
+  "governance": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "family_index": {
+    "url": "https://welovesa.com/pet.php?pet_type=30",
+    "indexed_pages": 29,
+    "covered_pages": 2,
+    "page_coverage_complete": false,
+    "remaining_horse_web_ids": [
+      227,
+      228
+    ],
+    "remaining_pages": 27
+  },
+  "sources": [
+    {
+      "id": "CAT225",
+      "url": "https://welovesa.com/pet.php?pet_id=225&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        161
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT226",
+      "url": "https://welovesa.com/pet.php?pet_id=226&pet_type=30",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        86,
+        91
+      ],
+      "sample_lines": [
+        95,
+        151
+      ],
+      "page_sample_coverage_complete": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "葛雷基歐",
+      "source_id": "CAT225",
+      "web_id": 225,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        8,
+        0,
+        0,
+        2
+      ],
+      "reported_capacity": 7,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          59,
+          91
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          7.689,
+          11.304
+        ],
+        [
+          1.927,
+          2.824
+        ],
+        [
+          1.536,
+          2.088
+        ],
+        [
+          0.983,
+          1.456
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島I"
+      },
+      "prior_legacy_ref": {
+        "path": "evidence/source-screen/legacy-catalogue-29-32-field-screen.json",
+        "blob": "6def852774f299519c130c5b7b1a881226fc71e8",
+        "pointer": [
+          "rows",
+          0
+        ],
+        "legacy_number": 225,
+        "legacy_name": "葛雷基欧",
+        "dated_pointers": [
+          [
+            "rows",
+            228
+          ]
+        ]
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 901,
+          "master_name": "葛雷基歐",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            310
+          ],
+          "row_sha256": "448b6d664c3084910b474d35c43cad5e5d25cf2dec8dafa7689c25c3df768909",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            310
+          ],
+          "base": [
+            24,
+            40,
+            27,
+            22
+          ],
+          "initnum": 39,
+          "bounds": [
+            [
+              70,
+              93
+            ],
+            [
+              17,
+              22
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              7,
+              13
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 2206,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 7,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101152,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "master_native_graphic_names": {}
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            281
+          ],
+          "program": "sa_85_free.exe",
+          "name": "葛雷基欧",
+          "face": 28343,
+          "row_sha256": "51ea06ef5f41d55140ed71cfda55b8965b03a228e547cedf0a2ad83bba40e3cd"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            281
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "葛雷基欧",
+          "face": 28343,
+          "row_sha256": "51ea06ef5f41d55140ed71cfda55b8965b03a228e547cedf0a2ad83bba40e3cd"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            224
+          ],
+          "name": "葛雷基歐",
+          "face": 28343,
+          "row_sha256": "d2da41ad33afe73742e70b686cdd54aff65a06fdf14c7c7ca5e0a3ceb53ebc82"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            224
+          ],
+          "name": "葛雷基歐",
+          "face": 28343,
+          "row_sha256": "d2da41ad33afe73742e70b686cdd54aff65a06fdf14c7c7ca5e0a3ceb53ebc82"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            224
+          ],
+          "name": "葛雷基歐",
+          "face": 28343,
+          "row_sha256": "d2da41ad33afe73742e70b686cdd54aff65a06fdf14c7c7ca5e0a3ceb53ebc82"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            224
+          ],
+          "name": "葛雷基歐",
+          "face": 28343,
+          "row_sha256": "d2da41ad33afe73742e70b686cdd54aff65a06fdf14c7c7ca5e0a3ceb53ebc82"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            73,
+            17,
+            12,
+            11
+          ],
+          "reported_growth": [
+            0.82,
+            0.19,
+            0.14,
+            0.13
+          ],
+          "reported_total": 0.46,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 10
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            73,
+            17,
+            12,
+            11
+          ],
+          "reported_growth": [
+            0.82,
+            0.19,
+            0.14,
+            0.13
+          ],
+          "reported_total": 0.46,
+          "exact_duplicate_of_line": 95,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 10
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 2,
+          "panel": [
+            62,
+            14,
+            9,
+            7
+          ],
+          "reported_growth": [
+            9.55,
+            2.14,
+            1.19,
+            1.07
+          ],
+          "reported_total": 4.4,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 98,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            61,
+            14,
+            8,
+            7
+          ],
+          "reported_growth": [
+            10.58,
+            2.4,
+            1.54,
+            1.21
+          ],
+          "reported_total": 5.16,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 99,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            18,
+            14,
+            8
+          ],
+          "reported_growth": [
+            9.53,
+            2.24,
+            1.81,
+            1.1
+          ],
+          "reported_total": 5.16,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 522
+        },
+        {
+          "line": 100,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            76,
+            18,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.09,
+            2.32,
+            1.73,
+            1.12
+          ],
+          "reported_total": 5.17,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 232
+        },
+        {
+          "line": 101,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            78,
+            18,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.3,
+            2.25,
+            1.69,
+            1.26
+          ],
+          "reported_total": 5.21,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 289
+        },
+        {
+          "line": 102,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            77,
+            19,
+            14,
+            8
+          ],
+          "reported_growth": [
+            9.16,
+            2.41,
+            1.69,
+            1.11
+          ],
+          "reported_total": 5.21,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 516
+        },
+        {
+          "line": 103,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            78,
+            18,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.3,
+            2.25,
+            1.69,
+            1.26
+          ],
+          "reported_total": 5.21,
+          "exact_duplicate_of_line": 101,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 289
+        },
+        {
+          "line": 104,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.74,
+            2.34,
+            1.7,
+            1.2
+          ],
+          "reported_total": 5.24,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 412
+        },
+        {
+          "line": 105,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.74,
+            2.34,
+            1.7,
+            1.2
+          ],
+          "reported_total": 5.24,
+          "exact_duplicate_of_line": 104,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 412
+        },
+        {
+          "line": 106,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.74,
+            2.34,
+            1.7,
+            1.2
+          ],
+          "reported_total": 5.24,
+          "exact_duplicate_of_line": 104,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 412
+        },
+        {
+          "line": 107,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            18,
+            15,
+            9
+          ],
+          "reported_growth": [
+            9.97,
+            2.29,
+            1.74,
+            1.25
+          ],
+          "reported_total": 5.28,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 236
+        },
+        {
+          "line": 108,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            78,
+            21,
+            12,
+            9
+          ],
+          "reported_growth": [
+            9.6,
+            2.54,
+            1.57,
+            1.18
+          ],
+          "reported_total": 5.28,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 109,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            19,
+            15,
+            10
+          ],
+          "reported_growth": [
+            9.76,
+            2.29,
+            1.82,
+            1.2
+          ],
+          "reported_total": 5.31,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 73
+        },
+        {
+          "line": 110,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            64,
+            15,
+            9,
+            9
+          ],
+          "reported_growth": [
+            10.38,
+            2.39,
+            1.45,
+            1.5
+          ],
+          "reported_total": 5.33,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 111,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            20,
+            15,
+            8
+          ],
+          "reported_growth": [
+            9.64,
+            2.43,
+            1.84,
+            1.11
+          ],
+          "reported_total": 5.38,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 163
+        },
+        {
+          "line": 112,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            15,
+            10
+          ],
+          "reported_growth": [
+            10.04,
+            2.39,
+            1.79,
+            1.21
+          ],
+          "reported_total": 5.38,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 127
+        },
+        {
+          "line": 113,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            20,
+            15,
+            9
+          ],
+          "reported_growth": [
+            10.07,
+            2.45,
+            1.89,
+            1.06
+          ],
+          "reported_total": 5.4,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 99
+        },
+        {
+          "line": 114,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            18,
+            14,
+            11
+          ],
+          "reported_growth": [
+            9.88,
+            2.25,
+            1.89,
+            1.27
+          ],
+          "reported_total": 5.41,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 184
+        },
+        {
+          "line": 115,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            78,
+            20,
+            14,
+            9
+          ],
+          "reported_growth": [
+            9.7,
+            2.43,
+            1.77,
+            1.21
+          ],
+          "reported_total": 5.42,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 625
+        },
+        {
+          "line": 116,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            59,
+            14,
+            9,
+            7
+          ],
+          "reported_growth": [
+            10.67,
+            2.4,
+            1.63,
+            1.4
+          ],
+          "reported_total": 5.42,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 117,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            19,
+            16,
+            9
+          ],
+          "reported_growth": [
+            10.11,
+            2.44,
+            1.89,
+            1.11
+          ],
+          "reported_total": 5.44,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 245
+        },
+        {
+          "line": 118,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            21,
+            15,
+            10
+          ],
+          "reported_growth": [
+            10.15,
+            2.42,
+            1.78,
+            1.24
+          ],
+          "reported_total": 5.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 10
+        },
+        {
+          "line": 119,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            76,
+            20,
+            15,
+            9
+          ],
+          "reported_growth": [
+            9.57,
+            2.4,
+            1.84,
+            1.21
+          ],
+          "reported_total": 5.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 167
+        },
+        {
+          "line": 120,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            76,
+            20,
+            15,
+            9
+          ],
+          "reported_growth": [
+            9.57,
+            2.4,
+            1.84,
+            1.21
+          ],
+          "reported_total": 5.45,
+          "exact_duplicate_of_line": 119,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 167
+        },
+        {
+          "line": 121,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            76,
+            19,
+            15,
+            9
+          ],
+          "reported_growth": [
+            9.6,
+            2.4,
+            1.84,
+            1.21
+          ],
+          "reported_total": 5.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 638
+        },
+        {
+          "line": 122,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            21,
+            15,
+            10
+          ],
+          "reported_growth": [
+            10.11,
+            2.41,
+            1.8,
+            1.24
+          ],
+          "reported_total": 5.46,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 10
+        },
+        {
+          "line": 123,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            20,
+            14,
+            9
+          ],
+          "reported_growth": [
+            9.92,
+            2.44,
+            1.77,
+            1.26
+          ],
+          "reported_total": 5.47,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 130
+        },
+        {
+          "line": 124,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            86,
+            19,
+            15,
+            9
+          ],
+          "reported_growth": [
+            10.14,
+            2.45,
+            1.9,
+            1.15
+          ],
+          "reported_total": 5.5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 112
+        },
+        {
+          "line": 125,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            19,
+            16,
+            10
+          ],
+          "reported_growth": [
+            10,
+            2.45,
+            1.89,
+            1.19
+          ],
+          "reported_total": 5.53,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 77
+        },
+        {
+          "line": 126,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            84,
+            19,
+            15,
+            10
+          ],
+          "reported_growth": [
+            10.03,
+            2.46,
+            1.9,
+            1.2
+          ],
+          "reported_total": 5.57,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 84
+        },
+        {
+          "line": 127,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            92,
+            20,
+            14,
+            12
+          ],
+          "reported_growth": [
+            11.06,
+            2.47,
+            1.87,
+            1.56
+          ],
+          "reported_total": 5.89,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 128,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            92,
+            20,
+            14,
+            12
+          ],
+          "reported_growth": [
+            11.06,
+            2.47,
+            1.87,
+            1.56
+          ],
+          "reported_total": 5.89,
+          "exact_duplicate_of_line": 127,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 129,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            92,
+            20,
+            14,
+            12
+          ],
+          "reported_growth": [
+            11.06,
+            2.47,
+            1.87,
+            1.56
+          ],
+          "reported_total": 5.89,
+          "exact_duplicate_of_line": 127,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 130,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            95,
+            21,
+            15,
+            12
+          ],
+          "reported_growth": [
+            11.62,
+            2.49,
+            1.89,
+            1.53
+          ],
+          "reported_total": 5.91,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 131,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            93,
+            21,
+            17,
+            11
+          ],
+          "reported_growth": [
+            11.36,
+            2.55,
+            2.16,
+            1.48
+          ],
+          "reported_total": 6.18,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 132,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            93,
+            21,
+            17,
+            11
+          ],
+          "reported_growth": [
+            11.35,
+            2.55,
+            2.16,
+            1.49
+          ],
+          "reported_total": 6.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 133,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            111,
+            21,
+            17,
+            14
+          ],
+          "reported_growth": [
+            13.13,
+            2.79,
+            2.1,
+            1.74
+          ],
+          "reported_total": 6.63,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 134,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            18,
+            15,
+            12
+          ],
+          "reported_growth": [
+            13.73,
+            2.94,
+            2.4,
+            1.9
+          ],
+          "reported_total": 7.24,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 135,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            18,
+            15,
+            12
+          ],
+          "reported_growth": [
+            13.74,
+            2.94,
+            2.4,
+            1.9
+          ],
+          "reported_total": 7.24,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 136,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            18,
+            15,
+            12
+          ],
+          "reported_growth": [
+            13.79,
+            2.9,
+            2.43,
+            1.96
+          ],
+          "reported_total": 7.3,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 137,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            100,
+            24,
+            18,
+            12
+          ],
+          "reported_growth": [
+            12.99,
+            3.02,
+            2.42,
+            2.01
+          ],
+          "reported_total": 7.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 138,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            19,
+            16,
+            11
+          ],
+          "reported_growth": [
+            13.91,
+            3.06,
+            2.5,
+            1.91
+          ],
+          "reported_total": 7.48,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 139,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            17,
+            13,
+            11
+          ],
+          "reported_growth": [
+            16.24,
+            3.37,
+            2.6,
+            2.22
+          ],
+          "reported_total": 8.18,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 140,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            72,
+            15,
+            10,
+            12
+          ],
+          "reported_growth": [
+            11.9,
+            2.43,
+            1.49,
+            1.9
+          ],
+          "reported_total": 5.82,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 141,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            94,
+            20,
+            16,
+            10
+          ],
+          "reported_growth": [
+            11.2,
+            2.54,
+            1.98,
+            1.39
+          ],
+          "reported_total": 5.91,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 142,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            86,
+            20,
+            18,
+            10
+          ],
+          "reported_growth": [
+            11.06,
+            2.6,
+            2.23,
+            1.36
+          ],
+          "reported_total": 6.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 143,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            100,
+            21,
+            17,
+            12
+          ],
+          "reported_growth": [
+            12.13,
+            2.66,
+            2.1,
+            1.49
+          ],
+          "reported_total": 6.25,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 144,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            100,
+            21,
+            17,
+            12
+          ],
+          "reported_growth": [
+            12.13,
+            2.66,
+            2.1,
+            1.49
+          ],
+          "reported_total": 6.25,
+          "exact_duplicate_of_line": 143,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 145,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            99,
+            22,
+            18,
+            12
+          ],
+          "reported_growth": [
+            12.13,
+            2.78,
+            2.3,
+            1.54
+          ],
+          "reported_total": 6.62,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 146,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            111,
+            22,
+            18,
+            15
+          ],
+          "reported_growth": [
+            13.42,
+            2.75,
+            2.29,
+            1.88
+          ],
+          "reported_total": 6.92,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 147,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            111,
+            22,
+            18,
+            15
+          ],
+          "reported_growth": [
+            13.42,
+            2.75,
+            2.29,
+            1.88
+          ],
+          "reported_total": 6.92,
+          "exact_duplicate_of_line": 146,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 148,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            111,
+            22,
+            18,
+            15
+          ],
+          "reported_growth": [
+            13.42,
+            2.75,
+            2.29,
+            1.88
+          ],
+          "reported_total": 6.92,
+          "exact_duplicate_of_line": 146,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 149,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            104,
+            21,
+            19,
+            15
+          ],
+          "reported_growth": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reported_total": 0,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": true,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 150,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            107,
+            20,
+            19,
+            13
+          ],
+          "reported_growth": [
+            13.03,
+            2.56,
+            2.26,
+            1.73
+          ],
+          "reported_total": 6.54,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 151,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            107,
+            22,
+            20,
+            12
+          ],
+          "reported_growth": [
+            13.16,
+            2.73,
+            2.46,
+            1.64
+          ],
+          "reported_total": 6.83,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 152,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            107,
+            22,
+            20,
+            12
+          ],
+          "reported_growth": [
+            13.16,
+            2.73,
+            2.47,
+            1.65
+          ],
+          "reported_total": 6.84,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 153,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            109,
+            23,
+            20,
+            14
+          ],
+          "reported_growth": [
+            13.4,
+            2.82,
+            2.53,
+            1.73
+          ],
+          "reported_total": 7.07,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 154,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            110,
+            23,
+            20,
+            14
+          ],
+          "reported_growth": [
+            13.5,
+            2.87,
+            2.58,
+            1.78
+          ],
+          "reported_total": 7.22,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 155,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            109,
+            23,
+            19,
+            16
+          ],
+          "reported_growth": [
+            13.52,
+            2.85,
+            2.52,
+            1.87
+          ],
+          "reported_total": 7.24,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 156,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            104,
+            24,
+            20,
+            14
+          ],
+          "reported_growth": [
+            12.86,
+            2.89,
+            2.43,
+            1.98
+          ],
+          "reported_total": 7.3,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 157,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            114,
+            24,
+            20,
+            17
+          ],
+          "reported_growth": [
+            13.78,
+            2.99,
+            2.35,
+            2.15
+          ],
+          "reported_total": 7.5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 158,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            131,
+            25,
+            23,
+            18
+          ],
+          "reported_growth": [
+            16.02,
+            3.05,
+            2.78,
+            2.31
+          ],
+          "reported_total": 8.14,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 159,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            131,
+            25,
+            23,
+            18
+          ],
+          "reported_growth": [
+            16.02,
+            3.05,
+            2.78,
+            2.31
+          ],
+          "reported_total": 8.14,
+          "exact_duplicate_of_line": 158,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 160,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            131,
+            25,
+            23,
+            18
+          ],
+          "reported_growth": [
+            16.06,
+            3.06,
+            2.79,
+            2.31
+          ],
+          "reported_total": 8.16,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 161,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            131,
+            25,
+            23,
+            18
+          ],
+          "reported_growth": [
+            16.06,
+            3.06,
+            2.79,
+            2.31
+          ],
+          "reported_total": 8.16,
+          "exact_duplicate_of_line": 160,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 67,
+        "distinct_tuples": 55,
+        "zero_rebirth_level1_rows": 44,
+        "non_level1_rows": 1,
+        "zero_growth_rows": 1,
+        "birth_conflict_rows": 9,
+        "growth_conflict_rows": 16,
+        "printed_total_differences": 25,
+        "joint_matches": 27,
+        "joint_exclusions": 17
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "葛雷洛比",
+      "source_id": "CAT226",
+      "web_id": 226,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "reported_capacity": 7,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          71,
+          87
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          8.533,
+          15.697
+        ],
+        [
+          1.948,
+          2.464
+        ],
+        [
+          1.531,
+          1.768
+        ],
+        [
+          0.99,
+          1.292
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島I"
+      },
+      "prior_legacy_ref": {
+        "path": "evidence/source-screen/legacy-catalogue-29-32-field-screen.json",
+        "blob": "6def852774f299519c130c5b7b1a881226fc71e8",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "legacy_number": 226,
+        "legacy_name": "葛雷洛比",
+        "dated_pointers": [
+          [
+            "rows",
+            229
+          ]
+        ]
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 902,
+          "master_name": "葛雷洛比",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            311
+          ],
+          "row_sha256": "1063648c3709a71ca6ea1d68d119e400ef1d35c099549dd8a0af5331885c3f71",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            311
+          ],
+          "base": [
+            27,
+            40,
+            24,
+            22
+          ],
+          "initnum": 39,
+          "bounds": [
+            [
+              74,
+              96
+            ],
+            [
+              17,
+              22
+            ],
+            [
+              11,
+              17
+            ],
+            [
+              7,
+              13
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 2258,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_capacity": 7,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101153,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "master_native_graphic_names": {}
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            282
+          ],
+          "program": "sa_85_free.exe",
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "cd17b86560f69682076a90b1718fb7b9ccf961b62a3edaef0e86863fc5aee5ac"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            282
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "cd17b86560f69682076a90b1718fb7b9ccf961b62a3edaef0e86863fc5aee5ac"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            225
+          ],
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "89044fb2939e106db475be5ef34148ee81eaef652b172a522452fedd4ff92638"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            225
+          ],
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "89044fb2939e106db475be5ef34148ee81eaef652b172a522452fedd4ff92638"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            225
+          ],
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "89044fb2939e106db475be5ef34148ee81eaef652b172a522452fedd4ff92638"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            225
+          ],
+          "name": "葛雷洛比",
+          "face": 28341,
+          "row_sha256": "89044fb2939e106db475be5ef34148ee81eaef652b172a522452fedd4ff92638"
+        }
+      ],
+      "samples": [
+        {
+          "line": 95,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            12,
+            10,
+            8
+          ],
+          "reported_growth": [
+            10.3,
+            1.69,
+            1.38,
+            1.26
+          ],
+          "reported_total": 4.32,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 96,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            18,
+            12,
+            10
+          ],
+          "reported_growth": [
+            9.85,
+            2.25,
+            1.53,
+            1.2
+          ],
+          "reported_total": 4.98,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 652
+        },
+        {
+          "line": 97,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            18,
+            13,
+            8
+          ],
+          "reported_growth": [
+            9.87,
+            2.29,
+            1.55,
+            1.16
+          ],
+          "reported_total": 5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 400
+        },
+        {
+          "line": 98,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            83,
+            19,
+            12,
+            8
+          ],
+          "reported_growth": [
+            9.93,
+            2.38,
+            1.6,
+            1.06
+          ],
+          "reported_total": 5.04,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 291
+        },
+        {
+          "line": 99,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            18,
+            13,
+            9
+          ],
+          "reported_growth": [
+            9.94,
+            2.31,
+            1.69,
+            1.07
+          ],
+          "reported_total": 5.06,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 479
+        },
+        {
+          "line": 100,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            77,
+            19,
+            12,
+            8
+          ],
+          "reported_growth": [
+            9.17,
+            2.39,
+            1.6,
+            1.08
+          ],
+          "reported_total": 5.07,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 169
+        },
+        {
+          "line": 101,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            14,
+            9
+          ],
+          "reported_growth": [
+            10.34,
+            2.34,
+            1.69,
+            1.05
+          ],
+          "reported_total": 5.08,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 600
+        },
+        {
+          "line": 102,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            19,
+            13,
+            8
+          ],
+          "reported_growth": [
+            9.92,
+            2.42,
+            1.55,
+            1.12
+          ],
+          "reported_total": 5.09,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 963
+        },
+        {
+          "line": 103,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            10.34,
+            2.34,
+            1.7,
+            1.05
+          ],
+          "reported_total": 5.09,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 528
+        },
+        {
+          "line": 104,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            10.34,
+            2.34,
+            1.7,
+            1.05
+          ],
+          "reported_total": 5.09,
+          "exact_duplicate_of_line": 103,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 528
+        },
+        {
+          "line": 105,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            10.34,
+            2.34,
+            1.7,
+            1.05
+          ],
+          "reported_total": 5.09,
+          "exact_duplicate_of_line": 103,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 528
+        },
+        {
+          "line": 106,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            83,
+            18,
+            14,
+            9
+          ],
+          "reported_growth": [
+            10.39,
+            2.3,
+            1.75,
+            1.07
+          ],
+          "reported_total": 5.12,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 571
+        },
+        {
+          "line": 107,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            81,
+            20,
+            12,
+            8
+          ],
+          "reported_growth": [
+            9.6,
+            2.37,
+            1.56,
+            1.23
+          ],
+          "reported_total": 5.16,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 399
+        },
+        {
+          "line": 108,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            17,
+            14,
+            10
+          ],
+          "reported_growth": [
+            9.86,
+            2.24,
+            1.7,
+            1.25
+          ],
+          "reported_total": 5.19,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 194
+        },
+        {
+          "line": 109,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            79,
+            19,
+            13,
+            10
+          ],
+          "reported_growth": [
+            9.66,
+            2.33,
+            1.6,
+            1.27
+          ],
+          "reported_total": 5.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 696
+        },
+        {
+          "line": 110,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            79,
+            19,
+            13,
+            10
+          ],
+          "reported_growth": [
+            10.05,
+            2.38,
+            1.61,
+            1.2
+          ],
+          "reported_total": 5.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 696
+        },
+        {
+          "line": 111,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            19,
+            13,
+            7
+          ],
+          "reported_growth": [
+            10.17,
+            2.26,
+            1.69,
+            1.25
+          ],
+          "reported_total": 5.2,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 102
+        },
+        {
+          "line": 112,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            83,
+            18,
+            14,
+            10
+          ],
+          "reported_growth": [
+            10.1,
+            2.34,
+            1.65,
+            1.23
+          ],
+          "reported_total": 5.22,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 436
+        },
+        {
+          "line": 113,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            86,
+            19,
+            14,
+            8
+          ],
+          "reported_growth": [
+            10.23,
+            2.33,
+            1.72,
+            1.17
+          ],
+          "reported_total": 5.22,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 349
+        },
+        {
+          "line": 114,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            19,
+            12,
+            10
+          ],
+          "reported_growth": [
+            9.89,
+            2.39,
+            1.6,
+            1.25
+          ],
+          "reported_total": 5.25,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 179
+        },
+        {
+          "line": 115,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            18,
+            13,
+            10
+          ],
+          "reported_growth": [
+            10.47,
+            2.28,
+            1.71,
+            1.26
+          ],
+          "reported_total": 5.25,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 500
+        },
+        {
+          "line": 116,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            82,
+            18,
+            13,
+            10
+          ],
+          "reported_growth": [
+            10.12,
+            2.26,
+            1.74,
+            1.26
+          ],
+          "reported_total": 5.26,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 377
+        },
+        {
+          "line": 117,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            78,
+            20,
+            14,
+            9
+          ],
+          "reported_growth": [
+            9.76,
+            2.42,
+            1.65,
+            1.2
+          ],
+          "reported_total": 5.27,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 148
+        },
+        {
+          "line": 118,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            84,
+            19,
+            14,
+            10
+          ],
+          "reported_growth": [
+            10.18,
+            2.3,
+            1.75,
+            1.25
+          ],
+          "reported_total": 5.3,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 191
+        },
+        {
+          "line": 119,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            85,
+            19,
+            13,
+            10
+          ],
+          "reported_growth": [
+            10.16,
+            2.35,
+            1.74,
+            1.22
+          ],
+          "reported_total": 5.31,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 709
+        },
+        {
+          "line": 120,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            10.41,
+            2.44,
+            1.68,
+            1.21
+          ],
+          "reported_total": 5.33,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 550
+        },
+        {
+          "line": 121,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            86,
+            20,
+            14,
+            9
+          ],
+          "reported_growth": [
+            10.53,
+            2.44,
+            1.76,
+            1.15
+          ],
+          "reported_total": 5.34,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 92
+        },
+        {
+          "line": 122,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            86,
+            19,
+            14,
+            10
+          ],
+          "reported_growth": [
+            10.56,
+            2.45,
+            1.67,
+            1.27
+          ],
+          "reported_total": 5.38,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 130
+        },
+        {
+          "line": 123,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            87,
+            19,
+            13,
+            9
+          ],
+          "reported_growth": [
+            10.41,
+            2.46,
+            1.77,
+            1.17
+          ],
+          "reported_total": 5.41,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 410
+        },
+        {
+          "line": 124,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            83,
+            19,
+            14,
+            10
+          ],
+          "reported_growth": [
+            10.22,
+            2.4,
+            1.75,
+            1.25
+          ],
+          "reported_total": 5.41,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 490
+        },
+        {
+          "line": 125,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            99,
+            22,
+            14,
+            12
+          ],
+          "reported_growth": [
+            12.29,
+            2.64,
+            1.82,
+            1.54
+          ],
+          "reported_total": 6,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 126,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            108,
+            21,
+            17,
+            12
+          ],
+          "reported_growth": [
+            12.89,
+            2.63,
+            2.07,
+            1.63
+          ],
+          "reported_total": 6.32,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 127,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            104,
+            22,
+            16,
+            12
+          ],
+          "reported_growth": [
+            12.61,
+            2.68,
+            2.03,
+            1.65
+          ],
+          "reported_total": 6.36,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 0
+        },
+        {
+          "line": 128,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            108,
+            22,
+            17,
+            15
+          ],
+          "reported_growth": [
+            13.04,
+            2.78,
+            2.14,
+            1.81
+          ],
+          "reported_total": 6.72,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 129,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            108,
+            22,
+            17,
+            15
+          ],
+          "reported_growth": [
+            13.04,
+            2.78,
+            2.14,
+            1.81
+          ],
+          "reported_total": 6.72,
+          "exact_duplicate_of_line": 128,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 130,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            88,
+            18,
+            14,
+            12
+          ],
+          "reported_growth": [
+            14.27,
+            2.96,
+            2.23,
+            1.86
+          ],
+          "reported_total": 7.06,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 131,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            91,
+            18,
+            13,
+            12
+          ],
+          "reported_growth": [
+            14.53,
+            2.96,
+            2.19,
+            1.97
+          ],
+          "reported_total": 7.13,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 0
+        },
+        {
+          "line": 132,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            97,
+            20,
+            16,
+            11
+          ],
+          "reported_growth": [
+            11.62,
+            2.41,
+            2.07,
+            1.45
+          ],
+          "reported_total": 5.93,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 133,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            93,
+            21,
+            18,
+            10
+          ],
+          "reported_growth": [
+            11.62,
+            2.49,
+            2.1,
+            1.35
+          ],
+          "reported_total": 5.95,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 134,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            93,
+            20,
+            17,
+            11
+          ],
+          "reported_growth": [
+            11.32,
+            2.45,
+            2.07,
+            1.5
+          ],
+          "reported_total": 6.02,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 135,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            94,
+            21,
+            16,
+            12
+          ],
+          "reported_growth": [
+            11.7,
+            2.59,
+            2,
+            1.43
+          ],
+          "reported_total": 6.03,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 136,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            94,
+            21,
+            16,
+            12
+          ],
+          "reported_growth": [
+            11.74,
+            2.6,
+            2.01,
+            1.44
+          ],
+          "reported_total": 6.05,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 137,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            102,
+            22,
+            16,
+            11
+          ],
+          "reported_growth": [
+            12.33,
+            2.66,
+            2.06,
+            1.39
+          ],
+          "reported_total": 6.11,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 138,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            95,
+            21,
+            17,
+            11
+          ],
+          "reported_growth": [
+            11.82,
+            2.52,
+            2.13,
+            1.5
+          ],
+          "reported_total": 6.15,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 139,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            101,
+            22,
+            17,
+            11
+          ],
+          "reported_growth": [
+            12.61,
+            2.68,
+            2.01,
+            1.49
+          ],
+          "reported_total": 6.18,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 140,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            97,
+            22,
+            18,
+            11
+          ],
+          "reported_growth": [
+            12,
+            2.67,
+            2,
+            1.56
+          ],
+          "reported_total": 6.23,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 141,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            115,
+            23,
+            19,
+            15
+          ],
+          "reported_growth": [
+            14.11,
+            2.86,
+            2.4,
+            1.84
+          ],
+          "reported_total": 7.1,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 142,
+          "rebirth": 1,
+          "level": 1,
+          "panel": [
+            115,
+            23,
+            19,
+            15
+          ],
+          "reported_growth": [
+            14.11,
+            2.86,
+            2.4,
+            1.84
+          ],
+          "reported_total": 7.1,
+          "exact_duplicate_of_line": 141,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 143,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            103,
+            21,
+            17,
+            14
+          ],
+          "reported_growth": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reported_total": 0,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": true,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 144,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            109,
+            23,
+            17,
+            12
+          ],
+          "reported_growth": [
+            12.94,
+            2.85,
+            2.07,
+            1.63
+          ],
+          "reported_total": 6.56,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": -1,
+          "conditional_matches": null
+        },
+        {
+          "line": 145,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            111,
+            21,
+            19,
+            14
+          ],
+          "reported_growth": [
+            13.38,
+            2.71,
+            2.37,
+            1.66
+          ],
+          "reported_total": 6.73,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 146,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            116,
+            23,
+            19,
+            14
+          ],
+          "reported_growth": [
+            14.53,
+            2.89,
+            2.27,
+            1.77
+          ],
+          "reported_total": 6.93,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 147,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            112,
+            23,
+            19,
+            14
+          ],
+          "reported_growth": [
+            13.66,
+            2.86,
+            2.43,
+            1.73
+          ],
+          "reported_total": 7.02,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 148,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            120,
+            21,
+            14,
+            14
+          ],
+          "reported_growth": [
+            14.62,
+            2.9,
+            2.46,
+            1.72
+          ],
+          "reported_total": 7.08,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 149,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            116,
+            23,
+            19,
+            14
+          ],
+          "reported_growth": [
+            13.85,
+            2.87,
+            2.44,
+            1.82
+          ],
+          "reported_total": 7.13,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        },
+        {
+          "line": 150,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            69,
+            15,
+            8,
+            8
+          ],
+          "reported_growth": [
+            14.07,
+            3.07,
+            2.34,
+            1.88
+          ],
+          "reported_total": 7.28,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        },
+        {
+          "line": 151,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            129,
+            24,
+            20,
+            16
+          ],
+          "reported_growth": [
+            15.64,
+            2.97,
+            2.44,
+            2.1
+          ],
+          "reported_total": 7.5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 57,
+        "distinct_tuples": 53,
+        "zero_rebirth_level1_rows": 37,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 1,
+        "birth_conflict_rows": 8,
+        "growth_conflict_rows": 8,
+        "printed_total_differences": 19,
+        "joint_matches": 29,
+        "joint_exclusions": 8
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "summary": {
+    "reported_rows": 124,
+    "distinct_tuples": 108,
+    "zero_rebirth_level1_rows": 81,
+    "non_level1_rows": 1,
+    "zero_growth_rows": 2,
+    "birth_conflict_rows": 17,
+    "growth_conflict_rows": 24,
+    "printed_total_differences": 44,
+    "joint_matches": 56,
+    "joint_exclusions": 25,
+    "master_candidates": 2,
+    "capacity_conflicts": 0,
+    "skill_count_conflicts": 0,
+    "cn_compiled_positions": 4,
+    "tw_compiled_positions": 8,
+    "cross_label_equal_positions": 0,
+    "prior_numeric_blank_rows": 2,
+    "official_closures": 0
+  },
+  "cross_label_equal_positions": [],
+  "limits": [
+    "Direct web-text factual numeric transcription; no raw HTML or original binary retained. Contributor names omitted.",
+    "Existing legacy rows identify card reward while this source names a quest reward. Keep both claims by source; neither establishes official deployment or excludes multiple acquisition routes.",
+    "Literal extremely low growth values and level-two row retained; do not treat duplicates as independent specimens or conditional counts as probabilities.",
+    "This receipt covers only two of 29 year-beast pages, not the whole family."
+  ],
+  "original_assets_published": false,
+  "next": "Complete remaining horse-year pages 227/228, reconcile R25 template 904 growth conflicts, then remaining category 30."
+}
