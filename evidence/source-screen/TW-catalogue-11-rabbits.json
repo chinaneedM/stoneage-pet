@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.tw.catalogue.11.rabbits.source-intake.r1",
-  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION_PENDING_REPLAY",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION",
   "date": "2026-12-01",
   "pet_base": "b8dab129ce8c114ab5545a5c17655c9690b8428f",
   "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
@@ -689,7 +689,7 @@
           74,
           923
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "expected_last_line_if_standard_footer": 923,
         "prior_rendered_line_count": 928,
         "prior_sample_lines": [
@@ -698,7 +698,7 @@
         ],
         "prior_line_offset": -1,
         "prior_prefix_positions": 13,
-        "readback_status": "927-line main-host rendering confirmed; final 401 positions 523–923 transcribed; boundary correction at 475–476; 74–923 full independent readback still pending.",
+        "readback_status": "All 850 numeric positions checked; prior prefix correction retained; independent suffix exact match.",
         "boundary_corrections": [
           {
             "lines": [
@@ -720,6 +720,16 @@
           "matched_before_correction": 447,
           "corrected_positions": 2,
           "method": "Visual comparison of overlapping source-rendering windows, all prior positions checked; correction recorded separately."
+        },
+        "independent_suffix_readback": {
+          "date": "2026-12-01",
+          "lines": [
+            523,
+            923
+          ],
+          "positions": 401,
+          "matched": 401,
+          "method": "Reopened same-host 927-line rendering; overlapping windows covered all 401 positions; manually re-transcribed numeric runs compared by JS; excluded contributor column."
         }
       },
       "reported_element_points": [
@@ -4128,12 +4138,12 @@
     "numeric_positions": 961,
     "numeric_groups": 180,
     "official_closures": 0,
-    "full_numeric_readback_pages": 7,
-    "independent_readback_positions": 560,
-    "pending_independent_readback_positions": 401
+    "full_numeric_readback_pages": 8,
+    "independent_readback_positions": 961,
+    "pending_independent_readback_positions": 0
   },
   "source_readback": {
-    "scope": "Reopened main-host page 84 prior 449 positions visually compared across overlapping windows, correcting two positions; remaining 401 transcribed once in full. Seven other pages' 111 positions and boundaries visually compared, with programmatic endpoint and offset checks. No contributor fields retained.",
+    "scope": "All eight displayed tables checked. Seven short tables' 111 positions and page 84 prior 449 positions were checked in preceding pass (two corrected). Current independent suffix readback covers all remaining 401 positions, all exact matches. No contributor fields retained.",
     "rows": [
       [
         81,
@@ -4192,13 +4202,15 @@
         5
       ]
     ],
-    "verified_positions": 560,
-    "pending_positions": 401
+    "verified_positions": 961,
+    "pending_positions": 0,
+    "full_numeric_pages": 8,
+    "full_numeric_positions": 961
   },
   "replay": {
     "status": "PENDING_MASTER_CONDITIONAL_CARRIER_AND_INDEPENDENT_SOURCE_READBACK",
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Independently reread page 84 lines 523–923 only (401 positions); pinned master/conditional/portrait linkage and query/verifier CI pending."
+  "next": "Pinned master/conditional/portrait reference linkage and independent replay; integrate query/verifier and exact-head CI."
 }
