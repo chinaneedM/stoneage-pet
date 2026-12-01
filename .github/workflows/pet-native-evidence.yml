@@ -7,6 +7,7 @@ on:
       - 'research/pets/**'
       - 'tools/pet_native_evidence.py'
       - 'tools/pet_source_screen_query.py'
+      - 'tools/pet_tyranno_staged_verify.py'
       - 'tests/test_pet_native_evidence.py'
       - '.github/workflows/pet-native-evidence.yml'
 permissions:
@@ -30,3 +31,4 @@ jobs:
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
       - run: python tools/pet_native_evidence.py --template 115
       - run: python tools/pet_source_screen_query.py --verify
+      - run: python tools/pet_tyranno_staged_verify.py
