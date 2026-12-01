@@ -2535,8 +2535,17 @@ def period_numeric_rows(read=read_local):
             "cn_carrier_pages":sum(bool(r["cn_compiled_positions"]) for r in all_sea),
             "tw_carrier_pages":sum(bool(r["tw_compiled_positions"]) for r in all_sea),"official_closures":0}, "sea29 full coverage")
     locks_pin = ("TW-catalogue-28-locks.json","e133e455c09ea1f02d057218a88e64ed08a9dcb5")
+    locks_full_pin = ("TW-catalogue-28-217-full-sample-delta.json", "d0a7aea2534f7f951dc7efe442598a714ce92758")
     locks = load(PREFIX + locks_pin[0],locks_pin[1],read)
+    locks_full = load(PREFIX + locks_full_pin[0], locks_full_pin[1], read)
     no_promotion(locks)
+    no_promotion(locks_full)
+    require(locks_full["prior"]["path"] == PREFIX + locks_pin[0]
+            and locks_full["prior"]["git_blob"] == locks_pin[1]
+            and locks_full["prior"]["row_pointer"] == ["rows", 0]
+            and locks_full["web_id"] == 217 and locks_full["family_coverage"]["complete_tables"] == 8
+            and locks_full["source"]["sample_ordinals"] == [1, 2508]
+            and locks_full["replay"]["official_closures"] == 0, "locks current table references")
     require(locks["pins"] == final["pins"] and locks["legacy_prior"]["blob"] == "5763173f41dd9c7216c548d86fcdc73240b42b84", "locks pins")
     legacy = load(locks["legacy_prior"]["path"],locks["legacy_prior"]["blob"],read)
     require([r["web_id"] for r in locks["rows"]] == list(range(217,225)) and locks["family_index"]["labels"] == [r["name"] for r in locks["rows"]], "locks index")
@@ -2600,6 +2609,12 @@ def period_numeric_rows(read=read_local):
         counts["exact_name_candidate_pages"] += 1
         counts["cn_positions"] += len(r["cn_compiled_positions"])
         counts["tw_positions"] += len(r["tw_compiled_positions"])
+        if i == 0:
+            r = dict(r)
+            r["current_full_sample_table"] = {"path": PREFIX + locks_full_pin[0], "git_blob": locks_full_pin[1],
+                                              "record": locks_full}
+            r["query_coverage"] = {"complete_displayed_numeric_table": True, "sample_positions": 2508,
+                                   "official_deployment_verified": False}
         add(locks_pin,"rows",i,r,src,"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],[{k:c[k] for k in ("template_id","row_sha256","master_blob","role")}])
     require(all(locks["summary"][k] == v for k,v in counts.items()) and locks["summary"]["official_closures"] == 0
             and (counts["sample_positions"],counts["distinct_within_label_tuples"],counts["joint_matches"],counts["joint_exclusions"]) == (27,26,12,2), "locks totals")
@@ -3211,6 +3226,11 @@ def verify_period_numeric(rows):
     require(len(cat1) == 9 and len(stan) == len(king) == 1
             and [c["template_id"] for c in stan[0]["candidate_references"]] == [3, 6, 586]
             and king[0]["record"]["web_id"] == 399, "Uribo exact names and separate candidates")
+    locks = select_period_numeric(rows, name="邦洛洛克斯", template=331, kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")
+    require(len(locks) == 1 and len(locks[0]["record"]["samples"]) == 10
+            and locks[0]["record"]["query_coverage"]["sample_positions"] == 2508
+            and locks[0]["record"]["current_full_sample_table"]["record"]["web_id"] == 217,
+            "Locks current full table and prior selection stay in one query record")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

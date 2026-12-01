@@ -891,6 +891,86 @@ def verify_category_1():
     print("PET_URIBO_REPLAY_PASS positions=515 eligible=360 matches=287 exclusions=73 official_closures=0")
 
 
+def verify_category_28_full_table():
+    label = "Locks current page 217"
+    data = load(PREFIX + "TW-catalogue-28-217-full-sample-delta.json", "d0a7aea2534f7f951dc7efe442598a714ce92758", read_local)
+    no_promotion(data)
+    prior_ref = data["prior"]
+    require(prior_ref["row_pointer"] == ["rows", 0], label + " prior row")
+    prior = load(prior_ref["path"], prior_ref["git_blob"], read_local)
+    old = prior["rows"][0]
+    source = data["source"]
+    require(old["web_id"] == data["web_id"] == 217 and old["name"] == data["name"]
+            and prior_ref["source_url"] == old["source"]["url"] and source["summary_fields_match_prior"]
+            and source["footer_confirmed"] and source["sample_ordinals"] == [1, 2508]
+            and source["position_basis"] == "HTML_TABLE_DATA_ROW_1_BASED"
+            and source["sample_coverage"] == "COMPLETE_DISPLAYED_NUMERIC_TABLE", label + " provenance")
+    selected = {}
+    require(len(prior_ref["selected_positions"]) == len(old["samples"]) == 10, label + " prior sample count")
+    for i, mapping in enumerate(prior_ref["selected_positions"]):
+        old_sample = old["samples"][i]
+        ordinal = mapping["ordinal"]
+        require(mapping["prior_sample_index"] == i and mapping["prior_line"] == old_sample["line"]
+                and ordinal == old_sample["line"] + prior_ref["previous_line_to_ordinal_offset"]
+                and ordinal not in selected, label + " prior sample position")
+        selected[ordinal] = numeric_tuple(old_sample)
+    added = {}
+    for group in data["added_sample_groups"]:
+        lo, hi = group["ordinals"]
+        require(1 <= lo <= hi <= 2508 and len(group["values"]) == 11, label + " sample run")
+        for ordinal in range(lo, hi + 1):
+            require(ordinal not in selected and ordinal not in added, label + " overlapping positions")
+            added[ordinal] = tuple(group["values"])
+    positions = selected | added
+    require(set(positions) == set(range(1, 2509)) and len(added) == 2498, label + " complete table")
+    ordered = [positions[i] for i in range(1, 2509)]
+    require(source["numeric_sha256"] == sha256(json.dumps(ordered, separators=(",", ":")).encode()).hexdigest(),
+            label + " complete table digest")
+    candidate, = old["candidate_comparisons"]
+    require(candidate["template_id"] == 331 and candidate["tw10_names_at_graphic"] == ["巴洛洛克斯"],
+            label + " exact conditional candidate and graphic conflict")
+    tally = replay(candidate)
+    for values, expected in ((ordered, data["replay"]["all_positions"]), (list(added.values()), data["replay"]["added_positions"])):
+        eligible = [v for v in values if v[:2] == (0, 1) and any(v[2:6])]
+        matches = sum(bool(tally[v[2:6]]) for v in eligible)
+        actual = {
+            "positions": len(values),
+            "distinct": len(set(values)),
+            "eligible": len(eligible),
+            "zero_panel": sum(v[:2] == (0, 1) and not any(v[2:6]) for v in values),
+            "matches": matches,
+            "exclusions": len(eligible) - matches,
+            "birth_conflict": sum(any(not lo <= v <= hi for v, (lo, hi) in zip(row[2:6], old["reported_birth_bounds"]))
+                                  for row in eligible),
+            "growth_conflict": sum(any(row[6:10]) and
+                                   any(not cents(lo) <= cents(v) <= cents(hi)
+                                       for v, (lo, hi) in zip(row[6:10], old["reported_growth_bounds"]))
+                                   for row in eligible),
+            "zero_growth": sum(not any(v[6:10]) for v in values),
+            "printed_total_difference": sum(sum(map(cents, v[7:10])) != cents(v[10]) for v in values),
+        }
+        require(actual == expected, label + " arithmetic replay")
+    family = data["family_coverage"]
+    require(family["display_positions"] == len(ordered) + sum(len(r["samples"]) for r in prior["rows"][1:]) == 2525
+            and family["complete_tables"] == 8 and family["selected_positions_reused"] == 10
+            and family["added_positions"] == 2498 and data["replay"]["official_closures"] == 0,
+            label + " family coverage")
+    seen = set(ordered)
+    overlaps = {}
+    for r in prior["rows"][1:]:
+        overlap = seen.intersection(map(numeric_tuple, r["samples"]))
+        if overlap:
+            overlaps[str(r["web_id"])] = len(overlap)
+    require(overlaps == family["same_numeric_tuples_by_other_page"] == {"219": 1},
+            label + " overlap remains source-scoped")
+    index = data["catalogue_index_reconciliation"]
+    require(len({row["category"] for row in index["categories"]}) == index["category_count"] == 48
+            and sum(row["page_links"] for row in index["categories"]) == index["page_links"]
+            == index["referenced_page_links"] == 404 and not index["unmatched_page_links"],
+            label + " separate current index census")
+    print("PET_LOCKS_FULL_REPLAY_PASS positions=2508 reused=10 added=2498 eligible=163 matches=4 exclusions=159")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -913,3 +993,4 @@ if __name__ == "__main__":
     verify_category_3()
     verify_category_2()
     verify_category_1()
+    verify_category_28_full_table()
