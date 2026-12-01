@@ -627,6 +627,53 @@ def verify_category_7():
     print("PET_TELOKUN_REPLAY_PASS positions=59 eligible=41 matches=10 exclusions=31 official_closures=0")
 
 
+def verify_category_6():
+    data = load(PREFIX + "TW-catalogue-06-turtles.json", "d9f3ebf4ac2ec027796f3b38e98983d1be550706", read_local)
+    verify_compact_family(data, range(41, 49), [[51, 560], [52], [53, 588], [54], [743], [744], [745], [746]], "turtles")
+    audit = data["source_readback"]["traceable_audit"]
+    require(len(audit["receipts"]) == 8, "cat6 readback receipt count")
+    total = 0
+    for row, proof in zip(data["rows"], audit["receipts"]):
+        source = row["source"]
+        lo, hi = source["sample_lines"]
+        covered = set()
+        for start, end in proof["verified_ranges"]:
+            positions = set(range(start, end + 1))
+            require(start <= end and not covered.intersection(positions), "cat6 readback overlap")
+            covered.update(positions)
+        require(proof["web_id"] == row["web_id"] and proof["url"] == source["url"]
+                and proof["live_line_count"] == source["rendered_line_count"]
+                and proof["stored_line_offset"] == 0 and not proof["corrections"]
+                and covered == set(range(lo, hi + 1))
+                and proof["positions"] == row["numeric_positions"] == len(covered)
+                and proof["remaining_positions"] == 0 and source["independent_readback"] == proof,
+                "cat6 source coverage")
+        require(len(row["cn_compiled_positions"]) == 2 and len(row["tw_compiled_positions"]) == 4
+                and len({x["portrait_alias"] for x in row["cn_compiled_positions"] + row["tw_compiled_positions"]}) == 1,
+                "cat6 carrier scope")
+        require(all(c["label_relation"] == "EXACT_WRITTEN_LABEL" for c in row["candidate_comparisons"]), "cat6 label")
+        total += len(covered)
+    require(total == audit["verified_positions"] == data["summary"]["traceable_verified_positions"] == 1435
+            and audit["corrected_positions"] == 0 and data["summary"]["traceable_verified_full_pages"] == 8
+            and data["summary"]["traceable_pending_positions"] == 0, "cat6 cumulative source scope")
+    for row in (data["rows"][0], data["rows"][2]):
+        a, b = row["candidate_comparisons"]
+        require(a["row_sha256"] != b["row_sha256"] and replay(a) == replay(b), "cat6 separate identical-panel candidates")
+    kalagel = data["rows"][5]
+    require(kalagel["reported_growth_bounds"] == [[0, 0]] * 4
+            and any(g["lines"] == [73, 73] and g["values"][9] == -1.08 for g in kalagel["sample_groups"])
+            and any(g["lines"] == [171, 171] and g["values"][6] == 222.02 for g in kalagel["sample_groups"])
+            and any(g["lines"] == [210, 210] and g["values"][2] == 65 and g["values"][6] == 82.63 for g in kalagel["sample_groups"]),
+            "cat6 literal Kalagel anomalies")
+    require(data["rows"][6]["numeric_positions"] == 1047 and data["rows"][6]["sample_groups"][0]["values"][1] == 8,
+            "cat6 Steel Turtle literal level and count")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 117 and summary["matches"] == 67 and summary["exclusions"] == 50
+            and summary["birth_conflict"] == 49 and summary["growth_conflict"] == 61
+            and summary["printed_total_difference"] == 415, "cat6 replay totals")
+    print("PET_TURTLE_REPLAY_PASS positions=1435 eligible=117 matches=67 exclusions=50 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -643,3 +690,4 @@ if __name__ == "__main__":
     verify_category_9()
     verify_category_8()
     verify_category_7()
+    verify_category_6()
