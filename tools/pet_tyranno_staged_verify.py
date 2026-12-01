@@ -587,6 +587,46 @@ def verify_category_8():
     print("PET_DOG_REPLAY_PASS positions=285 eligible=106 matches=52 exclusions=54 official_closures=0")
 
 
+def verify_category_7():
+    data = load(PREFIX + "TW-catalogue-07-telokun.json", "c13d688bc6f1f9db0001a4d1b7e96e86054e45cb", read_local)
+    verify_compact_family(data, range(49, 57), [[61], [62], [63], [64], [65], [747], [748], [749]], "telokun")
+    audit = data["source_readback"]["traceable_audit"]
+    require(len(audit["receipts"]) == 8, "cat7 readback receipt count")
+    total = 0
+    for row, proof in zip(data["rows"], audit["receipts"]):
+        source = row["source"]
+        offset = -1 if row["web_id"] in (50, 51, 52, 53) else 0
+        stored = source["sample_lines"]
+        live = [x - offset for x in stored] if stored is not None else None
+        require(proof["web_id"] == row["web_id"] and proof["range"] == stored
+                and proof["live_range"] == live and proof["stored_line_offset"] == offset
+                and proof["live_line_count"] == source["rendered_line_count"] - offset
+                and proof["positions"] == proof["matched_before_correction"] == row["numeric_positions"]
+                and proof["summary_matches"] and proof["footer_confirmed"] and not proof["corrections"],
+                "cat7 source readback")
+        require(source["traceable_full_numeric_readback"] == proof, "cat7 row receipt")
+        require(len(row["cn_compiled_positions"]) == 2 and len(row["tw_compiled_positions"]) == 4
+                and len({x["portrait_alias"] for x in row["cn_compiled_positions"] + row["tw_compiled_positions"]}) == 1,
+                "cat7 carrier scope")
+        require(row["candidate_comparisons"][0]["label_relation"] == "EXACT_WRITTEN_LABEL", "cat7 label")
+        total += row["numeric_positions"]
+    require(total == audit["verified_positions"] == data["summary"]["traceable_verified_positions"] == 59
+            and audit["corrected_positions"] == 0 and data["summary"]["traceable_verified_full_pages"] == 8
+            and data["summary"]["traceable_pending_positions"] == 0, "cat7 cumulative source scope")
+    require(data["rows"][1]["reported_element_points"] == [4, 5, 0, 0]
+            and not data["rows"][1]["candidate_comparisons"][0]["element_agreement"]
+            and data["rows"][4]["reported_birth_bounds"][0] == [6538, 25], "cat7 anomalies")
+    require(all(row["reported_growth_bounds"] == [[0, 0]] * 4 for row in data["rows"][4:])
+            and data["rows"][-1]["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE"
+            and data["rows"][-1]["reported_habitat"] is None
+            and data["rows"][-1]["reported_level1_acquisition_context"] is None, "cat7 empty and zero summaries")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 41 and summary["matches"] == 10 and summary["exclusions"] == 31
+            and summary["birth_conflict"] == 32 and summary["growth_conflict"] == 39
+            and summary["printed_total_difference"] == 8, "cat7 replay totals")
+    print("PET_TELOKUN_REPLAY_PASS positions=59 eligible=41 matches=10 exclusions=31 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -602,3 +642,4 @@ if __name__ == "__main__":
     verify_category_10()
     verify_category_9()
     verify_category_8()
+    verify_category_7()
