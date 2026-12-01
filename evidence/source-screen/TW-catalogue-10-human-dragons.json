@@ -4150,7 +4150,7 @@
           82,
           1030
         ],
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_REPLAY",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
         "expected_last_line_if_standard_footer": 1030,
         "continuation_receipt": {
           "date": "2026-12-01",
@@ -4257,6 +4257,32 @@
           "numeric_summary_and_initial_skill_match": true,
           "full_numeric_table": false,
           "method": "Separate web open returned numbered numeric rows; re-transcribed run tuples and compared every expanded position with pinned draft blob c1ab21f096eed3edd0d3e4417ba7c0994d4ad35e. Contributor field omitted."
+        },
+        "traceable_full_numeric_readback": {
+          "date": "2026-12-01",
+          "source_blob": "de85c6c5c000bdbbad609708a9646ed0ec6c50de",
+          "range": [
+            82,
+            1030
+          ],
+          "positions": 949,
+          "matched": 949,
+          "full_numeric_table": true,
+          "receipt_ranges": [
+            [
+              82,
+              418
+            ],
+            [
+              419,
+              528
+            ],
+            [
+              529,
+              1030
+            ]
+          ],
+          "footer_confirmed": true
         }
       },
       "reported_element_points": [
@@ -36798,9 +36824,9 @@
     "independent_readback_positions": 238,
     "full_numeric_readback_pages": 5,
     "pending_independent_readback_positions": 2308,
-    "traceable_verified_positions": 746,
-    "traceable_verified_full_pages": 8,
-    "traceable_pending_positions": 1800
+    "traceable_verified_positions": 1248,
+    "traceable_verified_full_pages": 9,
+    "traceable_pending_positions": 1298
   },
   "source_readback": {
     "scope": "All fourteen tables stored as complete transcriptions; latest live retrieval confirms page 74 lines 589–656 against stored numeric positions and appends 374 through actual footer. Prior source receipts not independently established by current comparison; full source readback required before acceptance.",
@@ -37069,9 +37095,46 @@
             ]
           ],
           "method": "Independent transcription of actual numbered live source numeric columns, compared all expanded positions to pinned draft; contributor identifiers omitted."
+        },
+        {
+          "web_id": 74,
+          "url": "https://welovesa.com/pet.php?pet_id=074&pet_type=10",
+          "range": [
+            529,
+            1030
+          ],
+          "positions": 502,
+          "matched_before_correction": 502,
+          "corrections": [],
+          "source_blob": "de85c6c5c000bdbbad609708a9646ed0ec6c50de",
+          "source_line_count": 1034,
+          "windows": [
+            [
+              517,
+              738
+            ],
+            [
+              723,
+              832
+            ],
+            [
+              778,
+              895
+            ],
+            [
+              883,
+              986
+            ],
+            [
+              941,
+              1033
+            ]
+          ],
+          "footer_confirmed": true,
+          "method": "Live numbered web rendering independently transcribed as explicit contiguous run tuples; expanded 502 numeric positions and compared every eleven-field tuple against pinned draft, zero mismatches; contributor field omitted."
         }
       ],
-      "verified_positions": 746,
+      "verified_positions": 1248,
       "qualification": "Only current independently retrievable source windows count in this audit. Historical readback claims retained separately, not sufficient for acceptance without corroboration."
     }
   },
@@ -38293,7 +38356,7 @@
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Continue traceable independent source readback of remaining 1800 numeric positions, starting with page 74 line 529. All five modified-name tables have complete traceable numeric readback; their original template identities remain unverified. Refresh provisional replay, then integrate query only after source gate. No official closures.",
+  "next": "Complete traceable independent readback for remaining five ordinary tables: 73 (224), 75 (200), 76 (422), 77 (218), 410 (234), total 1298 positions. Page 74 fully checked, no repeat. Refresh provisional replay and integrate query after source gate. Five modified labels still lack exact master identities; no official closures.",
   "modified_identity_probe": {
     "date": "2026-12-01",
     "scope": "Five distinct modified catalogue labels; ten image/portrait link targets checked, all main-host fetches HTTP 403. One alternate-host trial inaccessible. Cross-check same-base-label compiled portrait aliases against existing pinned pointers, not image identity.",
