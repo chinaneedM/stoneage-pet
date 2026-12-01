@@ -194,21 +194,31 @@ def verify_compact_family(data, web_ids, candidate_ids, label):
         require(ids == candidate_ids[i], label + " candidate identity")
         tallies = [replay(candidate) for candidate in candidates]
         source = row["source"]
-        blank_lines = source.get("blank_lines_before_footer", 0)
-        if source["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE":
-            require(source["sample_lines"] is None and not row["sample_groups"] and row["numeric_positions"] == 0,
-                    label + " empty table")
-            end = source["table_header_line"]
-            pos = end + 1
+        empty = source["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE"
+        if source.get("position_basis") == "HTML_TABLE_DATA_ROW_1_BASED":
+            group_range = "ordinals"
+            pos, end = 1, source["html_data_rows"]
+            require(source["sample_ordinals"] == (None if empty else [pos, end])
+                    and empty == (end == 0), label + " HTML table boundary")
+        else:
+            group_range = "lines"
+            if empty:
+                require(source["sample_lines"] is None, label + " empty rendered table")
+                end = source["table_header_line"]
+                pos = end + 1
+            else:
+                pos, end = source["sample_lines"]
+            blank_lines = source.get("blank_lines_before_footer", 0)
+            require(end == source["rendered_line_count"] - 4 - blank_lines, label + " rendered table boundary")
+        if empty:
+            require(not row["sample_groups"] and row["numeric_positions"] == 0, label + " empty table")
         else:
             require(source["sample_coverage"] == "COMPLETE_DISPLAYED_NUMERIC_TABLE", label + " table coverage")
-            pos, end = source["sample_lines"]
-        require(end == source["rendered_line_count"] - 4 - blank_lines, label + " table boundary")
         patterns = Counter()
         counts=Counter()
         seen=set()
         for group in row["sample_groups"]:
-            lo,hi=group["lines"]
+            lo,hi=group[group_range]
             v=group["values"]
             n=hi-lo+1
             require(lo==pos and n>0 and len(v)==11,label + " line continuity")
@@ -772,6 +782,44 @@ def verify_category_4():
     print("PET_WUBABY_REPLAY_PASS positions=945 eligible=160 matches=34 exclusions=126 official_closures=0")
 
 
+def verify_category_3():
+    data = load(PREFIX + "TW-catalogue-03-kami.json", "9a6fbfeb6d75a7e6217413e8e85ebc5aa24ceacd", read_local)
+    verify_compact_family(data, range(17, 25), [[21], [22], [23], [24], [731], [732], [733], [734]], "Kami")
+    rows = data["rows"]
+    readback = data["source_readback"]
+    require(len(readback["receipts"]) == len(rows) == 8, "Kami readback page coverage")
+    total = 0
+    for row, proof in zip(rows, readback["receipts"]):
+        source = row["source"]
+        values = [group["values"] for group in row["sample_groups"]
+                  for _ in range(group["ordinals"][0], group["ordinals"][1] + 1)]
+        digest = sha256(json.dumps(values, separators=(",", ":")).encode()).hexdigest()
+        require(proof == source["independent_html_readback"]
+                and source["position_basis"] == "HTML_TABLE_DATA_ROW_1_BASED"
+                and proof["web_id"] == row["web_id"] and proof["url"] == source["url"]
+                and proof["positions"] == len(values) == source["html_data_rows"]
+                and proof["verified_numeric_sha256"] == digest and proof["summary_matches"]
+                and proof["table_header_verified"] and proof["footer_confirmed"], "Kami HTML readback")
+        cn, tw = row["cn_compiled_positions"], row["tw_compiled_positions"]
+        require(len(cn) == 2 and len(tw) == 4
+                and all(c["blob"] == data["pins"]["cn_album"] for c in cn)
+                and all(c["blob"] == data["pins"]["tw_album"] for c in tw)
+                and len({c["portrait_alias"] for c in cn + tw}) == 1, "Kami compiled carrier scope")
+        total += len(values)
+    empty = [r for r in rows if r["source"]["sample_coverage"] == "EMPTY_DISPLAYED_NUMERIC_TABLE"]
+    require(total == readback["verified_positions"] == data["summary"]["numeric_positions"] == 174
+            and [r["web_id"] for r in empty] == [21, 22, 23]
+            and all(r["reported_growth_bounds"] == [[0, 0]] * 4 for r in empty)
+            and rows[4]["reported_level1_acquisition_context"] == rows[7]["reported_level1_acquisition_context"] == ["占卜婆婆簽筒"]
+            and all(r["reported_level1_acquisition_context"] is None for r in rows[5:7]),
+            "Kami empty tables and acquisition context")
+    require(rows[0]["sample_groups"][-1]["values"][2:6] == [9, 11, 10, 10], "Kami literal outlying panel")
+    summary = data["replay"]["summary"]
+    require(summary["eligible"] == 28 and summary["matches"] == 11 and summary["exclusions"] == 17
+            and summary["printed_total_difference"] == 28, "Kami replay totals")
+    print("PET_KAMI_REPLAY_PASS positions=174 eligible=28 matches=11 exclusions=17 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -791,3 +839,4 @@ if __name__ == "__main__":
     verify_category_6()
     verify_category_5()
     verify_category_4()
+    verify_category_3()
