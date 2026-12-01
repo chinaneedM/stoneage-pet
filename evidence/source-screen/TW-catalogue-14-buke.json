@@ -1,0 +1,3414 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.14.buke.source-intake.r1",
+  "status": "COMPLETE_DISPLAYED_NUMERIC_TRANSCRIPTION",
+  "date": "2026-12-01",
+  "pet_base": "91e8819f3a90cf721990a8cc35292b131e17ff63",
+  "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "family_index": {
+    "url": "https://ab.welovesa.com/pet.php?pet_type=14",
+    "lines": [
+      57,
+      64
+    ],
+    "labels": [
+      "修寶",
+      "卡拉寶斯",
+      "布克布克",
+      "多洛加",
+      "布魯寶",
+      "藍寶",
+      "瑞德寶",
+      "毛寶"
+    ]
+  },
+  "field_order": [
+    "rebirth",
+    "level",
+    "hp",
+    "attack",
+    "defense",
+    "agility",
+    "hp_growth",
+    "attack_growth",
+    "defense_growth",
+    "agility_growth",
+    "reported_total"
+  ],
+  "rows": [
+    {
+      "web_id": 105,
+      "name": "修寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=105&pet_type=14",
+        "rendered_line_count": 83,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          79
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          31,
+          36
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9,
+          10.07
+        ],
+        [
+          1.7,
+          1.97
+        ],
+        [
+          1.58,
+          1.8
+        ],
+        [
+          0.8,
+          1.03
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_QUEST_REWARD",
+          "reported_context": "卡坦的願望 任務獎品"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 171,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            118
+          ],
+          "row_sha256": "1d6f7eb269247b2d19e102fa3646a337dfe29946fbd677316c6ad8a69678a84e",
+          "conditional_pointer": [
+            "rows",
+            118
+          ],
+          "base": [
+            26,
+            28,
+            25,
+            16
+          ],
+          "initnum": 18,
+          "bounds": [
+            [
+              30,
+              40
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "master_elements": [
+            80,
+            20,
+            0,
+            0
+          ],
+          "master_capacity": 6,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100319,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "171": 6
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            32,
+            6,
+            6,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            33,
+            6,
+            6,
+            3,
+            9.32,
+            1.73,
+            1.68,
+            0.92,
+            4.33
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            37,
+            6,
+            6,
+            3,
+            9.99,
+            1.96,
+            1.68,
+            0.95,
+            4.58
+          ]
+        },
+        {
+          "lines": [
+            77,
+            77
+          ],
+          "values": [
+            0,
+            1,
+            35,
+            7,
+            6,
+            3,
+            9.88,
+            1.93,
+            1.72,
+            0.97,
+            4.62
+          ]
+        },
+        {
+          "lines": [
+            78,
+            78
+          ],
+          "values": [
+            0,
+            1,
+            32,
+            7,
+            6,
+            3,
+            9.35,
+            1.88,
+            1.74,
+            1.01,
+            4.63
+          ]
+        },
+        {
+          "lines": [
+            79,
+            79
+          ],
+          "values": [
+            0,
+            1,
+            36,
+            7,
+            6,
+            3,
+            9.83,
+            1.94,
+            1.81,
+            0.9,
+            4.66
+          ]
+        }
+      ],
+      "numeric_positions": 6,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            69
+          ],
+          "program": "sa_85_free.exe",
+          "name": "修宝",
+          "slot": 104,
+          "portrait_alias": 28171,
+          "row_sha256": "200bc0bbbc29ad3a53b93735d5c36905b76c6895206375a9b34822d8f7b799c2",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            69
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "修宝",
+          "slot": 104,
+          "portrait_alias": 28171,
+          "row_sha256": "200bc0bbbc29ad3a53b93735d5c36905b76c6895206375a9b34822d8f7b799c2",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            53
+          ],
+          "program": "sa.exe",
+          "name": "修寶",
+          "slot": 69,
+          "portrait_alias": 28171,
+          "row_sha256": "635b96ad323f00e0ad4539e97c2f942fef2abc021a289d567366570edf95540c"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            53
+          ],
+          "program": "sb.exe",
+          "name": "修寶",
+          "slot": 69,
+          "portrait_alias": 28171,
+          "row_sha256": "635b96ad323f00e0ad4539e97c2f942fef2abc021a289d567366570edf95540c"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            53
+          ],
+          "program": "sc.exe",
+          "name": "修寶",
+          "slot": 69,
+          "portrait_alias": 28171,
+          "row_sha256": "635b96ad323f00e0ad4539e97c2f942fef2abc021a289d567366570edf95540c"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            53
+          ],
+          "program": "sd.exe",
+          "name": "修寶",
+          "slot": 69,
+          "portrait_alias": 28171,
+          "row_sha256": "635b96ad323f00e0ad4539e97c2f942fef2abc021a289d567366570edf95540c"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 106,
+      "name": "卡拉寶斯",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=106&pet_type=14",
+        "rendered_line_count": 86,
+        "summary_lines": [
+          65,
+          73
+        ],
+        "sample_lines": [
+          77,
+          82
+        ],
+        "table_header_line": 76,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        3,
+        7,
+        0,
+        0
+      ],
+      "reported_capacity": 5,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          33,
+          40
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          10.3,
+          10.6
+        ],
+        [
+          1.71,
+          1.81
+        ],
+        [
+          1.9,
+          1.9
+        ],
+        [
+          0.85,
+          0.95
+        ]
+      ],
+      "reported_habitat": [
+        "哥亞山洞窟 1X等",
+        "迷宮 3X等",
+        "北吉魯的地下通路4X等"
+      ],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "SOT C路線獎品"
+        },
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "南島哥亞山洞窟四樓(0.0)~(49.49)",
+          "reported_coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              49,
+              49
+            ]
+          ]
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 172,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            119
+          ],
+          "row_sha256": "dd312f5c1eb8755bec754522022bf49545e1ad7579b5a00e3e2f7737f66c3049",
+          "conditional_pointer": [
+            "rows",
+            119
+          ],
+          "base": [
+            28,
+            23,
+            26,
+            14
+          ],
+          "initnum": 19,
+          "bounds": [
+            [
+              32,
+              43
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "master_elements": [
+            30,
+            70,
+            0,
+            0
+          ],
+          "master_capacity": 5,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100320,
+          "master_client_join_status": "TW10_GRAPHIC_OTHER_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "172": 6
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            77,
+            77
+          ],
+          "values": [
+            0,
+            1,
+            36,
+            6,
+            6,
+            3,
+            10.1,
+            1.75,
+            1.76,
+            0.8,
+            4.31
+          ]
+        },
+        {
+          "lines": [
+            78,
+            78
+          ],
+          "values": [
+            0,
+            1,
+            36,
+            6,
+            6,
+            3,
+            10.12,
+            1.71,
+            1.75,
+            0.89,
+            4.34
+          ]
+        },
+        {
+          "lines": [
+            79,
+            79
+          ],
+          "values": [
+            0,
+            1,
+            37,
+            6,
+            6,
+            3,
+            10.16,
+            1.66,
+            1.75,
+            0.94,
+            4.35
+          ]
+        },
+        {
+          "lines": [
+            80,
+            80
+          ],
+          "values": [
+            0,
+            1,
+            39,
+            5,
+            7,
+            3,
+            10.43,
+            1.58,
+            1.9,
+            0.95,
+            4.43
+          ]
+        },
+        {
+          "lines": [
+            81,
+            81
+          ],
+          "values": [
+            0,
+            1,
+            39,
+            6,
+            6,
+            3,
+            10.42,
+            1.77,
+            1.81,
+            0.85,
+            4.43
+          ]
+        },
+        {
+          "lines": [
+            82,
+            82
+          ],
+          "values": [
+            0,
+            1,
+            38,
+            7,
+            7,
+            3,
+            10.44,
+            1.78,
+            1.91,
+            0.94,
+            4.63
+          ]
+        }
+      ],
+      "numeric_positions": 6,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            70
+          ],
+          "program": "sa_85_free.exe",
+          "name": "卡拉宝斯",
+          "slot": 105,
+          "portrait_alias": 28172,
+          "row_sha256": "78171fada90dac60daf1a1ae69e3485d4466799ecf2f3ea80fc4901173a5d206",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            70
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "卡拉宝斯",
+          "slot": 105,
+          "portrait_alias": 28172,
+          "row_sha256": "78171fada90dac60daf1a1ae69e3485d4466799ecf2f3ea80fc4901173a5d206",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            54
+          ],
+          "program": "sa.exe",
+          "name": "卡拉寶斯",
+          "slot": 70,
+          "portrait_alias": 28172,
+          "row_sha256": "0280c3c6aadef3bf9b033481d27084ea18af988f38db7f27a66bb4de35c25cee"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            54
+          ],
+          "program": "sb.exe",
+          "name": "卡拉寶斯",
+          "slot": 70,
+          "portrait_alias": 28172,
+          "row_sha256": "0280c3c6aadef3bf9b033481d27084ea18af988f38db7f27a66bb4de35c25cee"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            54
+          ],
+          "program": "sc.exe",
+          "name": "卡拉寶斯",
+          "slot": 70,
+          "portrait_alias": 28172,
+          "row_sha256": "0280c3c6aadef3bf9b033481d27084ea18af988f38db7f27a66bb4de35c25cee"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            54
+          ],
+          "program": "sd.exe",
+          "name": "卡拉寶斯",
+          "slot": 70,
+          "portrait_alias": 28172,
+          "row_sha256": "0280c3c6aadef3bf9b033481d27084ea18af988f38db7f27a66bb4de35c25cee"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 107,
+      "name": "布克布克",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=107&pet_type=14",
+        "rendered_line_count": 83,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          79
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        5,
+        5,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          43,
+          52
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          8.82,
+          10.08
+        ],
+        [
+          1.61,
+          1.85
+        ],
+        [
+          1.6,
+          1.84
+        ],
+        [
+          0.8,
+          1.062
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_QUEST_REWARD",
+          "reported_context": "恐龍博士任務獎勵"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 173,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            120
+          ],
+          "row_sha256": "eaed97351651fcba722f0f6541b16c8d1c4e82efd6ddd29a221fdd6fe70bdb81",
+          "conditional_pointer": [
+            "rows",
+            120
+          ],
+          "base": [
+            26,
+            26,
+            26,
+            17
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              42,
+              56
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "master_elements": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "master_capacity": 6,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100321,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "173": 5
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            50,
+            8,
+            8,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            8,
+            8,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            9,
+            5,
+            9.73,
+            1.84,
+            1.8,
+            1.01,
+            4.65
+          ]
+        },
+        {
+          "lines": [
+            77,
+            77
+          ],
+          "values": [
+            0,
+            1,
+            50,
+            9,
+            8,
+            5,
+            9.77,
+            1.84,
+            1.76,
+            1.07,
+            4.66
+          ]
+        },
+        {
+          "lines": [
+            78,
+            78
+          ],
+          "values": [
+            0,
+            1,
+            49,
+            9,
+            9,
+            4,
+            9.29,
+            1.83,
+            1.84,
+            1.06,
+            4.73
+          ]
+        },
+        {
+          "lines": [
+            79,
+            79
+          ],
+          "values": [
+            1,
+            1,
+            59,
+            11,
+            9,
+            7,
+            11.52,
+            2.01,
+            1.92,
+            1.45,
+            5.38
+          ]
+        }
+      ],
+      "numeric_positions": 6,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            71
+          ],
+          "program": "sa_85_free.exe",
+          "name": "布克布克",
+          "slot": 106,
+          "portrait_alias": 28173,
+          "row_sha256": "3d2e7e6ecbee8dcd49a01d0bae9379a3d3d280d24df57ed64665ed83179ee555",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            71
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "布克布克",
+          "slot": 106,
+          "portrait_alias": 28173,
+          "row_sha256": "3d2e7e6ecbee8dcd49a01d0bae9379a3d3d280d24df57ed64665ed83179ee555",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            55
+          ],
+          "program": "sa.exe",
+          "name": "布克布克",
+          "slot": 71,
+          "portrait_alias": 28173,
+          "row_sha256": "1416287b7593d5ddc52ab8103e686cf4a90e708021e193470f5e97c3eba3b023"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            55
+          ],
+          "program": "sb.exe",
+          "name": "布克布克",
+          "slot": 71,
+          "portrait_alias": 28173,
+          "row_sha256": "1416287b7593d5ddc52ab8103e686cf4a90e708021e193470f5e97c3eba3b023"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            55
+          ],
+          "program": "sc.exe",
+          "name": "布克布克",
+          "slot": 71,
+          "portrait_alias": 28173,
+          "row_sha256": "1416287b7593d5ddc52ab8103e686cf4a90e708021e193470f5e97c3eba3b023"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            55
+          ],
+          "program": "sd.exe",
+          "name": "布克布克",
+          "slot": 71,
+          "portrait_alias": 28173,
+          "row_sha256": "1416287b7593d5ddc52ab8103e686cf4a90e708021e193470f5e97c3eba3b023"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 108,
+      "name": "多洛加",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=108&pet_type=14",
+        "rendered_line_count": 390,
+        "summary_lines": [
+          65,
+          74
+        ],
+        "sample_lines": [
+          78,
+          386
+        ],
+        "table_header_line": 77,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        3,
+        7,
+        0
+      ],
+      "reported_capacity": 5,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "混亂攻擊"
+      ],
+      "reported_birth_bounds": [
+        [
+          34,
+          41
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.2,
+          10.2
+        ],
+        [
+          1.8,
+          1.93
+        ],
+        [
+          1.8,
+          1.85
+        ],
+        [
+          0.96,
+          10.5
+        ]
+      ],
+      "reported_habitat": [
+        "迷幻洞窟 3X等",
+        "北吉魯的地下通路 4X等",
+        "深紅洞窟 6X等"
+      ],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "SOT D路線取得"
+        },
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "JOT-A路線取得"
+        },
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "北島迷幻洞窟(0.0)~(49.49)",
+          "reported_coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              49,
+              49
+            ]
+          ]
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 174,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            121
+          ],
+          "row_sha256": "72715e6b0c58fbd7f8e61c385b825308c7277912f09911f5de1ff4beb41a3fb3",
+          "conditional_pointer": [
+            "rows",
+            121
+          ],
+          "base": [
+            25,
+            26,
+            25,
+            16
+          ],
+          "initnum": 21,
+          "bounds": [
+            [
+              34,
+              46
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "master_elements": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "master_capacity": 5,
+          "master_skill_slots": [
+            1,
+            2,
+            90,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100322,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "NONE": 78,
+        "174": 7
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            78,
+            83
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            9,
+            8,
+            3,
+            8.81,
+            1.85,
+            1.85,
+            0.85,
+            4.55
+          ]
+        },
+        {
+          "lines": [
+            84,
+            84
+          ],
+          "values": [
+            0,
+            1,
+            41,
+            7,
+            6,
+            3,
+            9.73,
+            1.89,
+            1.68,
+            1.04,
+            4.6
+          ]
+        },
+        {
+          "lines": [
+            85,
+            94
+          ],
+          "values": [
+            0,
+            63,
+            505,
+            109,
+            104,
+            48,
+            8.71,
+            2.02,
+            1.77,
+            0.85,
+            4.64
+          ]
+        },
+        {
+          "lines": [
+            95,
+            98
+          ],
+          "values": [
+            0,
+            1,
+            42,
+            9,
+            8,
+            3,
+            9.34,
+            2.04,
+            1.83,
+            0.77,
+            4.64
+          ]
+        },
+        {
+          "lines": [
+            99,
+            107
+          ],
+          "values": [
+            0,
+            1,
+            41,
+            9,
+            8,
+            3,
+            9.55,
+            2.05,
+            1.82,
+            0.77,
+            4.65
+          ]
+        },
+        {
+          "lines": [
+            108,
+            119
+          ],
+          "values": [
+            0,
+            63,
+            503,
+            114,
+            105,
+            51,
+            9.1,
+            2.1,
+            1.79,
+            0.82,
+            4.71
+          ]
+        },
+        {
+          "lines": [
+            120,
+            120
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            7,
+            6,
+            4,
+            9.66,
+            1.89,
+            1.77,
+            1.06,
+            4.72
+          ]
+        },
+        {
+          "lines": [
+            121,
+            126
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            9,
+            8,
+            3,
+            9.3,
+            2.14,
+            1.84,
+            0.78,
+            4.76
+          ]
+        },
+        {
+          "lines": [
+            127,
+            133
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            9,
+            8,
+            3,
+            9.3,
+            2.15,
+            1.84,
+            0.79,
+            4.77
+          ]
+        },
+        {
+          "lines": [
+            134,
+            135
+          ],
+          "values": [
+            0,
+            63,
+            505,
+            115,
+            110,
+            48,
+            9.02,
+            2.09,
+            1.88,
+            0.82,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            136,
+            136
+          ],
+          "values": [
+            0,
+            1,
+            41,
+            7,
+            7,
+            3,
+            10.12,
+            1.87,
+            1.87,
+            1.05,
+            4.79
+          ]
+        },
+        {
+          "lines": [
+            137,
+            142
+          ],
+          "values": [
+            0,
+            63,
+            505,
+            115,
+            110,
+            48,
+            9.03,
+            2.1,
+            1.89,
+            0.82,
+            4.8
+          ]
+        },
+        {
+          "lines": [
+            143,
+            144
+          ],
+          "values": [
+            0,
+            1,
+            43,
+            7,
+            7,
+            3,
+            10.21,
+            1.93,
+            1.87,
+            1.01,
+            4.81
+          ]
+        },
+        {
+          "lines": [
+            145,
+            149
+          ],
+          "values": [
+            0,
+            1,
+            43,
+            8,
+            8,
+            4,
+            9.53,
+            2.06,
+            1.93,
+            0.82,
+            4.82
+          ]
+        },
+        {
+          "lines": [
+            150,
+            151
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            7,
+            7,
+            4,
+            10.22,
+            1.94,
+            1.87,
+            1.05,
+            4.86
+          ]
+        },
+        {
+          "lines": [
+            152,
+            162
+          ],
+          "values": [
+            0,
+            64,
+            540,
+            121,
+            97,
+            54,
+            9.1,
+            2.13,
+            1.79,
+            0.96,
+            4.88
+          ]
+        },
+        {
+          "lines": [
+            163,
+            181
+          ],
+          "values": [
+            0,
+            64,
+            548,
+            112,
+            112,
+            57,
+            9.49,
+            2.04,
+            1.88,
+            0.96,
+            4.88
+          ]
+        },
+        {
+          "lines": [
+            182,
+            196
+          ],
+          "values": [
+            0,
+            63,
+            546,
+            113,
+            108,
+            51,
+            9.42,
+            2.08,
+            1.98,
+            0.82,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            197,
+            209
+          ],
+          "values": [
+            0,
+            64,
+            540,
+            121,
+            97,
+            54,
+            9.08,
+            2.11,
+            1.81,
+            0.97,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            210,
+            216
+          ],
+          "values": [
+            0,
+            1,
+            43,
+            9,
+            8,
+            3,
+            9.13,
+            2.09,
+            1.84,
+            0.96,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            217,
+            226
+          ],
+          "values": [
+            0,
+            64,
+            548,
+            112,
+            112,
+            57,
+            9.5,
+            2.05,
+            1.89,
+            0.95,
+            4.89
+          ]
+        },
+        {
+          "lines": [
+            227,
+            231
+          ],
+          "values": [
+            0,
+            63,
+            546,
+            116,
+            113,
+            43,
+            9.45,
+            2.08,
+            2,
+            0.83,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            232,
+            238
+          ],
+          "values": [
+            0,
+            63,
+            546,
+            116,
+            113,
+            43,
+            9.46,
+            2.08,
+            2,
+            0.83,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            239,
+            249
+          ],
+          "values": [
+            0,
+            63,
+            546,
+            116,
+            113,
+            43,
+            9.46,
+            2.07,
+            2,
+            0.84,
+            4.91
+          ]
+        },
+        {
+          "lines": [
+            250,
+            250
+          ],
+          "values": [
+            0,
+            1,
+            42,
+            9,
+            8,
+            4,
+            8.88,
+            2.14,
+            1.87,
+            0.92,
+            4.92
+          ]
+        },
+        {
+          "lines": [
+            251,
+            260
+          ],
+          "values": [
+            0,
+            63,
+            540,
+            111,
+            113,
+            53,
+            9.48,
+            2.04,
+            1.98,
+            0.91,
+            4.93
+          ]
+        },
+        {
+          "lines": [
+            261,
+            266
+          ],
+          "values": [
+            0,
+            63,
+            540,
+            111,
+            113,
+            53,
+            9.5,
+            2.05,
+            1.98,
+            0.91,
+            4.94
+          ]
+        },
+        {
+          "lines": [
+            267,
+            271
+          ],
+          "values": [
+            0,
+            1,
+            40,
+            9,
+            8,
+            3,
+            9.1,
+            2.12,
+            1.89,
+            0.94,
+            4.95
+          ]
+        },
+        {
+          "lines": [
+            272,
+            283
+          ],
+          "values": [
+            0,
+            64,
+            570,
+            125,
+            108,
+            49,
+            9.84,
+            2.16,
+            1.94,
+            0.86,
+            4.95
+          ]
+        },
+        {
+          "lines": [
+            284,
+            292
+          ],
+          "values": [
+            0,
+            1,
+            43,
+            9,
+            8,
+            3,
+            9.87,
+            2.17,
+            1.86,
+            0.93,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            293,
+            302
+          ],
+          "values": [
+            0,
+            64,
+            540,
+            117,
+            115,
+            51,
+            9.43,
+            2.07,
+            2,
+            0.89,
+            4.96
+          ]
+        },
+        {
+          "lines": [
+            303,
+            309
+          ],
+          "values": [
+            0,
+            64,
+            540,
+            117,
+            115,
+            51,
+            9.42,
+            2.07,
+            2,
+            0.9,
+            4.97
+          ]
+        },
+        {
+          "lines": [
+            310,
+            319
+          ],
+          "values": [
+            0,
+            1,
+            42,
+            9,
+            8,
+            3,
+            9.69,
+            2.21,
+            1.86,
+            0.92,
+            4.99
+          ]
+        },
+        {
+          "lines": [
+            320,
+            338
+          ],
+          "values": [
+            0,
+            63,
+            519,
+            126,
+            114,
+            48,
+            9.32,
+            2.2,
+            1.99,
+            0.83,
+            5.02
+          ]
+        },
+        {
+          "lines": [
+            339,
+            344
+          ],
+          "values": [
+            0,
+            64,
+            551,
+            122,
+            110,
+            51,
+            9.34,
+            2.1,
+            1.93,
+            1,
+            5.03
+          ]
+        },
+        {
+          "lines": [
+            345,
+            354
+          ],
+          "values": [
+            0,
+            63,
+            548,
+            121,
+            111,
+            53,
+            9.76,
+            2.15,
+            1.91,
+            0.99,
+            5.05
+          ]
+        },
+        {
+          "lines": [
+            355,
+            358
+          ],
+          "values": [
+            0,
+            64,
+            551,
+            126,
+            118,
+            51,
+            9.95,
+            2.21,
+            1.87,
+            0.97,
+            5.05
+          ]
+        },
+        {
+          "lines": [
+            359,
+            364
+          ],
+          "values": [
+            0,
+            63,
+            543,
+            126,
+            109,
+            56,
+            9.77,
+            2.11,
+            1.98,
+            0.97,
+            5.07
+          ]
+        },
+        {
+          "lines": [
+            365,
+            371
+          ],
+          "values": [
+            0,
+            64,
+            576,
+            131,
+            106,
+            51,
+            9.77,
+            2.22,
+            1.92,
+            0.98,
+            5.12
+          ]
+        },
+        {
+          "lines": [
+            372,
+            380
+          ],
+          "values": [
+            0,
+            1,
+            42,
+            9,
+            8,
+            4,
+            9.31,
+            2.24,
+            1.96,
+            0.96,
+            5.16
+          ]
+        },
+        {
+          "lines": [
+            381,
+            386
+          ],
+          "values": [
+            0,
+            64,
+            540,
+            130,
+            113,
+            51,
+            9.3,
+            2.21,
+            2,
+            0.98,
+            5.2
+          ]
+        }
+      ],
+      "numeric_positions": 309,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            72
+          ],
+          "program": "sa_85_free.exe",
+          "name": "多洛加",
+          "slot": 107,
+          "portrait_alias": 28174,
+          "row_sha256": "80417103713b6e6f2c45a087aeae07930ec507d013df8bad7272a800d1e38e05",
+          "label_relation": "EXACT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            72
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "多洛加",
+          "slot": 107,
+          "portrait_alias": 28174,
+          "row_sha256": "80417103713b6e6f2c45a087aeae07930ec507d013df8bad7272a800d1e38e05",
+          "label_relation": "EXACT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            56
+          ],
+          "program": "sa.exe",
+          "name": "多洛加",
+          "slot": 72,
+          "portrait_alias": 28174,
+          "row_sha256": "2dede7fb1df768508a599919e807e228d65ad0beb039bf763ddf4673213dcd15"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            56
+          ],
+          "program": "sb.exe",
+          "name": "多洛加",
+          "slot": 72,
+          "portrait_alias": 28174,
+          "row_sha256": "2dede7fb1df768508a599919e807e228d65ad0beb039bf763ddf4673213dcd15"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            56
+          ],
+          "program": "sc.exe",
+          "name": "多洛加",
+          "slot": 72,
+          "portrait_alias": 28174,
+          "row_sha256": "2dede7fb1df768508a599919e807e228d65ad0beb039bf763ddf4673213dcd15"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            56
+          ],
+          "program": "sd.exe",
+          "name": "多洛加",
+          "slot": 72,
+          "portrait_alias": 28174,
+          "row_sha256": "2dede7fb1df768508a599919e807e228d65ad0beb039bf763ddf4673213dcd15"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 109,
+      "name": "布魯寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=109&pet_type=14",
+        "rendered_line_count": 80,
+        "summary_lines": [
+          65,
+          72
+        ],
+        "sample_lines": [
+          76,
+          76
+        ],
+        "table_header_line": 75,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        0,
+        4,
+        6
+      ],
+      "reported_capacity": 5,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          33,
+          39
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.85,
+          9.85
+        ],
+        [
+          1.82,
+          1.82
+        ],
+        [
+          1.77,
+          1.83
+        ],
+        [
+          1.25,
+          1.25
+        ]
+      ],
+      "reported_habitat": [
+        "迷宮 3X等"
+      ],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "JOT B路線獎品"
+        },
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "SOT C路線獎品"
+        },
+        {
+          "kind": "REPORTED_LEVEL1_HABITAT",
+          "reported_context": "水田迷宮三樓(0.0)~(199.199)",
+          "reported_coordinates": [
+            [
+              0,
+              0
+            ],
+            [
+              199,
+              199
+            ]
+          ]
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 175,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            122
+          ],
+          "row_sha256": "90a5e0ae295c659dfb12f9f5eb0e1b0ce8b091b849d400076ca98af20d0b8b86",
+          "conditional_pointer": [
+            "rows",
+            122
+          ],
+          "base": [
+            23,
+            25,
+            24,
+            20
+          ],
+          "initnum": 20,
+          "bounds": [
+            [
+              31,
+              43
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "master_elements": [
+            0,
+            0,
+            40,
+            60
+          ],
+          "master_capacity": 5,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100395,
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "175": 1
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            37,
+            8,
+            7,
+            4,
+            8.96,
+            2.09,
+            1.8,
+            1.11,
+            5
+          ]
+        }
+      ],
+      "numeric_positions": 1,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            145
+          ],
+          "program": "sa_85_free.exe",
+          "name": "布鲁宝",
+          "slot": 108,
+          "portrait_alias": 28175,
+          "row_sha256": "dec94475a70063920b855f0de2b9fc799d075f4782974e791a5105104d047568",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            145
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "布鲁宝",
+          "slot": 108,
+          "portrait_alias": 28175,
+          "row_sha256": "dec94475a70063920b855f0de2b9fc799d075f4782974e791a5105104d047568",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            121
+          ],
+          "program": "sa.exe",
+          "name": "布魯寶",
+          "slot": 145,
+          "portrait_alias": 28175,
+          "row_sha256": "0b93fcc3a5974db121d8699d7f6cd09f35c7d73deded7839e1e40545d76b9463"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            121
+          ],
+          "program": "sb.exe",
+          "name": "布魯寶",
+          "slot": 145,
+          "portrait_alias": 28175,
+          "row_sha256": "0b93fcc3a5974db121d8699d7f6cd09f35c7d73deded7839e1e40545d76b9463"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            121
+          ],
+          "program": "sc.exe",
+          "name": "布魯寶",
+          "slot": 145,
+          "portrait_alias": 28175,
+          "row_sha256": "0b93fcc3a5974db121d8699d7f6cd09f35c7d73deded7839e1e40545d76b9463"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            121
+          ],
+          "program": "sd.exe",
+          "name": "布魯寶",
+          "slot": 145,
+          "portrait_alias": 28175,
+          "row_sha256": "0b93fcc3a5974db121d8699d7f6cd09f35c7d73deded7839e1e40545d76b9463"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 110,
+      "name": "藍寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=110&pet_type=14",
+        "rendered_line_count": 79,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          74
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 1,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        10,
+        0,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          48,
+          48
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": null,
+      "candidate_comparisons": [
+        {
+          "template_id": 769,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            253
+          ],
+          "row_sha256": "4f36b17c2faee590d1557e585640f49eaade41629998e797836050014d0c0434",
+          "conditional_pointer": [
+            "rows",
+            253
+          ],
+          "base": [
+            33,
+            27,
+            26,
+            17
+          ],
+          "initnum": 23,
+          "bounds": [
+            [
+              45,
+              58
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "master_elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "master_capacity": 6,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100864,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "769": 1
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            8,
+            8,
+            4,
+            10.53,
+            1.85,
+            1.66,
+            1.01,
+            4.53
+          ]
+        }
+      ],
+      "numeric_positions": 1,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            225
+          ],
+          "program": "sa_85_free.exe",
+          "name": "蓝宝",
+          "slot": 109,
+          "portrait_alias": 28176,
+          "row_sha256": "df55688199273ffb6c0c12968451396893a1e3e106facbea0b0ee123e4df44f3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            225
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "蓝宝",
+          "slot": 109,
+          "portrait_alias": 28176,
+          "row_sha256": "df55688199273ffb6c0c12968451396893a1e3e106facbea0b0ee123e4df44f3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            168
+          ],
+          "program": "sa.exe",
+          "name": "藍寶",
+          "slot": 225,
+          "portrait_alias": 28176,
+          "row_sha256": "31e38d1f096c9c4309bf198be79ff76b842167fa91fe3a5d3b8cbc4d64a4f361"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            168
+          ],
+          "program": "sb.exe",
+          "name": "藍寶",
+          "slot": 225,
+          "portrait_alias": 28176,
+          "row_sha256": "31e38d1f096c9c4309bf198be79ff76b842167fa91fe3a5d3b8cbc4d64a4f361"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            168
+          ],
+          "program": "sc.exe",
+          "name": "藍寶",
+          "slot": 225,
+          "portrait_alias": 28176,
+          "row_sha256": "31e38d1f096c9c4309bf198be79ff76b842167fa91fe3a5d3b8cbc4d64a4f361"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            168
+          ],
+          "program": "sd.exe",
+          "name": "藍寶",
+          "slot": 225,
+          "portrait_alias": 28176,
+          "row_sha256": "31e38d1f096c9c4309bf198be79ff76b842167fa91fe3a5d3b8cbc4d64a4f361"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 111,
+      "name": "瑞德寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=111&pet_type=14",
+        "rendered_line_count": 80,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": [
+          74,
+          76
+        ],
+        "table_header_line": 73,
+        "blank_lines_before_footer": 0,
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        0,
+        0,
+        10,
+        0
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          50,
+          53
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.455,
+          10.114
+        ],
+        [
+          1.906,
+          2.086
+        ],
+        [
+          1.636,
+          1.771
+        ],
+        [
+          0.97,
+          1.043
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": null,
+      "candidate_comparisons": [
+        {
+          "template_id": 770,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            254
+          ],
+          "row_sha256": "bf912913661cb962dd318ffd3119c2996d860be96525422650e0781ef3656a3a",
+          "conditional_pointer": [
+            "rows",
+            254
+          ],
+          "base": [
+            28,
+            33,
+            27,
+            18
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              46,
+              61
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "master_elements": [
+            0,
+            0,
+            100,
+            0
+          ],
+          "master_capacity": 6,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100865,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {
+        "770": 3
+      },
+      "sample_groups": [
+        {
+          "lines": [
+            74,
+            74
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            8,
+            5,
+            9.46,
+            1.92,
+            1.64,
+            0.97,
+            4.53
+          ]
+        },
+        {
+          "lines": [
+            75,
+            75
+          ],
+          "values": [
+            0,
+            1,
+            51,
+            9,
+            8,
+            5,
+            9.47,
+            1.91,
+            1.65,
+            0.97,
+            4.53
+          ]
+        },
+        {
+          "lines": [
+            76,
+            76
+          ],
+          "values": [
+            0,
+            1,
+            52,
+            11,
+            9,
+            5,
+            10.03,
+            2.06,
+            1.85,
+            0.87,
+            4.78
+          ]
+        }
+      ],
+      "numeric_positions": 3,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            226
+          ],
+          "program": "sa_85_free.exe",
+          "name": "瑞德宝",
+          "slot": 110,
+          "portrait_alias": 28177,
+          "row_sha256": "effa65fc2f4158de6f8153237504fbbe30711ce23f8270d69ef6a810e28a384c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            226
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "瑞德宝",
+          "slot": 110,
+          "portrait_alias": 28177,
+          "row_sha256": "effa65fc2f4158de6f8153237504fbbe30711ce23f8270d69ef6a810e28a384c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            169
+          ],
+          "program": "sa.exe",
+          "name": "瑞德寶",
+          "slot": 226,
+          "portrait_alias": 28177,
+          "row_sha256": "c9e1ff1ea96f93e7026d34b2a2a6f1362673c55c4f235b4ae75a0393f3edef9a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            169
+          ],
+          "program": "sb.exe",
+          "name": "瑞德寶",
+          "slot": 226,
+          "portrait_alias": 28177,
+          "row_sha256": "c9e1ff1ea96f93e7026d34b2a2a6f1362673c55c4f235b4ae75a0393f3edef9a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            169
+          ],
+          "program": "sc.exe",
+          "name": "瑞德寶",
+          "slot": 226,
+          "portrait_alias": 28177,
+          "row_sha256": "c9e1ff1ea96f93e7026d34b2a2a6f1362673c55c4f235b4ae75a0393f3edef9a"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            169
+          ],
+          "program": "sd.exe",
+          "name": "瑞德寶",
+          "slot": 226,
+          "portrait_alias": 28177,
+          "row_sha256": "c9e1ff1ea96f93e7026d34b2a2a6f1362673c55c4f235b4ae75a0393f3edef9a"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    },
+    {
+      "web_id": 112,
+      "name": "毛寶",
+      "qualification": "PLAYER_CATALOGUE_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+      "source": {
+        "url": "https://ab.welovesa.com/pet.php?pet_id=112&pet_type=14",
+        "rendered_line_count": 78,
+        "summary_lines": [
+          65,
+          70
+        ],
+        "sample_lines": null,
+        "table_header_line": 73,
+        "blank_lines_before_footer": 1,
+        "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE"
+      },
+      "reported_element_points": [
+        3,
+        0,
+        0,
+        7
+      ],
+      "reported_capacity": 6,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          45,
+          45
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "reported_habitat": [],
+      "reported_level1_acquisition_context": [
+        {
+          "kind": "REPORTED_ROUTE_REWARD",
+          "reported_context": "EOT E路線獎品"
+        }
+      ],
+      "candidate_comparisons": [
+        {
+          "template_id": 771,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            255
+          ],
+          "row_sha256": "b7d8affeb3755cd753ecb895f681bd0025d010ada8844446f124ef55c19a5855",
+          "conditional_pointer": [
+            "rows",
+            255
+          ],
+          "base": [
+            26,
+            26,
+            29,
+            24
+          ],
+          "initnum": 22,
+          "bounds": [
+            [
+              39,
+              52
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "master_elements": [
+            30,
+            0,
+            0,
+            70
+          ],
+          "master_capacity": 6,
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_graphic": 100866,
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "eligible_candidate_match_patterns": {},
+      "sample_groups": [],
+      "numeric_positions": 0,
+      "official_deployment_verified": false,
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            227
+          ],
+          "program": "sa_85_free.exe",
+          "name": "毛宝",
+          "slot": 111,
+          "portrait_alias": 28178,
+          "row_sha256": "1eb94a44793d2e899a183e68e4ed4243e66e7cb1219c6ac2dd6cf697219b3cc7",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            227
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "毛宝",
+          "slot": 111,
+          "portrait_alias": 28178,
+          "row_sha256": "1eb94a44793d2e899a183e68e4ed4243e66e7cb1219c6ac2dd6cf697219b3cc7",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            170
+          ],
+          "program": "sa.exe",
+          "name": "毛寶",
+          "slot": 227,
+          "portrait_alias": 28178,
+          "row_sha256": "efec5677dd40d403a4c247ed4f7d297f4d99845efb6542922d2a1eae39c53367"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            170
+          ],
+          "program": "sb.exe",
+          "name": "毛寶",
+          "slot": 227,
+          "portrait_alias": 28178,
+          "row_sha256": "efec5677dd40d403a4c247ed4f7d297f4d99845efb6542922d2a1eae39c53367"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            170
+          ],
+          "program": "sc.exe",
+          "name": "毛寶",
+          "slot": 227,
+          "portrait_alias": 28178,
+          "row_sha256": "efec5677dd40d403a4c247ed4f7d297f4d99845efb6542922d2a1eae39c53367"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            170
+          ],
+          "program": "sd.exe",
+          "name": "毛寶",
+          "slot": 227,
+          "portrait_alias": 28178,
+          "row_sha256": "efec5677dd40d403a4c247ed4f7d297f4d99845efb6542922d2a1eae39c53367"
+        }
+      ],
+      "carrier_qualification": "EXACT_LABEL_OR_EXPLICIT_SCRIPT_VARIANT_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_IDENTITY"
+    }
+  ],
+  "summary": {
+    "summary_pages": 8,
+    "complete_numeric_pages": 8,
+    "numeric_positions": 332,
+    "numeric_groups": 64,
+    "candidate_templates": 8,
+    "empty_numeric_pages": 1,
+    "cn_positions": 16,
+    "tw_positions": 32,
+    "official_closures": 0
+  },
+  "source_readback": {
+    "scope": "All eight same-host pages reopened. Every displayed numeric tuple and table boundary agrees after a uniform one-line rendering shift.",
+    "columns": [
+      "web_id",
+      "rendered_line_count",
+      "first_numeric_line",
+      "last_numeric_line",
+      "matching_positions"
+    ],
+    "rows": [
+      [
+        105,
+        82,
+        73,
+        78,
+        6
+      ],
+      [
+        106,
+        85,
+        76,
+        81,
+        6
+      ],
+      [
+        107,
+        82,
+        73,
+        78,
+        6
+      ],
+      [
+        108,
+        389,
+        77,
+        385,
+        309
+      ],
+      [
+        109,
+        79,
+        75,
+        75,
+        1
+      ],
+      [
+        110,
+        78,
+        73,
+        73,
+        1
+      ],
+      [
+        111,
+        79,
+        73,
+        75,
+        3
+      ],
+      [
+        112,
+        77,
+        null,
+        null,
+        0
+      ]
+    ]
+  },
+  "replay": {
+    "method": "178750 offset/allocation compositions per candidate. Exclude all-zero panels from unreborn level-one comparison and zero growth from rounded growth checks. Counts retain displayed multiplicity.",
+    "summary": {
+      "positions": 332,
+      "groups": 64,
+      "distinct": 64,
+      "eligible": 107,
+      "zero_panel": 0,
+      "matches": 29,
+      "exclusions": 78,
+      "birth_conflict": 85,
+      "growth_conflict": 96,
+      "zero_growth": 3,
+      "printed_total_difference": 73
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        105,
+        6,
+        6,
+        6,
+        6,
+        0,
+        6,
+        0,
+        1,
+        1,
+        1,
+        2,
+        244
+      ],
+      [
+        106,
+        6,
+        6,
+        6,
+        6,
+        0,
+        6,
+        0,
+        1,
+        6,
+        0,
+        1,
+        239
+      ],
+      [
+        107,
+        6,
+        6,
+        6,
+        5,
+        0,
+        5,
+        0,
+        0,
+        1,
+        2,
+        1,
+        649
+      ],
+      [
+        108,
+        309,
+        41,
+        41,
+        85,
+        0,
+        7,
+        78,
+        80,
+        85,
+        0,
+        68,
+        325
+      ],
+      [
+        109,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        364
+      ],
+      [
+        110,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        373
+      ],
+      [
+        111,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        454
+      ],
+      [
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        432
+      ]
+    ],
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Category 13. Keep original deployment and official acquisition unresolved without qualified version evidence."
+}

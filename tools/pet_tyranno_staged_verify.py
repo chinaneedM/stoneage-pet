@@ -253,9 +253,10 @@ def verify_rendered_line_readback(data, expected_positions):
     expected = []
     for row in data["rows"]:
         source = row["source"]
-        start, end = source["sample_lines"]
+        sample_lines = source["sample_lines"]
+        first, last = [line - 1 for line in sample_lines] if sample_lines else (None, None)
         expected.append([row["web_id"], source["rendered_line_count"] - 1,
-                         start - 1, end - 1, row["numeric_positions"]])
+                         first, last, row["numeric_positions"]])
     require(expected == data["source_readback"]["rows"], "shifted readback boundaries")
     require(sum(row[-1] for row in expected) == data["summary"]["numeric_positions"] == expected_positions,
             "shifted readback positions")
@@ -330,6 +331,20 @@ def verify_categories_16_to_19():
         print(f"PET_COMPACT_CATALOGUE_REPLAY_PASS {name} positions={positions} official_closures=0")
 
 
+def verify_categories_14_and_15():
+    families = (
+        (('TW-catalogue-15-kakels.json', '9abbc61968e0a9c68f88bb30408430f45c92097a'),
+         range(113, 121), [[181], [182], [183], [184], [772], [773], [774], [775]], 103),
+        (('TW-catalogue-14-buke.json', '205974fbd29a1c0ad92e5b36686ac34955905151'),
+         range(105, 113), [[171], [172], [173], [174], [175], [769], [770], [771]], 332),
+    )
+    for (name, blob), web_ids, candidates, positions in families:
+        data = load(PREFIX + name, blob, read_local)
+        verify_compact_family(data, web_ids, candidates, name)
+        verify_rendered_line_readback(data, positions)
+        print(f"PET_COMPACT_CATALOGUE_READBACK_PASS {name} positions={positions} official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -338,3 +353,4 @@ if __name__ == "__main__":
     verify_thunder_dragons()
     verify_sea_masters()
     verify_categories_16_to_19()
+    verify_categories_14_and_15()
