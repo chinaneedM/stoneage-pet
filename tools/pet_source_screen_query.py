@@ -2787,6 +2787,8 @@ def period_numeric_rows(read=read_local):
          range(65, 73), [308, 1313, 8, 313, 11, 0, 2, 0]),
         (("TW-catalogue-08-dogs.json", "ba11c988b29e717789e94278f383a97f42298bfb"),
          range(57, 65), [95, 7, 3, 80, 97, 1, 1, 1]),
+        (("TW-catalogue-07-telokun.json", "c13d688bc6f1f9db0001a4d1b7e96e86054e45cb"),
+         range(49, 57), [5, 12, 4, 20, 14, 3, 1, 0]),
     )
     for family_pin, web_ids, page_counts in compact_families:
         family = load(PREFIX + family_pin[0], family_pin[1], read)
@@ -3043,6 +3045,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="葛雷基歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="葛雷洛比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "horse-year exact name query")
     require(len(select_period_numeric(rows,name="羅多克雷",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="羅特克拉",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "sea29 final exact-name queries")
     require(any(r["source"]["git_blob"] == "e133e455c09ea1f02d057218a88e64ed08a9dcb5" for r in select_period_numeric(rows,name="諾克斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "locks exact-name query")
+    require(any(r["source"]["git_blob"] == "c13d688bc6f1f9db0001a4d1b7e96e86054e45cb" for r in select_period_numeric(rows,name="特洛昆",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "cat7 Telokun query")
     require(any(r["source"]["git_blob"] == "5fef701746d4d2bb75c88e81ecb95034458b1b4a" for r in select_period_numeric(rows,name="阿利給洛斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "cat27 compressed query")
     require(any(r["source"]["git_blob"] == "eb57707b0d7c99b0a4c3eb063fb8af28d3bca29e" for r in select_period_numeric(rows,name="摩娜西普",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")), "cat26 compressed query")
     cat25 = [r for r in rows if r["source"]["git_blob"]=="41c766eb245ca04bd4f05b37c3ab6c9568f8d011"]
