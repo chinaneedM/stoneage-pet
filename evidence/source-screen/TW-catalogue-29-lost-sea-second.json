@@ -1,0 +1,1642 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.29.second.r1",
+  "date": "2026-12-01",
+  "pet_base": "ff2398dee00a5d293507d2ceff161d276895a300",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "prior": {
+    "path": "evidence/source-screen/TW-catalogue-29-lost-sea-first.json",
+    "blob": "8c0a6f0f38898615c6b124c0ed236c08b3124596"
+  },
+  "family_index": {
+    "url": "https://ab.welovesa.com/pet.php?pet_type=29",
+    "index_lines": [
+      59,
+      77
+    ],
+    "labels": [
+      "史卡魯",
+      "史卡特",
+      "洛安奇",
+      "洛斯克",
+      "多利可斯",
+      "多爾克",
+      "塔克",
+      "奥特普",
+      "那提拉",
+      "柏洛德",
+      "史比特",
+      "艾斯坦",
+      "西考",
+      "瑪那斯",
+      "夏普德",
+      "夏斯德",
+      "伊古雷",
+      "羅多克雷",
+      "羅特克拉"
+    ],
+    "indexed_pages": 19,
+    "covered_pages": 9,
+    "remaining_pages": 10,
+    "page_coverage_complete": false
+  },
+  "sources": [
+    {
+      "id": "CAT310",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=310&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        76,
+        79
+      ],
+      "sample_lines": [
+        85,
+        85
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT322",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=322&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        76,
+        79
+      ],
+      "sample_lines": [
+        85,
+        85
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT323",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=323&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        76,
+        79
+      ],
+      "sample_lines": [
+        85,
+        85
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT325",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=325&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        76,
+        79
+      ],
+      "sample_lines": [
+        85,
+        88
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT326",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=326&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        63,
+        66
+      ],
+      "sample_lines": [
+        73,
+        73
+      ],
+      "page_sample_coverage_complete": true
+    },
+    {
+      "id": "CAT327",
+      "url": "https://ab.welovesa.com/pet.php?pet_id=327&pet_type=29",
+      "date": null,
+      "access": "DIRECT_WEB_TEXT_READ",
+      "summary_lines": [
+        76,
+        79
+      ],
+      "sample_lines": null,
+      "page_sample_coverage_complete": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "洛斯克",
+      "source_id": "CAT310",
+      "web_id": 310,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        1,
+        9,
+        0,
+        0
+      ],
+      "reported_capacity": 4,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          53,
+          61
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          3,
+          14
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.631,
+          11.04
+        ],
+        [
+          1.95,
+          2.198
+        ],
+        [
+          1.342,
+          1.66
+        ],
+        [
+          0.79,
+          2.595
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 1112,
+          "master_name": "洛斯克",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            445
+          ],
+          "row_sha256": "821f6c7dfad394a3cf200f150d06ab8b320cbe6c21c0a23edbe4b59154e06647",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            445
+          ],
+          "base": [
+            50,
+            29,
+            20,
+            15
+          ],
+          "initnum": 28,
+          "bounds": [
+            [
+              72,
+              89
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 879,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            10,
+            90,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101535,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "洛斯克",
+            "sb.exe": "洛斯克",
+            "sc.exe": "洛斯克",
+            "sd.exe": "洛斯克"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            366
+          ],
+          "program": "sa_85_free.exe",
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "71619a3484dc37be0b81c850c15420259e5a7c9b3c739d1373cdc7668d7cea7b"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            366
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "71619a3484dc37be0b81c850c15420259e5a7c9b3c739d1373cdc7668d7cea7b"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            309
+          ],
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "ad1218d01f23175bc64b18741f4ef1066553d9189e2bb259db2d7b7e9dd175ec"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            309
+          ],
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "ad1218d01f23175bc64b18741f4ef1066553d9189e2bb259db2d7b7e9dd175ec"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            309
+          ],
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "ad1218d01f23175bc64b18741f4ef1066553d9189e2bb259db2d7b7e9dd175ec"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            309
+          ],
+          "name": "洛斯克",
+          "face": 28463,
+          "row_sha256": "ad1218d01f23175bc64b18741f4ef1066553d9189e2bb259db2d7b7e9dd175ec"
+        }
+      ],
+      "samples": [
+        {
+          "line": 85,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            80,
+            12,
+            9,
+            5
+          ],
+          "reported_growth": [
+            13.77,
+            1.99,
+            1.62,
+            0.89
+          ],
+          "reported_total": 4.5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 160
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 1,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 1,
+        "growth_conflict_rows": 1,
+        "printed_total_differences": 0,
+        "joint_matches": 1,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "多利可斯",
+      "source_id": "CAT322",
+      "web_id": 322,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        7,
+        3,
+        0,
+        0
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": null,
+      "reported_growth_bounds": null,
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 1104,
+          "master_name": "多利可斯",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            439
+          ],
+          "row_sha256": "a2c869fa35426ca886e17e2d037579e267247681918b53b2de93a546177b4f87",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            439
+          ],
+          "base": [
+            26,
+            26,
+            24,
+            29
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              44,
+              59
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 643,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "master_capacity": 5,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101547,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "多利可斯",
+            "sb.exe": "多利可斯",
+            "sc.exe": "多利可斯",
+            "sd.exe": "多利可斯"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            378
+          ],
+          "program": "sa_85_free.exe",
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "719fa4d9dacc51b0fb4b63f2f340b6689e531852c0cae88d89c57daa20e00b6c"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            378
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "719fa4d9dacc51b0fb4b63f2f340b6689e531852c0cae88d89c57daa20e00b6c"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            321
+          ],
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "3ba3714fc1441dbfc39a22afa8b5ea394cd6a3fcbf6ca940a6da868bbd0ccb6e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            321
+          ],
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "3ba3714fc1441dbfc39a22afa8b5ea394cd6a3fcbf6ca940a6da868bbd0ccb6e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            321
+          ],
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "3ba3714fc1441dbfc39a22afa8b5ea394cd6a3fcbf6ca940a6da868bbd0ccb6e"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            321
+          ],
+          "name": "多利可斯",
+          "face": 28465,
+          "row_sha256": "3ba3714fc1441dbfc39a22afa8b5ea394cd6a3fcbf6ca940a6da868bbd0ccb6e"
+        }
+      ],
+      "samples": [
+        {
+          "line": 85,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            52,
+            9,
+            9,
+            8
+          ],
+          "reported_growth": [
+            10.02,
+            1.76,
+            1.71,
+            1.54
+          ],
+          "reported_total": 5,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": 162
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 1,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 1,
+        "joint_matches": 1,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "多爾克",
+      "source_id": "CAT323",
+      "web_id": 323,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": null,
+      "reported_growth_bounds": null,
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "勇者大亂鬥活動取得"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 1082,
+          "master_name": "多爾克",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            421
+          ],
+          "row_sha256": "35e1e14a9c96dce714c3d839efac7c8e8a0561df93b8d2db5652df3464c617b0",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            421
+          ],
+          "base": [
+            26,
+            27,
+            24,
+            29
+          ],
+          "initnum": 25,
+          "bounds": [
+            [
+              45,
+              59
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 559,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            0,
+            0,
+            80,
+            20
+          ],
+          "master_capacity": 5,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101548,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "多爾克",
+            "sb.exe": "多爾克",
+            "sc.exe": "多爾克",
+            "sd.exe": "多爾克"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            379
+          ],
+          "program": "sa_85_free.exe",
+          "name": "多尔克",
+          "face": 28435,
+          "row_sha256": "64d947ba74cd3780c906224246807842c68db554ab22975b49dfaf757b89d74c"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            379
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "多尔克",
+          "face": 28435,
+          "row_sha256": "64d947ba74cd3780c906224246807842c68db554ab22975b49dfaf757b89d74c"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            322
+          ],
+          "name": "多爾克",
+          "face": 28435,
+          "row_sha256": "612076e8f7987002f24c03396e62ee7cba91b9312f41c3e1c48986d26a9c7444"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            322
+          ],
+          "name": "多爾克",
+          "face": 28435,
+          "row_sha256": "612076e8f7987002f24c03396e62ee7cba91b9312f41c3e1c48986d26a9c7444"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            322
+          ],
+          "name": "多爾克",
+          "face": 28435,
+          "row_sha256": "612076e8f7987002f24c03396e62ee7cba91b9312f41c3e1c48986d26a9c7444"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            322
+          ],
+          "name": "多爾克",
+          "face": 28435,
+          "row_sha256": "612076e8f7987002f24c03396e62ee7cba91b9312f41c3e1c48986d26a9c7444"
+        }
+      ],
+      "samples": [
+        {
+          "line": 85,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            52,
+            10,
+            8,
+            7
+          ],
+          "reported_growth": [
+            9.73,
+            1.84,
+            1.62,
+            1.54
+          ],
+          "reported_total": 4.99,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": 817
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 1,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 1,
+        "joint_matches": 1,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "塔克",
+      "source_id": "CAT325",
+      "web_id": 325,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        0,
+        0,
+        9,
+        1
+      ],
+      "reported_capacity": 5,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          57,
+          67
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.83,
+          11.439
+        ],
+        [
+          2.01,
+          2.669
+        ],
+        [
+          1.6,
+          1.804
+        ],
+        [
+          1.17,
+          1.496
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 1083,
+          "master_name": "塔克",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            422
+          ],
+          "row_sha256": "25589afa596064f02dd52daa562f49b561d264ed9ce670f129bbabade2d958bf",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            422
+          ],
+          "base": [
+            29,
+            44,
+            24,
+            28
+          ],
+          "initnum": 28,
+          "bounds": [
+            [
+              58,
+              74
+            ],
+            [
+              13,
+              17
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 797,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "master_capacity": 5,
+          "capacity_agreement": true,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101550,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "塔克",
+            "sb.exe": "塔克",
+            "sc.exe": "塔克",
+            "sd.exe": "塔克"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            381
+          ],
+          "program": "sa_85_free.exe",
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "71043f06f484b5251ad36c0e13faf31757ae434224f739ec8575347f8cb96116"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            381
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "71043f06f484b5251ad36c0e13faf31757ae434224f739ec8575347f8cb96116"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            324
+          ],
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "930dc4288257ca2c64ac2117578cd1698c0f8faa19b3ec5dcb620a4212b4cb95"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            324
+          ],
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "930dc4288257ca2c64ac2117578cd1698c0f8faa19b3ec5dcb620a4212b4cb95"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            324
+          ],
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "930dc4288257ca2c64ac2117578cd1698c0f8faa19b3ec5dcb620a4212b4cb95"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            324
+          ],
+          "name": "塔克",
+          "face": 28450,
+          "row_sha256": "930dc4288257ca2c64ac2117578cd1698c0f8faa19b3ec5dcb620a4212b4cb95"
+        }
+      ],
+      "samples": [
+        {
+          "line": 85,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            66,
+            15,
+            9,
+            8
+          ],
+          "reported_growth": [
+            11.23,
+            2.63,
+            1.8,
+            1.41
+          ],
+          "reported_total": 5.85,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": -1,
+          "conditional_matches": 1823
+        },
+        {
+          "line": 86,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            67,
+            15,
+            10,
+            9
+          ],
+          "reported_growth": [
+            11.44,
+            2.67,
+            1.76,
+            1.5
+          ],
+          "reported_total": 5.92,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "total_delta_hundredths": 1,
+          "conditional_matches": 179
+        },
+        {
+          "line": 87,
+          "rebirth": 0,
+          "level": 1,
+          "panel": [
+            68,
+            15,
+            10,
+            8
+          ],
+          "reported_growth": [
+            11.5,
+            2.67,
+            1.73,
+            1.54
+          ],
+          "reported_total": 5.94,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "growth_outside_rounded_fields": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "total_delta_hundredths": 0,
+          "conditional_matches": 916
+        },
+        {
+          "line": 88,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            81,
+            14,
+            13,
+            10
+          ],
+          "reported_growth": [
+            13.91,
+            2.41,
+            2.32,
+            1.73
+          ],
+          "reported_total": 6.45,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 1,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 4,
+        "distinct_tuples": 4,
+        "zero_rebirth_level1_rows": 3,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 1,
+        "growth_conflict_rows": 1,
+        "printed_total_differences": 3,
+        "joint_matches": 3,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "奥特普",
+      "source_id": "CAT326",
+      "web_id": 326,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        9,
+        1,
+        0,
+        0
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": [
+        [
+          56,
+          65
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          10.27,
+          11.23
+        ],
+        [
+          1.91,
+          2.11
+        ],
+        [
+          1.61,
+          1.82
+        ],
+        [
+          1.24,
+          1.46
+        ]
+      ],
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "master_exact_label_matches": 0,
+      "candidate_comparisons": [
+        {
+          "template_id": 1084,
+          "master_name": "奧特普",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            423
+          ],
+          "row_sha256": "052593ef1b8fd0895157b9da31698e0e34e2a78d98fbdf9aef2602782b999148",
+          "role": "EXPLICIT_SCRIPT_VARIANT_CANDIDATE_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            423
+          ],
+          "base": [
+            31,
+            42,
+            25,
+            26
+          ],
+          "initnum": 27,
+          "bounds": [
+            [
+              57,
+              73
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              6,
+              10
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 761,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            90,
+            10,
+            0,
+            0
+          ],
+          "master_capacity": 4,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101551,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "奧特普",
+            "sb.exe": "奧特普",
+            "sc.exe": "奧特普",
+            "sd.exe": "奧特普"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            382
+          ],
+          "program": "sa_85_free.exe",
+          "name": "奥特普",
+          "face": 28451,
+          "row_sha256": "4085962d53cd656e87d78a7e3623cc1aa3e51150a1bbd990d5fb4d1bba9b3963"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            382
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "奥特普",
+          "face": 28451,
+          "row_sha256": "4085962d53cd656e87d78a7e3623cc1aa3e51150a1bbd990d5fb4d1bba9b3963"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            325
+          ],
+          "name": "奧特普",
+          "face": 28451,
+          "row_sha256": "ef7dc3ca2384a4b3861508ea5887e69c5015aea67b15914e99af822d50069f75"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            325
+          ],
+          "name": "奧特普",
+          "face": 28451,
+          "row_sha256": "ef7dc3ca2384a4b3861508ea5887e69c5015aea67b15914e99af822d50069f75"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            325
+          ],
+          "name": "奧特普",
+          "face": 28451,
+          "row_sha256": "ef7dc3ca2384a4b3861508ea5887e69c5015aea67b15914e99af822d50069f75"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            325
+          ],
+          "name": "奧特普",
+          "face": 28451,
+          "row_sha256": "ef7dc3ca2384a4b3861508ea5887e69c5015aea67b15914e99af822d50069f75"
+        }
+      ],
+      "samples": [
+        {
+          "line": 73,
+          "rebirth": 2,
+          "level": 1,
+          "panel": [
+            79,
+            14,
+            14,
+            11
+          ],
+          "reported_growth": [
+            13.97,
+            2.71,
+            2.49,
+            1.95
+          ],
+          "reported_total": 7.15,
+          "exact_duplicate_of_line": null,
+          "zero_growth_unqualified": false,
+          "birth_outside_fields": null,
+          "growth_outside_rounded_fields": null,
+          "total_delta_hundredths": 0,
+          "conditional_matches": null
+        }
+      ],
+      "summary": {
+        "reported_rows": 1,
+        "distinct_tuples": 1,
+        "zero_rebirth_level1_rows": 0,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 0,
+        "joint_matches": 0,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "那提拉",
+      "source_id": "CAT327",
+      "web_id": 327,
+      "qualification": "DIRECT_PLAYER_CATALOGUE_FAMILY_CONTEXT",
+      "reported_element_points": [
+        5,
+        5,
+        0,
+        0
+      ],
+      "reported_capacity": null,
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "reported_birth_bounds": null,
+      "reported_growth_bounds": null,
+      "reported_habitat": null,
+      "reported_acquisition_context": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "master_exact_label_matches": 1,
+      "candidate_comparisons": [
+        {
+          "template_id": 1085,
+          "master_name": "那提拉",
+          "master_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            424
+          ],
+          "row_sha256": "1ba8491b67a9ca24dd49bba65f85ee55c92c8c61c7e676e2dabbdd7281e7d2c0",
+          "role": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+          "conditional_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+          "conditional_pointer": [
+            "rows",
+            424
+          ],
+          "base": [
+            35,
+            26,
+            29,
+            15
+          ],
+          "initnum": 20,
+          "bounds": [
+            [
+              41,
+              52
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "compositions": 178750,
+          "distinct_panels": 324,
+          "counts_are_probabilities": false,
+          "element_agreement": true,
+          "master_elements": [
+            50,
+            50,
+            0,
+            0
+          ],
+          "master_capacity": 6,
+          "capacity_agreement": null,
+          "master_skill_ids": [
+            1,
+            2
+          ],
+          "master_graphic": 101552,
+          "master_client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "master_native_graphic_names": {
+            "sa.exe": "那提拉",
+            "sb.exe": "那提拉",
+            "sc.exe": "那提拉",
+            "sd.exe": "那提拉"
+          }
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            383
+          ],
+          "program": "sa_85_free.exe",
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "62ebc2f221d6773e5dbad74fcacf4735f5639fdb21f6ae4c061ed5f362e58ebc"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            383
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "62ebc2f221d6773e5dbad74fcacf4735f5639fdb21f6ae4c061ed5f362e58ebc"
+        }
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            326
+          ],
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "9d938bf3d0f3b3cffa50e978b73bbb440528feec2a9715e07ecc8801641c31be"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            326
+          ],
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "9d938bf3d0f3b3cffa50e978b73bbb440528feec2a9715e07ecc8801641c31be"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            326
+          ],
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "9d938bf3d0f3b3cffa50e978b73bbb440528feec2a9715e07ecc8801641c31be"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            326
+          ],
+          "name": "那提拉",
+          "face": 28470,
+          "row_sha256": "9d938bf3d0f3b3cffa50e978b73bbb440528feec2a9715e07ecc8801641c31be"
+        }
+      ],
+      "samples": [],
+      "summary": {
+        "reported_rows": 0,
+        "distinct_tuples": 0,
+        "zero_rebirth_level1_rows": 0,
+        "non_level1_rows": 0,
+        "zero_growth_rows": 0,
+        "birth_conflict_rows": 0,
+        "growth_conflict_rows": 0,
+        "printed_total_differences": 0,
+        "joint_matches": 0,
+        "joint_exclusions": 0
+      },
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_acquisition_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "summary": {
+    "reported_rows": 8,
+    "distinct_tuples": 8,
+    "zero_rebirth_level1_rows": 6,
+    "non_level1_rows": 0,
+    "zero_growth_rows": 0,
+    "birth_conflict_rows": 2,
+    "growth_conflict_rows": 2,
+    "printed_total_differences": 5,
+    "joint_matches": 6,
+    "joint_exclusions": 0,
+    "blank_range_pages": 3,
+    "blank_capacity_pages": 4,
+    "empty_sample_pages": 1,
+    "script_variant_candidates": 1,
+    "official_closures": 0
+  },
+  "limits": [
+    "Undated player catalogue; 326 alternate cached formatting has source lines 63–66 and 73, not a common line offset.",
+    "Three blank birth and growth range pages, four blank skill capacities; preserve null rather than imputing candidate values.",
+    "奥特普/奧特普 explicit glyph variant candidate, not an exact-label match or deployment proof; retain source spelling.",
+    "洛斯克 printed HP range disjoint from conditional master HP range but its single level-one sample evaluated independently. Event reward and discontinued pack reports not original acquisition proof."
+  ],
+  "original_assets_published": false,
+  "next": "Category 29 remaining ten indexed labels beginning 柏洛德、史比特、艾斯坦."
+}
