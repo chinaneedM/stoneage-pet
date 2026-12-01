@@ -4,7 +4,7 @@
   "category": 5,
   "family_label": "貝洛系",
   "source_index": "https://welovesa.com/pet.php?pet_type=5",
-  "status": "COMPLETE_DISPLAYED_TABLE_TRANSCRIPTION_PENDING_INDEPENDENT_READBACK",
+  "status": "SOURCE_READBACK_AND_CONDITIONAL_REPLAY_COMPLETE_PYTHON_GATE_PENDING",
   "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
   "original_assets_published": false,
   "pins": {
@@ -42,10 +42,31 @@
         ],
         "expected_last_numeric_line": 327,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 33,
+          "url": "https://welovesa.com/pet.php?pet_id=033&pet_type=5",
+          "range": [
+            77,
+            327
+          ],
+          "live_range": [
+            77,
+            327
+          ],
+          "live_line_count": 331,
+          "stored_line_offset": 0,
+          "positions": 251,
+          "matched_before_correction": 251,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         0,
@@ -1286,7 +1307,7 @@
       ],
       "numeric_positions": 251,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 41,
           "master_pointer": [
@@ -1331,9 +1352,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100267,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛恩",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            17
+          ],
+          "program": "sa.exe",
+          "name": "貝洛恩",
+          "slot": 17,
+          "portrait_alias": 28041,
+          "row_sha256": "ae5fe2191c3066a913033ff6d24251fe41a600b7f853f59ae9fbe1ac88910b80",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            17
+          ],
+          "program": "sb.exe",
+          "name": "貝洛恩",
+          "slot": 17,
+          "portrait_alias": 28041,
+          "row_sha256": "ae5fe2191c3066a913033ff6d24251fe41a600b7f853f59ae9fbe1ac88910b80",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            17
+          ],
+          "program": "sc.exe",
+          "name": "貝洛恩",
+          "slot": 17,
+          "portrait_alias": 28041,
+          "row_sha256": "ae5fe2191c3066a913033ff6d24251fe41a600b7f853f59ae9fbe1ac88910b80",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            17
+          ],
+          "program": "sd.exe",
+          "name": "貝洛恩",
+          "slot": 17,
+          "portrait_alias": 28041,
+          "row_sha256": "ae5fe2191c3066a913033ff6d24251fe41a600b7f853f59ae9fbe1ac88910b80",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            17
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛恩",
+          "slot": 32,
+          "portrait_alias": 28041,
+          "row_sha256": "4a5dfb4a4fc0ff9bfff08e1ed699e81774e5422f4e11473559c3958452ba87a7",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            17
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛恩",
+          "slot": 32,
+          "portrait_alias": 28041,
+          "row_sha256": "4a5dfb4a4fc0ff9bfff08e1ed699e81774e5422f4e11473559c3958452ba87a7",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "41": 9,
+        "NONE": 124
+      },
+      "candidate_panel_union_count": 386
     },
     {
       "web_id": 34,
@@ -1350,10 +1487,31 @@
         ],
         "expected_last_numeric_line": 83,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 34,
+          "url": "https://welovesa.com/pet.php?pet_id=034&pet_type=5",
+          "range": [
+            77,
+            83
+          ],
+          "live_range": [
+            77,
+            83
+          ],
+          "live_line_count": 87,
+          "stored_line_offset": 0,
+          "positions": 7,
+          "matched_before_correction": 7,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         7,
@@ -1550,7 +1708,7 @@
       ],
       "numeric_positions": 7,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 42,
           "master_pointer": [
@@ -1595,9 +1753,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100268,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛洛克",
+          "master_skill_slots": [
+            1,
+            2,
+            60,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": null,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            18
+          ],
+          "program": "sa.exe",
+          "name": "貝洛洛克",
+          "slot": 18,
+          "portrait_alias": 28042,
+          "row_sha256": "b650fd4c04c8956a41b4441a47d80dd7d1b5ca9064b6caee7f3a752e3f366dcc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            18
+          ],
+          "program": "sb.exe",
+          "name": "貝洛洛克",
+          "slot": 18,
+          "portrait_alias": 28042,
+          "row_sha256": "b650fd4c04c8956a41b4441a47d80dd7d1b5ca9064b6caee7f3a752e3f366dcc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            18
+          ],
+          "program": "sc.exe",
+          "name": "貝洛洛克",
+          "slot": 18,
+          "portrait_alias": 28042,
+          "row_sha256": "b650fd4c04c8956a41b4441a47d80dd7d1b5ca9064b6caee7f3a752e3f366dcc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            18
+          ],
+          "program": "sd.exe",
+          "name": "貝洛洛克",
+          "slot": 18,
+          "portrait_alias": 28042,
+          "row_sha256": "b650fd4c04c8956a41b4441a47d80dd7d1b5ca9064b6caee7f3a752e3f366dcc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            18
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛洛克",
+          "slot": 33,
+          "portrait_alias": 28042,
+          "row_sha256": "148cc23f347b2eb392d967b125e962621e268d57aedbf77b10683e33e111ba79",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            18
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛洛克",
+          "slot": 33,
+          "portrait_alias": 28042,
+          "row_sha256": "148cc23f347b2eb392d967b125e962621e268d57aedbf77b10683e33e111ba79",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "42": 3,
+        "NONE": 4
+      },
+      "candidate_panel_union_count": 251
     },
     {
       "web_id": 35,
@@ -1614,10 +1888,31 @@
         ],
         "expected_last_numeric_line": 158,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 35,
+          "url": "https://welovesa.com/pet.php?pet_id=035&pet_type=5",
+          "range": [
+            75,
+            158
+          ],
+          "live_range": [
+            75,
+            158
+          ],
+          "live_line_count": 162,
+          "stored_line_offset": 0,
+          "positions": 84,
+          "matched_before_correction": 84,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         3,
@@ -1907,7 +2202,7 @@
       ],
       "numeric_positions": 84,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 43,
           "master_pointer": [
@@ -1952,9 +2247,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100269,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛寶克爾",
+          "master_skill_slots": [
+            1,
+            2,
+            80,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            19
+          ],
+          "program": "sa.exe",
+          "name": "貝洛寶克爾",
+          "slot": 19,
+          "portrait_alias": 28043,
+          "row_sha256": "7cd72a087442c7114246b6552b3921ad71fb3e8eef3309ecd860cd46c735be1b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            19
+          ],
+          "program": "sb.exe",
+          "name": "貝洛寶克爾",
+          "slot": 19,
+          "portrait_alias": 28043,
+          "row_sha256": "7cd72a087442c7114246b6552b3921ad71fb3e8eef3309ecd860cd46c735be1b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            19
+          ],
+          "program": "sc.exe",
+          "name": "貝洛寶克爾",
+          "slot": 19,
+          "portrait_alias": 28043,
+          "row_sha256": "7cd72a087442c7114246b6552b3921ad71fb3e8eef3309ecd860cd46c735be1b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            19
+          ],
+          "program": "sd.exe",
+          "name": "貝洛寶克爾",
+          "slot": 19,
+          "portrait_alias": 28043,
+          "row_sha256": "7cd72a087442c7114246b6552b3921ad71fb3e8eef3309ecd860cd46c735be1b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            19
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛宝克尔",
+          "slot": 34,
+          "portrait_alias": 28043,
+          "row_sha256": "add578306f169eab380d5438c208214cc1cfe7e23dca2e3640b67b9bfe30e656",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            19
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛宝克尔",
+          "slot": 34,
+          "portrait_alias": 28043,
+          "row_sha256": "add578306f169eab380d5438c208214cc1cfe7e23dca2e3640b67b9bfe30e656",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "43": 2,
+        "NONE": 2
+      },
+      "candidate_panel_union_count": 415
     },
     {
       "web_id": 36,
@@ -1971,10 +2382,31 @@
         ],
         "expected_last_numeric_line": 77,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 36,
+          "url": "https://welovesa.com/pet.php?pet_id=036&pet_type=5",
+          "range": [
+            75,
+            77
+          ],
+          "live_range": [
+            75,
+            77
+          ],
+          "live_line_count": 81,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         0,
@@ -2093,7 +2525,7 @@
       ],
       "numeric_positions": 3,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 44,
           "master_pointer": [
@@ -2138,9 +2570,125 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100270,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛寶利",
+          "master_skill_slots": [
+            1,
+            2,
+            90,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            20
+          ],
+          "program": "sa.exe",
+          "name": "貝洛寶利",
+          "slot": 20,
+          "portrait_alias": 28044,
+          "row_sha256": "359545c1c9542fda2a0183b65557b8a87c97114e1819962b41693a9b222a58b2",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            20
+          ],
+          "program": "sb.exe",
+          "name": "貝洛寶利",
+          "slot": 20,
+          "portrait_alias": 28044,
+          "row_sha256": "359545c1c9542fda2a0183b65557b8a87c97114e1819962b41693a9b222a58b2",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            20
+          ],
+          "program": "sc.exe",
+          "name": "貝洛寶利",
+          "slot": 20,
+          "portrait_alias": 28044,
+          "row_sha256": "359545c1c9542fda2a0183b65557b8a87c97114e1819962b41693a9b222a58b2",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            20
+          ],
+          "program": "sd.exe",
+          "name": "貝洛寶利",
+          "slot": 20,
+          "portrait_alias": 28044,
+          "row_sha256": "359545c1c9542fda2a0183b65557b8a87c97114e1819962b41693a9b222a58b2",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            20
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛宝利",
+          "slot": 35,
+          "portrait_alias": 28044,
+          "row_sha256": "eb9a7b132f5244cdd62fa8b20de7a69a36c2037678346f274425cd49135088e5",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            20
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛宝利",
+          "slot": 35,
+          "portrait_alias": 28044,
+          "row_sha256": "eb9a7b132f5244cdd62fa8b20de7a69a36c2037678346f274425cd49135088e5",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "44": 2,
+        "NONE": 1
+      },
+      "candidate_panel_union_count": 425
     },
     {
       "web_id": 37,
@@ -2157,10 +2705,31 @@
         ],
         "expected_last_numeric_line": 75,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 37,
+          "url": "https://welovesa.com/pet.php?pet_id=037&pet_type=5",
+          "range": [
+            73,
+            75
+          ],
+          "live_range": [
+            73,
+            75
+          ],
+          "live_line_count": 79,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         0,
@@ -2276,7 +2845,7 @@
       ],
       "numeric_positions": 3,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 739,
           "master_pointer": [
@@ -2321,9 +2890,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100834,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛金",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": false,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            138
+          ],
+          "program": "sa.exe",
+          "name": "貝洛金",
+          "slot": 195,
+          "portrait_alias": 28045,
+          "row_sha256": "bccc64032bef9b24da1a355515cbc4cbd1128f193a4f384555c657747aa1b166",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            138
+          ],
+          "program": "sb.exe",
+          "name": "貝洛金",
+          "slot": 195,
+          "portrait_alias": 28045,
+          "row_sha256": "bccc64032bef9b24da1a355515cbc4cbd1128f193a4f384555c657747aa1b166",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            138
+          ],
+          "program": "sc.exe",
+          "name": "貝洛金",
+          "slot": 195,
+          "portrait_alias": 28045,
+          "row_sha256": "bccc64032bef9b24da1a355515cbc4cbd1128f193a4f384555c657747aa1b166",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            138
+          ],
+          "program": "sd.exe",
+          "name": "貝洛金",
+          "slot": 195,
+          "portrait_alias": 28045,
+          "row_sha256": "bccc64032bef9b24da1a355515cbc4cbd1128f193a4f384555c657747aa1b166",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            195
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛金",
+          "slot": 36,
+          "portrait_alias": 28045,
+          "row_sha256": "099079a99c990f94fb7b0ac37c176e3b932da781009b7976029ab2524df27ea3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            195
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛金",
+          "slot": 36,
+          "portrait_alias": 28045,
+          "row_sha256": "099079a99c990f94fb7b0ac37c176e3b932da781009b7976029ab2524df27ea3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "739": 3
+      },
+      "candidate_panel_union_count": 298
     },
     {
       "web_id": 38,
@@ -2337,10 +3021,25 @@
         "sample_lines": null,
         "expected_last_numeric_line": null,
         "blank_lines_before_footer": 1,
-        "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "EMPTY_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 38,
+          "url": "https://welovesa.com/pet.php?pet_id=038&pet_type=5",
+          "range": null,
+          "live_range": null,
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         8,
@@ -2396,7 +3095,7 @@
       "sample_groups": [],
       "numeric_positions": 0,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 740,
           "master_pointer": [
@@ -2441,9 +3140,122 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100835,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛格",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            139
+          ],
+          "program": "sa.exe",
+          "name": "貝洛格",
+          "slot": 196,
+          "portrait_alias": 28046,
+          "row_sha256": "8639a7b2d43290f49d10eeef6dfa7d0815cb02cc7814eebac5c29d8f842e8dbd",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            139
+          ],
+          "program": "sb.exe",
+          "name": "貝洛格",
+          "slot": 196,
+          "portrait_alias": 28046,
+          "row_sha256": "8639a7b2d43290f49d10eeef6dfa7d0815cb02cc7814eebac5c29d8f842e8dbd",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            139
+          ],
+          "program": "sc.exe",
+          "name": "貝洛格",
+          "slot": 196,
+          "portrait_alias": 28046,
+          "row_sha256": "8639a7b2d43290f49d10eeef6dfa7d0815cb02cc7814eebac5c29d8f842e8dbd",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            139
+          ],
+          "program": "sd.exe",
+          "name": "貝洛格",
+          "slot": 196,
+          "portrait_alias": 28046,
+          "row_sha256": "8639a7b2d43290f49d10eeef6dfa7d0815cb02cc7814eebac5c29d8f842e8dbd",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            196
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛格",
+          "slot": 37,
+          "portrait_alias": 28046,
+          "row_sha256": "f390156d8add9c31f319951050ee2293bcece797e12428c3472ff7e4c7359ce9",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            196
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛格",
+          "slot": 37,
+          "portrait_alias": 28046,
+          "row_sha256": "f390156d8add9c31f319951050ee2293bcece797e12428c3472ff7e4c7359ce9",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {},
+      "candidate_panel_union_count": 245
     },
     {
       "web_id": 39,
@@ -2460,10 +3272,31 @@
         ],
         "expected_last_numeric_line": 73,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 39,
+          "url": "https://welovesa.com/pet.php?pet_id=039&pet_type=5",
+          "range": [
+            73,
+            73
+          ],
+          "live_range": [
+            73,
+            73
+          ],
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 1,
+          "matched_before_correction": 1,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         7,
@@ -2539,7 +3372,7 @@
       ],
       "numeric_positions": 1,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 741,
           "master_pointer": [
@@ -2584,9 +3417,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100836,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛貝",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            140
+          ],
+          "program": "sa.exe",
+          "name": "貝洛貝",
+          "slot": 197,
+          "portrait_alias": 28047,
+          "row_sha256": "8ef00cffa2b3c447c8c64d4126ca9489b416a8cf1efdb1280b1225d60fcb3adc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            140
+          ],
+          "program": "sb.exe",
+          "name": "貝洛貝",
+          "slot": 197,
+          "portrait_alias": 28047,
+          "row_sha256": "8ef00cffa2b3c447c8c64d4126ca9489b416a8cf1efdb1280b1225d60fcb3adc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            140
+          ],
+          "program": "sc.exe",
+          "name": "貝洛貝",
+          "slot": 197,
+          "portrait_alias": 28047,
+          "row_sha256": "8ef00cffa2b3c447c8c64d4126ca9489b416a8cf1efdb1280b1225d60fcb3adc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            140
+          ],
+          "program": "sd.exe",
+          "name": "貝洛貝",
+          "slot": 197,
+          "portrait_alias": 28047,
+          "row_sha256": "8ef00cffa2b3c447c8c64d4126ca9489b416a8cf1efdb1280b1225d60fcb3adc",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            197
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛贝",
+          "slot": 38,
+          "portrait_alias": 28047,
+          "row_sha256": "fd716694d15046480a8b2c10419237cd04582e413089a73d305e6f7e8c01a322",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            197
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛贝",
+          "slot": 38,
+          "portrait_alias": 28047,
+          "row_sha256": "fd716694d15046480a8b2c10419237cd04582e413089a73d305e6f7e8c01a322",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "741": 1
+      },
+      "candidate_panel_union_count": 283
     },
     {
       "web_id": 40,
@@ -2603,10 +3551,31 @@
         ],
         "expected_last_numeric_line": 88,
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_PENDING_INDEPENDENT_READBACK",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "remaining_range": null,
-        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one."
+        "rendering_note": "Direct rendering, line numbering without URL line 0. Page 33 initial clicked view included an extra URL line; normalized by subtracting one.",
+        "traceable_full_numeric_readback": {
+          "web_id": 40,
+          "url": "https://welovesa.com/pet.php?pet_id=040&pet_type=5",
+          "range": [
+            73,
+            88
+          ],
+          "live_range": [
+            73,
+            88
+          ],
+          "live_line_count": 92,
+          "stored_line_offset": 0,
+          "positions": 16,
+          "matched_before_correction": 16,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
       },
       "reported_element_points": [
         0,
@@ -2946,7 +3915,7 @@
       ],
       "numeric_positions": 16,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 742,
           "master_pointer": [
@@ -2991,9 +3960,125 @@
           ],
           "master_capacity": 6,
           "master_graphic": 100837,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "貝洛波波",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            141
+          ],
+          "program": "sa.exe",
+          "name": "貝洛波波",
+          "slot": 198,
+          "portrait_alias": 28048,
+          "row_sha256": "36bf34aaaf1a8ec20b5c1e1904f178e7836d58f52c96e8ba4ce419f3cf01b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            141
+          ],
+          "program": "sb.exe",
+          "name": "貝洛波波",
+          "slot": 198,
+          "portrait_alias": 28048,
+          "row_sha256": "36bf34aaaf1a8ec20b5c1e1904f178e7836d58f52c96e8ba4ce419f3cf01b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            141
+          ],
+          "program": "sc.exe",
+          "name": "貝洛波波",
+          "slot": 198,
+          "portrait_alias": 28048,
+          "row_sha256": "36bf34aaaf1a8ec20b5c1e1904f178e7836d58f52c96e8ba4ce419f3cf01b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            141
+          ],
+          "program": "sd.exe",
+          "name": "貝洛波波",
+          "slot": 198,
+          "portrait_alias": 28048,
+          "row_sha256": "36bf34aaaf1a8ec20b5c1e1904f178e7836d58f52c96e8ba4ce419f3cf01b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            198
+          ],
+          "program": "sa_85_free.exe",
+          "name": "贝洛波波",
+          "slot": 39,
+          "portrait_alias": 28048,
+          "row_sha256": "f7cd18e2cdf2fde1245603ca9f1008342faedf57045c845d3ba023e797c9f67c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            198
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "贝洛波波",
+          "slot": 39,
+          "portrait_alias": 28048,
+          "row_sha256": "f7cd18e2cdf2fde1245603ca9f1008342faedf57045c845d3ba023e797c9f67c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_ONLY_NOT_OFFICIAL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "742": 1,
+        "NONE": 15
+      },
+      "candidate_panel_union_count": 348
     }
   ],
   "summary": {
@@ -3003,7 +4088,339 @@
     "numeric_positions": 365,
     "numeric_groups": 103,
     "exact_master_candidates": 8,
-    "official_closures": 0
+    "official_closures": 0,
+    "traceable_verified_positions": 365,
+    "traceable_verified_full_pages": 8,
+    "traceable_pending_positions": 0,
+    "corrected_positions": 0,
+    "cn_compiled_positions": 16,
+    "tw_compiled_positions": 32,
+    "enumerated_compositions": 1430000
   },
-  "next": "Independent source readback all eight pages; preserve page 34 absent capacity, page 37 elemental sum 11, page 38 empty numeric table, page 33 zero initial panel at line 306 and defense growth 4.96 at line 319. Pinned carriers, replay, query and CI before merge."
+  "next": "Integrate query and independent Python CI before merge; next category 4. No official closures.",
+  "source_readback": {
+    "traceable_audit": {
+      "receipts": [
+        {
+          "web_id": 33,
+          "url": "https://welovesa.com/pet.php?pet_id=033&pet_type=5",
+          "range": [
+            77,
+            327
+          ],
+          "live_range": [
+            77,
+            327
+          ],
+          "live_line_count": 331,
+          "stored_line_offset": 0,
+          "positions": 251,
+          "matched_before_correction": 251,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 34,
+          "url": "https://welovesa.com/pet.php?pet_id=034&pet_type=5",
+          "range": [
+            77,
+            83
+          ],
+          "live_range": [
+            77,
+            83
+          ],
+          "live_line_count": 87,
+          "stored_line_offset": 0,
+          "positions": 7,
+          "matched_before_correction": 7,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 35,
+          "url": "https://welovesa.com/pet.php?pet_id=035&pet_type=5",
+          "range": [
+            75,
+            158
+          ],
+          "live_range": [
+            75,
+            158
+          ],
+          "live_line_count": 162,
+          "stored_line_offset": 0,
+          "positions": 84,
+          "matched_before_correction": 84,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 36,
+          "url": "https://welovesa.com/pet.php?pet_id=036&pet_type=5",
+          "range": [
+            75,
+            77
+          ],
+          "live_range": [
+            75,
+            77
+          ],
+          "live_line_count": 81,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 37,
+          "url": "https://welovesa.com/pet.php?pet_id=037&pet_type=5",
+          "range": [
+            73,
+            75
+          ],
+          "live_range": [
+            73,
+            75
+          ],
+          "live_line_count": 79,
+          "stored_line_offset": 0,
+          "positions": 3,
+          "matched_before_correction": 3,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 38,
+          "url": "https://welovesa.com/pet.php?pet_id=038&pet_type=5",
+          "range": null,
+          "live_range": null,
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 0,
+          "matched_before_correction": 0,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 39,
+          "url": "https://welovesa.com/pet.php?pet_id=039&pet_type=5",
+          "range": [
+            73,
+            73
+          ],
+          "live_range": [
+            73,
+            73
+          ],
+          "live_line_count": 77,
+          "stored_line_offset": 0,
+          "positions": 1,
+          "matched_before_correction": 1,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        },
+        {
+          "web_id": 40,
+          "url": "https://welovesa.com/pet.php?pet_id=040&pet_type=5",
+          "range": [
+            73,
+            88
+          ],
+          "live_range": [
+            73,
+            88
+          ],
+          "live_line_count": 92,
+          "stored_line_offset": 0,
+          "positions": 16,
+          "matched_before_correction": 16,
+          "corrections": [],
+          "source_blob": "938f1e784d1cee6d43fb6299cc4003fef45d9623",
+          "summary_matches": true,
+          "footer_confirmed": true,
+          "method": "Direct webpage reopened; separately transcribed visible numeric tuples and compared exact contiguous ranges, including empty table."
+        }
+      ],
+      "verified_positions": 365,
+      "corrected_positions": 0
+    },
+    "scope": "Eight pages directly reopened and compared, complete displayed numeric tables including empty page. Literal anomalies retained."
+  },
+  "replay": {
+    "method": "Pinned master and conditional rows; 178750 compositions per candidate; float32 HP and displayed multiplicity. Independent Python gate pending. Not official identity.",
+    "summary": {
+      "positions": 365,
+      "groups": 103,
+      "distinct": 102,
+      "eligible": 167,
+      "zero_panel": 1,
+      "matches": 21,
+      "exclusions": 146,
+      "birth_conflict": 73,
+      "growth_conflict": 150,
+      "zero_growth": 2,
+      "printed_total_difference": 142
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        33,
+        251,
+        62,
+        61,
+        133,
+        1,
+        9,
+        124,
+        49,
+        124,
+        0,
+        81,
+        386
+      ],
+      [
+        34,
+        7,
+        7,
+        7,
+        7,
+        0,
+        3,
+        4,
+        4,
+        4,
+        0,
+        1,
+        251
+      ],
+      [
+        35,
+        84,
+        12,
+        12,
+        4,
+        0,
+        2,
+        2,
+        2,
+        3,
+        0,
+        50,
+        415
+      ],
+      [
+        36,
+        3,
+        3,
+        3,
+        3,
+        0,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        425
+      ],
+      [
+        37,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        0,
+        1,
+        1,
+        1,
+        2,
+        298
+      ],
+      [
+        38,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        245
+      ],
+      [
+        39,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        283
+      ],
+      [
+        40,
+        16,
+        15,
+        15,
+        16,
+        0,
+        1,
+        15,
+        16,
+        16,
+        0,
+        7,
+        348
+      ]
+    ],
+    "official_closures": 0
+  }
 }
