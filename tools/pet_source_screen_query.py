@@ -1399,8 +1399,8 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False):
-        require(not (lions and lizards), "exclusive family modes")
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False):
+        require(sum((lions,lizards,scorpions)) <= 1, "exclusive family modes")
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
@@ -1417,6 +1417,10 @@ def period_numeric_rows(read=read_local):
                         and r["reported_acquisition_context"] == {"kind":"PACK_AND_LOTTERY_REPORTED","pack":"元氣Ｑ寵包",
                         "discontinued":["時來運轉轉轉樂","夏季轉轉樂","歡慶週年轉轉樂","稀奇古怪箱包"]}
                         and r["reported_habitat"] is None, "dragon lizard source scope")
+            elif scorpions:
+                require(r["reported_capacity"] == 7 and r["reported_initial_skills"] == ["攻擊","防禦","劇毒深入"]
+                        and r["reported_acquisition_context"] == {"kind":"PACK_REPORTED","pack":"天蠍座好運包","discontinued":True,"era_claim":"EARLY_WAEI_PERIOD_UNDATED"}
+                        and r["reported_habitat"] is None, "scorpion source scope")
             else:
                 require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
             require(r["master_exact_label_matches"] == len(r["candidate_comparisons"]) == 1, "cat47 candidate count")
@@ -1432,6 +1436,10 @@ def period_numeric_rows(read=read_local):
                 require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
                         and c["master_client_join_status"] == "NAME_ONLY_IN_TW85_GRID"
                         and not c["master_native_graphic_names"], "dragon lizard candidate boundary")
+            elif scorpions:
+                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                        and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                        and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "scorpion candidate boundary")
             else:
                 require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
             tally = Counter()
@@ -1649,6 +1657,30 @@ def period_numeric_rows(read=read_local):
         raw = read(prior_ref["path"])
         require(git_blob(raw) == prior_ref["blob"] and not re.search(r'帖尼[布貝恩斯贝]|"template_id"\s*:\s*105[2-5]\b', raw.decode("utf-8"))
                 and prior_ref["matching_labels_or_template_ids"] == 0, "dragon lizard prior scope")
+    scorpion_pin = ("TW-catalogue-34-scorpions.json", "04704a89f65da17c612d50cee661a403d7067b02")
+    scorpion = load(PREFIX + scorpion_pin[0], scorpion_pin[1], read)
+    no_promotion(scorpion)
+    require(scorpion["pins"] == beast["pins"] and scorpion["family_index"]["indexed_pages"] == scorpion["family_index"]["covered_pages"] == 4
+            and scorpion["family_index"]["page_coverage_complete"] and [r["web_id"] for r in scorpion["rows"]] == [354,355,356,357]
+            and [len(r["samples"]) for r in scorpion["rows"]] == [5,6,12,7], "scorpion complete source scope")
+    scorpion_counts = verify_elemental_beast_pair(scorpion,scorpion_pin,[35,36,37,38],scorpions=True)
+    require(all(scorpion["summary"][k] == v for k,v in scorpion_counts.items())
+            and scorpion_counts["reported_rows"] == scorpion_counts["distinct_tuples"] == 30
+            and scorpion_counts["zero_rebirth_level1_rows"] == 15
+            and scorpion_counts["joint_matches"] == 3 and scorpion_counts["joint_exclusions"] == 12
+            and scorpion["summary"]["capacity_conflicts"] == 0 and scorpion["summary"]["skill_count_conflicts"] == 4
+            and scorpion["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in scorpion["rows"]) == 8
+            and scorpion["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in scorpion["rows"]) == 16
+            and scorpion["summary"]["official_closures"] == 0, "scorpion aggregate")
+    scorpion_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(scorpion["rows"]) for b in scorpion["rows"][i+1:]
+                      for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    require(scorpion_cross == scorpion["cross_label_equal_positions"] and len(scorpion_cross) == scorpion["summary"]["cross_label_equal_positions"] == 0,
+            "scorpion cross-label duplicates")
+    require(len(scorpion["prior_scope"]) == 4, "scorpion bounded prior scope")
+    for prior_ref in scorpion["prior_scope"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and not re.search(r'史卡皮[諾诺克奧奥頓顿]|"template_id"\s*:\s*3[5-8]\b', raw.decode("utf-8"))
+                and prior_ref["matching_labels_or_template_ids"] == 0, "scorpion prior scope")
     return out
 
 
@@ -1660,7 +1692,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":73}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":77}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1842,6 +1874,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
     require(len(select_period_numeric(rows,name="貝里萊歐",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="萊恩洛克",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "lion query")
     require(len(select_period_numeric(rows,name="帖尼布",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="帖尼斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "dragon lizard query")
+    require(len(select_period_numeric(rows,name="史卡皮諾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="史卡皮頓",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "scorpion query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
