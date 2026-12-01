@@ -1399,14 +1399,14 @@ def period_numeric_rows(read=read_local):
             and beast["family_index"]["covered_pages"] == 2 and not beast["family_index"]["page_coverage_complete"]
             and beast["family_index"]["remaining_web_ids"] == [250,251,306], "cat47 partial scope")
     require([r["web_id"] for r in beast["rows"]] == [245,246], "cat47 exact pages")
-    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False):
-        require(sum((lions,lizards,scorpions,gp,holy)) <= 1, "exclusive family modes")
+    def verify_elemental_beast_pair(batch, batch_pin, template_ids, lions=False, lizards=False, scorpions=False, gp=False, holy=False, crowned=False):
+        require(sum((lions,lizards,scorpions,gp,holy,crowned)) <= 1, "exclusive family modes")
         sources = {x["id"]:x for x in batch["sources"]}
         totals47 = Counter()
         for i,r in enumerate(batch["rows"]):
             src = sources[r["source_id"]]
             require(src["access"] == "DIRECT_WEB_TEXT_READ" and src["date"] is None and src["page_sample_coverage_complete"]
-                    and sum(r["reported_element_points"]) == 10 and len(r["reported_initial_skills"]) == (2 if holy or (gp and i==1) else 3), "family source")
+                    and sum(r["reported_element_points"]) == 10 and len(r["reported_initial_skills"]) == (2 if holy or crowned or (gp and i==1) else 3), "family source")
             if lions:
                 require(r["reported_capacity"] == (None if i==2 else 7)
                         and r["reported_initial_skills"] == ["攻擊","防禦","獅吼" if i<4 else "狂獅怒吼"]
@@ -1429,13 +1429,17 @@ def period_numeric_rows(read=read_local):
                 require(r["reported_capacity"] == 6 and r["reported_initial_skills"] == ["攻擊","防禦"] and r["reported_habitat"] is None
                         and r["reported_acquisition_context"] == ({"kind":"QUEST_REWARD_REPORTED","quest":"雷爾任務"} if i==0 else
                         {"kind":"LOTTERY_AND_POINTS_REPORTED","discontinued":["時來運轉轉轉樂","商城積分兌換","夏季轉轉樂","歡慶週年轉轉樂"]}), "holy dragon source scope")
+            elif crowned:
+                require(r["reported_capacity"] == 5 and r["reported_initial_skills"] == ["攻擊","防禦"]
+                        and r["reported_habitat"] == {"level":1,"location":["拉多拉的大洞窟八樓","柯爾克的大坑道７Ｆ"][i],"required_item":["JBA證明","SBC證明"][i]}
+                        and r["reported_acquisition_context"] == {"kind":"CONDITIONAL_ENCOUNTER_REPORTED","capture_verified":False}, "crowned dragon encounter scope")
             else:
                 require(r["reported_capacity"] == 6 and r["reported_acquisition_context"]["year"] == 2012, "cat47 source")
             require(r["master_exact_label_matches"] == (0 if gp and i==1 else 1) and len(r["candidate_comparisons"]) == 1, "family candidate count")
             c = r["candidate_comparisons"][0]
             require(c["template_id"] == template_ids[i] and c["master_name"] == ("魯比" if gp and i==1 else r["name"]) and c["master_blob"] == MASTER
                     and c["conditional_blob"] == batch["pins"]["conditional"] and c["counts_are_probabilities"] is False
-                    and c["element_agreement"] and c["master_capacity"] == (6 if holy or lizards or (gp and i>0) else 7), "family candidate")
+                    and c["element_agreement"] and c["master_capacity"] == (5 if crowned else (6 if holy or lizards or (gp and i>0) else 7)), "family candidate")
             if lions:
                 require(c["capacity_agreement"] is (None if i==2 else True)
                         and c["master_skill_ids"] == ([1,2] if i<4 else [1,2,636])
@@ -1456,6 +1460,10 @@ def period_numeric_rows(read=read_local):
                 require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
                         and c["master_client_join_status"] == ("TW85_NATIVE_SAME_GRAPHIC_NAME" if i==0 else "TW85_NATIVE_GRAPHIC_OTHER_NAME")
                         and c["master_native_graphic_names"] == {prog:(r["name"] if i==0 else "奧斯卡") for prog in ("sa.exe","sb.exe","sd.exe")}, "holy dragon graphic-name boundary")
+            elif crowned:
+                require(c["capacity_agreement"] is True and c["master_skill_ids"] == [1,2]
+                        and c["master_client_join_status"] == "TW85_NATIVE_SAME_GRAPHIC_NAME"
+                        and c["master_native_graphic_names"] == {prog:r["name"] for prog in ("sa.exe","sb.exe","sc.exe","sd.exe")}, "crowned dragon native boundary")
             else:
                 require(not c["capacity_agreement"] and c["master_skill_ids"] == [1,2], "cat47 conflict boundary")
             tally = Counter()
@@ -1471,7 +1479,7 @@ def period_numeric_rows(read=read_local):
                     and [[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "cat47 replay")
             for k,n,pin in (("cn_compiled_positions",2,"cn_album"),("tw_compiled_positions",3 if holy or (lions and i>=4) else 4,"tw_album")):
                 require(len(r[k]) == n and all(v["blob"] == batch["pins"][pin] and re.fullmatch("[0-9a-f]{64}",v["row_sha256"]) for v in r[k]), "cat47 carrier")
-            start = (72 if i<4 else 71) if lions else (68 if holy else (69 if gp else 70))
+            start = (72 if i<4 else 71) if lions else (68 if holy or crowned else (69 if gp else 70))
             seen47 = {}
             counts = Counter({k:0 for k in r["summary"]})
             for j,w in enumerate(r["samples"]):
@@ -1765,6 +1773,31 @@ def period_numeric_rows(read=read_local):
             and dated_holy[1]["source_kind"] == "CONTEMPORARY_OPERATOR_EVENT_MEDIA_REPORT"
             and dated_holy[1]["official_event_access"] == "CURRENT_CORPORATE_PAGE_NO_HISTORICAL_EVENT_CONTENT"
             and all(not x["official_acquisition_verified"] for x in dated_holy), "holy dragon dated reward context, not official proof")
+    crowned_pin = ("TW-catalogue-32-crowned-dragons.json", "72ca055e27194eae2fc5e4b1ddb0c3967459c337")
+    crowned = load(PREFIX + crowned_pin[0], crowned_pin[1], read)
+    no_promotion(crowned)
+    require(crowned["pins"] == beast["pins"] and crowned["family_index"]["indexed_pages"] == crowned["family_index"]["covered_pages"] == 2
+            and crowned["family_index"]["page_coverage_complete"] and [r["web_id"] for r in crowned["rows"]] == [361,362]
+            and [len(r["samples"]) for r in crowned["rows"]] == [14,18], "crowned dragon complete source scope")
+    crowned_counts = verify_elemental_beast_pair(crowned,crowned_pin,[80,89],crowned=True)
+    require(all(crowned["summary"][k] == v for k,v in crowned_counts.items())
+            and crowned_counts["reported_rows"] == 32 and crowned_counts["distinct_tuples"] == 31
+            and crowned_counts["zero_rebirth_level1_rows"] == 31 and crowned_counts["joint_matches"] == 13 and crowned_counts["joint_exclusions"] == 18
+            and crowned_counts["zero_growth_rows"] == 9 and crowned_counts["birth_conflict_rows"] == 0
+            and crowned["summary"]["capacity_conflicts"] == crowned["summary"]["skill_count_conflicts"] == crowned["summary"]["native_graphic_name_conflicts"] == 0
+            and crowned["summary"]["cn_compiled_positions"] == sum(len(r["cn_compiled_positions"]) for r in crowned["rows"]) == 4
+            and crowned["summary"]["tw_compiled_positions"] == sum(len(r["tw_compiled_positions"]) for r in crowned["rows"]) == 8
+            and crowned["summary"]["conditional_encounter_claims"] == 2 and crowned["summary"]["official_closures"] == 0, "crowned dragon aggregate")
+    crowned_cross = [[a["name"],w["line"],b["name"],v["line"]] for i,a in enumerate(crowned["rows"]) for b in crowned["rows"][i+1:]
+                     for w in a["samples"] for v in b["samples"] if numeric_key55(w) == numeric_key55(v)]
+    require(crowned_cross == crowned["cross_label_equal_positions"] and len(crowned_cross) == crowned["summary"]["cross_label_equal_positions"] == 0, "crowned dragon cross-label duplicates")
+    require([w["line"] for w in crowned["rows"][1]["samples"] if w["zero_growth_unqualified"]] == list(range(68,77))
+            and crowned["rows"][1]["samples"][8]["exact_duplicate_of_line"] == 71, "crowned dragon zero-growth and duplicate scope")
+    require(len(crowned["prior_scope"]) == 8, "crowned dragon bounded prior scope")
+    for prior_ref in crowned["prior_scope"]:
+        raw = read(prior_ref["path"])
+        require(git_blob(raw) == prior_ref["blob"] and not re.search(r'克雷多|培羅多|培罗多',raw.decode("utf-8"))
+                and prior_ref["matching_labels"] == 0, "crowned dragon prior scope")
     return out
 
 
@@ -1776,7 +1809,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":82}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":84}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -1961,6 +1994,7 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="史卡皮諾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="史卡皮頓",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "scorpion query")
     require(len(select_period_numeric(rows,name="吉比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="鲁比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and not select_period_numeric(rows,name="魯比",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT"), "GP exact label query")
     require(len(select_period_numeric(rows,name="哈利恩斯",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="布里薩爾",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "holy dragon exact name query")
+    require(len(select_period_numeric(rows,name="克雷多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="培羅多",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "crowned dragon exact name query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
