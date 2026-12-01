@@ -4,7 +4,7 @@
   "category": 8,
   "family_label": "犬系 (descriptive family label)",
   "source_index": "https://welovesa.com/pet.php?pet_type=8",
-  "status": "COMPLETE_SOURCE_READBACK_PENDING_RESOURCE_AND_CONDITIONAL_REPLAY",
+  "status": "SOURCE_READBACK_AND_CONDITIONAL_REPLAY_COMPLETE_PYTHON_GATE_PENDING",
   "qualification": "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT",
   "original_assets_published": false,
   "pins": {
@@ -41,7 +41,7 @@
           168
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Earlier full rendering includes URL at line 0; current alternate rendering is one line shorter. Do not combine coordinates without explicit offset.",
         "traceable_full_numeric_readback": {
@@ -1584,7 +1584,7 @@
       ],
       "numeric_positions": 95,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 71,
           "master_pointer": [
@@ -1629,7 +1629,21 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100279,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "拉奇魯哥",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         },
         {
           "template_id": 99,
@@ -1675,9 +1689,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100279,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "拉奇魯哥",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            29
+          ],
+          "program": "sa.exe",
+          "name": "拉奇魯哥",
+          "slot": 29,
+          "portrait_alias": 28071,
+          "row_sha256": "ae146e32207b0ff329b4c36089b7e3248c35c1f5079fef6aed2d8a4ef1484d8e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            29
+          ],
+          "program": "sb.exe",
+          "name": "拉奇魯哥",
+          "slot": 29,
+          "portrait_alias": 28071,
+          "row_sha256": "ae146e32207b0ff329b4c36089b7e3248c35c1f5079fef6aed2d8a4ef1484d8e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            29
+          ],
+          "program": "sc.exe",
+          "name": "拉奇魯哥",
+          "slot": 29,
+          "portrait_alias": 28071,
+          "row_sha256": "ae146e32207b0ff329b4c36089b7e3248c35c1f5079fef6aed2d8a4ef1484d8e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            29
+          ],
+          "program": "sd.exe",
+          "name": "拉奇魯哥",
+          "slot": 29,
+          "portrait_alias": 28071,
+          "row_sha256": "ae146e32207b0ff329b4c36089b7e3248c35c1f5079fef6aed2d8a4ef1484d8e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            29
+          ],
+          "program": "sa_85_free.exe",
+          "name": "拉奇鲁哥",
+          "slot": 56,
+          "portrait_alias": 28071,
+          "row_sha256": "7cd66c699c49f11bb1f6afd40575dd07f2d9e780acc57d9708c8e60bf5b326f3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            29
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "拉奇鲁哥",
+          "slot": 56,
+          "portrait_alias": 28071,
+          "row_sha256": "7cd66c699c49f11bb1f6afd40575dd07f2d9e780acc57d9708c8e60bf5b326f3",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "71,99": 22,
+        "NONE": 35
+      }
     },
     {
       "web_id": 58,
@@ -1693,7 +1822,7 @@
           81
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -1851,7 +1980,7 @@
       ],
       "numeric_positions": 7,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 72,
           "master_pointer": [
@@ -1896,9 +2025,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100280,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "呼拔拔",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            30
+          ],
+          "program": "sa.exe",
+          "name": "呼拔拔",
+          "slot": 30,
+          "portrait_alias": 28072,
+          "row_sha256": "fd7e436005631d3925879c8babc136c0eecbba8a6fc4208241d2027f0d1cd244",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            30
+          ],
+          "program": "sb.exe",
+          "name": "呼拔拔",
+          "slot": 30,
+          "portrait_alias": 28072,
+          "row_sha256": "fd7e436005631d3925879c8babc136c0eecbba8a6fc4208241d2027f0d1cd244",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            30
+          ],
+          "program": "sc.exe",
+          "name": "呼拔拔",
+          "slot": 30,
+          "portrait_alias": 28072,
+          "row_sha256": "fd7e436005631d3925879c8babc136c0eecbba8a6fc4208241d2027f0d1cd244",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            30
+          ],
+          "program": "sd.exe",
+          "name": "呼拔拔",
+          "slot": 30,
+          "portrait_alias": 28072,
+          "row_sha256": "fd7e436005631d3925879c8babc136c0eecbba8a6fc4208241d2027f0d1cd244",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            30
+          ],
+          "program": "sa_85_free.exe",
+          "name": "呼拔拔",
+          "slot": 57,
+          "portrait_alias": 28072,
+          "row_sha256": "3fe47c7edbef249ff4319f5e8bc7eda6f1a77281d3887ed3d81adcbd86509ef1",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            30
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "呼拔拔",
+          "slot": 57,
+          "portrait_alias": 28072,
+          "row_sha256": "3fe47c7edbef249ff4319f5e8bc7eda6f1a77281d3887ed3d81adcbd86509ef1",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "72": 2,
+        "NONE": 4
+      }
     },
     {
       "web_id": 59,
@@ -1914,7 +2158,7 @@
           75
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -2052,7 +2296,176 @@
       ],
       "numeric_positions": 3,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": []
+      "candidate_comparisons": [
+        {
+          "template_id": 73,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            40
+          ],
+          "row_sha256": "03b49f79349d8340fbdd508cbfab0a57ad883981ad1eb0836733f49eac2d7322",
+          "conditional_pointer": [
+            "rows",
+            40
+          ],
+          "base": [
+            23,
+            24,
+            23,
+            25
+          ],
+          "initnum": 19,
+          "bounds": [
+            [
+              30,
+              41
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "master_elements": [
+            60,
+            0,
+            0,
+            40
+          ],
+          "master_capacity": 4,
+          "master_graphic": 100281,
+          "master_name": "多薩金格",
+          "master_skill_slots": [
+            1,
+            2,
+            40,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXPLICIT_NAME_ORDER_VARIANT_CANDIDATE",
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY"
+        }
+      ],
+      "identity_boundary": {
+        "source_name": "薩多金格",
+        "master_label": "多薩金格",
+        "exact_name_candidates": 0,
+        "conditional_name_order_candidate": 73,
+        "agreement": "Same four-element points, skill capacity, and three populated master skill slots; same compiled TW name and CN script form. Name permutation alone does not prove official deployment or equivalence."
+      },
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            31
+          ],
+          "program": "sa.exe",
+          "name": "多薩金格",
+          "slot": 31,
+          "portrait_alias": 28073,
+          "row_sha256": "a4dfdf61c1fa13b6924dad8ade0d291fb226422d7092771efa3d89eec2269186",
+          "label_relation": "NAME_ORDER_VARIANT_CANDIDATE"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            31
+          ],
+          "program": "sb.exe",
+          "name": "多薩金格",
+          "slot": 31,
+          "portrait_alias": 28073,
+          "row_sha256": "a4dfdf61c1fa13b6924dad8ade0d291fb226422d7092771efa3d89eec2269186",
+          "label_relation": "NAME_ORDER_VARIANT_CANDIDATE"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            31
+          ],
+          "program": "sc.exe",
+          "name": "多薩金格",
+          "slot": 31,
+          "portrait_alias": 28073,
+          "row_sha256": "a4dfdf61c1fa13b6924dad8ade0d291fb226422d7092771efa3d89eec2269186",
+          "label_relation": "NAME_ORDER_VARIANT_CANDIDATE"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            31
+          ],
+          "program": "sd.exe",
+          "name": "多薩金格",
+          "slot": 31,
+          "portrait_alias": 28073,
+          "row_sha256": "a4dfdf61c1fa13b6924dad8ade0d291fb226422d7092771efa3d89eec2269186",
+          "label_relation": "NAME_ORDER_VARIANT_CANDIDATE"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            31
+          ],
+          "program": "sa_85_free.exe",
+          "name": "多萨金格",
+          "slot": 58,
+          "portrait_alias": 28073,
+          "row_sha256": "9b15575cf9e003fa9490e30a93b2489d7acc177730c6b7221f6b31e02b0fd9d2",
+          "label_relation": "EXPLICIT_NAME_ORDER_AND_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            31
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "多萨金格",
+          "slot": 58,
+          "portrait_alias": 28073,
+          "row_sha256": "9b15575cf9e003fa9490e30a93b2489d7acc177730c6b7221f6b31e02b0fd9d2",
+          "label_relation": "EXPLICIT_NAME_ORDER_AND_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "73": 2,
+        "NONE": 1
+      }
     },
     {
       "web_id": 60,
@@ -2068,7 +2481,7 @@
           153
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -2871,7 +3284,7 @@
       ],
       "numeric_positions": 80,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 74,
           "master_pointer": [
@@ -2916,9 +3329,124 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100282,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "魯尼帖斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "TW10_SAME_GRAPHIC_NAME",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            32
+          ],
+          "program": "sa.exe",
+          "name": "魯尼帖斯",
+          "slot": 32,
+          "portrait_alias": 28074,
+          "row_sha256": "4c1c58c056a99de9eb0ed29bf01293feeeaef8b6b5ee0394e52181adececa67b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            32
+          ],
+          "program": "sb.exe",
+          "name": "魯尼帖斯",
+          "slot": 32,
+          "portrait_alias": 28074,
+          "row_sha256": "4c1c58c056a99de9eb0ed29bf01293feeeaef8b6b5ee0394e52181adececa67b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            32
+          ],
+          "program": "sc.exe",
+          "name": "魯尼帖斯",
+          "slot": 32,
+          "portrait_alias": 28074,
+          "row_sha256": "4c1c58c056a99de9eb0ed29bf01293feeeaef8b6b5ee0394e52181adececa67b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            32
+          ],
+          "program": "sd.exe",
+          "name": "魯尼帖斯",
+          "slot": 32,
+          "portrait_alias": 28074,
+          "row_sha256": "4c1c58c056a99de9eb0ed29bf01293feeeaef8b6b5ee0394e52181adececa67b",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            32
+          ],
+          "program": "sa_85_free.exe",
+          "name": "鲁尼帖斯",
+          "slot": 59,
+          "portrait_alias": 28074,
+          "row_sha256": "91a1fc33307b0e9ca37aeab9c2edd937e1ec26dd89ba50bc6886a0efeae0d6f1",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            32
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "鲁尼帖斯",
+          "slot": 59,
+          "portrait_alias": 28074,
+          "row_sha256": "91a1fc33307b0e9ca37aeab9c2edd937e1ec26dd89ba50bc6886a0efeae0d6f1",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "74": 22,
+        "NONE": 14
+      }
     },
     {
       "web_id": 61,
@@ -2934,7 +3462,7 @@
           169
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -3316,7 +3844,7 @@
       ],
       "numeric_positions": 97,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 750,
           "master_pointer": [
@@ -3361,9 +3889,123 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100845,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "呼波波",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            149
+          ],
+          "program": "sa.exe",
+          "name": "呼波波",
+          "slot": 206,
+          "portrait_alias": 28075,
+          "row_sha256": "d0eb03075e902e53f62b4b3e158fbc6334a5124fc8c97ef0edf7c45132d37370",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            149
+          ],
+          "program": "sb.exe",
+          "name": "呼波波",
+          "slot": 206,
+          "portrait_alias": 28075,
+          "row_sha256": "d0eb03075e902e53f62b4b3e158fbc6334a5124fc8c97ef0edf7c45132d37370",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            149
+          ],
+          "program": "sc.exe",
+          "name": "呼波波",
+          "slot": 206,
+          "portrait_alias": 28075,
+          "row_sha256": "d0eb03075e902e53f62b4b3e158fbc6334a5124fc8c97ef0edf7c45132d37370",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            149
+          ],
+          "program": "sd.exe",
+          "name": "呼波波",
+          "slot": 206,
+          "portrait_alias": 28075,
+          "row_sha256": "d0eb03075e902e53f62b4b3e158fbc6334a5124fc8c97ef0edf7c45132d37370",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            206
+          ],
+          "program": "sa_85_free.exe",
+          "name": "呼波波",
+          "slot": 60,
+          "portrait_alias": 28075,
+          "row_sha256": "e0cc04b5778a5313c89efe62aacd20abb68e7654e09db1b8e0ab0607f7a8ba8a",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            206
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "呼波波",
+          "slot": 60,
+          "portrait_alias": 28075,
+          "row_sha256": "e0cc04b5778a5313c89efe62aacd20abb68e7654e09db1b8e0ab0607f7a8ba8a",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "750": 1
+      }
     },
     {
       "web_id": 62,
@@ -3379,7 +4021,7 @@
           73
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -3478,7 +4120,7 @@
       ],
       "numeric_positions": 1,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 751,
           "master_pointer": [
@@ -3523,9 +4165,123 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100846,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "呼魯魯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            150
+          ],
+          "program": "sa.exe",
+          "name": "呼魯魯",
+          "slot": 207,
+          "portrait_alias": 28076,
+          "row_sha256": "b7aa05740fa05ad46b458e8edc119fcfe6f32066e2468f6c7f984936ea53052c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            150
+          ],
+          "program": "sb.exe",
+          "name": "呼魯魯",
+          "slot": 207,
+          "portrait_alias": 28076,
+          "row_sha256": "b7aa05740fa05ad46b458e8edc119fcfe6f32066e2468f6c7f984936ea53052c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            150
+          ],
+          "program": "sc.exe",
+          "name": "呼魯魯",
+          "slot": 207,
+          "portrait_alias": 28076,
+          "row_sha256": "b7aa05740fa05ad46b458e8edc119fcfe6f32066e2468f6c7f984936ea53052c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            150
+          ],
+          "program": "sd.exe",
+          "name": "呼魯魯",
+          "slot": 207,
+          "portrait_alias": 28076,
+          "row_sha256": "b7aa05740fa05ad46b458e8edc119fcfe6f32066e2468f6c7f984936ea53052c",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            207
+          ],
+          "program": "sa_85_free.exe",
+          "name": "呼鲁鲁",
+          "slot": 61,
+          "portrait_alias": 28076,
+          "row_sha256": "898c720874b62218043562557f775a0ca2d7e1e19411ed7b3df89e42f1297c0c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            207
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "呼鲁鲁",
+          "slot": 61,
+          "portrait_alias": 28076,
+          "row_sha256": "898c720874b62218043562557f775a0ca2d7e1e19411ed7b3df89e42f1297c0c",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "751": 1
+      }
     },
     {
       "web_id": 63,
@@ -3541,7 +4297,7 @@
           73
         ],
         "blank_lines_before_footer": 1,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -3636,7 +4392,7 @@
       ],
       "numeric_positions": 1,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 752,
           "master_pointer": [
@@ -3681,9 +4437,123 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100847,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "魯拉其斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            151
+          ],
+          "program": "sa.exe",
+          "name": "魯拉其斯",
+          "slot": 208,
+          "portrait_alias": 28077,
+          "row_sha256": "a3311641137a47712c02085418e0f7fdca71ac77af3970216eaae77a5e83b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            151
+          ],
+          "program": "sb.exe",
+          "name": "魯拉其斯",
+          "slot": 208,
+          "portrait_alias": 28077,
+          "row_sha256": "a3311641137a47712c02085418e0f7fdca71ac77af3970216eaae77a5e83b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            151
+          ],
+          "program": "sc.exe",
+          "name": "魯拉其斯",
+          "slot": 208,
+          "portrait_alias": 28077,
+          "row_sha256": "a3311641137a47712c02085418e0f7fdca71ac77af3970216eaae77a5e83b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            151
+          ],
+          "program": "sd.exe",
+          "name": "魯拉其斯",
+          "slot": 208,
+          "portrait_alias": 28077,
+          "row_sha256": "a3311641137a47712c02085418e0f7fdca71ac77af3970216eaae77a5e83b54e",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            208
+          ],
+          "program": "sa_85_free.exe",
+          "name": "鲁拉其斯",
+          "slot": 62,
+          "portrait_alias": 28077,
+          "row_sha256": "8a2cfa4bb4aa18e6cd21371ce045a97e06f3146089706aad036eeb409e0bf21b",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            208
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "鲁拉其斯",
+          "slot": 62,
+          "portrait_alias": 28077,
+          "row_sha256": "8a2cfa4bb4aa18e6cd21371ce045a97e06f3146089706aad036eeb409e0bf21b",
+          "label_relation": "EXPLICIT_CN_SCRIPT_VARIANT"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "752": 1
+      }
     },
     {
       "web_id": 64,
@@ -3699,7 +4569,7 @@
           73
         ],
         "blank_lines_before_footer": 0,
-        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE_INDEPENDENT_SOURCE_READBACK_MATCHED",
+        "sample_coverage": "COMPLETE_DISPLAYED_NUMERIC_TABLE",
         "footer_confirmed": true,
         "rendering_note": "Current direct rendering without URL line 0.",
         "traceable_full_numeric_readback": {
@@ -3796,7 +4666,7 @@
       ],
       "numeric_positions": 1,
       "official_deployment_verified": false,
-      "master_exact_label_candidates": [
+      "candidate_comparisons": [
         {
           "template_id": 753,
           "master_pointer": [
@@ -3841,9 +4711,123 @@
           ],
           "master_capacity": 5,
           "master_graphic": 100848,
-          "role": "EXACT_NAME_CANDIDATE_NOT_OFFICIAL_DEPLOYMENT"
+          "role": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+          "master_name": "拉奇斯斯",
+          "master_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "master_client_join_status": "NAME_ONLY_IN_TW85_GRID",
+          "element_agreement": true,
+          "capacity_agreement": true,
+          "label_relation": "EXACT_WRITTEN_LABEL"
         }
-      ]
+      ],
+      "tw_compiled_positions": [
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            152
+          ],
+          "program": "sa.exe",
+          "name": "拉奇斯斯",
+          "slot": 209,
+          "portrait_alias": 28078,
+          "row_sha256": "175e77e9dd38f597b6c96e7031dfb8f60fc84c7eb54092ce3c1beadf7776fd87",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            152
+          ],
+          "program": "sb.exe",
+          "name": "拉奇斯斯",
+          "slot": 209,
+          "portrait_alias": 28078,
+          "row_sha256": "175e77e9dd38f597b6c96e7031dfb8f60fc84c7eb54092ce3c1beadf7776fd87",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            152
+          ],
+          "program": "sc.exe",
+          "name": "拉奇斯斯",
+          "slot": 209,
+          "portrait_alias": 28078,
+          "row_sha256": "175e77e9dd38f597b6c96e7031dfb8f60fc84c7eb54092ce3c1beadf7776fd87",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            152
+          ],
+          "program": "sd.exe",
+          "name": "拉奇斯斯",
+          "slot": 209,
+          "portrait_alias": 28078,
+          "row_sha256": "175e77e9dd38f597b6c96e7031dfb8f60fc84c7eb54092ce3c1beadf7776fd87",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "cn_compiled_positions": [
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            209
+          ],
+          "program": "sa_85_free.exe",
+          "name": "拉奇斯斯",
+          "slot": 63,
+          "portrait_alias": 28078,
+          "row_sha256": "91488a3a2c3448b0fbbcee6381e19ba785c742e1d20fc92b106f3d956b505c06",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        },
+        {
+          "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            209
+          ],
+          "program": "sa_25_payment.exe",
+          "name": "拉奇斯斯",
+          "slot": 63,
+          "portrait_alias": 28078,
+          "row_sha256": "91488a3a2c3448b0fbbcee6381e19ba785c742e1d20fc92b106f3d956b505c06",
+          "label_relation": "EXACT_WRITTEN_LABEL"
+        }
+      ],
+      "carrier_qualification": "COMPILED_LABEL_AND_PORTRAIT_ALIAS_CONTEXT_NOT_OFFICIAL_DEPLOYMENT_OR_RENDERED_MODEL_IDENTITY",
+      "eligible_candidate_match_patterns": {
+        "753": 1
+      }
     }
   ],
   "summary": {
@@ -3857,9 +4841,13 @@
     "traceable_verified_positions": 285,
     "traceable_verified_full_pages": 8,
     "traceable_pending_positions": 0,
-    "corrected_positions": 0
+    "corrected_positions": 0,
+    "cn_compiled_positions": 16,
+    "tw_compiled_positions": 32,
+    "name_order_variant_candidates": 1,
+    "enumerated_compositions": 1608750
   },
-  "next": "Verify pinned original master and compiled portraits; keep template 73 多薩金格 as separately qualified name-order candidate for source 薩多金格; distinguish two exact-name templates 71/99. Replay and query integration pending. No further numeric source readback.",
+  "next": "Integrate compact category 8 exact-blob query and independent Python replay, preserve explicit source-name vs master-name variant, zero summaries, and offset. Exact-head CI and merge only after pass.",
   "source_readback": {
     "traceable_audit": {
       "receipts": [
@@ -4044,5 +5032,159 @@
       "corrected_positions": 0
     },
     "scope": "All displayed numeric positions and summary fields independently transcribed and compared in preceding validation; original coordinate offset explicit."
+  },
+  "replay": {
+    "method": "Pinned source-scoped master and conditional row SHA checks. Eight exact-label candidates plus separately qualified name-order variant 73. 178750 compositions per candidate; float32 HP; union of attainable panels across candidates, displayed multiplicities, rounded growth bounds; independent Python gate pending. Conditional matches do not prove official identity.",
+    "summary": {
+      "positions": 285,
+      "groups": 141,
+      "distinct": 141,
+      "eligible": 106,
+      "zero_panel": 0,
+      "matches": 52,
+      "exclusions": 54,
+      "birth_conflict": 40,
+      "growth_conflict": 72,
+      "zero_growth": 1,
+      "printed_total_difference": 99
+    },
+    "columns": [
+      "web_id",
+      "positions",
+      "groups",
+      "distinct",
+      "eligible",
+      "zero_panel",
+      "matches",
+      "exclusions",
+      "birth_conflict",
+      "growth_conflict",
+      "zero_growth",
+      "printed_total_difference",
+      "distinct_candidate_panels"
+    ],
+    "rows": [
+      [
+        57,
+        95,
+        77,
+        77,
+        57,
+        0,
+        22,
+        35,
+        22,
+        26,
+        1,
+        22,
+        473
+      ],
+      [
+        58,
+        7,
+        4,
+        4,
+        6,
+        0,
+        2,
+        4,
+        4,
+        5,
+        0,
+        2,
+        445
+      ],
+      [
+        59,
+        3,
+        3,
+        3,
+        3,
+        0,
+        2,
+        1,
+        2,
+        3,
+        0,
+        0,
+        227
+      ],
+      [
+        60,
+        80,
+        38,
+        38,
+        36,
+        0,
+        22,
+        14,
+        8,
+        34,
+        0,
+        35,
+        345
+      ],
+      [
+        61,
+        97,
+        16,
+        16,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        40,
+        627
+      ],
+      [
+        62,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        643
+      ],
+      [
+        63,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        438
+      ],
+      [
+        64,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        421
+      ]
+    ],
+    "official_closures": 0
   }
 }
