@@ -234,18 +234,22 @@ def verify_flying_dragons():
     print("PET_FLYING_DRAGON_REPLAY_PASS complete_tables=8 total_positions=196 eligible=132 zero_panel=9 official_closures=0")
 
 
-def verify_elephants():
-    data = load(PREFIX+"TW-catalogue-22-elephants.json","7a61c7be5955e266d26147f01a6b724a6b5e380b",read_local)
-    verify_single_candidate_family(data, 169, [261, 262, 263, 264, 799, 800, 801, 802], "elephant")
-    readback_rows = []
+def verify_rendered_line_readback(data, expected_positions):
+    expected = []
     for row in data["rows"]:
         source = row["source"]
         start, end = source["sample_lines"]
-        readback_rows.append([row["web_id"], source["rendered_line_count"] - 1,
-                              start - 1, end - 1, row["numeric_positions"]])
-    require(readback_rows == data["source_readback"]["rows"], "elephant readback boundaries")
-    require(sum(row[-1] for row in readback_rows) == data["summary"]["numeric_positions"] == 167,
-            "elephant positions")
+        expected.append([row["web_id"], source["rendered_line_count"] - 1,
+                         start - 1, end - 1, row["numeric_positions"]])
+    require(expected == data["source_readback"]["rows"], "shifted readback boundaries")
+    require(sum(row[-1] for row in expected) == data["summary"]["numeric_positions"] == expected_positions,
+            "shifted readback positions")
+
+
+def verify_elephants():
+    data = load(PREFIX+"TW-catalogue-22-elephants.json","7a61c7be5955e266d26147f01a6b724a6b5e380b",read_local)
+    verify_single_candidate_family(data, 169, [261, 262, 263, 264, 799, 800, 801, 802], "elephant")
+    verify_rendered_line_readback(data, 167)
     require(data["replay"]["summary"]["zero_panel"] == 3, "elephant zero panels")
     for i in (4, 6):
         require(data["rows"][i]["reported_growth_bounds"] == [[0, 0]] * 4,
@@ -255,8 +259,22 @@ def verify_elephants():
     print("PET_ELEPHANT_REPLAY_PASS complete_tables=8 total_positions=167 eligible=42 zero_panel=3 official_closures=0")
 
 
+def verify_thunder_dragons():
+    data = load(PREFIX + "TW-catalogue-21-thunder-dragons.json", "e3644d1922a486ef5f6a90d994c0bac9565b865d", read_local)
+    verify_single_candidate_family(data, 161, [251, 252, 253, 254, 255, 796, 797, 798], "thunder dragon")
+    verify_rendered_line_readback(data, 652)
+    limits = data["source_readback"]
+    require(limits["two_rendering_numeric_matches"] == 479 and limits["page_163_overlap_positions"] == 215
+            and limits["page_163_reopened_only_positions"] == 173, "thunder dragon overlap and completion")
+    require(data["rows"][4]["reported_growth_bounds"][0] == [1.78, 1038], "literal thunder dragon HP growth")
+    require(all(data["rows"][i]["reported_level1_acquisition_context"] is None for i in (5, 6)),
+            "thunder dragon acquisition blanks")
+    print("PET_THUNDER_DRAGON_REPLAY_PASS complete_tables=8 total_positions=652 eligible=393 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
     verify_flying_dragons()
     verify_elephants()
+    verify_thunder_dragons()
