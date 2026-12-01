@@ -2756,19 +2756,31 @@ def period_numeric_rows(read=read_local):
         r["independent_replay"]={"path":PREFIX+"TW-catalogue-24-independent-replay.json","git_blob":"d57b0681ecf10a8c81167b891c3e2e30c2052162","pointer":["rows",i]}
         add(cat24_pin,"rows",i,r,r["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],
             [dict({k:c[k] for k in ("template_id","row_sha256","role")},master_blob=cat24["pins"]["master"]) for c in r["candidate_comparisons"]])
-    cat23_pin = ("TW-catalogue-23-flying-dragons.json","953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d")
-    cat23 = load(PREFIX+cat23_pin[0],cat23_pin[1],read)
-    no_promotion(cat23)
-    require([r["web_id"] for r in cat23["rows"]]==list(range(177,185)), "cat23 index")
-    require([r["numeric_positions"] for r in cat23["rows"]]==[15,14,6,116,19,4,1,21], "cat23 page counts")
-    require(cat23["summary"]["official_closures"]==cat23["replay"]["official_closures"]==0,"cat23 boundary")
-    for i, original in enumerate(cat23["rows"]):
-        r=dict(original)
-        require(r["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE","cat23 coverage")
-        require(len(r["cn_compiled_positions"])==2 and len(r["tw_compiled_positions"])==4,"cat23 carriers")
-        r["query_coverage"]={"complete_displayed_numeric_table":True,"sample_positions":r["numeric_positions"],"official_deployment_verified":False}
-        add(cat23_pin,"rows",i,r,r["source"],"PLAYER_CATALOGUE_FAMILY_CONTEXT",r["name"],
-            [dict({k:c[k] for k in ("template_id","row_sha256","role")},master_blob=cat23["pins"]["master"]) for c in r["candidate_comparisons"]])
+    single_candidate_families = (
+        (("TW-catalogue-23-flying-dragons.json", "953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d"),
+         177, [15, 14, 6, 116, 19, 4, 1, 21]),
+        (("TW-catalogue-22-elephants.json", "7a61c7be5955e266d26147f01a6b724a6b5e380b"),
+         169, [100, 15, 5, 41, 1, 2, 1, 2]),
+    )
+    for family_pin, first_web_id, page_counts in single_candidate_families:
+        family = load(PREFIX + family_pin[0], family_pin[1], read)
+        no_promotion(family)
+        records = family["rows"]
+        require([r["web_id"] for r in records] == list(range(first_web_id, first_web_id + len(page_counts))),
+                "catalogue family index: " + family_pin[0])
+        require([r["numeric_positions"] for r in records] == page_counts, "catalogue family page counts")
+        require(family["summary"]["official_closures"] == family["replay"]["official_closures"] == 0,
+                "catalogue family boundary")
+        for i, original in enumerate(records):
+            r = dict(original)
+            require(r["source"]["sample_coverage"] == "COMPLETE_DISPLAYED_NUMERIC_TABLE", "catalogue family coverage")
+            require(len(r["cn_compiled_positions"]) == 2 and len(r["tw_compiled_positions"]) == 4,
+                    "catalogue family carriers")
+            r["query_coverage"] = {"complete_displayed_numeric_table": True,
+                                   "sample_positions": r["numeric_positions"], "official_deployment_verified": False}
+            candidates = [{"template_id": c["template_id"], "row_sha256": c["row_sha256"], "role": c["role"],
+                           "master_blob": family["pins"]["master"]} for c in r["candidate_comparisons"]]
+            add(family_pin, "rows", i, r, r["source"], "PLAYER_CATALOGUE_FAMILY_CONTEXT", r["name"], candidates)
     return out
 
 
@@ -2780,7 +2792,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":224}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":15,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":13,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":19,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":232}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -2985,6 +2997,11 @@ def verify_period_numeric(rows):
     cat23 = [r for r in rows if r["source"]["git_blob"]=="953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d"]
     require(len(cat23)==8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat23)==196,"cat23 query coverage")
     require(len([r for r in select_period_numeric(rows,template=274) if r in cat23])==1 and len([r for r in select_period_numeric(rows,name="朵拉比斯") if r in cat23])==1,"cat23 query identity")
+    cat22 = [r for r in rows if r["source"]["git_blob"] == "7a61c7be5955e266d26147f01a6b724a6b5e380b"]
+    require(len(cat22) == 8 and sum(r["record"]["query_coverage"]["sample_positions"] for r in cat22) == 167,
+            "cat22 query coverage")
+    require(select_period_numeric(cat22, name="瑪恩摩", template=261) and not select_period_numeric(cat22, name="玛恩摩"),
+            "cat22 exact catalogue name and separately stored CN spelling")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
