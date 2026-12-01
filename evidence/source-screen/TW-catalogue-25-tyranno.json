@@ -1360,7 +1360,54 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "historical_comparison": {
+        "path": "evidence/source-screen/CN-20030226-dinosaur-growth-context.json",
+        "blob": "41fd8029e673b63f87c195d4b12b42617b3f9886",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "source_name": "朵巴奈特",
+        "join": "EXACT_NAME_ONLY",
+        "birth_interval_intersections": [
+          [
+            54,
+            61
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "growth_interval_intersections": [
+          [
+            9.8,
+            10.8
+          ],
+          [
+            2,
+            2.45
+          ],
+          [
+            1.6,
+            1.65
+          ],
+          [
+            1.25,
+            1.65
+          ]
+        ],
+        "same_deployment_verified": false
+      }
     },
     {
       "web_id": 198,
@@ -1626,7 +1673,54 @@
       "official_birth_range_verified": false,
       "official_growth_verified": false,
       "official_acquisition_verified": false,
-      "official_skill_verified": false
+      "official_skill_verified": false,
+      "historical_comparison": {
+        "path": "evidence/source-screen/CN-20030226-dinosaur-growth-context.json",
+        "blob": "41fd8029e673b63f87c195d4b12b42617b3f9886",
+        "pointer": [
+          "rows",
+          3
+        ],
+        "source_name": "斑尼迪克",
+        "join": "EXACT_NAME_ONLY",
+        "birth_interval_intersections": [
+          [
+            60,
+            72
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "growth_interval_intersections": [
+          [
+            10.2,
+            10.9
+          ],
+          [
+            2.6,
+            2.8
+          ],
+          [
+            1.45,
+            1.65
+          ],
+          [
+            1.4,
+            1.6
+          ]
+        ],
+        "same_deployment_verified": false
+      }
     },
     {
       "web_id": 199,
@@ -3170,6 +3264,53 @@
         "zero_growth_rows": 0,
         "printed_total_differences": 16,
         "non_level1_rows": 0
+      },
+      "historical_comparison": {
+        "path": "evidence/source-screen/CN-20030226-dinosaur-growth-context.json",
+        "blob": "41fd8029e673b63f87c195d4b12b42617b3f9886",
+        "pointer": [
+          "rows",
+          0
+        ],
+        "source_name": "阿米朵",
+        "join": "EXACT_NAME_ONLY",
+        "birth_interval_intersections": [
+          [
+            52,
+            57
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "growth_interval_intersections": [
+          [
+            9.5,
+            10.5
+          ],
+          [
+            1.98,
+            2.22
+          ],
+          [
+            1.8,
+            1.95
+          ],
+          [
+            1.24,
+            1.45
+          ]
+        ],
+        "same_deployment_verified": false
       }
     },
     {
@@ -5247,6 +5388,47 @@
         "zero_growth_rows": 3,
         "printed_total_differences": 19,
         "non_level1_rows": 1
+      },
+      "historical_comparison": {
+        "path": "evidence/source-screen/CN-20030226-dinosaur-growth-context.json",
+        "blob": "41fd8029e673b63f87c195d4b12b42617b3f9886",
+        "pointer": [
+          "rows",
+          2
+        ],
+        "source_name": "邦斯凉朵",
+        "join": "SPELLING_VARIANT_HYPOTHESIS",
+        "birth_interval_intersections": [
+          null,
+          null,
+          [
+            9,
+            9
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "growth_interval_intersections": [
+          [
+            10.45,
+            11
+          ],
+          [
+            2.147,
+            2.3
+          ],
+          [
+            1.68,
+            1.865
+          ],
+          [
+            1.15,
+            1.35
+          ]
+        ],
+        "same_deployment_verified": false
       }
     }
   ],
@@ -5264,7 +5446,9 @@
     "numeric_completed_pages": [
       199,
       200
-    ]
+    ],
+    "historical_comparison_pages": 4,
+    "historical_disjoint_birth_fields": 2
   },
   "limits": [
     "Undated player catalogue; direct www host readback verified pages 199/200, ab direct URLs inaccessible in this turn. Remaining six summaries retained from prior intake; their numerical tables are not transcribed.",
@@ -5272,5 +5456,5 @@
     "Official release, growth, acquisition and skill verification remain open."
   ],
   "original_assets_published": false,
-  "next": "Continue pages 193–198 using reachable same-site www or index-linked pages, verify all source summaries and candidate-specific replays; preserve historical 17173 differences and prior pointers."
+  "next": "Continue pages 193–198 via www or index-linked pages; verify source summaries, all candidate-specific numerical replays and existing historical comparison pointers; retain 2003 name and range differences."
 }
