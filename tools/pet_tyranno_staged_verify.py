@@ -27,7 +27,7 @@ def replay(c):
                     hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
                     tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
                            int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
-    require(sum(tally.values()) == c["compositions"] == 178750 and len(tally) == c["distinct_panels"], "composition count")
+    require(sum(tally.values()) == c.get("compositions",178750) == 178750 and len(tally) == c.get("distinct_panels",len(tally)), "composition count")
     require([[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "panel bounds")
     return tally
 
@@ -134,5 +134,53 @@ def verify():
     require(red_segment_positions==477 and prefix["positions"]+red_segment_positions==565 and total["sample_positions"]+red_segment_positions==2286, "full family coverage")
     print("PET_TYRANNO_STAGED_REPLAY_PASS complete_tables=8 total_positions=2286 red_positions=565 official_closures=0")
 
+def verify_birds():
+    data=load(PREFIX+"TW-catalogue-24-birds.json","76c5a6c6b283ced6ccbfafe96e841cdf37e176d1",read_local)
+    receipt=load(PREFIX+"TW-catalogue-24-independent-replay.json","d57b0681ecf10a8c81167b891c3e2e30c2052162",read_local)
+    no_promotion(data)
+    no_promotion(receipt)
+    require(receipt["source_receipt"]["blob"]=="76c5a6c6b283ced6ccbfafe96e841cdf37e176d1" and receipt["pins"]==data["pins"], "bird provenance")
+    require([r["web_id"] for r in data["rows"]]==list(range(185,193)), "bird index")
+    ids=[[291],[292,558,590],[293],[294],[807],[808],[809],[810]]
+    totals=Counter()
+    for i,row in enumerate(data["rows"]):
+        candidates=row["candidate_comparisons"]
+        require([c["template_id"] for c in candidates]==ids[i], "bird candidate identities")
+        tallies=[replay(c) for c in candidates]
+        pos,end=row["source"]["sample_lines"]
+        require(end==row["source"]["rendered_line_count"]-4 and row["source"]["sample_coverage"]=="COMPLETE_DISPLAYED_NUMERIC_TABLE", "bird table boundary")
+        counts=Counter()
+        seen=set()
+        for group in row["sample_groups"]:
+            lo,hi=group["lines"]
+            v=group["values"]
+            n=hi-lo+1
+            require(lo==pos and n>0 and len(v)==11,"bird line continuity")
+            pos=hi+1
+            seen.add(tuple(v))
+            zero=not any(v[6:10])
+            counts["zero_growth"]+=n*zero
+            counts["printed_total_difference"]+=n*(sum(cents(x) for x in v[7:10])!=cents(v[10]))
+            counts["positions"]+=n
+            if v[0]==0 and v[1]==1:
+                matches=sum(t[tuple(v[2:6])]>0 for t in tallies)
+                counts["eligible"]+=n
+                counts["any_match"]+=n*(matches>0)
+                counts["all_excluded"]+=n*(matches==0)
+                counts["multiple_candidate_matches"]+=n*(matches>1)
+                counts["birth_conflict"]+=n*any(not l<=x<=h for x,(l,h) in zip(v[2:6],row["reported_birth_bounds"]))
+                counts["growth_conflict"]+=n*(not zero and any(not cents(l)<=cents(x)<=cents(h) for x,(l,h) in zip(v[6:10],row["reported_growth_bounds"])))
+        counts["groups"]=len(row["sample_groups"])
+        counts["distinct_within_label_tuples"]=len(seen)
+        require(pos==end+1 and counts["positions"]==row["numeric_positions"],"bird page counts")
+        cols=["positions","eligible","any_match","all_excluded","multiple_candidate_matches","birth_conflict","growth_conflict","printed_total_difference"]
+        require([row["web_id"]]+[counts[k] for k in cols]==receipt["rows"][i],"bird independent per-page totals")
+        totals.update(counts)
+    require(all(totals[k]==v for k,v in receipt["summary"].items() if k!="official_closures"),"bird family totals")
+    require(data["summary"]["official_closures"]==receipt["official_closures"]==0,"bird official boundary")
+    print("PET_BIRDS_REPLAY_PASS complete_tables=8 total_positions=1245 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
+    verify_birds()

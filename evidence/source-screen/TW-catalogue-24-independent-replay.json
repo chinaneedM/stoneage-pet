@@ -1,0 +1,231 @@
+{
+  "schema": "stoneage.pet.tw.catalogue.24.independent-replay.r1",
+  "status": "VERIFIED_BOUNDED_REPLAY_PENDING_CI_AND_INDEX",
+  "date": "2026-12-01",
+  "source_receipt": {
+    "path": "evidence/source-screen/TW-catalogue-24-birds.json",
+    "blob": "76c5a6c6b283ced6ccbfafe96e841cdf37e176d1",
+    "commit": "7587dc7f5647e1f6b67cd70d40628ef83ded8b9c"
+  },
+  "governance_commit": "eddf344f9f16ccdf1614107898ff1c911ebc3914",
+  "pins": {
+    "master": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "conditional": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "cn_album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "tw_album": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+  },
+  "pointer_field_readback": {
+    "master": 10,
+    "cn_album": 16,
+    "conditional": 10,
+    "tw_album": 32
+  },
+  "method": "Independent JS enumeration of 625 base-offset combinations x 286 allocations, float32 HP projection and truncation; exact panel extrema, contiguous numeric line intervals, multiplicity, unreborn level-one conditional matching, rounded growth and printed-total differences. Counts are not probabilities or species counts.",
+  "summary": {
+    "positions": 1245,
+    "groups": 303,
+    "distinct_within_label_tuples": 299,
+    "eligible": 653,
+    "any_match": 28,
+    "all_excluded": 625,
+    "multiple_candidate_matches": 7,
+    "birth_conflict": 626,
+    "growth_conflict": 631,
+    "printed_total_difference": 430,
+    "zero_growth": 0,
+    "official_closures": 0
+  },
+  "row_columns": [
+    "web_id",
+    "positions",
+    "eligible",
+    "any_match",
+    "all_excluded",
+    "multiple_match",
+    "birth_conflict",
+    "growth_conflict",
+    "printed_total_difference"
+  ],
+  "rows": [
+    [
+      185,
+      33,
+      3,
+      1,
+      2,
+      0,
+      2,
+      2,
+      6
+    ],
+    [
+      186,
+      11,
+      7,
+      7,
+      0,
+      7,
+      0,
+      0,
+      4
+    ],
+    [
+      187,
+      948,
+      607,
+      3,
+      604,
+      0,
+      604,
+      607,
+      341
+    ],
+    [
+      188,
+      205,
+      14,
+      3,
+      11,
+      0,
+      11,
+      11,
+      59
+    ],
+    [
+      189,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      190,
+      6,
+      5,
+      5,
+      0,
+      0,
+      0,
+      2,
+      3
+    ],
+    [
+      191,
+      36,
+      14,
+      6,
+      8,
+      0,
+      8,
+      8,
+      13
+    ],
+    [
+      192,
+      5,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "source_readback": {
+    "host": "ww.welovesa.com",
+    "scope": "First and last numeric tuples compared for every page, not full retranscription. Original ab and www aliases returned inaccessible for seven pages; ww succeeded. First two pages shift by -1 line, not a new data row.",
+    "page_columns": [
+      "web_id",
+      "rendered_line_count",
+      "first_numeric_line",
+      "last_numeric_line",
+      "original_snapshot_line_offset"
+    ],
+    "pages": [
+      [
+        185,
+        109,
+        73,
+        105,
+        -1
+      ],
+      [
+        186,
+        87,
+        73,
+        83,
+        -1
+      ],
+      [
+        187,
+        1024,
+        73,
+        1020,
+        0
+      ],
+      [
+        188,
+        281,
+        73,
+        277,
+        0
+      ],
+      [
+        189,
+        77,
+        73,
+        73,
+        0
+      ],
+      [
+        190,
+        82,
+        73,
+        78,
+        0
+      ],
+      [
+        191,
+        112,
+        73,
+        108,
+        0
+      ],
+      [
+        192,
+        81,
+        73,
+        77,
+        0
+      ]
+    ],
+    "all_eight_boundaries_match": true,
+    "endpoint_numeric_anchors_match": 16,
+    "holk_literal_anomalies_confirmed": [
+      {
+        "lines": [
+          953,
+          963
+        ],
+        "field": "agility",
+        "value": 3
+      },
+      {
+        "lines": [
+          1010,
+          1012
+        ],
+        "field": "hp",
+        "value": 561
+      }
+    ]
+  },
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Add persistent replay and period-numeric query index for category 24 using existing helpers, verify exact latest PR head CI, correct stale PR description, then integrate only after checks. No repeat of source endpoint screen unless changed. Category 28 page 217 remains separate gap."
+}
