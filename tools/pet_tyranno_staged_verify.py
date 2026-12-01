@@ -345,6 +345,22 @@ def verify_categories_14_and_15():
         print(f"PET_COMPACT_CATALOGUE_READBACK_PASS {name} positions={positions} official_closures=0")
 
 
+def verify_category_13():
+    data = load(PREFIX + "TW-catalogue-13-gorillas.json", "0f5d200d79c9ddc88284ac9e19d0a2d961455563", read_local)
+    verify_compact_family(data, range(97, 105), [[141], [142], [143], [144], [765], [766], [767], [768]], "gorilla")
+    require(data["summary"]["numeric_positions"] == 548 and data["source_readback"]["full_numeric_positions"] == 548
+            and data["source_readback"]["full_numeric_pages"] == 8, "gorilla source scope")
+    require(data["source_readback"]["rows"] == [[r["web_id"], r["source"]["rendered_line_count"], *r["source"]["sample_lines"], r["numeric_positions"]] for r in data["rows"]], "gorilla readback boundaries")
+    row = data["rows"][6]
+    require(row["carrier_name_conflict"]["tw_original_label"] == "梅爾頓 "
+            and all(x["name"] == "梅爾頓 " for x in row["tw_compiled_positions"])
+            and all(x["name"] == "梅尔顿 " for x in row["cn_compiled_positions"])
+            and row["candidate_comparisons"][0]["master_client_join_status"] == "NO_QUALIFIED_NAME_GRAPHIC_LINK",
+            "gorilla whitespace variant must not become exact name/graphic match")
+    require(data["replay"]["summary"]["matches"] == 205 and data["replay"]["summary"]["exclusions"] == 109, "gorilla panel replay totals")
+    print("PET_GORILLA_REPLAY_PASS positions=548 matches=205 exclusions=109 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -354,3 +370,4 @@ if __name__ == "__main__":
     verify_sea_masters()
     verify_categories_16_to_19()
     verify_categories_14_and_15()
+    verify_category_13()
