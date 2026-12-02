@@ -1,0 +1,901 @@
+{
+  "schema": "stoneage.pet.airway_hunt_saved_config_crosscheck.r1",
+  "date": "2026-12-02",
+  "pet_base": "bd619e5889a38a2694d81f810e90d557a51a55a3",
+  "archive_commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+  "scope": "Cross-reference previously accepted original-period documentary records against preserved mixed 2.5 and later community comparison derived receipts, not fresh original server extraction or official deployment proof.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-42-EXACT-TEMPLATE-CROSSWALK-R1.json",
+      "git_blob": "c6667a6190283f4ec3ad3813c570357b18906ccc"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-45-FLOOR-REFERENCES-R1.json",
+      "git_blob": "fa15a2a93ed820160571aef28294c029d5196666"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "bd619e5889a38a2694d81f810e90d557a51a55a3",
+      "path": "evidence/source-screen/TW2004-2005-airway-skill-actor-context.json",
+      "git_blob": "232e50c38b8ff1e185cedab5081663f6372d2d54"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "bd619e5889a38a2694d81f810e90d557a51a55a3",
+      "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+      "git_blob": "f53d85972e91dc0ea7787d3056a560b873f847c2"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "bd619e5889a38a2694d81f810e90d557a51a55a3",
+      "path": "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json",
+      "git_blob": "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
+    }
+  ],
+  "rows": [
+    {
+      "label": "艾柏瑞",
+      "source": {
+        "path": "evidence/source-screen/TW2004-2005-airway-skill-actor-context.json",
+        "pointer": [
+          "pet_sample"
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 121,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "master_name": "艾柏瑞",
+          "graphic": 101723,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              81
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              81
+            ],
+            "status": "EXACT_NONNAME_50_FIELD_TAIL",
+            "positive_routes": 1,
+            "level1_positive_routes": 1,
+            "first_lv1_route": {
+              "floor": 8000,
+              "rect": [
+                41,
+                14,
+                45,
+                18
+              ],
+              "encounter_index": 1036,
+              "encounter_row_ordinal": 972,
+              "group_id": 1283,
+              "enemy_id": 2404,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            "reported_point_inside_ordered_rectangle": true,
+            "rectangle_reversed": false,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        },
+        {
+          "template_id": 995,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "master_name": "艾柏瑞",
+          "graphic": 101450,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              346
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              346
+            ],
+            "status": "EXACT_NONNAME_50_FIELD_TAIL",
+            "positive_routes": 0,
+            "level1_positive_routes": 0,
+            "first_lv1_route": null,
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": null,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "布里薩爾",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 1177,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            457
+          ],
+          "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+          "master_name": "布里薩爾",
+          "graphic": 101866,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              457
+            ],
+            "match_status": "SAME_ID_NONIDENTICAL_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              457
+            ],
+            "status": "EXACT_NONNAME_50_FIELD_TAIL",
+            "positive_routes": 0,
+            "level1_positive_routes": 0,
+            "first_lv1_route": null,
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": null,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "巴特",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 1181,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            461
+          ],
+          "row_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "master_name": "巴特",
+          "graphic": 101870,
+          "configured_skill_slots": [
+            1,
+            2,
+            637,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            },
+            {
+              "id": 637,
+              "comparison_definition": {
+                "id": 637,
+                "legacy_name": null,
+                "extended_name": "净化之舞",
+                "legacy_function": null,
+                "extended_function": "PETSKILL_Combined"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              461
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              461
+            ],
+            "status": "EXACT_NONNAME_50_FIELD_TAIL",
+            "positive_routes": 0,
+            "level1_positive_routes": 0,
+            "first_lv1_route": null,
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": null,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "奈坎特",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 1186,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            465
+          ],
+          "row_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+          "master_name": "奈坎特",
+          "graphic": 101881,
+          "configured_skill_slots": [
+            1,
+            2,
+            640,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            },
+            {
+              "id": 640,
+              "comparison_definition": {
+                "id": 640,
+                "legacy_name": null,
+                "extended_name": "憾甲一击",
+                "legacy_function": null,
+                "extended_function": "PETSKILL_Regret"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              465
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              465
+            ],
+            "status": "SAME_ID_DIFFERENT_TAIL",
+            "positive_routes": 0,
+            "level1_positive_routes": 0,
+            "first_lv1_route": null,
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": null,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "哈沃斯",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          3
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 177,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            124
+          ],
+          "row_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "master_name": "哈沃斯",
+          "graphic": 101767,
+          "configured_skill_slots": [
+            1,
+            2,
+            632,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            },
+            {
+              "id": 632,
+              "comparison_definition": {
+                "id": 632,
+                "legacy_name": null,
+                "extended_name": "逆转",
+                "legacy_function": null,
+                "extended_function": "PETSKILL_Combined"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              124
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              124
+            ],
+            "status": "EXACT_NONNAME_50_FIELD_TAIL",
+            "positive_routes": 4,
+            "level1_positive_routes": 4,
+            "first_lv1_route": {
+              "floor": 7025,
+              "rect": [
+                51,
+                129,
+                1,
+                149
+              ],
+              "encounter_index": 1108,
+              "encounter_row_ordinal": 1025,
+              "group_id": 1418,
+              "enemy_id": 2504,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": true,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "卡芙娜",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "candidates": [],
+      "official_identity_verified": false
+    },
+    {
+      "label": "史卡魯",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          5
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 1110,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "master_name": "史卡魯",
+          "graphic": 101532,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              443
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              443
+            ],
+            "status": "SAME_ID_DIFFERENT_TAIL",
+            "positive_routes": 20,
+            "level1_positive_routes": 1,
+            "first_lv1_route": {
+              "floor": 817,
+              "rect": [
+                331,
+                226,
+                337,
+                234
+              ],
+              "encounter_index": 1031,
+              "encounter_row_ordinal": 967,
+              "group_id": 1276,
+              "enemy_id": 2138,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": false,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "label": "羅多克雷",
+      "source": {
+        "path": "evidence/source-screen/TW2004-WAYI-hunting-reward-context.json",
+        "pointer": [
+          "rows",
+          6
+        ]
+      },
+      "candidates": [
+        {
+          "template_id": 1095,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "master_name": "羅多克雷",
+          "graphic": 101576,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "configured_skill_labels": [
+            {
+              "id": 1,
+              "comparison_definition": {
+                "id": 1,
+                "legacy_name": "攻击",
+                "extended_name": "攻击",
+                "legacy_function": "PETSKILL_NormalAttack",
+                "extended_function": "PETSKILL_NormalAttack"
+              }
+            },
+            {
+              "id": 2,
+              "comparison_definition": {
+                "id": 2,
+                "legacy_name": "防御",
+                "extended_name": "防御",
+                "legacy_function": "PETSKILL_NormalGuard",
+                "extended_function": "PETSKILL_NormalGuard"
+              }
+            }
+          ],
+          "mixed25": {
+            "pointer": [
+              "projection",
+              "claimed_tw75_rows",
+              432
+            ],
+            "match_status": "EXACT_SHARED_TEMPLATE_ROW",
+            "positive_routes": 0,
+            "level1_double_flag_routes": 0
+          },
+          "later_comparison": {
+            "pointer": [
+              "rows",
+              432
+            ],
+            "status": "SAME_ID_DIFFERENT_TAIL",
+            "positive_routes": 12,
+            "level1_positive_routes": 1,
+            "first_lv1_route": {
+              "floor": 817,
+              "rect": [
+                323,
+                22,
+                336,
+                39
+              ],
+              "encounter_index": 1044,
+              "encounter_row_ordinal": 980,
+              "group_id": 1295,
+              "enemy_id": 2119,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            "reported_point_inside_ordered_rectangle": null,
+            "rectangle_reversed": false,
+            "saved_floor_reference": null
+          },
+          "reward_crosswalk_matches": [],
+          "official_capture_verified": false,
+          "official_birth_skill_verified": false,
+          "official_reward_verified": false
+        }
+      ],
+      "official_identity_verified": false
+    }
+  ],
+  "airway_joint_prior": {
+    "path": "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json",
+    "git_blob": "ad274aa61a2b2afa308a2c738aa72824e56cf2de",
+    "summary": {
+      "templates": 2,
+      "unique_source_samples": 5,
+      "total_combinations": 357500,
+      "template121_exact": 4,
+      "template995_exact": 0,
+      "joint_only_exclusions": 1,
+      "official_closures": 0
+    },
+    "reevaluated": false
+  },
+  "summary": {
+    "source_labels": 8,
+    "candidates": 8,
+    "mixed25_exact_shared": 7,
+    "mixed25_positive_routes": 0,
+    "later_positive_routes": 4,
+    "later_positive_exact_nonname_tail": 2,
+    "reported_point_agreements": 1,
+    "reward_crosswalk_matches": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "The mixed25 negative route result is limited to that preserved configuration; later comparison route presence is not original capture or reward evidence.",
+    "The reported Airway map name has no saved floor-name reference for floor 8000 in this pin. Geometry match only; no map identity proof.",
+    "Skill names come from a later comparison dictionary. Basic attack/guard agreement for template 121 does not authenticate birth skills; the dropped special skill is not an innate skill.",
+    "Reward-crosswalk absence does not disprove the contemporary operator-attributed hunting rewards. Same-ID different-tail rows do not establish shared template identity.",
+    "No raw original volume newly obtained; no new player observation or original game execution."
+  ],
+  "next": "Seek a same-deployment original floor/encounter and reward handler or independent primary evidence. Do not repeat the same eight archived joins or Airway joint-panel enumeration.",
+  "original_assets_published": false
+}
