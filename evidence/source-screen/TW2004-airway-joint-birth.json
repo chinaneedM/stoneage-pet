@@ -1,0 +1,180 @@
+{
+  "schema": "stoneage.pet.tw2004.airway_joint_birth.r1",
+  "date": "2026-12-02",
+  "pet_base": "2cfb54d57b8155ffb31a1ba926ab33d4aa38be50",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Five new reported unreborn level-one panels; later descendant PC conditional model only. No new acquisition or official deployment evidence.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "2cfb54d57b8155ffb31a1ba926ab33d4aa38be50",
+      "path": "evidence/source-screen/TW2004-2005-airway-skill-actor-context.json",
+      "git_blob": "232e50c38b8ff1e185cedab5081663f6372d2d54"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b"
+    }
+  ],
+  "method": {
+    "offset_values": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocation_total": 10,
+    "allocation_count_vectors": 286,
+    "combinations_per_template": 178750,
+    "weighting": "Unweighted count-vector multiplicity; not probability or RNG frequency.",
+    "panel": "HP binary32 intermediate then truncation; ATK DEF AGI binary64 and truncation per pinned projection. No enhancement/equipment adjustment.",
+    "independent_replay": "JavaScript Math.fround and Python struct binary32 implementations agreed on both panel sets' cardinalities and all five multiplicities."
+  },
+  "samples": [
+    [
+      63,
+      13,
+      9,
+      10
+    ],
+    [
+      66,
+      13,
+      10,
+      12
+    ],
+    [
+      70,
+      12,
+      10,
+      11
+    ],
+    [
+      65,
+      14,
+      11,
+      13
+    ],
+    [
+      64,
+      13,
+      10,
+      12
+    ]
+  ],
+  "comparisons": [
+    {
+      "template_id": 121,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        81
+      ],
+      "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+      "base": [
+        27,
+        35,
+        21,
+        36
+      ],
+      "initnum": 30,
+      "distinct_panels": 781,
+      "conditional_marginal_ranges": [
+        [
+          58,
+          76
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "multiplicities": [
+        694,
+        961,
+        126,
+        0,
+        835
+      ],
+      "joint_matches": 4,
+      "joint_exclusions": 1
+    },
+    {
+      "template_id": 995,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        346
+      ],
+      "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "base": [
+        28,
+        39,
+        23,
+        23
+      ],
+      "initnum": 27,
+      "distinct_panels": 788,
+      "conditional_marginal_ranges": [
+        [
+          52,
+          67
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "multiplicities": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_matches": 0,
+      "joint_exclusions": 5
+    }
+  ],
+  "conclusion": "Sample index 3 [65,14,11,13] passes all candidate 121 marginal bounds but is jointly impossible under this conditional projection. Do not infer data error, state change or historical formula difference without new evidence. Candidate 995 remains excluded for all five. Retain both identities and actor-role boundaries.",
+  "official_closures": 0,
+  "official_species_count": null,
+  "original_assets_published": false,
+  "next": "Integrate joint evidence into existing source-scoped query without duplicating prior marginal source receipt. Prioritize original server encounter/reward and deployment data; do not re-fetch unchanged player URLs."
+}
