@@ -1,0 +1,305 @@
+{
+  "schema": "stoneage.pet.legacy_bird_acquisition_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "39fc5af2273cf934df1030af13ee0bb2008c76fa",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "CLASSIC_PC_ONLY; missing legacy detail positions 363 and 364, separate candidate master/model and dated player reports",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "39fc5af2273cf934df1030af13ee0bb2008c76fa",
+      "path": "evidence/source-screen/legacy-catalogue-coverage-reconciliation.json",
+      "git_blob": "7c75f4681b3e5fdfe4c06b715c1c2ed5b9b4f2f7"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    }
+  ],
+  "source_screens": [
+    {
+      "id": "TW2012-BIRD-CAPTURE",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=69134",
+      "posted": "2012-05-25",
+      "archive_url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4035",
+      "archive_edit": "2012-05-25",
+      "qualification": "SEARCH_RENDERED_FULL_PLAYER_TEXT; mirrors same author and narrative, one source family; no original HTML bytes verified"
+    },
+    {
+      "id": "TW2012-ELEMENT-ROUTE",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4030",
+      "edited": "2012-05-16",
+      "qualification": "INDEXED_PLAYER_REPLY; independent dated context; no original HTML bytes verified"
+    },
+    {
+      "id": "TW2005-SKILLS-1338",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "qualification": "PREVIOUSLY_INDEXED_SOURCE_FAMILY; additional skill context only; direct open failed; no original HTML bytes verified"
+    },
+    {
+      "id": "TW2015-MAP-REWARDS",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=76398",
+      "edited": "2015-02-20",
+      "qualification": "INDEXED_PLAYER_GUIDE; corroborating capture choice context, not independent original runtime"
+    }
+  ],
+  "reported_capture_procedure": {
+    "map": "莫納卡",
+    "fish_materials": [
+      {
+        "region": "north",
+        "count": 10,
+        "encounter_xy": [
+          451,
+          194
+        ],
+        "actors": [
+          "畢可斯",
+          "畢卡斯"
+        ]
+      },
+      {
+        "region": "south",
+        "count": 10,
+        "encounter_xy": [
+          368,
+          371
+        ],
+        "actors": [
+          "艾柏瑞",
+          "呼薩瑞"
+        ]
+      }
+    ],
+    "exchange_npc": "特里卡村長家 黃金廚師",
+    "exchange_keyword": "黃金魚",
+    "capture_required_items": [
+      "北黃金魚串",
+      "南黃金魚串"
+    ],
+    "reported_consumed_after_capture": true,
+    "source": "TW2012-BIRD-CAPTURE",
+    "not_verified_actual_server_execution": true
+  },
+  "rows": [
+    {
+      "legacy_number": 363,
+      "legacy_label": "毕可斯",
+      "original_legacy_detail_status": "NOT_RECOVERED",
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        52
+      ],
+      "model_pointer": [
+        "rows",
+        52
+      ],
+      "template_id": 90,
+      "label": "畢可斯",
+      "graphic": 101621,
+      "source_row_sha256": "33c4ec0fcd6f21a045e47662a14f36d1e20d4956e7aaf62449d334c55940af5f",
+      "master_elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "reported_elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "reported_colour": "green",
+      "reported_lv1_capture_xy": [
+        484,
+        207
+      ],
+      "master_base": [
+        29,
+        40,
+        22,
+        30
+      ],
+      "master_initnum": 27,
+      "master_lvup_literal": "4.50",
+      "master_skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_marginals": [
+        [
+          55,
+          70
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "conditional_internal_growth_marginals": [
+        [
+          121,
+          205
+        ],
+        [
+          171,
+          260
+        ],
+        [
+          90,
+          170
+        ],
+        [
+          126,
+          210
+        ]
+      ],
+      "reported_learnable_skill": "音波衝擊",
+      "reported_learnable_skill_cost": 3000,
+      "official_birth_verified": false,
+      "official_growth_verified": false,
+      "actual_capture_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "legacy_number": 364,
+      "legacy_label": "毕卡斯",
+      "original_legacy_detail_status": "NOT_RECOVERED",
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        58
+      ],
+      "model_pointer": [
+        "rows",
+        58
+      ],
+      "template_id": 96,
+      "label": "畢卡斯",
+      "graphic": 101622,
+      "source_row_sha256": "49f0364ec1aea763035496176f0fb2fcf900c214b7bcd046f088c414f822cc97",
+      "master_elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "reported_elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "reported_colour": "red",
+      "reported_lv1_capture_xy": [
+        449,
+        201
+      ],
+      "master_base": [
+        27,
+        42,
+        20,
+        32
+      ],
+      "master_initnum": 27,
+      "master_lvup_literal": "4.50",
+      "master_skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_marginals": [
+        [
+          53,
+          69
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "conditional_internal_growth_marginals": [
+        [
+          112,
+          195
+        ],
+        [
+          180,
+          270
+        ],
+        [
+          81,
+          160
+        ],
+        [
+          135,
+          220
+        ]
+      ],
+      "reported_learnable_skill": "音波衝擊",
+      "reported_learnable_skill_cost": 3000,
+      "official_birth_verified": false,
+      "official_growth_verified": false,
+      "actual_capture_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "verification": {
+    "two_joins_replayed_from_exact_pinned_json": true,
+    "template_and_row_sha_link_matches": 2,
+    "element_agreements": 2,
+    "original_panel_order": [
+      "max_hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "model_enumeration_not_repeated": true,
+    "official_closures": 0,
+    "legacy_detail_recovered": 0,
+    "legacy_detail_positions_covered": 355
+  },
+  "dedup": {
+    "method": "Governance source registry and module README screened for 4035, 69134 and 68974; GitHub token search 4035/69134 zero but incomplete. Existing 1338 source family reused, no exhaustive novelty assertion."
+  },
+  "exclusions": [
+    "Undated current fan numeric values not admitted as period samples; no verified same-deployment numeric panel obtained.",
+    "Mobile game and private server results excluded.",
+    "Conditional internal increments are not displayed per-level growth or independently established official formula."
+  ],
+  "next": "For 363/364 reopen on original same-deployment growth/skill/capture configuration or independently attributable numeric panel; remaining index-only 359/360/368/370 remain separate, no repeat of current source search.",
+  "original_assets_published": false
+}
