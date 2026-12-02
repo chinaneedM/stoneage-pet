@@ -1,0 +1,256 @@
+{
+  "schema": "stoneage.pet.tw_riding_state_boundary.r1",
+  "date": "2026-12-02",
+  "pet_base": "291f1f516f889daaeb120a983a657afb9b76e8db",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC player accounts and pinned conditional model comparison, not original deployment verification.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "291f1f516f889daaeb120a983a657afb9b76e8db",
+      "path": "evidence/source-screen/TW2016-riding-enhancement-growth-context.json",
+      "git_blob": "6e6d855b243040af67b77d21c7e118793ba74d3e"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    }
+  ],
+  "sources": [
+    {
+      "id": "TW-GUIDE-293257",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=293257",
+      "access": "SEARCH_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "date_precision": "search index reports a 2016-era guide; exact edit date not verified",
+      "claims": {
+        "input_level": 140,
+        "mounted": true,
+        "result_level": 1,
+        "result_rebirth": 0,
+        "random_new_ability": true,
+        "independent_of_input_growth_and_rebirth": "player claim; not tested",
+        "blue_human_dragon_fee": "reported free",
+        "all_ridable_eligible": "broad claim; conflicts with named exclusions in parent"
+      }
+    },
+    {
+      "id": "TW-GUIDE-5054",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=5053&sn=5054",
+      "same_family_thread": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=294367",
+      "access": "SEARCH_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "date_precision": "search index 2018-era; exact edit date not verified",
+      "claims": {
+        "input_level": 140,
+        "result_level": 1,
+        "enhanced_zero_rebirth_growth_reference": {
+          "lower": 5.5,
+          "upper_literal": "6.25+",
+          "semantics": "approximate player guide; not an exhaustive bound"
+        },
+        "family_similarity": "reported by player; no exact parameter equality",
+        "black_chicken_enhancement": "reported as possible or discussed, conflicts with parent named exclusion"
+      }
+    },
+    {
+      "id": "TW-QA-295044",
+      "url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=295044&subbsn=1",
+      "same_family_thread": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81218",
+      "access": "SEARCH_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "thread_date": "2019-05-05",
+      "claims": {
+        "input_level": 140,
+        "result_level": 1,
+        "result_ability_random": true,
+        "route_groups": [
+          "arena for some mount classes",
+          "basic tiger/thunder mount trainer; one time fruit",
+          "family manor mounts; one time fruit and entry/riding conditions"
+        ],
+        "mechanical_tyrannosaur": "arena route reported; parent lists four village manors; do not replace either",
+        "special_skill_after_time_fruit_reset": "reported persistent or recoverable, no runtime evidence"
+      }
+    },
+    {
+      "id": "TW-2022-TIGER",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=295810",
+      "edited": "2022-10-29",
+      "access": "SEARCH_EXTENDED_TEXT",
+      "claims": {
+        "subject": "強化白虎",
+        "name_candidate": "佩露夏",
+        "candidate_scope": "reported family label only",
+        "input_rebirth": 1,
+        "input_level": 140,
+        "input_panel": [
+          2021,
+          389,
+          280,
+          331
+        ],
+        "input_growth_approx": 6.9,
+        "result_rebirth": 2,
+        "reported_result_growth": 7.96,
+        "result_level140_prediction": [
+          2280,
+          449,
+          351,
+          349
+        ],
+        "raw_result_panels_text": null,
+        "paired_endpoints_available": false
+      }
+    }
+  ],
+  "state_boundary": {
+    "parent_sample_pointer": [
+      "paired_endpoint"
+    ],
+    "sample_label": "拉奇魯哥",
+    "comparison": [
+      {
+        "template_id": 71,
+        "graphic": 100279,
+        "master_row_sha256": "69c730c063ffeff03c62ee01e1018143a29d1023c32a17a545ca0e873b0a24e0",
+        "model_pointer": [
+          "rows",
+          38
+        ],
+        "base_conditional_panel_ranges": [
+          [
+            35,
+            49
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "enhanced_reported_panel": [
+          64,
+          13,
+          7,
+          10
+        ],
+        "excluded_fields": [
+          {
+            "field": "HP",
+            "above_max": 15
+          },
+          {
+            "field": "ATK",
+            "above_max": 3
+          },
+          {
+            "field": "AGI",
+            "above_max": 2
+          }
+        ],
+        "official_base_or_enhancement_configuration_verified": false
+      },
+      {
+        "template_id": 99,
+        "graphic": 100279,
+        "master_row_sha256": "604492c9f71775ce0430019a2969df1a56adf297a7f3c58f00bcfdfdc244e395",
+        "model_pointer": [
+          "rows",
+          60
+        ],
+        "base_conditional_panel_ranges": [
+          [
+            35,
+            49
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "enhanced_reported_panel": [
+          64,
+          13,
+          7,
+          10
+        ],
+        "excluded_fields": [
+          {
+            "field": "HP",
+            "above_max": 15
+          },
+          {
+            "field": "ATK",
+            "above_max": 3
+          },
+          {
+            "field": "AGI",
+            "above_max": 2
+          }
+        ],
+        "official_base_or_enhancement_configuration_verified": false
+      }
+    ],
+    "conclusion": "The one reported enhanced level-one panel is outside both pinned ordinary conditional ranges on HP, ATK and AGI. This excludes these base models for this panel under their assumptions; it does not identify enhanced parameters or establish a general enhancement formula. No new random-roll enumeration."
+  },
+  "conflicts": [
+    {
+      "subject": "enhancement eligibility",
+      "parent": "named exclusions, including 瑞里西爾",
+      "new_report": "general eligibility and black chicken enhancement discussion",
+      "status": "VERSION_OR_REPORT_CONFLICT_UNRESOLVED"
+    },
+    {
+      "subject": "mechanical tyrannosaur route",
+      "parent": "four village manors",
+      "new_report": "2019 arena",
+      "status": "VERSION_OR_ROUTE_CONFLICT_UNRESOLVED"
+    },
+    {
+      "subject": "enhancement and rebirth",
+      "parent": "reported input 0/1 rebirth; special 2-rebirth method in reply",
+      "new_report": "level-one zero-rebirth reset claimed; 2022 enhanced tiger later rebirthed twice",
+      "status": "STATE_TRANSITIONS_DISTINCT_NO_UNIVERSAL_RULE"
+    },
+    {
+      "subject": "parent sample forum post locator",
+      "parent": "post 15",
+      "new_screen": "thread search rendering displays red dog sample under post 8; reply index incomplete",
+      "status": "LOCATOR_CONFLICT_KEEP_PARENT_SAMPLE_VALUES_AND_SOURCE_FAMILY; NO AUTHORITATIVE_POST_NUMBER"
+    }
+  ],
+  "dedup": {
+    "scope": "source registry and PET README checked for source IDs; 5054 substring only unrelated hash/date, no matching URL seen; thread/archive mirrors counted as single families; not exhaustive",
+    "parent_red_dog_not_new_sample": true
+  },
+  "summary": {
+    "new_documentary_source_families": 4,
+    "base_model_comparisons": 2,
+    "models_excluding_reported_enhanced_panel": 2,
+    "new_complete_paired_growth_reports": 0,
+    "partial_high_level_report": 1,
+    "official_closures": 0
+  },
+  "limits": [
+    "Original enhancement master, NPC handler and direct source page bytes not recovered.",
+    "Guide growth estimates not mathematical bounds. Reported predictions not observed values.",
+    "No original assets published. No rule selected for implementation."
+  ],
+  "next": "Accept or reject this bounded evidence after CI, then use new original deployment/configuration or independent actual complete panel data only; stop repeating riding-guide searches. Keep enhancement and rebirth distinct in later query integration.",
+  "original_assets_published": false
+}
