@@ -35,6 +35,10 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 
   Private replay decoded 1,156 distinct referenced PNG paths, including 1,098 exact R10 frame files. Chromium 131 opened the assembled atlas over local files with networking disabled. The 28 review cards, 22 displayed previews, frame controls, direction changes and source navigation passed. Windows application acceptance remains open.
 
+- [R124 original action and album comparison](evidence/asset-comparison/R124-action-source-crosswalk.json) covers 60 mainland and 155 Taiwan carrier positions. Replays 394 conditional Taiwan program routes and finds all 171 physical Taiwan SPR records in the full mainland inventory with matching hashes. Five were outside the older compatible extraction. Private review of 80 frames shows that the 56- and 104-header candidates in eight label groups differ in silhouette. Original runtime choice and official fields remain open. Continue with authentic actor and encounter records.
+
+- [R124 original action and album comparison](evidence/asset-comparison/R124-action-source-crosswalk.json) covers 60 mainland and 155 Taiwan carrier positions. Replays 394 conditional Taiwan program routes and finds all 171 physical Taiwan SPR records in the full mainland inventory with matching hashes. Five were outside the older compatible extraction. Private review of 80 frames shows that the 56- and 104-header candidates in eight label groups differ in silhouette. Original runtime choice and official fields remain open. Continue with authentic actor and encounter records.
+
 - [R124 Lai Fu 2012 named context](evidence/sources/R124-CN-20120224-laifu.json): directly read later promotion; honor-exchange route and skill label, not exact 8.5 identity, initial stats, or confirmed delivery. Earlier 2005 quest evidence remains separate.
 
 - [CN85 pet type label reader](evidence/asset-comparison/CN85-petlifetype-static-reader.json): actual authenticated static analysis of both original client programs; numeric index and display string lookup supported, 303-byte target content not yet recovered, no master-field promotion.

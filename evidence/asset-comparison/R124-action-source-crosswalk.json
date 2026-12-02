@@ -1,0 +1,4997 @@
+{
+  "schema": "stoneage.pet.r124.action_source_crosswalk.r1",
+  "date": "2026-12-02",
+  "pet_base": "1fd6713d3cd9a3dadec7fa065cd950da60612b72",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "R124 residual key set. Compare original conditional album routing, physical action data, and selected archived frame samples per PC program and carrier.",
+  "pins": {
+    "cn_full_spr_inventory": {
+      "git_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+      "blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+    },
+    "cn_album_probes": {
+      "git_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "tw_native_routes": {
+      "git_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json",
+      "blob": "e7cff0d53585964c9d755ef1fbd2bc5531d883d6"
+    },
+    "r124_overlay_sha256": "2ca47f8715e13da2edc2b88223e490ae0d2d8fc80a0f978d4efce3dfd9b6bcfe",
+    "r124_residual_member": {
+      "member": "R124-residual-evidence.json",
+      "sha256": "f038f828f1d2aa5ea898db828cd5694abb39d34b431560b5207deaaf89bca3e7"
+    },
+    "r24_index": {
+      "snapshot": "R24 CN85 index",
+      "sha256": "774a8c2d0933be3e0d90fa46f19e03b9f56095321ccc61b89b70a503db86de0a",
+      "member": "index-r24-cn85-compatible.html",
+      "member_sha256": "6ab003ed882c7ad8c38b1120f5a7f8c907753f8cb838b7e78b94b9454887bfb7",
+      "pointer": [
+        "private_tw85_motion"
+      ]
+    },
+    "earlier_visual_audit": {
+      "path": "evidence/asset-comparison/R124-selected-sequence-role-audit.json",
+      "blob": "f6106e9688731845ab5fb7df841b42737c4b02d0"
+    },
+    "private_sample_archives": {
+      "StoneAge-PET-R9-Assets-2.zip": {
+        "bytes": 111779198,
+        "sha256": "8cafc62c7771bb5febfbfff13316f81b79fdaa07d7182ff30f0d5dbdc178c285"
+      },
+      "StoneAge-PET-R9-Assets-3.zip": {
+        "bytes": 111926111,
+        "sha256": "b94357083f2480bd44b192f3b7733c2e03a0ba068a58be3671461df394d6dba2"
+      },
+      "StoneAge-PET-R10-Assets-2.zip": {
+        "bytes": 86849258,
+        "sha256": "fe3e9a7963324ce3ea9a5caeebb44cd0010cb074e668d0ca358d68b563c39f7d"
+      }
+    }
+  },
+  "method": [
+    "Join exact regional program and ordinal keys. Recompute each Taiwan native conditional slot from the program-specific piecewise rules for graphics 101501 through 102050. Compare the inverse name/slot result with R124. Keep earlier graphics outside that route proof range.",
+    "Compare exact Taiwan physical index, graphic, original sequence-header count and SPR segment SHA-256 against the full 1,837-row mainland carrier inventory. Compare separately against its previously extracted 1,504 compatible groups.",
+    "For eight label groups, inspect indexed grayscale PNG samples at action 0 in directions 0, 2, 4 and 6 for both graphics. Add one direction-2 frame for each of actions 8 and 12 on the 104-header side. Keep visual judgments at sampled scope."
+  ],
+  "summary": {
+    "cn_positions": 60,
+    "tw_positions": 155,
+    "bounded_native_route_pairs": 394,
+    "unbounded_graphic_pairs": 82,
+    "tw_pairs_in_cn1504_compatible_extraction": 471,
+    "cn_ordinal_arithmetic_probe_with_group": 57,
+    "cn_crosswalk_multiple_graphics": 38,
+    "tw_distinct_graphics": 169,
+    "tw_distinct_physical_spr_records": 171,
+    "tw_candidate_position_pairs": 476,
+    "tw_pairs_in_full_cn_original_spr_inventory": 476,
+    "all_tw_physical_spr_records_found_in_full_cn_inventory": 171,
+    "tw_physical_spr_records_missing_from_cn1504_subset": 5,
+    "tw_carrier_pairs_by_source_header_count": {
+      "104": 46,
+      "1": 263,
+      "56": 167
+    },
+    "tw_positions_by_number_of_56_header_graphics": {
+      "2": 18,
+      "0": 8,
+      "1": 128,
+      "3": 1
+    },
+    "visually_compared_graphics": 16,
+    "decoded_png_sample_positions": 80,
+    "official_field_closures": 0
+  },
+  "positions": {
+    "g1": {
+      "name": "三角龙1",
+      "cn": {
+        "key": "CN85:452",
+        "r124_preview_graphic": 101654,
+        "crosswalk_graphics": [
+          101091,
+          101654,
+          101745,
+          101746
+        ],
+        "crosswalk_anchor_group_indices": [
+          1338
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          466
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:452",
+          "graphics": [
+            101091,
+            101654,
+            101745,
+            101746
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:452",
+          "graphics": [
+            101091,
+            101654,
+            101745,
+            101746
+          ]
+        },
+        {
+          "key": "TW85:sc.exe:452",
+          "graphics": [
+            101091,
+            101654,
+            101745,
+            101746
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:452",
+          "graphics": [
+            101091,
+            101654,
+            101745,
+            101746
+          ]
+        }
+      ]
+    },
+    "g2": {
+      "name": "三角龙2",
+      "cn": {
+        "key": "CN85:453",
+        "r124_preview_graphic": 101655,
+        "crosswalk_graphics": [
+          101092,
+          101655
+        ],
+        "crosswalk_anchor_group_indices": [
+          1339
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          467
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:453",
+          "graphics": [
+            101092,
+            101655
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:453",
+          "graphics": [
+            101092,
+            101655
+          ]
+        },
+        {
+          "key": "TW85:sc.exe:453",
+          "graphics": [
+            101092,
+            101655
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:453",
+          "graphics": [
+            101092,
+            101655
+          ]
+        }
+      ]
+    },
+    "g3": {
+      "name": "乐多",
+      "cn": {
+        "key": "CN85:496",
+        "r124_preview_graphic": 101849,
+        "crosswalk_graphics": [
+          101135,
+          101698,
+          101801,
+          101849,
+          101913
+        ],
+        "crosswalk_anchor_group_indices": [
+          1533
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          510
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:496",
+          "graphics": [
+            101135,
+            101698,
+            101801,
+            101849,
+            101913
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:496",
+          "graphics": [
+            101135,
+            101698,
+            101801,
+            101849,
+            101913
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:496",
+          "graphics": [
+            101135,
+            101698,
+            101801,
+            101849,
+            101913
+          ]
+        }
+      ]
+    },
+    "g4": {
+      "name": "亚奇儿",
+      "cn": {
+        "key": "CN85:600",
+        "r124_preview_graphic": 102058,
+        "crosswalk_graphics": [
+          102058
+        ],
+        "crosswalk_anchor_group_indices": [
+          1746
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          614
+        ]
+      },
+      "tw": []
+    },
+    "g5": {
+      "name": "亚瑟力",
+      "cn": {
+        "key": "CN85:508",
+        "r124_preview_graphic": 101861,
+        "crosswalk_graphics": [
+          101147,
+          101813,
+          101861,
+          101925
+        ],
+        "crosswalk_anchor_group_indices": [
+          1545
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          522
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:508",
+          "graphics": [
+            101147,
+            101813,
+            101861,
+            101925
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:508",
+          "graphics": [
+            101147,
+            101813,
+            101861,
+            101925
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:508",
+          "graphics": [
+            101147,
+            101813,
+            101861,
+            101925
+          ]
+        }
+      ]
+    },
+    "g6": {
+      "name": "亚蒙特",
+      "cn": {
+        "key": "CN85:601",
+        "r124_preview_graphic": 102059,
+        "crosswalk_graphics": [
+          102059
+        ],
+        "crosswalk_anchor_group_indices": [
+          1747
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          615
+        ]
+      },
+      "tw": []
+    },
+    "g7": {
+      "name": "伊古森",
+      "cn": {
+        "key": "CN85:611",
+        "r124_preview_graphic": 102069,
+        "crosswalk_graphics": [
+          102069
+        ],
+        "crosswalk_anchor_group_indices": [
+          1757
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          625
+        ]
+      },
+      "tw": []
+    },
+    "g8": {
+      "name": "伊多亚",
+      "cn": {
+        "key": "CN85:610",
+        "r124_preview_graphic": 102068,
+        "crosswalk_graphics": [
+          102068
+        ],
+        "crosswalk_anchor_group_indices": [
+          1756
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          624
+        ]
+      },
+      "tw": []
+    },
+    "g9": {
+      "name": "伊弗拉",
+      "cn": {
+        "key": "CN85:509",
+        "r124_preview_graphic": 101862,
+        "crosswalk_graphics": [
+          101148,
+          101814,
+          101862,
+          101926
+        ],
+        "crosswalk_anchor_group_indices": [
+          1546
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          523
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:509",
+          "graphics": [
+            101148,
+            101814,
+            101862,
+            101926
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:509",
+          "graphics": [
+            101148,
+            101814,
+            101862,
+            101926
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:509",
+          "graphics": [
+            101148,
+            101814,
+            101862,
+            101926
+          ]
+        }
+      ]
+    },
+    "g10": {
+      "name": "伊普扥",
+      "cn": {
+        "key": "CN85:521",
+        "r124_preview_graphic": 101946,
+        "crosswalk_graphics": [
+          101946
+        ],
+        "crosswalk_anchor_group_indices": [
+          1632
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          535
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:521",
+          "graphics": [
+            101946
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:521",
+          "graphics": [
+            101946,
+            101971
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:521",
+          "graphics": [
+            101946
+          ]
+        }
+      ]
+    },
+    "g11": {
+      "name": "修卡",
+      "cn": {
+        "key": "CN85:542",
+        "r124_preview_graphic": 101967,
+        "crosswalk_graphics": [
+          101967,
+          101992
+        ],
+        "crosswalk_anchor_group_indices": [
+          1653
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          556
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:542",
+          "graphics": [
+            101967,
+            101992
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:542",
+          "graphics": [
+            101992
+          ]
+        }
+      ]
+    },
+    "g12": {
+      "name": "修坦",
+      "cn": {
+        "key": "CN85:538",
+        "r124_preview_graphic": 101963,
+        "crosswalk_graphics": [
+          101963
+        ],
+        "crosswalk_anchor_group_indices": [
+          1649
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          552
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:538",
+          "graphics": [
+            101963
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:538",
+          "graphics": [
+            101988
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:538",
+          "graphics": [
+            101963
+          ]
+        }
+      ]
+    },
+    "g13": {
+      "name": "修尼修尼",
+      "cn": {
+        "key": "CN85:539",
+        "r124_preview_graphic": 101964,
+        "crosswalk_graphics": [
+          101964
+        ],
+        "crosswalk_anchor_group_indices": [
+          1650
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          553
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:539",
+          "graphics": [
+            101964
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:539",
+          "graphics": [
+            101989
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:539",
+          "graphics": [
+            101964
+          ]
+        }
+      ]
+    },
+    "g14": {
+      "name": "修格尔",
+      "cn": {
+        "key": "CN85:536",
+        "r124_preview_graphic": 101961,
+        "crosswalk_graphics": [
+          101961
+        ],
+        "crosswalk_anchor_group_indices": [
+          1647
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          550
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:536",
+          "graphics": [
+            101961
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:536",
+          "graphics": [
+            101986
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:536",
+          "graphics": [
+            101961
+          ]
+        }
+      ]
+    },
+    "g15": {
+      "name": "卡卡力",
+      "cn": {
+        "key": "CN85:507",
+        "r124_preview_graphic": 101812,
+        "crosswalk_graphics": [
+          101146,
+          101812,
+          101860,
+          101924
+        ],
+        "crosswalk_anchor_group_indices": [
+          1496
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          521
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:507",
+          "graphics": [
+            101146,
+            101812,
+            101860,
+            101924
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:507",
+          "graphics": [
+            101146,
+            101812,
+            101860,
+            101924
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:507",
+          "graphics": [
+            101146,
+            101812,
+            101860,
+            101924
+          ]
+        }
+      ]
+    },
+    "g16": {
+      "name": "卡沃寇恩",
+      "cn": {
+        "key": "CN85:493",
+        "r124_preview_graphic": 101846,
+        "crosswalk_graphics": [
+          101132,
+          101695,
+          101798,
+          101846,
+          101891,
+          101910
+        ],
+        "crosswalk_anchor_group_indices": [
+          1530
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          507
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:493",
+          "graphics": [
+            101132,
+            101695,
+            101798,
+            101846,
+            101891,
+            101910
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:493",
+          "graphics": [
+            101132,
+            101695,
+            101798,
+            101846,
+            101891,
+            101910
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:493",
+          "graphics": [
+            101132,
+            101695,
+            101798,
+            101846,
+            101891,
+            101910
+          ]
+        }
+      ]
+    },
+    "g17": {
+      "name": "卡沃裴特",
+      "cn": {
+        "key": "CN85:494",
+        "r124_preview_graphic": 101133,
+        "crosswalk_graphics": [
+          101133,
+          101696,
+          101799,
+          101847,
+          101911
+        ],
+        "crosswalk_anchor_group_indices": [
+          817
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          508
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:494",
+          "graphics": [
+            101133,
+            101696,
+            101799,
+            101847,
+            101911
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:494",
+          "graphics": [
+            101133,
+            101696,
+            101799,
+            101847,
+            101911
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:494",
+          "graphics": [
+            101133,
+            101696,
+            101799,
+            101847,
+            101911
+          ]
+        }
+      ]
+    },
+    "g18": {
+      "name": "变色龙1",
+      "cn": {
+        "key": "CN85:448",
+        "r124_preview_graphic": 101732,
+        "crosswalk_graphics": [
+          101087,
+          101650,
+          101732,
+          101738,
+          101741
+        ],
+        "crosswalk_anchor_group_indices": [
+          1416
+        ],
+        "ordinal_arithmetic_probe_groups": []
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:448",
+          "graphics": [
+            101087,
+            101650,
+            101732,
+            101738,
+            101741
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:448",
+          "graphics": [
+            101087,
+            101650,
+            101732,
+            101738,
+            101741
+          ]
+        },
+        {
+          "key": "TW85:sc.exe:448",
+          "graphics": [
+            101087,
+            101650,
+            101732,
+            101738,
+            101741
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:448",
+          "graphics": [
+            101087,
+            101650,
+            101732,
+            101738,
+            101741
+          ]
+        }
+      ]
+    },
+    "g19": {
+      "name": "变色龙2",
+      "cn": {
+        "key": "CN85:449",
+        "r124_preview_graphic": 101733,
+        "crosswalk_graphics": [
+          101088,
+          101651,
+          101733,
+          101739,
+          101742
+        ],
+        "crosswalk_anchor_group_indices": [
+          1417
+        ],
+        "ordinal_arithmetic_probe_groups": []
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:449",
+          "graphics": [
+            101088,
+            101651,
+            101733,
+            101739,
+            101742
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:449",
+          "graphics": [
+            101088,
+            101651,
+            101733,
+            101739,
+            101742
+          ]
+        },
+        {
+          "key": "TW85:sc.exe:449",
+          "graphics": [
+            101088,
+            101651,
+            101733,
+            101739,
+            101742
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:449",
+          "graphics": [
+            101088,
+            101651,
+            101733,
+            101739,
+            101742
+          ]
+        }
+      ]
+    },
+    "g20": {
+      "name": "史内尔",
+      "cn": {
+        "key": "CN85:554",
+        "r124_preview_graphic": 101979,
+        "crosswalk_graphics": [
+          101979,
+          102004
+        ],
+        "crosswalk_anchor_group_indices": [
+          1665
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          568
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:554",
+          "graphics": [
+            101979,
+            102004
+          ]
+        }
+      ]
+    },
+    "g21": {
+      "name": "史内迅",
+      "cn": {
+        "key": "CN85:553",
+        "r124_preview_graphic": 101978,
+        "crosswalk_graphics": [
+          101978,
+          102003
+        ],
+        "crosswalk_anchor_group_indices": [
+          1664
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          567
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:553",
+          "graphics": [
+            101978,
+            102003
+          ]
+        }
+      ]
+    },
+    "g22": {
+      "name": "吉姆拉",
+      "cn": {
+        "key": "CN85:512",
+        "r124_preview_graphic": 101937,
+        "crosswalk_graphics": [
+          101865,
+          101929,
+          101937
+        ],
+        "crosswalk_anchor_group_indices": [
+          1623
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          526
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:512",
+          "graphics": [
+            101865,
+            101929,
+            101937
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:512",
+          "graphics": [
+            101865,
+            101929,
+            101937,
+            101962
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:512",
+          "graphics": [
+            101865,
+            101929,
+            101937
+          ]
+        }
+      ]
+    },
+    "g23": {
+      "name": "坎奥尼亚",
+      "cn": {
+        "key": "CN85:535",
+        "r124_preview_graphic": 101960,
+        "crosswalk_graphics": [
+          101960
+        ],
+        "crosswalk_anchor_group_indices": [
+          1646
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          549
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:535",
+          "graphics": [
+            101960
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:535",
+          "graphics": [
+            101960,
+            101985
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:535",
+          "graphics": [
+            101960
+          ]
+        }
+      ]
+    },
+    "g24": {
+      "name": "坎普洛司",
+      "cn": {
+        "key": "CN85:532",
+        "r124_preview_graphic": 101957,
+        "crosswalk_graphics": [
+          101957
+        ],
+        "crosswalk_anchor_group_indices": [
+          1643
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          546
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:532",
+          "graphics": [
+            101957
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:532",
+          "graphics": [
+            101957,
+            101982
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:532",
+          "graphics": [
+            101957
+          ]
+        }
+      ]
+    },
+    "g25": {
+      "name": "坎普贝尔",
+      "cn": {
+        "key": "CN85:534",
+        "r124_preview_graphic": 101959,
+        "crosswalk_graphics": [
+          101959
+        ],
+        "crosswalk_anchor_group_indices": [
+          1645
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          548
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:534",
+          "graphics": [
+            101959
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:534",
+          "graphics": [
+            101959,
+            101984
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:534",
+          "graphics": [
+            101959
+          ]
+        }
+      ]
+    },
+    "g26": {
+      "name": "坎普顿",
+      "cn": {
+        "key": "CN85:533",
+        "r124_preview_graphic": 101958,
+        "crosswalk_graphics": [
+          101958
+        ],
+        "crosswalk_anchor_group_indices": [
+          1644
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          547
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:533",
+          "graphics": [
+            101958
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:533",
+          "graphics": [
+            101958,
+            101983
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:533",
+          "graphics": [
+            101958
+          ]
+        }
+      ]
+    },
+    "g27": {
+      "name": "塔塔拉",
+      "cn": {
+        "key": "CN85:511",
+        "r124_preview_graphic": 101150,
+        "crosswalk_graphics": [
+          101150,
+          101864,
+          101928
+        ],
+        "crosswalk_anchor_group_indices": [
+          834
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          525
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:511",
+          "graphics": [
+            101150,
+            101864,
+            101928
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:511",
+          "graphics": [
+            101150,
+            101864,
+            101928,
+            101961
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:511",
+          "graphics": [
+            101150,
+            101864,
+            101928
+          ]
+        }
+      ]
+    },
+    "g28": {
+      "name": "塔拉古德",
+      "cn": {
+        "key": "CN85:530",
+        "r124_preview_graphic": 101955,
+        "crosswalk_graphics": [
+          101955
+        ],
+        "crosswalk_anchor_group_indices": [
+          1641
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          544
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:530",
+          "graphics": [
+            101955
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:530",
+          "graphics": [
+            101955,
+            101980
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:530",
+          "graphics": [
+            101955
+          ]
+        }
+      ]
+    },
+    "g29": {
+      "name": "奇斯古德",
+      "cn": {
+        "key": "CN85:529",
+        "r124_preview_graphic": 101954,
+        "crosswalk_graphics": [
+          101954
+        ],
+        "crosswalk_anchor_group_indices": [
+          1640
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          543
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:529",
+          "graphics": [
+            101954
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:529",
+          "graphics": [
+            101954,
+            101979
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:529",
+          "graphics": [
+            101954
+          ]
+        }
+      ]
+    },
+    "g30": {
+      "name": "奥斯卡",
+      "cn": {
+        "key": "CN85:513",
+        "r124_preview_graphic": 101938,
+        "crosswalk_graphics": [
+          101866,
+          101930,
+          101938
+        ],
+        "crosswalk_anchor_group_indices": [
+          1624
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          527
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:513",
+          "graphics": [
+            101866,
+            101930,
+            101938
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:513",
+          "graphics": [
+            101866,
+            101930,
+            101938,
+            101963
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:513",
+          "graphics": [
+            101866,
+            101930,
+            101938
+          ]
+        }
+      ]
+    },
+    "g31": {
+      "name": "威尔吉",
+      "cn": {
+        "key": "CN85:500",
+        "r124_preview_graphic": 101702,
+        "crosswalk_graphics": [
+          101139,
+          101702,
+          101805,
+          101853,
+          101917
+        ],
+        "crosswalk_anchor_group_indices": [
+          1386
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          514
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:500",
+          "graphics": [
+            101139,
+            101702,
+            101805,
+            101853,
+            101917
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:500",
+          "graphics": [
+            101139,
+            101702,
+            101805,
+            101853,
+            101917
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:500",
+          "graphics": [
+            101139,
+            101702,
+            101805,
+            101853,
+            101917
+          ]
+        }
+      ]
+    },
+    "g32": {
+      "name": "安古力",
+      "cn": {
+        "key": "CN85:505",
+        "r124_preview_graphic": 101858,
+        "crosswalk_graphics": [
+          101144,
+          101810,
+          101858,
+          101922
+        ],
+        "crosswalk_anchor_group_indices": [
+          1542
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          519
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:505",
+          "graphics": [
+            101144,
+            101810,
+            101858,
+            101922
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:505",
+          "graphics": [
+            101144,
+            101810,
+            101858,
+            101922
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:505",
+          "graphics": [
+            101144,
+            101810,
+            101858,
+            101922
+          ]
+        }
+      ]
+    },
+    "g33": {
+      "name": "尼修喀",
+      "cn": {
+        "key": "CN85:537",
+        "r124_preview_graphic": 101962,
+        "crosswalk_graphics": [
+          101962
+        ],
+        "crosswalk_anchor_group_indices": [
+          1648
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          551
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:537",
+          "graphics": [
+            101962
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:537",
+          "graphics": [
+            101987
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:537",
+          "graphics": [
+            101962
+          ]
+        }
+      ]
+    },
+    "g34": {
+      "name": "尼玛吉",
+      "cn": {
+        "key": "CN85:499",
+        "r124_preview_graphic": 101701,
+        "crosswalk_graphics": [
+          101138,
+          101701,
+          101804,
+          101852,
+          101916
+        ],
+        "crosswalk_anchor_group_indices": [
+          1385
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          513
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:499",
+          "graphics": [
+            101138,
+            101701,
+            101804,
+            101852,
+            101916
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:499",
+          "graphics": [
+            101138,
+            101701,
+            101804,
+            101852,
+            101916
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:499",
+          "graphics": [
+            101138,
+            101701,
+            101804,
+            101852,
+            101916
+          ]
+        }
+      ]
+    },
+    "g35": {
+      "name": "布里斯卡",
+      "cn": {
+        "key": "CN85:515",
+        "r124_preview_graphic": 101940,
+        "crosswalk_graphics": [
+          101932,
+          101940
+        ],
+        "crosswalk_anchor_group_indices": [
+          1626
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          529
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:515",
+          "graphics": [
+            101932,
+            101940
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:515",
+          "graphics": [
+            101932,
+            101940,
+            101965
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:515",
+          "graphics": [
+            101932,
+            101940
+          ]
+        }
+      ]
+    },
+    "g36": {
+      "name": "帕鲁吉",
+      "cn": {
+        "key": "CN85:498",
+        "r124_preview_graphic": 101700,
+        "crosswalk_graphics": [
+          101137,
+          101700,
+          101803,
+          101851,
+          101915
+        ],
+        "crosswalk_anchor_group_indices": [
+          1384
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          512
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:498",
+          "graphics": [
+            101137,
+            101700,
+            101803,
+            101851,
+            101915
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:498",
+          "graphics": [
+            101137,
+            101700,
+            101803,
+            101851,
+            101915
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:498",
+          "graphics": [
+            101137,
+            101700,
+            101803,
+            101851,
+            101915
+          ]
+        }
+      ]
+    },
+    "g37": {
+      "name": "摩洛索思",
+      "cn": {
+        "key": "CN85:488",
+        "r124_preview_graphic": 101127,
+        "crosswalk_graphics": [
+          101127,
+          101690,
+          101793,
+          101841,
+          101884,
+          101886,
+          101905
+        ],
+        "crosswalk_anchor_group_indices": [
+          811
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          502
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:488",
+          "graphics": [
+            101127,
+            101690,
+            101793,
+            101841,
+            101884,
+            101886,
+            101905
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:488",
+          "graphics": [
+            101127,
+            101690,
+            101793,
+            101841,
+            101884,
+            101886,
+            101905
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:488",
+          "graphics": [
+            101127,
+            101690,
+            101793,
+            101841,
+            101884,
+            101886,
+            101905
+          ]
+        }
+      ]
+    },
+    "g38": {
+      "name": "摩门斯",
+      "cn": {
+        "key": "CN85:597",
+        "r124_preview_graphic": 102055,
+        "crosswalk_graphics": [
+          102048,
+          102055
+        ],
+        "crosswalk_anchor_group_indices": [
+          1743
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          611
+        ]
+      },
+      "tw": []
+    },
+    "g39": {
+      "name": "斯斯卡",
+      "cn": {
+        "key": "CN85:514",
+        "r124_preview_graphic": 101939,
+        "crosswalk_graphics": [
+          101931,
+          101939
+        ],
+        "crosswalk_anchor_group_indices": [
+          1625
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          528
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:514",
+          "graphics": [
+            101931,
+            101939
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:514",
+          "graphics": [
+            101931,
+            101939,
+            101964
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:514",
+          "graphics": [
+            101931,
+            101939
+          ]
+        }
+      ]
+    },
+    "g40": {
+      "name": "普扥坎克",
+      "cn": {
+        "key": "CN85:522",
+        "r124_preview_graphic": 101947,
+        "crosswalk_graphics": [
+          101947
+        ],
+        "crosswalk_anchor_group_indices": [
+          1633
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          536
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:522",
+          "graphics": [
+            101947
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:522",
+          "graphics": [
+            101947,
+            101972
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:522",
+          "graphics": [
+            101947
+          ]
+        }
+      ]
+    },
+    "g41": {
+      "name": "普扥扥",
+      "cn": {
+        "key": "CN85:520",
+        "r124_preview_graphic": 101945,
+        "crosswalk_graphics": [
+          101945
+        ],
+        "crosswalk_anchor_group_indices": [
+          1631
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          534
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:520",
+          "graphics": [
+            101945
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:520",
+          "graphics": [
+            101945,
+            101970
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:520",
+          "graphics": [
+            101945
+          ]
+        }
+      ]
+    },
+    "g42": {
+      "name": "曼摩斯",
+      "cn": {
+        "key": "CN85:598",
+        "r124_preview_graphic": 102056,
+        "crosswalk_graphics": [
+          102049,
+          102056
+        ],
+        "crosswalk_anchor_group_indices": [
+          1744
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          612
+        ]
+      },
+      "tw": []
+    },
+    "g43": {
+      "name": "欧拉欧拉",
+      "cn": {
+        "key": "CN85:510",
+        "r124_preview_graphic": 101149,
+        "crosswalk_graphics": [
+          101149,
+          101863,
+          101927
+        ],
+        "crosswalk_anchor_group_indices": [
+          833
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          524
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:510",
+          "graphics": [
+            101149,
+            101863,
+            101927
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:510",
+          "graphics": [
+            101149,
+            101863,
+            101927
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:510",
+          "graphics": [
+            101149,
+            101863,
+            101927
+          ]
+        }
+      ]
+    },
+    "g44": {
+      "name": "比斯吉",
+      "cn": {
+        "key": "CN85:497",
+        "r124_preview_graphic": 101699,
+        "crosswalk_graphics": [
+          101136,
+          101699,
+          101802,
+          101850,
+          101914
+        ],
+        "crosswalk_anchor_group_indices": [
+          1383
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          511
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:497",
+          "graphics": [
+            101136,
+            101699,
+            101802,
+            101850,
+            101914
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:497",
+          "graphics": [
+            101136,
+            101699,
+            101802,
+            101850,
+            101914
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:497",
+          "graphics": [
+            101136,
+            101699,
+            101802,
+            101850,
+            101914
+          ]
+        }
+      ]
+    },
+    "g45": {
+      "name": "洛狄雷诺",
+      "cn": {
+        "key": "CN85:524",
+        "r124_preview_graphic": 101949,
+        "crosswalk_graphics": [
+          101949
+        ],
+        "crosswalk_anchor_group_indices": [
+          1635
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          538
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:524",
+          "graphics": [
+            101949
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:524",
+          "graphics": [
+            101949,
+            101974
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:524",
+          "graphics": [
+            101949
+          ]
+        }
+      ]
+    },
+    "g46": {
+      "name": "海宠蛋",
+      "cn": {
+        "key": "CN85:518",
+        "r124_preview_graphic": 101935,
+        "crosswalk_graphics": [
+          101935,
+          101943
+        ],
+        "crosswalk_anchor_group_indices": [
+          1621
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          532
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:518",
+          "graphics": [
+            101935,
+            101943
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:518",
+          "graphics": [
+            101935,
+            101943,
+            101968
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:518",
+          "graphics": [
+            101935,
+            101943
+          ]
+        }
+      ]
+    },
+    "g47": {
+      "name": "猫女3号",
+      "cn": {
+        "key": "CN85:517",
+        "r124_preview_graphic": 101942,
+        "crosswalk_graphics": [
+          101934,
+          101942
+        ],
+        "crosswalk_anchor_group_indices": [
+          1628
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          531
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:517",
+          "graphics": [
+            101934,
+            101942
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:517",
+          "graphics": [
+            101934,
+            101942,
+            101967
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:517",
+          "graphics": [
+            101934,
+            101942
+          ]
+        }
+      ]
+    },
+    "g48": {
+      "name": "玛卡",
+      "cn": {
+        "key": "CN85:543",
+        "r124_preview_graphic": 101968,
+        "crosswalk_graphics": [
+          101968,
+          101993
+        ],
+        "crosswalk_anchor_group_indices": [
+          1654
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          557
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:543",
+          "graphics": [
+            101968,
+            101993
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:543",
+          "graphics": [
+            101993
+          ]
+        }
+      ]
+    },
+    "g49": {
+      "name": "艾克夫",
+      "cn": {
+        "key": "CN85:504",
+        "r124_preview_graphic": 101143,
+        "crosswalk_graphics": [
+          101143,
+          101809,
+          101857,
+          101921
+        ],
+        "crosswalk_anchor_group_indices": [
+          827
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          518
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:504",
+          "graphics": [
+            101143,
+            101809,
+            101857,
+            101921
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:504",
+          "graphics": [
+            101143,
+            101809,
+            101857,
+            101921
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:504",
+          "graphics": [
+            101143,
+            101809,
+            101857,
+            101921
+          ]
+        }
+      ]
+    },
+    "g50": {
+      "name": "艾恩克",
+      "cn": {
+        "key": "CN85:501",
+        "r124_preview_graphic": 101703,
+        "crosswalk_graphics": [
+          101140,
+          101703,
+          101806,
+          101854,
+          101918
+        ],
+        "crosswalk_anchor_group_indices": [
+          1387
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          515
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:501",
+          "graphics": [
+            101140,
+            101703,
+            101806,
+            101854,
+            101918
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:501",
+          "graphics": [
+            101140,
+            101703,
+            101806,
+            101854,
+            101918
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:501",
+          "graphics": [
+            101140,
+            101703,
+            101806,
+            101854,
+            101918
+          ]
+        }
+      ]
+    },
+    "g51": {
+      "name": "艾比斯",
+      "cn": {
+        "key": "CN85:314",
+        "r124_preview_graphic": 101309,
+        "crosswalk_graphics": [
+          101309,
+          101450
+        ],
+        "crosswalk_anchor_group_indices": [
+          993
+        ],
+        "ordinal_arithmetic_probe_groups": []
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:314",
+          "graphics": [
+            101309,
+            101450
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:314",
+          "graphics": [
+            101309,
+            101450
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:314",
+          "graphics": [
+            101309,
+            101450
+          ]
+        }
+      ]
+    },
+    "g52": {
+      "name": "艾美",
+      "cn": {
+        "key": "CN85:502",
+        "r124_preview_graphic": 101704,
+        "crosswalk_graphics": [
+          101141,
+          101704,
+          101807,
+          101855,
+          101919
+        ],
+        "crosswalk_anchor_group_indices": [
+          1388
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          516
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:502",
+          "graphics": [
+            101141,
+            101704,
+            101807,
+            101855,
+            101919
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:502",
+          "graphics": [
+            101141,
+            101704,
+            101807,
+            101855,
+            101919
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:502",
+          "graphics": [
+            101141,
+            101704,
+            101807,
+            101855,
+            101919
+          ]
+        }
+      ]
+    },
+    "g53": {
+      "name": "莫可",
+      "cn": {
+        "key": "CN85:615",
+        "r124_preview_graphic": 102073,
+        "crosswalk_graphics": [
+          102073
+        ],
+        "crosswalk_anchor_group_indices": [
+          1761
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          629
+        ]
+      },
+      "tw": []
+    },
+    "g54": {
+      "name": "莱福",
+      "cn": {
+        "key": "CN85:495",
+        "r124_preview_graphic": 101697,
+        "crosswalk_graphics": [
+          101134,
+          101697,
+          101800,
+          101848,
+          101912
+        ],
+        "crosswalk_anchor_group_indices": [
+          1381
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          509
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:495",
+          "graphics": [
+            101134,
+            101697,
+            101800,
+            101848,
+            101912
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:495",
+          "graphics": [
+            101134,
+            101697,
+            101800,
+            101848,
+            101912
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:495",
+          "graphics": [
+            101134,
+            101697,
+            101800,
+            101848,
+            101912
+          ]
+        }
+      ]
+    },
+    "g55": {
+      "name": "葛多雷诺",
+      "cn": {
+        "key": "CN85:526",
+        "r124_preview_graphic": 101951,
+        "crosswalk_graphics": [
+          101951
+        ],
+        "crosswalk_anchor_group_indices": [
+          1637
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          540
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:526",
+          "graphics": [
+            101951
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:526",
+          "graphics": [
+            101951,
+            101976
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:526",
+          "graphics": [
+            101951
+          ]
+        }
+      ]
+    },
+    "g56": {
+      "name": "裘尼",
+      "cn": {
+        "key": "CN85:506",
+        "r124_preview_graphic": 101145,
+        "crosswalk_graphics": [
+          101145,
+          101811,
+          101859,
+          101923
+        ],
+        "crosswalk_anchor_group_indices": [
+          829
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          520
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:506",
+          "graphics": [
+            101145,
+            101811,
+            101859,
+            101923
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:506",
+          "graphics": [
+            101145,
+            101811,
+            101859,
+            101923
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:506",
+          "graphics": [
+            101145,
+            101811,
+            101859,
+            101923
+          ]
+        }
+      ]
+    },
+    "g57": {
+      "name": "邦斯卡",
+      "cn": {
+        "key": "CN85:516",
+        "r124_preview_graphic": 101933,
+        "crosswalk_graphics": [
+          101933,
+          101941
+        ],
+        "crosswalk_anchor_group_indices": [
+          1619
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          530
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:516",
+          "graphics": [
+            101933,
+            101941
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:516",
+          "graphics": [
+            101933,
+            101941,
+            101966
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:516",
+          "graphics": [
+            101933,
+            101941
+          ]
+        }
+      ]
+    },
+    "g58": {
+      "name": "雷尔",
+      "cn": {
+        "key": "CN85:464",
+        "r124_preview_graphic": 101666,
+        "crosswalk_graphics": [
+          101103,
+          101666,
+          101758,
+          101769,
+          101815
+        ],
+        "crosswalk_anchor_group_indices": [
+          1350
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          478
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:464",
+          "graphics": [
+            101103,
+            101666,
+            101758,
+            101769,
+            101815
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:464",
+          "graphics": [
+            101103,
+            101666,
+            101758,
+            101769,
+            101815
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:464",
+          "graphics": [
+            101103,
+            101666,
+            101758,
+            101769,
+            101815
+          ]
+        }
+      ]
+    },
+    "g59": {
+      "name": "雷诺吉洛",
+      "cn": {
+        "key": "CN85:525",
+        "r124_preview_graphic": 101950,
+        "crosswalk_graphics": [
+          101950
+        ],
+        "crosswalk_anchor_group_indices": [
+          1636
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          539
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:525",
+          "graphics": [
+            101950
+          ]
+        },
+        {
+          "key": "TW85:sb.exe:525",
+          "graphics": [
+            101950,
+            101975
+          ]
+        },
+        {
+          "key": "TW85:sd.exe:525",
+          "graphics": [
+            101950
+          ]
+        }
+      ]
+    },
+    "g60": {
+      "name": "马普奇",
+      "cn": {
+        "key": "CN85:570",
+        "r124_preview_graphic": 102021,
+        "crosswalk_graphics": [
+          102021
+        ],
+        "crosswalk_anchor_group_indices": [
+          1709
+        ],
+        "ordinal_arithmetic_probe_groups": [
+          584
+        ]
+      },
+      "tw": [
+        {
+          "key": "TW85:sa.exe:570",
+          "graphics": [
+            102021
+          ]
+        }
+      ]
+    }
+  },
+  "tw_physical_inventory": {
+    "775": {
+      "graphic": 101091,
+      "physical_group": 775,
+      "segment_sha256": "7797cc09c93a40dc69021e5c74bb4bd3e56df7b815751939e0b00fa48ab48172",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1338": {
+      "graphic": 101654,
+      "physical_group": 1338,
+      "segment_sha256": "4b6d0d855eb6bed696a63c0a227e06290ad18c03d144a313de4b6aaa3359f611",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1429": {
+      "graphic": 101745,
+      "physical_group": 1429,
+      "segment_sha256": "a2c06922624877bc8ecb27630d9842bc96b9fec7de51829ea36ddb3071d43da7",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1430": {
+      "graphic": 101746,
+      "physical_group": 1430,
+      "segment_sha256": "1bc8bb49923315466ec139740ccac8e2eaf572be0b1b0a58a3dcfb5f6bd9828c",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "776": {
+      "graphic": 101092,
+      "physical_group": 776,
+      "segment_sha256": "07d4d602f89ca201ab84953a0a8928b1f0be13e39ebf7b2756dc21fa2576c317",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1339": {
+      "graphic": 101655,
+      "physical_group": 1339,
+      "segment_sha256": "ccfcee10124c7128cc420870b788bc13fee0ac6a87ab54e20dba0ca8eaaf42f6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "819": {
+      "graphic": 101135,
+      "physical_group": 819,
+      "segment_sha256": "0e0a621082f058cf1cba78ece032d04e4aaf329f75260e956dcc165379d0456c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1382": {
+      "graphic": 101698,
+      "physical_group": 1382,
+      "segment_sha256": "bb8d7a7b43fbf17e78b2d70a5e244b1ea95841597a82f9ba227cd34df93da3e1",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1485": {
+      "graphic": 101801,
+      "physical_group": 1485,
+      "segment_sha256": "f97597ae164f7cd5fd2034b8301a5d151ce0960060d345606d10899d593b8b1c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1533": {
+      "graphic": 101849,
+      "physical_group": 1533,
+      "segment_sha256": "d85b97258234365ee300b8d22cf98784d7b4038b11f61a32189ab6c2eb1f3a5d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1599": {
+      "graphic": 101913,
+      "physical_group": 1599,
+      "segment_sha256": "4d0ef784f2e5eb7e807c3cd9bbacd260e1504bb541f3b13d60b53faff85b83df",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "831": {
+      "graphic": 101147,
+      "physical_group": 831,
+      "segment_sha256": "dece67b0eed599c28846255ff34320e353d6b7f6b80efcaad8396a2307d01d3e",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1497": {
+      "graphic": 101813,
+      "physical_group": 1497,
+      "segment_sha256": "06ca9bbeb971826fa0fe9da724f5394b18a89cd1b7fb1cc6db0caf0db7377e5d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1545": {
+      "graphic": 101861,
+      "physical_group": 1545,
+      "segment_sha256": "6f56c7253a3c915283ae58b6287be758556aac0cb905ad0c442c0d8e1ecc0918",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1611": {
+      "graphic": 101925,
+      "physical_group": 1611,
+      "segment_sha256": "1eeb8b7380c6b7278ba01fe548a526805ca6f67a6c427a4032b6d2769584c093",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 53,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "832": {
+      "graphic": 101148,
+      "physical_group": 832,
+      "segment_sha256": "85973ec6f38a0836e186f25875f42b08f72240b00710b8d1b03a467711c0c128",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1498": {
+      "graphic": 101814,
+      "physical_group": 1498,
+      "segment_sha256": "5250a94da224f74f95566a9f7099a7e823d29b99948d75e022bc37af889ebb90",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1546": {
+      "graphic": 101862,
+      "physical_group": 1546,
+      "segment_sha256": "f8fbe35b1f167b8573c1a1b1bd9fc7151b7b70f525ab86dfc51c6744ec220496",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1612": {
+      "graphic": 101926,
+      "physical_group": 1612,
+      "segment_sha256": "ba288dd70e7f8579174c9df82f542dc17e753bf6376623f672c105f4e955a048",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 51,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1632": {
+      "graphic": 101946,
+      "physical_group": 1632,
+      "segment_sha256": "ea06e8c798591e8966ac16eb2a8e7647cddc2b4ea98875f96d8a13b949d0c8c5",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1657": {
+      "graphic": 101971,
+      "physical_group": 1657,
+      "segment_sha256": "77a66f0122e1b678095527d0f4111ce924ed7a80432b8660312cf13b0a8a05d4",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": false
+    },
+    "1653": {
+      "graphic": 101967,
+      "physical_group": 1653,
+      "segment_sha256": "b256ec68b4d92bf64463875a6e7bf5be3ab351245997e590166b9fc6db0d509d",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1680": {
+      "graphic": 101992,
+      "physical_group": 1680,
+      "segment_sha256": "e306f22336fd7d750bea1ad07f0c5fc8f6aa45271c24fe0b796fc0e1f8691159",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1649": {
+      "graphic": 101963,
+      "physical_group": 1649,
+      "segment_sha256": "c4769ac8f9fcf954406fa5bd411574a49c3e330cf6bd88a3580c0c59b9c751a2",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1674": {
+      "graphic": 101988,
+      "physical_group": 1674,
+      "segment_sha256": "18ceb28f5d9a12e1b7599ed2d41c2c0d984a62f826332ae48bc612ad753cf579",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1650": {
+      "graphic": 101964,
+      "physical_group": 1650,
+      "segment_sha256": "7277a7b647cee4b5210b0ecdbdbc713149998ec1cc76f63f3078f1ab39f4abf5",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1675": {
+      "graphic": 101989,
+      "physical_group": 1675,
+      "segment_sha256": "0217c3a57f5aa66b51a86e8ef40c0568503cbecbc66531b2193af8fb09a47ba5",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1647": {
+      "graphic": 101961,
+      "physical_group": 1647,
+      "segment_sha256": "03e62b217a58a65bac4d5e033a3b0b984703070713c85abb91116db659807f2a",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1672": {
+      "graphic": 101986,
+      "physical_group": 1672,
+      "segment_sha256": "6a05711c798df2d3829fb8277651dbc7c752aeaa6fd76b911b97a9dbe9f29d82",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": false
+    },
+    "830": {
+      "graphic": 101146,
+      "physical_group": 830,
+      "segment_sha256": "523529f88c3214119eedc91b7df24a62a26aad37b2aac2d527a90ca583be0279",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1496": {
+      "graphic": 101812,
+      "physical_group": 1496,
+      "segment_sha256": "77135f22f5aa2e3f362fd8b699c21740686030bb51104f7ba358802ba820836a",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1544": {
+      "graphic": 101860,
+      "physical_group": 1544,
+      "segment_sha256": "f8a6fe7ee3a0175d4321236a1b332169e7b25fb0f4e23147fb3744c13a9f4922",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1610": {
+      "graphic": 101924,
+      "physical_group": 1610,
+      "segment_sha256": "a81a4ffeb0430f0285e76856b2fa686b79a8da2e6f216e908c322fb9ba60fb25",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 54,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "816": {
+      "graphic": 101132,
+      "physical_group": 816,
+      "segment_sha256": "eef188557c8da2c02300f67b53be56b6ad32f60f35ec4dbe7d4c8f49affa9c37",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1379": {
+      "graphic": 101695,
+      "physical_group": 1379,
+      "segment_sha256": "6b1a3ad023f3e9aa193e841068f7ea1bf63837f3dd733b31c1046baa5f83eca7",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1482": {
+      "graphic": 101798,
+      "physical_group": 1482,
+      "segment_sha256": "afaeca76edc5db00f2c69f3ce67e1585495e8fb4b5dbf807639d12559b580d7a",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1530": {
+      "graphic": 101846,
+      "physical_group": 1530,
+      "segment_sha256": "9e1e8ad70e1b473ffd2779bb9c7baa3e831f75fc3bd375e59ad332b2166000e2",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1577": {
+      "graphic": 101891,
+      "physical_group": 1577,
+      "segment_sha256": "ae76cdca657b919fd00b8fbea1b64d9d66ee91c57f467b61bad7e0bd9cb548c3",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1596": {
+      "graphic": 101910,
+      "physical_group": 1596,
+      "segment_sha256": "32a922d47aac8ce20da582bde21dc0fad40d4b425483aa41687882409d594511",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "817": {
+      "graphic": 101133,
+      "physical_group": 817,
+      "segment_sha256": "00edbdb5c6437a1efae75b29d506a085d0e3f4669f20f3c524fccdf5ce0c711f",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1380": {
+      "graphic": 101696,
+      "physical_group": 1380,
+      "segment_sha256": "4be57cdaddf51f9ffc767ad8de4b3c4d8237281de30dee2afab3f14fce5250fe",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1483": {
+      "graphic": 101799,
+      "physical_group": 1483,
+      "segment_sha256": "a247c09ef33c1fe1b1d91c0c2159b2db8549c9097bf6aabc89d4fd134ff61877",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1531": {
+      "graphic": 101847,
+      "physical_group": 1531,
+      "segment_sha256": "63ca0b16904fc772bd42635b49b627f93bcc76e9add375f51fc5553d379977a6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1597": {
+      "graphic": 101911,
+      "physical_group": 1597,
+      "segment_sha256": "3febb442e6ea12a1d3aada3873276dc98fc5c19c97712fb127284e5305658505",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "771": {
+      "graphic": 101087,
+      "physical_group": 771,
+      "segment_sha256": "c7605d632b123e56818c7d9be926a2b1a189d2ff26281f67309f8def3a7dccb4",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1334": {
+      "graphic": 101650,
+      "physical_group": 1334,
+      "segment_sha256": "395b2e10a42419fa9849357b24e13429a99e6a915e9fa11c1e3c6c87487ead48",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1416": {
+      "graphic": 101732,
+      "physical_group": 1416,
+      "segment_sha256": "e1f98e4a38fd0b87947410e065162ddd0b663ed85dd231beb79714b0775c0a80",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1423": {
+      "graphic": 101738,
+      "physical_group": 1423,
+      "segment_sha256": "ed16d64a627589d935820b8886ec801dd5d88b030ed2469fbd447320f5e23ea9",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1425": {
+      "graphic": 101741,
+      "physical_group": 1425,
+      "segment_sha256": "5c21b7d5032c360fd0ae2912c8b21b0ec61538458fb1ef594a053589f52750b8",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 51,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "772": {
+      "graphic": 101088,
+      "physical_group": 772,
+      "segment_sha256": "d7f10bf989c92576def4a0f6d19960d87887ff451b9e0d8807199879e527419b",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1335": {
+      "graphic": 101651,
+      "physical_group": 1335,
+      "segment_sha256": "f1fe90b957ce6cbed74606c310665f870ed9b26b9dcf6147ea49a17b1a8ba8f2",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1417": {
+      "graphic": 101733,
+      "physical_group": 1417,
+      "segment_sha256": "b9554552d419d6450d0130f95f91e02fe09dc601d2f2538f8eac42046a9e061d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1422": {
+      "graphic": 101739,
+      "physical_group": 1422,
+      "segment_sha256": "6720ce98e3c2e6648f7f4cef9d9211ea47429f935449662a90fb0faffec3d14d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1426": {
+      "graphic": 101742,
+      "physical_group": 1426,
+      "segment_sha256": "a48ea4c37ecb8e4e42a3a30fad987be3734c364dda3f2e611676ff2e7c8ac328",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 53,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1665": {
+      "graphic": 101979,
+      "physical_group": 1665,
+      "segment_sha256": "5a41d47e58c0706f4ea6cf4d2b76a86eabf0ff17c9e405e7898f9d88ea51d2ee",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1692": {
+      "graphic": 102004,
+      "physical_group": 1692,
+      "segment_sha256": "d5e85d9496771b1466c06a540f690335d8969016ef918ea846e4a35700826f05",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1664": {
+      "graphic": 101978,
+      "physical_group": 1664,
+      "segment_sha256": "949cf5764bbd7420a48084f0618c2e4aaa8a5227c6e3d3c003fd3049add56dbc",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1691": {
+      "graphic": 102003,
+      "physical_group": 1691,
+      "segment_sha256": "496905d5fb6da1fe90bea65d94e425c80b6db5a5964d02e599154a859a05b014",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1549": {
+      "graphic": 101865,
+      "physical_group": 1549,
+      "segment_sha256": "eaf4ac44241e8f7bc0664a12aba45c7748ba3a2c69a0948e43a5e7d526eb29c7",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1615": {
+      "graphic": 101929,
+      "physical_group": 1615,
+      "segment_sha256": "7fc4f769e679c22a7e73149115cb8e895e33fdd3fa9a48b1eb8be8d071a82641",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 54,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1623": {
+      "graphic": 101937,
+      "physical_group": 1623,
+      "segment_sha256": "8c42b0ad9de83e5abe84632cfc8a269d8cbff38a05ca9de6406a012760ca2b82",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1648": {
+      "graphic": 101962,
+      "physical_group": 1648,
+      "segment_sha256": "d63fd25fbdfd521b493f99a6f819c1e716fc2cfc0fe56493f9a2c862937989f4",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1646": {
+      "graphic": 101960,
+      "physical_group": 1646,
+      "segment_sha256": "c2ba3875feea43e014add7df661df992ddeca16b1fe577a731fa34edbaee3a80",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1671": {
+      "graphic": 101985,
+      "physical_group": 1671,
+      "segment_sha256": "746e54f16090ee8ada58cd478b7be2bda0868f79e5ad14171bfa05211c3d1c94",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": false
+    },
+    "1643": {
+      "graphic": 101957,
+      "physical_group": 1643,
+      "segment_sha256": "72003ec061d2a6edb1227d296bc5407771c208f019226db712649c510f1409c4",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1668": {
+      "graphic": 101982,
+      "physical_group": 1668,
+      "segment_sha256": "d80bca5f491edc86c0c00db42738d06bf1fc8303962980b3aa0fc1b247ac1de8",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 103,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1645": {
+      "graphic": 101959,
+      "physical_group": 1645,
+      "segment_sha256": "d27db62535ba4efb857b0d99877891f56207231707babfb677248533572d2d93",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1670": {
+      "graphic": 101984,
+      "physical_group": 1670,
+      "segment_sha256": "2091e4a2546f70024264169034623d7be10d4e8306c7b7afbf47a9075ec309ce",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1644": {
+      "graphic": 101958,
+      "physical_group": 1644,
+      "segment_sha256": "c31e97ac14748c9154d35642c925f00a24df5594ca0d9b61c498acb3715f7b4f",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1669": {
+      "graphic": 101983,
+      "physical_group": 1669,
+      "segment_sha256": "6a2567f07d42d848a0ffcfe8b7d2b8c667818fc6e2fe28c3c3ca16ba9568dd2b",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "834": {
+      "graphic": 101150,
+      "physical_group": 834,
+      "segment_sha256": "cb53d3dc0444501b13874c899a6c85d49670e704b35c367ca06729f59029b826",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1548": {
+      "graphic": 101864,
+      "physical_group": 1548,
+      "segment_sha256": "df984309e153955a0a8a3bcd28574087a80ba0ccef749610eacd51102703636f",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1614": {
+      "graphic": 101928,
+      "physical_group": 1614,
+      "segment_sha256": "c8cff5ef90987d5e12e80d7f7f18b30136107feb1dc19e08c5ec1a4fdde6c8e3",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1641": {
+      "graphic": 101955,
+      "physical_group": 1641,
+      "segment_sha256": "f557d0ef6b31daaa5beb257003e12434a207e1c17d955efe4085d5fba67d7fe9",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 49,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1666": {
+      "graphic": 101980,
+      "physical_group": 1666,
+      "segment_sha256": "e7601fd40b495f1ca86bf3a6badab97d6190af0891bdebb4f6f60be0ec2f35a4",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": false
+    },
+    "1640": {
+      "graphic": 101954,
+      "physical_group": 1640,
+      "segment_sha256": "fbdb6908a6de8f122ae173283808e668f45b0a7e296d78d48f374d7c80eea655",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1550": {
+      "graphic": 101866,
+      "physical_group": 1550,
+      "segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1551": {
+      "graphic": 101866,
+      "physical_group": 1551,
+      "segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1552": {
+      "graphic": 101866,
+      "physical_group": 1552,
+      "segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1616": {
+      "graphic": 101930,
+      "physical_group": 1616,
+      "segment_sha256": "ef24ef7b9394fc5632d3211e34ae83db63391f491ab967c5b97ad73eaf5f12ed",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1624": {
+      "graphic": 101938,
+      "physical_group": 1624,
+      "segment_sha256": "13b8b26e8c34543d0321573b71538f178ee0fc6bd4807ac891865f7e461dfd17",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "823": {
+      "graphic": 101139,
+      "physical_group": 823,
+      "segment_sha256": "c25b75382b65532ba472236d05eb1557613a933f2aff97e97eae7ede5c48de43",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1386": {
+      "graphic": 101702,
+      "physical_group": 1386,
+      "segment_sha256": "0fbb2bae6f10a2e48b1c2aa7b7e09039722896bb50039b4d4fb4c265a3def3e3",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1489": {
+      "graphic": 101805,
+      "physical_group": 1489,
+      "segment_sha256": "ecf2339f3af11e0bac8c5579e65549234b42dd01b114c875d571f2477f12b32c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1537": {
+      "graphic": 101853,
+      "physical_group": 1537,
+      "segment_sha256": "0e6e82fbff432790e6fe68bb02bcac15cbbbb4818293dba8391329f59c5feced",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1603": {
+      "graphic": 101917,
+      "physical_group": 1603,
+      "segment_sha256": "7bf32e399f035c567ee7dd52b35edc1cf97d33bd34bcba55950d64d67f921cdc",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "828": {
+      "graphic": 101144,
+      "physical_group": 828,
+      "segment_sha256": "97f35b293105a8f6982e88d4a0789483c61a8596f0efd21112f02a166e2ae0c2",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1494": {
+      "graphic": 101810,
+      "physical_group": 1494,
+      "segment_sha256": "dae297ef846c0404ba166b2c4af1d354a273546ee6cf227a9e1f547d635fc462",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1542": {
+      "graphic": 101858,
+      "physical_group": 1542,
+      "segment_sha256": "4fc36c87e8c393cb6766f2949547bdc0c4ae3f607a10544a9b398527c3732344",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1608": {
+      "graphic": 101922,
+      "physical_group": 1608,
+      "segment_sha256": "1039b85401d89d2f8a2f16ac15acc72b069e3b50206f0dcf0c56637ac6a3b399",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 54,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1673": {
+      "graphic": 101987,
+      "physical_group": 1673,
+      "segment_sha256": "c7396d6189dc766bee53fbf39e97fd3ba8ca8cc83122c5cfbd3bc68e25df6e54",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "822": {
+      "graphic": 101138,
+      "physical_group": 822,
+      "segment_sha256": "c2207b7f288e2f4ba48a5d75d0e02c45c40b85ca13f06a2dece307c50d38731d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1385": {
+      "graphic": 101701,
+      "physical_group": 1385,
+      "segment_sha256": "dce9339231b6edb7068b7e373bc858fee479dac9965b74267d5761ce2f43b147",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1488": {
+      "graphic": 101804,
+      "physical_group": 1488,
+      "segment_sha256": "b83fc4d025f8a1d69a9e5b07c8fdaca0f05e76c4b5bbdd72cda10f68c5d6f319",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1536": {
+      "graphic": 101852,
+      "physical_group": 1536,
+      "segment_sha256": "c625c3b0aad683b1660ff7bbb90bdc5a6ad84efdf10a7f469321cea99ecf1123",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1602": {
+      "graphic": 101916,
+      "physical_group": 1602,
+      "segment_sha256": "d7bd174c013e4de44d63965e90ac3d98b941f6bd3e907f1d0e75cba6462e3065",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1618": {
+      "graphic": 101932,
+      "physical_group": 1618,
+      "segment_sha256": "8b32882ea90ad614eb1be645a7d0ecfdec665411bf0db3f7a2d79af63f76e44e",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1626": {
+      "graphic": 101940,
+      "physical_group": 1626,
+      "segment_sha256": "7908771a5f5f3234be48124fa89eb664fc741eecd79116ea265740e40cd43e8c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1651": {
+      "graphic": 101965,
+      "physical_group": 1651,
+      "segment_sha256": "d39e086139a82d6011910ea5d1bd0cc73104e464e60a24754c873dc1808fa4d0",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "821": {
+      "graphic": 101137,
+      "physical_group": 821,
+      "segment_sha256": "2ac15e64f89bd817197f8bb3977289a8ad5fc9496728ac1286cd41e2fdae650f",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1384": {
+      "graphic": 101700,
+      "physical_group": 1384,
+      "segment_sha256": "8bb4801b861e9d52125baf9f294da0e35519e64878c818c76ff0f1b5cca4bc4d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1487": {
+      "graphic": 101803,
+      "physical_group": 1487,
+      "segment_sha256": "25048d28659420c8349d1e811fb0d285bd32794e90065d9812921213cfe07d4c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1535": {
+      "graphic": 101851,
+      "physical_group": 1535,
+      "segment_sha256": "3d337899faba3fbb84b591fc449f826a12594e10ab6e84f39b2176611beb9942",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1601": {
+      "graphic": 101915,
+      "physical_group": 1601,
+      "segment_sha256": "fb294ea0beb73f31f4ff26878529352523d608eb663e7386118f4271e4606ea8",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "811": {
+      "graphic": 101127,
+      "physical_group": 811,
+      "segment_sha256": "8d5421d42a64323514f6fc593f699f8c7dcb9384b4fb4f7001798c3c6e6fb049",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1374": {
+      "graphic": 101690,
+      "physical_group": 1374,
+      "segment_sha256": "b707fbbaa12c8dce1eaf1d15e8876e5c6f692f272be69b7f3d83c4fa41d4ed1c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1477": {
+      "graphic": 101793,
+      "physical_group": 1477,
+      "segment_sha256": "f9c6def8411e453bf3d8d6ccd5ab75172a0219ce8246856221690e93a3d60b70",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1525": {
+      "graphic": 101841,
+      "physical_group": 1525,
+      "segment_sha256": "e93990bd6491c17a069042a6151a0a0e7423df91a9b5d38576156d673f6ae24d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1570": {
+      "graphic": 101884,
+      "physical_group": 1570,
+      "segment_sha256": "4e08f3b8979fa828c4ca68f5de4de9ec0f1619e58b299f6fca91dfc55267e0d9",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1572": {
+      "graphic": 101886,
+      "physical_group": 1572,
+      "segment_sha256": "81eab16eb1cb6adfacd08df23e35c3918b54a95775048c56fa5545d3797b06e8",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1591": {
+      "graphic": 101905,
+      "physical_group": 1591,
+      "segment_sha256": "e6ce4bf4cc1792f898a6f4d7c71532eaf16a404f0ba4ba7b4b307e732edbb705",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1617": {
+      "graphic": 101931,
+      "physical_group": 1617,
+      "segment_sha256": "5fe238a6d644156b2ad431c76752ac1cb4605931718955b1f61d7a18d52094e8",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1625": {
+      "graphic": 101939,
+      "physical_group": 1625,
+      "segment_sha256": "6dd9935992908dfc209c73e5f4c14017dc8593c79475849373381e985388deaf",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1633": {
+      "graphic": 101947,
+      "physical_group": 1633,
+      "segment_sha256": "aa653d1f3de3ab7f227275692eb62aaff6d4c98a6ee0598a09ea407c971d192c",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1658": {
+      "graphic": 101972,
+      "physical_group": 1658,
+      "segment_sha256": "1890a56499ef8bd53df1023f89b3f27367d09b217ec66fc6a71c18132b455a23",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1631": {
+      "graphic": 101945,
+      "physical_group": 1631,
+      "segment_sha256": "8d94365cc7b4eacb09211e1c0579d31cabc96ab2c355f4cbbdfa4c8fe792fa24",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1656": {
+      "graphic": 101970,
+      "physical_group": 1656,
+      "segment_sha256": "b744f38f3a8853755f9c79814eed7be36a65cbc1ecf3c7fd070942a965c8cfc6",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": false
+    },
+    "833": {
+      "graphic": 101149,
+      "physical_group": 833,
+      "segment_sha256": "8129b371b553c892ee1ff6784eabff7f5bfa4e8cc96ee11a0ac7439c13796dfc",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1547": {
+      "graphic": 101863,
+      "physical_group": 1547,
+      "segment_sha256": "c1a452582956cf8d7f252f3cc20d6972b9911472d12268feef4521c209a1029c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1613": {
+      "graphic": 101927,
+      "physical_group": 1613,
+      "segment_sha256": "a647c560c86f26f59e708a7c70ca2f6b158dfb3672e5a66b65e9b1b5b00e622d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 49,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "820": {
+      "graphic": 101136,
+      "physical_group": 820,
+      "segment_sha256": "a58accb818e99f14be0cf950d34a080ea9d3205093f617c9161424cb49e9b68e",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1383": {
+      "graphic": 101699,
+      "physical_group": 1383,
+      "segment_sha256": "baa23e4e4c456d78ea3920e340d2c91679864e6c03a9e5d47da81afa56c672e5",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1486": {
+      "graphic": 101802,
+      "physical_group": 1486,
+      "segment_sha256": "9dcd14b25f6af7d799c870faaf78abcdb5fd8f33c60381da3788841b85a6fd82",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1534": {
+      "graphic": 101850,
+      "physical_group": 1534,
+      "segment_sha256": "731fd2391f6a254aebe46588938b7dc320e4613069d6d08bec7faaa5be481ef6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1600": {
+      "graphic": 101914,
+      "physical_group": 1600,
+      "segment_sha256": "8b818f5d3b8a945305054659a37a5d1dd398da0b521cde8cb5b14c82b29c512e",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1635": {
+      "graphic": 101949,
+      "physical_group": 1635,
+      "segment_sha256": "dfa2bec1512380e3a2ad71ffbd04d52bfbfcb25df30a9555329b4283a91a051b",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1660": {
+      "graphic": 101974,
+      "physical_group": 1660,
+      "segment_sha256": "9e4fdfc7f5e83b97ee8253e1dad8f452b3ab70103501e5173d8e80480ead8b42",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1621": {
+      "graphic": 101935,
+      "physical_group": 1621,
+      "segment_sha256": "23b2bf1a681f4af64d357ca9b3e1f404221fb0b3b5b83bebe6179815657b56ec",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1629": {
+      "graphic": 101943,
+      "physical_group": 1629,
+      "segment_sha256": "93e674533c993c5448f408830f610ea20abb6cec5765f710e925c37260a9b5d6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1654": {
+      "graphic": 101968,
+      "physical_group": 1654,
+      "segment_sha256": "bc2427aa32543a2563db813543059eea67c7079421668cfec37d9c81517ae035",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1620": {
+      "graphic": 101934,
+      "physical_group": 1620,
+      "segment_sha256": "cd22539a29c7355cb28d0f62c5a9e0600550b0f3309a7194cf977fb36c66f989",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1628": {
+      "graphic": 101942,
+      "physical_group": 1628,
+      "segment_sha256": "dde78009fc9a8090235c6f78c5370e7d6aa39af89049acce3218872af71fa341",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1681": {
+      "graphic": 101993,
+      "physical_group": 1681,
+      "segment_sha256": "3f291efb75d21bbaa1bea041f2b45c8e91b1649a35923fa46b14c856e5c0210c",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "827": {
+      "graphic": 101143,
+      "physical_group": 827,
+      "segment_sha256": "145c25ca0cdb026445960814cc822f6fafda4c0fdd7d2de5565ab674dce21c5a",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1493": {
+      "graphic": 101809,
+      "physical_group": 1493,
+      "segment_sha256": "6885b5aa46f3a5d5060a4607749d02c0806997e53fd81093ce6e39f339289a7d",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1541": {
+      "graphic": 101857,
+      "physical_group": 1541,
+      "segment_sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1607": {
+      "graphic": 101921,
+      "physical_group": 1607,
+      "segment_sha256": "7d27510b177f9f48b11a856b57e71de12484b0a829defe4a8ce1c7356f8bf87d",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "824": {
+      "graphic": 101140,
+      "physical_group": 824,
+      "segment_sha256": "648fb50e28f689541af2d5c9f60da2a8e91c6916d64b3e5ca9aca5d6fe978bef",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1387": {
+      "graphic": 101703,
+      "physical_group": 1387,
+      "segment_sha256": "ffc4113323201f3e1acce60668f1703d2629dc81d8ef6cea1d0bd970bf999a70",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1490": {
+      "graphic": 101806,
+      "physical_group": 1490,
+      "segment_sha256": "aef6b9cc9c1a0d5ce25ab604931d44cc8a8a514d0188cc83c9a901b23aa8432f",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1538": {
+      "graphic": 101854,
+      "physical_group": 1538,
+      "segment_sha256": "44a342c2ee9026ec161b322131d3522fbdfd8cf78e15e84c184902ebdefbc89c",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1604": {
+      "graphic": 101918,
+      "physical_group": 1604,
+      "segment_sha256": "2a31e458ce08ef94bdbc27a97da17bb458aa4d3143638534c966460888394473",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "993": {
+      "graphic": 101309,
+      "physical_group": 993,
+      "segment_sha256": "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1134": {
+      "graphic": 101450,
+      "physical_group": 1134,
+      "segment_sha256": "9c18739de80b0274910d186dc0c8afa0df801810fb3de6c35423cd9e99fe4fd1",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "825": {
+      "graphic": 101141,
+      "physical_group": 825,
+      "segment_sha256": "11cfa8407426476139ebaaf601e4eb41f29e7457c44a5d862bffa9d7aec0bcd4",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1388": {
+      "graphic": 101704,
+      "physical_group": 1388,
+      "segment_sha256": "ea5b693e3f4f3b6f7b1af3d478d81608bb7439bab0908bbf5439825ada02df34",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1491": {
+      "graphic": 101807,
+      "physical_group": 1491,
+      "segment_sha256": "2558bdd8f2ad082555e68cae3f40ae5b09a6e97fdd173cb5b7a8baa50bffc61f",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1539": {
+      "graphic": 101855,
+      "physical_group": 1539,
+      "segment_sha256": "7a6ad10cfab1188c9d453e4b941402dc9e7845c5f62616d417c2b6805dd7f625",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1605": {
+      "graphic": 101919,
+      "physical_group": 1605,
+      "segment_sha256": "87a99ba1d6d3f2bf0709b7b2c2a61d69ba5f4fa3fe1c0684dc748d7b77090535",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "818": {
+      "graphic": 101134,
+      "physical_group": 818,
+      "segment_sha256": "a37f854c6d74f85f3a24758e85ec87e0107408c020755ed183502a9272d0b919",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1381": {
+      "graphic": 101697,
+      "physical_group": 1381,
+      "segment_sha256": "2941cab14dd9e70b1abbdd0d97c13757cb9fd4e69470f31bab204fb26baba8d6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1484": {
+      "graphic": 101800,
+      "physical_group": 1484,
+      "segment_sha256": "3cf51ea8e815d59d0dbea1b0b6f843f354f0a1365f6d4d18cd6eacfbc1ee34fa",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1532": {
+      "graphic": 101848,
+      "physical_group": 1532,
+      "segment_sha256": "0674c582af2e8d11d9291cf06da9c132d68f885d5544085c92e97fc47b9e76b2",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1598": {
+      "graphic": 101912,
+      "physical_group": 1598,
+      "segment_sha256": "f1e91e833ce8d4c2b943b104b7284a1cd0206e395fc78cb5c3363d249ad04bbb",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1637": {
+      "graphic": 101951,
+      "physical_group": 1637,
+      "segment_sha256": "9dfc19b218e52471ad2664540cd1d6df5858e7ce0ce9b339ea60ae8957db529c",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1662": {
+      "graphic": 101976,
+      "physical_group": 1662,
+      "segment_sha256": "bef74f65a29eeba3f89ee8cf4022c6c9f596fd4c32249f8fd345d971da0df662",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "829": {
+      "graphic": 101145,
+      "physical_group": 829,
+      "segment_sha256": "ef387a217b71ac36da41dcb0fd21b7f7fad87645fbab0f57ec29d1bd9b13b5c7",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1495": {
+      "graphic": 101811,
+      "physical_group": 1495,
+      "segment_sha256": "7335cfd5f8992e5c70867ebef2682ec330f7d4258d3d527e02ee4fbc67340269",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 0,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1543": {
+      "graphic": 101859,
+      "physical_group": 1543,
+      "segment_sha256": "4702c8488df45d5dd8c9a5b414704eff6471a8528e20e5418f9d7e0f475da4f6",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1609": {
+      "graphic": 101923,
+      "physical_group": 1609,
+      "segment_sha256": "97e2783cbb5eda86ebabf2b626bf2c4f05a53dd7ba3c14162d4e5fe0ab88e20f",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 55,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1619": {
+      "graphic": 101933,
+      "physical_group": 1619,
+      "segment_sha256": "56996c03066db301f1937358bba6c2c2514c31b77f490852b9a5768f54600492",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1627": {
+      "graphic": 101941,
+      "physical_group": 1627,
+      "segment_sha256": "3f3daa37c892181559b239d2fbed6cbac64fa6e95cf942f351885ef0ea8af016",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1652": {
+      "graphic": 101966,
+      "physical_group": 1652,
+      "segment_sha256": "aead1ae467fd606778d80cd23aaa46d83e8b1aeabeebb162dc67408b7a621591",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "787": {
+      "graphic": 101103,
+      "physical_group": 787,
+      "segment_sha256": "ec7dd2c00e0e38dc41a35d0466595ad570413a03e0a90c5c43ef711f3350de8a",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1350": {
+      "graphic": 101666,
+      "physical_group": 1350,
+      "segment_sha256": "666a3092867cd73c2fb6a57dc4b5b9a5b7a0b95d3eb05f00acf08adf2be166f2",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1442": {
+      "graphic": 101758,
+      "physical_group": 1442,
+      "segment_sha256": "d6fcd17781ece2b70e3bc8c8731dbe0581a7ad97c6e0934ca6b922fff672d55a",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1453": {
+      "graphic": 101769,
+      "physical_group": 1453,
+      "segment_sha256": "4cfef1767d5835c2017e66c100c6f7a0a422c1835514f9f569c74c625d6486fb",
+      "source_action_direction_headers": 1,
+      "tw_sequences_with_local_paths_in_archive_index": 1,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1499": {
+      "graphic": 101815,
+      "physical_group": 1499,
+      "segment_sha256": "f1b24e5bed77563f3e9be0abe24359576df810f361349fb84b05bd10cfdc4210",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1636": {
+      "graphic": 101950,
+      "physical_group": 1636,
+      "segment_sha256": "beafc0c14840f8afe80717becfd02e1f56ee77880333eb72290e31dbb54789a0",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1661": {
+      "graphic": 101975,
+      "physical_group": 1661,
+      "segment_sha256": "224c23b4f8aa25012adb9230b6a07492a388926785d7c74ca6cb0eb73ebf1a1c",
+      "source_action_direction_headers": 104,
+      "tw_sequences_with_local_paths_in_archive_index": 104,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    },
+    "1709": {
+      "graphic": 102021,
+      "physical_group": 1709,
+      "segment_sha256": "21fb5b0f42bc4c1f577874b0107bf6e74e502d8ad4a9782245f8421bdd482bcc",
+      "source_action_direction_headers": 56,
+      "tw_sequences_with_local_paths_in_archive_index": 56,
+      "exact_cn_original_spr_inventory_match": true,
+      "in_cn1504_compatible_extraction": true
+    }
+  },
+  "tw_routes_outside_prior_cn_compatible_subset": [
+    {
+      "group": "g10",
+      "key": "TW85:sb.exe:521",
+      "graphic": 101971
+    },
+    {
+      "group": "g14",
+      "key": "TW85:sb.exe:536",
+      "graphic": 101986
+    },
+    {
+      "group": "g23",
+      "key": "TW85:sb.exe:535",
+      "graphic": 101985
+    },
+    {
+      "group": "g28",
+      "key": "TW85:sb.exe:530",
+      "graphic": 101980
+    },
+    {
+      "group": "g41",
+      "key": "TW85:sb.exe:520",
+      "graphic": 101970
+    }
+  ],
+  "eight_paired_visual_cases": [
+    {
+      "r124_group": "g23",
+      "name": "坎奥尼亚",
+      "grouping": "TAPIR_LABEL_FAMILY",
+      "graphic_56": 101960,
+      "graphic_104": 101985,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g24",
+      "name": "坎普洛司",
+      "grouping": "TAPIR_LABEL_FAMILY",
+      "graphic_56": 101957,
+      "graphic_104": 101982,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g25",
+      "name": "坎普贝尔",
+      "grouping": "TAPIR_LABEL_FAMILY",
+      "graphic_56": 101959,
+      "graphic_104": 101984,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g26",
+      "name": "坎普顿",
+      "grouping": "TAPIR_LABEL_FAMILY",
+      "graphic_56": 101958,
+      "graphic_104": 101983,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g12",
+      "name": "修坦",
+      "grouping": "R124_GROUP_536_TO_539",
+      "graphic_56": 101963,
+      "graphic_104": 101988,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g13",
+      "name": "修尼修尼",
+      "grouping": "R124_GROUP_536_TO_539",
+      "graphic_56": 101964,
+      "graphic_104": 101989,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g14",
+      "name": "修格尔",
+      "grouping": "R124_GROUP_536_TO_539",
+      "graphic_56": 101961,
+      "graphic_104": 101986,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    },
+    {
+      "r124_group": "g33",
+      "name": "尼修喀",
+      "grouping": "R124_GROUP_536_TO_539",
+      "graphic_56": 101962,
+      "graphic_104": 101987,
+      "visual_comparison": "DISTINCT_SILHOUETTES_IN_MATCHED_ACTION_0_DIRECTIONS",
+      "precedence_or_rider_semantics_verified": false
+    }
+  ],
+  "private_image_sample_receipts": [
+    {
+      "group": "g24",
+      "graphic": 101957,
+      "physical_group": 1643,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376433.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "e6924d4f12193c1472967b599d20b3552bfd602c42440bb1959dd6940ad0a313",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376527.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "3fc6a18b2b9682a2fcf10b1bbb917e4595a4bd209d41e143c58adbfd75914ae5",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376621.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "0d50c9e22b4833e791603bc9f0dfe2a22afa61e853436b0cb02b020cbd5da904",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376715.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "07405c9f691516bc34a1ec011f3c756124962495c80b36cce54913e35b557c15",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g24",
+      "graphic": 101982,
+      "physical_group": 1668,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r10/motion-386371.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "277ad393b8474e03024fb57cf42ac84040b249e055353fd5b80aee5766d38434",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r10/motion-386471.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "0a251c5999c096494c4752ec1f7e3a7c64f3d1e51d45da34713a85ff233c8de4",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r10/motion-386571.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "c6604dec5f4022eb4ffbbbaf29e0706999d31886965e94c326501b22a2d9f2e3",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r10/motion-386671.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "17a11bead6a3fc6ea8a3175e67df8c71334b90663b06d85bf8f664d68418e922",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r10/motion-386490.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "d3f5118aeb526d0d161c4f51d6e108f56977ac1b3317b58f7b65fa392862c26d",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r10/motion-386501.png",
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "sha256": "c75bba0285041b488cde712420df2851adb60c97870de58b0e43084c075b37a3",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g26",
+      "graphic": 101958,
+      "physical_group": 1644,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376809.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "c3e61a2886685bed81f457314b12399169a30f454ac26f235c87ef74172f8ecc",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376903.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "26630431ac2aaf23a4ac35940ca005dcb41f21ae08d90ac07b16ce0b4f6ce3ff",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-376997.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "16e147f207f969c6600074dc86e3cb48c033e74565952301c4fcc42f9922cb5e",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377091.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "19168e81951e31a3748d885e0c701947e2a17f1c8cb48d50a761aad4a80585d3",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g26",
+      "graphic": 101983,
+      "physical_group": 1669,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-386778.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "7e4aa6f4b3b296bb25ad7ee7f1c4dfba9854e2f6f1cc27861b39c367e72bde0f",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-386878.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "285490b2a3cabddd67e5a4f1ad580ce9136ae53fa93115271de7b055adc55409",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-386978.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "bdd8e8a9db6ee73237bcfa566d2ed46bcea986dc553c708aa89c5b703c339547",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387078.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "890d201be95550876834e6f3ad99e570b02f74a4e96789b4f3acc6df2f8195ed",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-386897.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "e00dd435535f88ebb058892270beb56b9814b8f034205929a9bc12a5c1fbafe3",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-386908.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "a55fc6ad8e601f957d46c5adda3db2089cff8d8e760cedeb3997497e81315463",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g25",
+      "graphic": 101959,
+      "physical_group": 1645,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377185.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "269c739c24513ef0fd92e38f13157f7b7433c57d45afc223eb0e188f35db1cb1",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377279.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "dcb153ea7d89496ea6d75b2c033411b126e17f677f208da98a7c47b2339a44e7",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377373.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "1f7f0d05a6dbd348b7a4771605b83df11087d2f938be8b358bf3b5a73a395a1c",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377467.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "948bc7f23f603f88297fe53aace4fd34a9e878832cebc3406d5db4f2b44b7eca",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g25",
+      "graphic": 101984,
+      "physical_group": 1670,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387178.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "6ea21110256f5b8839f1db8c030281163f976316a0e314b8c31bafc3120ea17b",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387278.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "a7f68d7d80781f30072ab0f972bfaa8dc63166102aecb4bba24d96b89f7f9d3d",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387378.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "f633c5229e036a1149fa7c6616541344c56e91a169191dc54e3481ff0fa2307c",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387478.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "dc8de4fc615fe9e3476d6a200dea53173e1fe03041e72512fab5ea9289434849",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-387297.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "91ba078da1538d65dc1ad4729eb9a3c23c222022521e550422d954ad5e8fa3f0",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-387308.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "41b9b9dd16a462185f6db005303f7e14a62b1f3c659cda44c08e909c843ed257",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g23",
+      "graphic": 101960,
+      "physical_group": 1646,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377561.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "1cc0f83c7560193b2aa50fae2e78fdefb5a9dc1db1f0d7c025c2ace88af9b569",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377655.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "8a0a35840a45825214d2f794c5dcd63e0dcbc175b890d5d14ece84b6ac75e9df",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377749.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "cde29e10ff63d8146f653706cd6ef136c26a7261ff586b99e20fd043cd190f85",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 7,
+          "source_png": "tw85-r9/motion-377843.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "b5a825c4ac45fd55ca42b69bcfe99f2279d9dfc0180aa28364fdadeb6f4fc981",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g23",
+      "graphic": 101985,
+      "physical_group": 1671,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388499.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "515d2f7852db09c6dcbf5487f7e900fa46b3ab6e25f9e77f8291899cd74a1486",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388599.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "ac43d44f94f6e5b2f7cdfae839882504e6abf58cf8d666d93200ee0ecd0afef8",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388699.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "2f74b27a62fcd9efa3d41dea8d606ff1b1719553163af2c0f537ef3a42fa9731",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388799.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "beaa6868e78b2f3bfe357201d2d3b81c40b9d919042c42c7baf6881479f1714e",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-388618.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "58509849306b8028be6e3d7b7ddec0ad6084580978ee60fae3e4d2d0aae90d3d",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-388629.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "5959a856c70cf5011aa9eba2855c842d4231cf1369fa4e419ec51857186cd3ab",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g12",
+      "graphic": 101963,
+      "physical_group": 1649,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378753.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "45b44ea1ee521ef9bd3d0d474e6fd0436309a7eecb2a563f4d6a8bbed81bfa7b",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378855.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "f3950ee02797c04e9ec45fdde7a8f95f3fdc3c1388387043e58fb04d40c03beb",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378957.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "5007962423851ae6fc07e2026c6b252ccb7f71e8426404d8aa661745809becd4",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-379059.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "c0115ef85c19c81c3ff73af53e95a16242bbdf808f4a4bb1c9bf20e4b6d9cb86",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g12",
+      "graphic": 101988,
+      "physical_group": 1674,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388905.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "9ed5f741440f3beb8387db9f01256397b0807b13426ca94d89444ff0929f489e",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389005.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "9c3a6d249ea4355b885e905559defe142ece35b8db0e76c1c21eee7ec1c4b017",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389105.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "2bba3a564def3d2acb71672d041cf7c1a28cf7f591c15003f20e54967b1cd078",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389205.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "d6383e40b08858562f927c2c84324553aa7729513e21df80c7a3a132d251b491",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-389024.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "6bf6f3feeb0ba89bdd69963386ed5438da51df64b2d54fd18453e1b360df1fcb",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-389035.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "dace501b524a8b9d55f536e5304b438cf1fc1ae1e5705a9481ac842494f2d368",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g13",
+      "graphic": 101964,
+      "physical_group": 1650,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-379161.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "5f33e46309940205d6bfb832127053eec61da486390b48c25dd9fd7af4494928",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-379263.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "3f5d673dbec169ee8e6d8c1b6fcfd332583344f735facc14100322f3c0f1e274",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-379365.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "c470c89542a8957dcde4f145a1cfb09b3b7d7b8911217e17139ab294e8ef2bb1",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-379467.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "131069127d92b66e713d60b65f95f9f1545f5de94b5457511473ff02eee13363",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g13",
+      "graphic": 101989,
+      "physical_group": 1675,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389305.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "c8f121e878f4a1a003f6d151512c29b9ec3da77c2151aaf06c2a8461c45ad17e",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389405.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "3bca07c7aea6e8b89805123f77250af69dc1fb371df0f0f97173a41acdc6da09",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389505.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "7cca316d23bc1d939c1b2880f4a31cc2922f74f8a30c21d18627ef0b035d2599",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-389605.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "24a993c475b03dab94b0403c8c4045a17f47f4dbe9a80a61804ffd2417d96696",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-389424.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "8bb09dfd56006d70d9fedc0f50c5a49b5d41b27cb0ac7959f753d12e7e73c4c6",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-389435.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "794a013200e20488c13ddc5e82cb11ab8af198a8e7c2148267c439c093cdb27f",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g14",
+      "graphic": 101961,
+      "physical_group": 1647,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-377935.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "4973db5825bb91c2c76589aaceff23921d2a6f33c48f45c32d7ed3a2596345fb",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378037.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "ce8817d7f6ec71cb5d3a93d0fcbb166ec12fbd8dab954473203e8cd1ab612ddc",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378139.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "0a5122d56dc33d5fa5568ca6f5ce5b3fd55afcea299acf514864de07a87c23d7",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378241.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "7ac3a716c41bc7b33023fde9ed36fd7a9659a062d09cc5b57de4fd6804801ffc",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g14",
+      "graphic": 101986,
+      "physical_group": 1672,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388099.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "7c08fda7c464fc8ba73427bd9581710614cd9fa41db4fd6c05640bc13401ef31",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388199.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "e25d370c3eca3120cdc263d8511a7cbfd0a429f05af18acfd69039e12a2f8b71",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388299.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "a6209f1767c1221f474e56f1494c149a2e8230a663b9379f432253718ed8b854",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-388399.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "6175bf4ab5ab48652cff3ff491b63a4c3bca270f55c79e9e7a6bf601c0d0ada2",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 1,
+          "source_png": "tw85-r9/motion-388218.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "5d05fe77bb187ed044a7ba82701fb94f9adc9640715c2bf063e71fe09f73e138",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-388229.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "14be08133aae1a1879b203ecf1134c00d6e4078f2e2ee60b26b2a673b7586507",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g33",
+      "graphic": 101962,
+      "physical_group": 1648,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378343.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "36cc6bb4bbfd6cb09223a86f61baed0ab68c1535aefa12dcb7275631fd6ee157",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378445.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "30c57d506f901a0d56e3adfa863f337e32bec2e6595ad06b0072a355732a1cf5",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378547.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "6d12b6f5f6d3a3915fdb40731e6d422fa47aa639b57da224cccc519332f59a62",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-378649.png",
+          "archive": "StoneAge-PET-R9-Assets-2.zip",
+          "sha256": "11d58719ac6ae3283556d9a387fa5329c759f52dcd30e41ac0a1820b6673c98d",
+          "mode": "L"
+        }
+      ]
+    },
+    {
+      "group": "g33",
+      "graphic": 101987,
+      "physical_group": 1673,
+      "samples": [
+        {
+          "action": 0,
+          "direction": 0,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387577.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "d0b8e0dc6703ac4629d982434a7238af6f1d595e1d8afbd5634e34f9b1f042c4",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 2,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387707.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "0cd8d187b4d86e72af24b03a1ec137bd7430eb45ea186409a748cd791cd0c602",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 4,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387837.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "8c1251fdc7140c95c98630504587e0119000fa47b90e157d7669c2d89a915819",
+          "mode": "L"
+        },
+        {
+          "action": 0,
+          "direction": 6,
+          "frame_offset": 5,
+          "source_png": "tw85-r9/motion-387967.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "6d19727e7324282a82b5f97f44c65cdd1157308d8668ce9eb53ebf8b86a53510",
+          "mode": "L"
+        },
+        {
+          "action": 8,
+          "direction": 2,
+          "frame_offset": 4,
+          "source_png": "tw85-r9/motion-387731.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "a2f3a6be7f773914f8f8ad8df8aab19ddfb5ec7383f754c33a0b008caefd6b3a",
+          "mode": "L"
+        },
+        {
+          "action": 12,
+          "direction": 2,
+          "frame_offset": 3,
+          "source_png": "tw85-r9/motion-387747.png",
+          "archive": "StoneAge-PET-R9-Assets-3.zip",
+          "sha256": "9fbc0569583fb64e67b9010c46f0fdcffca6358025e53742eec23116f95142b9",
+          "mode": "L"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The Taiwan selector proof is the static action-graphic-to-local-album path within the saved program. Startup choice, server-issued actors and actual object graphic selection remain unobserved.",
+    "The mainland ordinal arithmetic probe and the older crosswalk are separate candidate mechanisms. Neither is a verified mainland runtime selector.",
+    "A shared SPR segment establishes equal indexed motion data. Rendering palettes, raw RD bytes and official pet identity require separate evidence.",
+    "Header counts describe structures. Egg graphics and other non-pet placements can also use multiple action and direction headers. Distinct sampled shapes do not establish rider semantics.",
+    "Original stats, growth, skills and acquisition remain open. Prior 2016 indexed skills and 2005–2007 roles are reused as contextual leads without promotion."
+  ],
+  "original_program_executed": false,
+  "original_assets_published": false,
+  "next": "Prioritize authentic actor/encounter records for the eight visual-conflict groups and the named R124 gaps. Keep per-program route alternatives separate in offline presentation. Recover official field data only from qualified PC originals or appropriately scoped historical evidence."
+}
