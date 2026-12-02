@@ -1,0 +1,1063 @@
+{
+  "schema": "stoneage.pet.duanwu_red_reward_generation.r1",
+  "date": "2026-12-02",
+  "pet_base": "147fed29137728e22e3db633cb7608c96311b79c",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Saved mixed25 historical carrier and later community comparison code/data, not authenticated original official deployment",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "147fed29137728e22e3db633cb7608c96311b79c",
+      "path": "evidence/source-screen/TW-CN-duanwu-red-dinosaur-skill-role-boundary.json",
+      "git_blob": "4cbed2e5561e093f1d0fc66b25e89b87035742b6"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-42-REWARD-INSTANCE-INDEX-R1.json",
+      "git_blob": "449eaf2d74fda469a05a46781da1824096c2926c"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-42-EXACT-TEMPLATE-CROSSWALK-R1.json",
+      "git_blob": "c6667a6190283f4ec3ad3813c570357b18906ccc"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-42-ORIGINAL-MEMBER-REPLAY-R1.json",
+      "git_blob": "779077c98b745f6045733d4ba1410768e989f73e"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemybase1.txt",
+      "git_blob": "a19a508975e3a982fada323861b35b2edab79349"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemy1.txt",
+      "git_blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/group1.txt",
+      "git_blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/encount.txt",
+      "git_blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/npc/poru/boy04",
+      "git_blob": "3c02107c621cac475357b48bc2231ab60710cb1a"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/npc/npc_exchangeman.c",
+      "git_blob": "5d74290ed6f27163e0698b4375d5dc5e187c77c4"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/enemy.c",
+      "git_blob": "65e5a2e352253a214407f07425427f539db5e863"
+    }
+  ],
+  "rows": [
+    {
+      "label": "卡恩格登",
+      "template_id": 957,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        323
+      ],
+      "row_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+      "parent_pointer": [
+        "rows",
+        0
+      ],
+      "comparison_base_line": 741,
+      "configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          323
+        ],
+        "positive_routes": 1,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          323
+        ],
+        "instances": [
+          {
+            "line": 1452,
+            "id": 1900,
+            "level": [
+              1,
+              1
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1734,
+            "id": 2202,
+            "level": [
+              50,
+              50
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1889,
+            "id": 2363,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1893,
+            "id": 2367,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          }
+        ],
+        "positive_routes": 2,
+        "lv1_routes": [
+          {
+            "floor": 7025,
+            "rect": [
+              125,
+              37,
+              131,
+              44
+            ],
+            "encounter_line": 1041,
+            "encounter_id": 1122,
+            "group_line": 1197,
+            "group_id": 1413,
+            "instance_id": 1900,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              43
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/7025",
+                "blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+                "width": 150,
+                "height": 150,
+                "name": "饲养丛林",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          },
+          {
+            "floor": 147,
+            "rect": [
+              125,
+              37,
+              131,
+              44
+            ],
+            "encounter_line": 1110,
+            "encounter_id": 1192,
+            "group_line": 1197,
+            "group_id": 1413,
+            "instance_id": 1900,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              7
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/147",
+                "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+                "width": 30,
+                "height": 30,
+                "name": "魔王竞技场|0",
+                "rectangle_inside": false
+              },
+              {
+                "path": "gmsv/data/map/family/147",
+                "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+                "width": 180,
+                "height": 180,
+                "name": "瑞尔亚斯大陆",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          }
+        ]
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "卡恩米茲",
+      "template_id": 958,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        324
+      ],
+      "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "comparison_base_line": 742,
+      "configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          324
+        ],
+        "positive_routes": 1,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          324
+        ],
+        "instances": [
+          {
+            "line": 1453,
+            "id": 1901,
+            "level": [
+              1,
+              1
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1735,
+            "id": 2203,
+            "level": [
+              50,
+              50
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1890,
+            "id": 2364,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1894,
+            "id": 2368,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          }
+        ],
+        "positive_routes": 2,
+        "lv1_routes": [
+          {
+            "floor": 7025,
+            "rect": [
+              91,
+              70,
+              96,
+              75
+            ],
+            "encounter_line": 1042,
+            "encounter_id": 1123,
+            "group_line": 1198,
+            "group_id": 1414,
+            "instance_id": 1901,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              43
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/7025",
+                "blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+                "width": 150,
+                "height": 150,
+                "name": "饲养丛林",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          },
+          {
+            "floor": 147,
+            "rect": [
+              91,
+              70,
+              96,
+              75
+            ],
+            "encounter_line": 1111,
+            "encounter_id": 1193,
+            "group_line": 1198,
+            "group_id": 1414,
+            "instance_id": 1901,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              7
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/147",
+                "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+                "width": 30,
+                "height": 30,
+                "name": "魔王竞技场|0",
+                "rectangle_inside": false
+              },
+              {
+                "path": "gmsv/data/map/family/147",
+                "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+                "width": 180,
+                "height": 180,
+                "name": "瑞尔亚斯大陆",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          }
+        ]
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "卡恩法爾",
+      "template_id": 959,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        325
+      ],
+      "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "comparison_base_line": 743,
+      "configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          325
+        ],
+        "positive_routes": 1,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          325
+        ],
+        "instances": [
+          {
+            "line": 1454,
+            "id": 1902,
+            "level": [
+              1,
+              1
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1736,
+            "id": 2204,
+            "level": [
+              50,
+              50
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1891,
+            "id": 2365,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1895,
+            "id": 2369,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1897,
+            "id": 2371,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          }
+        ],
+        "positive_routes": 2,
+        "lv1_routes": [
+          {
+            "floor": 7025,
+            "rect": [
+              115,
+              17,
+              120,
+              22
+            ],
+            "encounter_line": 1043,
+            "encounter_id": 1124,
+            "group_line": 1199,
+            "group_id": 1415,
+            "instance_id": 1902,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              43
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/7025",
+                "blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+                "width": 150,
+                "height": 150,
+                "name": "饲养丛林",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          },
+          {
+            "floor": 147,
+            "rect": [
+              115,
+              17,
+              120,
+              22
+            ],
+            "encounter_line": 1112,
+            "encounter_id": 1194,
+            "group_line": 1199,
+            "group_id": 1415,
+            "instance_id": 1902,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              7
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/147",
+                "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+                "width": 30,
+                "height": 30,
+                "name": "魔王竞技场|0",
+                "rectangle_inside": false
+              },
+              {
+                "path": "gmsv/data/map/family/147",
+                "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+                "width": 180,
+                "height": 180,
+                "name": "瑞尔亚斯大陆",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          }
+        ]
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "卡恩修比",
+      "template_id": 960,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        326
+      ],
+      "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "comparison_base_line": 744,
+      "configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          326
+        ],
+        "positive_routes": 1,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          326
+        ],
+        "instances": [
+          {
+            "line": 1455,
+            "id": 1903,
+            "level": [
+              1,
+              1
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1737,
+            "id": 2205,
+            "level": [
+              50,
+              50
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1892,
+            "id": 2366,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1896,
+            "id": 2370,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          }
+        ],
+        "positive_routes": 2,
+        "lv1_routes": [
+          {
+            "floor": 7025,
+            "rect": [
+              9,
+              103,
+              14,
+              107
+            ],
+            "encounter_line": 1044,
+            "encounter_id": 1125,
+            "group_line": 1200,
+            "group_id": 1416,
+            "instance_id": 1903,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              43
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/7025",
+                "blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+                "width": 150,
+                "height": 150,
+                "name": "饲养丛林",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          },
+          {
+            "floor": 147,
+            "rect": [
+              9,
+              103,
+              14,
+              107
+            ],
+            "encounter_line": 1113,
+            "encounter_id": 1195,
+            "group_line": 1200,
+            "group_id": 1416,
+            "instance_id": 1903,
+            "weights": [
+              1,
+              1
+            ],
+            "item_gates": [
+              -1,
+              -1
+            ],
+            "map_pointer": [
+              "rows",
+              7
+            ],
+            "map_candidates": [
+              {
+                "path": "gmsv/data/map/extra/147",
+                "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+                "width": 30,
+                "height": 30,
+                "name": "魔王竞技场|0",
+                "rectangle_inside": false
+              },
+              {
+                "path": "gmsv/data/map/family/147",
+                "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+                "width": 180,
+                "height": 180,
+                "name": "瑞尔亚斯大陆",
+                "rectangle_inside": true
+              }
+            ],
+            "official_capture_verified": false
+          }
+        ]
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 106,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        67
+      ],
+      "row_sha256": "dd9fea1fe302f2c197ce01ae5d4d3a4fc12f28ffe4057c0077c5f9b42cdcef9f",
+      "parent_pointer": [
+        "rows",
+        4
+      ],
+      "comparison_base_line": 102,
+      "configured_slots": [
+        1,
+        2,
+        110,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          67
+        ],
+        "positive_routes": 0,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          67
+        ],
+        "instances": [
+          {
+            "line": 1907,
+            "id": 2383,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          },
+          {
+            "line": 1908,
+            "id": 2384,
+            "level": [
+              80,
+              80
+            ],
+            "pet_flag": 0
+          }
+        ],
+        "positive_routes": 0,
+        "lv1_routes": []
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 303,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        171
+      ],
+      "row_sha256": "4b8a7573a855330f7dcb50556f74e28c1a836da9b822b694f26b4210352e2b97",
+      "parent_pointer": [
+        "rows",
+        5
+      ],
+      "comparison_base_line": 225,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          171
+        ],
+        "positive_routes": 9,
+        "double_flag_routes": 9,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          171
+        ],
+        "instances": [
+          {
+            "line": 199,
+            "id": 352,
+            "level": [
+              1,
+              1
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1082,
+            "id": 1457,
+            "level": [
+              95,
+              105
+            ],
+            "pet_flag": 1
+          },
+          {
+            "line": 1098,
+            "id": 1473,
+            "level": [
+              90,
+              95
+            ],
+            "pet_flag": 1
+          }
+        ],
+        "positive_routes": 9,
+        "lv1_routes": []
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 724,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        208
+      ],
+      "row_sha256": "f5239f237c9cf3429f9cca9d2e25b8473306028ed8bd95ab49f841426c08040d",
+      "parent_pointer": [
+        "rows",
+        6
+      ],
+      "comparison_base_line": 513,
+      "configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "mixed25": {
+        "pointer": [
+          "projection",
+          "claimed_tw75_rows",
+          208
+        ],
+        "positive_routes": 0,
+        "double_flag_routes": 0,
+        "lv1_double_flag_routes": 0
+      },
+      "later_comparison": {
+        "pointer": [
+          "rows",
+          208
+        ],
+        "instances": [],
+        "positive_routes": 0,
+        "lv1_routes": []
+      },
+      "official_birth_skills_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "red_reward": {
+    "template_id": 303,
+    "award_instance_id": 352,
+    "source_reward_pointer": [
+      "rows",
+      22
+    ],
+    "crosswalk_pointer": [
+      "rows",
+      22
+    ],
+    "original_member_replay_pointer": [
+      "rows",
+      22
+    ],
+    "original_script_pointer": [
+      "scripts",
+      11
+    ],
+    "later_script": {
+      "pin": 11,
+      "accept_block_lines": [
+        13,
+        24
+      ],
+      "event_number": 63,
+      "instance_id": 352,
+      "skill_override_field_present": false
+    },
+    "same_carrier_instance": {
+      "line": 199,
+      "id": 352,
+      "level": [
+        1,
+        1
+      ],
+      "pet_flag": 1
+    },
+    "configured_slots": [
+      1,
+      2,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "official_award_verified": false,
+    "official_birth_skills_verified": false
+  },
+  "code_semantics": {
+    "getpet_dispatch": {
+      "pin": 12,
+      "lines": [
+        2578,
+        2589
+      ]
+    },
+    "reward_instance_selection": {
+      "pin": 12,
+      "lines": [
+        3390,
+        3477
+      ],
+      "namespace": "ENEMY_ID",
+      "creation_call_line": 3432,
+      "explicit_skill_slot_write_in_function": false
+    },
+    "creation": {
+      "pin": 13,
+      "lines": [
+        1581,
+        1689
+      ],
+      "template_copy_lines": [
+        1595,
+        1601
+      ],
+      "level_selection_line": 1607,
+      "random_offset_lines": [
+        1616,
+        1619
+      ],
+      "allocation_lines": [
+        1626,
+        1632
+      ],
+      "skill_copy_lines": [
+        1665,
+        1667
+      ],
+      "source": "template skill slots"
+    },
+    "separate_training_path": {
+      "pin": 12,
+      "lines": [
+        4120,
+        4159
+      ],
+      "skill_slot_write_line": 4151,
+      "fee_deduction_line": 4154
+    },
+    "runtime_executed": false
+  },
+  "summary": {
+    "exact_candidate_positions": 7,
+    "mixed25_red_level1_reward_candidates": 1,
+    "later_red_positive_routes": 9,
+    "later_red_level1_encounter_routes": 0,
+    "mixed25_snake_positive_routes": 4,
+    "mixed25_snake_double_flag_routes": 0,
+    "later_snake_level1_routes": 8,
+    "unique_header_routes": 4,
+    "conflicting_header_routes": 4,
+    "official_closures": 0
+  },
+  "limits": [
+    "Later community scripts/code are comparison material only. Same reward ID and matching candidate fingerprints do not establish original deployment or 2004 player's specific acquisition.",
+    "No special skill override in the examined reward block or direct reward creation function; not a claim about every NPC or post-creation script.",
+    "Mixed25 has four positive snake references but zero double-pet-flag routes; later carrier has eight level-one routes, not proof of original wild capture. Floor 147 has conflicting map headers; geometry alone cannot choose runtime map.",
+    "2011 Taiwan quest rewards and skill training remain separate from later wild-encounter comparison. No unconditional capture probability or new historical independent source."
+  ],
+  "original_assets_published": false,
+  "next": "Expose accepted skill-role and reward-generation derivatives in existing per-pet query; seek authentic original deployment and explicit reward/skill revisions without repeating same carrier enumeration."
+}
