@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- Recent context integration: `python tools/pet_source_screen_query.py --period-numeric --name 艾柏瑞` exposes the reported five level-one samples with their exact joint comparison and a separate skill-drop actor record. `--name 拉奇魯哥` includes enhancement routes and the reported enhanced trajectory with ordinary-template exclusions, not a new ordinary growth model. `--kind REPORTED_HISTORIC_REWARD_ROLE` exposes seven dated role records; `--kind REPORTED_SKILL_ROUTE_ROLE` preserves exact printed subjects without alias promotion. Five accepted receipts are reused through 43 source-scoped query records and two attached derivative comparisons; no new samples or official closures. NEXT original PC encounter/reward, skill and deployment configuration; do not re-enumerate the same Airway panels.
+
 Start with the [governance continuation protocol](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md). Read the live PET HEAD/tree and its recent substantive commits to select the active evidence receipt and next unresolved item. The governance lock and PET receipts serve different roles. Verify the scope and status of the actual receipt, and keep original-source, asset-custody and runtime gaps explicit.
 
 Public module for classic PC StoneAge historical restoration. Governance and accepted write authority are determined by the immutable [governance dependency lock](https://github.com/chinaneedM/stoneage-rebuild/blob/main/research/recovered/STONEAGE-REPOSITORY-DEPENDENCY-LOCK-R1.json). Operational PET-only writer activated by governance PR #784; platform-required branch protection and independent private asset custody remain unverified.
