@@ -140,7 +140,97 @@ def build(read=read_local):
         rows = load(path, blob, read)["rows"]
         require(len(rows) == count, "supplement count mismatch")
         add(path, blob, "rows", rows, kind)
+    out.extend(recent_context_rows(out, read))
     return out
+
+
+# Recent source screens are read by immutable blob and original row pointer.
+# They supplement existing index positions; never replace a missing detail page.
+RECENT_CONTEXT = (
+    ("legacy-363-364-bird-acquisition-context.json", "19c198462ac2d5e24e9c718b8cf88f1cd09b2142",
+     "RECENT_LEGACY_FIELDS", (363, 364)),
+    ("legacy-359-360-snake-acquisition-context.json", "90aaee2f65cb9fe9369c33c76d91dc21f549c29a",
+     "RECENT_LEGACY_FIELDS", (359, 360)),
+    ("legacy-368-370-identity-boundary.json", "55df446d21942863f5212968a85712185bae1ea1",
+     "RECENT_IDENTITY_GAP", (368, 370)),
+    ("R124-TW2005-2016-skill-acquisition-context.json", "7ed8c7b7ffced430f4ae6a14653ba700e8aec337",
+     "RECENT_NAMED_SKILL_CONTEXT", ()),
+    ("R124-CINS-2011-2012-boss-context.json", "06e10269038cedb166ef041c684d77e84d6e83ed",
+     "RECENT_NAMED_ROLE_CONTEXT", ()),
+)
+
+
+def recent_context_rows(existing, read=read_local):
+    index = {r["catalogue_number"]: r for r in existing if r["kind"] == "INDEX_ONLY"}
+    require(len(index) == 11, "recent context index baseline")
+    seen = {(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in existing}
+    output = []
+    for filename, blob, kind, numbers in RECENT_CONTEXT:
+        path = PREFIX + filename
+        obj = load(path, blob, read)
+        no_promotion(obj)
+        if kind in ("RECENT_LEGACY_FIELDS", "RECENT_IDENTITY_GAP"):
+            require(obj["verification"]["legacy_detail_positions_covered"] == 355,
+                    "recent context cannot recover a missing legacy page")
+            rows = obj["rows"]
+            number_key = "legacy_number" if kind == "RECENT_LEGACY_FIELDS" else "number"
+            require(tuple(r[number_key] for r in rows) == numbers, "recent catalogue positions")
+            for i, row in enumerate(rows):
+                number = row[number_key]
+                old = index[number]
+                candidates = []
+                if kind == "RECENT_LEGACY_FIELDS":
+                    require(row["legacy_label"] == old["name"]
+                            and row["original_legacy_detail_status"] == "NOT_RECOVERED",
+                            "recent field label or missing page changed")
+                    matches = [c for c in old["candidates"]
+                               if (c["template_id"], c["row_sha256"], c["master_pointer"], c["name"])
+                               == (row["template_id"], row["source_row_sha256"], row["master_pointer"], row["label"])]
+                    require(len(matches) == 1, "recent field candidate must match pinned legacy reference")
+                    candidates = matches
+                    labels = [row["legacy_label"], row["label"]]
+                    require(row["official_birth_verified"] is False
+                            and row["official_growth_verified"] is False
+                            and row["official_skill_verified"] is False,
+                            "conditional fields remain unverified")
+                else:
+                    require(row["label"] == old["name"] and row["original_detail"] == "NOT_RECOVERED"
+                            and not old["candidates"] and row["exact_or_screened_alias_matches"] == 0
+                            and all(row[k] is None for k in ("official_identity", "graphic", "birth", "growth", "acquisition")),
+                            "unresolved identity cannot be joined")
+                    labels = [row["label"]]
+                output.append({"kind":kind,"catalogue_number":number,"skill_id":None,"name":labels[0],
+                               "source_labels":list(dict.fromkeys(labels)),"qualification":QUAL,
+                               "source":{"path":path,"git_blob":blob,"pointer":["rows",i]},
+                               "candidates":candidates,"record":row,
+                               "receipt_context":{k:obj[k] for k in ("source_screens","reported_capture_procedure",
+                                   "reported_2016_event","source_screen","collision_control","next","stop") if k in obj}})
+        elif kind == "RECENT_NAMED_SKILL_CONTEXT":
+            require(len(obj["rows"]) == 3 and obj["counts"]["official_closures"] == 0,
+                    "named skill context scope")
+            for i, row in enumerate(obj["rows"]):
+                labels = row.get("labels") or [row["label"]]
+                require(row["native_skill_verified"] is False and all(isinstance(x,str) and x for x in labels),
+                        "named skill context is not a native skill ID")
+                output.append({"kind":kind,"catalogue_number":None,"skill_id":None,"name":labels[0],
+                               "source_labels":labels,"qualification":QUAL,
+                               "source":{"path":path,"git_blob":blob,"pointer":["rows",i]},
+                               "candidates":[],"record":row,"receipt_context":{"sources":obj["sources"],"next":obj["next"]}})
+        else:
+            row = obj["comparison"]
+            require(obj["parent"]["actor"] == "艾斯卓恩" and row["selected_graphic"] is None
+                    and obj["counts"]["official_closures"] == 0, "named role context is not a graphic binding")
+            output.append({"kind":kind,"catalogue_number":None,"skill_id":None,"name":obj["parent"]["actor"],
+                           "source_labels":[obj["parent"]["actor"]],"qualification":QUAL,
+                           "source":{"path":path,"git_blob":blob,"pointer":["comparison"]},
+                           "candidates":[],"record":row,"receipt_context":{"source_screens":obj["source_screens"],
+                               "retained_gaps":obj["retained_gaps"],"next":obj["next"]}})
+    for r in output:
+        key = (r["source"]["git_blob"], tuple(r["source"]["pointer"]))
+        require(key not in seen, "duplicate recent source pointer")
+        seen.add(key)
+    require(len(output) == 10, "recent receipt position count")
+    return output
 
 
 def select(rows, catalogue=None, template=None, name=None, skill=None):
@@ -155,7 +245,7 @@ def select(rows, catalogue=None, template=None, name=None, skill=None):
             candidates = [c for c in candidates if c["template_id"] == template]
             if not candidates:
                 continue
-        if name is not None and r["name"] != name:
+        if name is not None and r["name"] != name and name not in r.get("source_labels", ()):
             candidates = [c for c in candidates if c["name"] == name]
             if not candidates:
                 continue
@@ -173,11 +263,28 @@ def summary(rows):
 
 
 def verify(rows):
-    require(len(rows) == 391, "unexpected total evidence positions")
+    require(len(rows) == 401, "unexpected total evidence positions")
     require([r["kind"] for r in select(rows,catalogue=351)] == ["INDEX_ONLY","ALTERNATE_PERIOD"], "351 lookup")
-    require([r["kind"] for r in select(rows,catalogue=363)] == ["INDEX_ONLY","ALTERNATE_LATER"], "363 lookup")
+    require([r["kind"] for r in select(rows,catalogue=363)] == ["INDEX_ONLY","ALTERNATE_LATER","RECENT_LEGACY_FIELDS"], "363 lookup")
     require(len(select(rows,catalogue=365)) == 0, "blank catalogue position")
-    require(len(select(rows,catalogue=368)) == 1 and not select(rows,catalogue=368)[0]["candidates"], "unresolved identity")
+    for number in (368,370):
+        hits = select(rows,catalogue=number)
+        require([r["kind"] for r in hits] == ["INDEX_ONLY","RECENT_IDENTITY_GAP"]
+                and not any(r["candidates"] for r in hits), "unresolved identity")
+    for number, template, name in ((359,55,"巴羅多"),(360,56,"巴羅特"),
+                                    (363,90,"畢可斯"),(364,96,"畢卡斯")):
+        hits = [r for r in select(rows,catalogue=number,template=template,name=name)
+                if r["kind"] == "RECENT_LEGACY_FIELDS"]
+        require(len(hits) == 1 and len(hits[0]["record"]["conditional_level1_panel_marginals"]) == 4,
+                "recent conditional field query")
+    require(len([r for r in select(rows,name="卡沃裴特") if r["kind"] == "RECENT_NAMED_SKILL_CONTEXT"]) == 1,
+            "paired source label query")
+    require({r["kind"] for r in select(rows,name="艾斯卓恩") if r["kind"].startswith("RECENT_")}
+            == {"RECENT_NAMED_SKILL_CONTEXT","RECENT_NAMED_ROLE_CONTEXT"}, "named contexts stay distinct")
+    require(not [r for r in select(rows,catalogue=467) if r["kind"].startswith("RECENT_")],
+            "later source catalogue number is not a legacy position")
+    require(not [r for r in select(rows,template=135,name="史内克") if r["kind"].startswith("RECENT_")],
+            "unresolved alias cannot inherit another pet")
     require(len(select(rows,skill=625,template=148)) == 3, "skill reference lookup")
     require(all(r["qualification"] == QUAL for r in rows), "qualification")
     print("PET_SCREEN_QUERY_PASS " + json.dumps(summary(rows),sort_keys=True))
