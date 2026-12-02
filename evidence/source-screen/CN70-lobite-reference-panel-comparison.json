@@ -1,0 +1,201 @@
+{
+  "schema": "stoneage.pet.cn70_lobite_reference_panel_comparison.r1",
+  "date": "2026-12-02",
+  "pet_base": "22446e13298899f13219098c6cfbb062d2545907",
+  "scope": "Undated legacy classic PC 7.0 catalogue reference panel, linked to accepted dated quest guide; independent source deployment and observed individual status unknown.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "22446e13298899f13219098c6cfbb062d2545907",
+      "path": "evidence/source-screen/CN2003-lobite-quest-reward-context.json",
+      "git_blob": "f78ae2f1a3832f6ef535e7fc68db04213e8b4bb7",
+      "pointer": [
+        "rows",
+        0
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "pointer": [
+        "pet_flag_1_field_projections",
+        410
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "pointer": [
+        "rows",
+        410
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+      "pointer": null
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b",
+      "pointer": null
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-49-DATED-PC-ACQUISITION-GAP-R1.json",
+      "git_blob": "3ae127ef6bee449a472b7b4323b09f930e1c8684",
+      "pointer": null
+    }
+  ],
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/banben/sa70_11.htm",
+    "title": "7.0宠物LV1坐标",
+    "date": null,
+    "grade": "UNDATED_LEGACY_PC_GUIDE_REFERENCE_NOT_MEASURED_SAMPLE",
+    "lines": [
+      6,
+      11
+    ],
+    "raw_html_sha256": null,
+    "regional_deployment": null,
+    "qualification": "Page explicitly treats coordinates and four stats as reference values; quest route is explicit for this pet."
+  },
+  "reference": {
+    "label": "洛比特",
+    "level": 1,
+    "panel_order": [
+      "max_hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "panel": [
+      51,
+      10,
+      9,
+      5
+    ],
+    "elements": [
+      70,
+      30,
+      0,
+      0
+    ],
+    "capacity": 6,
+    "acquisition_role": "QUEST_REWARD_NOT_WILD_COORDINATE",
+    "individual_measurement_verified": false
+  },
+  "candidate": {
+    "template_id": 1069,
+    "master_pointer": [
+      "pet_flag_1_field_projections",
+      410
+    ],
+    "row_sha256": "a23c933d915ffdc774e92f2695bd350af6a9ac91e476c756d61486c33117733c",
+    "base": [
+      29,
+      34,
+      28,
+      19
+    ],
+    "initnum": 25,
+    "enumerated": 178750,
+    "distinct_panels": 562,
+    "computed_marginals": [
+      [
+        48,
+        62
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "matching_combinations": 2201,
+    "witness": {
+      "offsets": [
+        -2,
+        -2,
+        -2,
+        -1
+      ],
+      "allocation": [
+        4,
+        1,
+        3,
+        2
+      ],
+      "internal": [
+        775,
+        825,
+        725,
+        500
+      ],
+      "panel": [
+        51,
+        10,
+        9,
+        5
+      ]
+    },
+    "official_identity_verified": false,
+    "official_birth_verified": false
+  },
+  "method": {
+    "offsets": [
+      -2,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocation_sum": 10,
+    "allocation_count": 286,
+    "internal_order": [
+      "vital",
+      "strength",
+      "toughness",
+      "dexterity"
+    ],
+    "level": 1,
+    "projection": "Exact operation order from pinned descendant model; HP binary32 storage then truncation, other panel fields double arithmetic then truncation.",
+    "execution": "Independent JS enumeration executed in tool runtime, reproduces all four pinned R16 marginal ranges; original Python model not executed here.",
+    "counts_are_probabilities": false
+  },
+  "dedup": {
+    "source_already_indexed_in_R49": true,
+    "R47_R48_R49_exact_label_or_template_rows_found": 0,
+    "prior_quest_guide_reused_not_counted_as_new": true,
+    "independent_provenance_from_dated_guide_verified": false,
+    "exhaustive": false
+  },
+  "limits": [
+    "One reference panel is not a population distribution, a measured individual, a complete official range or proof of identical deployment.",
+    "No original server reward execution or actual growth trajectory verified.",
+    "Keep quest giver, battle actor and reward subject separate; do not infer wild capture from the general page heading."
+  ],
+  "summary": {
+    "new_source_rows": 1,
+    "new_source_urls": 0,
+    "reference_panels": 1,
+    "measured_individual_samples": 0,
+    "official_closures": 0
+  },
+  "next": "Seek original same-deployment reward and birth configuration or qualified independent growth observations; retain missing official fields.",
+  "original_assets_published": false
+}

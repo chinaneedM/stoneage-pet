@@ -3219,14 +3219,15 @@ def recent_period_context(read=read_local):
         ("TW2016-2022-riding-state-boundary.json", "4870acd61ab8ea3087c8498c656dd756fbb4295f"),
         ("TW2004-WAYI-hunting-reward-context.json", "f53d85972e91dc0ea7787d3056a560b873f847c2"),
         ("TW2004-2005-airway-skill-actor-context.json", "232e50c38b8ff1e185cedab5081663f6372d2d54"),
+        ("CN2003-lobite-quest-reward-context.json", "f78ae2f1a3832f6ef535e7fc68db04213e8b4bb7"),
     )
-    riding, state, hunt, airway = [load(PREFIX + path, blob, read) for path, blob in pins]
+    riding, state, hunt, airway, lobite = [load(PREFIX + path, blob, read) for path, blob in pins]
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
     require(git_blob(raw) == joint_blob, "Airway joint receipt blob")
     joint = json.loads(raw)
-    for doc in (riding, state, hunt, airway, joint):
+    for doc in (riding, state, hunt, airway, joint, lobite):
         no_promotion(doc)
         require(doc["summary"]["official_closures"] == 0 and doc["original_assets_published"] is False,
                 "recent source boundary")
@@ -3247,7 +3248,7 @@ def recent_period_context(read=read_local):
             refs.append({"template_id": c["template_id"], "row_sha256": c["row_sha256"],
                          "master_pointer": ptr, "master_blob": MASTER,
                          "role": "CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY"})
-        doc = (riding, state, hunt, airway)[index]
+        doc = (riding, state, hunt, airway, lobite)[index]
         result = {"kind": kind, "name": labels[0], "exact_source_labels": labels,
                   "source": {"path": PREFIX + path, "git_blob": blob, "pointer": pointer},
                   "source_context": doc["sources"], "qualification": QUAL,
@@ -3324,6 +3325,28 @@ def recent_period_context(read=read_local):
             "source": {"path": cross_path, "git_blob": cross_blob, "pointer": ["rows", i]},
             "qualification": QUAL, "record": comparison, "limits": cross["limits"]}
     require(seen == set(parents), "all crosscheck parents attached")
+    panel_path = "evidence/source-screen/CN70-lobite-reference-panel-comparison.json"
+    panel_blob = "adc5b74f3cbc4ebbbc6ad8e16814246a02628087"
+    panel = load(panel_path, panel_blob, read)
+    no_promotion(panel)
+    require(panel["summary"]["official_closures"] == 0 and
+            panel["summary"]["measured_individual_samples"] == 0 and
+            panel["original_assets_published"] is False, "Lobite panel boundary")
+    require(panel["pins"][0]["git_blob"] == pins[4][1] and
+            panel["pins"][0]["pointer"] == ["rows", 0], "Lobite quest parent")
+    require(len(lobite["rows"]) == 1, "Lobite quest count")
+    row = lobite["rows"][0]
+    require(row["label"] == panel["reference"]["label"] == "洛比特" and
+            row["reported_level"] == panel["reference"]["level"] == 1 and
+            row["role"] == "REPORTED_LEVEL_ONE_QUEST_REWARD" and
+            panel["reference"]["acquisition_role"] == "QUEST_REWARD_NOT_WILD_COORDINATE",
+            "Lobite exact reward subject")
+    require(len(row["candidate_references"]) == 1 and
+            identity(row["candidate_references"][0]) == identity(panel["candidate"]),
+            "Lobite same candidate fingerprint")
+    add(4, ["rows", 0], row, "REPORTED_QUEST_REWARD", [row["label"]], row["candidate_references"],
+        {"reference_panel_comparison": {"source": {"path": panel_path, "git_blob": panel_blob},
+                                        "record": panel}})
     return out
 
 
@@ -3331,7 +3354,7 @@ def verify_recent_period_context(rows):
     require(Counter(r["kind"] for r in rows) == {
         "REPORTED_ENHANCEMENT_ROUTE": 29, "REPORTED_ENHANCED_TRAJECTORY": 1,
         "REPORTED_HISTORIC_REWARD_ROLE": 7, "REPORTED_LEVEL1_ACQUISITION_SAMPLE": 1,
-        "REPORTED_SKILL_ROUTE_ROLE": 5}, "recent context counts")
+        "REPORTED_SKILL_ROUTE_ROLE": 5, "REPORTED_QUEST_REWARD": 1}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     dog = select_period_numeric(rows, name="拉奇魯哥")
@@ -3348,7 +3371,7 @@ def verify_recent_period_context(rows):
             not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
-    require(sum(len(r["candidate_references"]) for r in rows) == 40, "conditional candidate reference count")
+    require(sum(len(r["candidate_references"]) for r in rows) == 41, "conditional candidate reference count")
     attached = [r for r in rows if "saved_configuration_crosscheck" in r]
     require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
             "crosscheck only acquisition and reward parents")
@@ -3367,6 +3390,15 @@ def verify_recent_period_context(rows):
             "Airway geometry agreement is not map identity")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["saved_configuration_crosscheck"]["record"]["candidates"],
             "no candidate invented for unmatched reward")
+    lobite = select_period_numeric(rows, name="洛比特", template=1069, kind="REPORTED_QUEST_REWARD")
+    require(len(lobite) == 1 and not select_period_numeric(rows, name="洛克侨", kind="REPORTED_QUEST_REWARD"),
+            "Lobite reward and battle actor separated")
+    panel = lobite[0]["reference_panel_comparison"]["record"]
+    require(panel["reference"]["panel"] == [51, 10, 9, 5] and
+            panel["candidate"]["computed_marginals"] == [[48, 62], [9, 13], [8, 11], [4, 7]] and
+            panel["candidate"]["enumerated"] == 178750 and panel["candidate"]["matching_combinations"] == 2201 and
+            not panel["reference"]["individual_measurement_verified"],
+            "Lobite reference and conditional witness")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
@@ -3841,7 +3873,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
