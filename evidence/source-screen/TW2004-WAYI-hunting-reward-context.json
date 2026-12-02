@@ -1,0 +1,665 @@
+{
+  "schema": "stoneage.pet.wayi_2004_hunting_reward_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "0a8d5a287cc78c3489675e837b35c7b5b44601be",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Original Taiwan classic PC period operator-attributed news and player discussion; no reward execution or master authentication",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "git_blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "0a8d5a287cc78c3489675e837b35c7b5b44601be",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "git_blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "0a8d5a287cc78c3489675e837b35c7b5b44601be",
+      "path": "research/pets/PET-ATLAS-R123-WAYI-EVENTS-R1.json",
+      "git_blob": "e383ab9421f1cd2c7d773a286c0ad8ce17b7a232"
+    }
+  ],
+  "sources": [
+    {
+      "id": "WAYI20041211",
+      "url": "https://www.games.idv.tw/news.php?nid=236",
+      "date": "2004-12-11",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        9,
+        14
+      ],
+      "grade": "CONTEMPORARY_OPERATOR_ATTRIBUTED_NEWS",
+      "html_bytes_verified": false
+    },
+    {
+      "id": "WAYI20041214_PLAYER",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=5&parent=1294&sn=1293",
+      "edited": "2004-12-14",
+      "access": "SEARCH_RENDERED_TEXT_DIRECT_OPEN_FAILED",
+      "grade": "CONTEMPORARY_PLAYER_REPORT_NOT_OPERATOR_NOTICE",
+      "html_bytes_verified": false
+    },
+    {
+      "id": "GNN20050608",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=20167",
+      "date": "2005-06-08",
+      "access": "SEARCH_RENDERED_TEXT_DIRECT_OPEN_FAILED",
+      "grade": "ALREADY_REGISTERED_RELEASE_SOURCE_REUSED_FOR_PET_ROLES",
+      "html_bytes_verified": false
+    }
+  ],
+  "historical_event": {
+    "operator": "華義",
+    "announced_event": "second all-player hunting competition",
+    "announced_start": "2004-12-08",
+    "announced_end_local": "2004-12-22T08:00:00",
+    "eligible": "family leaders",
+    "reported_requirement": "submit specified pets to NPC; 230-question minimum threshold for prize draw",
+    "first_prize_names": [
+      "布里薩爾",
+      "巴特",
+      "奈坎特",
+      "哈沃斯"
+    ],
+    "布里薩爾_prior_release": "reported reward in previous million tournament; exact date and delivery unverified",
+    "other_event_labels": [
+      "綠蟻",
+      "水牛"
+    ],
+    "other_event_identity_join": null,
+    "actual_reward_delivery_verified": false
+  },
+  "original_operator_locator": {
+    "url": "http://www.wayi.com.tw/stoneage/actives/931208/index.html",
+    "direct_result": "current generic Wayi corporate page, no old event content",
+    "archive_attempt": "https://web.archive.org/web/20041215000000/http://www.wayi.com.tw/stoneage/actives/931208/index.html",
+    "archive_result": "unavailable in web tool; no claim about all archive captures"
+  },
+  "rows": [
+    {
+      "label": "布里薩爾",
+      "source_roles": [
+        "2004_HUNT_FIRST_PRIZE",
+        "2004_PLAYER_REPORTED_CRYSTAL_PRIZE",
+        "2005_8_0_ANNOUNCED_DRAW_PRIZE"
+      ],
+      "reported_elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_element_description": null,
+      "reported_habitat": null,
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            457
+          ],
+          "template_id": 1177,
+          "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+          "graphic": 101866,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "奧斯卡",
+            "sb.exe": "奧斯卡",
+            "sd.exe": "奧斯卡"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            414
+          ],
+          "slot": 471,
+          "portrait_alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "巴特",
+      "source_roles": [
+        "2004_HUNT_FIRST_PRIZE"
+      ],
+      "reported_elements": null,
+      "reported_element_description": null,
+      "reported_habitat": null,
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            461
+          ],
+          "template_id": 1181,
+          "row_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "graphic": 101870,
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "巴雅",
+            "sb.exe": "巴雅",
+            "sd.exe": "巴雅"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            418
+          ],
+          "slot": 475,
+          "portrait_alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            418
+          ],
+          "slot": 475,
+          "portrait_alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            418
+          ],
+          "slot": 475,
+          "portrait_alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "奈坎特",
+      "source_roles": [
+        "2004_HUNT_FIRST_PRIZE",
+        "2004_PLAYER_REPORTED_RANDOM_PRIZE"
+      ],
+      "reported_elements": null,
+      "reported_element_description": "fire bull (player description)",
+      "reported_habitat": null,
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            465
+          ],
+          "template_id": 1186,
+          "row_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+          "graphic": 101881,
+          "elements": [
+            0,
+            40,
+            60,
+            0
+          ],
+          "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "奈宇羅",
+            "sb.exe": "奈宇羅",
+            "sd.exe": "奈宇羅"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            427
+          ],
+          "slot": 484,
+          "portrait_alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            427
+          ],
+          "slot": 484,
+          "portrait_alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            427
+          ],
+          "slot": 484,
+          "portrait_alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "哈沃斯",
+      "source_roles": [
+        "2004_HUNT_FIRST_PRIZE"
+      ],
+      "reported_elements": null,
+      "reported_element_description": null,
+      "reported_habitat": null,
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            124
+          ],
+          "template_id": 177,
+          "row_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "graphic": 101767,
+          "elements": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "哈沃斯",
+            "sb.exe": "哈沃斯",
+            "sc.exe": "哈沃斯",
+            "sd.exe": "哈沃斯"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            405
+          ],
+          "slot": 462,
+          "portrait_alias": 28530,
+          "row_sha256": "2f5149fe13958f9ee0a9a7535c1d3ec147400c56d913630ddf18d52ed55650e8"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            405
+          ],
+          "slot": 462,
+          "portrait_alias": 28530,
+          "row_sha256": "2f5149fe13958f9ee0a9a7535c1d3ec147400c56d913630ddf18d52ed55650e8"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            405
+          ],
+          "slot": 462,
+          "portrait_alias": 28530,
+          "row_sha256": "2f5149fe13958f9ee0a9a7535c1d3ec147400c56d913630ddf18d52ed55650e8"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            405
+          ],
+          "slot": 462,
+          "portrait_alias": 28530,
+          "row_sha256": "2f5149fe13958f9ee0a9a7535c1d3ec147400c56d913630ddf18d52ed55650e8"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "卡芙娜",
+      "source_roles": [
+        "2005_8_0_ANNOUNCED_DRAW_PRIZE"
+      ],
+      "reported_elements": null,
+      "reported_element_description": "wind-earth",
+      "reported_habitat": null,
+      "candidate_master_rows": [],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            429
+          ],
+          "slot": 486,
+          "portrait_alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            429
+          ],
+          "slot": 486,
+          "portrait_alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            429
+          ],
+          "slot": 486,
+          "portrait_alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "史卡魯",
+      "source_roles": [
+        "2005_8_0_ANNOUNCED_RIDE"
+      ],
+      "reported_elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "reported_element_description": null,
+      "reported_habitat": "淚之海",
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "template_id": 1110,
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "graphic": 101532,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "史卡魯",
+            "sb.exe": "史卡魯",
+            "sc.exe": "史卡魯",
+            "sd.exe": "史卡魯"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            306
+          ],
+          "slot": 363,
+          "portrait_alias": 28459,
+          "row_sha256": "35e03a26e15bf4fc2b2a7036b4ab8a1889945531249b456463ea880250942147"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            306
+          ],
+          "slot": 363,
+          "portrait_alias": 28459,
+          "row_sha256": "35e03a26e15bf4fc2b2a7036b4ab8a1889945531249b456463ea880250942147"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            306
+          ],
+          "slot": 363,
+          "portrait_alias": 28459,
+          "row_sha256": "35e03a26e15bf4fc2b2a7036b4ab8a1889945531249b456463ea880250942147"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            306
+          ],
+          "slot": 363,
+          "portrait_alias": 28459,
+          "row_sha256": "35e03a26e15bf4fc2b2a7036b4ab8a1889945531249b456463ea880250942147"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    },
+    {
+      "label": "羅多克雷",
+      "source_roles": [
+        "2005_8_0_ANNOUNCED_RIDE"
+      ],
+      "reported_elements": null,
+      "reported_element_description": null,
+      "reported_habitat": null,
+      "candidate_master_rows": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "template_id": 1095,
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "graphic": 101576,
+          "elements": [
+            80,
+            0,
+            0,
+            20
+          ],
+          "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+          "native_graphic_labels": {
+            "sa.exe": "羅多克雷",
+            "sb.exe": "羅多克雷",
+            "sc.exe": "羅多克雷",
+            "sd.exe": "羅多克雷"
+          }
+        }
+      ],
+      "exact_client_label_rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            350
+          ],
+          "slot": 407,
+          "portrait_alias": 28476,
+          "row_sha256": "5c39f4eb90ec69cfa12749c6d1017a181660421d11f18d55067744e4e3533a2f"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            350
+          ],
+          "slot": 407,
+          "portrait_alias": 28476,
+          "row_sha256": "5c39f4eb90ec69cfa12749c6d1017a181660421d11f18d55067744e4e3533a2f"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            350
+          ],
+          "slot": 407,
+          "portrait_alias": 28476,
+          "row_sha256": "5c39f4eb90ec69cfa12749c6d1017a181660421d11f18d55067744e4e3533a2f"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            350
+          ],
+          "slot": 407,
+          "portrait_alias": 28476,
+          "row_sha256": "5c39f4eb90ec69cfa12749c6d1017a181660421d11f18d55067744e4e3533a2f"
+        }
+      ],
+      "actual_delivery_verified": false,
+      "official_same_deployment_verified": false,
+      "official_graphic_binding_verified": false
+    }
+  ],
+  "identity_boundary": {
+    "R124_existing_conflict": {
+      "name": "奥斯卡",
+      "keys": [
+        "TW85:sa.exe:513",
+        "TW85:sb.exe:513",
+        "TW85:sd.exe:513"
+      ],
+      "graphic": 101866,
+      "template": "TW75-TEMPLATE-1177",
+      "template_name": "布里薩爾"
+    },
+    "conclusion": "2004 named water-only 布里薩爾 supports documentary identity at name/element level. Template 1177 has graphic 101866 while its saved TW85 named route is 奧斯卡; do not promote either graphic or merge names. Similar retained conflicts for 巴特 and 奈坎特."
+  },
+  "dedup": {
+    "scope": "checked governance source registry, PET README, R123 receipt, TW2011 growth receipt; GNN 20167 already registered and counted as reuse. No duplicate source claim for linked forum archive. 2004 new URLs absent within checked scope, not exhaustive.",
+    "excluded_2020": {
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=01571&sn=295329",
+      "reason": "server/deployment attribution not verified; no official acquisition promotion"
+    }
+  },
+  "summary": {
+    "new_bounded_source_families": 2,
+    "reused_release_source": 1,
+    "named_2004_reward_subjects": 4,
+    "context_rows": 7,
+    "master_candidate_rows": 6,
+    "exact_client_label_positions": 24,
+    "official_closures": 0
+  },
+  "next": "Reopen exact historic event page only on new archive locator or same-deployment reward config. Retain graphic conflicts and no first-release certification; prioritize other distinct primary period sources and original master.",
+  "original_assets_published": false
+}
