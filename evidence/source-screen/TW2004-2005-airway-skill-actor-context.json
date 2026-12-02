@@ -1,0 +1,746 @@
+{
+  "schema": "stoneage.pet.tw2004_2005_airway_skill_actor_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "5b61c79e5f6a010e80c0b98dcc5db239dee3fb47",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC dated player reports; distinguish pet acquisition, battle drop actor and learnable skill recipient. No same-deployment confirmation.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "git_blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "5b61c79e5f6a010e80c0b98dcc5db239dee3fb47",
+      "path": "evidence/source-screen/TW-catalogue-55-monaca-family.json",
+      "git_blob": "6b3e8d238b91bd2b638efa7a82a264de219ca763"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "5b61c79e5f6a010e80c0b98dcc5db239dee3fb47",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "git_blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "5b61c79e5f6a010e80c0b98dcc5db239dee3fb47",
+      "path": "evidence/source-screen/R124-TW2005-2016-skill-acquisition-context.json",
+      "git_blob": "7ed8c7b7ffced430f4ae6a14653ba700e8aec337"
+    }
+  ],
+  "sources": [
+    {
+      "id": "TW20040327",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=150",
+      "edited": "2004-03-27",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "qualification": "DATED_PLAYER_CATALOGUE",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW20050424",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1340",
+      "edited": "2005-04-24",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        28,
+        80
+      ],
+      "qualification": "DATED_PLAYER_SKILL_COMPILATION",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW20070328",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=37&parent=3415&sn=3221",
+      "edited": "2007-03-28",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT",
+      "qualification": "PLAYER_COMPILATION_CONTEXT_NOT_INDEPENDENT_RUNTIME",
+      "previous_guide_family_may_be_reused": true,
+      "bytes_verified": false
+    }
+  ],
+  "pet_sample": {
+    "source": "TW20040327",
+    "label": "艾柏瑞",
+    "printed_catalogue_number": 383,
+    "number_namespace": "player catalogue; not original client slot",
+    "reported_elements": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "reported_capacity": 5,
+    "reported_birth_skill_names": [
+      "攻擊",
+      "防禦"
+    ],
+    "reported_special_skill": "none",
+    "reported_level1_acquisition_location": {
+      "map": "史東爾換氣道",
+      "xy": [
+        44,
+        15
+      ]
+    },
+    "panel_order": [
+      "HP",
+      "ATK",
+      "DEF",
+      "AGI"
+    ],
+    "reported_level1_samples": [
+      [
+        63,
+        13,
+        9,
+        10
+      ],
+      [
+        66,
+        13,
+        10,
+        12
+      ],
+      [
+        70,
+        12,
+        10,
+        11
+      ],
+      [
+        65,
+        14,
+        11,
+        13
+      ],
+      [
+        64,
+        13,
+        10,
+        12
+      ]
+    ],
+    "computed_sample_mean": [
+      65.6,
+      13,
+      10,
+      11.6
+    ],
+    "printed_average": [
+      65.5,
+      13.3,
+      9.9,
+      11.1
+    ],
+    "average_population_unknown": true,
+    "comparisons": [
+      {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          81
+        ],
+        "model_pointer": [
+          "rows",
+          81
+        ],
+        "template_id": 121,
+        "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+        "graphic": 101723,
+        "elements": [
+          0,
+          0,
+          20,
+          80
+        ],
+        "element_agreement": true,
+        "capacity": 5,
+        "capacity_agreement": true,
+        "conditional_marginal_ranges": [
+          [
+            58,
+            76
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            10,
+            14
+          ]
+        ],
+        "panel_checks": [
+          {
+            "sample_index": 0,
+            "outside_fields": []
+          },
+          {
+            "sample_index": 1,
+            "outside_fields": []
+          },
+          {
+            "sample_index": 2,
+            "outside_fields": []
+          },
+          {
+            "sample_index": 3,
+            "outside_fields": []
+          },
+          {
+            "sample_index": 4,
+            "outside_fields": []
+          }
+        ],
+        "joint_enumeration_performed": false,
+        "official_identity_verified": false
+      },
+      {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          346
+        ],
+        "model_pointer": [
+          "rows",
+          346
+        ],
+        "template_id": 995,
+        "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+        "graphic": 101450,
+        "elements": [
+          0,
+          30,
+          70,
+          0
+        ],
+        "element_agreement": false,
+        "capacity": 7,
+        "capacity_agreement": false,
+        "conditional_marginal_ranges": [
+          [
+            52,
+            67
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "panel_checks": [
+          {
+            "sample_index": 0,
+            "outside_fields": [
+              "AGI"
+            ]
+          },
+          {
+            "sample_index": 1,
+            "outside_fields": [
+              "AGI"
+            ]
+          },
+          {
+            "sample_index": 2,
+            "outside_fields": [
+              "HP",
+              "AGI"
+            ]
+          },
+          {
+            "sample_index": 3,
+            "outside_fields": [
+              "AGI"
+            ]
+          },
+          {
+            "sample_index": 4,
+            "outside_fields": [
+              "AGI"
+            ]
+          }
+        ],
+        "joint_enumeration_performed": false,
+        "official_identity_verified": false
+      }
+    ],
+    "conclusion": "All five listed panels satisfy individual marginal bounds of candidate 121 and violate at least AGI upper bound of 995. Element and capacity also favour 121. No proof of simultaneous feasible allocation or same-deployment identity.",
+    "official_birth_verified": false,
+    "official_acquisition_verified": false
+  },
+  "skill_routes": [
+    {
+      "source": "TW20050424",
+      "skill": "針刺外皮",
+      "reported_drop_actor": "艾柏瑞",
+      "reported_location": "淚之海史東爾換氣道",
+      "eligible_families": [
+        "crab",
+        "turtle",
+        "sea cucumber"
+      ],
+      "reported_effect": {
+        "attacker_reflection_fraction": 0.5
+      },
+      "reported_inheritance": true
+    },
+    {
+      "source": "TW20050424",
+      "skill": "迴旋攻擊",
+      "reported_drop_actor": "呼薩瑞",
+      "reported_location": "淚之海沙己夫換氣道",
+      "eligible_families": [
+        "antelope",
+        "starfish",
+        "wheel-type"
+      ],
+      "reported_effect": {
+        "attack_multiplier": 0.5,
+        "target": "opposing row"
+      },
+      "reported_inheritance": true
+    },
+    {
+      "source": "TW20050424",
+      "skill": "MP攻擊2",
+      "reported_drop_actor": "瑞里希爾",
+      "candidate_album_label": "瑞里西爾",
+      "alias_status": "SPELLING_CANDIDATE_ONLY",
+      "reported_location": "風城外黑雞洞",
+      "eligible_family": "azure dragon",
+      "reported_mp_fraction": 0.75,
+      "reported_inheritance": true
+    },
+    {
+      "source": "TW20050424",
+      "skill": "相棲共生",
+      "reported_acquisition": "quest",
+      "eligible_labels": [
+        "萊福",
+        "樂多"
+      ],
+      "reported_effect": "substitute for owner on lethal danger",
+      "reported_inheritance": true
+    },
+    {
+      "source": "TW20050424",
+      "eligible_label": "摩洛索斯",
+      "candidate_album_label": "摩洛索思",
+      "alias_status": "SPELLING_CANDIDATE_ONLY",
+      "skills": [
+        "詛咒",
+        "祝福",
+        "力固四方"
+      ],
+      "reported_inheritance": false,
+      "prior_recipe_receipt_blob": "7ed8c7b7ffced430f4ae6a14653ba700e8aec337"
+    }
+  ],
+  "later_context": {
+    "source": "TW20070328",
+    "needle_and_spin_locations_match_at_map_level": true,
+    "MP_attack_2_location_literal": "斯洛克洞窟",
+    "location_equivalence_unverified": true,
+    "MP_attack_2_reported_attack_penalty": 0.5
+  },
+  "album_refs": [
+    {
+      "label": "艾柏瑞",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            382
+          ],
+          "slot": 439,
+          "portrait_alias": 28507,
+          "row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            382
+          ],
+          "slot": 439,
+          "portrait_alias": 28507,
+          "row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            257
+          ],
+          "slot": 314,
+          "portrait_alias": 28381,
+          "row_sha256": "343d07555cefedcdc46ce46f2cedc737564d030c0e2eedeb93b23e851fbe6b58"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            382
+          ],
+          "slot": 439,
+          "portrait_alias": 28507,
+          "row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            382
+          ],
+          "slot": 439,
+          "portrait_alias": 28507,
+          "row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+        }
+      ]
+    },
+    {
+      "label": "呼薩瑞",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            383
+          ],
+          "slot": 440,
+          "portrait_alias": 28508,
+          "row_sha256": "70b00dcd885b2f02213c026a8c6a39edc76f36019d1d1674f01952e59074aa77"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            383
+          ],
+          "slot": 440,
+          "portrait_alias": 28508,
+          "row_sha256": "70b00dcd885b2f02213c026a8c6a39edc76f36019d1d1674f01952e59074aa77"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            383
+          ],
+          "slot": 440,
+          "portrait_alias": 28508,
+          "row_sha256": "70b00dcd885b2f02213c026a8c6a39edc76f36019d1d1674f01952e59074aa77"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            383
+          ],
+          "slot": 440,
+          "portrait_alias": 28508,
+          "row_sha256": "70b00dcd885b2f02213c026a8c6a39edc76f36019d1d1674f01952e59074aa77"
+        }
+      ]
+    },
+    {
+      "label": "艾比斯",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            257
+          ],
+          "slot": 314,
+          "portrait_alias": 28381,
+          "row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            257
+          ],
+          "slot": 314,
+          "portrait_alias": 28381,
+          "row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            257
+          ],
+          "slot": 314,
+          "portrait_alias": 28381,
+          "row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+        }
+      ]
+    },
+    {
+      "label": "瑞里西爾",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            208
+          ],
+          "slot": 265,
+          "portrait_alias": 28297,
+          "row_sha256": "2737275b90e81d16fb40d3fe5696beb4c5ffd40057883f266f01167909a43515"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            208
+          ],
+          "slot": 265,
+          "portrait_alias": 28297,
+          "row_sha256": "2737275b90e81d16fb40d3fe5696beb4c5ffd40057883f266f01167909a43515"
+        },
+        {
+          "program": "sc.exe",
+          "pointer": [
+            "programs",
+            "sc.exe",
+            "source_records",
+            208
+          ],
+          "slot": 265,
+          "portrait_alias": 28297,
+          "row_sha256": "2737275b90e81d16fb40d3fe5696beb4c5ffd40057883f266f01167909a43515"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            208
+          ],
+          "slot": 265,
+          "portrait_alias": 28297,
+          "row_sha256": "2737275b90e81d16fb40d3fe5696beb4c5ffd40057883f266f01167909a43515"
+        }
+      ]
+    },
+    {
+      "label": "摩洛索思",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            431
+          ],
+          "slot": 488,
+          "portrait_alias": 28584,
+          "row_sha256": "ad39dc823ea506cf99f3bbae9c8c671de78c284918adb9256b430eeaa4844907"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            431
+          ],
+          "slot": 488,
+          "portrait_alias": 28584,
+          "row_sha256": "ad39dc823ea506cf99f3bbae9c8c671de78c284918adb9256b430eeaa4844907"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            431
+          ],
+          "slot": 488,
+          "portrait_alias": 28584,
+          "row_sha256": "ad39dc823ea506cf99f3bbae9c8c671de78c284918adb9256b430eeaa4844907"
+        }
+      ]
+    },
+    {
+      "label": "萊福",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            438
+          ],
+          "slot": 495,
+          "portrait_alias": 28613,
+          "row_sha256": "6ebbdf99fb267c20bbd0acef097ce6938432aa147a9da7c5c469a4893bdbd174"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            438
+          ],
+          "slot": 495,
+          "portrait_alias": 28613,
+          "row_sha256": "6ebbdf99fb267c20bbd0acef097ce6938432aa147a9da7c5c469a4893bdbd174"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            438
+          ],
+          "slot": 495,
+          "portrait_alias": 28613,
+          "row_sha256": "6ebbdf99fb267c20bbd0acef097ce6938432aa147a9da7c5c469a4893bdbd174"
+        }
+      ]
+    },
+    {
+      "label": "樂多",
+      "rows": [
+        {
+          "program": "sa.exe",
+          "pointer": [
+            "programs",
+            "sa.exe",
+            "source_records",
+            439
+          ],
+          "slot": 496,
+          "portrait_alias": 28614,
+          "row_sha256": "2c41851b435b1bbc8bedf9c5e282a46fcfd7ea50f7fb9f62b0da16483249d047"
+        },
+        {
+          "program": "sb.exe",
+          "pointer": [
+            "programs",
+            "sb.exe",
+            "source_records",
+            439
+          ],
+          "slot": 496,
+          "portrait_alias": 28614,
+          "row_sha256": "2c41851b435b1bbc8bedf9c5e282a46fcfd7ea50f7fb9f62b0da16483249d047"
+        },
+        {
+          "program": "sd.exe",
+          "pointer": [
+            "programs",
+            "sd.exe",
+            "source_records",
+            439
+          ],
+          "slot": 496,
+          "portrait_alias": 28614,
+          "row_sha256": "2c41851b435b1bbc8bedf9c5e282a46fcfd7ea50f7fb9f62b0da16483249d047"
+        }
+      ]
+    }
+  ],
+  "retained_conflict": {
+    "name": "艾比斯",
+    "keys": [
+      "TW85:sa.exe:314",
+      "TW85:sb.exe:314",
+      "TW85:sd.exe:314"
+    ],
+    "graphic": 101450,
+    "template": "TW75-TEMPLATE-995",
+    "template_name": "艾柏瑞"
+  },
+  "role_boundary": "Defeating the named actor for a skill item does not establish a learnable skill on the actor or a level-one capture. The independent 2004 acquisition claim is retained separately. No automatic cross-program name/portrait merge.",
+  "dedup": {
+    "checked": [
+      "governance source registry",
+      "R123 WAYI event receipt",
+      "TW-catalogue-55-monaca-family",
+      "legacy catalogue 43-47",
+      "R124 skill context",
+      "R124 ice corridor roles"
+    ],
+    "earlier_cat383_samples": 0,
+    "prior_molinaca_capture_context_reused": true,
+    "existing_2007_guide_not_counted_as_new_independent_source": true,
+    "not_exhaustive": true
+  },
+  "summary": {
+    "new_bounded_dated_sources": 2,
+    "new_reported_level1_panels": 5,
+    "candidate_comparisons": 2,
+    "candidate_121_marginal_compatible": 5,
+    "candidate_995_marginal_excluded": 5,
+    "reported_skill_routes": 5,
+    "album_label_positions": 25,
+    "official_closures": 0
+  },
+  "next": "Validate joint birth feasibility of the five new panels only if the pinned projection code is recovered, then integrate source-scoped roles into the unified query. Seek actual server encounter/reward data before binding an actor or skill ID; do not repeat same URL retrieval.",
+  "original_assets_published": false
+}
