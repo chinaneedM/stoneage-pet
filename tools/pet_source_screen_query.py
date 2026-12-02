@@ -3223,14 +3223,17 @@ def recent_period_context(read=read_local):
         ("CN2003-sea-reference-panel-comparison.json", "0403b2f6a15246d265bda228d4137e32ad84545a"),
         ("CN2004-shikejie-partial-birth-report.json", "200f8cf318c1fbbb12892ba4b41259da9053aec2"),
         ("CN2004-70-first-person-growth-witness.json", "d53f389d6a3a78b1965bb92254816281a409126f"),
+        ("CN2001-2002-TW2011-2012-growth-witness-screen.json", "f6cef16c66b2f59238d8567d83a6435ecdcad279"),
+        ("TW2016-duanwu-zero-rebirth-growth-delta.json", "53cb2357248af56e22485f994823033d79792e8a"),
     )
-    riding, state, hunt, airway, lobite, sea, partial, witness = [load(PREFIX + path, blob, read) for path, blob in pins]
+    docs = [load(PREFIX + path, blob, read) for path, blob in pins]
+    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu = docs
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
     require(git_blob(raw) == joint_blob, "Airway joint receipt blob")
     joint = json.loads(raw)
-    for doc in (riding, state, hunt, airway, joint, lobite, sea, partial, witness):
+    for doc in (*docs, joint):
         no_promotion(doc)
         require(doc["summary"]["official_closures"] == 0 and doc["original_assets_published"] is False,
                 "recent source boundary")
@@ -3251,10 +3254,10 @@ def recent_period_context(read=read_local):
             refs.append({"template_id": c["template_id"], "row_sha256": c["row_sha256"],
                          "master_pointer": ptr, "master_blob": MASTER,
                          "role": "CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY"})
-        doc = (riding, state, hunt, airway, lobite, sea, partial, witness)[index]
+        doc = docs[index]
         result = {"kind": kind, "name": labels[0], "exact_source_labels": labels,
                   "source": {"path": PREFIX + path, "git_blob": blob, "pointer": pointer},
-                  "source_context": doc["sources"], "qualification": QUAL,
+                  "source_context": doc.get("sources", [doc.get("source")]), "qualification": QUAL,
                   "candidate_references": refs, "official_identity_verified": False, "record": row}
         if extra:
             result.update(extra)
@@ -3417,6 +3420,69 @@ def recent_period_context(read=read_local):
                 "first-person exact position and absent endpoints")
         add(7, ["rows", i], row, "REPORTED_FIRST_PERSON_GROWTH", [row["label"]],
             row["candidate_references"], {"limits": witness["limits"]})
+    # Direct historical reference values and indexed leads are distinct grades.
+    sources = {r["id"]: r for r in growth_screen["sources"]}
+    require(len(sources) == 3 and len(growth_screen["rows"]) == 9 and
+            growth_screen["summary"]["verified_new_independent_paired_measurements"] == 0,
+            "growth screen source boundary")
+    for i, row in enumerate(growth_screen["rows"]):
+        source = sources[row["source_id"]]
+        require(row["template_join"] is None and source["access"] == "DIRECT_WEB_TEXT_READ",
+                "direct period context does not establish template identity")
+        kind = ("REPORTED_PERIOD_GROWTH_REFERENCE" if row["kind"].startswith("AUTHOR_")
+                else "REPORTED_PERIOD_GROWTH_AGGREGATE" if row["kind"] == "REPORTED_INDIVIDUAL_AGGREGATE_ONLY"
+                else "REPORTED_PERIOD_UNCONTROLLED_CONTEXT")
+        add(8, ["rows", i], row, kind, [row["label"]], extra={
+            "source_context": [source], "source_grade": "DIRECT_DATED_PLAYER_TEXT",
+            "limits": growth_screen["limits"]})
+    def candidate_parent(pin, candidates, label):
+        parent = load(pin["path"], pin["git_blob"], read)
+        pointer = pin["pointer"]
+        require(pointer[0] == "rows" and len(pointer) == 2, "catalogue row pointer")
+        parent_row = parent["rows"][pointer[1]]
+        require(parent_row["name"] == label and
+                [identity(c) for c in candidates] ==
+                [identity(c) for c in parent_row["candidate_comparisons"]],
+                "exact catalogue name and candidate fingerprints")
+        return parent_row
+    for i, row in enumerate(growth_screen["indexed_leads"]):
+        comparison = row["comparison"]
+        pin = growth_screen["pins"][comparison["parent_pin"]]
+        candidate_parent(pin, comparison["candidate_references"], row["label"])
+        require(row["access"] == "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED" and
+                comparison["identity_confirmed"] is False,
+                "indexed trajectory not authenticated")
+        add(8, ["indexed_leads", i], row, "INDEXED_GROWTH_ENDPOINT_LEAD", [row["label"]],
+            comparison["candidate_references"], {"source_context": [{"url": row["url"], "access": row["access"]}],
+            "source_grade": "SEARCH_INDEX_ONLY", "limits": growth_screen["limits"]})
+    water = growth_screen["additional_index_lead"]
+    named = water["named_crosscheck"]
+    comp = named["comparison"]
+    candidate_parent(comp, [comp["candidate"]], named["reported_name"])
+    require(water["template_join"] is None and water["initial_level"] is None and
+            comp["identity_confirmed"] is False and named["source_family_count"] == 1,
+            "water snake conditional name only")
+    add(8, ["additional_index_lead"], water, "INDEXED_ACQUISITION_GROWTH_LEAD", [water["label"]],
+        [comp["candidate"]], {"source_context": [{"url": water["url"], "access": water["access"]},
+        {"url": named["source_url"], "access": named["access"]}], "source_grade": "SEARCH_INDEX_ONLY",
+        "limits": growth_screen["limits"]})
+    parent_pin = duanwu["comparison_parent"]
+    parent = load(parent_pin["path"], parent_pin["git_blob"], read)
+    require(duanwu["source"]["source_families"] == 1 and
+            duanwu["summary"]["new_source_families"] == duanwu["summary"]["paired_endpoint_positions"] ==
+            duanwu["summary"]["verified_independent_observations"] == 0 and len(duanwu["rows"]) == 6,
+            "Duanwu one known source family and no paired trajectory")
+    for i, row in enumerate(duanwu["rows"]):
+        ptr = row["parent_pointer"]
+        parent_row = parent["rows"][ptr[1]]
+        require(ptr[0] == "rows" and row["source_position"] == i and
+                parent_row["name"] == row["label"] and
+                [identity(row["candidate"])] == [identity(c) for c in parent_row["candidate_comparisons"]] and
+                row["rebirth"] == 0 and row["paired_individual_id"] is None and
+                row["existing_exact_tuple"] is False,
+                "Duanwu exact row and conditional template, not paired individual")
+        add(9, ["rows", i], row, "INDEXED_ZERO_REBIRTH_PANEL", [row["label"]], [row["candidate"]],
+            {"source_grade": "SEARCH_INDEX_ONLY", "limits": duanwu["limits"]})
     return out
 
 
@@ -3426,7 +3492,10 @@ def verify_recent_period_context(rows):
         "REPORTED_HISTORIC_REWARD_ROLE": 7, "REPORTED_LEVEL1_ACQUISITION_SAMPLE": 1,
         "REPORTED_SKILL_ROUTE_ROLE": 5, "REPORTED_QUEST_REWARD": 1,
         "REPORTED_MARINE_REFERENCE": 14, "REPORTED_MARINE_PARTIAL_BIRTH": 1,
-        "REPORTED_FIRST_PERSON_GROWTH": 4}, "recent context counts")
+        "REPORTED_FIRST_PERSON_GROWTH": 4,
+        "REPORTED_PERIOD_GROWTH_REFERENCE": 6, "REPORTED_PERIOD_GROWTH_AGGREGATE": 2,
+        "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
+        "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     dog = select_period_numeric(rows, name="拉奇魯哥")
@@ -3443,7 +3512,7 @@ def verify_recent_period_context(rows):
             not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
-    require(sum(len(r["candidate_references"]) for r in rows) == 64, "conditional candidate reference count")
+    require(sum(len(r["candidate_references"]) for r in rows) == 74, "conditional candidate reference count")
     attached = [r for r in rows if "saved_configuration_crosscheck" in r]
     require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
             "crosscheck only acquisition and reward parents")
@@ -3517,6 +3586,37 @@ def verify_recent_period_context(rows):
             all(c["conditional_birth"]["enumerated"] == 178750 for c in red["candidate_references"]) and
             all(r["record"]["reported_birth_panel"] is None for r in (growth[0], growth[1], growth[3])),
             "red dinosaur conditional matches not growth trajectory")
+    ref = select_period_numeric(rows, kind="REPORTED_PERIOD_GROWTH_REFERENCE")
+    agg = select_period_numeric(rows, kind="REPORTED_PERIOD_GROWTH_AGGREGATE")
+    context = select_period_numeric(rows, kind="REPORTED_PERIOD_UNCONTROLLED_CONTEXT")
+    require(len(ref) == 6 and len(agg) == 2 and len(context) == 1 and
+            all(not r["candidate_references"] and r["source_grade"] == "DIRECT_DATED_PLAYER_TEXT"
+                for r in ref + agg + context) and context[0]["record"]["reported_hp_growth_upper_inclusive"] == 9,
+            "benchmarks, aggregate-only and uncontrolled context distinct")
+    indexed = select_period_numeric(rows, kind="INDEXED_GROWTH_ENDPOINT_LEAD")
+    require([r["name"] for r in indexed] == ["朵巴奈特", "金格薩貝魯"] and
+            [r["record"]["reported_rebirth"] for r in indexed] == [None, 1] and
+            [r["record"]["calculation"]["total_numerator"] for r in indexed] == [618, 727] and
+            [len(r["candidate_references"]) for r in indexed] == [2, 1],
+            "indexed endpoint and rebirth state")
+    water = select_period_numeric(rows, kind="INDEXED_ACQUISITION_GROWTH_LEAD")
+    require(len(water) == 1 and water[0]["name"] == "水蛇" and
+            water[0]["record"]["initial_level"] is None and
+            [c["template_id"] for c in water[0]["candidate_references"]] == [958] and
+            not select_period_numeric(water, name="卡恩米茲"),
+            "water snake exact source label; no implicit alias")
+    snakes = select_period_numeric(rows, kind="INDEXED_ZERO_REBIRTH_PANEL")
+    require([r["record"]["conditional_joint_matches"] for r in snakes] ==
+            [2727, 947, 1682, None, 2556, 2269] and
+            [r["record"]["existing_same_panel"] for r in snakes if r["record"]["existing_same_panel"]] ==
+            [[{"line": 74, "reported_total": 4.88}]] and
+            snakes[0]["record"]["reported_total"] == 4.87 and
+            len(select_period_numeric(snakes, template=958)) == 2 and
+            all(r["record"]["paired_individual_id"] is None for r in snakes),
+            "Duanwu conditional joint counts, conflict and no pairing")
+    require(all(r["source_grade"] == "SEARCH_INDEX_ONLY" for r in indexed + water + snakes) and
+            all(r["official_identity_verified"] is False for r in rows),
+            "index grade remains visible; no official promotion")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
@@ -3991,7 +4091,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
