@@ -3208,7 +3208,81 @@ def period_numeric_rows(read=read_local):
     for i, row in enumerate(evolution["rows"]):
         add(evolution_pin, "rows", i, row, evolution["sources"][row["source_id"]],
             "REPORTED_EVOLUTION_PANEL", row["name"], row["candidate_references"])
+    attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
+
+
+def attach_duanwu_red_comparisons(rows, read, lane):
+    """Attach comparisons to exact historical parents, never create observations."""
+    skill_path = PREFIX + "TW-CN-duanwu-red-dinosaur-skill-role-boundary.json"
+    skill_blob = "4cbed2e5561e093f1d0fc66b25e89b87035742b6"
+    reward_path = PREFIX + "TW-CN-duanwu-red-reward-generation-comparison.json"
+    reward_blob = "962d29937c39bc30a8aed869ac8ee5a131859f9e"
+    skills = load(skill_path, skill_blob, read)
+    rewards = load(reward_path, reward_blob, read)
+    for doc in (skills, rewards):
+        no_promotion(doc)
+        require(doc["summary"]["official_closures"] == 0, "skill and reward evidence boundary")
+    require(rewards["pins"][0]["path"] == skill_path and
+            rewards["pins"][0]["git_blob"] == skill_blob and
+            skills["pins"][0]["git_blob"] == MASTER and
+            len(skills["rows"]) == len(rewards["rows"]) == 7,
+            "skill-reward parent chain")
+    def fingerprint(c):
+        return c["template_id"], c["row_sha256"], tuple(c["master_pointer"])
+    groups = {}
+    for i, (skill, reward) in enumerate(zip(skills["rows"], rewards["rows"])):
+        require(reward["parent_pointer"] == ["rows", i] and
+                skill["label"] == reward["label"] and fingerprint(skill) == fingerprint(reward) and
+                skill["saved_configured_slots"] == reward["configured_slots"],
+                "skill and reward candidate fingerprint")
+        pin = skills["pins"][skill["parent_pin"]]
+        key = (pin["path"], pin["git_blob"], tuple(skill["parent_pointer"]))
+        groups.setdefault(key, []).append((i, skill, reward))
+    catalogue = PREFIX + "TW-catalogue-51-duanwu-family.json"
+    red = PREFIX + "CN2004-70-first-person-growth-witness.json"
+    require(set(k[0] for k in groups) == {catalogue, red} and len(groups) == 5,
+            "five distinct existing evidence parents")
+    expected_path = catalogue if lane == "catalogue" else red
+    require(lane in ("catalogue", "recent"), "unknown derivative lane")
+    parents = {(r["source"]["path"], r["source"]["git_blob"], tuple(r["source"]["pointer"])): r
+               for r in rows if r["source"]["path"] == expected_path}
+    selected = {k: v for k, v in groups.items() if k[0] == expected_path}
+    require(len(selected) == (4 if lane == "catalogue" else 1) and
+            set(selected).issubset(parents), "exact derivative parent coverage")
+    for key, items in selected.items():
+        parent = parents[key]
+        raw_candidates = parent["record"]["candidate_comparisons" if lane == "catalogue" else "candidate_references"]
+        require([fingerprint(c) for c in raw_candidates] == [fingerprint(s) for _, s, _ in items] and
+                [(c["template_id"], c["row_sha256"]) for c in parent["candidate_references"]] ==
+                [(s["template_id"], s["row_sha256"]) for _, s, _ in items],
+                "derivative agrees with original query candidate references")
+        if lane == "catalogue":
+            require(parent["name"] == items[0][1]["label"] and len(items) == 1 and
+                    parent["record"]["reported_initial_skills"] == items[0][1]["reported_catalogue_initial_skills"] and
+                    parent["record"]["reported_learnable_skills"] == items[0][1]["reported_catalogue_learnable_skills"],
+                    "snake exact catalogue skill roles")
+        else:
+            require(parent["name"] == "红暴" and
+                    [s["template_id"] for _, s, _ in items] == [106, 303, 724] and
+                    all(s["reported_player_skill_absence"]["scope"] ==
+                        "ONE_PLAYER_OWNED_RED_DINOSAUR_NOT_A_VERIFIED_BIRTH_SNAPSHOT" for _, s, _ in items),
+                    "red source label and individual skill context")
+        parent["skill_role_comparison"] = {
+            "source": {"path": skill_path, "git_blob": skill_blob},
+            "qualification": QUAL,
+            "rows": [{"pointer": ["rows", i], "record": s} for i, s, _ in items],
+            "source_context": [x for x in skills["sources"] if
+                               (x["id"] == "CN20040118") == (lane == "recent")],
+            "limits": skills["limits"]}
+        parent["reward_generation_comparison"] = {
+            "source": {"path": reward_path, "git_blob": reward_blob},
+            "qualification": QUAL,
+            "rows": [{"pointer": ["rows", i], "record": r} for i, _, r in items],
+            "code_semantics": rewards["code_semantics"], "limits": rewards["limits"]}
+        if lane == "recent":
+            parent["reward_generation_comparison"]["red_reward"] = rewards["red_reward"]
+            parent["skill_role_comparison"]["red_variant_context"] = skills["red_variant_context"]
 
 
 # Recent accepted receipts: exact source labels and separate role/state lanes.
@@ -3483,6 +3557,7 @@ def recent_period_context(read=read_local):
                 "Duanwu exact row and conditional template, not paired individual")
         add(9, ["rows", i], row, "INDEXED_ZERO_REBIRTH_PANEL", [row["label"]], [row["candidate"]],
             {"source_grade": "SEARCH_INDEX_ONLY", "limits": duanwu["limits"]})
+    attach_duanwu_red_comparisons(out, read, "recent")
     return out
 
 
@@ -3617,6 +3692,23 @@ def verify_recent_period_context(rows):
     require(all(r["source_grade"] == "SEARCH_INDEX_ONLY" for r in indexed + water + snakes) and
             all(r["official_identity_verified"] is False for r in rows),
             "index grade remains visible; no official promotion")
+    joined = [r for r in rows if "skill_role_comparison" in r or "reward_generation_comparison" in r]
+    require(len(joined) == 1 and joined[0] is growth[2], "red derivative only on exact historical parent")
+    red_skills = joined[0]["skill_role_comparison"]
+    red_generation = joined[0]["reward_generation_comparison"]
+    require([x["record"]["saved_configured_slots"][:3] for x in red_skills["rows"]] ==
+            [[1, 2, 110], [1, 2, None], [1, 2, None]] and
+            [x["record"]["conditional_birth_matches"] for x in red_skills["rows"]] == [1640, 1640, 0] and
+            red_generation["red_reward"]["template_id"] == 303 and
+            red_generation["red_reward"]["award_instance_id"] == 352 and
+            red_generation["red_reward"]["same_carrier_instance"]["level"] == [1, 1] and
+            red_generation["red_reward"]["later_script"]["skill_override_field_present"] is False and
+            red_generation["code_semantics"]["creation"]["skill_copy_lines"] == [1665, 1667] and
+            red_generation["code_semantics"]["runtime_executed"] is False,
+            "red configured skills, exact reward instance and static generation boundaries")
+    require([x["record"]["later_comparison"]["positive_routes"] for x in red_generation["rows"]] == [0, 9, 0] and
+            all(not x["record"]["later_comparison"]["lv1_routes"] for x in red_generation["rows"]),
+            "red reward distinct from level-one encounter")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
@@ -3878,6 +3970,25 @@ def verify_period_numeric(rows):
     require(len(select_period_numeric(rows,name="布林特",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat58 query")
     require(len(select_period_numeric(rows,name="艾柏瑞",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat55 query")
     require(len(select_period_numeric(rows,name="司卡奇",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat51 query")
+    snakes = [r for r in rows if "skill_role_comparison" in r or "reward_generation_comparison" in r]
+    require([r["name"] for r in snakes] == ["卡恩格登", "卡恩米茲", "卡恩法爾", "卡恩修比"] and
+            all(r["kind"] == "PLAYER_CATALOGUE_FAMILY_CONTEXT" for r in snakes),
+            "only four exact snake catalogue parents get derivatives")
+    skills = [r["skill_role_comparison"]["rows"][0]["record"] for r in snakes]
+    routes = [r["reward_generation_comparison"]["rows"][0]["record"] for r in snakes]
+    require([r["template_id"] for r in skills] == [957, 958, 959, 960] and
+            all(r["saved_configured_slots"][:3] == [1, 2, 503] and
+                r["reported_catalogue_initial_skills"] == ["攻擊", "防禦", "虛弱"] and
+                r["reported_catalogue_learnable_skills"] == ["嗜血"] for r in skills),
+            "saved configuration and later catalogue roles remain distinct")
+    require(all(r["mixed25"]["positive_routes"] == 1 and
+                r["mixed25"]["double_flag_routes"] == 0 and
+                [v["floor"] for v in r["later_comparison"]["lv1_routes"]] == [7025, 147] and
+                [len(v["map_candidates"]) for v in r["later_comparison"]["lv1_routes"]] == [1, 2] and
+                not r["official_acquisition_verified"] for r in routes),
+            "eight later routes and four conflicting headers, no official capture")
+    require(all("red_reward" not in r["reward_generation_comparison"] for r in snakes),
+            "no reward transfer from red dinosaur to snakes")
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
