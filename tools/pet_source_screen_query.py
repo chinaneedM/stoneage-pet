@@ -3356,6 +3356,42 @@ def recent_period_context(read=read_local):
                 "marine reference is not a measured sample")
         add(5, ["rows", i], row, "REPORTED_MARINE_REFERENCE", [row["label"]],
             row["candidate_references"], {"source_family": sea["source_family"]})
+    # Both accepted marine replays are derivatives of the same 14 reference rows.
+    # Preserve unmatched coordinates and conditional candidate identity.
+    floor_path = PREFIX + "CN2003-marine-same-carrier-named-floor-replay.json"
+    floor_blob = "a96bd5bad14e328c3eacfff8725e8c92987f6a0f"
+    capture_path = PREFIX + "CN2003-marine-capture-gate-priority-replay.json"
+    capture_blob = "42a593510565b036e3134ee4edd2309368b82043"
+    floor = load(floor_path, floor_blob, read)
+    capture = load(capture_path, capture_blob, read)
+    for doc in (floor, capture):
+        no_promotion(doc)
+        require(doc["summary"]["official_closures"] == 0 and
+                doc["original_assets_published"] is False, "marine derivative boundary")
+    require(floor["pins"][0]["path"] == PREFIX + pins[5][0] and
+            floor["pins"][0]["git_blob"] == pins[5][1] and
+            capture["pins"][0]["path"] == floor_path and
+            capture["pins"][0]["git_blob"] == floor_blob,
+            "marine derivative parent chain")
+    marine = [r for r in out if r["kind"] == "REPORTED_MARINE_REFERENCE"]
+    require(len(marine) == len(floor["rows"]) == len(capture["rows"]) == 14,
+            "marine derivative coverage")
+    for i, (parent, frow, crow) in enumerate(zip(marine, floor["rows"], capture["rows"])):
+        require(parent["source"]["pointer"] == frow["parent_pointer"] == crow["parent_pointer"] == ["rows", i] and
+                parent["name"] == frow["label"] == crow["label"] and
+                [identity(c) for c in parent["candidate_references"]] ==
+                [identity(c) for c in frow["candidate_references"]] ==
+                [identity(c) for c in crow["candidate_references"]],
+                "marine exact parent and candidate fingerprints")
+        require([p["point"] for p in crow["points"]] == frow["reported_points"] and
+                crow["floor"] == frow["expected_comparison_floor"],
+                "marine printed points and conditional floor")
+        parent["named_floor_comparison"] = {
+            "source": {"path": floor_path, "git_blob": floor_blob, "pointer": ["rows", i]},
+            "qualification": QUAL, "record": frow, "limits": floor["limits"]}
+        parent["capture_configuration_comparison"] = {
+            "source": {"path": capture_path, "git_blob": capture_blob, "pointer": ["rows", i]},
+            "qualification": QUAL, "record": crow, "limits": capture["limits"]}
     require(len(partial["rows"]) == 1 and partial["pins"][0]["git_blob"] == pins[5][1],
             "partial report separate source")
     row = partial["rows"][0]
@@ -3429,6 +3465,20 @@ def verify_recent_period_context(rows):
             and not select_period_numeric(marine, name="史卡魯")
             and not select_period_numeric(marine, name="洛比特"),
             "one source family; exact printed labels; no Lobite duplication")
+    require(all("named_floor_comparison" in r and "capture_configuration_comparison" in r for r in marine)
+            and not any("capture_configuration_comparison" in r for r in rows if r["kind"] != "REPORTED_MARINE_REFERENCE"),
+            "marine derivatives only on exact reference parents")
+    capture_rows = [r["capture_configuration_comparison"]["record"] for r in marine]
+    points = [p for r in capture_rows for p in r["points"]]
+    candidates = [c for r in capture_rows for c in r["candidate_references"]]
+    require(len(points) == 17 and sum(bool(p["selected_candidate_hits"]) for p in points) == 14 and
+            [(r["label"], p["point"]) for r in capture_rows for p in r["points"] if not p["selected_candidate_hits"]]
+            == [("史卡特", [127, 180]), ("斯达克", [367, 114]), ("罗特克拉", [151, 439])] and
+            len(candidates) == 15 and sum(c["level1_route_count"] for c in candidates) ==
+            sum(c["route_no_item_gate_count"] for c in candidates) ==
+            sum(c["route_no_event_replacement_count"] for c in candidates) == 40 and
+            not any(c["capture_item_table_match"] or c["official_capture_verified"] for c in candidates),
+            "marine route counts and unresolved points retained")
     air_ref = select_period_numeric(marine, name="艾柏瑞")[0]["record"]
     require(air_ref["reference_panel"] == [69, 13, 10, 12] and
             air_ref["variant_reference_panel"] == [69, 13, 9, 12] and
