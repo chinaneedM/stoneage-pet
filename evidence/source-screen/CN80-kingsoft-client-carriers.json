@@ -1,0 +1,189 @@
+{
+  "schema": "stoneage.pet.cn80.kingsoft_carrier_sources.r1",
+  "date": "2026-12-02",
+  "scope": "Mainland official-PC source discovery for the eight R124 ice-region actor and encounter gaps.",
+  "pet_base": "e4f2b262a5cbab97e21a99a65f9fe7220075ea2e",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "reuse_pins": [
+    {
+      "commit": "e4f2b262a5cbab97e21a99a65f9fe7220075ea2e",
+      "path": "evidence/source-screen/R124-ice-region-encounter-alignment.json",
+      "git_blob": "57d0e4db961d9c1289db20ab6cc247a92886e489"
+    },
+    {
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "docs/SOURCE-REGISTRY.md",
+      "git_blob": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0"
+    },
+    {
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-LATE-CLIENT-CANDIDATE-LEDGER-R1.json",
+      "git_blob": "b0c51ec78e584fecef9c61c80164852cd69e64ea"
+    },
+    {
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-PET75-YEAR2006-FIVE-REGION-BOUNDED-AUDIT-R1.json",
+      "git_blob": "f822e63a02fe8dcfa3830eaab349e4f3d611e425"
+    }
+  ],
+  "publisher_retail_route": {
+    "source": {
+      "url": "https://news.17173.com/z/stoneage/newsa/index.shtml",
+      "http_status": 200,
+      "response_bytes": 38652,
+      "response_sha256": "cc630bdf30e1506a283eabc401aa293eae646e325f3b3bcf944e3b37a14083be"
+    },
+    "link_caption": "客户端珍藏包全国上市",
+    "target": "http://www.wayi.com.cn/zhuanqu/shiqi/zt/0224/khd.shtml",
+    "archive_availability": {
+      "url": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.wayi.com.cn%2Fzhuanqu%2Fshiqi%2Fzt%2F0224%2Fkhd.shtml&timestamp=20060316",
+      "http_status": 200,
+      "response_bytes": 304,
+      "response_sha256": "7f2709fbdd9bf5c3a6fdf792fa65215a9f8939feaeaa5de8f66e9207231370d9"
+    },
+    "archive_snapshot": {
+      "timestamp_utc": "20060405051024",
+      "availability_index_status": 200,
+      "url": "http://web.archive.org/web/20060405051024/http://www.wayi.com.cn:80/zhuanqu/shiqi/zt/0224/khd.shtml",
+      "page_body_retrieved": false
+    },
+    "replay_results": [
+      {
+        "url": "https://web.archive.org/web/20060405051024/http://www.wayi.com.cn:80/zhuanqu/shiqi/zt/0224/khd.shtml",
+        "http_status": 503,
+        "failure": "upstream connection timeout"
+      },
+      {
+        "url": "https://web.archive.org/web/20060405051024id_/http://www.wayi.com.cn:80/zhuanqu/shiqi/zt/0224/khd.shtml",
+        "http_status": 503,
+        "failure": "upstream connection timeout"
+      },
+      {
+        "url": "http://web.archive.org/web/20060405051024/http://www.wayi.com.cn:80/zhuanqu/shiqi/zt/0224/khd.shtml",
+        "http_status": null,
+        "failure": "request timed out"
+      }
+    ],
+    "cdx_result": "HTTP_503_CONNECTION_TIMEOUT",
+    "arquivo_index_items": 0,
+    "live_origin_response": {
+      "http_status": 200,
+      "classification": "DOMAIN_PARKING_HTML",
+      "bytes": 3095,
+      "sha256": "0d9165fc32459199b3a59ae4b495296c50c00783367650138c5e8d5ddee067f3"
+    },
+    "published_disc_filename": null,
+    "disc_image_sha256": null,
+    "retail_package_contents_verified": false
+  },
+  "download_listing_routes": {
+    "skycn": {
+      "source": {
+        "url": "https://www.t78.net/soft/youxi/31385.html",
+        "http_status": 200,
+        "response_bytes": 16064,
+        "response_sha256": "4b153de2e97357cfe83d3882bf110db6a4c45bade2c9b85a8a9c88d4fbe0b903"
+      },
+      "displayed_date": "2010-07-22",
+      "filename": "sa8_8018.rar",
+      "exact_href": "http://lscnc.skycn.com:8080/down/sa8_8018.rar",
+      "scope": "Later third-party page titled Mainland 8.0 client. The surrounding copy mentions the 2006-03-30 manual update, a sound fix and a registry utility. Association of the linked RAR with any one of those payload descriptions is open.",
+      "range_probe": {
+        "as_printed_http": 503,
+        "same_host_https": 503,
+        "rar_signature_found": false,
+        "actual_range_returned": false
+      },
+      "archive_indexes": {
+        "wayback_cdx": "HTTP_503_CONNECTION_TIMEOUT",
+        "wayback_availability": "NO_CLOSEST_SNAPSHOT_RETURNED",
+        "arquivo_response_items": 0
+      },
+      "archive_payload_sha256": null
+    },
+    "zgdoc": {
+      "source": {
+        "url": "https://www.zgdoc.com/showinfo-214-6727-0.html",
+        "http_status": 200,
+        "response_bytes": 34097,
+        "response_sha256": "2162f1e44e3ea0b40477629023eb646ab0b0be720cce8bec0231dcd4b1828e01"
+      },
+      "displayed_date": "2008-09-10",
+      "download_endpoint": "https://www.zgdoc.com/e/DownSys/DownSoft/?classid=214&id=6727&pathid=0",
+      "classification": "LOGIN_GATE_NO_PUBLIC_PAYLOAD_LINK",
+      "qualification": "Similar title and body copy. No independent archive identity established."
+    },
+    "legacy_17173_download_index": {
+      "url": "https://download.17173.com/game/27/",
+      "http_status": 404,
+      "qualification": "Legacy path reconstructed from migrated anchor attributes."
+    },
+    "prior_8016": {
+      "url": "http://cdl.wayi.com.cn/sa8_8016.rar",
+      "qualification": "Previously registered distinct URL and filename. Release and byte identity with 8018 remain open."
+    }
+  },
+  "deployment_context": [
+    {
+      "source": {
+        "url": "https://games.sina.com.cn/o/n/2006-02-20/1055142933.shtml",
+        "http_status": 200,
+        "response_bytes": 52515,
+        "response_sha256": "d68c27cfdd73c887b1e7a4d81e5357601d3bf2b500a99eb29ccecde7e5b5816e"
+      },
+      "date": "2006-02-20",
+      "role": "March 9 is the announced date."
+    },
+    {
+      "source": {
+        "url": "https://news.17173.com/content/2006-03-16/20060316100702181.shtml",
+        "http_status": 200,
+        "response_bytes": 55245,
+        "response_sha256": "c3280bfce8224a2201e39a655bd5eea0d9e05452594ddedf6daa2c2aa6d3d90f"
+      },
+      "date": "2006-03-16",
+      "role": "Same-day launch reporting gives March 16."
+    },
+    {
+      "source": {
+        "url": "https://news.17173.com/content/2006-03-16/20060316103940672.shtml",
+        "http_status": 200,
+        "response_bytes": 60372,
+        "response_sha256": "115c2cc29a24980b307c6482406138c41fd9c432227f9d5704a5c68a0ad297c5"
+      },
+      "date": "2006-03-16",
+      "role": "Existing operator interview identifies Kingsoft New StoneAge as 8.0 and describes incompatible legacy character transfer, citing pet and system differences. The previously registered scope is reused."
+    }
+  ],
+  "local_readback_after_workspace_restart": {
+    "portal": {
+      "bytes": 38652,
+      "sha256": "cc630bdf30e1506a283eabc401aa293eae646e325f3b3bcf944e3b37a14083be",
+      "exact_initial_response_match": true
+    },
+    "mirror": {
+      "bytes": 16064,
+      "sha256": "4b153de2e97357cfe83d3882bf110db6a4c45bade2c9b85a8a9c88d4fbe0b903",
+      "exact_initial_response_match": true
+    },
+    "availability": {
+      "bytes": 304,
+      "sha256": "7f2709fbdd9bf5c3a6fdf792fa65215a9f8939feaeaa5de8f66e9207231370d9",
+      "exact_initial_response_match": true
+    }
+  },
+  "limits": [
+    "The product-page archive index supports an exact contemporaneous locator. HTTP failures and empty exact indexes are bounded observations.",
+    "The 2006 Kingsoft release context supplies no same-build proof for Taiwan 2005 8.0 or mainland 2011–2012 8.5.",
+    "No authenticated actor graphic, encounter table or capture flag was obtained."
+  ],
+  "summary": {
+    "new_distinct_carrier_leads": 2,
+    "exact_publisher_page_archive_index_records": 1,
+    "original_page_bodies_replayed": 0,
+    "original_client_or_server_bytes_retrieved": 0,
+    "official_pet_field_closures": 0
+  },
+  "next": "Reopen the publisher path on successful archive replay or freely available product metadata identifying the media. Reopen 8018 upon a new accessible independent source. Continue seeking dated named battle screenshots or same-deployment original encounter and actor rows.",
+  "original_assets_published": false
+}
