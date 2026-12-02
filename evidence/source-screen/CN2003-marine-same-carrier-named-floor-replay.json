@@ -1,0 +1,2245 @@
+{
+  "schema": "stoneage.pet.cn2003_marine_same_carrier_named_floor_replay.r1",
+  "date": "2026-12-02",
+  "pet_base": "53e5554ad778460f7404b399913a9d5509f1f19b",
+  "scope": "Later community PC comparison carrier only; original official deployment unverified. Replay all positive level-one routes for 15 conditional templates; link existing R18 header evidence by exact carrier commit. No new historical source observations or map module writes.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "53e5554ad778460f7404b399913a9d5509f1f19b",
+      "path": "evidence/source-screen/CN2003-sea-reference-panel-comparison.json",
+      "git_blob": "0403b2f6a15246d265bda228d4137e32ad84545a"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemy1.txt",
+      "git_blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/group1.txt",
+      "git_blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/encount.txt",
+      "git_blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemybase1.txt",
+      "git_blob": "a19a508975e3a982fada323861b35b2edab79349"
+    }
+  ],
+  "comparison_carrier": {
+    "repository": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "table_rows": {
+      "gmsv/data/enemy1.txt": 2958,
+      "gmsv/data/group1.txt": 1392,
+      "gmsv/data/encount.txt": 1197,
+      "gmsv/data/enemybase1.txt": 1816
+    },
+    "map_tree_path_blob_size_rechecked": true,
+    "raw_map_headers_not_reread": true,
+    "parser": "Replay byte-derived numeric columns using R17 width, positive group/enemy weights, unique template base, pet flag 1; first/all counts and first level-one route exactly matched archived R17 for all 15 candidates. Map names reuse previously decoded R18, no new extraction.",
+    "rectangle_rule": "Inclusive, unordered endpoints normalized; target floor chosen explicitly from source label; local landmark not confirmed. No gate or encounter runtime simulated."
+  },
+  "map_headers": [
+    {
+      "floor": 147,
+      "archive_pointer": [
+        "rows",
+        7
+      ],
+      "status": "CONFLICTING_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/147",
+          "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+          "bytes": 3644,
+          "width": 30,
+          "height": 30,
+          "name_raw_sha256": "4d8d0818fc5b90bb62ec14ca470c68ec27e293a292e5bb451c33bda90bb87229",
+          "header_sha256": "388882e055b819bc46554ee541c44d43bdef9e2824930b8fbd1cb61ec389ae2b",
+          "names": {
+            "gb18030": "魔王竞技场|0",
+            "cp950": "藹卼噥撮部|0"
+          }
+        },
+        {
+          "path": "gmsv/data/map/family/147",
+          "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+          "bytes": 129644,
+          "width": 180,
+          "height": 180,
+          "name_raw_sha256": "2511ca1b11905f64084d42677e1971e3631396d2dc63fdc6f8fc3a9d21e7930e",
+          "header_sha256": "5129e1e2163b55baf49dc648852ed0f9fee97ee70f402d60b641bfd558a8d9f2",
+          "names": {
+            "gb18030": "瑞尔亚斯大陆",
+            "cp950": null
+          }
+        }
+      ]
+    },
+    {
+      "floor": 817,
+      "archive_pointer": [
+        "rows",
+        23
+      ],
+      "status": "UNIQUE_HEADER",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/80map/817",
+          "blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "bytes": 960044,
+          "width": 400,
+          "height": 600,
+          "name_raw_sha256": "f757bc4e9fecfd180c36358800afce5d6b39f35f59e09b5ff6c60279771c834d",
+          "header_sha256": "ec92e7e99f4fb4552fa5d48e859eff40992373c1c0035bfc0fd04dc8f44b430b",
+          "names": {
+            "gb18030": "泪之海海底|0",
+            "cp950": "濡眳漆漆菁|0"
+          }
+        }
+      ]
+    },
+    {
+      "floor": 7025,
+      "archive_pointer": [
+        "rows",
+        43
+      ],
+      "status": "UNIQUE_HEADER",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/7025",
+          "blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "bytes": 90044,
+          "width": 150,
+          "height": 150,
+          "name_raw_sha256": "064bceb944f28a019a62e0004ffe38a73960345c784b4bef349bbd73e7e6ec76",
+          "header_sha256": "088173c3a51a4f4374400297c5866beae7ff58d7111be11652249262c592ebe2",
+          "names": {
+            "gb18030": "饲养丛林",
+            "cp950": "侞欱椒輿"
+          }
+        }
+      ]
+    },
+    {
+      "floor": 8000,
+      "archive_pointer": [
+        "rows",
+        47
+      ],
+      "status": "UNIQUE_HEADER",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/namidanoumi/hole/8000",
+          "blob": "6f5e40f7adb54b0e5afb8ca5918bf83173d4f538",
+          "bytes": 14444,
+          "width": 60,
+          "height": 60,
+          "name_raw_sha256": "30ca125f896203f6b5cabe174be50c6f818ab4dd0a3729d3037720f5bfdd69f8",
+          "header_sha256": "b59c9685db4cb210dfa45ab1d520970ab18ae84d7d035f528e912a1d530def95",
+          "names": {
+            "gb18030": "史东尔换气道",
+            "cp950": "妢陲嫌遙ァ耋"
+          }
+        }
+      ]
+    },
+    {
+      "floor": 8009,
+      "archive_pointer": [
+        "rows",
+        49
+      ],
+      "status": "UNIQUE_HEADER",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/namidanoumi/hole/8009",
+          "blob": "32efe00232892cebefbe52fb1962a3a13dcfab1c",
+          "bytes": 14444,
+          "width": 60,
+          "height": 60,
+          "name_raw_sha256": "41b5c9912d22f3f574f4eccd68156693d26ecc543ee56b02174d300d6f70fd18",
+          "header_sha256": "5344d1dd00decd62c5afcea3271dd5e988ae2371bd592afd9fa09c1320f930bf",
+          "names": {
+            "gb18030": "沙己夫换气道",
+            "cp950": "伈撩痲遙ァ耋"
+          }
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "label": "史卡鲁",
+      "parent_pointer": [
+        "rows",
+        0
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          331,
+          233
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 1110,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "comparison_status": "SAME_ID_DIFFERENT_TAIL",
+          "all_positive_routes": 20,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                331,
+                226,
+                337,
+                234
+              ],
+              "encounter_index": 1031,
+              "encounter_row_ordinal": 967,
+              "group_id": 1276,
+              "enemy_id": 2138,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                331,
+                233
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "史卡特",
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          127,
+          180
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 1109,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            442
+          ],
+          "row_sha256": "5b9795cf791c9a5aaebfa8bed5693f144cc4ae76276298e95786efd7b295589a",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                116,
+                273,
+                122,
+                280
+              ],
+              "encounter_index": 1032,
+              "encounter_row_ordinal": 968,
+              "group_id": 1277,
+              "enemy_id": 2137,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                127,
+                180
+              ],
+              "matching_route_ordinals": []
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "多格斯",
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "reported_map": "泪之海沙已夫换气道",
+      "reported_points": [
+        [
+          38,
+          23
+        ]
+      ],
+      "expected_comparison_floor": 8009,
+      "name_relation": "EXPLICIT_己_已_SPELLING_CANDIDATE",
+      "candidate_references": [
+        {
+          "template_id": 1068,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            409
+          ],
+          "row_sha256": "54d0bf37f59bd00dc4a5d388f56048955f3fcc0f5e41ab027a5b24c80697266c",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 15,
+          "level1_positive_routes": [
+            {
+              "floor": 8009,
+              "rect": [
+                32,
+                22,
+                39,
+                26
+              ],
+              "encounter_index": 1037,
+              "encounter_row_ordinal": 973,
+              "group_id": 1285,
+              "enemy_id": 2084,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                38,
+                23
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "卡特",
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "reported_map": "泪之海史东尔换气道",
+      "reported_points": [
+        [
+          29,
+          33
+        ]
+      ],
+      "expected_comparison_floor": 8000,
+      "name_relation": "SAME_AIRWAY_NAME",
+      "candidate_references": [
+        {
+          "template_id": 1066,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            407
+          ],
+          "row_sha256": "569ec116a89fe8f279d8033be544aa74e7b07c00cd46147f0c0303b46bb026fc",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 26,
+          "level1_positive_routes": [
+            {
+              "floor": 8000,
+              "rect": [
+                25,
+                32,
+                29,
+                37
+              ],
+              "encounter_index": 1035,
+              "encounter_row_ordinal": 971,
+              "group_id": 1279,
+              "enemy_id": 2082,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                29,
+                33
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "西斯达",
+      "parent_pointer": [
+        "rows",
+        4
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          326,
+          26
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 126,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            86
+          ],
+          "row_sha256": "1b51bda1f5c11e0c28da683d15f6b1080d59df578cdab0fe21b67b4e09bd6b2b",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 9,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                325,
+                25,
+                329,
+                35
+              ],
+              "encounter_index": 1028,
+              "encounter_row_ordinal": 964,
+              "group_id": 1273,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                81,
+                1,
+                149,
+                18
+              ],
+              "encounter_index": 1093,
+              "encounter_row_ordinal": 1011,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                51,
+                129,
+                1,
+                149
+              ],
+              "encounter_index": 1108,
+              "encounter_row_ordinal": 1025,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                127,
+                8,
+                136,
+                15
+              ],
+              "encounter_index": 1110,
+              "encounter_row_ordinal": 1027,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                29,
+                22,
+                36,
+                27
+              ],
+              "encounter_index": 1117,
+              "encounter_row_ordinal": 1034,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                16,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                81,
+                1,
+                149,
+                18
+              ],
+              "encounter_index": 1163,
+              "encounter_row_ordinal": 1080,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                51,
+                129,
+                1,
+                149
+              ],
+              "encounter_index": 1178,
+              "encounter_row_ordinal": 1094,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                127,
+                8,
+                136,
+                15
+              ],
+              "encounter_index": 1180,
+              "encounter_row_ordinal": 1096,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                29,
+                22,
+                36,
+                27
+              ],
+              "encounter_index": 1187,
+              "encounter_row_ordinal": 1103,
+              "group_id": 1382,
+              "enemy_id": 2410,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                16,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                326,
+                26
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "斯达克",
+      "parent_pointer": [
+        "rows",
+        5
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          358,
+          167
+        ],
+        [
+          367,
+          114
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 125,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            85
+          ],
+          "row_sha256": "b494a87f1009ce6351f3f34175334038628bbdddf10dad56a1942dc94f314cbc",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 7,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                356,
+                163,
+                360,
+                170
+              ],
+              "encounter_index": 1030,
+              "encounter_row_ordinal": 966,
+              "group_id": 1275,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                1,
+                19,
+                70,
+                38
+              ],
+              "encounter_index": 1094,
+              "encounter_row_ordinal": 1012,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                1,
+                129,
+                50,
+                149
+              ],
+              "encounter_index": 1107,
+              "encounter_row_ordinal": 1024,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                33,
+                111,
+                42,
+                116
+              ],
+              "encounter_index": 1111,
+              "encounter_row_ordinal": 1028,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                1,
+                19,
+                70,
+                38
+              ],
+              "encounter_index": 1164,
+              "encounter_row_ordinal": 1081,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                1,
+                129,
+                50,
+                149
+              ],
+              "encounter_index": 1177,
+              "encounter_row_ordinal": 1093,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                33,
+                111,
+                42,
+                116
+              ],
+              "encounter_index": 1181,
+              "encounter_row_ordinal": 1097,
+              "group_id": 1383,
+              "enemy_id": 2409,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                358,
+                167
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            },
+            {
+              "point": [
+                367,
+                114
+              ],
+              "matching_route_ordinals": []
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "史菲洛",
+      "parent_pointer": [
+        "rows",
+        6
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          159,
+          83
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 134,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            94
+          ],
+          "row_sha256": "6af6a814657bffb64ab184ac4b9318c6babcd4226f4aa896ab46d5db03952125",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 7,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                158,
+                82,
+                164,
+                92
+              ],
+              "encounter_index": 1025,
+              "encounter_row_ordinal": 961,
+              "group_id": 1267,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                71,
+                19,
+                149,
+                38
+              ],
+              "encounter_index": 1095,
+              "encounter_row_ordinal": 1013,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                111,
+                111,
+                149,
+                128
+              ],
+              "encounter_index": 1106,
+              "encounter_row_ordinal": 1023,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                90,
+                111,
+                101,
+                117
+              ],
+              "encounter_index": 1109,
+              "encounter_row_ordinal": 1026,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                71,
+                19,
+                149,
+                38
+              ],
+              "encounter_index": 1165,
+              "encounter_row_ordinal": 1082,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                111,
+                111,
+                149,
+                128
+              ],
+              "encounter_index": 1176,
+              "encounter_row_ordinal": 1092,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                90,
+                111,
+                101,
+                117
+              ],
+              "encounter_index": 1179,
+              "encounter_row_ordinal": 1095,
+              "group_id": 1384,
+              "enemy_id": 2418,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                159,
+                83
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "史克杰",
+      "parent_pointer": [
+        "rows",
+        7
+      ],
+      "reported_map": "泪之海沙己夫洞前",
+      "reported_points": [
+        [
+          55,
+          161
+        ],
+        [
+          54,
+          161
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 133,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            93
+          ],
+          "row_sha256": "f57a7b5860dbe86c9674a35a77f3752e8fbc77afb9e250e512115c189d73fad4",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 38,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                49,
+                157,
+                57,
+                161
+              ],
+              "encounter_index": 1026,
+              "encounter_row_ordinal": 962,
+              "group_id": 1266,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                1,
+                39,
+                67,
+                56
+              ],
+              "encounter_index": 1096,
+              "encounter_row_ordinal": 1014,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                1,
+                111,
+                110,
+                128
+              ],
+              "encounter_index": 1105,
+              "encounter_row_ordinal": 1022,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 7025,
+              "rect": [
+                127,
+                8,
+                136,
+                15
+              ],
+              "encounter_index": 1110,
+              "encounter_row_ordinal": 1027,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                1,
+                39,
+                67,
+                56
+              ],
+              "encounter_index": 1166,
+              "encounter_row_ordinal": 1083,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                35,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                1,
+                111,
+                110,
+                128
+              ],
+              "encounter_index": 1175,
+              "encounter_row_ordinal": 1091,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            },
+            {
+              "floor": 147,
+              "rect": [
+                127,
+                8,
+                136,
+                15
+              ],
+              "encounter_index": 1180,
+              "encounter_row_ordinal": 1096,
+              "group_id": 1385,
+              "enemy_id": 2417,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                5
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                55,
+                161
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            },
+            {
+              "point": [
+                54,
+                161
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "贝瑞里",
+      "parent_pointer": [
+        "rows",
+        8
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          363,
+          114
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 128,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            88
+          ],
+          "row_sha256": "f08c7fa080765f9bc25518659afd539ec12027b26225993b6c2a4258f6965b83",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                359,
+                107,
+                368,
+                116
+              ],
+              "encounter_index": 1029,
+              "encounter_row_ordinal": 965,
+              "group_id": 1274,
+              "enemy_id": 2412,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                363,
+                114
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "多瑞里",
+      "parent_pointer": [
+        "rows",
+        9
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          74,
+          366
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 127,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            87
+          ],
+          "row_sha256": "52aa5daad03c49bb8a0e1f20e691d78210039d01268fb6efa078aa46efac37c7",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                74,
+                359,
+                80,
+                371
+              ],
+              "encounter_index": 1033,
+              "encounter_row_ordinal": 969,
+              "group_id": 1278,
+              "enemy_id": 2411,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                74,
+                366
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "呼萨瑞",
+      "parent_pointer": [
+        "rows",
+        10
+      ],
+      "reported_map": "泪之海沙已夫换气道",
+      "reported_points": [
+        [
+          17,
+          30
+        ]
+      ],
+      "expected_comparison_floor": 8009,
+      "name_relation": "EXPLICIT_己_已_SPELLING_CANDIDATE",
+      "candidate_references": [
+        {
+          "template_id": 122,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            82
+          ],
+          "row_sha256": "5ac0bbd7f45ba63896c1e9097f2b5a72d9a3fd79f56df00bfe1392e074e4855b",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 8009,
+              "rect": [
+                12,
+                28,
+                17,
+                31
+              ],
+              "encounter_index": 1038,
+              "encounter_row_ordinal": 974,
+              "group_id": 1284,
+              "enemy_id": 2405,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                17,
+                30
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "艾柏瑞",
+      "parent_pointer": [
+        "rows",
+        11
+      ],
+      "reported_map": "泪之海史东尔换气道",
+      "reported_points": [
+        [
+          44,
+          15
+        ]
+      ],
+      "expected_comparison_floor": 8000,
+      "name_relation": "SAME_AIRWAY_NAME",
+      "candidate_references": [
+        {
+          "template_id": 121,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 8000,
+              "rect": [
+                41,
+                14,
+                45,
+                18
+              ],
+              "encounter_index": 1036,
+              "encounter_row_ordinal": 972,
+              "group_id": 1283,
+              "enemy_id": 2404,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                44,
+                15
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        },
+        {
+          "template_id": 995,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 0,
+          "level1_positive_routes": [],
+          "point_matches": [
+            {
+              "point": [
+                44,
+                15
+              ],
+              "matching_route_ordinals": []
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "罗特克拉",
+      "parent_pointer": [
+        "rows",
+        12
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          151,
+          439
+        ],
+        [
+          150,
+          436
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 1096,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            433
+          ],
+          "row_sha256": "7aaba570c8d6911e769af1e6e22356684497d4691082b0fd2cdfc308ee998a66",
+          "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "all_positive_routes": 1,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                146,
+                431,
+                161,
+                438
+              ],
+              "encounter_index": 1045,
+              "encounter_row_ordinal": 981,
+              "group_id": 1296,
+              "enemy_id": 2120,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                151,
+                439
+              ],
+              "matching_route_ordinals": []
+            },
+            {
+              "point": [
+                150,
+                436
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    },
+    {
+      "label": "罗多克雷",
+      "parent_pointer": [
+        "rows",
+        13
+      ],
+      "reported_map": "泪之海",
+      "reported_points": [
+        [
+          324,
+          28
+        ]
+      ],
+      "expected_comparison_floor": 817,
+      "name_relation": "SEA_AREA_LABEL_OR_LOCAL_LANDMARK_TO_UNIQUE_SEA_HEADER",
+      "candidate_references": [
+        {
+          "template_id": 1095,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "comparison_status": "SAME_ID_DIFFERENT_TAIL",
+          "all_positive_routes": 12,
+          "level1_positive_routes": [
+            {
+              "floor": 817,
+              "rect": [
+                323,
+                22,
+                336,
+                39
+              ],
+              "encounter_index": 1044,
+              "encounter_row_ordinal": 980,
+              "group_id": 1295,
+              "enemy_id": 2119,
+              "level": [
+                1,
+                1
+              ],
+              "group_item_gates": [
+                -1,
+                -1
+              ],
+              "event_fields": [
+                -1,
+                -1,
+                -1
+              ],
+              "weights": [
+                1,
+                1
+              ],
+              "encounter_rate_fields": [
+                1,
+                3
+              ]
+            }
+          ],
+          "point_matches": [
+            {
+              "point": [
+                324,
+                28
+              ],
+              "matching_route_ordinals": [
+                0
+              ]
+            }
+          ],
+          "official_identity_verified": false,
+          "official_capture_verified": false
+        }
+      ],
+      "official_map_or_capture_verified": false
+    }
+  ],
+  "summary": {
+    "source_labels": 14,
+    "template_candidates": 15,
+    "all_positive_routes": 140,
+    "level1_positive_routes": 40,
+    "reported_points": 17,
+    "matched_points": 14,
+    "labels_with_named_floor_and_point_match": 13,
+    "official_closures": 0
+  },
+  "limits": [
+    "A named header and positive level-one route in the same later carrier is a stronger conditional join, not evidence of official historical same deployment or actual catchability.",
+    "Three unmatched printed points are not corrected or dropped. The same-name candidate 995 has no positive route. Raw map bytes were not reacquired; exact archived headers were verified against live immutable tree metadata.",
+    "Group item gates, event fields and weights remain source fields; no probability or actual capture claim. No proprietary payload published."
+  ],
+  "next": "Attach derivative map join to existing 14 marine reference records by exact parent pointer and candidate fingerprint; retain three conflicting points. Continue original official same-deployment encounter/birth/reward sources.",
+  "original_assets_published": false
+}
