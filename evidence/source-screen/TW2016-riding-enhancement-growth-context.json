@@ -1,0 +1,984 @@
+{
+  "schema": "stoneage.pet.tw_riding_enhancement_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "d879b4e2599b3e99138e46b768dd4fbea438716b",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC Taiwan player reports, enhancement state distinct from base and rebirth; not original official configuration",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d879b4e2599b3e99138e46b768dd4fbea438716b",
+      "path": "evidence/source-screen/legacy-residual-bird-field-delta.json",
+      "git_blob": "b7e32904cc6039b869328e2aab49c652c1e497ef"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    }
+  ],
+  "sources": [
+    {
+      "id": "TW2016-2017-RIDE",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=79824",
+      "edited": "2017-02-13",
+      "earliest_visible_reply": "2016-03-31",
+      "access": "INDEXED_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "qualification": "PLAYER_COMPILATION_NOT_OPERATOR_NOTICE",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2016-2017-RIDE-REPLIES",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&gothis=291807&page=1&snA=79824",
+      "access": "INDEXED_EXTENDED_TEXT",
+      "qualification": "same discussion family, includes 2016-04-10 edited paired endpoint report",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2018-RIDE-ARCHIVE",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4959",
+      "edited": "2018-07-03",
+      "access": "INDEXED_EXTENDED_TEXT",
+      "qualification": "same author archived revision, not independent corroboration",
+      "bytes_verified": false
+    }
+  ],
+  "reported_rules": {
+    "minimum_pet_level": 140,
+    "listed_rebirth_states": [
+      0,
+      1
+    ],
+    "mount_required": true,
+    "avoid_duplicate_same_mount": true,
+    "retains_birth_skills": true,
+    "other_skills_removed": true,
+    "manor_cost": {
+      "item": "時光果實",
+      "count": 1
+    },
+    "arena_cost_not_established": true,
+    "chief_home_entry": "family invitation or manor membership reported",
+    "second_rebirth_comment": "a separate reply describes a two-pet method; unresolved conflict with initial restrictions",
+    "reported_noneligible": [
+      "吉比",
+      "魯比",
+      "薩格魯",
+      "瑪斯貝卡",
+      "卡特利奴",
+      "畢努基",
+      "瑞里西爾"
+    ],
+    "reported_special_raising_routes": [
+      "霍爾克",
+      "奇寶"
+    ],
+    "official_configuration_verified": false
+  },
+  "rows": [
+    {
+      "label": "左迪洛斯",
+      "reported_trainer_location": "village_chief_home",
+      "reported_village": "瑪麗那絲",
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            66
+          ],
+          "template_id": 105,
+          "row_sha256": "4f64ded05756b4766d0d841da7413b3b69266dd06ecc871981134a916ba8341b",
+          "graphic": 100372
+        },
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            170
+          ],
+          "template_id": 302,
+          "row_sha256": "4ee5141c63814cbca7694bed974057772254de3d18634a0e9aed2072bbbf57d1",
+          "graphic": 100372
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "reported_trainer_location": "village_chief_home",
+      "reported_village": "薩姆吉爾",
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            67
+          ],
+          "template_id": 106,
+          "row_sha256": "dd9fea1fe302f2c197ce01ae5d4d3a4fc12f28ffe4057c0077c5f9b42cdcef9f",
+          "graphic": 100373
+        },
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            171
+          ],
+          "template_id": 303,
+          "row_sha256": "4b8a7573a855330f7dcb50556f74e28c1a836da9b822b694f26b4210352e2b97",
+          "graphic": 100373
+        },
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            208
+          ],
+          "template_id": 724,
+          "row_sha256": "f5239f237c9cf3429f9cca9d2e25b8473306028ed8bd95ab49f841426c08040d",
+          "graphic": 100373
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "瑪恩摩洛斯",
+      "reported_trainer_location": "village_chief_home",
+      "reported_village": "卡魯它那",
+      "reported_added_skill": "鐵壁",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            160
+          ],
+          "template_id": 264,
+          "row_sha256": "ac4f8cacd351b7b7fa69208e7791db2dfd62f9205e1cda7169354399dbf9db7d",
+          "graphic": 100358
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "格爾格",
+      "reported_trainer_location": "village_chief_home",
+      "reported_village": "加加",
+      "reported_added_skill": "鐵壁",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            100
+          ],
+          "template_id": 144,
+          "row_sha256": "43dd64da8ab4df55e0a8e96c51e95afc0cc6aacf552fafd1c78ab18b64071266",
+          "graphic": 100310
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "畢卡斯",
+      "reported_trainer_location": "village_chief_home",
+      "reported_village": "特里卡",
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            58
+          ],
+          "template_id": 96,
+          "row_sha256": "49f0364ec1aea763035496176f0fb2fcf900c214b7bcd046f088c414f822cc97",
+          "graphic": 101622
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "貝魯卡",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "追跡攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            131
+          ],
+          "template_id": 191,
+          "row_sha256": "3ff2c38a75d61a71a5a4c1c955efe41f1664f14c5e79b7cb02fadc00d95c0fba",
+          "graphic": 100327
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "貝魯伊卡",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "追跡攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            132
+          ],
+          "template_id": 192,
+          "row_sha256": "8436f06f06fdfaec664a49c44f0be3366c91a3239f603f868d2a28fcdcef84fb",
+          "graphic": 100328
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "金格薩貝魯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "追跡攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            134
+          ],
+          "template_id": 194,
+          "row_sha256": "64d4fe784e0754064b770044bef506aad392f04cbded11d3383244b3e72968d6",
+          "graphic": 100330
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "格魯西斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "追跡攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            133
+          ],
+          "template_id": 193,
+          "row_sha256": "eb872db644b4397180f4c0685d85b5169c4409e6f24ea208a99ed731f289b161",
+          "graphic": 100329
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "布洛多斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "救援",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            152
+          ],
+          "template_id": 251,
+          "row_sha256": "cceec3329ef3f85319fc75616933a8bde79549255c77e3471b88147d4138fcbe",
+          "graphic": 100351
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "布林帖斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "救援",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            153
+          ],
+          "template_id": 252,
+          "row_sha256": "4bbe240635b26245fc0057a61200a630926b8d38c05045b385c08e2fb3d013cd",
+          "graphic": 100352
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "布拉奇多斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "救援",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            154
+          ],
+          "template_id": 253,
+          "row_sha256": "02ffa23f6b23f3391469d474f7276f340e55606d8e5d8da08161d70b352e035f",
+          "graphic": 100353
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "斯天多斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "救援",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            155
+          ],
+          "template_id": 254,
+          "row_sha256": "1f7560675fd6862960c37e6139853dbb8b491d4bade570018d01dc707a55cfb1",
+          "graphic": 100354
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "邦恩多斯",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": "救援",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            156
+          ],
+          "template_id": 255,
+          "row_sha256": "3081e66fe7a905998171fb8eb510c91216c892c13b0131792a73a038ec9a7693",
+          "graphic": 100396
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "帖拉所伊朵",
+      "reported_trainer_location": "four_village_manors",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            172
+          ],
+          "template_id": 304,
+          "row_sha256": "1d4137af4e88529d58134272bb37492e83233ce492ea0ece1753945b4bab1f3b",
+          "graphic": 100374
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "朵拉比斯",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "疾速攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            164
+          ],
+          "template_id": 274,
+          "row_sha256": "ac5e168832416529fc5e32d9694a518d5699cc43e5f2243f0af3d754f2e5f9f3",
+          "graphic": 100362
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "卡達魯卡斯",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "疾速攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            43
+          ],
+          "template_id": 81,
+          "row_sha256": "77ca9174d05a85d73924be9ddd2517c8008051493b3dcd9703d906b1b346c857",
+          "graphic": 100283
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "揚奇洛斯",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "憤怒",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            54
+          ],
+          "template_id": 92,
+          "row_sha256": "26ecf5bb853189372d5b48b8536a56d0c5a2e2c867060531d2dae62907f99d71",
+          "graphic": 100288
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "卡卡金寶",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "疾速攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            147
+          ],
+          "template_id": 234,
+          "row_sha256": "08e78d23763b45c2116179b02295be39da6fbccc2f04c7a07899453fd78c6896",
+          "graphic": 100346
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "拉奇魯哥",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "疾速攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            38
+          ],
+          "template_id": 71,
+          "row_sha256": "69c730c063ffeff03c62ee01e1018143a29d1023c32a17a545ca0e873b0a24e0",
+          "graphic": 100279
+        },
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            60
+          ],
+          "template_id": 99,
+          "row_sha256": "604492c9f71775ce0430019a2969df1a56adf297a7f3c58f00bcfdfdc244e395",
+          "graphic": 100279
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "羅多克雷",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "鐵壁",
+      "reported_added_skill_absent": false,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "template_id": 1095,
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "graphic": 101576
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "史卡魯",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "template_id": 1110,
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "graphic": 101532
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "佩露夏",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            261
+          ],
+          "template_id": 777,
+          "row_sha256": "9f185b4be2c6dfdb35185995764239be26a4aab819794b939ace04d9360978b7",
+          "graphic": 100872
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "普魯夏",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            260
+          ],
+          "template_id": 776,
+          "row_sha256": "03c1ae71422a35f5a353ccf32a367802b4d18f1349b8f020f6c43525209631ea",
+          "graphic": 100871
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "班尼迪克",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "畢特曼",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "懷沃夫",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": null,
+      "reported_added_skill_absent": true,
+      "source_revision": "THREAD_AND_ARCHIVE_SAME_FAMILY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            106
+          ],
+          "template_id": 150,
+          "row_sha256": "1d1f6800990282aac47dd90c6df692283622e47a166f89541ef200563a75ac6b",
+          "graphic": 101875
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "朵巴奈特",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "狂暴攻擊",
+      "reported_added_skill_absent": false,
+      "source_revision": "2017_EDITED_THREAD_ONLY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            295
+          ],
+          "template_id": 811,
+          "row_sha256": "5295b02d170744095c1bea9e63449f833e77bbf75d8ca5cd815f9bb2df9c7f57",
+          "graphic": 100906
+        },
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            333
+          ],
+          "template_id": 979,
+          "row_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+          "graphic": 100906
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    },
+    {
+      "label": "邦諾斯娜",
+      "reported_trainer_location": "arena",
+      "reported_village": null,
+      "reported_added_skill": "憤怒",
+      "reported_added_skill_absent": false,
+      "source_revision": "2017_EDITED_THREAD_ONLY",
+      "candidate_references": [
+        {
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            238
+          ],
+          "template_id": 754,
+          "row_sha256": "5ac8e4e08ac204c4516acaada9ee7b7233bf612c46be06d495e651feba0f05f0",
+          "graphic": 100849
+        }
+      ],
+      "candidate_scope": "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE",
+      "official_skill_verified": false,
+      "official_identity_verified": false,
+      "official_delivery_verified": false
+    }
+  ],
+  "paired_endpoint": {
+    "label": "拉奇魯哥",
+    "source": "TW2016-2017-RIDE-REPLIES",
+    "post": "15",
+    "edited": "2016-04-10",
+    "state": "ENHANCED_ZERO_REBIRTH_PLAYER_REPORT",
+    "level1": [
+      64,
+      13,
+      7,
+      10
+    ],
+    "level121": [
+      1562,
+      307,
+      183,
+      241
+    ],
+    "steps": 120,
+    "delta": [
+      1498,
+      294,
+      176,
+      231
+    ],
+    "per_level": [
+      12.483333333333333,
+      2.45,
+      1.4666666666666666,
+      1.925
+    ],
+    "total_non_hp_growth": 5.841666666666667,
+    "printed_total": 5.84,
+    "total_rounded_matches": true,
+    "predicted_level140": [
+      1799,
+      353,
+      210,
+      277
+    ],
+    "prediction_is_observation": false,
+    "base_template_fit_attempted": false,
+    "official_growth_verified": false
+  },
+  "bird_conflict_classification": {
+    "prior_receipt": "legacy-residual-bird-field-delta.json",
+    "sample_rows": 22,
+    "prior_joint_compatible": 16,
+    "excluded": [
+      {
+        "name": "畢可斯",
+        "legacy_number": 363,
+        "source_line": 69,
+        "prior_receipt_pointer": [
+          "rows",
+          0,
+          "samples",
+          0
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "HP",
+            "value": 52,
+            "delta_from_nearest_bound": -3
+          },
+          {
+            "field": "ATK",
+            "value": 11,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      },
+      {
+        "name": "畢卡斯",
+        "legacy_number": 364,
+        "source_line": 69,
+        "prior_receipt_pointer": [
+          "rows",
+          1,
+          "samples",
+          0
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "HP",
+            "value": 52,
+            "delta_from_nearest_bound": -1
+          },
+          {
+            "field": "DEF",
+            "value": 6,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      },
+      {
+        "name": "畢卡斯",
+        "legacy_number": 364,
+        "source_line": 71,
+        "prior_receipt_pointer": [
+          "rows",
+          1,
+          "samples",
+          2
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "AGI",
+            "value": 7,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      },
+      {
+        "name": "畢卡斯",
+        "legacy_number": 364,
+        "source_line": 74,
+        "prior_receipt_pointer": [
+          "rows",
+          1,
+          "samples",
+          5
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "AGI",
+            "value": 7,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      },
+      {
+        "name": "畢卡斯",
+        "legacy_number": 364,
+        "source_line": 77,
+        "prior_receipt_pointer": [
+          "rows",
+          1,
+          "samples",
+          8
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "AGI",
+            "value": 7,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      },
+      {
+        "name": "畢卡斯",
+        "legacy_number": 364,
+        "source_line": 84,
+        "prior_receipt_pointer": [
+          "rows",
+          1,
+          "samples",
+          15
+        ],
+        "outside_model_marginals": [
+          {
+            "field": "AGI",
+            "value": 7,
+            "delta_from_nearest_bound": -1
+          }
+        ],
+        "enhanced_state_known": false,
+        "rebirth_reported_zero": true
+      }
+    ],
+    "excluded_with_marginal_violation": 6,
+    "excluded_joint_only": 0,
+    "conclusion": "All prior six incompatible samples are already excluded by at least one marginal bound; no joint-allocation-only exclusion in this subset. Later enhancement evidence establishes a separate reported state for 畢卡斯, not the state of these submissions. No claim that enhancement explains conflicts.",
+    "new_model_enumeration": false
+  },
+  "summary": {
+    "named_enhancement_routes": 29,
+    "exact_base_name_matches": 27,
+    "base_candidate_references": 32,
+    "new_paired_endpoint_reports": 1,
+    "prior_exclusions_classified": 6,
+    "official_closures": 0
+  },
+  "dedup": {
+    "checked": "Governance source registry, PET README, bounded GitHub search for 79824 and 4959 (incomplete results); mirrors treated as same family",
+    "exhaustive": false
+  },
+  "limits": [
+    "No original 2016 operator announcement, server handler, enhanced template or image evidence recovered.",
+    "Do not join enhanced observations to baseline templates based on name.",
+    "No first-release date or actual skill probability certification.",
+    "Do not infer enhancement explains legacy samples with unknown state."
+  ],
+  "next": "Seek original enhancement configuration or independently dated paired panels with explicit enhancement state; integrate this distinct state into query only after acceptance. Continue base growth and skill recovery without overwriting earlier conditional ranges.",
+  "original_assets_published": false
+}
