@@ -1,0 +1,2000 @@
+{
+  "schema": "stoneage.pet.cn2003_marine_capture_gate_priority_replay.r1",
+  "date": "2026-12-02",
+  "pet_base": "d221814c3d3d43743da8fe4208ee3f910cec55be",
+  "scope": "Later community PC same-carrier static source/configuration projection, not original official runtime.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d221814c3d3d43743da8fe4208ee3f910cec55be",
+      "path": "evidence/source-screen/CN2003-marine-same-carrier-named-floor-replay.json",
+      "git_blob": "a96bd5bad14e328c3eacfff8725e8c92987f6a0f"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/encount.txt",
+      "git_blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/group1.txt",
+      "git_blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemybase1.txt",
+      "git_blob": "a19a508975e3a982fada323861b35b2edab79349"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemy1.txt",
+      "git_blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/encount.c",
+      "git_blob": "97cc5c61fdad8146b653c8c48ec928c3692a308e"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/util.c",
+      "git_blob": "c1e0530194839585281288750fd37a566997f812"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/enemy.c",
+      "git_blob": "65e5a2e352253a214407f07425427f539db5e863"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/battle/battle_event.c",
+      "git_blob": "76ecf3ffee0595b48daf5eea26e96cb170290d90"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/include/version.h",
+      "git_blob": "af6c866fd609a39e2960236275f6bf39e7f47b2c"
+    },
+    {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/include/enemy.h",
+      "git_blob": "e19b5251378c3a3310454ac05b357f63ce9dd38b"
+    }
+  ],
+  "source_semantics": {
+    "area_selection": {
+      "source": "gmsv/src/char/encount.c",
+      "lines": [
+        [
+          231,
+          234
+        ],
+        [
+          271,
+          287
+        ],
+        [
+          314,
+          320
+        ],
+        [
+          398,
+          422
+        ]
+      ],
+      "rectangle_source": "gmsv/src/util.c:1399-1411",
+      "redundancy_source": "gmsv/src/util.c:1636-1653",
+      "rule": "Normalize endpoints; inclusive bounds; loader rejects invalid maximum enemy count or duplicate non-sentinel group IDs; positive zorder only, maximum wins, ties first in file order. Static projection for complete parsed rows, not full server loader."
+    },
+    "group_and_enemy_selection": {
+      "source": "gmsv/src/char/enemy.c",
+      "lines": [
+        [
+          1403,
+          1469
+        ],
+        [
+          1477,
+          1518
+        ],
+        [
+          1519,
+          1579
+        ]
+      ],
+      "rule": "Required/forbidden items precede weighted group draw; event branch may substitute enemy group; enemy draw uses separate weights and count limits. Ratios conditional on selected area and eligible slots; not unconditional encounter or capture probability."
+    },
+    "capture": {
+      "source": "gmsv/src/battle/battle_event.c",
+      "lines": [
+        [
+          3815,
+          3882
+        ],
+        [
+          3883,
+          3975
+        ],
+        [
+          4026,
+          4069
+        ]
+      ],
+      "capture_default_source": "gmsv/src/char/enemy.c:1275-1276; gmsv/src/include/enemy.h:12-20",
+      "capture_default_zero_based_csv_column": 14,
+      "required_item_template_ids": [
+        524,
+        961,
+        953,
+        962,
+        777,
+        796,
+        812,
+        1105,
+        8,
+        145,
+        146
+      ],
+      "compile_header_defines": [
+        "_ADD_ENCOUNT",
+        "_CAPTURE_FREES",
+        "_WOLF_TAKE_AXE"
+      ],
+      "rule": "Capture item table keyed by template ID; target enemy, nonzero pet flag, target level <= player level+5 unless bypass. Score depends on HP/charm/levels/dexterity/luck/capture default/modifiers; strict roll and pet-slot success needed. Existing governance capture-core model remains governing reference."
+    }
+  },
+  "rows": [
+    {
+      "label": "史卡鲁",
+      "parent_pointer": [
+        "rows",
+        0
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 1110,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "comparison_base_row_ordinal": 884,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            331,
+            233
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 967,
+            "index": 1031,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1160,
+                "weight": 35,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1162,
+                "weight": 35,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1276,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 1110,
+              "ordinal": 967
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 1110,
+              "group_id": 1276,
+              "enemy_id": 2138,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                71
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2439,
+                  "weight": 1
+                },
+                {
+                  "id": 2138,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "史卡特",
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 1109,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            442
+          ],
+          "row_sha256": "5b9795cf791c9a5aaebfa8bed5693f144cc4ae76276298e95786efd7b295589a",
+          "comparison_base_row_ordinal": 883,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            127,
+            180
+          ],
+          "overlap_count": 0,
+          "selected": null,
+          "geometric_candidate_hits": [],
+          "selected_candidate_hits": [],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "多格斯",
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "floor": 8009,
+      "candidate_references": [
+        {
+          "template_id": 1068,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            409
+          ],
+          "row_sha256": "54d0bf37f59bd00dc4a5d388f56048955f3fcc0f5e41ab027a5b24c80697266c",
+          "comparison_base_row_ordinal": 850,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            38,
+            23
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 973,
+            "index": 1037,
+            "zorder": 20,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1285,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1286,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1287,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 1068,
+              "ordinal": 973
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 1068,
+              "group_id": 1285,
+              "enemy_id": 2084,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                51
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                3
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2444,
+                  "weight": 1
+                },
+                {
+                  "id": 2445,
+                  "weight": 1
+                },
+                {
+                  "id": 2084,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "卡特",
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "floor": 8000,
+      "candidate_references": [
+        {
+          "template_id": 1066,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            407
+          ],
+          "row_sha256": "569ec116a89fe8f279d8033be544aa74e7b07c00cd46147f0c0303b46bb026fc",
+          "comparison_base_row_ordinal": 848,
+          "capture_default": -1,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            29,
+            33
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 971,
+            "index": 1035,
+            "zorder": 20,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1280,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1281,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1279,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 1066,
+              "ordinal": 971
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 1066,
+              "group_id": 1279,
+              "enemy_id": 2082,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                51
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                3
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2442,
+                  "weight": 1
+                },
+                {
+                  "id": 2443,
+                  "weight": 1
+                },
+                {
+                  "id": 2082,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "西斯达",
+      "parent_pointer": [
+        "rows",
+        4
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 126,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            86
+          ],
+          "row_sha256": "1b51bda1f5c11e0c28da683d15f6b1080d59df578cdab0fe21b67b4e09bd6b2b",
+          "comparison_base_row_ordinal": 122,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 9,
+          "route_no_item_gate_count": 9,
+          "route_no_event_replacement_count": 9,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            326,
+            26
+          ],
+          "overlap_count": 3,
+          "selected": {
+            "ordinal": 964,
+            "index": 1028,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1273,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1155,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1158,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 126,
+              "ordinal": 964
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 126,
+              "group_id": 1273,
+              "enemy_id": 2410,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                61
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2436,
+                  "weight": 1
+                },
+                {
+                  "id": 2410,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "斯达克",
+      "parent_pointer": [
+        "rows",
+        5
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 125,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            85
+          ],
+          "row_sha256": "b494a87f1009ce6351f3f34175334038628bbdddf10dad56a1942dc94f314cbc",
+          "comparison_base_row_ordinal": 121,
+          "capture_default": -1,
+          "capture_item_table_match": false,
+          "level1_route_count": 7,
+          "route_no_item_gate_count": 7,
+          "route_no_event_replacement_count": 7,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            358,
+            167
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 966,
+            "index": 1030,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1275,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1159,
+                "weight": 35,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1162,
+                "weight": 35,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 125,
+              "ordinal": 966
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 125,
+              "group_id": 1275,
+              "enemy_id": 2409,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                71
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2409,
+                  "weight": 1
+                },
+                {
+                  "id": 2438,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        },
+        {
+          "point": [
+            367,
+            114
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 965,
+            "index": 1029,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1156,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1158,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1274,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [],
+          "selected_candidate_hits": [],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "史菲洛",
+      "parent_pointer": [
+        "rows",
+        6
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 134,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            94
+          ],
+          "row_sha256": "6af6a814657bffb64ab184ac4b9318c6babcd4226f4aa896ab46d5db03952125",
+          "comparison_base_row_ordinal": 130,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 7,
+          "route_no_item_gate_count": 7,
+          "route_no_event_replacement_count": 7,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            159,
+            83
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 961,
+            "index": 1025,
+            "zorder": 20,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1267,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1151,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1152,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1153,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 134,
+              "ordinal": 961
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 134,
+              "group_id": 1267,
+              "enemy_id": 2418,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                76
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                4
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2418,
+                  "weight": 1
+                },
+                {
+                  "id": 2156,
+                  "weight": 1
+                },
+                {
+                  "id": 2157,
+                  "weight": 1
+                },
+                {
+                  "id": 2158,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "史克杰",
+      "parent_pointer": [
+        "rows",
+        7
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 133,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            93
+          ],
+          "row_sha256": "f57a7b5860dbe86c9674a35a77f3752e8fbc77afb9e250e512115c189d73fad4",
+          "comparison_base_row_ordinal": 129,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 7,
+          "route_no_item_gate_count": 7,
+          "route_no_event_replacement_count": 7,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            55,
+            161
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 962,
+            "index": 1026,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1266,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1163,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1164,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1165,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 133,
+              "ordinal": 962
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 133,
+              "group_id": 1266,
+              "enemy_id": 2417,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                76
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                4
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2417,
+                  "weight": 1
+                },
+                {
+                  "id": 2165,
+                  "weight": 1
+                },
+                {
+                  "id": 2166,
+                  "weight": 1
+                },
+                {
+                  "id": 2167,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        },
+        {
+          "point": [
+            54,
+            161
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 962,
+            "index": 1026,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1266,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1163,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1164,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1165,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 133,
+              "ordinal": 962
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 133,
+              "group_id": 1266,
+              "enemy_id": 2417,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                76
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                4
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2417,
+                  "weight": 1
+                },
+                {
+                  "id": 2165,
+                  "weight": 1
+                },
+                {
+                  "id": 2166,
+                  "weight": 1
+                },
+                {
+                  "id": 2167,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "贝瑞里",
+      "parent_pointer": [
+        "rows",
+        8
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 128,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            88
+          ],
+          "row_sha256": "f08c7fa080765f9bc25518659afd539ec12027b26225993b6c2a4258f6965b83",
+          "comparison_base_row_ordinal": 124,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            363,
+            114
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 965,
+            "index": 1029,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1156,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1158,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1274,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 128,
+              "ordinal": 965
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 128,
+              "group_id": 1274,
+              "enemy_id": 2412,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                61
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2437,
+                  "weight": 1
+                },
+                {
+                  "id": 2412,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "多瑞里",
+      "parent_pointer": [
+        "rows",
+        9
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 127,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            87
+          ],
+          "row_sha256": "52aa5daad03c49bb8a0e1f20e691d78210039d01268fb6efa078aa46efac37c7",
+          "comparison_base_row_ordinal": 123,
+          "capture_default": -1,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            74,
+            366
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 969,
+            "index": 1033,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1164,
+                "weight": 40,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1278,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1166,
+                "weight": 40,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 127,
+              "ordinal": 969
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 127,
+              "group_id": 1278,
+              "enemy_id": 2411,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                81
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2441,
+                  "weight": 1
+                },
+                {
+                  "id": 2411,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "呼萨瑞",
+      "parent_pointer": [
+        "rows",
+        10
+      ],
+      "floor": 8009,
+      "candidate_references": [
+        {
+          "template_id": 122,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            82
+          ],
+          "row_sha256": "5ac0bbd7f45ba63896c1e9097f2b5a72d9a3fd79f56df00bfe1392e074e4855b",
+          "comparison_base_row_ordinal": 118,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            17,
+            30
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 974,
+            "index": 1038,
+            "zorder": 20,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1284,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1286,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1287,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1288,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 122,
+              "ordinal": 974
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 122,
+              "group_id": 1284,
+              "enemy_id": 2405,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                61
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                3
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2444,
+                  "weight": 1
+                },
+                {
+                  "id": 2445,
+                  "weight": 1
+                },
+                {
+                  "id": 2405,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "艾柏瑞",
+      "parent_pointer": [
+        "rows",
+        11
+      ],
+      "floor": 8000,
+      "candidate_references": [
+        {
+          "template_id": 121,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "comparison_base_row_ordinal": 117,
+          "capture_default": -1,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        },
+        {
+          "template_id": 995,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "comparison_base_row_ordinal": 778,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 0,
+          "route_no_item_gate_count": 0,
+          "route_no_event_replacement_count": 0,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            44,
+            15
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 972,
+            "index": 1036,
+            "zorder": 20,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1280,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1281,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1282,
+                "weight": 20,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1283,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 121,
+              "ordinal": 972
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 121,
+              "group_id": 1283,
+              "enemy_id": 2404,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                61
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                3
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2404,
+                  "weight": 1
+                },
+                {
+                  "id": 2442,
+                  "weight": 1
+                },
+                {
+                  "id": 2443,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "罗特克拉",
+      "parent_pointer": [
+        "rows",
+        12
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 1096,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            433
+          ],
+          "row_sha256": "7aaba570c8d6911e769af1e6e22356684497d4691082b0fd2cdfc308ee998a66",
+          "comparison_base_row_ordinal": 874,
+          "capture_default": 11,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            151,
+            439
+          ],
+          "overlap_count": 1,
+          "selected": {
+            "ordinal": 894,
+            "index": 952,
+            "zorder": 10,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1167,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1168,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1169,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1170,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1171,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [],
+          "selected_candidate_hits": [],
+          "official_capture_verified": false
+        },
+        {
+          "point": [
+            150,
+            436
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 981,
+            "index": 1045,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1166,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1165,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1164,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1163,
+                "weight": 30,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1296,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 1096,
+              "ordinal": 981
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 1096,
+              "group_id": 1296,
+              "enemy_id": 2120,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                121
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2460,
+                  "weight": 1
+                },
+                {
+                  "id": 2120,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    },
+    {
+      "label": "罗多克雷",
+      "parent_pointer": [
+        "rows",
+        13
+      ],
+      "floor": 817,
+      "candidate_references": [
+        {
+          "template_id": 1095,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            432
+          ],
+          "row_sha256": "815e339b891b3a09cae72ee3e61d86c789156888fae120a6d6d9e348ffb7c581",
+          "comparison_base_row_ordinal": 873,
+          "capture_default": 0,
+          "capture_item_table_match": false,
+          "level1_route_count": 1,
+          "route_no_item_gate_count": 1,
+          "route_no_event_replacement_count": 1,
+          "official_capture_verified": false
+        }
+      ],
+      "points": [
+        {
+          "point": [
+            324,
+            28
+          ],
+          "overlap_count": 2,
+          "selected": {
+            "ordinal": 980,
+            "index": 1044,
+            "zorder": 50,
+            "max_enemy_count": 10,
+            "rate_bounds": [
+              1,
+              3
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "group_slots": [
+              {
+                "id": 1295,
+                "weight": 1,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1155,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1156,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1157,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "id": 1158,
+                "weight": 25,
+                "group_item_gates": [
+                  -1,
+                  -1
+                ]
+              }
+            ]
+          },
+          "geometric_candidate_hits": [
+            {
+              "template_id": 1095,
+              "ordinal": 980
+            }
+          ],
+          "selected_candidate_hits": [
+            {
+              "template_id": 1095,
+              "group_id": 1295,
+              "enemy_id": 2119,
+              "weights": [
+                1,
+                1
+              ],
+              "conditional_group_draw_ratio": [
+                1,
+                101
+              ],
+              "conditional_single_enemy_draw_ratio": [
+                1,
+                2
+              ],
+              "group_member_slots": [
+                {
+                  "id": 2119,
+                  "weight": 1
+                },
+                {
+                  "id": 2457,
+                  "weight": 1
+                }
+              ],
+              "not_total_encounter_or_capture_probability": true
+            }
+          ],
+          "official_capture_verified": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "reported_points": 17,
+    "geometry_points": 14,
+    "selected_area_points": 14,
+    "level1_routes": 40,
+    "route_item_gate_sentinels": 40,
+    "route_event_sentinels": 40,
+    "candidates_in_capture_item_table": 0,
+    "conditional_group_ratios": 14,
+    "official_closures": 0
+  },
+  "limits": [
+    "Header macros observed, build and original deployment unverified.",
+    "No configured item or event gate on 40 route references and no candidate in this later capture-item table; not proof original retail required no quest/item.",
+    "No unconditional capture probability. Retain unmatched points and different template tails. No new historical sample or original asset bytes published."
+  ],
+  "next": "Attach derivative map and capture inputs to existing marine records, then seek original official configuration or independent growth trajectories; do not repeat geometry/reference enumeration.",
+  "original_assets_published": false
+}
