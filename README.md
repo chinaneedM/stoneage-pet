@@ -39,6 +39,8 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 
 - [R124 ice-region encounter alignment](evidence/source-screen/R124-ice-region-encounter-alignment.json) reads the 2005 Taiwan guide directly and compares its route with the mainland 8.0 portal walkthrough. Thirteen coordinate pairs agree, five differ, and the waypoint-meat target has a name-order variant. Across eight visual-conflict groups the 467-row reference projection supplies zero label or candidate graphic matches. Actor selection, capture and acquisition remain open.
 
+- [Mainland 8.0 client carrier leads](evidence/source-screen/CN80-kingsoft-client-carriers.json) records an exact Wayi retail product-page archive entry from 2006-04-05 and the distinct third-party sa8_8018.rar URL. The original page replay and archive payload remain open. The Kingsoft 8.0 source scope is separate from the R124 8.5 deployments.
+
 - [R124 Lai Fu 2012 named context](evidence/sources/R124-CN-20120224-laifu.json): directly read later promotion; honor-exchange route and skill label, not exact 8.5 identity, initial stats, or confirmed delivery. Earlier 2005 quest evidence remains separate.
 
 - [CN85 pet type label reader](evidence/asset-comparison/CN85-petlifetype-static-reader.json): actual authenticated static analysis of both original client programs; numeric index and display string lookup supported, 303-byte target content not yet recovered, no master-field promotion.
