@@ -1,0 +1,624 @@
+{
+  "schema": "stoneage.pet.r124.action_layout_source_roles.r1",
+  "date": "2026-12-02",
+  "pet_base": "54e97aa2f9a9d754eafe78787fea8ecad98135b8",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Compare all action-direction entries and referenced bitmap materials for the sixteen R124 sprite candidates. Use exact source segment matches to locate archived retail controls.",
+  "source_pins": {
+    "pet": {
+      "evidence/asset-comparison/R124-action-source-crosswalk.json": {
+        "commit": "54e97aa2f9a9d754eafe78787fea8ecad98135b8",
+        "path": "evidence/asset-comparison/R124-action-source-crosswalk.json",
+        "blob": "506688f62f9b48d57c1f70b80a7d492f05aac7c2",
+        "sha256": "8ce976da9f481b9b6986b7dcdc25d3e5832555d1bcad41f4615b090576ddaebc"
+      },
+      "evidence/source-screen/R124-ice-region-encounter-alignment.json": {
+        "commit": "54e97aa2f9a9d754eafe78787fea8ecad98135b8",
+        "path": "evidence/source-screen/R124-ice-region-encounter-alignment.json",
+        "blob": "57d0e4db961d9c1289db20ab6cc247a92886e489",
+        "sha256": "3dd15e1638b2c2d76505e2bc47a2a0837f691b2a95e2998fa78292bbeef3622f"
+      }
+    },
+    "governance": {
+      "groups.tsv.gz": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-spr137-r28/SPR-GROUP-R28.tsv.gz",
+        "blob": "f201f85ced4a55d59d38ef774711406c59cddbd4",
+        "sha256": "bba57495fb4df36bd41e967033e799ea021cde3c7d11e982c50a1fdd5f9b1c18"
+      },
+      "animations.tsv.gz": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-spr137-r28/SPR-ANIMATION-R28.tsv.gz",
+        "blob": "240a4d034842f7732261d88109e8534cae018822",
+        "sha256": "46aeb0628a2d7a66bf52644dfc80b1c063b4b32dcb1894a31bd2268c136eb86e"
+      },
+      "frames.tsv.gz": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-spr137-r28/SPR-FRAME-R28.tsv.gz",
+        "blob": "831fa633adc5bb1f401ee17fca186d476d146196",
+        "sha256": "d5e026801e743fed481847fe69da4a235c14d8019d3824d64182bc2821645142"
+      },
+      "r28-sources.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-spr137-r28/SOURCE-DERIVED-R28.json",
+        "blob": "df6ca18070f1c5cf5371a340698be90d51318507",
+        "sha256": "1726d1220102532d6c4bfa59ea36a6048c0623a2838394338bff5496de504af9"
+      },
+      "bitmap-bindings.tsv.gz": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-frame-bitmap-r29/BITMAP-BINDINGS-R29.tsv.gz",
+        "blob": "fd024d9b30ed478ece7810a0207b157fd627a629",
+        "sha256": "7afa7d1274cddd4006640f7326056f0e4b96cdb5400048a6a4cd39e944b1013d"
+      },
+      "r29-report.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw85-frame-bitmap-r29/REPORT-R29.json",
+        "blob": "c02e3a513f95995767efc9172aafef48ab653099",
+        "sha256": "414b800637a90e09647d9846e182fa8ae351e19a844d939612c7b88316425453"
+      },
+      "tw10-body.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/STONEAGE-TW10-CREATION-BODY-WINDOW-R16.json",
+        "blob": "4e0d8bddf6ee9e9de372b0b484d3489796007726",
+        "sha256": "03be7a2c14f71c96c8114156c7189d836d99b805895510edf453ae9f706d7a59"
+      },
+      "tw10-spr.tsv.gz": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/tw10-resource-metadata/SPR-GROUP-R1.tsv.gz",
+        "blob": "5ec65f043848fb3260bc04c94847b45fb1706d36",
+        "sha256": "4db7809de4197eb90cca6dc04bda8550025e022c8232e2ebb902db0e9faf0175"
+      },
+      "tw10-pet-album.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/STONEAGE-PET39-TW10-RETAIL-CLIENT-ALBUM-R1.json",
+        "blob": "1aada81d7314769bf683b816cc5a8762c3bd9400",
+        "sha256": "c58c095b16edb58e32cba15415458cf27357c29b4901c8e7a35a55e55176292e"
+      },
+      "capture-controls.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/recovered/STONEAGE-PET-MODULE-12-TW85-SIX-CAPTURE-SPR-RD-BRIDGE-R1.json",
+        "blob": "74f99360e847068797cf74eb596863ef492a0ac3",
+        "sha256": "56d3d0a87d773f7db23c8c531feb62658652aeba4682ad6b2e968a1d17b8f006"
+      },
+      "cn-inventory.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+        "blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176",
+        "sha256": "adae8c922e30fcb14e30e6ab2de6a0c4428f1713a87d704f792f525ec61daf67"
+      },
+      "tw-album.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+        "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf",
+        "sha256": "0af078e749b196923d025c1991e5ba849edf704ad6ee3d7b4f8ae409db483d88"
+      },
+      "cn-native.json": {
+        "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+        "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+        "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+        "sha256": "670b886a6126351e5ca42190c87997065606a21422151accecc44fa34ddfebb3"
+      }
+    }
+  },
+  "source_census": {
+    "tw85_original_physical_groups": 1739,
+    "tw85_original_action_direction_rows": 113737,
+    "header_count_distribution": {
+      "1": 374,
+      "2": 12,
+      "3": 1,
+      "8": 1,
+      "16": 1,
+      "48": 8,
+      "56": 555,
+      "104": 787
+    },
+    "exact_action_direction_layout_distribution": {
+      "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS": 787,
+      "SEVEN_ACTIONS_EIGHT_DIRECTIONS": 554,
+      "OTHER_ACTION_DIRECTION_LAYOUT": 398
+    },
+    "seven_action_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      9,
+      10
+    ],
+    "thirteen_action_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "extra_action_ids": [
+      5,
+      6,
+      7,
+      8,
+      11,
+      12
+    ],
+    "directions_each": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fifty_six_header_groups_outside_exact_seven_action_layout": 1
+  },
+  "control_groups": {
+    "retail_pet_album": {
+      "pinned_source_graphics": 124,
+      "exact_spr_segment_hash_matches_in_tw85": 124,
+      "layout_counts": {
+        "SEVEN_ACTIONS_EIGHT_DIRECTIONS": 124
+      }
+    },
+    "retail_creation_body_candidates": {
+      "pinned_source_graphics": 12,
+      "exact_spr_segment_hash_matches_in_tw85": 12,
+      "layout_counts": {
+        "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS": 12
+      }
+    },
+    "encounter_graphic_candidates": {
+      "graphics": [
+        101279,
+        101280,
+        101281,
+        101564,
+        101736,
+        101737
+      ],
+      "same_carrier_seven_action_layout": 6,
+      "qualification": "Earlier mixed-carrier capture candidate join. Each graphic is an exact original TW85 motion record. Official catchability and original deployment remain open."
+    },
+    "role_boundary": "The 124 controls come from the Taiwan retail 1.0 compiled pet album. The 12 other controls come from the retail 1.0 character-creation code window. Exact motion-segment matches are checked before using either as a layout control."
+  },
+  "rows": [
+    {
+      "r124_group": "g23",
+      "name": "坎奥尼亚",
+      "seven_action_candidate": {
+        "graphic": 101960,
+        "physical_group": 1646,
+        "spr_segment_sha256": "c2ba3875feea43e014add7df661df992ddeca16b1fe577a731fa34edbaee3a80",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 472,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 376,
+        "distinct_complete_source_rd_content_keys": 368
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101985,
+        "physical_group": 1671,
+        "spr_segment_sha256": "746e54f16090ee8ada58cd478b7be2bda0868f79e5ad14171bfa05211c3d1c94",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g24",
+      "name": "坎普洛司",
+      "seven_action_candidate": {
+        "graphic": 101957,
+        "physical_group": 1643,
+        "spr_segment_sha256": "72003ec061d2a6edb1227d296bc5407771c208f019226db712649c510f1409c4",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 472,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 376,
+        "distinct_complete_source_rd_content_keys": 367
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101982,
+        "physical_group": 1668,
+        "spr_segment_sha256": "d80bca5f491edc86c0c00db42738d06bf1fc8303962980b3aa0fc1b247ac1de8",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g25",
+      "name": "坎普贝尔",
+      "seven_action_candidate": {
+        "graphic": 101959,
+        "physical_group": 1645,
+        "spr_segment_sha256": "d27db62535ba4efb857b0d99877891f56207231707babfb677248533572d2d93",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 472,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 376,
+        "distinct_complete_source_rd_content_keys": 368
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101984,
+        "physical_group": 1670,
+        "spr_segment_sha256": "2091e4a2546f70024264169034623d7be10d4e8306c7b7afbf47a9075ec309ce",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g26",
+      "name": "坎普顿",
+      "seven_action_candidate": {
+        "graphic": 101958,
+        "physical_group": 1644,
+        "spr_segment_sha256": "c31e97ac14748c9154d35642c925f00a24df5594ca0d9b61c498acb3715f7b4f",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 472,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 376,
+        "distinct_complete_source_rd_content_keys": 368
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101983,
+        "physical_group": 1669,
+        "spr_segment_sha256": "6a2567f07d42d848a0ffcfe8b7d2b8c667818fc6e2fe28c3c3ca16ba9568dd2b",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g12",
+      "name": "修坦",
+      "seven_action_candidate": {
+        "graphic": 101963,
+        "physical_group": 1649,
+        "spr_segment_sha256": "c4769ac8f9fcf954406fa5bd411574a49c3e330cf6bd88a3580c0c59b9c751a2",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 512,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 408,
+        "distinct_complete_source_rd_content_keys": 399
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101988,
+        "physical_group": 1674,
+        "spr_segment_sha256": "18ceb28f5d9a12e1b7599ed2d41c2c0d984a62f826332ae48bc612ad753cf579",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g13",
+      "name": "修尼修尼",
+      "seven_action_candidate": {
+        "graphic": 101964,
+        "physical_group": 1650,
+        "spr_segment_sha256": "7277a7b647cee4b5210b0ecdbdbc713149998ec1cc76f63f3078f1ab39f4abf5",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 512,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 408,
+        "distinct_complete_source_rd_content_keys": 399
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101989,
+        "physical_group": 1675,
+        "spr_segment_sha256": "0217c3a57f5aa66b51a86e8ef40c0568503cbecbc66531b2193af8fb09a47ba5",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g14",
+      "name": "修格尔",
+      "seven_action_candidate": {
+        "graphic": 101961,
+        "physical_group": 1647,
+        "spr_segment_sha256": "03e62b217a58a65bac4d5e033a3b0b984703070713c85abb91116db659807f2a",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 512,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 408,
+        "distinct_complete_source_rd_content_keys": 399
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101986,
+        "physical_group": 1672,
+        "spr_segment_sha256": "6a05711c798df2d3829fb8277651dbc7c752aeaa6fd76b911b97a9dbe9f29d82",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 400,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 400,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    },
+    {
+      "r124_group": "g33",
+      "name": "尼修喀",
+      "seven_action_candidate": {
+        "graphic": 101962,
+        "physical_group": 1648,
+        "spr_segment_sha256": "d63fd25fbdfd521b493f99a6f819c1e716fc2cfc0fe56493f9a2c862937989f4",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "SEVEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 56,
+        "frame_occurrences": 512,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 408,
+        "distinct_complete_source_rd_content_keys": 400
+      },
+      "thirteen_action_candidate": {
+        "graphic": 101987,
+        "physical_group": 1673,
+        "spr_segment_sha256": "c7396d6189dc766bee53fbf39e97fd3ba8ca8cc83122c5cfbd3bc68e25df6e54",
+        "exact_cn85_spr_segment_match": true,
+        "layout": "THIRTEEN_ACTIONS_EIGHT_DIRECTIONS",
+        "action_direction_sequences": 104,
+        "frame_occurrences": 672,
+        "sentinel_frame_occurrences": 0,
+        "distinct_original_bitmap_ids": 520,
+        "distinct_complete_source_rd_content_keys": 504
+      },
+      "shared_action_direction_keys": 56,
+      "shared_bitmap_ids": 0,
+      "shared_complete_source_rd_content_keys": 0,
+      "aligned_shared_sequences_with_any_same_rd_content": 0,
+      "runtime_actor_graphic": null,
+      "riding_role": null,
+      "capture_flag": null
+    }
+  ],
+  "later_player_context": {
+    "source": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=296120",
+    "parent_thread": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81700",
+    "displayed_reply_date": "2024-06-27",
+    "listed_server_label": "薩服",
+    "same_reply_url_and_parent_thread_occurrences": 1,
+    "access": "SEARCH_INDEX_TEXT_DIRECT_HTTP_403",
+    "direct_reply_response_sha256": "2b155efe010942f7e09e448a3c4b3f02d0f97b2ab6e8a534088b3cfd1562b822",
+    "source_claim_scope": "One player reports continuing lack of availability for the named sickle-dinosaur family in a later capture thread. Exact deployment, capture attempt, coordinates, level, and fourth-name mapping are unverified.",
+    "printed_names": [
+      "修坦",
+      "修尼修尼",
+      "修格爾",
+      "尼修格"
+    ],
+    "exact_literal_matches": [
+      {
+        "label": "修坦",
+        "group": "g12"
+      },
+      {
+        "label": "修尼修尼",
+        "group": "g13"
+      },
+      {
+        "label": "修格爾",
+        "group": "g14"
+      }
+    ],
+    "unresolved_name_pair": {
+      "printed": "尼修格",
+      "r124": "尼修喀",
+      "identity_verified": false
+    },
+    "source_compiled_name_hits": {
+      "TW85:sa.exe": [
+        [
+          536,
+          "修格爾"
+        ],
+        [
+          537,
+          "尼修喀"
+        ],
+        [
+          538,
+          "修坦"
+        ],
+        [
+          539,
+          "修尼修尼"
+        ]
+      ],
+      "TW85:sb.exe": [
+        [
+          536,
+          "修格爾"
+        ],
+        [
+          537,
+          "尼修喀"
+        ],
+        [
+          538,
+          "修坦"
+        ],
+        [
+          539,
+          "修尼修尼"
+        ]
+      ],
+      "TW85:sc.exe": [],
+      "TW85:sd.exe": [
+        [
+          536,
+          "修格爾"
+        ],
+        [
+          537,
+          "尼修喀"
+        ],
+        [
+          538,
+          "修坦"
+        ],
+        [
+          539,
+          "修尼修尼"
+        ]
+      ],
+      "CN2012:sa_85_free.exe": [
+        [
+          536,
+          "修格尔"
+        ],
+        [
+          537,
+          "尼修喀"
+        ],
+        [
+          538,
+          "修坦"
+        ],
+        [
+          539,
+          "修尼修尼"
+        ]
+      ],
+      "CN2012:sa_25_payment.exe": [
+        [
+          536,
+          "修格尔"
+        ],
+        [
+          537,
+          "尼修喀"
+        ],
+        [
+          538,
+          "修坦"
+        ],
+        [
+          539,
+          "修尼修尼"
+        ]
+      ]
+    },
+    "official_availability_field_promotions": 0
+  },
+  "summary": {
+    "groups": 8,
+    "candidate_graphics": 16,
+    "candidate_action_direction_sequences": 1280,
+    "candidate_frame_occurrences": 7408,
+    "exact_cn85_spr_segment_matches": 16,
+    "pairs_with_zero_shared_bitmap_ids_and_complete_source_rd_content_keys": 8,
+    "pairs_with_seven_action_side_supported_as_pet_layout_candidate": 8,
+    "official_field_closures": 0
+  },
+  "limits": [
+    "Action layout supports candidate prioritization. The original selected actor graphic, acquisition, capture and rider status remain open for all eight groups.",
+    "RD content keys represent a complete archived RD record size and hash. Palette and source pixel comparisons remain scoped to existing receipts. The current comparison uses preserved metadata.",
+    "CN85 cross-carrier equality covers all sixteen SPR segments. RD binding is measured from the preserved Taiwan 8.5 resource pair.",
+    "Source availability reported in 2024 is scoped to that discussion. Earlier encounter, drop and client-name records keep their own dates and claims."
+  ],
+  "next": "Prioritize the eight seven-action candidates for matching to a dated named actor or battle record. Require separately sourced capture evidence and keep the thirteen-action alternatives for appearance or riding-role validation.",
+  "original_runtime_executed": false,
+  "original_assets_published": false
+}
