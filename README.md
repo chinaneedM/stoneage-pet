@@ -15,7 +15,25 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 
 - [R124 portrait and selected motion comparison](evidence/asset-comparison/R124-portrait-selected-motion.json): 155 carrier pairs, identical recorded portrait RD hashes but 82 differing selected previews; no official field promotion.
 
-- [R124 selected sequence role audit](evidence/asset-comparison/R124-selected-sequence-role-audit.json) checks 114 preview frames across 28 carrier positions. Four names have effect-like previews on both carriers, and alternate TW85 graphics show horned aquatic figures in 31 directional samples. 奧斯卡 has visibly distinct 101930 and 101866 candidates. The 海寵蛋 preview shows an opening container. Two decoded 2006 illustrations carry family labels. NEXT consume the display exclusions and continue original-selector and named-field recovery.
+- [R124 selected sequence role audit](evidence/asset-comparison/R124-selected-sequence-role-audit.json) checks 114 preview frames across 28 carrier positions. Four names have effect-like previews on both carriers, and alternate TW85 graphics show horned aquatic figures in 31 directional samples. 奧斯卡 has visibly distinct 101930 and 101866 candidates. The 海寵蛋 preview shows an opening container. Two decoded 2006 illustrations carry family labels.
+
+- [R124 offline action preview](tools/stoneage_pet_r124_actions.py) applies the audit to all 28 exact carrier positions. Excludes 18 effect or planar previews from the pose slot, offers the audited Taiwan candidates across indexed directions, and labels the egg sequence as a container. The original graphic selector, model identities, and official fields remain open. Continue recovery of those fields from original PC records or qualified named evidence.
+
+  Build the private overlay with Python 3.12 and the five archived ZIPs.
+
+  ```sh
+  python tools/stoneage_pet_r124_actions.py \
+    --base StoneAge-PET-R123-WAYI-Events.zip \
+    --overlay StoneAge-PET-R124-Residual-Overlay.zip \
+    --index StoneAge-PET-R24-CN85-Index.zip \
+    --asset StoneAge-PET-R10-Assets-1.zip \
+    --asset StoneAge-PET-R10-Assets-2.zip \
+    --output r124-action-overlay
+  ```
+
+  Extract the R123 and R124 archives into a private atlas directory, then copy the generated overlay contents into the same directory and open `START-R124-ACTIONS.html`. The legacy entry remains available for historical comparison.
+
+  Private replay decoded 1,156 distinct referenced PNG paths, including 1,098 exact R10 frame files. Chromium 131 opened the assembled atlas over local files with networking disabled. The 28 review cards, 22 displayed previews, frame controls, direction changes and source navigation passed. Windows application acceptance remains open.
 
 - [R124 Lai Fu 2012 named context](evidence/sources/R124-CN-20120224-laifu.json): directly read later promotion; honor-exchange route and skill label, not exact 8.5 identity, initial stats, or confirmed delivery. Earlier 2005 quest evidence remains separate.
 
