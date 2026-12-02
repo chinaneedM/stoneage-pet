@@ -3220,14 +3220,16 @@ def recent_period_context(read=read_local):
         ("TW2004-WAYI-hunting-reward-context.json", "f53d85972e91dc0ea7787d3056a560b873f847c2"),
         ("TW2004-2005-airway-skill-actor-context.json", "232e50c38b8ff1e185cedab5081663f6372d2d54"),
         ("CN2003-lobite-quest-reward-context.json", "f78ae2f1a3832f6ef535e7fc68db04213e8b4bb7"),
+        ("CN2003-sea-reference-panel-comparison.json", "0403b2f6a15246d265bda228d4137e32ad84545a"),
+        ("CN2004-shikejie-partial-birth-report.json", "200f8cf318c1fbbb12892ba4b41259da9053aec2"),
     )
-    riding, state, hunt, airway, lobite = [load(PREFIX + path, blob, read) for path, blob in pins]
+    riding, state, hunt, airway, lobite, sea, partial = [load(PREFIX + path, blob, read) for path, blob in pins]
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
     require(git_blob(raw) == joint_blob, "Airway joint receipt blob")
     joint = json.loads(raw)
-    for doc in (riding, state, hunt, airway, joint, lobite):
+    for doc in (riding, state, hunt, airway, joint, lobite, sea, partial):
         no_promotion(doc)
         require(doc["summary"]["official_closures"] == 0 and doc["original_assets_published"] is False,
                 "recent source boundary")
@@ -3248,7 +3250,7 @@ def recent_period_context(read=read_local):
             refs.append({"template_id": c["template_id"], "row_sha256": c["row_sha256"],
                          "master_pointer": ptr, "master_blob": MASTER,
                          "role": "CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY"})
-        doc = (riding, state, hunt, airway, lobite)[index]
+        doc = (riding, state, hunt, airway, lobite, sea, partial)[index]
         result = {"kind": kind, "name": labels[0], "exact_source_labels": labels,
                   "source": {"path": PREFIX + path, "git_blob": blob, "pointer": pointer},
                   "source_context": doc["sources"], "qualification": QUAL,
@@ -3347,6 +3349,27 @@ def recent_period_context(read=read_local):
     add(4, ["rows", 0], row, "REPORTED_QUEST_REWARD", [row["label"]], row["candidate_references"],
         {"reference_panel_comparison": {"source": {"path": panel_path, "git_blob": panel_blob},
                                         "record": panel}})
+    require(sea["summary"]["source_labels"] == len(sea["rows"]) == 14 and
+            sea["summary"]["measured_individual_samples"] == 0, "marine source family")
+    for i, row in enumerate(sea["rows"]):
+        require(row["reported_level"] == 1 and not row["individual_measurement_verified"],
+                "marine reference is not a measured sample")
+        add(5, ["rows", i], row, "REPORTED_MARINE_REFERENCE", [row["label"]],
+            row["candidate_references"], {"source_family": sea["source_family"]})
+    require(len(partial["rows"]) == 1 and partial["pins"][0]["git_blob"] == pins[5][1],
+            "partial report separate source")
+    row = partial["rows"][0]
+    parent_index = partial["pins"][0]["pointer"][1]
+    sea_row = sea["rows"][parent_index]
+    require(row["label"] == sea_row["label"] == "史克杰" and
+            row["same_page_reference_panel"] == sea_row["reference_panel"] and
+            row["same_page_reference_panel_already_counted"] is True and
+            row["reported_panel"] == [None, 11, 8, 13] and row["reported_hp"] is None and
+            len(row["candidate_references"]) == len(sea_row["candidate_references"]) == 1 and
+            identity(row["candidate_references"][0]) == identity(sea_row["candidate_references"][0]),
+            "partial report must not duplicate or fill missing HP")
+    add(6, ["rows", 0], row, "REPORTED_MARINE_PARTIAL_BIRTH", [row["label"]],
+        row["candidate_references"])
     return out
 
 
@@ -3354,7 +3377,8 @@ def verify_recent_period_context(rows):
     require(Counter(r["kind"] for r in rows) == {
         "REPORTED_ENHANCEMENT_ROUTE": 29, "REPORTED_ENHANCED_TRAJECTORY": 1,
         "REPORTED_HISTORIC_REWARD_ROLE": 7, "REPORTED_LEVEL1_ACQUISITION_SAMPLE": 1,
-        "REPORTED_SKILL_ROUTE_ROLE": 5, "REPORTED_QUEST_REWARD": 1}, "recent context counts")
+        "REPORTED_SKILL_ROUTE_ROLE": 5, "REPORTED_QUEST_REWARD": 1,
+        "REPORTED_MARINE_REFERENCE": 14, "REPORTED_MARINE_PARTIAL_BIRTH": 1}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     dog = select_period_numeric(rows, name="拉奇魯哥")
@@ -3362,7 +3386,7 @@ def verify_recent_period_context(rows):
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
     require([c["template_id"] for c in dog[1]["state_comparison"]["record"]["comparison"]] == [71, 99],
             "enhanced exclusions remain visible")
-    air = select_period_numeric(rows, name="艾柏瑞")
+    air = [r for r in select_period_numeric(rows, name="艾柏瑞") if r["kind"] != "REPORTED_MARINE_REFERENCE"]
     require(len(air) == 2 and len(select_period_numeric(air, template=121)) == 1 and
             [h["matching_combinations"] for h in air[0]["joint_birth_comparison"]["rows"][0]["hits"]]
             == [694, 961, 126, 0, 835] and not air[1]["candidate_references"], "Airway source roles and joint match")
@@ -3371,7 +3395,7 @@ def verify_recent_period_context(rows):
             not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
-    require(sum(len(r["candidate_references"]) for r in rows) == 41, "conditional candidate reference count")
+    require(sum(len(r["candidate_references"]) for r in rows) == 57, "conditional candidate reference count")
     attached = [r for r in rows if "saved_configuration_crosscheck" in r]
     require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
             "crosscheck only acquisition and reward parents")
@@ -3399,6 +3423,22 @@ def verify_recent_period_context(rows):
             panel["candidate"]["enumerated"] == 178750 and panel["candidate"]["matching_combinations"] == 2201 and
             not panel["reference"]["individual_measurement_verified"],
             "Lobite reference and conditional witness")
+    marine = select_period_numeric(rows, kind="REPORTED_MARINE_REFERENCE")
+    require(len(marine) == 14 and sum(r["record"]["reference_panel"] is not None for r in marine) == 12
+            and len(select_period_numeric(marine, name="史卡鲁")) == 1
+            and not select_period_numeric(marine, name="史卡魯")
+            and not select_period_numeric(marine, name="洛比特"),
+            "one source family; exact printed labels; no Lobite duplication")
+    air_ref = select_period_numeric(marine, name="艾柏瑞")[0]["record"]
+    require(air_ref["reference_panel"] == [69, 13, 10, 12] and
+            air_ref["variant_reference_panel"] == [69, 13, 9, 12] and
+            [c["template_id"] for c in air_ref["candidate_references"]] == [121, 995] and
+            [h["matching_combinations"] for h in air_ref["candidate_references"][1]["conditional_birth"]["hits"]] == [0, 0],
+            "Airway reference variants and rejected candidate preserved")
+    partial = select_period_numeric(rows, name="史克杰", template=133, kind="REPORTED_MARINE_PARTIAL_BIRTH")
+    require(len(partial) == 1 and partial[0]["record"]["reported_panel"] == [None, 11, 8, 13] and
+            partial[0]["record"]["candidate_references"][0]["conditional_birth"]["matching_combinations"] == 19271,
+            "partial panel retains unknown HP")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
@@ -3873,7 +3913,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
