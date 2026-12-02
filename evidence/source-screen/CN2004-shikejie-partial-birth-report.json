@@ -1,0 +1,172 @@
+{
+  "schema": "stoneage.pet.cn2004_shikejie_partial_birth_report.r1",
+  "date": "2026-12-02",
+  "pet_base": "4d6bc1fb23d80ec274874634dcf3454f67655855",
+  "scope": "Period classic PC player first-person partial level-one panel report. Same-page compilation is a repost, not independent data. Regional server, rebirth and modifiers unspecified.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "4d6bc1fb23d80ec274874634dcf3454f67655855",
+      "path": "evidence/source-screen/CN2003-sea-reference-panel-comparison.json",
+      "git_blob": "0403b2f6a15246d265bda228d4137e32ad84545a",
+      "pointer": [
+        "rows",
+        7
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://games.sina.com.cn/z/sta/2004-09-03/170715.shtml",
+      "title": "石器国民宠物一览",
+      "date": "2004-09-03",
+      "byline": "bolahe2003",
+      "lines": [
+        27,
+        29
+      ],
+      "grade": "DATED_FIRST_PERSON_PLAYER_REPORT_PARTIAL_PANEL",
+      "access": "DIRECT_RENDERED_TEXT",
+      "raw_html_sha256": null
+    }
+  ],
+  "rows": [
+    {
+      "label": "史克杰",
+      "reported_level": 1,
+      "panel_order": [
+        "max_hp",
+        "attack",
+        "defense",
+        "quick"
+      ],
+      "reported_panel": [
+        null,
+        11,
+        8,
+        13
+      ],
+      "reported_hp": null,
+      "reported_rebirth": null,
+      "reported_modifiers": null,
+      "source_scope": "FIRST_PERSON_COMMENT_ONLY",
+      "same_page_reference_panel": [
+        62,
+        12,
+        8,
+        12
+      ],
+      "same_page_reference_panel_already_counted": true,
+      "individual_measurement_independently_verified": false,
+      "candidate_references": [
+        {
+          "template_id": 133,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            93
+          ],
+          "row_sha256": "f57a7b5860dbe86c9674a35a77f3752e8fbc77afb9e250e512115c189d73fad4",
+          "master_name": "史克傑",
+          "name_relation": "EXPLICIT_SIMPLIFIED_TRADITIONAL_CANDIDATE",
+          "conditional_birth": {
+            "enumerated": 178750,
+            "distinct_panels": 563,
+            "matching_combinations": 19271,
+            "matching_distinct_panels": 16,
+            "possible_hp_values_model_only": [
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68
+            ],
+            "witness": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                -1
+              ],
+              "allocation": [
+                0,
+                3,
+                4,
+                3
+              ],
+              "internal": [
+                621,
+                918,
+                594,
+                1323
+              ],
+              "panel": [
+                53,
+                11,
+                8,
+                13
+              ]
+            },
+            "counts_are_probabilities": false
+          },
+          "official_birth_verified": false,
+          "official_identity_verified": false
+        }
+      ]
+    }
+  ],
+  "dedup": {
+    "main_code_search_exact_article_id": 0,
+    "pet_code_search_exact_article_id": 0,
+    "pet_search_incomplete": true,
+    "prior_growth_receipt_and_relevant_sea_receipt_checked": true,
+    "reference_compilation_reused_not_recounted": true,
+    "exhaustive": false
+  },
+  "limits": [
+    "The source does not state HP. Preserve null in observed panel even though candidate algorithm permits specific HP values.",
+    "A first-person report is not independently measured original runtime evidence or official range. Do not assume no rebirth or modifiers.",
+    "The repeated compilation rows are not new source observations. No inferred official alias, capture or release date."
+  ],
+  "summary": {
+    "first_person_partial_reports": 1,
+    "reference_rows_added": 0,
+    "official_closures": 0
+  },
+  "next": "Seek genuine growth trajectories and same-deployment original PC configurations; no re-enumeration of the same reports.",
+  "original_assets_published": false
+}
