@@ -1,0 +1,116 @@
+{
+  "schema": "stoneage.pet.r124.cins_boss_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "e76a385fe39e33c8cbf38b3d3c345a724a1db6a2",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "CLASSIC_PC_ONLY; dated documentary context, not source image or runtime proof",
+  "parent": {
+    "path": "evidence/source-screen/R124-ice-corridor-actor-roles.json",
+    "git_blob": "ebf8191366898df0ca2495e763371fedb544f75a",
+    "actor": "艾斯卓恩"
+  },
+  "dedup": {
+    "method": "Parent receipt and README checked; GitHub exact URL token search 1136597444 returned zero with incomplete_results=true; not exhaustive. 2011 mirrors are one publication family, not two independent witnesses. 2011 text previously identified in conversation, not claimed newly discovered."
+  },
+  "source_screens": [
+    {
+      "url": "https://news.17173.com/content/2011-02-18/20110218102117434.shtml",
+      "date": "2011-02-18",
+      "access": "DIRECT_WEB_RENDERED_TEXT",
+      "title": "谁调戏谁 《石器时代》个性BOSS大曝光",
+      "publication_family": "CINS_2011_BOSS_TEXT",
+      "claims": {
+        "actor": "艾斯卓恩",
+        "role": "bottom-layer boss guarding passage toward 无息之界",
+        "location": "流冰回廊底层"
+      },
+      "original_html_bytes_verified": false
+    },
+    {
+      "url": "https://tech.sina.com.cn/e/2011-02-18/10361659446.shtml?from=wap",
+      "date": "2011-02-18",
+      "access": "DIRECT_WEB_RENDERED_TEXT",
+      "title": "谁调戏谁《石器时代》个性BOSS大曝光",
+      "publication_family": "CINS_2011_BOSS_TEXT",
+      "attribution": "中关村在线 zolgame4; body names 胜思网络 and PC 8.5 operation",
+      "image": {
+        "locator": "https://i2.sinaimg.cn/IT/cr/2011/0218/4068671605.jpg",
+        "caption_context": "艾斯卓恩",
+        "access": "WEB_IMAGE_OPEN_FAILED",
+        "image_bytes_verified": false
+      },
+      "original_html_bytes_verified": false
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-03-23/1136597444.shtml",
+      "date": "2012-03-23",
+      "access": "INDEXED_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "title": "霸气强悍《石器时代》超强BOSS一览",
+      "publication_family": "CINS_2012_BOSS_TEXT",
+      "claims": {
+        "actor": "艾斯卓恩",
+        "role": "boss",
+        "location": "流冰回廊底层",
+        "appearance": "large white wings"
+      },
+      "image": {
+        "caption_context": "威武的艾斯卓恩",
+        "locator": null,
+        "image_bytes_verified": false
+      },
+      "original_html_bytes_verified": false
+    }
+  ],
+  "comparison": {
+    "compiled_album_ordinal": 523,
+    "record_first_i32": 466,
+    "portrait_alias": 28615,
+    "candidates": [
+      {
+        "graphic": 101948,
+        "headers": 56,
+        "frame_positions": 656,
+        "static_target_routes": [
+          "sa.exe",
+          "sb.exe",
+          "sd.exe"
+        ],
+        "spr_sha256": "a19ee1a42c9bb6cb1cb8effa129618f746ea7fffd88a3d6cb388e86968be88ee"
+      },
+      {
+        "graphic": 101973,
+        "headers": 104,
+        "frame_positions": 400,
+        "static_target_routes": [
+          "sb.exe"
+        ],
+        "other_named_route": {
+          "program": "sa.exe",
+          "label": "卡克戴蒙"
+        },
+        "spr_sha256": "119ec649b47a5ac1e8862b8dc4b168f7352ca3c59880ec06bb1fa7bb86a1c08f"
+      }
+    ],
+    "candidate_numbers_are_not_runtime_binding": true,
+    "new_pixel_comparison_performed": false,
+    "selected_graphic": null,
+    "official_capture_or_reward_delivery_verified": false
+  },
+  "counts": {
+    "publication_families": 2,
+    "rendered_text_family": 1,
+    "indexed_text_family": 1,
+    "original_images_verified": 0,
+    "model_bindings_closed": 0,
+    "official_closures": 0
+  },
+  "retained_gaps": [
+    "天波 historical image still not recovered",
+    "2011 named image locator known but no readable bytes",
+    "2012 image caption only, no exact locator",
+    "same-deployment role/model/runtime and tameability not proven",
+    "previous eight visual conflict groups remain open"
+  ],
+  "next": "Do not repeat identical text queries or failed image opens. Reopen this visual lane on a readable historical image or independently qualified named battle video/original encounter table. In parallel prioritize another unresolved source-backed acquisition or skill/stat field; no mobile/private-server promotion.",
+  "original_assets_published": false
+}
