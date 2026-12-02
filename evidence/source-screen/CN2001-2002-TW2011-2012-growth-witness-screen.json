@@ -152,14 +152,15 @@
         46
       ],
       "kind": "UNCONTROLLED_RIDING_CONTEXT",
-      "reported_hp_growth_upper_excluded": 9,
       "reported_some_hp_growth_prefix": "8.5",
       "count": null,
       "initial_panel": null,
       "final_panel": null,
       "rebirth": null,
       "template_join": null,
-      "official_growth_verified": false
+      "official_growth_verified": false,
+      "reported_hp_growth_upper_inclusive": 9,
+      "interpretation": "Author reports observed maximum did not exceed nine; not an official upper bound."
     },
     {
       "source_id": "CN20021206",
@@ -270,7 +271,8 @@
         "identity_confirmed": false
       },
       "official_identity_verified": false,
-      "official_growth_verified": false
+      "official_growth_verified": false,
+      "reported_state_context": "Author says plans to rebirth the pet later; rebirth count not explicitly printed. Historical Wayi wild-capture recollection and uncertain card route are not verified acquisition of this individual."
     },
     {
       "label": "金格薩貝魯",
@@ -335,7 +337,19 @@
         "identity_confirmed": false
       },
       "official_identity_verified": false,
-      "official_growth_verified": false
+      "official_growth_verified": false,
+      "reported_state_context": "Explicit first rebirth; level-140 figures are author projections, not observations. Reported zero-rebirth aggregate 5.05 is context only; no paired prior endpoint.",
+      "reported_zero_rebirth_total": 5.05,
+      "author_projection": {
+        "level": 140,
+        "panel": [
+          1557,
+          333,
+          263,
+          261
+        ],
+        "observed": false
+      }
     }
   ],
   "additional_index_lead": {
@@ -362,7 +376,20 @@
       "denominator": 23
     },
     "template_join": null,
-    "official_acquisition_verified": false
+    "official_acquisition_verified": false,
+    "reported_route": "Duanwu quest completion, not wild capture",
+    "date": "2011-06-07",
+    "reported_materials": [
+      {
+        "label": "冷凍海星",
+        "count": 5
+      },
+      {
+        "label": "馬尼草花",
+        "count": 5
+      }
+    ],
+    "full_quest_requirements_verified": false
   },
   "dedup": {
     "repository_search_scope": [
@@ -397,5 +424,13 @@
     "No change to strict official field completion, no asset acquisition or publication."
   ],
   "original_assets_published": false,
-  "next": "Seek direct original PTT pages or authenticated original PC growth/encounter/reward configuration. Integrate only qualified new contextual evidence into existing query; no repeated reference retrieval."
+  "next": "Qualify exact water-snake identity against named period quest evidence and separate actual reward configuration; avoid retrying unchanged PTT access. Seek same-deployment original skill and growth sources.",
+  "recheck": {
+    "date": "2026-12-02",
+    "direct_sources_reconfirmed": 3,
+    "indexed_full_text_reconfirmed": 3,
+    "direct_original_ptt_access": "UNAVAILABLE",
+    "rounding_note": "For 朵巴奈特, nearest hundredth agrees with all printed rates; for 金格薩貝魯, truncation toward zero agrees with all printed rates (including 5.95); for water snake conditional 114/23 truncates to 4.95. This explains arithmetic compatibility only, not an official rounding algorithm.",
+    "correction": "Red tiger reported maximum did not exceed 9 (inclusive), not strictly below 9."
+  }
 }
