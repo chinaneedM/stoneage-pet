@@ -1,0 +1,562 @@
+{
+  "schema": "stoneage.pet.r124.period_encounter_alignment.r1",
+  "date": "2026-12-02",
+  "scope": "Eight visually ambiguous R124 PC labels. Compare dated documentary role and map connection with preserved client and reference data.",
+  "pet_base": "de3c4d3ae3819444b9dd61537b6b76aea66b8cff",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "pet": [
+      {
+        "path": "evidence/asset-comparison/R124-action-source-crosswalk.json",
+        "blob": "506688f62f9b48d57c1f70b80a7d492f05aac7c2"
+      },
+      {
+        "path": "evidence/asset-comparison/R124-selected-sequence-role-audit.json",
+        "blob": "f6106e9688731845ab5fb7df841b42737c4b02d0"
+      },
+      {
+        "path": "evidence/source-screen/R124-2005-card-encounter-role.json",
+        "blob": "e701ef2ed719a925f4b309973df30c2f2b0952a0"
+      }
+    ],
+    "governance": [
+      {
+        "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+        "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+      },
+      {
+        "path": "research/recovered/STONEAGE-TW85-MAP-PAYLOAD-STRUCTURE-R1.json",
+        "blob": "7b9233aa3876c6a0f3b2b3699964ac5d7f4d94cb"
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-102-TW85-EMBEDDED-MASTER-SCREEN-R1.json",
+        "blob": "1535249fa4b2450a8522fba914e2aae06d28fedc"
+      },
+      {
+        "path": "research/pets/PET-HIGH-FIRST-14-TW85-SPECIAL-RD-AND-MASTER-CENSUS-R1.json",
+        "blob": "75b393d27e11851bf564967b907ce25b4a8d30a2"
+      }
+    ]
+  },
+  "documentary_sources": [
+    {
+      "id": "TW_2005_GAMEZ",
+      "url": "https://www.gamez.com.tw/t/8-0/170705",
+      "date": "2005-07-07",
+      "access": "DIRECT_WEB_RENDER",
+      "provenance": "Contemporary player-guide repost credited to 石器天空; previously indexed while direct access failed.",
+      "scope": "Taiwan 8.0 context from title and route; operator build unverified.",
+      "printed_label": "尼修尼修",
+      "map": "無息之境",
+      "role": "REPORTED_FIGHT_FOR_WAYPOINT_MEAT",
+      "connection_origin_map": "冰封通道",
+      "connection_origin_xy": [
+        26,
+        41
+      ],
+      "connection_destination_xy": null
+    },
+    {
+      "id": "CN_SA80_BEIKE",
+      "url": "https://news.17173.com/z/stoneage/renwu/sa80_01.shtml",
+      "date": null,
+      "access": "DIRECT_WEB_RENDER_AND_PRIOR_PINNED_BYTES",
+      "provenance": "Existing mainland 8.0 portal walkthrough. Text explicitly distinguishes several test-mode simplifications. Relationship to the Taiwan guide is unverified.",
+      "printed_label": "修尼修尼",
+      "map": "无息之境",
+      "role": "REPORTED_FIGHT_FOR_WAYPOINT_MEAT",
+      "connection_origin_map": "冰封通道",
+      "connection_origin_xy": [
+        26,
+        41
+      ],
+      "connection_destination_xy": [
+        230,
+        5
+      ]
+    },
+    {
+      "id": "TW_2005_LAUNCH",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=20167",
+      "date": "2005-06-08",
+      "access": "SEARCH_INDEX_TEXT_DIRECT_403",
+      "direct_same_report_context_url": "https://news.17173.com/content/2005-6-9/n50_966545.html",
+      "role": "TAIWAN_8_0_MAP_RELEASE_CONTEXT",
+      "map_names": [
+        "無息之境",
+        "流冰回廊"
+      ],
+      "independent_repost_count": 0
+    },
+    {
+      "id": "CN_2006_LAUNCH",
+      "url": "https://news.17173.com/content/2006-03-01/20060301152027064.shtml",
+      "date": "2006-03-01",
+      "access": "DIRECT_WEB_RENDER",
+      "role": "MAINLAND_NEW_STONEAGE_MAP_LAUNCH_ANNOUNCEMENT",
+      "map_names": [
+        "无息之境",
+        "流冰回廊"
+      ],
+      "announced_launch_month_day": "03-09"
+    },
+    {
+      "id": "TW_2007_CHRISTMAS_INDEX",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=3304&sn=3296",
+      "date": "2007-03-23",
+      "date_kind": "displayed edit",
+      "access": "SEARCH_INDEX_TEXT_DIRECT_403",
+      "role": "EXISTING_REPORTED_EVENT_ITEM_DROP",
+      "printed_label": "尼修喀",
+      "map": "流冰迴廊上層",
+      "event_item": "F1"
+    },
+    {
+      "id": "TW_2016_SKILL_INDEX",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4196",
+      "date": null,
+      "access": "EXISTING_INDEXED_CONTEXT",
+      "role": "FAMILY_SKILL_CONTEXT_ONLY",
+      "title_era": "2016"
+    }
+  ],
+  "guide_comparison": {
+    "source_order": [
+      "TW_2005_GAMEZ",
+      "CN_SA80_BEIKE"
+    ],
+    "shared_exact_coordinate_pairs": 13,
+    "different_coordinate_pairs": 5,
+    "same_deployment_verified": false,
+    "pairing_basis": "Same step role and route order. Supports common route context; guide lineage and reason for coordinate differences remain open.",
+    "rows": [
+      {
+        "route_step": "vortex entrance",
+        "tw_printed": [
+          13,
+          117
+        ],
+        "cn_printed": [
+          13,
+          117
+        ]
+      },
+      {
+        "route_step": "deep-sea passage steps 1–7",
+        "tw_printed": [
+          [
+            13,
+            18
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            48,
+            26
+          ],
+          [
+            40,
+            30
+          ],
+          [
+            27,
+            45
+          ],
+          [
+            20,
+            60
+          ],
+          [
+            46,
+            39
+          ]
+        ],
+        "cn_printed": [
+          [
+            13,
+            18
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            48,
+            26
+          ],
+          [
+            40,
+            30
+          ],
+          [
+            27,
+            45
+          ],
+          [
+            20,
+            60
+          ],
+          [
+            46,
+            39
+          ]
+        ]
+      },
+      {
+        "route_step": "last deep-sea portal",
+        "tw_printed": [
+          33,
+          5
+        ],
+        "cn_printed": [
+          34,
+          5
+        ]
+      },
+      {
+        "route_step": "shallow-sea portal",
+        "tw_printed": [
+          25,
+          4
+        ],
+        "cn_printed": [
+          25,
+          4
+        ]
+      },
+      {
+        "route_step": "shallow-ice portal",
+        "tw_printed": [
+          30,
+          45
+        ],
+        "cn_printed": [
+          31,
+          45
+        ]
+      },
+      {
+        "route_step": "first two ice-tremor portals",
+        "tw_printed": [
+          [
+            25,
+            5
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "cn_printed": [
+          [
+            25,
+            5
+          ],
+          [
+            24,
+            14
+          ]
+        ]
+      },
+      {
+        "route_step": "third ice-tremor portal",
+        "tw_printed": [
+          16,
+          21
+        ],
+        "cn_printed": [
+          17,
+          20
+        ]
+      },
+      {
+        "route_step": "fourth ice-tremor portal",
+        "tw_printed": [
+          17,
+          22
+        ],
+        "cn_printed": [
+          17,
+          21
+        ]
+      },
+      {
+        "route_step": "ice-seal portal toward city",
+        "tw_printed": [
+          43,
+          6
+        ],
+        "cn_printed": [
+          43,
+          6
+        ]
+      },
+      {
+        "route_step": "ice-seal portal toward 無息之境",
+        "tw_printed": [
+          26,
+          41
+        ],
+        "cn_printed": [
+          26,
+          41
+        ]
+      },
+      {
+        "route_step": "chief-home locator as printed",
+        "tw_printed": [
+          77,
+          96
+        ],
+        "cn_printed": [
+          77,
+          71
+        ]
+      }
+    ]
+  },
+  "preserved_source_screen": {
+    "wayi_85_client_payload_files": 557,
+    "wayi_85_named_master_candidates": 0,
+    "wayi_85_embedded_signature_probe_files": 18,
+    "wayi_85_embedded_signature_probe_bytes": 4936120,
+    "wayi_85_embedded_signature_hit_files": 0,
+    "wayi_85_embedded_stride_candidate_files": 0,
+    "wayi_85_geometry_map_records": 42,
+    "wayi_85_map_records_with_original_place_name": 0,
+    "claimed_tw75_pet_flag_1_reference_rows": 467,
+    "claimed_tw75_source_scope": "Unauthenticated classic PC reference; only the published pet_flag=1 projection was tested.",
+    "scope": "Negative within the published inventory, tested signature layouts and 467 reference rows."
+  },
+  "rows": [
+    {
+      "group": "g23",
+      "name": "坎奥尼亚",
+      "carrier_keys": [
+        "CN85:535",
+        "TW85:sa.exe:535",
+        "TW85:sb.exe:535",
+        "TW85:sd.exe:535"
+      ],
+      "action_candidate_graphics": [
+        101960,
+        101985
+      ],
+      "tw75_label_terms_checked": [
+        "坎奥尼亚",
+        "坎奧尼亞"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2016_SKILL_INDEX"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g24",
+      "name": "坎普洛司",
+      "carrier_keys": [
+        "CN85:532",
+        "TW85:sa.exe:532",
+        "TW85:sb.exe:532",
+        "TW85:sd.exe:532"
+      ],
+      "action_candidate_graphics": [
+        101957,
+        101982
+      ],
+      "tw75_label_terms_checked": [
+        "坎普洛司"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2016_SKILL_INDEX"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g25",
+      "name": "坎普贝尔",
+      "carrier_keys": [
+        "CN85:534",
+        "TW85:sa.exe:534",
+        "TW85:sb.exe:534",
+        "TW85:sd.exe:534"
+      ],
+      "action_candidate_graphics": [
+        101959,
+        101984
+      ],
+      "tw75_label_terms_checked": [
+        "坎普贝尔",
+        "坎普貝爾"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2016_SKILL_INDEX"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g26",
+      "name": "坎普顿",
+      "carrier_keys": [
+        "CN85:533",
+        "TW85:sa.exe:533",
+        "TW85:sb.exe:533",
+        "TW85:sd.exe:533"
+      ],
+      "action_candidate_graphics": [
+        101958,
+        101983
+      ],
+      "tw75_label_terms_checked": [
+        "坎普顿",
+        "坎普頓"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2016_SKILL_INDEX"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g12",
+      "name": "修坦",
+      "carrier_keys": [
+        "CN85:538",
+        "TW85:sa.exe:538",
+        "TW85:sb.exe:538",
+        "TW85:sd.exe:538"
+      ],
+      "action_candidate_graphics": [
+        101963,
+        101988
+      ],
+      "tw75_label_terms_checked": [
+        "修坦"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g13",
+      "name": "修尼修尼",
+      "carrier_keys": [
+        "CN85:539",
+        "TW85:sa.exe:539",
+        "TW85:sb.exe:539",
+        "TW85:sd.exe:539"
+      ],
+      "action_candidate_graphics": [
+        101964,
+        101989
+      ],
+      "tw75_label_terms_checked": [
+        "修尼修尼",
+        "尼修尼修"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2005_GAMEZ",
+        "CN_SA80_BEIKE"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g14",
+      "name": "修格尔",
+      "carrier_keys": [
+        "CN85:536",
+        "TW85:sa.exe:536",
+        "TW85:sb.exe:536",
+        "TW85:sd.exe:536"
+      ],
+      "action_candidate_graphics": [
+        101961,
+        101986
+      ],
+      "tw75_label_terms_checked": [
+        "修格尔",
+        "修格爾"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    },
+    {
+      "group": "g33",
+      "name": "尼修喀",
+      "carrier_keys": [
+        "CN85:537",
+        "TW85:sa.exe:537",
+        "TW85:sb.exe:537",
+        "TW85:sd.exe:537"
+      ],
+      "action_candidate_graphics": [
+        101962,
+        101987
+      ],
+      "tw75_label_terms_checked": [
+        "尼修喀"
+      ],
+      "tw75_pet_flag_1_exact_label_hits": [],
+      "tw75_pet_flag_1_candidate_graphic_hits": [],
+      "documentary_context_ids": [
+        "TW_2007_CHRISTMAS_INDEX"
+      ],
+      "official_actor_graphic": null,
+      "official_encounter_area": null,
+      "official_capture_point": null,
+      "official_acquisition_method": null
+    }
+  ],
+  "summary": {
+    "groups": 8,
+    "carrier_positions": 32,
+    "action_candidate_graphics": 16,
+    "exact_name_or_spelling_variant_master_matches": 0,
+    "candidate_graphic_master_matches": 0,
+    "new_direct_readback_of_existing_player_lead": 1,
+    "official_field_closures": 0
+  },
+  "limits": [
+    "The name order differs between two guides. Both describe a waypoint-item drop in the same named area. A monster-instance or client-actor match remains open.",
+    "A transition coordinate identifies the passage described in the guide. Fight coordinates, capture eligibility and exact pet release need separate evidence.",
+    "Existing Taiwan launch reports, the mainland announcement, and the 2007 event discussion each establish only their own source context.",
+    "Unauthenticated modern and private-server encounters, coordinates, IDs and rank data were excluded."
+  ],
+  "next": "Reopen actor selection on an authenticated original same-deployment encounter or actor record with a graphic and capture flag, or on a dated exact-name original battle/status capture. Prefer the 无息之境 or 流冰回廊 areas for the two existing encounter leads; keep the skill-only groups open.",
+  "original_assets_published": false
+}
