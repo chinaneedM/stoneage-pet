@@ -1,0 +1,435 @@
+{
+  "schema": "stoneage.pet.tw2016.duanwu_growth_delta.r1",
+  "date": "2026-12-02",
+  "pet_base": "646f7d1f4ab867715372c81c0a1819e4d11bbff5",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Historical classic PC Taiwan Taozhu source, existing known URL, newly extracted visible indexed numerical positions, not authenticated original deployment.",
+  "source": {
+    "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=80006",
+    "archive_view": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=3351&sn=4988",
+    "date": "2016-06-11",
+    "title": "應景的端午蛇蛇數值分享",
+    "access": "SEARCH_INDEX_TEXT_ONLY_DIRECT_ORIGINAL_UNAVAILABLE",
+    "source_families": 1,
+    "explicit_rebirth": 0
+  },
+  "prior_source_registry": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "path": "research/recovered/STONEAGE-PET106-YEAR2016-CLASSIC-PC-VS-ORIGINS-MOBILE-FIRST-PASS-R1.json",
+    "source_id": "TW2016-DRAGONBOAT-FIRSTHAND-PLAYER-NUMERIC-POST",
+    "prior_grade": "CONTEMPORANEOUS_PLAYER_FORUM_SEARCH_SNIPPET_ONLY",
+    "new_source_count": 0
+  },
+  "comparison_parent": {
+    "repository": "chinaneedM/stoneage-pet",
+    "commit": "646f7d1f4ab867715372c81c0a1819e4d11bbff5",
+    "path": "evidence/source-screen/TW-catalogue-51-duanwu-family.json",
+    "git_blob": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0"
+  },
+  "birth_method": {
+    "level": 1,
+    "offset_range": [
+      -2,
+      2
+    ],
+    "allocation_sum": 10,
+    "offset_vectors": 625,
+    "allocation_compositions": 286,
+    "method": "Independent JavaScript enumeration, fround HP and integer truncation, all three distinct panel counts and marginals exactly equal pinned prior receipt. Counts are not probabilities.",
+    "enumerated_total": 536250
+  },
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "rows": [
+    {
+      "source_position": 0,
+      "label": "卡恩米茲",
+      "rebirth": 0,
+      "level": 1,
+      "panel": [
+        57,
+        10,
+        9,
+        6
+      ],
+      "reported_total": 4.87,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "candidate": {
+        "template_id": 958,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          324
+        ],
+        "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+        "base": [
+          30,
+          31,
+          25,
+          23
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            50,
+            65
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "distinct_panels": 598,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": 2727,
+      "existing_same_panel": [
+        {
+          "line": 74,
+          "reported_total": 4.88
+        }
+      ],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "source_position": 1,
+      "label": "卡恩米茲",
+      "rebirth": 0,
+      "level": 1,
+      "panel": [
+        52,
+        10,
+        9,
+        6
+      ],
+      "reported_total": 4.74,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "candidate": {
+        "template_id": 958,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          324
+        ],
+        "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+        "base": [
+          30,
+          31,
+          25,
+          23
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            50,
+            65
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "distinct_panels": 598,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": 947,
+      "existing_same_panel": [],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "source_position": 2,
+      "label": "卡恩法爾",
+      "rebirth": 0,
+      "level": 1,
+      "panel": [
+        54,
+        11,
+        8,
+        7
+      ],
+      "reported_total": 5.04,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "candidate": {
+        "template_id": 959,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          325
+        ],
+        "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+        "base": [
+          25,
+          37,
+          24,
+          23
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            46,
+            61
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "distinct_panels": 735,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": 1682,
+      "existing_same_panel": [],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "source_position": 3,
+      "label": "卡恩法爾",
+      "rebirth": 0,
+      "level": 65,
+      "panel": [
+        675,
+        151,
+        110,
+        84
+      ],
+      "reported_total": 5,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "candidate": {
+        "template_id": 959,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          325
+        ],
+        "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+        "base": [
+          25,
+          37,
+          24,
+          23
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            46,
+            61
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "distinct_panels": 735,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": null,
+      "existing_same_panel": [],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "source_position": 4,
+      "label": "卡恩修比",
+      "rebirth": 0,
+      "level": 1,
+      "panel": [
+        50,
+        11,
+        8,
+        8
+      ],
+      "reported_total": 5.19,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "candidate": {
+        "template_id": 960,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          326
+        ],
+        "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+        "base": [
+          25,
+          33,
+          23,
+          29
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            47,
+            62
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "distinct_panels": 585,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": 2556,
+      "existing_same_panel": [],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "source_position": 5,
+      "label": "卡恩修比",
+      "rebirth": 0,
+      "level": 1,
+      "panel": [
+        53,
+        11,
+        8,
+        7
+      ],
+      "reported_total": 5.04,
+      "reported_component_growth": null,
+      "paired_individual_id": null,
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "candidate": {
+        "template_id": 960,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          326
+        ],
+        "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+        "base": [
+          25,
+          33,
+          23,
+          29
+        ],
+        "initnum": 26,
+        "bounds": [
+          [
+            47,
+            62
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "distinct_panels": 585,
+        "compositions": 178750
+      },
+      "conditional_joint_matches": 2269,
+      "existing_same_panel": [],
+      "existing_exact_tuple": false,
+      "official_identity_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "summary": {
+    "new_indexed_numeric_positions": 6,
+    "zero_rebirth_level1_positions": 5,
+    "higher_level_positions": 1,
+    "exact_existing_tuples": 0,
+    "same_panel_different_total": 1,
+    "conditional_birth_match_positions": 5,
+    "paired_endpoint_positions": 0,
+    "verified_independent_observations": 0,
+    "new_source_families": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Two URLs are the same player thread; do not count as two independent sources.",
+    "No explicit same-individual link between fire snake level 1 and level 65 panels; do not derive growth rates by pairing them. Index text does not authenticate ownership or independent sampling.",
+    "The water snake 57/10/9/6 at 4.87 differs from catalogue line 74 at 4.88; retain both without inferring rounding or duplicate identity.",
+    "Conditional model matches birth feasibility only; no official deployment, innate skill, capture or acquisition claim. No original private assets published."
+  ],
+  "original_assets_published": false,
+  "next": "Integrate PR191 and this receipt into existing recent period query with exact pins and separate indexed-grade records; prioritize new original PC configuration rather than retry unchanged direct-access routes."
+}
