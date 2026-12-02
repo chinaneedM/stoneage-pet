@@ -1,0 +1,549 @@
+{
+  "schema": "stoneage.pet.cn2003.snake_armor_encounter.r1",
+  "date": "2026-12-02",
+  "pet_base": "b8e6dee66417ad3624bb5311476efe84b21c81e7",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Mainland PC 2003 quest reports, saved mixed 2.5 records and a later community comparison configuration.",
+  "sources": [
+    {
+      "id": "CN17173_20030401",
+      "url": "https://news.17173.com/z/stoneage/content/2003-4-1/n444_361076.html",
+      "published": "2003-04-01",
+      "title": "6.0新任务--(蛇之铠)",
+      "qualification": "CONTEMPORARY_PLAYER_GUIDE",
+      "direct_text_lines": [
+        11,
+        25
+      ],
+      "reported_recommended_level": 50,
+      "npc_coordinate": [
+        68,
+        56
+      ],
+      "entrance_coordinate": [
+        433,
+        742
+      ],
+      "reported_random_scale_drop": true
+    },
+    {
+      "id": "CNSINA_20030521",
+      "url": "https://games.sina.com.cn/zhqu/sta/sa6/rw/szk.shtml",
+      "published": "2003-05-21",
+      "title": "蛇之铠任务",
+      "qualification": "CONTEMPORARY_PLAYER_SUBMISSION_IN_WAEI_AUTHORIZED_SECTION",
+      "direct_text_lines": [
+        27,
+        42
+      ],
+      "reported_recommended_level": 30,
+      "reported_adult_requirement": true
+    }
+  ],
+  "pins": {
+    "role_parent": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b8e6dee66417ad3624bb5311476efe84b21c81e7",
+      "path": "evidence/source-screen/TW-CN-duanwu-red-reward-generation-comparison.json",
+      "git_blob": "962d29937c39bc30a8aed869ac8ee5a131859f9e"
+    },
+    "mixed_encounters": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "mixed_floor_references": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-45-FLOOR-REFERENCES-R1.json",
+      "git_blob": "fa15a2a93ed820160571aef28294c029d5196666"
+    },
+    "comparison_map_headers": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    "encounters": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/encount.txt",
+      "git_blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    },
+    "groups": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/group1.txt",
+      "git_blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+    },
+    "enemies": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemy1.txt",
+      "git_blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+    },
+    "items": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/itemset6.txt",
+      "git_blob": "eac985796b59286c547db2abce7b3d604a5e6226"
+    },
+    "npc_create": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/npc/sa60/snake/snake.create",
+      "git_blob": "7c1e0a944d373cec246258b3d0d1d3bcd151af4b"
+    },
+    "npc_argument": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/npc/sa60/snake/snake1.arg",
+      "git_blob": "689b7541b79038d57d8b45dcc750a069275f881f"
+    },
+    "enemy_code": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/enemy.c",
+      "git_blob": "65e5a2e352253a214407f07425427f539db5e863"
+    },
+    "enemy_fields": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/include/enemy.h",
+      "git_blob": "e19b5251378c3a3310454ac05b357f63ce9dd38b"
+    }
+  },
+  "rows": [
+    {
+      "label": "卡恩格登",
+      "template_id": 957,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        323
+      ],
+      "row_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+      "role_parent_pointer": [
+        "rows",
+        0
+      ],
+      "period_report": {
+        "mainland_label": "卡恩格登",
+        "dungeon_floor_ordinal": 1,
+        "enemy_level_17173": 50,
+        "scale_label": "地蛇之鳞",
+        "lines": {
+          "CN17173_20030401": 20,
+          "CNSINA_20030521": 34
+        }
+      },
+      "mixed_archive": {
+        "route_pointer": [
+          "projection",
+          "mixed25_template_routes",
+          124,
+          "routes",
+          0
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          230
+        ],
+        "instance_pointer": [
+          "projection",
+          "instance_metadata",
+          704
+        ],
+        "floor_reference_pointer": [
+          "rows",
+          118
+        ],
+        "floor_id": 20801,
+        "dungeon_dimensions": [
+          70,
+          70
+        ],
+        "area_id": 258,
+        "encounter_group_slot": 4,
+        "group_id": 1209,
+        "enemy_group_slot": 0,
+        "enemy_instance_id": 2202,
+        "weights": [
+          20,
+          1
+        ],
+        "level": [
+          50,
+          50
+        ],
+        "instance_pet_flag": 0
+      },
+      "later_comparison": {
+        "encounter_line": 231,
+        "group_line": 1012,
+        "enemy_line": 1734,
+        "map_header_pointer": [
+          "rows",
+          135,
+          "candidates",
+          0
+        ],
+        "map_header_label": "龙的巢穴１楼|0",
+        "item_required_id": 1702,
+        "item_excluded_id": 1703,
+        "configured_enemy_item_id": 1703,
+        "configured_enemy_item_raw_probability": 800,
+        "item_table_line": 1671
+      },
+      "official_capture_verified": false,
+      "official_reward_verified": false
+    },
+    {
+      "label": "卡恩米茲",
+      "template_id": 958,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        324
+      ],
+      "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+      "role_parent_pointer": [
+        "rows",
+        1
+      ],
+      "period_report": {
+        "mainland_label": "卡恩米兹",
+        "dungeon_floor_ordinal": 2,
+        "enemy_level_17173": 50,
+        "scale_label": "水蛇之鳞",
+        "lines": {
+          "CN17173_20030401": 21,
+          "CNSINA_20030521": 36
+        }
+      },
+      "mixed_archive": {
+        "route_pointer": [
+          "projection",
+          "mixed25_template_routes",
+          125,
+          "routes",
+          0
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          231
+        ],
+        "instance_pointer": [
+          "projection",
+          "instance_metadata",
+          705
+        ],
+        "floor_reference_pointer": [
+          "rows",
+          119
+        ],
+        "floor_id": 20802,
+        "dungeon_dimensions": [
+          50,
+          50
+        ],
+        "area_id": 259,
+        "encounter_group_slot": 4,
+        "group_id": 1210,
+        "enemy_group_slot": 0,
+        "enemy_instance_id": 2203,
+        "weights": [
+          20,
+          1
+        ],
+        "level": [
+          50,
+          50
+        ],
+        "instance_pet_flag": 0
+      },
+      "later_comparison": {
+        "encounter_line": 232,
+        "group_line": 1013,
+        "enemy_line": 1735,
+        "map_header_pointer": [
+          "rows",
+          136,
+          "candidates",
+          0
+        ],
+        "map_header_label": "龙的巢穴２楼|0",
+        "item_required_id": 1702,
+        "item_excluded_id": 1704,
+        "configured_enemy_item_id": 1704,
+        "configured_enemy_item_raw_probability": 800,
+        "item_table_line": 1672
+      },
+      "official_capture_verified": false,
+      "official_reward_verified": false
+    },
+    {
+      "label": "卡恩法爾",
+      "template_id": 959,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        325
+      ],
+      "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+      "role_parent_pointer": [
+        "rows",
+        2
+      ],
+      "period_report": {
+        "mainland_label": "卡恩法尔",
+        "dungeon_floor_ordinal": 3,
+        "enemy_level_17173": 50,
+        "scale_label": "火蛇之鳞",
+        "lines": {
+          "CN17173_20030401": 22,
+          "CNSINA_20030521": 38
+        }
+      },
+      "mixed_archive": {
+        "route_pointer": [
+          "projection",
+          "mixed25_template_routes",
+          126,
+          "routes",
+          0
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          232
+        ],
+        "instance_pointer": [
+          "projection",
+          "instance_metadata",
+          706
+        ],
+        "floor_reference_pointer": [
+          "rows",
+          120
+        ],
+        "floor_id": 20803,
+        "dungeon_dimensions": [
+          50,
+          50
+        ],
+        "area_id": 260,
+        "encounter_group_slot": 4,
+        "group_id": 1211,
+        "enemy_group_slot": 0,
+        "enemy_instance_id": 2204,
+        "weights": [
+          20,
+          1
+        ],
+        "level": [
+          50,
+          50
+        ],
+        "instance_pet_flag": 0
+      },
+      "later_comparison": {
+        "encounter_line": 233,
+        "group_line": 1014,
+        "enemy_line": 1736,
+        "map_header_pointer": [
+          "rows",
+          137,
+          "candidates",
+          0
+        ],
+        "map_header_label": "龙的巢穴３楼|0",
+        "item_required_id": 1702,
+        "item_excluded_id": 1705,
+        "configured_enemy_item_id": 1705,
+        "configured_enemy_item_raw_probability": 800,
+        "item_table_line": 1673
+      },
+      "official_capture_verified": false,
+      "official_reward_verified": false
+    },
+    {
+      "label": "卡恩修比",
+      "template_id": 960,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        326
+      ],
+      "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+      "role_parent_pointer": [
+        "rows",
+        3
+      ],
+      "period_report": {
+        "mainland_label": "卡恩修比",
+        "dungeon_floor_ordinal": 4,
+        "enemy_level_17173": 50,
+        "scale_label": "风蛇之鳞",
+        "lines": {
+          "CN17173_20030401": 23,
+          "CNSINA_20030521": 40
+        }
+      },
+      "mixed_archive": {
+        "route_pointer": [
+          "projection",
+          "mixed25_template_routes",
+          127,
+          "routes",
+          0
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          233
+        ],
+        "instance_pointer": [
+          "projection",
+          "instance_metadata",
+          707
+        ],
+        "floor_reference_pointer": [
+          "rows",
+          121
+        ],
+        "floor_id": 20804,
+        "dungeon_dimensions": [
+          50,
+          50
+        ],
+        "area_id": 261,
+        "encounter_group_slot": 5,
+        "group_id": 1212,
+        "enemy_group_slot": 0,
+        "enemy_instance_id": 2205,
+        "weights": [
+          10,
+          1
+        ],
+        "level": [
+          50,
+          50
+        ],
+        "instance_pet_flag": 0
+      },
+      "later_comparison": {
+        "encounter_line": 234,
+        "group_line": 1015,
+        "enemy_line": 1737,
+        "map_header_pointer": [
+          "rows",
+          138,
+          "candidates",
+          0
+        ],
+        "map_header_label": "龙的巢穴４楼|0",
+        "item_required_id": 1702,
+        "item_excluded_id": 1706,
+        "configured_enemy_item_id": 1706,
+        "configured_enemy_item_raw_probability": 800,
+        "item_table_line": 1674
+      },
+      "official_capture_verified": false,
+      "official_reward_verified": false
+    }
+  ],
+  "later_comparison_quest": {
+    "create_lines": [
+      5,
+      16
+    ],
+    "npc_floor_id": 3300,
+    "npc_born_center": [
+      68,
+      57
+    ],
+    "argument_give_stone_lines": [
+      89,
+      96
+    ],
+    "argument_armor_exchange_lines": [
+      13,
+      20
+    ],
+    "minimum_level_from_argument": 30,
+    "active_event_for_exchange": 138,
+    "exchange_item_ids": [
+      1703,
+      1704,
+      1705,
+      1706
+    ],
+    "consumed_item_ids": [
+      1703,
+      1704,
+      1705,
+      1706,
+      1702
+    ],
+    "reward_item_id": 1707,
+    "items": [
+      {
+        "id": 1702,
+        "label": "唤蛇之石",
+        "line": 1670
+      },
+      {
+        "id": 1703,
+        "label": "地蛇之鳞",
+        "line": 1671
+      },
+      {
+        "id": 1704,
+        "label": "水蛇之鳞",
+        "line": 1672
+      },
+      {
+        "id": 1705,
+        "label": "火蛇之鳞",
+        "line": 1673
+      },
+      {
+        "id": 1706,
+        "label": "风蛇之鳞",
+        "line": 1674
+      },
+      {
+        "id": 1707,
+        "label": "蛇之铠",
+        "line": 1675
+      }
+    ],
+    "enemy_group_item_filter_code_lines": [
+      1421,
+      1445
+    ],
+    "enemy_item_generation_code_lines": [
+      1228,
+      1238
+    ],
+    "official_quest_execution_verified": false
+  },
+  "summary": {
+    "source_pages": 2,
+    "reported_quest_enemies": 4,
+    "level50_mixed_archive_routes": 4,
+    "level50_matching_later_routes": 4,
+    "later_level1_encounters_are_separate": true,
+    "official_closures": 0
+  },
+  "limits": [
+    "The two 2003 guides describe quest opponents and scale collection. They give no capture, pet reward or birth skill data for those opponents.",
+    "The guides give different player level recommendations. The 17173 NPC coordinate and later NPC configuration center differ by one Y tile.",
+    "The saved archive route, map file presence and dimensions were read through pinned reports. The Chinese floor display name in the saved report comes from a later reference.",
+    "The later item gates, enemy item slot and armor exchange are static configuration. Original deployment parity and runtime execution remain unverified. The literal probability field is retained without asserting a percentage.",
+    "The earlier positive route total for the later comparison counts level-one pet-flag instances here. The four quest instances have pet flag zero and do not add capture routes.",
+    "No original source archive or image resources were copied for this result."
+  ],
+  "original_assets_published": false,
+  "next": "Seek an operator-era named PC pet acquisition or promotion record that identifies the four snake rewards or original skill assignment. Reopen this quest comparison on authenticated deployment files rather than repeating the two same guides."
+}

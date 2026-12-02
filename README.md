@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Mainland 2003 snake armor quest evidence](evidence/source-screen/CN2003-snake-armor-encounter.json) checks two period guides against four saved level-50 quest encounters and the later item-gated configuration. The four source-scoped catalogue parents show the quest roles under `--period-numeric --name 卡恩格登` and the three other exact labels. The level-one comparison routes are separate. Capture, pet reward, birth skills and original quest execution remain open. NEXT check the indexed 2005 player account of the 2002 Duanwu pack and Laiji card against original named PC operator sources.
+
 - 2003 marine source family (PR #185) and 2004 separate partial first-person report: expose 14 reference records and one partial panel via `--period-numeric --kind REPORTED_MARINE_REFERENCE` or `--name 史克杰 --kind REPORTED_MARINE_PARTIAL_BIRTH`. Retain the two Airway variants, 15 reference candidate keys, one partial candidate, no inferred aliases or unknown HP fill. Recent context 59 records; no official closures. NEXT original encounter/reward/birth configuration and genuinely independent growth data, not reprints of the same compilation.
 
 - Lobite quest and reference panel: accepted PR #183 is linked to the already-indexed undated 7.0 catalogue row, not a new independent measured sample. `python tools/pet_source_screen_query.py --period-numeric --name 洛比特 --template 1069 --kind REPORTED_QUEST_REWARD` exposes the dated reward and separate reference panel, with exact candidate fingerprint and conditional 2,201 / 178,750 allocation matches. Recent context becomes 44 records; no official closure, no wild-capture claim. NEXT original reward/birth configuration or genuinely independent growth evidence.

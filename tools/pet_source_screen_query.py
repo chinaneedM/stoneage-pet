@@ -3250,6 +3250,20 @@ def attach_duanwu_red_comparisons(rows, read, lane):
     selected = {k: v for k, v in groups.items() if k[0] == expected_path}
     require(len(selected) == (4 if lane == "catalogue" else 1) and
             set(selected).issubset(parents), "exact derivative parent coverage")
+    if lane == "catalogue":
+        quest_path = PREFIX + "CN2003-snake-armor-encounter.json"
+        quest_blob = "db58991297ab3590d788d0975c0f6f86940a2cc2"
+        quest = load(quest_path, quest_blob, read)
+        no_promotion(quest)
+        require(quest["pins"]["role_parent"]["path"] == reward_path and
+                quest["pins"]["role_parent"]["git_blob"] == reward_blob and
+                quest["summary"]["official_closures"] == 0 and len(quest["rows"]) == len(selected),
+                "snake armor source and role chain")
+        for i, quest_row in enumerate(quest["rows"]):
+            require(quest_row["role_parent_pointer"] == ["rows", i] and
+                    quest_row["label"] == rewards["rows"][i]["label"] and
+                    fingerprint(quest_row) == fingerprint(rewards["rows"][i]),
+                    "snake armor candidate fingerprint")
     for key, items in selected.items():
         parent = parents[key]
         raw_candidates = parent["record"]["candidate_comparisons" if lane == "catalogue" else "candidate_references"]
@@ -3280,6 +3294,15 @@ def attach_duanwu_red_comparisons(rows, read, lane):
             "qualification": QUAL,
             "rows": [{"pointer": ["rows", i], "record": r} for i, _, r in items],
             "code_semantics": rewards["code_semantics"], "limits": rewards["limits"]}
+        if lane == "catalogue":
+            i = items[0][0]
+            parent["quest_encounter_comparison"] = {
+                "source": {"path": quest_path, "git_blob": quest_blob, "pointer": ["rows", i]},
+                "qualification": QUAL,
+                "record": quest["rows"][i],
+                "source_context": quest["sources"],
+                "limits": quest["limits"],
+            }
         if lane == "recent":
             parent["reward_generation_comparison"]["red_reward"] = rewards["red_reward"]
             parent["skill_role_comparison"]["red_variant_context"] = skills["red_variant_context"]
@@ -3989,6 +4012,15 @@ def verify_period_numeric(rows):
             "eight later routes and four conflicting headers, no official capture")
     require(all("red_reward" not in r["reward_generation_comparison"] for r in snakes),
             "no reward transfer from red dinosaur to snakes")
+    quest_rows = [r["quest_encounter_comparison"]["record"] for r in snakes]
+    require([r for r in rows if "quest_encounter_comparison" in r] == snakes and
+            [r["mixed_archive"]["floor_id"] for r in quest_rows] == [20801, 20802, 20803, 20804] and
+            [r["mixed_archive"]["enemy_instance_id"] for r in quest_rows] == [2202, 2203, 2204, 2205] and
+            all(r["mixed_archive"]["level"] == [50, 50] and r["mixed_archive"]["instance_pet_flag"] == 0
+                for r in quest_rows) and
+            [r["later_comparison"]["configured_enemy_item_id"] for r in quest_rows] == [1703, 1704, 1705, 1706] and
+            all(not r["official_capture_verified"] and not r["official_reward_verified"] for r in quest_rows),
+            "four quest opponents remain distinct from later level-one encounters")
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
