@@ -389,7 +389,90 @@
         "count": 5
       }
     ],
-    "full_quest_requirements_verified": false
+    "full_quest_requirements_verified": false,
+    "named_crosscheck": {
+      "source_url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=37783",
+      "same_thread_reply_url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=171084&subbsn=10",
+      "reply_last_edited": "2011-06-11",
+      "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+      "source_family_count": 1,
+      "reported_label": "水蛇",
+      "reported_name": "卡恩米茲",
+      "reported_elements": {
+        "water": 7,
+        "fire": 3
+      },
+      "reported_route": {
+        "giver": "絲提",
+        "site": "海底通路地下二樓",
+        "coordinate": [
+          32,
+          28
+        ],
+        "prerequisite_dungeons": [
+          "碧青洞窟",
+          "琉璃洞窟"
+        ],
+        "possible_rewards": [
+          "卡恩格登",
+          "卡恩米茲"
+        ],
+        "activity_window_as_reported": "2011-06-03 maintenance to 2011-06-15 maintenance",
+        "route_choice_per_rebirth_as_reported": 1
+      },
+      "reference_panel_from_older_Wayi_version": [
+        59,
+        11,
+        9,
+        7
+      ],
+      "reference_panel_is_TZ_measurement": false,
+      "reported_later_skill_training": {
+        "label": "虛弱",
+        "fee": 3000,
+        "innate_skill_verified": false
+      },
+      "comparison": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "6c4498a18a623bfead7a78c4a7b1e017cd72b9e3",
+        "path": "evidence/source-screen/TW-catalogue-51-duanwu-family.json",
+        "git_blob": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "candidate": {
+          "template_id": 958,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            324
+          ],
+          "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+          "conditional_birth_marginals": [
+            [
+              50,
+              65
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "reported_acquisition_panel_inside_each_marginal": true
+        },
+        "identity_confirmed": false
+      },
+      "official_acquisition_verified": false,
+      "limits": "Same-month independent player guide names water snake and route; same thread counted once. No same-deployment original configuration, no certainty of individual identity, reward randomization, or skill birth status."
+    }
   },
   "dedup": {
     "repository_search_scope": [
@@ -405,7 +488,15 @@
       "1307379170"
     ],
     "interpretation": "No target source URL identified in bounded indexed search; numerical collisions in unrelated map/artifact ledgers; no exhaustive claim. Earlier 2001 唐歌 and 红虎 endpoint already recorded; excluded. 2003-01-08 768685 found in governance source registry; excluded.",
-    "existing_catalogue_check": "Two named PTT leads compared against exact matching catalogue rows; no exact initial or final panel match in those rows. Independence from all external compilations remains unproven."
+    "existing_catalogue_check": "Two named PTT leads compared against exact matching catalogue rows; no exact initial or final panel match in those rows. Independence from all external compilations remains unproven.",
+    "additional_bounded_search": {
+      "fragments": [
+        "37783",
+        "171084",
+        "1307379170"
+      ],
+      "results": "No matching target pet source identified in indexed search; not exhaustive."
+    }
   },
   "summary": {
     "new_direct_period_source_candidates": 3,
@@ -415,7 +506,8 @@
     "index_only_named_endpoint_leads": 2,
     "index_only_colloquial_acquisition_leads": 1,
     "verified_new_independent_paired_measurements": 0,
-    "official_closures": 0
+    "official_closures": 0,
+    "index_only_named_quest_crosscheck_families": 1
   },
   "limits": [
     "No original period HTML or server executable/configuration bytes acquired. Direct pages are present-day text reads of dated submissions.",
@@ -424,7 +516,7 @@
     "No change to strict official field completion, no asset acquisition or publication."
   ],
   "original_assets_published": false,
-  "next": "Qualify exact water-snake identity against named period quest evidence and separate actual reward configuration; avoid retrying unchanged PTT access. Seek same-deployment original skill and growth sources.",
+  "next": "Seek original TZ event reward configuration and actual growth endpoints; retain named water-snake candidate and reward route as indexed context, not official closure. Do not re-enumerate these same PTT leads.",
   "recheck": {
     "date": "2026-12-02",
     "direct_sources_reconfirmed": 3,
