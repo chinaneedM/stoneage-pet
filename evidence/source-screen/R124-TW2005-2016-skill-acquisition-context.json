@@ -1,0 +1,213 @@
+{
+  "schema": "stoneage.pet.r124.skill_acquisition_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "e76a385fe39e33c8cbf38b3d3c345a724a1db6a2",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC player-documentary leads only; no official field closure",
+  "pins": [
+    {
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    },
+    {
+      "path": "evidence/source-screen/R124-ice-corridor-actor-roles.json",
+      "blob": "ebf8191366898df0ca2495e763371fedb544f75a"
+    }
+  ],
+  "dedup": {
+    "existing": "2005 sources 2256 and 1338 already indexed in parent; retain source identities; only additional rendered detail and temporal comparison recorded here",
+    "checked": [
+      "HF89-2007-skill-training-index-delta.json",
+      "HF89-dated-skill-operator-delta.json",
+      "R124-2004-2006-role-family-disambiguation.json",
+      "R124-2005-card-encounter-role.json"
+    ],
+    "later_source_search": "GitHub token queries 4196 and 4955 returned zero but incomplete_results=true; not exhaustive; no unique species or new independent-source claim"
+  },
+  "sources": [
+    {
+      "id": "TW2005-2256",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=15&parent=3410&sn=2256",
+      "posted": "2005-03-25",
+      "edited": "2005-03-30",
+      "access": "SEARCH_INDEX_EXTENDED_RENDERED_TEXT; prior direct 403 retained",
+      "grade": "CONTEMPORARY_PLAYER_REPORT",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2005-1338",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338",
+      "edited": "2005-04-24",
+      "access": "SEARCH_INDEX_EXTENDED_RENDERED_TEXT; prior direct 403 retained",
+      "grade": "CONTEMPORARY_PLAYER_COMPILATION",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2016-4196",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=3&parent=4195&sn=4196",
+      "edited": "2016-06-06",
+      "access": "SEARCH_INDEX_EXTENDED_RENDERED_TEXT; direct open failed",
+      "grade": "LATER_PLAYER_SKILL_REPORT; exact deployment not proven",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2016-4955",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4955",
+      "edited": "2016-03-17",
+      "access": "SEARCH_INDEX_EXTENDED_RENDERED_TEXT",
+      "grade": "LATER_PLAYER_CATALOGUE; exact deployment not proven",
+      "bytes_verified": false
+    }
+  ],
+  "rows": [
+    {
+      "label": "摩洛索思",
+      "parent_album_slot": 488,
+      "source": "TW2005-2256",
+      "reported_trainer": {
+        "location": "北島 SBC本部",
+        "xy": [
+          56,
+          50
+        ]
+      },
+      "reported_recipes": [
+        {
+          "skill": "祝福",
+          "product": "洛河之泉",
+          "materials": {
+            "回復": 10,
+            "花": 10,
+            "水": 10
+          }
+        },
+        {
+          "skill": "詛咒",
+          "product": "凱森之泉",
+          "materials": {
+            "復活": 10,
+            "葉": 10,
+            "水": 10
+          }
+        },
+        {
+          "skill": "力固四方",
+          "product": "四方結晶",
+          "materials": {
+            "地": 10,
+            "水": 10,
+            "火": 10,
+            "風": 10
+          }
+        }
+      ],
+      "reported_conditions": {
+        "synthesis_pet": "凱比",
+        "personal_reputation_above": 10000,
+        "family_reputation_above": 300000,
+        "not_proven_required": true
+      },
+      "later_source": "TW2016-4196",
+      "later_reported_effects": [
+        {
+          "skill": "祝福",
+          "target": "friendly row",
+          "resistance_delta_percent": 30,
+          "turns": 2,
+          "probability_unspecified": true
+        },
+        {
+          "skill": "詛咒",
+          "target": "opposing row",
+          "resistance_delta_percent": -30,
+          "turns": 2,
+          "fear_possible": true,
+          "duel_fear_exception": true
+        },
+        {
+          "skill": "力固四方",
+          "wait_turns": 1,
+          "reported_element_advantage_percent": 100,
+          "neutral_exception": true
+        }
+      ],
+      "native_skill_verified": false
+    },
+    {
+      "labels": [
+        "卡沃寇恩",
+        "卡沃裴特"
+      ],
+      "parent_album_slots": [
+        493,
+        494
+      ],
+      "source": "TW2005-1338",
+      "reported_skill": "擒拿",
+      "reported_inheritable": true,
+      "later_source": "TW2016-4196",
+      "later_skills": [
+        {
+          "name": "繳械",
+          "target_equipment": [
+            "weapon",
+            "shield"
+          ],
+          "reported_paralysis_turns": 2
+        },
+        {
+          "name": "卸裝",
+          "target_equipment": [
+            "armor",
+            "helmet"
+          ],
+          "reported_paralysis_turns": 2
+        }
+      ],
+      "name_equivalence": "SEMANTIC_CANDIDATE_NOT_SAME_SKILL_ID",
+      "native_skill_verified": false
+    },
+    {
+      "label": "艾斯卓恩",
+      "source": "TW2016-4955",
+      "reported_catalogue_no": 467,
+      "original_album_ordinal": 523,
+      "original_record_first_i32": 466,
+      "number_namespaces_distinct": true,
+      "reported_element": {
+        "水": 10
+      },
+      "reported_innate": [
+        "絕對屏障",
+        "究極魔障"
+      ],
+      "reported_event_skill": {
+        "name": "冰浪湧現",
+        "events": [
+          "2013春節任務",
+          "2014春節任務",
+          "麋鹿失蹤事件"
+        ]
+      },
+      "reported_acquisition": "石器轉轉樂",
+      "later_source": "TW2016-4196",
+      "reported_ultimate": {
+        "target": "enemy all",
+        "fear_turns": 3,
+        "player_early_release_after_hits": 2,
+        "probability_unspecified": true
+      },
+      "native_skill_verified": false,
+      "official_delivery_verified": false
+    }
+  ],
+  "excluded": "Modern private-server/fan repost claims not admitted; no copied proprietary assets. Player report dates do not establish first release, algorithm, exact build or official grant.",
+  "counts": {
+    "named_subjects": 4,
+    "context_rows": 3,
+    "original_server_fields_closed": 0,
+    "official_closures": 0
+  },
+  "next": "Use exact source-labelled candidate skill names to seek original configuration or operator-issued acquisition records. Keep innate vs learnable vs inherited and version/number namespaces separate. No repeat of failed direct queries without a new access path.",
+  "original_assets_published": false
+}
