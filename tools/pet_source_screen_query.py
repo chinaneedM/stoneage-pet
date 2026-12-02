@@ -3211,9 +3211,117 @@ def period_numeric_rows(read=read_local):
     return out
 
 
+# Recent accepted receipts: exact source labels and separate role/state lanes.
+# Attach derivative comparisons to their source observation, never count them as new samples.
+def recent_period_context(read=read_local):
+    pins = (
+        ("TW2016-riding-enhancement-growth-context.json", "6e6d855b243040af67b77d21c7e118793ba74d3e"),
+        ("TW2016-2022-riding-state-boundary.json", "4870acd61ab8ea3087c8498c656dd756fbb4295f"),
+        ("TW2004-WAYI-hunting-reward-context.json", "f53d85972e91dc0ea7787d3056a560b873f847c2"),
+        ("TW2004-2005-airway-skill-actor-context.json", "232e50c38b8ff1e185cedab5081663f6372d2d54"),
+    )
+    riding, state, hunt, airway = [load(PREFIX + path, blob, read) for path, blob in pins]
+    joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
+    joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
+    raw = read(joint_path)
+    require(git_blob(raw) == joint_blob, "Airway joint receipt blob")
+    joint = json.loads(raw)
+    for doc in (riding, state, hunt, airway, joint):
+        no_promotion(doc)
+        require(doc["summary"]["official_closures"] == 0 and doc["original_assets_published"] is False,
+                "recent source boundary")
+    require(state["pins"][0]["git_blob"] == pins[0][1] and
+            state["state_boundary"]["parent_sample_pointer"] == ["paired_endpoint"], "enhanced endpoint parent")
+    require(joint["pins"][0]["git_blob"] == pins[3][1] and
+            joint["sample_pointer"] == ["pet_sample", "reported_level1_samples"], "Airway sample parent")
+    out = []
+    def add(index, pointer, row, kind, labels, candidates=(), extra=None):
+        path, blob = pins[index]
+        require(all(isinstance(x, str) and x for x in labels), "exact source labels")
+        refs = []
+        for c in candidates:
+            ptr = c["master_pointer"]
+            require(type(c["template_id"]) is int and len(ptr) == 2 and
+                    ptr[0] == "pet_flag_1_field_projections" and type(ptr[1]) is int and 0 <= ptr[1] < 467
+                    and re.fullmatch("[0-9a-f]{64}", c["row_sha256"]), "recent candidate fingerprint")
+            refs.append({"template_id": c["template_id"], "row_sha256": c["row_sha256"],
+                         "master_pointer": ptr, "master_blob": MASTER,
+                         "role": "CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY"})
+        doc = (riding, state, hunt, airway)[index]
+        result = {"kind": kind, "name": labels[0], "exact_source_labels": labels,
+                  "source": {"path": PREFIX + path, "git_blob": blob, "pointer": pointer},
+                  "source_context": doc["sources"], "qualification": QUAL,
+                  "candidate_references": refs, "official_identity_verified": False, "record": row}
+        if extra:
+            result.update(extra)
+        out.append(result)
+    for i, row in enumerate(riding["rows"]):
+        require(row["candidate_scope"] == "BASE_NAME_ONLY_NOT_ENHANCED_TEMPLATE", "enhancement identity")
+        add(0, ["rows", i], row, "REPORTED_ENHANCEMENT_ROUTE", [row["label"]], row["candidate_references"],
+            {"reported_rules": riding["reported_rules"]})
+    endpoint = riding["paired_endpoint"]
+    require(endpoint["state"] == "ENHANCED_ZERO_REBIRTH_PLAYER_REPORT" and
+            endpoint["prediction_is_observation"] is False and endpoint["base_template_fit_attempted"] is False,
+            "enhancement endpoint distinct")
+    require(state["state_boundary"]["sample_label"] == endpoint["label"] and
+            all(c["enhanced_reported_panel"] == endpoint["level1"] for c in state["state_boundary"]["comparison"]),
+            "state comparison does not introduce a new sample")
+    add(0, ["paired_endpoint"], endpoint, "REPORTED_ENHANCED_TRAJECTORY", [endpoint["label"]],
+        extra={"state_comparison": {"source": {"path": PREFIX + pins[1][0], "git_blob": pins[1][1],
+                                              "pointer": ["state_boundary"]},
+                                    "record": state["state_boundary"], "conflicts": state["conflicts"],
+                                    "source_context": state["sources"]}})
+    for i, row in enumerate(hunt["rows"]):
+        require(row["actual_delivery_verified"] is False, "announced reward not delivered")
+        add(2, ["rows", i], row, "REPORTED_HISTORIC_REWARD_ROLE", [row["label"]], row["candidate_master_rows"],
+            {"historical_event": hunt["historical_event"]})
+    sample = airway["pet_sample"]
+    require([c["template_id"] for c in sample["comparisons"]] == [121, 995], "Airway same-name candidates")
+    for comparison, replay in zip(sample["comparisons"], joint["rows"]):
+        require((comparison["template_id"], comparison["row_sha256"], comparison["master_pointer"]) ==
+                (replay["template_id"], replay["row_sha256"], replay["master_pointer"]) and
+                [h["panel"] for h in replay["hits"]] == sample["reported_level1_samples"],
+                "Airway exact source and comparison identity")
+    add(3, ["pet_sample"], sample, "REPORTED_LEVEL1_ACQUISITION_SAMPLE", [sample["label"]], sample["comparisons"],
+        {"joint_birth_comparison": {"source": {"path": joint_path, "git_blob": joint_blob, "pointer": ["rows"]},
+                                   "rows": joint["rows"], "summary": joint["summary"]}})
+    for i, row in enumerate(airway["skill_routes"]):
+        labels = ([row["reported_drop_actor"]] if "reported_drop_actor" in row else
+                  row["eligible_labels"] if "eligible_labels" in row else [row["eligible_label"]])
+        # A drop actor and a recipient are not interchangeable; spelling candidates are not query aliases.
+        add(3, ["skill_routes", i], row, "REPORTED_SKILL_ROUTE_ROLE", labels,
+            extra={"role_boundary": airway["role_boundary"]})
+    return out
+
+
+def verify_recent_period_context(rows):
+    require(Counter(r["kind"] for r in rows) == {
+        "REPORTED_ENHANCEMENT_ROUTE": 29, "REPORTED_ENHANCED_TRAJECTORY": 1,
+        "REPORTED_HISTORIC_REWARD_ROLE": 7, "REPORTED_LEVEL1_ACQUISITION_SAMPLE": 1,
+        "REPORTED_SKILL_ROUTE_ROLE": 5}, "recent context counts")
+    require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
+            "recent context pointer uniqueness")
+    dog = select_period_numeric(rows, name="拉奇魯哥")
+    require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
+            not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
+    require([c["template_id"] for c in dog[1]["state_comparison"]["record"]["comparison"]] == [71, 99],
+            "enhanced exclusions remain visible")
+    air = select_period_numeric(rows, name="艾柏瑞")
+    require(len(air) == 2 and len(select_period_numeric(air, template=121)) == 1 and
+            [h["matching_combinations"] for h in air[0]["joint_birth_comparison"]["rows"][0]["hits"]]
+            == [694, 961, 126, 0, 835] and not air[1]["candidate_references"], "Airway source roles and joint match")
+    require(len(select_period_numeric(rows, name="樂多", kind="REPORTED_SKILL_ROUTE_ROLE")) == 1 and
+            not select_period_numeric(rows, name="瑞里西爾", kind="REPORTED_SKILL_ROUTE_ROLE") and
+            not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
+            "exact printed skill subjects only")
+    require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
+    require(sum(len(r["candidate_references"]) for r in rows) == 40, "conditional candidate reference count")
+    print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
+
+
 def select_period_numeric(rows, name=None, template=None, kind=None):
     # Exact printed name only. No implicit regional alias or simplified/traditional join.
-    return [r for r in rows if (name is None or name==r["name"])
+    return [r for r in rows if (name is None or name==r["name"] or name in r.get("exact_source_labels", ()))
             and (kind is None or kind==r["kind"])
             and (template is None or any(c["template_id"]==template for c in r["candidate_references"]))]
 
@@ -3682,7 +3790,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
@@ -3692,10 +3800,12 @@ def main():
     if args.period_numeric:
         require(args.catalogue is None and args.skill is None, "period evidence does not join catalogue or skill keys")
         rows=period_numeric_rows()
+        recent=recent_period_context()
         if args.verify:
             verify_period_numeric(rows)
+            verify_recent_period_context(recent)
         else:
-            hits=select_period_numeric(rows,args.name,args.template,args.kind)
+            hits=select_period_numeric(rows+recent,args.name,args.template,args.kind)
             print(json.dumps({"official_closures":0,"official_species_count":None,"results":hits},ensure_ascii=False,indent=2))
         return
     if args.kr_noel:
@@ -3714,6 +3824,7 @@ def main():
         verify(rows)
         verify_noel(noel_rows())
         verify_period_numeric(period_numeric_rows())
+        verify_recent_period_context(recent_period_context())
     else:
         require(any(x is not None for x in (args.catalogue,args.template,args.name,args.skill)),
                 "use a query filter or --verify")
