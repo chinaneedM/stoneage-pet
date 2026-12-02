@@ -1,0 +1,348 @@
+{
+  "schema": "stoneage.pet.legacy_snake_acquisition_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "39fc5af2273cf934df1030af13ee0bb2008c76fa",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "CLASSIC_PC documentary evidence for legacy positions 359/360; no original detail pages or official same-deployment fields recovered",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "39fc5af2273cf934df1030af13ee0bb2008c76fa",
+      "path": "evidence/source-screen/legacy-catalogue-coverage-reconciliation.json",
+      "git_blob": "7c75f4681b3e5fdfe4c06b715c1c2ed5b9b4f2f7"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    }
+  ],
+  "source_screens": [
+    {
+      "id": "TW2005-QUIZ-2614",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=60144&sn=2614",
+      "date_precision": "2005 (search index age; exact date not verified)",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "qualification": "player retrospective, not official notice; explicitly lists both legacy numbers, elements, 2003 package and 2004 event claims; calls them third-generation, unlike skill source second-generation",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2005-SKILLS-1338",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=19&parent=3415&sn=1338",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT",
+      "qualification": "previously indexed source family reused; trainer price, skill effect and two named learners, not innate skill or native handler",
+      "bytes_verified": false
+    },
+    {
+      "id": "TW2016-DRAGONBOAT-292257",
+      "url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=292257&subbsn=10",
+      "edited": "2016-06-13",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT",
+      "qualification": "player compilation of event process and observed reward categories; no individual named pet grant established",
+      "bytes_verified": false
+    },
+    {
+      "id": "CN2011-CINS-PREPAY",
+      "url": "https://news.17173.com/content/2011-01-07/20110107095509736.shtml",
+      "published": "2011-01-07",
+      "access": "DIRECT_RENDERED_TEXT",
+      "body_lines": [
+        46,
+        61
+      ],
+      "qualification": "operator-associated promotional text; portal breadcrumb currently labels 石器时代2 while body labels 石器时代 and 胜思, exact product deployment unresolved; keep separate candidate context only",
+      "bytes_verified": false,
+      "reported_reward": {
+        "label": "巴罗多",
+        "cash_prepayment_cny": 500,
+        "vip_points": 1500,
+        "announced_period": [
+          "2011-01-05",
+          "2011-02-16"
+        ],
+        "actual_delivery_verified": false
+      }
+    }
+  ],
+  "reported_2016_event": {
+    "source": "TW2016-DRAGONBOAT-292257",
+    "pet_reward_category": "端午蛇袋子",
+    "pool_description": "random generation 1/2 snakes; no individual draw confirmed",
+    "skill_reward": "毒煞蔓延 skill can",
+    "eligible_names": [
+      "巴羅多",
+      "巴羅特"
+    ],
+    "reported_exchange_npcs": [
+      {
+        "name": "願臟的母親",
+        "village": "薩姆吉爾村",
+        "xy": [
+          81,
+          39
+        ]
+      },
+      {
+        "name": "屈原",
+        "village": "薩姆吉爾村",
+        "xy": [
+          86,
+          90
+        ]
+      }
+    ],
+    "reported_repetitions": 10,
+    "actual_execution_verified": false
+  },
+  "rows": [
+    {
+      "legacy_number": 359,
+      "legacy_label": "巴罗多",
+      "original_legacy_detail_status": "NOT_RECOVERED",
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        31
+      ],
+      "model_pointer": [
+        "rows",
+        31
+      ],
+      "template_id": 55,
+      "label": "巴羅多",
+      "graphic": 101617,
+      "source_row_sha256": "ff24ed2fa6b7e1a5c9bd2e53f9247921d281718389195b4cbff9c89cffc1e705",
+      "master_elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "reported_elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "master_base": [
+        30,
+        39,
+        27,
+        27
+      ],
+      "master_initnum": 29,
+      "master_lvup_literal": "4.50",
+      "master_skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_marginals": [
+        [
+          60,
+          77
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "conditional_internal_growth_marginals": [
+        [
+          126,
+          210
+        ],
+        [
+          166,
+          255
+        ],
+        [
+          112,
+          195
+        ],
+        [
+          112,
+          195
+        ]
+      ],
+      "reported_learnable_skill": "毒煞蔓延",
+      "reported_skill_cost": 5000,
+      "reported_skill_effect": "poison target with possible propagation to adjacent characters",
+      "reported_early_acquisition": [
+        {
+          "year": 2003,
+          "kind": "package gift",
+          "name": "蛇行霸道包"
+        },
+        {
+          "year": 2004,
+          "kind": "event reward",
+          "name": "端午節尋蛇獵人"
+        }
+      ],
+      "specific_2016_grant_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false,
+      "actual_delivery_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "legacy_number": 360,
+      "legacy_label": "巴罗特",
+      "original_legacy_detail_status": "NOT_RECOVERED",
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        32
+      ],
+      "model_pointer": [
+        "rows",
+        32
+      ],
+      "template_id": 56,
+      "label": "巴羅特",
+      "graphic": 101618,
+      "source_row_sha256": "ae2648e0b9a7ae6bbbb0e5f978d6792271278604e6fc4e8fa0ad18bea91021b1",
+      "master_elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "reported_elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "master_base": [
+        24,
+        42,
+        18,
+        39
+      ],
+      "master_initnum": 29,
+      "master_lvup_literal": "4.50",
+      "master_skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "conditional_level1_panel_marginals": [
+        [
+          55,
+          72
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "conditional_internal_growth_marginals": [
+        [
+          99,
+          180
+        ],
+        [
+          180,
+          270
+        ],
+        [
+          72,
+          150
+        ],
+        [
+          166,
+          255
+        ]
+      ],
+      "reported_learnable_skill": "毒煞蔓延",
+      "reported_skill_cost": 5000,
+      "reported_skill_effect": "poison target with possible propagation to adjacent characters",
+      "reported_early_acquisition": [
+        {
+          "year": 2003,
+          "kind": "package gift",
+          "name": "蛇行霸道包"
+        },
+        {
+          "year": 2004,
+          "kind": "event reward",
+          "name": "端午節尋蛇獵人"
+        }
+      ],
+      "specific_2016_grant_verified": false,
+      "official_birth_verified": false,
+      "official_growth_verified": false,
+      "actual_delivery_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "verification": {
+    "two_joins_replayed_from_exact_pinned_json": true,
+    "template_and_row_sha_link_matches": 2,
+    "element_agreements": 2,
+    "original_panel_order": [
+      "max_hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "model_enumeration_not_repeated": true,
+    "official_closures": 0,
+    "legacy_detail_recovered": 0,
+    "legacy_detail_positions_covered": 355
+  },
+  "dedup": {
+    "checked": [
+      "governance SOURCE-REGISTRY",
+      "PET README",
+      "R120 snake evidence",
+      "R123 WAYI events",
+      "CN2011-2012 event reward context",
+      "CN2011-2012 seasonal routes",
+      "CN2011 operator promo panels",
+      "HF89 dated skill operator delta"
+    ],
+    "prior_1338_source_family_reused": true,
+    "scope": "bounded review, not exhaustive novelty proof"
+  },
+  "exclusions": [
+    "No modern private server numeric data or player fiction admitted.",
+    "No exact 2003/2004 event official notice, native handler, or actual reward delivery verified.",
+    "Generation label conflict retained; no first release conclusion.",
+    "Conditional marginal intervals not observed official birth or growth values.",
+    "Historical commercial route recorded only as history, no purchase or design decision."
+  ],
+  "next": "Reopen 359/360 on original deployment, contemporaneous official reward notice or verifiable numeric observations. Advance remaining legacy 368/370 exact-name and version identity gaps; do not repeat current source queries.",
+  "original_assets_published": false
+}
