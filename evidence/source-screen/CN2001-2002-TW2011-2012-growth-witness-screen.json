@@ -1,0 +1,528 @@
+{
+  "schema": "stoneage.pet.period_growth_distinct_witnesses.r1",
+  "date": "2026-12-02",
+  "pet_base": "aa9b465d54e7ee45da91d89080558fe4382dda2c",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC historical player testimony; direct pages and indexed leads kept separate.",
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "sources": [
+    {
+      "id": "CN20011009",
+      "url": "https://news.17173.com/z/stoneage/content/2001-10-9/n586_502358.html",
+      "date": "2001-10-09",
+      "title": "石器时代宠物论-奇宝篇",
+      "lines": [
+        16,
+        28
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    },
+    {
+      "id": "CN20020913",
+      "url": "https://news.17173.com/z/stoneage/content/2002-9-13/n981_897240.html",
+      "date": "2002-09-13",
+      "title": "浅谈石器宠物的成长",
+      "lines": [
+        37,
+        46
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    },
+    {
+      "id": "CN20021206",
+      "url": "https://news.17173.com/z/stoneage/content/2002-12-6/n156_72151.html",
+      "date": "2002-12-06",
+      "title": "宠物的成长",
+      "lines": [
+        14,
+        16
+      ],
+      "access": "DIRECT_WEB_TEXT_READ"
+    }
+  ],
+  "rows": [
+    {
+      "source_id": "CN20011009",
+      "label": "奇宝",
+      "line": 19,
+      "kind": "AUTHOR_GOOD_REFERENCE",
+      "growth": [
+        8.8,
+        1.8,
+        1.18,
+        2.08
+      ],
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20011009",
+      "label": "奇宝",
+      "line": 19,
+      "kind": "AUTHOR_TOP_REFERENCE",
+      "growth": [
+        9.2,
+        1.86,
+        1.22,
+        2.1
+      ],
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20011009",
+      "label": "微微",
+      "line": 25,
+      "kind": "AUTHOR_TOP_REFERENCE",
+      "growth": [
+        9.4,
+        1.79,
+        1.06,
+        2.16
+      ],
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20011009",
+      "label": "微微",
+      "line": 25,
+      "kind": "AUTHOR_GOOD_REFERENCE",
+      "growth": [
+        9.2,
+        1.74,
+        1.02,
+        2.14
+      ],
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20011009",
+      "label": "红虎",
+      "line": 26,
+      "kind": "AUTHOR_GOOD_REFERENCE",
+      "growth": [
+        9.3,
+        2.06,
+        1.25,
+        1.6666
+      ],
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20011009",
+      "label": "黄鸟",
+      "line": 28,
+      "kind": "AUTHOR_EXCELLENT_REFERENCE",
+      "growth": [
+        8.6,
+        1.8,
+        1.1,
+        2.12
+      ],
+      "notation_note": "Extra slash between attack and defense in printed text; four fields explicitly introduced by author.",
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20020913",
+      "label": "蓝暴",
+      "line": 40,
+      "kind": "REPORTED_INDIVIDUAL_AGGREGATE_ONLY",
+      "level": 30,
+      "reported_total": 4.85,
+      "initial_panel": null,
+      "final_panel": null,
+      "rebirth": null,
+      "template_join": null,
+      "official_growth_verified": false
+    },
+    {
+      "source_id": "CN20020913",
+      "label": "红虎",
+      "lines": [
+        42,
+        46
+      ],
+      "kind": "UNCONTROLLED_RIDING_CONTEXT",
+      "reported_some_hp_growth_prefix": "8.5",
+      "count": null,
+      "initial_panel": null,
+      "final_panel": null,
+      "rebirth": null,
+      "template_join": null,
+      "official_growth_verified": false,
+      "reported_hp_growth_upper_inclusive": 9,
+      "interpretation": "Author reports observed maximum did not exceed nine; not an official upper bound."
+    },
+    {
+      "source_id": "CN20021206",
+      "label": "红人龙",
+      "line": 16,
+      "kind": "REPORTED_INDIVIDUAL_AGGREGATE_ONLY",
+      "level": 30,
+      "reported_total": 4.99,
+      "initial_panel": null,
+      "final_panel": null,
+      "rebirth": null,
+      "template_join": null,
+      "official_growth_verified": false
+    }
+  ],
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "aa9b465d54e7ee45da91d89080558fe4382dda2c",
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "git_blob": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011",
+      "pointer": [
+        "rows",
+        4
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "aa9b465d54e7ee45da91d89080558fe4382dda2c",
+      "path": "evidence/source-screen/TW-catalogue-16-tigers.json",
+      "git_blob": "4792578c3a2f7256e390c202fc3ce8444a2a8929",
+      "pointer": [
+        "rows",
+        3
+      ]
+    }
+  ],
+  "indexed_leads": [
+    {
+      "label": "朵巴奈特",
+      "reported_catalogue_number": 197,
+      "url": "https://www.ptt.cc/bbs/StoneAge/M.1316095634.A.82B.html",
+      "date_from_url_epoch_utc8": "2011-09-15",
+      "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+      "reported_rebirth": null,
+      "reported_initial_panel": [
+        45,
+        10,
+        8,
+        6
+      ],
+      "reported_final_level": 131,
+      "reported_final_panel": [
+        1251,
+        263,
+        210,
+        169
+      ],
+      "printed_growth": [
+        9.28,
+        1.95,
+        1.55,
+        1.25
+      ],
+      "printed_total": 4.75,
+      "calculation": {
+        "assumed_initial_level": 1,
+        "delta": [
+          1206,
+          253,
+          202,
+          163
+        ],
+        "denominator": 130,
+        "total_numerator": 618,
+        "recomputed_growth": [
+          9.276923,
+          1.946154,
+          1.553846,
+          1.253846
+        ],
+        "recomputed_total": 4.753846
+      },
+      "comparison": {
+        "parent_pin": 0,
+        "existing_sample_group_count": 226,
+        "exact_either_panel_matches": 0,
+        "candidate_references": [
+          {
+            "template_id": 811,
+            "master_pointer": [
+              "pet_flag_1_field_projections",
+              295
+            ],
+            "row_sha256": "5295b02d170744095c1bea9e63449f833e77bbf75d8ca5cd815f9bb2df9c7f57",
+            "role": "NAME_AND_CATALOGUE_REFERENCE_ONLY"
+          },
+          {
+            "template_id": 979,
+            "master_pointer": [
+              "pet_flag_1_field_projections",
+              333
+            ],
+            "row_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+            "role": "NAME_AND_CATALOGUE_REFERENCE_ONLY"
+          }
+        ],
+        "identity_confirmed": false
+      },
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "reported_state_context": "Author says plans to rebirth the pet later; rebirth count not explicitly printed. Historical Wayi wild-capture recollection and uncertain card route are not verified acquisition of this individual."
+    },
+    {
+      "label": "金格薩貝魯",
+      "reported_catalogue_number": 124,
+      "url": "https://www.ptt.cc/bbs/StoneAge/M.1338013044.A.DCD.html",
+      "date_from_url_epoch_utc8": "2012-05-26",
+      "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+      "reported_rebirth": 1,
+      "reported_initial_panel": [
+        54,
+        11,
+        9,
+        9
+      ],
+      "reported_final_level": 123,
+      "reported_final_panel": [
+        1373,
+        294,
+        232,
+        230
+      ],
+      "printed_growth": [
+        10.81,
+        2.31,
+        1.82,
+        1.81
+      ],
+      "printed_total": 5.95,
+      "calculation": {
+        "assumed_initial_level": 1,
+        "delta": [
+          1319,
+          283,
+          223,
+          221
+        ],
+        "denominator": 122,
+        "total_numerator": 727,
+        "recomputed_growth": [
+          10.811475,
+          2.319672,
+          1.827869,
+          1.811475
+        ],
+        "recomputed_total": 5.959016
+      },
+      "comparison": {
+        "parent_pin": 1,
+        "existing_sample_group_count": 136,
+        "exact_either_panel_matches": 0,
+        "candidate_references": [
+          {
+            "template_id": 194,
+            "master_pointer": [
+              "pet_flag_1_field_projections",
+              134
+            ],
+            "row_sha256": "64d4fe784e0754064b770044bef506aad392f04cbded11d3383244b3e72968d6",
+            "role": "NAME_AND_CATALOGUE_REFERENCE_ONLY"
+          }
+        ],
+        "identity_confirmed": false
+      },
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "reported_state_context": "Explicit first rebirth; level-140 figures are author projections, not observations. Reported zero-rebirth aggregate 5.05 is context only; no paired prior endpoint.",
+      "reported_zero_rebirth_total": 5.05,
+      "author_projection": {
+        "level": 140,
+        "panel": [
+          1557,
+          333,
+          263,
+          261
+        ],
+        "observed": false
+      }
+    }
+  ],
+  "additional_index_lead": {
+    "url": "https://www.ptt.cc/bbs/StoneAge/M.1307379170.A.A3D.html",
+    "label": "水蛇",
+    "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+    "reported_acquisition_panel": [
+      57,
+      10,
+      9,
+      5
+    ],
+    "initial_level": null,
+    "reported_final_level": 24,
+    "reported_final_panel": [
+      288,
+      57,
+      49,
+      32
+    ],
+    "printed_total": 4.95,
+    "conditional_total_if_initial_level_one": {
+      "numerator": 114,
+      "denominator": 23
+    },
+    "template_join": null,
+    "official_acquisition_verified": false,
+    "reported_route": "Duanwu quest completion, not wild capture",
+    "date": "2011-06-07",
+    "reported_materials": [
+      {
+        "label": "冷凍海星",
+        "count": 5
+      },
+      {
+        "label": "馬尼草花",
+        "count": 5
+      }
+    ],
+    "full_quest_requirements_verified": false,
+    "named_crosscheck": {
+      "source_url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=37783",
+      "same_thread_reply_url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=171084&subbsn=10",
+      "reply_last_edited": "2011-06-11",
+      "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+      "source_family_count": 1,
+      "reported_label": "水蛇",
+      "reported_name": "卡恩米茲",
+      "reported_elements": {
+        "water": 7,
+        "fire": 3
+      },
+      "reported_route": {
+        "giver": "絲提",
+        "site": "海底通路地下二樓",
+        "coordinate": [
+          32,
+          28
+        ],
+        "prerequisite_dungeons": [
+          "碧青洞窟",
+          "琉璃洞窟"
+        ],
+        "possible_rewards": [
+          "卡恩格登",
+          "卡恩米茲"
+        ],
+        "activity_window_as_reported": "2011-06-03 maintenance to 2011-06-15 maintenance",
+        "route_choice_per_rebirth_as_reported": 1
+      },
+      "reference_panel_from_older_Wayi_version": [
+        59,
+        11,
+        9,
+        7
+      ],
+      "reference_panel_is_TZ_measurement": false,
+      "reported_later_skill_training": {
+        "label": "虛弱",
+        "fee": 3000,
+        "innate_skill_verified": false
+      },
+      "comparison": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "6c4498a18a623bfead7a78c4a7b1e017cd72b9e3",
+        "path": "evidence/source-screen/TW-catalogue-51-duanwu-family.json",
+        "git_blob": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "candidate": {
+          "template_id": 958,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            324
+          ],
+          "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+          "conditional_birth_marginals": [
+            [
+              50,
+              65
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "reported_acquisition_panel_inside_each_marginal": true
+        },
+        "identity_confirmed": false
+      },
+      "official_acquisition_verified": false,
+      "limits": "Same-month independent player guide names water snake and route; same thread counted once. No same-deployment original configuration, no certainty of individual identity, reward randomization, or skill birth status."
+    }
+  },
+  "dedup": {
+    "repository_search_scope": [
+      "chinaneedM/stoneage-rebuild",
+      "chinaneedM/stoneage-pet"
+    ],
+    "searched_fragments": [
+      "502358",
+      "897240",
+      "72151",
+      "1338013044",
+      "1316095634",
+      "1307379170"
+    ],
+    "interpretation": "No target source URL identified in bounded indexed search; numerical collisions in unrelated map/artifact ledgers; no exhaustive claim. Earlier 2001 唐歌 and 红虎 endpoint already recorded; excluded. 2003-01-08 768685 found in governance source registry; excluded.",
+    "existing_catalogue_check": "Two named PTT leads compared against exact matching catalogue rows; no exact initial or final panel match in those rows. Independence from all external compilations remains unproven.",
+    "additional_bounded_search": {
+      "fragments": [
+        "37783",
+        "171084",
+        "1307379170"
+      ],
+      "results": "No matching target pet source identified in indexed search; not exhaustive."
+    }
+  },
+  "summary": {
+    "new_direct_period_source_candidates": 3,
+    "direct_growth_reference_rows": 6,
+    "direct_aggregate_only_rows": 2,
+    "direct_uncontrolled_context_rows": 1,
+    "index_only_named_endpoint_leads": 2,
+    "index_only_colloquial_acquisition_leads": 1,
+    "verified_new_independent_paired_measurements": 0,
+    "official_closures": 0,
+    "index_only_named_quest_crosscheck_families": 1
+  },
+  "limits": [
+    "No original period HTML or server executable/configuration bytes acquired. Direct pages are present-day text reads of dated submissions.",
+    "Author benchmarks are not individual measured endpoints; anecdotal aggregate values do not identify the source template or prove any training modifier.",
+    "Indexed PTT leads are not direct-read or accepted official history, and source catalogue number is not a server template ID. Rebirth one remains separate; unspecified rebirth is null.",
+    "No change to strict official field completion, no asset acquisition or publication."
+  ],
+  "original_assets_published": false,
+  "next": "Seek original TZ event reward configuration and actual growth endpoints; retain named water-snake candidate and reward route as indexed context, not official closure. Do not re-enumerate these same PTT leads.",
+  "recheck": {
+    "date": "2026-12-02",
+    "direct_sources_reconfirmed": 3,
+    "indexed_full_text_reconfirmed": 3,
+    "direct_original_ptt_access": "UNAVAILABLE",
+    "rounding_note": "For 朵巴奈特, nearest hundredth agrees with all printed rates; for 金格薩貝魯, truncation toward zero agrees with all printed rates (including 5.95); for water snake conditional 114/23 truncates to 4.95. This explains arithmetic compatibility only, not an official rounding algorithm.",
+    "correction": "Red tiger reported maximum did not exceed 9 (inclusive), not strictly below 9."
+  }
+}
