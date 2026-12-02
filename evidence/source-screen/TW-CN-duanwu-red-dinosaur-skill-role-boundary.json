@@ -1,0 +1,704 @@
+{
+  "schema": "stoneage.pet.duanwu_red_dinosaur_skill_role_boundary.r1",
+  "date": "2026-12-02",
+  "pet_base": "9b70aedcf8e4334ba9c5a14405ef3d2a48e70761",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Same-name saved template skill slots, historical acquisition/training descriptions and later catalogue initial skills kept separate. Classic PC only.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-98-SKILL-VARIANT-INSTANCE-ROLES-R1.json",
+      "git_blob": "c2f9cab4bc2d75f3dca89fe118f3578eaacbc839"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-PET63-TW2002-WAEI-DUANWU-SOURCE-R1.json",
+      "git_blob": "80872c8ff18eedec23bc06341236488062d0d604"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "9b70aedcf8e4334ba9c5a14405ef3d2a48e70761",
+      "path": "evidence/source-screen/TW-catalogue-51-duanwu-family.json",
+      "git_blob": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "9b70aedcf8e4334ba9c5a14405ef3d2a48e70761",
+      "path": "evidence/source-screen/CN2001-2002-TW2011-2012-growth-witness-screen.json",
+      "git_blob": "f6cef16c66b2f59238d8567d83a6435ecdcad279"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "9b70aedcf8e4334ba9c5a14405ef3d2a48e70761",
+      "path": "evidence/source-screen/CN2004-70-first-person-growth-witness.json",
+      "git_blob": "d53f389d6a3a78b1965bb92254816281a409126f"
+    }
+  ],
+  "sources": [
+    {
+      "id": "CN_UNDATED_DUANWU",
+      "url": "https://news.17173.com/z/stoneage/chongwu/pet13.htm",
+      "date": null,
+      "lines": [
+        5,
+        12
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "prior_pin": 3,
+      "new_source": false,
+      "reported_skill_training": {
+        "skill": "虚弱术",
+        "npc": "蛇的训练师",
+        "location": "萨姆吉尔村宠物店",
+        "fee": 3000,
+        "server_scope": "last server in each galaxy as described"
+      },
+      "initial_slot_confirmed": false
+    },
+    {
+      "id": "TW_CATALOGUE_WEAKNESS",
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=26",
+      "date": null,
+      "lines": [
+        56,
+        63
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "source_family": "WELOVESA",
+      "reported_subjects": [
+        "卡恩修比",
+        "卡恩米茲",
+        "卡恩法爾",
+        "卡恩修比"
+      ],
+      "duplicated_subject": "卡恩修比",
+      "omitted_family_member": "卡恩格登",
+      "reported_effect": {
+        "turns": 3,
+        "attack_percent": -20,
+        "defense_percent": -20,
+        "agility_percent": -20
+      },
+      "reported_learning_route": "2011年端午節活動",
+      "fee": null,
+      "site_catalogue_id_not_server_id": true
+    },
+    {
+      "id": "TW_CATALOGUE_BLOODSUCK",
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=52",
+      "date": null,
+      "lines": [
+        56,
+        63
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "source_family": "WELOVESA",
+      "reported_subjects": [
+        "卡恩格登",
+        "卡恩米茲",
+        "卡恩法爾",
+        "卡恩修比"
+      ],
+      "reported_effect": {
+        "attack_percent": -30,
+        "damage_to_hp_percent": 50
+      },
+      "reported_learning_route": "天蠍座好運包",
+      "fee": null,
+      "site_catalogue_id_not_server_id": true
+    },
+    {
+      "id": "CN20040118",
+      "url": "https://news.17173.com/z/stoneage/content/2004-1-18/n200_116448.html",
+      "date": "2004-01-18",
+      "lines": [
+        18,
+        20
+      ],
+      "access": "DIRECT_WEB_TEXT_READ",
+      "prior_pin": 6,
+      "new_source": false,
+      "scope": "same previously ingested first-person growth article; newly qualified skill context",
+      "reported_skill_absence": "撕裂1",
+      "reported_learning_route": null,
+      "other_pets_skill_unlock_claim": "HEARSAY_NOT_VERIFIED"
+    }
+  ],
+  "rows": [
+    {
+      "label": "卡恩格登",
+      "template_id": 957,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        323
+      ],
+      "row_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+      "parent_pin": 4,
+      "parent_pointer": [
+        "rows",
+        0
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 6,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            21
+          ],
+          "id": 503,
+          "legacy_name": null,
+          "extended_name": "嗜血技",
+          "legacy_function": null,
+          "extended_function": "PETSKILL_DamageToHp"
+        }
+      ],
+      "reported_catalogue_initial_skills": [
+        "攻擊",
+        "防禦",
+        "虛弱"
+      ],
+      "reported_catalogue_learnable_skills": [
+        "嗜血"
+      ],
+      "reported_player_skill_absence": null,
+      "conditional_birth_matches": null,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "卡恩米茲",
+      "template_id": 958,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        324
+      ],
+      "row_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+      "parent_pin": 4,
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 6,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            21
+          ],
+          "id": 503,
+          "legacy_name": null,
+          "extended_name": "嗜血技",
+          "legacy_function": null,
+          "extended_function": "PETSKILL_DamageToHp"
+        }
+      ],
+      "reported_catalogue_initial_skills": [
+        "攻擊",
+        "防禦",
+        "虛弱"
+      ],
+      "reported_catalogue_learnable_skills": [
+        "嗜血"
+      ],
+      "reported_player_skill_absence": null,
+      "conditional_birth_matches": null,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "卡恩法爾",
+      "template_id": 959,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        325
+      ],
+      "row_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+      "parent_pin": 4,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 6,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            21
+          ],
+          "id": 503,
+          "legacy_name": null,
+          "extended_name": "嗜血技",
+          "legacy_function": null,
+          "extended_function": "PETSKILL_DamageToHp"
+        }
+      ],
+      "reported_catalogue_initial_skills": [
+        "攻擊",
+        "防禦",
+        "虛弱"
+      ],
+      "reported_catalogue_learnable_skills": [
+        "嗜血"
+      ],
+      "reported_player_skill_absence": null,
+      "conditional_birth_matches": null,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "卡恩修比",
+      "template_id": 960,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        326
+      ],
+      "row_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+      "parent_pin": 4,
+      "parent_pointer": [
+        "rows",
+        3
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        503,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 6,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            21
+          ],
+          "id": 503,
+          "legacy_name": null,
+          "extended_name": "嗜血技",
+          "legacy_function": null,
+          "extended_function": "PETSKILL_DamageToHp"
+        }
+      ],
+      "reported_catalogue_initial_skills": [
+        "攻擊",
+        "防禦",
+        "虛弱"
+      ],
+      "reported_catalogue_learnable_skills": [
+        "嗜血"
+      ],
+      "reported_player_skill_absence": null,
+      "conditional_birth_matches": null,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 106,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        67
+      ],
+      "row_sha256": "dd9fea1fe302f2c197ce01ae5d4d3a4fc12f28ffe4057c0077c5f9b42cdcef9f",
+      "parent_pin": 6,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        110,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 4,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            15
+          ],
+          "id": 110,
+          "legacy_name": "催眠攻击",
+          "extended_name": "催眠攻击",
+          "legacy_function": "PETSKILL_StatusChange",
+          "extended_function": "PETSKILL_StatusChange"
+        }
+      ],
+      "reported_catalogue_initial_skills": null,
+      "reported_catalogue_learnable_skills": null,
+      "reported_player_skill_absence": {
+        "label": "撕裂1",
+        "version": "7.0",
+        "server_as_reported": "中网3",
+        "scope": "ONE_PLAYER_OWNED_RED_DINOSAUR_NOT_A_VERIFIED_BIRTH_SNAPSHOT"
+      },
+      "conditional_birth_matches": 1640,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 303,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        171
+      ],
+      "row_sha256": "4b8a7573a855330f7dcb50556f74e28c1a836da9b822b694f26b4210352e2b97",
+      "parent_pin": 6,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 4,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        }
+      ],
+      "reported_catalogue_initial_skills": null,
+      "reported_catalogue_learnable_skills": null,
+      "reported_player_skill_absence": {
+        "label": "撕裂1",
+        "version": "7.0",
+        "server_as_reported": "中网3",
+        "scope": "ONE_PLAYER_OWNED_RED_DINOSAUR_NOT_A_VERIFIED_BIRTH_SNAPSHOT"
+      },
+      "conditional_birth_matches": 1640,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "label": "巴朵蘭恩",
+      "template_id": 724,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        208
+      ],
+      "row_sha256": "f5239f237c9cf3429f9cca9d2e25b8473306028ed8bd95ab49f841426c08040d",
+      "parent_pin": 6,
+      "parent_pointer": [
+        "rows",
+        2
+      ],
+      "saved_configured_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "saved_capacity": 7,
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "comparison_definitions": [
+        {
+          "pointer": [
+            "skill_ids",
+            0
+          ],
+          "id": 1,
+          "legacy_name": "攻击",
+          "extended_name": "攻击",
+          "legacy_function": "PETSKILL_NormalAttack",
+          "extended_function": "PETSKILL_NormalAttack"
+        },
+        {
+          "pointer": [
+            "skill_ids",
+            1
+          ],
+          "id": 2,
+          "legacy_name": "防御",
+          "extended_name": "防御",
+          "legacy_function": "PETSKILL_NormalGuard",
+          "extended_function": "PETSKILL_NormalGuard"
+        }
+      ],
+      "reported_catalogue_initial_skills": null,
+      "reported_catalogue_learnable_skills": null,
+      "reported_player_skill_absence": {
+        "label": "撕裂1",
+        "version": "7.0",
+        "server_as_reported": "中网3",
+        "scope": "ONE_PLAYER_OWNED_RED_DINOSAUR_NOT_A_VERIFIED_BIRTH_SNAPSHOT"
+      },
+      "conditional_birth_matches": 0,
+      "official_birth_skills_verified": false,
+      "official_skill_verified": false,
+      "official_identity_verified": false
+    }
+  ],
+  "water_snake_context": {
+    "parent_pin": 5,
+    "pointer": [
+      "additional_index_lead",
+      "named_crosscheck"
+    ],
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=37783",
+    "access": "SEARCH_INDEX_ONLY_DIRECT_ORIGINAL_FAILED",
+    "reported_skill_training": {
+      "label": "虛弱",
+      "fee": 3000,
+      "innate_skill_verified": false
+    },
+    "relation": "INDEXED_PLAYER_GUIDE_NOT_BIRTH_SLOT_PROOF"
+  },
+  "red_variant_context": {
+    "parent_pin": 2,
+    "pointer": [
+      "rows",
+      5
+    ],
+    "recorded_changed_slots": [
+      {
+        "slot_index": 2,
+        "left": 110,
+        "right": null,
+        "left_evidence": {
+          "skill_id": 110,
+          "selected_definition_index": 15,
+          "later_comparison_definition_index": 15,
+          "qualification": "SAVED_CONFIGURED_SLOT_DEFINITION_NOT_BIRTH_PROOF"
+        },
+        "right_evidence": null
+      }
+    ],
+    "left_template": 106,
+    "right_template": 303,
+    "interpretation": "Identical reported birth panel can match two saved templates with different configured skills. Neither absence of 撕裂1 nor conditional birth match chooses between them. Skill 110 is 催眠攻击, not 撕裂1."
+  },
+  "dedup": {
+    "queries": [
+      "pet13.htm",
+      "petskill_id=26",
+      "petskill_id=52",
+      "116448"
+    ],
+    "prior_known_source_pins": [
+      3,
+      6
+    ],
+    "bounded_search_only": true,
+    "new_skill_page_positions": 2,
+    "new_independent_source_families": 0,
+    "reason": "Two direct skill pages extend existing WeLoveSA catalogue source family; reused historical sources not counted again."
+  },
+  "summary": {
+    "saved_candidate_positions": 7,
+    "snake_configured_bloodsuck_positions": 4,
+    "snake_catalogue_weakness_initial_positions": 4,
+    "red_dinosaur_candidate_positions": 3,
+    "red_joint_birth_compatible_candidates": 2,
+    "red_configured_slot_variant_pairs": 1,
+    "new_skill_page_positions": 2,
+    "new_independent_source_families": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "No deployment provenance sufficient to treat saved comparison configuration as original server birth behavior.",
+    "Four snake catalogue initial-skill rows and two skill pages are from one later site family; skill page weakness eligibility duplicates wind snake and omits earth snake, preserve literal subject list.",
+    "Do not infer that skill 503 was replaced by weakness at a known patch; no exact transition or same-deployment runtime.",
+    "Historical skill acquisition route, initial skill and learnability are different fields; do not copy between them. No official weakness skill ID inferred from web catalogue 26.",
+    "Red dinosaur absence statement is one player report, not universal birth proof. No new growth measurements or original art."
+  ],
+  "original_assets_published": false,
+  "next": "Find same-deployment original snake reward and skill assignment or explicit official initial-skill revision; then integrate source-qualified skill context into existing query without promoting candidate slots."
+}
