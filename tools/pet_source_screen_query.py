@@ -3255,6 +3255,12 @@ def attach_duanwu_red_comparisons(rows, read, lane):
         quest_blob = "db58991297ab3590d788d0975c0f6f86940a2cc2"
         quest = load(quest_path, quest_blob, read)
         no_promotion(quest)
+        card_path = PREFIX + "TW-CN2002-duanwu-card-context.json"
+        card_blob = "55f7cef40c90a8d5d8f1f1f167fa4d1d898d71ff"
+        cards = load(card_path, card_blob, read)
+        no_promotion(cards)
+        require(cards["official_closures"] == 0 and len(cards["rows"]) == len(selected),
+                "four distribution context records")
         require(quest["pins"]["role_parent"]["path"] == reward_path and
                 quest["pins"]["role_parent"]["git_blob"] == reward_blob and
                 quest["summary"]["official_closures"] == 0 and len(quest["rows"]) == len(selected),
@@ -3264,6 +3270,9 @@ def attach_duanwu_red_comparisons(rows, read, lane):
                     quest_row["label"] == rewards["rows"][i]["label"] and
                     fingerprint(quest_row) == fingerprint(rewards["rows"][i]),
                     "snake armor candidate fingerprint")
+            card = cards["rows"][i]
+            require(card["label"] == quest_row["label"] and fingerprint(card) == fingerprint(quest_row),
+                    "card context uses the same candidate without verifying distribution")
     for key, items in selected.items():
         parent = parents[key]
         raw_candidates = parent["record"]["candidate_comparisons" if lane == "catalogue" else "candidate_references"]
@@ -3302,6 +3311,13 @@ def attach_duanwu_red_comparisons(rows, read, lane):
                 "record": quest["rows"][i],
                 "source_context": quest["sources"],
                 "limits": quest["limits"],
+            }
+            parent["distribution_context"] = {
+                "source": {"path": card_path, "git_blob": card_blob, "pointer": ["rows", i]},
+                "qualification": QUAL,
+                "record": cards["rows"][i],
+                "source_context": cards["sources"],
+                "limits": cards["limits"],
             }
         if lane == "recent":
             parent["reward_generation_comparison"]["red_reward"] = rewards["red_reward"]
@@ -4021,6 +4037,13 @@ def verify_period_numeric(rows):
             [r["later_comparison"]["configured_enemy_item_id"] for r in quest_rows] == [1703, 1704, 1705, 1706] and
             all(not r["official_capture_verified"] and not r["official_reward_verified"] for r in quest_rows),
             "four quest opponents remain distinct from later level-one encounters")
+    card_rows = [r["distribution_context"]["record"] for r in snakes]
+    require([r for r in rows if "distribution_context" in r] == snakes and
+            [r["mainland_2003_catalogue"]["listed_number"] for r in card_rows] == [233, 234, 235, 236] and
+            card_rows[0]["mainland_2003_catalogue"]["element_literal"] == "地3水7" and
+            card_rows[0]["taiwan_2005_player_excerpt"]["element_literal"] == "地7水3" and
+            all(not r["official_acquisition_verified"] for r in card_rows),
+            "reported card distribution preserves conflicting elements and no promotion")
     require(len(select_period_numeric(rows,name="翟貝里恩",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "cat47 query")
     require(len(select_period_numeric(rows,name="雷帝斯洛",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "neutral query")
     require(len(select_period_numeric(rows,name="洛奇斯德",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1 and len(select_period_numeric(rows,name="繆那",kind="PLAYER_CATALOGUE_FAMILY_CONTEXT")) == 1, "water wind queries")
