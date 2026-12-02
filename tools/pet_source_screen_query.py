@@ -3222,14 +3222,15 @@ def recent_period_context(read=read_local):
         ("CN2003-lobite-quest-reward-context.json", "f78ae2f1a3832f6ef535e7fc68db04213e8b4bb7"),
         ("CN2003-sea-reference-panel-comparison.json", "0403b2f6a15246d265bda228d4137e32ad84545a"),
         ("CN2004-shikejie-partial-birth-report.json", "200f8cf318c1fbbb12892ba4b41259da9053aec2"),
+        ("CN2004-70-first-person-growth-witness.json", "d53f389d6a3a78b1965bb92254816281a409126f"),
     )
-    riding, state, hunt, airway, lobite, sea, partial = [load(PREFIX + path, blob, read) for path, blob in pins]
+    riding, state, hunt, airway, lobite, sea, partial, witness = [load(PREFIX + path, blob, read) for path, blob in pins]
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
     require(git_blob(raw) == joint_blob, "Airway joint receipt blob")
     joint = json.loads(raw)
-    for doc in (riding, state, hunt, airway, joint, lobite, sea, partial):
+    for doc in (riding, state, hunt, airway, joint, lobite, sea, partial, witness):
         no_promotion(doc)
         require(doc["summary"]["official_closures"] == 0 and doc["original_assets_published"] is False,
                 "recent source boundary")
@@ -3250,7 +3251,7 @@ def recent_period_context(read=read_local):
             refs.append({"template_id": c["template_id"], "row_sha256": c["row_sha256"],
                          "master_pointer": ptr, "master_blob": MASTER,
                          "role": "CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY"})
-        doc = (riding, state, hunt, airway, lobite, sea, partial)[index]
+        doc = (riding, state, hunt, airway, lobite, sea, partial, witness)[index]
         result = {"kind": kind, "name": labels[0], "exact_source_labels": labels,
                   "source": {"path": PREFIX + path, "git_blob": blob, "pointer": pointer},
                   "source_context": doc["sources"], "qualification": QUAL,
@@ -3406,6 +3407,16 @@ def recent_period_context(read=read_local):
             "partial report must not duplicate or fill missing HP")
     add(6, ["rows", 0], row, "REPORTED_MARINE_PARTIAL_BIRTH", [row["label"]],
         row["candidate_references"])
+    require(witness["pins"][0]["git_blob"] == MASTER and
+            witness["summary"]["source_records"] == len(witness["rows"]) == 4 and
+            witness["summary"]["independently_recomputed_growth"] == 0,
+            "first-person growth scope")
+    for i, row in enumerate(witness["rows"]):
+        require(row["source_pointer"] == ["body", "growth_report", i] and
+                row["reported_end_panel"] is None and row["reported_rebirth_count"] is None,
+                "first-person exact position and absent endpoints")
+        add(7, ["rows", i], row, "REPORTED_FIRST_PERSON_GROWTH", [row["label"]],
+            row["candidate_references"], {"limits": witness["limits"]})
     return out
 
 
@@ -3414,7 +3425,8 @@ def verify_recent_period_context(rows):
         "REPORTED_ENHANCEMENT_ROUTE": 29, "REPORTED_ENHANCED_TRAJECTORY": 1,
         "REPORTED_HISTORIC_REWARD_ROLE": 7, "REPORTED_LEVEL1_ACQUISITION_SAMPLE": 1,
         "REPORTED_SKILL_ROUTE_ROLE": 5, "REPORTED_QUEST_REWARD": 1,
-        "REPORTED_MARINE_REFERENCE": 14, "REPORTED_MARINE_PARTIAL_BIRTH": 1}, "recent context counts")
+        "REPORTED_MARINE_REFERENCE": 14, "REPORTED_MARINE_PARTIAL_BIRTH": 1,
+        "REPORTED_FIRST_PERSON_GROWTH": 4}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     dog = select_period_numeric(rows, name="拉奇魯哥")
@@ -3431,7 +3443,7 @@ def verify_recent_period_context(rows):
             not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
-    require(sum(len(r["candidate_references"]) for r in rows) == 57, "conditional candidate reference count")
+    require(sum(len(r["candidate_references"]) for r in rows) == 64, "conditional candidate reference count")
     attached = [r for r in rows if "saved_configuration_crosscheck" in r]
     require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
             "crosscheck only acquisition and reward parents")
@@ -3489,6 +3501,22 @@ def verify_recent_period_context(rows):
     require(len(partial) == 1 and partial[0]["record"]["reported_panel"] == [None, 11, 8, 13] and
             partial[0]["record"]["candidate_references"][0]["conditional_birth"]["matching_combinations"] == 19271,
             "partial panel retains unknown HP")
+    growth = select_period_numeric(rows, kind="REPORTED_FIRST_PERSON_GROWTH")
+    require([r["name"] for r in growth] == ["克克尔", "绿虎", "红暴", "绿章鱼"] and
+            [r["record"]["reported_total_growth"] for r in growth] == ["4.5", "4.7", "5.0", "5.56"] and
+            [r["record"]["reported_level"] for r in growth] == [40, 77, 42, None] and
+            growth[-1]["record"]["reported_level_bounds"] == [60, 69] and
+            all(r["record"]["reported_end_panel"] is None and r["record"]["reported_rebirth_count"] is None
+                for r in growth) and
+            not select_period_numeric(growth, name="奧特普") and
+            [c["template_id"] for c in growth[2]["candidate_references"]] == [106, 303, 724],
+            "first-person original labels and unknown level/state retained")
+    red = growth[2]["record"]
+    require(red["reported_birth_panel"] == [51, 12, 7, 8] and
+            [c["conditional_birth"]["matching_combinations"] for c in red["candidate_references"]] == [1640, 1640, 0] and
+            all(c["conditional_birth"]["enumerated"] == 178750 for c in red["candidate_references"]) and
+            all(r["record"]["reported_birth_panel"] is None for r in (growth[0], growth[1], growth[3])),
+            "red dinosaur conditional matches not growth trajectory")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
@@ -3963,7 +3991,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
