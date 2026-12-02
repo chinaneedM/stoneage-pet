@@ -15,7 +15,7 @@ Public module for classic PC StoneAge historical restoration. Governance and acc
 
 - [R124 portrait and selected motion comparison](evidence/asset-comparison/R124-portrait-selected-motion.json): 155 carrier pairs, identical recorded portrait RD hashes but 82 differing selected previews; no official field promotion.
 
-- [R124 selected sequence role audit](evidence/asset-comparison/R124-selected-sequence-role-audit.json) visually checks 114 frame positions across seven residual groups and 28 carrier positions. Four names have effect-like previews in both carriers. The CN85 selections for 奧斯卡 and 斯斯卡 are planar strips, and the TW85 alternatives are creature-like candidates. The 海寵蛋 sequence shows an opening container. Two decoded 2006 illustrations carry family labels only. NEXT inspect alternate original SPR sequences and seek the original graphic selector.
+- [R124 selected sequence role audit](evidence/asset-comparison/R124-selected-sequence-role-audit.json) checks 114 preview frames across 28 carrier positions. Four names have effect-like previews on both carriers, and alternate TW85 graphics show horned aquatic figures in 31 directional samples. 奧斯卡 has visibly distinct 101930 and 101866 candidates. The 海寵蛋 preview shows an opening container. Two decoded 2006 illustrations carry family labels. NEXT consume the display exclusions and continue original-selector and named-field recovery.
 
 - [R124 Lai Fu 2012 named context](evidence/sources/R124-CN-20120224-laifu.json): directly read later promotion; honor-exchange route and skill label, not exact 8.5 identity, initial stats, or confirmed delivery. Earlier 2005 quest evidence remains separate.
 

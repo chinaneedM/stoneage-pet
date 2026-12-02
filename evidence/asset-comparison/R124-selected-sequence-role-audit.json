@@ -29,7 +29,28 @@
     "prior_card_and_encounter": {
       "path": "evidence/source-screen/R124-2005-card-encounter-role.json",
       "blob": "e701ef2ed719a925f4b309973df30c2f2b0952a0"
-    }
+    },
+    "alternate_motion_index": {
+      "snapshot": "R24 CN85 index",
+      "sha256": "774a8c2d0933be3e0d90fa46f19e03b9f56095321ccc61b89b70a503db86de0a",
+      "member": "index-r24-cn85-compatible.html",
+      "member_sha256": "6ab003ed882c7ad8c38b1120f5a7f8c907753f8cb838b7e78b94b9454887bfb7",
+      "pointer": [
+        "private_tw85_motion"
+      ]
+    },
+    "alternate_tw85_motion_archives": [
+      {
+        "name": "StoneAge-PET-R10-Assets-1.zip",
+        "bytes": 108139271,
+        "sha256": "1e1b6de96d2d85ac9076d483100f2eb3974b9d8f35270c0a16f93a49701cd6ee"
+      },
+      {
+        "name": "StoneAge-PET-R10-Assets-2.zip",
+        "bytes": 86849258,
+        "sha256": "fe3e9a7963324ce3ea9a5caeebb44cd0010cb074e668d0ca358d68b563c39f7d"
+      }
+    ]
   },
   "rows": [
     {
@@ -80,7 +101,8 @@
         }
       ],
       "official_model_graphic": null,
-      "atlas_display_status": "DISPLAY_PORTRAIT_MOTION_UNRESOLVED"
+      "atlas_display_status": "EXCLUDE_SELECTED_EFFECTS_TW85_DIRECTIONAL_CANDIDATE_ONLY",
+      "alternate_tw85_graphic": 101914
     },
     {
       "group": "g36",
@@ -132,7 +154,8 @@
         }
       ],
       "official_model_graphic": null,
-      "atlas_display_status": "DISPLAY_PORTRAIT_MOTION_UNRESOLVED"
+      "atlas_display_status": "EXCLUDE_SELECTED_EFFECTS_TW85_DIRECTIONAL_CANDIDATE_ONLY",
+      "alternate_tw85_graphic": 101915
     },
     {
       "group": "g34",
@@ -185,7 +208,8 @@
         }
       ],
       "official_model_graphic": null,
-      "atlas_display_status": "DISPLAY_PORTRAIT_MOTION_UNRESOLVED"
+      "atlas_display_status": "EXCLUDE_SELECTED_EFFECTS_TW85_DIRECTIONAL_CANDIDATE_ONLY",
+      "alternate_tw85_graphic": 101916
     },
     {
       "group": "g31",
@@ -244,7 +268,8 @@
         }
       ],
       "official_model_graphic": null,
-      "atlas_display_status": "DISPLAY_PORTRAIT_MOTION_UNRESOLVED"
+      "atlas_display_status": "EXCLUDE_SELECTED_EFFECTS_TW85_DIRECTIONAL_CANDIDATE_ONLY",
+      "alternate_tw85_graphic": 101917
     },
     {
       "group": "g30",
@@ -510,7 +535,7 @@
       "graphic": 101866,
       "template": "TW75-TEMPLATE-1177",
       "template_label": "布里薩爾",
-      "status": "DISTINCT_NAME_AND_UNOBSERVED_CANDIDATE_SEQUENCE"
+      "status": "DISTINCT_NAMES_AND_VISUALLY_DISTINCT_MODEL_CANDIDATES"
     },
     {
       "group": "g30",
@@ -544,14 +569,482 @@
     "artifact_images_decoded": 2,
     "official_field_closures": 0,
     "strict_residual_positions": 215,
-    "official_species_count": null
+    "official_species_count": null,
+    "alternate_tw85_graphics": 5,
+    "alternate_direction_frames_decoded": 38,
+    "alternate_palette_mode": "INDEXED_GRAYSCALE_PREVIEW"
   },
   "limits": [
     "This is a visual review of selected generated preview PNGs. The source client runtime, graphic selector, exact deployment and other action/direction sequences remain open.",
     "The atlas roles describe appearance. Preserve the source names, graphic numbers and alternative candidates for later native binding.",
     "The newspaper images are named by family. An individual atlas match remains unresolved.",
-    "The selected frame digests refer to existing snapshots. Original game pixels and period attachment bytes are omitted from Git."
+    "The selected frame digests refer to existing snapshots. Original game pixels and period attachment bytes are omitted from Git.",
+    "The alternate direction samples are bounded observations from recovered TW85 frames. The 56-sequence counts describe SPR indexing. Only the listed direction frames were decoded for this audit."
   ],
   "original_assets_published": false,
-  "next": "Read alternate SPR sequences for 497–500 only when the exact original or previously verified assets are accessible. Seek the original selector or a named contemporaneous capture before binding the remaining graphics. Continue other high-version field gaps while those sources are pending."
+  "next": "Have the next offline atlas consume these per-carrier exclusions and clearly labelled TW85 alternatives. Seek the original graphic selector or named contemporaneous captures before binding models or transferring fields. Continue other high-version field gaps while those sources are pending.",
+  "alternate_tw85_sequence_samples": [
+    {
+      "r124_group": "g30",
+      "carrier_keys": [
+        "TW85:sa.exe:513",
+        "TW85:sb.exe:513",
+        "TW85:sd.exe:513"
+      ],
+      "physical_group": 1550,
+      "graphic": 101866,
+      "spr_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+      "source_sequence_count": 56,
+      "direct_sequence_count": 55,
+      "direct_actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "sampled_action": 0,
+      "sampled_direction_frames": [
+        {
+          "direction": 0,
+          "sample_offset": 12,
+          "frame": 344288,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344288.png",
+          "sha256": "310cae64bc1773e2a9a1b56a6115c5d02607bcac42cba0d3012339c1b257552c"
+        },
+        {
+          "direction": 2,
+          "sample_offset": 12,
+          "frame": 344438,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344438.png",
+          "sha256": "605345e93acb25db1908c294cdd54c80b99703036c74f5e32e2ec37639f8801e"
+        },
+        {
+          "direction": 3,
+          "sample_offset": 12,
+          "frame": 344513,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344513.png",
+          "sha256": "fbed34ea1a44196e31e44c665cf8e785b8edb0dc2fc35dfaf397b6dce763e729"
+        },
+        {
+          "direction": 4,
+          "sample_offset": 12,
+          "frame": 344588,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344588.png",
+          "sha256": "7db29d05782a9201b582971a473f8512157e5a28374e2ea51b4fa58b482d5d6c"
+        },
+        {
+          "direction": 5,
+          "sample_offset": 12,
+          "frame": 344663,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344663.png",
+          "sha256": "473b052420f1b1bd94df42647807aa5737887b22253d640eae906129bfd7c096"
+        },
+        {
+          "direction": 6,
+          "sample_offset": 12,
+          "frame": 344738,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344738.png",
+          "sha256": "d4bb0e9b256cddf39b3b2ad574495fd03a503ef84f5518c211c1c1550f873843"
+        },
+        {
+          "direction": 7,
+          "sample_offset": 12,
+          "frame": 344813,
+          "archive": "StoneAge-PET-R10-Assets-1.zip",
+          "member": "tw85-r10/motion-344813.png",
+          "sha256": "7a9207a04744f7fa47a0a162ab4b4a639d27cf26fb70143a000cbb3b05dcfc0c"
+        }
+      ],
+      "unsampled_action_0_directions": [
+        1
+      ],
+      "native_selector_verified": false,
+      "visual_observation": "The sampled 101866 sequence shows an upright winged figure and differs visibly from the compact, round-bodied 101930 sequence. Preserve both candidates separately.",
+      "duplicate_physical_group_aliases": [
+        1551,
+        1552
+      ],
+      "family_illustration_shape_consistent": null,
+      "individual_identity_verified": false
+    },
+    {
+      "r124_group": "g44",
+      "carrier_keys": [
+        "TW85:sa.exe:497",
+        "TW85:sb.exe:497",
+        "TW85:sd.exe:497"
+      ],
+      "physical_group": 1600,
+      "graphic": 101914,
+      "spr_sha256": "8b818f5d3b8a945305054659a37a5d1dd398da0b521cde8cb5b14c82b29c512e",
+      "source_sequence_count": 56,
+      "direct_sequence_count": 55,
+      "direct_actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "sampled_action": 0,
+      "sampled_direction_frames": [
+        {
+          "direction": 0,
+          "sample_offset": 15,
+          "frame": 358132,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358132.png",
+          "sha256": "cac12e9788a6f36b4dae8b626634e5bacb62855fe61d770c9cc16926ffde7a41"
+        },
+        {
+          "direction": 1,
+          "sample_offset": 15,
+          "frame": 358214,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358214.png",
+          "sha256": "d690989887376e8bd434e6b8a13eb14b4a3451ad2134d1c15f4dac37ff581efb"
+        },
+        {
+          "direction": 2,
+          "sample_offset": 15,
+          "frame": 358296,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358296.png",
+          "sha256": "e48bdbe27b7ebbe6bd0b0a6f60399773cd22841672a04fe72c9ad1cc3531a19d"
+        },
+        {
+          "direction": 3,
+          "sample_offset": 15,
+          "frame": 358378,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358378.png",
+          "sha256": "22ad4a49ad9a5d33d2d1b2f93551ef44c5c5d26a0747a3877623a3c52f89eb69"
+        },
+        {
+          "direction": 4,
+          "sample_offset": 15,
+          "frame": 358460,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358460.png",
+          "sha256": "7422ede91d2a916aefb763920f7b1ef3eccb358ed16641b8cb58431bc2d12ac3"
+        },
+        {
+          "direction": 5,
+          "sample_offset": 15,
+          "frame": 358542,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358542.png",
+          "sha256": "21cb9b4af70084710e1e10bdc23a4a10d8a3ea0922cf48ab9a0ce062ffb0c118"
+        },
+        {
+          "direction": 6,
+          "sample_offset": 15,
+          "frame": 358624,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358624.png",
+          "sha256": "5b008489d49cbabddec559eff35ff652b9069c396d86a35c0a403014e8946496"
+        },
+        {
+          "direction": 7,
+          "sample_offset": 15,
+          "frame": 358706,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358706.png",
+          "sha256": "2526517af6d6b0915bd800253b29d6808fa640035caab15e07c4a32b8cea8ed8"
+        }
+      ],
+      "unsampled_action_0_directions": [],
+      "native_selector_verified": false,
+      "visual_observation": "A curved aquatic body with a forward horn and curved tail remains visible across the sampled directions.",
+      "family_illustration_shape_consistent": true,
+      "individual_identity_verified": false
+    },
+    {
+      "r124_group": "g36",
+      "carrier_keys": [
+        "TW85:sa.exe:498",
+        "TW85:sb.exe:498",
+        "TW85:sd.exe:498"
+      ],
+      "physical_group": 1601,
+      "graphic": 101915,
+      "spr_sha256": "fb294ea0beb73f31f4ff26878529352523d608eb663e7386118f4271e4606ea8",
+      "source_sequence_count": 56,
+      "direct_sequence_count": 55,
+      "direct_actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "sampled_action": 0,
+      "sampled_direction_frames": [
+        {
+          "direction": 0,
+          "sample_offset": 15,
+          "frame": 358788,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358788.png",
+          "sha256": "ff7ee0e6803c5dc86472b6b0c3f0b54df9e29f56154fb6d5e8d042fe34cd0bc5"
+        },
+        {
+          "direction": 1,
+          "sample_offset": 15,
+          "frame": 358870,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358870.png",
+          "sha256": "ea1bb9ab6074bf6dcf0b4139604a5e595a091a3e23170501b43e51f0a686d9cc"
+        },
+        {
+          "direction": 2,
+          "sample_offset": 15,
+          "frame": 358952,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-358952.png",
+          "sha256": "9ed21f1c768fdff71084df689b6eebd4b77587583c4e4e8ce23886c76dc7c456"
+        },
+        {
+          "direction": 4,
+          "sample_offset": 15,
+          "frame": 359116,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359116.png",
+          "sha256": "a037d42345874946836987d2706b5ecd3c1e218efecefe26c608c3e5229318d7"
+        },
+        {
+          "direction": 5,
+          "sample_offset": 15,
+          "frame": 359198,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359198.png",
+          "sha256": "e4206cc2fa2f3f7b48f2eb8ff34b2e1859f68154fff6324c0ef6b0e32bc02723"
+        },
+        {
+          "direction": 6,
+          "sample_offset": 15,
+          "frame": 359280,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359280.png",
+          "sha256": "d43e05419296da10551a4642c5f45c2a5491c158df0842db2a1f919cc49d4840"
+        },
+        {
+          "direction": 7,
+          "sample_offset": 15,
+          "frame": 359362,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359362.png",
+          "sha256": "9f94af83eb2fab378579f550acdf3ed63398bc86fb02c0d575f17179da260f1e"
+        }
+      ],
+      "unsampled_action_0_directions": [
+        3
+      ],
+      "native_selector_verified": false,
+      "visual_observation": "A curved aquatic body with a forward horn and curved tail remains visible across the sampled directions.",
+      "family_illustration_shape_consistent": true,
+      "individual_identity_verified": false
+    },
+    {
+      "r124_group": "g34",
+      "carrier_keys": [
+        "TW85:sa.exe:499",
+        "TW85:sb.exe:499",
+        "TW85:sd.exe:499"
+      ],
+      "physical_group": 1602,
+      "graphic": 101916,
+      "spr_sha256": "d7bd174c013e4de44d63965e90ac3d98b941f6bd3e907f1d0e75cba6462e3065",
+      "source_sequence_count": 56,
+      "direct_sequence_count": 55,
+      "direct_actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "sampled_action": 0,
+      "sampled_direction_frames": [
+        {
+          "direction": 0,
+          "sample_offset": 15,
+          "frame": 359446,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359446.png",
+          "sha256": "1dd744e0bb7c25935554bd5baf771371103f8b2d7b069ac2a77cca0cafeac378"
+        },
+        {
+          "direction": 1,
+          "sample_offset": 15,
+          "frame": 359528,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359528.png",
+          "sha256": "3ff82cc745fb20d02b15d545bbe5c6e95a75e3c79d3be1ca8a5d9f7ce014ad3e"
+        },
+        {
+          "direction": 2,
+          "sample_offset": 15,
+          "frame": 359610,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359610.png",
+          "sha256": "1e375451167b60141e0954235a50ee8d4af15bcfeb880741e5715f13a76c4e9c"
+        },
+        {
+          "direction": 3,
+          "sample_offset": 15,
+          "frame": 359692,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359692.png",
+          "sha256": "6018a20dc8ae2513014dad50282cf33d895415f46832e93487a71a06bf2945cc"
+        },
+        {
+          "direction": 4,
+          "sample_offset": 15,
+          "frame": 359774,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359774.png",
+          "sha256": "55164705eec527b931124f769eedef5b27303f7140c6b88ed20738b9abbddc73"
+        },
+        {
+          "direction": 5,
+          "sample_offset": 15,
+          "frame": 359856,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359856.png",
+          "sha256": "c31af7a7b13cc9538311ba8ee902976f07bb0996c31dfe6ea18da7c50a21bbaa"
+        },
+        {
+          "direction": 6,
+          "sample_offset": 15,
+          "frame": 359938,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-359938.png",
+          "sha256": "5ca84bbe27f16bef7155874259bb8341912cb3629313c6b7f71ab9772cfe7f24"
+        },
+        {
+          "direction": 7,
+          "sample_offset": 15,
+          "frame": 360020,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360020.png",
+          "sha256": "459151f0f6582901ede4656ad248f25970df91d69b1034a0dba58d2f5e36dd2a"
+        }
+      ],
+      "unsampled_action_0_directions": [],
+      "native_selector_verified": false,
+      "visual_observation": "A curved aquatic body with a forward horn and curved tail remains visible across the sampled directions.",
+      "family_illustration_shape_consistent": true,
+      "individual_identity_verified": false
+    },
+    {
+      "r124_group": "g31",
+      "carrier_keys": [
+        "TW85:sa.exe:500",
+        "TW85:sb.exe:500",
+        "TW85:sd.exe:500"
+      ],
+      "physical_group": 1603,
+      "graphic": 101917,
+      "spr_sha256": "7bf32e399f035c567ee7dd52b35edc1cf97d33bd34bcba55950d64d67f921cdc",
+      "source_sequence_count": 56,
+      "direct_sequence_count": 55,
+      "direct_actions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "sampled_action": 0,
+      "sampled_direction_frames": [
+        {
+          "direction": 0,
+          "sample_offset": 15,
+          "frame": 360102,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360102.png",
+          "sha256": "418f84efde46f25aa79512bb1dab6d0612771eef1e9743a431f68ef6585c1c3c"
+        },
+        {
+          "direction": 1,
+          "sample_offset": 15,
+          "frame": 360184,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360184.png",
+          "sha256": "d071a902c58c4f784385a72786d275dbf768e6f717a771cd78a3e24ec1029095"
+        },
+        {
+          "direction": 2,
+          "sample_offset": 15,
+          "frame": 360266,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360266.png",
+          "sha256": "4b678a484ced63c0e9b54a5df9addffd6d9b076881365043a1eafece800c0682"
+        },
+        {
+          "direction": 3,
+          "sample_offset": 15,
+          "frame": 360348,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360348.png",
+          "sha256": "1406a7c0044dd1923f457f60b4d768b5cf2d7a5ed695d395627088423733ee6b"
+        },
+        {
+          "direction": 4,
+          "sample_offset": 15,
+          "frame": 360430,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360430.png",
+          "sha256": "1a7c5563cf11a5ed3a5b90f880b16e0b5965570d7671008723d07efe8ef1f797"
+        },
+        {
+          "direction": 5,
+          "sample_offset": 15,
+          "frame": 360512,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360512.png",
+          "sha256": "27608a26069c64c544d609a782215db301f419581daa6877f12201a2dca487c2"
+        },
+        {
+          "direction": 6,
+          "sample_offset": 15,
+          "frame": 360594,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360594.png",
+          "sha256": "233ccc970bfeaaf1092278ddee0a98cd5a72f9505decf4e61622d5528ebfa9e6"
+        },
+        {
+          "direction": 7,
+          "sample_offset": 15,
+          "frame": 360676,
+          "archive": "StoneAge-PET-R10-Assets-2.zip",
+          "member": "tw85-r10/motion-360676.png",
+          "sha256": "a66b05bb2cac31058f01980815292e4958fff903c27d2218115454d3ab041009"
+        }
+      ],
+      "unsampled_action_0_directions": [],
+      "native_selector_verified": false,
+      "visual_observation": "A curved aquatic body with a forward horn and curved tail remains visible across the sampled directions.",
+      "family_illustration_shape_consistent": true,
+      "individual_identity_verified": false
+    }
+  ]
 }
