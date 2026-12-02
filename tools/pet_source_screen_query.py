@@ -3291,6 +3291,39 @@ def recent_period_context(read=read_local):
         # A drop actor and a recipient are not interchangeable; spelling candidates are not query aliases.
         add(3, ["skill_routes", i], row, "REPORTED_SKILL_ROUTE_ROLE", labels,
             extra={"role_boundary": airway["role_boundary"]})
+    # Attach the accepted saved-configuration comparison to its exact parent.
+    # Never create a new historical observation or join a skill-drop actor.
+    cross_path = PREFIX + "TW2004-airway-hunt-saved-config-crosscheck.json"
+    cross_blob = "9e68dffbd177df0934255399304ae98fbae6ae7a"
+    cross = load(cross_path, cross_blob, read)
+    no_promotion(cross)
+    require(cross["summary"]["official_closures"] == 0 and
+            cross["airway_joint_prior"]["git_blob"] == joint_blob and
+            cross["airway_joint_prior"]["reevaluated"] is False,
+            "crosscheck evidence boundary")
+    cross_pins = {p["path"]: p["git_blob"] for p in cross["pins"]}
+    parents = {(r["source"]["path"], tuple(r["source"]["pointer"])): r for r in out
+               if r["kind"] in ("REPORTED_HISTORIC_REWARD_ROLE",
+                                "REPORTED_LEVEL1_ACQUISITION_SAMPLE")}
+    require(len(parents) == len(cross["rows"]) == 8, "crosscheck parent coverage")
+    seen = set()
+    for i, comparison in enumerate(cross["rows"]):
+        key = (comparison["source"]["path"], tuple(comparison["source"]["pointer"]))
+        require(key in parents and key not in seen, "crosscheck unique source pointer")
+        seen.add(key)
+        parent = parents[key]
+        require(parent["name"] == comparison["label"] and
+                cross_pins[key[0]] == parent["source"]["git_blob"],
+                "crosscheck parent label and source fingerprint")
+        def identity(c):
+            return c["template_id"], c["row_sha256"], tuple(c["master_pointer"])
+        require([identity(c) for c in comparison["candidates"]] ==
+                [identity(c) for c in parent["candidate_references"]],
+                "crosscheck candidate fingerprints")
+        parent["saved_configuration_crosscheck"] = {
+            "source": {"path": cross_path, "git_blob": cross_blob, "pointer": ["rows", i]},
+            "qualification": QUAL, "record": comparison, "limits": cross["limits"]}
+    require(seen == set(parents), "all crosscheck parents attached")
     return out
 
 
@@ -3316,6 +3349,24 @@ def verify_recent_period_context(rows):
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
     require(sum(len(r["candidate_references"]) for r in rows) == 40, "conditional candidate reference count")
+    attached = [r for r in rows if "saved_configuration_crosscheck" in r]
+    require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
+            "crosscheck only acquisition and reward parents")
+    candidates = [c for r in attached for c in r["saved_configuration_crosscheck"]["record"]["candidates"]]
+    require(len(candidates) == 8 and
+            sum(c["mixed25"]["match_status"] == "EXACT_SHARED_TEMPLATE_ROW" for c in candidates) == 7 and
+            sum(c["mixed25"]["positive_routes"] > 0 for c in candidates) == 0 and
+            sum(c["later_comparison"]["positive_routes"] > 0 for c in candidates) == 4 and
+            not any(c["reward_crosswalk_matches"] for c in candidates),
+            "crosscheck distinct carrier and reward boundaries")
+    ac = air[0]["saved_configuration_crosscheck"]["record"]["candidates"]
+    require([c["template_id"] for c in ac] == [121, 995] and
+            ac[0]["later_comparison"]["reported_point_inside_ordered_rectangle"] is True and
+            ac[0]["later_comparison"]["saved_floor_reference"] is None and
+            ac[1]["later_comparison"]["positive_routes"] == 0,
+            "Airway geometry agreement is not map identity")
+    require(not select_period_numeric(rows, name="卡芙娜")[0]["saved_configuration_crosscheck"]["record"]["candidates"],
+            "no candidate invented for unmatched reward")
     print("PET_RECENT_PERIOD_CONTEXT_PASS", len(rows), "source-scoped records; official closures=0")
 
 
