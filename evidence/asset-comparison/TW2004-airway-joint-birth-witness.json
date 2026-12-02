@@ -1,0 +1,511 @@
+{
+  "schema": "stoneage.pet.airway_joint_birth.r1",
+  "date": "2026-12-02",
+  "pet_base": "2cfb54d57b8155ffb31a1ba926ab33d4aa38be50",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Conditional reimplementation of pinned later-PC birth and unmodified work-panel projection, NOT official deployment. Same source samples reused, not five new samples.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "2cfb54d57b8155ffb31a1ba926ab33d4aa38be50",
+      "path": "evidence/source-screen/TW2004-2005-airway-skill-actor-context.json",
+      "git_blob": "232e50c38b8ff1e185cedab5081663f6372d2d54"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_high_first_tw75_conditional_ranges.py",
+      "git_blob": "5b9338878786d20e0c25664b77a513f0191d0245"
+    }
+  ],
+  "algorithm": {
+    "internal_order": [
+      "vital",
+      "strength",
+      "toughness",
+      "dexterity"
+    ],
+    "panel_order": [
+      "max_hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "offsets": [
+      -2,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocation_count": 286,
+    "allocation_sum": 10,
+    "level": 1,
+    "internal": "initnum*(base+offset+allocation)",
+    "projection": "HP: trunc(binary32((4*v+s+t+d)*0.01)); attack: trunc(s*.01*1+t*.01*.1+v*.01*.1+d*.01*.05); defense: analogous; agility: trunc(d*.01). JS Math.fround matches source binary32 storage; IEEE double operations kept in source order.",
+    "actual_execution": "Executed independent JS enumeration in tool runtime; exact pinned ranges and prior distinct panel counts reproduced. Python original not executed here.",
+    "counts_are_probabilities": false
+  },
+  "sample_pointer": [
+    "pet_sample",
+    "reported_level1_samples"
+  ],
+  "rows": [
+    {
+      "template_id": 121,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        81
+      ],
+      "model_pointer": [
+        "rows",
+        81
+      ],
+      "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+      "base": [
+        27,
+        35,
+        21,
+        36
+      ],
+      "initnum": 30,
+      "enumerated": 178750,
+      "distinct_panels": 781,
+      "computed_marginals": [
+        [
+          58,
+          76
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "hits": [
+        {
+          "index": 0,
+          "panel": [
+            63,
+            13,
+            9,
+            10
+          ],
+          "matching_combinations": 694,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              -1,
+              -1
+            ],
+            "allocation": [
+              4,
+              4,
+              2,
+              0
+            ],
+            "internal": [
+              870,
+              1110,
+              660,
+              1050
+            ],
+            "panel": [
+              63,
+              13,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "panel": [
+            66,
+            13,
+            10,
+            12
+          ],
+          "matching_combinations": 961,
+          "witness": {
+            "offsets": [
+              -2,
+              0,
+              2,
+              2
+            ],
+            "allocation": [
+              5,
+              1,
+              2,
+              2
+            ],
+            "internal": [
+              900,
+              1080,
+              750,
+              1200
+            ],
+            "panel": [
+              66,
+              13,
+              10,
+              12
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "panel": [
+            70,
+            12,
+            10,
+            11
+          ],
+          "matching_combinations": 126,
+          "witness": {
+            "offsets": [
+              -1,
+              0,
+              2,
+              2
+            ],
+            "allocation": [
+              8,
+              0,
+              2,
+              0
+            ],
+            "internal": [
+              1020,
+              1050,
+              750,
+              1140
+            ],
+            "panel": [
+              70,
+              12,
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "panel": [
+            65,
+            14,
+            11,
+            13
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 2,
+          "nearest_distinct_panels": [
+            [
+              64,
+              14,
+              11,
+              12
+            ],
+            [
+              65,
+              13,
+              10,
+              13
+            ],
+            [
+              65,
+              13,
+              11,
+              12
+            ],
+            [
+              65,
+              14,
+              10,
+              12
+            ],
+            [
+              65,
+              14,
+              11,
+              11
+            ],
+            [
+              65,
+              14,
+              9,
+              13
+            ],
+            [
+              66,
+              14,
+              11,
+              12
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        },
+        {
+          "index": 4,
+          "panel": [
+            64,
+            13,
+            10,
+            12
+          ],
+          "matching_combinations": 835,
+          "witness": {
+            "offsets": [
+              -2,
+              -1,
+              2,
+              2
+            ],
+            "allocation": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "internal": [
+              840,
+              1080,
+              750,
+              1230
+            ],
+            "panel": [
+              64,
+              13,
+              10,
+              12
+            ]
+          }
+        }
+      ],
+      "official_identity_verified": false,
+      "official_birth_verified": false
+    },
+    {
+      "template_id": 995,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        346
+      ],
+      "model_pointer": [
+        "rows",
+        346
+      ],
+      "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "base": [
+        28,
+        39,
+        23,
+        23
+      ],
+      "initnum": 27,
+      "enumerated": 178750,
+      "distinct_panels": 788,
+      "computed_marginals": [
+        [
+          52,
+          67
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "hits": [
+        {
+          "index": 0,
+          "panel": [
+            63,
+            13,
+            9,
+            10
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 2,
+          "nearest_distinct_panels": [
+            [
+              63,
+              13,
+              9,
+              8
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        },
+        {
+          "index": 1,
+          "panel": [
+            66,
+            13,
+            10,
+            12
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 6,
+          "nearest_distinct_panels": [
+            [
+              66,
+              13,
+              9,
+              7
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        },
+        {
+          "index": 2,
+          "panel": [
+            70,
+            12,
+            10,
+            11
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 9,
+          "nearest_distinct_panels": [
+            [
+              66,
+              12,
+              9,
+              7
+            ],
+            [
+              67,
+              12,
+              9,
+              6
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        },
+        {
+          "index": 3,
+          "panel": [
+            65,
+            14,
+            11,
+            13
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 9,
+          "nearest_distinct_panels": [
+            [
+              65,
+              13,
+              10,
+              6
+            ],
+            [
+              65,
+              13,
+              9,
+              7
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        },
+        {
+          "index": 4,
+          "panel": [
+            64,
+            13,
+            10,
+            12
+          ],
+          "matching_combinations": 0,
+          "witness": null,
+          "nearest_l1_distance": 6,
+          "nearest_distinct_panels": [
+            [
+              63,
+              13,
+              10,
+              7
+            ],
+            [
+              63,
+              13,
+              9,
+              8
+            ],
+            [
+              64,
+              13,
+              10,
+              6
+            ],
+            [
+              64,
+              13,
+              9,
+              7
+            ]
+          ],
+          "nearest_panels_are_diagnostic_not_corrections": true
+        }
+      ],
+      "official_identity_verified": false,
+      "official_birth_verified": false
+    }
+  ],
+  "summary": {
+    "templates": 2,
+    "unique_source_samples": 5,
+    "total_combinations": 357500,
+    "template121_exact": 4,
+    "template995_exact": 0,
+    "joint_only_exclusions": 1,
+    "official_closures": 0
+  },
+  "decision": "Template 121 remains preferred conditional candidate but one source panel is not reachable. No tuning, source correction, or promotion. The five samples are not independent evidence for a different algorithm.",
+  "next": "On new independent actual deployment or original configuration, reopen source state and sample mismatch. Do not rerun identical enumeration. Integrate recent accepted receipts in query at next material boundary; pursue distinct original acquisition and skill configuration gaps.",
+  "original_assets_published": false
+}
