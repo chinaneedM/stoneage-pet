@@ -1,0 +1,429 @@
+{
+  "schema": "stoneage.pet.legacy_368_370.identity_boundary.r1",
+  "date": "2026-12-02",
+  "pet_base": "5648fa08da2b137dfeec5b7744cf53a3cef3c684",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Bounded PC legacy name ambiguity; not evidence of global absence, not official release or model identification",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "5648fa08da2b137dfeec5b7744cf53a3cef3c684",
+      "path": "evidence/source-screen/legacy-catalogue-coverage-reconciliation.json",
+      "git_blob": "7c75f4681b3e5fdfe4c06b715c1c2ed5b9b4f2f7"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "5648fa08da2b137dfeec5b7744cf53a3cef3c684",
+      "path": "evidence/source-screen/legacy-catalogue-33-37-field-screen.json",
+      "git_blob": "6cf92cb1286d10c55a283d3a4081ad465d48a1bf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "git_blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-CN50-NATIVE-SPR-ALBUM-R1.json",
+      "git_blob": "98fea71c051dfa887b91154a8a72d17c67b57744"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json",
+      "git_blob": "e7cff0d53585964c9d755ef1fbd2bc5531d883d6"
+    }
+  ],
+  "source_screen": {
+    "legacy_index": {
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow.htm",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        72,
+        77
+      ],
+      "both_names_unlinked": true,
+      "observed_blank_numbers": [
+        365,
+        366,
+        367,
+        369
+      ],
+      "publication_date": null,
+      "bytes_verified": false
+    },
+    "legacy_256": {
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow37.htm",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        7,
+        22
+      ],
+      "label": "史奈克特",
+      "number": 256,
+      "elements": [
+        7,
+        0,
+        0,
+        3
+      ],
+      "capacity": 7,
+      "acquisition": "孵化后宠物",
+      "birth_and_growth": "BLANK",
+      "already_accepted": true
+    },
+    "modern_index_mirror": {
+      "url": "https://stoneage.sqsdsf.com/chongwu/petshow.html",
+      "access": "DIRECT_RENDERED_TEXT",
+      "same_tail_names_and_blanks": true,
+      "qualification": "PRIVATE_SERVER_SITE_MIRROR_NOT_INDEPENDENT_OFFICIAL_EVIDENCE",
+      "used_for_official_fields": false
+    },
+    "excluded_mobile": {
+      "url": "https://www.9game.cn/sqsdonline/223255.html",
+      "date": "2014-06-18",
+      "qualification": "MOBILE_SERVER_NAME_NOT_PC_PET",
+      "used_for_official_fields": false
+    }
+  },
+  "search_boundary": {
+    "queries": [
+      "\"石器时代\" \"巴吉欧\" 宠物",
+      "\"石器时代\" \"史内克\" 宠物",
+      "\"巴吉歐\" \"石器\" 寵物",
+      "\"史內克\" \"石器\" 寵物"
+    ],
+    "qualified_independent_new_named_pc_evidence": 0,
+    "not_exhaustive": true,
+    "already_failed_51_52_not_retried": true,
+    "alias_sets": [
+      {
+        "number": 368,
+        "names": [
+          "巴吉欧",
+          "巴吉歐",
+          "巴基欧",
+          "巴基歐",
+          "巴吉奥",
+          "巴吉奧",
+          "巴基奥",
+          "巴基奧"
+        ]
+      },
+      {
+        "number": 370,
+        "names": [
+          "史内克",
+          "史內克",
+          "史奈克",
+          "史耐克",
+          "斯内克",
+          "斯內克",
+          "斯奈克",
+          "斯耐克"
+        ]
+      }
+    ],
+    "structured_scan": [
+      {
+        "source": "claimed TW75 master",
+        "records": 467,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "CN50 preserved",
+        "records": 305,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 1
+      },
+      {
+        "source": "TW85 sa.exe",
+        "records": 508,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "TW85 sb.exe",
+        "records": 491,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "TW85 sc.exe",
+        "records": 407,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "TW85 sd.exe",
+        "records": 483,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "CN2012 sa_85_free.exe",
+        "records": 627,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      },
+      {
+        "source": "CN2012 sa_25_payment.exe",
+        "records": 627,
+        "exact_or_variant_counts": [
+          {
+            "number": 368,
+            "matches": 0
+          },
+          {
+            "number": 370,
+            "matches": 0
+          }
+        ],
+        "distinct_史奈克特": 2
+      }
+    ]
+  },
+  "rows": [
+    {
+      "number": 368,
+      "label": "巴吉欧",
+      "original_detail": "NOT_RECOVERED",
+      "exact_or_screened_alias_matches": 0,
+      "official_identity": null,
+      "graphic": null,
+      "birth": null,
+      "growth": null,
+      "acquisition": null,
+      "official_release_verified": false,
+      "decision": "RETAIN_UNRESOLVED_INDEX_POSITION_NO_AUTOMATIC_ALIAS_JOIN"
+    },
+    {
+      "number": 370,
+      "label": "史内克",
+      "original_detail": "NOT_RECOVERED",
+      "exact_or_screened_alias_matches": 0,
+      "official_identity": null,
+      "graphic": null,
+      "birth": null,
+      "growth": null,
+      "acquisition": null,
+      "official_release_verified": false,
+      "decision": "RETAIN_UNRESOLVED_INDEX_POSITION_NO_AUTOMATIC_ALIAS_JOIN"
+    }
+  ],
+  "collision_control": {
+    "label": "史奈克特",
+    "existing_legacy_number": 256,
+    "existing_legacy_record_reused": true,
+    "candidate_templates": [
+      {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          95
+        ],
+        "template_id": 135,
+        "graphic": 101722,
+        "elements": [
+          90,
+          10,
+          0,
+          0
+        ],
+        "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+        "prior_256_element_agreement": false
+      },
+      {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          344
+        ],
+        "template_id": 993,
+        "graphic": 101448,
+        "elements": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "row_sha256": "5db4704b9a7966812e0e104fa186044f020304af224e4c472d2c1009a009fd16",
+        "prior_256_element_agreement": true
+      }
+    ],
+    "cn2012_two_portrait_rows": [
+      {
+        "ordinal": 312,
+        "record_slot": 255,
+        "face": 28379,
+        "portrait_candidates": [
+          {
+            "bitmap": 300818,
+            "rd_sha256": "7227934cbe139e863ce749158c9333eca485a0f71d6416f5ca80d1da5067933e"
+          }
+        ],
+        "native_selector_proven": false
+      },
+      {
+        "ordinal": 438,
+        "record_slot": 381,
+        "face": 28506,
+        "portrait_candidates": [
+          {
+            "bitmap": 323110,
+            "rd_sha256": "099fe403a84583fe631f525464823109318a07467f5e0ab753c42aa3cf6adefb"
+          }
+        ],
+        "native_selector_proven": false
+      }
+    ],
+    "cn50": {
+      "pointer": [
+        "records",
+        255
+      ],
+      "ordinal": 312,
+      "portrait_alias": 28379,
+      "portrait_rd_sha256": "7227934cbe139e863ce749158c9333eca485a0f71d6416f5ca80d1da5067933e",
+      "graphic_candidates": [
+        {
+          "graphic": 101307,
+          "headers": 104,
+          "sha256": "31ce61f4faca3f3c2456a0ef855b986da0c6e9369d554db418600429689c0389"
+        },
+        {
+          "graphic": 101448,
+          "headers": 56,
+          "sha256": "f3dc13dc0824b3cd704448cb19420c7d622cc44e8909e9c90d532ed314a5fea8"
+        }
+      ]
+    },
+    "tw85": {
+      "pointer": [
+        "records",
+        221
+      ],
+      "graphic": 101722,
+      "occurrences": [
+        {
+          "source_occurrence_index": 1409,
+          "original_spr_segment_sha256": "880029c8dc924c90dd2efdd2fde67ebe48f6f8980c17b339d7b6737f62793c72",
+          "original_animation_header_count": 56
+        }
+      ],
+      "static_routes": [
+        {
+          "program": "sa.exe",
+          "ordinal": 438,
+          "label": "史奈克特",
+          "portrait_alias": 28506
+        },
+        {
+          "program": "sb.exe",
+          "ordinal": 438,
+          "label": "史奈克特",
+          "portrait_alias": 28506
+        },
+        {
+          "program": "sc.exe",
+          "ordinal": 438,
+          "label": "史奈克特",
+          "portrait_alias": 28506
+        },
+        {
+          "program": "sd.exe",
+          "ordinal": 438,
+          "label": "史奈克特",
+          "portrait_alias": 28506
+        }
+      ]
+    },
+    "conclusion": "The existing 256 name has two separately recorded portraits and distinct conditional master element arrays. The 370 printed short name cannot inherit either identity; no direct equivalence established."
+  },
+  "verification": {
+    "source_rows_and_route_crosscheck": true,
+    "scan_total_positions": 3915,
+    "counts_are_source_positions_not_species": true,
+    "new_official_closures": 0,
+    "original_detail_pages_recovered": 0,
+    "legacy_detail_positions_covered": 355
+  },
+  "stop": "Do not rerun same exact-name search or failed legacy page path. Reopen only with a readable original catalogue page, authenticated PC master/patch or independently attributable period source naming 368/370 with identifying fields. Move to other material gaps rather than manufacture a match.",
+  "original_assets_published": false
+}
