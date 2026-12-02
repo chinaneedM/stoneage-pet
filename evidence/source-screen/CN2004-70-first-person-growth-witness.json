@@ -47,6 +47,24 @@
       "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
       "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
       "role": "467-row saved comparison master projection"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b"
     }
   ],
   "dedup": {
@@ -240,7 +258,57 @@
           "initnum": 27,
           "lvup_literal": "4.50",
           "graphic": 100373,
-          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT"
+          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT",
+          "conditional_birth": {
+            "enumerated": 178750,
+            "distinct_panels": 540,
+            "computed_marginals": [
+              [
+                45,
+                61
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "matching_combinations": 1640,
+            "witness": {
+              "offsets": [
+                -2,
+                -1,
+                0,
+                2
+              ],
+              "allocation": [
+                4,
+                3,
+                0,
+                3
+              ],
+              "internal": [
+                675,
+                1053,
+                540,
+                810
+              ],
+              "panel": [
+                51,
+                12,
+                7,
+                8
+              ]
+            },
+            "official_birth_verified": false
+          }
         },
         {
           "template_id": 303,
@@ -259,7 +327,57 @@
           "initnum": 27,
           "lvup_literal": "4.50",
           "graphic": 100373,
-          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT"
+          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT",
+          "conditional_birth": {
+            "enumerated": 178750,
+            "distinct_panels": 540,
+            "computed_marginals": [
+              [
+                45,
+                61
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "matching_combinations": 1640,
+            "witness": {
+              "offsets": [
+                -2,
+                -1,
+                0,
+                2
+              ],
+              "allocation": [
+                4,
+                3,
+                0,
+                3
+              ],
+              "internal": [
+                675,
+                1053,
+                540,
+                810
+              ],
+              "panel": [
+                51,
+                12,
+                7,
+                8
+              ]
+            },
+            "official_birth_verified": false
+          }
         },
         {
           "template_id": 724,
@@ -278,7 +396,32 @@
           "initnum": 37,
           "lvup_literal": "4.50",
           "graphic": 100373,
-          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT"
+          "role": "CONDITIONAL_NAME_CANDIDATE_NOT_VERIFIED_DEPLOYMENT",
+          "conditional_birth": {
+            "enumerated": 178750,
+            "distinct_panels": 1720,
+            "computed_marginals": [
+              [
+                62,
+                84
+              ],
+              [
+                15,
+                20
+              ],
+              [
+                9,
+                14
+              ],
+              [
+                8,
+                13
+              ]
+            ],
+            "matching_combinations": 0,
+            "witness": null,
+            "official_birth_verified": false
+          }
         }
       ],
       "official_identity_verified": false,
@@ -351,7 +494,10 @@
     "complete_birth_panels": 1,
     "reported_aggregate_growth": 4,
     "independently_recomputed_growth": 0,
-    "official_closures": 0
+    "official_closures": 0,
+    "conditional_birth_comparisons": 3,
+    "conditional_birth_enumerated": 536250,
+    "conditional_birth_matching_candidates": 2
   },
   "limits": [
     "Reported aggregate growth is not the saved lvup literal. No end panels, rounding convention or explicit rebirth state; do not solve exact trajectories or official bounds.",
@@ -360,6 +506,24 @@
     "No assertion that all 7.0 servers retained unchanged growth; the author's broader conclusion exceeds the four observations.",
     "A green octopus capture claim does not give exact coordinate or level at capture; red dinosaur acquisition wording does not identify a specific quest."
   ],
-  "next": "Compare the one complete red dinosaur birth panel against the three exact candidate rows using existing bounded birth enumerator, and retain growth reports as separate observations; seek endpoints and official same-deployment source.",
-  "original_assets_published": false
+  "next": "Expose four source-scoped reports and red dinosaur conditional birth witness without filling unknown endpoints or rebirth state. Seek actual end panels and original official same-deployment data, not repeated marine compilation.",
+  "original_assets_published": false,
+  "birth_method": {
+    "level": 1,
+    "offset_range": [
+      -2,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocation_sum": 10,
+    "allocation_compositions": 286,
+    "panel_order": [
+      "hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "execution": "Independent JS enumeration with C-style float32 HP and truncation; all ranges match archived R16; no original server execution.",
+    "counts_are_probabilities": false
+  }
 }
