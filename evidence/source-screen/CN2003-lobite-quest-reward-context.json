@@ -1,0 +1,187 @@
+{
+  "schema": "stoneage.pet.cn2003_lobite_quest_reward_context.r1",
+  "date": "2026-12-02",
+  "pet_base": "2166fcca14a16be4ad1ea1b3b946cd7281c69e90",
+  "scope": "Dated classic PC 7.0 player quest guide, separately qualified against later preserved configurations; not official same-deployment evidence.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "pointer": [
+        "pet_flag_1_field_projections",
+        410
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808",
+      "pointer": [
+        "projection",
+        "claimed_tw75_rows",
+        410
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+      "pointer": [
+        "rows",
+        410
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json",
+      "git_blob": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2",
+      "pointer": [
+        "rows",
+        292
+      ]
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "path": "research/pets/PET-HIGH-FIRST-42-EXACT-TEMPLATE-CROSSWALK-R1.json",
+      "git_blob": "c6667a6190283f4ec3ad3813c570357b18906ccc",
+      "pointer": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2003-9-16/n445_361305.html",
+      "date": "2003-09-16",
+      "title": "7.0任务攻略:海底深处的歌声任务",
+      "byline": "ACEDAREND",
+      "attributed_author": "网络家庭 阿翰",
+      "grade": "CONTEMPORARY_ATTRIBUTED_PLAYER_GUIDE",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        10,
+        29
+      ],
+      "raw_html_sha256": null,
+      "regional_deployment": null
+    }
+  ],
+  "rows": [
+    {
+      "label": "洛比特",
+      "role": "REPORTED_LEVEL_ONE_QUEST_REWARD",
+      "reported_level": 1,
+      "reported_quest": {
+        "giver": "哈尔利",
+        "giver_village": "喀喀村",
+        "giver_xy": [
+          63,
+          43
+        ],
+        "battle_actor": "洛克侨",
+        "battle_floor_label": "史东尔洞窟6F",
+        "battle_xy": [
+          22,
+          18
+        ],
+        "handover_item": "洛克侨的鳞片",
+        "additional_reward": "珊瑚耳饰",
+        "additional_reward_kind": "ITEM_NOT_PET",
+        "reported_airway_transition_xy": [
+          17,
+          32
+        ],
+        "actual_reward_verified": false
+      },
+      "candidate_references": [
+        {
+          "template_id": 1069,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            410
+          ],
+          "row_sha256": "a23c933d915ffdc774e92f2695bd350af6a9ac91e476c756d61486c33117733c",
+          "graphic": 101537,
+          "elements": [
+            70,
+            30,
+            0,
+            0
+          ],
+          "capacity": 6,
+          "role": "EXACT_LABEL_CONDITIONAL_REFERENCE_NOT_OFFICIAL_IDENTITY",
+          "tw85_album_slots": [
+            [
+              "sa.exe",
+              368
+            ],
+            [
+              "sb.exe",
+              368
+            ],
+            [
+              "sc.exe",
+              368
+            ],
+            [
+              "sd.exe",
+              368
+            ]
+          ],
+          "mixed25_exact_shared": true,
+          "mixed25_positive_routes": 0,
+          "r42_reward_matches": 0,
+          "later_comparison_positive_routes": 7,
+          "later_comparison_lv1_positive_routes": 0,
+          "later_comparison_first_route": {
+            "floor": 817,
+            "rect": [
+              141,
+              18,
+              148,
+              26
+            ],
+            "level": [
+              30,
+              40
+            ]
+          },
+          "official_identity_verified": false
+        }
+      ],
+      "official_acquisition_verified": false
+    }
+  ],
+  "dedup": {
+    "checked": [
+      "main code search exact URL and title",
+      "PET code search exact name (incomplete)",
+      "R46 row 292",
+      "R47-49 targeted reports",
+      "R42 crosswalk",
+      "R45 row 410"
+    ],
+    "prior_r46_period_refs": [],
+    "prior_r46_additional_refs": [],
+    "new_dated_quest_detail_in_bounded_checked_scope": true,
+    "exhaustive": false,
+    "independence_from_other_guide_republication_unverified": true
+  },
+  "limits": [
+    "No authenticated server quest script, reward instance, map ID or actual delivery. Later floor 817 and wild level 30–40 are not the historical quest location or a level-one capture.",
+    "Do not identify the battle actor as the reward pet. Do not infer that Airway exit coordinates are capture coordinates.",
+    "Existing later comparison routes are reused, not newly extracted. Guide region and server unknown. No private-server evidence admitted."
+  ],
+  "summary": {
+    "new_dated_guide_records": 1,
+    "reported_level_one_reward_labels": 1,
+    "conditional_candidates": 1,
+    "official_closures": 0
+  },
+  "next": "Seek original same-deployment quest reward configuration and map identity; expose this dated source-scoped reward through existing query without duplicating prior observations.",
+  "original_assets_published": false
+}
