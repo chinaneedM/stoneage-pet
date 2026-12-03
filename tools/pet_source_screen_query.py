@@ -466,6 +466,7 @@ PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885b
 PERIOD_CN2003_SPIRIT_KING = ("CN2003-spirit-king-acquisition-candidate.json", "ecb4d2bd5729e450d4db5b022469b43e1531681b")
 PERIOD_CN2002_YANGGESI = ("CN2002-yanggesi-capture-candidate.json", "fd685558c5ecbbd65a3b06e548efb0b9fa64b888")
 PERIOD_CN2003_GOLD_BLACK = ("CN2003-gold-flight-black-tyranno-candidate.json", "2b136bbeefcea69b37b2a2eae54c0afbaddf6f27")
+PERIOD_TW2006_ULI_KING = ("TW2006-uli-king-quest-candidate.json", "cbb35c66e2e20942e36afd04774143e93c95033d")
 
 
 def period_numeric_rows(read=read_local):
@@ -3569,6 +3570,16 @@ def period_numeric_rows(read=read_local):
     for i, row in enumerate(gold_black["partial_numeric_rows"]):
         add(PERIOD_CN2003_GOLD_BLACK, "partial_numeric_rows", i, row, sources[row["source_id"]],
             "REPORTED_PARTIAL_PANEL", row["name"])
+    uli = load(PREFIX + PERIOD_TW2006_ULI_KING[0], PERIOD_TW2006_ULI_KING[1], read)
+    no_promotion(uli)
+    row, = uli["reward_rows"]
+    add(PERIOD_TW2006_ULI_KING, "reward_rows", 0, row, uli["source"], "REPORTED_QUEST_REWARD", row["name"])
+    out[-1]["historical_static_comparison"] = {"capture": uli["capture_comparison"], "reward": uli["reward_comparison"]}
+    capture, = uli["input_capture_rows"]
+    add(PERIOD_TW2006_ULI_KING, "input_capture_rows", 0, capture, uli["source"],
+        "REPORTED_WILD_CAPTURE", capture["name"])
+    out[-1]["exact_source_labels"] = row["requested_pet_names"]
+    out[-1]["historical_static_comparison"] = {"capture": uli["capture_comparison"]}
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4158,7 +4169,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":16,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4278,6 +4289,39 @@ def verify_period_numeric(rows):
             and endpoint["record"]["matching_exact_endpoint_groups"] == []
             and not endpoint["record"]["individual_birth_or_full_trajectory_verified"],
             "Gold flight incomplete endpoint boundary")
+    uli_rows = [r for r in rows if r["source"]["git_blob"] == PERIOD_TW2006_ULI_KING[1]]
+    uli, = select_period_numeric(uli_rows, name="烏力王", kind="REPORTED_QUEST_REWARD")
+    input_capture, = select_period_numeric(uli_rows, name="烏力", kind="REPORTED_WILD_CAPTURE")
+    require(select_period_numeric(uli_rows, name="烏力斯坦", kind="REPORTED_WILD_CAPTURE") == [input_capture]
+            and not select_period_numeric(uli_rows, name="烏力斯坦", kind="REPORTED_QUEST_REWARD")
+            and not input_capture["candidate_references"]
+            and input_capture["historical_static_comparison"]["capture"] == uli["historical_static_comparison"]["capture"],
+            "Uli King input pet names resolve to one capture report separate from the reward")
+    ur = uli["record"]
+    require(uli["name"] == "烏力王" and uli["kind"] == "REPORTED_QUEST_REWARD"
+            and uli["source"]["date"] == "2006-04-27"
+            and not uli["candidate_references"] and not ur["official_reward_verified"]
+            and not ur["official_birth_skill_verified"] and ur["reward_level"] is None,
+            "Uli King reported quest reward boundary")
+    require([len(s["scrolls"]) for s in ur["stages"]] == [4,5,5]
+            and [x[0] for s in ur["stages"] for x in s["scrolls"]] == list(range(1,15))
+            and all(len(x[1]) == s["stage"]+1 for s in ur["stages"] for x in s["scrolls"])
+            and ur["correct_scroll_for_reward_not_specified"]
+            and not ur["prior_index_full_body_verified"]
+            and ur["third_stage_comparison_is_index_context_not_two_verified_primary_texts"]
+            and ur["stages"][2]["scrolls"] != ur["prior_index_stage3_scrolls"],
+            "Uli King scroll-source distinction")
+    uc = uli["historical_static_comparison"]
+    require(uc["reward"]["template_id"] == 170
+            and uc["reward"]["configured_skill_ids"] == [1,2,631]
+            and uc["reward"]["later_positive_encounter_routes"] == 0
+            and uc["reward"]["catalogue"]["new_numeric_positions"] == 0
+            and not ur["reported_skill"]["official_runtime_verified"],
+            "Uli King historical static comparison boundary")
+    require(len(uc["capture"]["rows"]) == 4 and not uc["capture"]["official_capture_verified"]
+            and not uc["capture"]["native_overlapping_area_resolution_verified"]
+            and all(len(r["route_evidence"]) == 2 for r in uc["capture"]["rows"]),
+            "Uli King input-pet route references")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")

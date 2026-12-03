@@ -1,0 +1,959 @@
+{
+  "schema": "stoneage.pet.tw2006.uli_king_quest_candidate.r1",
+  "date": "2026-12-03",
+  "status": "QUALIFIED_DATED_REPUBLICATION_CONTEXT_NOT_OFFICIAL_GRANT",
+  "scope": "Accessible dated Taiwan PC player guide republication, historical acquisition and skill evidence; existing indexed guide and saved static encounter projections retained separately.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "128ddb966fd214d809aa3ac8183676dbc061786a",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://froggfrogg.pixnet.net/blog/posts/48937372",
+      "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=15"
+    ],
+    "accepted_run": 47143337560,
+    "accepted_job": 144384529341,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      3
+    ],
+    "no_match_not_proof_of_novelty": true
+  },
+  "source": {
+    "url": "https://froggfrogg.pixnet.net/blog/posts/48937372",
+    "title": "烏力王任務",
+    "date": "2006-04-27",
+    "date_basis": "VISIBLE_BLOG_PUBLICATION",
+    "publisher": "froggfrogg",
+    "attributed_original": "決戰大陸人",
+    "access": "RENDERED_WEB_TEXT",
+    "locator": "lines 4–206",
+    "qualification": "DATED_PLAYER_GUIDE_REPUBLICATION_NOT_INDEPENDENT_ORIGINAL_AUTHOR",
+    "raw_html_sha256": null,
+    "raw_http_bytes": null,
+    "exact_server": null,
+    "exact_version": null
+  },
+  "prior_source": {
+    "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=15",
+    "access": "SEARCH_INDEX_ONLY_DIRECT_OPEN_FAILED",
+    "date": "2005-02-20",
+    "qualification": "PREVIOUSLY_INDEXED_GUIDE_NOT_FULL_BODY_VERIFIED",
+    "independent_from_reprint_verified": false,
+    "additional_existing_reference": {
+      "path": "research/recovered/STONEAGE-PET117-YEAR2019-SIX-REGION-PC-INITIAL-PET-SOURCE-REVIEW-R1.json",
+      "git_blob": "d88d6231a4453a60582fae93626d5e4e8c7d8c42",
+      "pointer": [
+        "sources",
+        2
+      ]
+    }
+  },
+  "pins": {
+    "prior_acquisition": {
+      "path": "research/pets/PET-HIGH-FIRST-81-LATE-PC-ACQUISITION-REFERENCES-R1.json",
+      "git_blob": "9a5b75b365b67d4231a15b71212f90ba451d7359",
+      "pointer": [
+        "rows",
+        7
+      ],
+      "prior_source_pointer": [
+        "supplementary_sources",
+        2
+      ]
+    },
+    "skill_period": {
+      "path": "research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json",
+      "git_blob": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "pointer": [
+        "rows",
+        12
+      ]
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "pointer": [
+        "pet_flag_1_field_projections",
+        117
+      ]
+    },
+    "conditional": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "pointer": [
+        "rows",
+        117
+      ]
+    },
+    "later": {
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+      "pointer": [
+        "rows",
+        117
+      ]
+    },
+    "mixed25": {
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808",
+      "pointers": [
+        [
+          "projection",
+          "mixed25_template_routes",
+          0
+        ],
+        [
+          "projection",
+          "mixed25_template_routes",
+          2
+        ]
+      ]
+    },
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-01-uribo.json",
+      "git_blob": "912ac438bd7a8501f83043a4b2d606b34b6a976e",
+      "pointer": [
+        "rows",
+        8
+      ]
+    }
+  },
+  "reward_rows": [
+    {
+      "name": "烏力王",
+      "qualification": "DATED_REPRINT_REPORTED_QUEST_REWARD",
+      "reported_elements": [
+        1,
+        9,
+        0,
+        0
+      ],
+      "reward_quantity": 1,
+      "reward_level": null,
+      "prerequisite": "小豬愛情故事",
+      "reported_character_limit": "一個人物一轉一次",
+      "prerequisite_item": "烏力手環",
+      "prerequisite_location": {
+        "island": "吉魯",
+        "entrance": [
+          444,
+          494
+        ],
+        "floor_label": "沒落的礦坑4樓",
+        "npc": "加洛"
+      },
+      "reward_npc": {
+        "name": "老烏力神",
+        "location": "北島薩伊那斯小豬島",
+        "point": [
+          642,
+          396
+        ]
+      },
+      "requested_pet_names": [
+        "烏力",
+        "烏力斯坦"
+      ],
+      "species_must_match_scroll": true,
+      "scroll_loss_restart_reported": true,
+      "random_reassignment_reported": true,
+      "stages": [
+        {
+          "stage": 1,
+          "scrolls": [
+            [
+              1,
+              [
+                1,
+                8
+              ]
+            ],
+            [
+              2,
+              [
+                2,
+                7
+              ]
+            ],
+            [
+              3,
+              [
+                3,
+                6
+              ]
+            ],
+            [
+              4,
+              [
+                4,
+                5
+              ]
+            ]
+          ]
+        },
+        {
+          "stage": 2,
+          "scrolls": [
+            [
+              5,
+              [
+                19,
+                21,
+                30
+              ]
+            ],
+            [
+              6,
+              [
+                18,
+                22,
+                29
+              ]
+            ],
+            [
+              7,
+              [
+                17,
+                23,
+                28
+              ]
+            ],
+            [
+              8,
+              [
+                16,
+                24,
+                27
+              ]
+            ],
+            [
+              9,
+              [
+                15,
+                25,
+                26
+              ]
+            ]
+          ]
+        },
+        {
+          "stage": 3,
+          "scrolls": [
+            [
+              10,
+              [
+                32,
+                35,
+                38,
+                40
+              ]
+            ],
+            [
+              11,
+              [
+                32,
+                35,
+                36,
+                39
+              ]
+            ],
+            [
+              12,
+              [
+                31,
+                35,
+                36,
+                40
+              ]
+            ],
+            [
+              13,
+              [
+                33,
+                35,
+                36,
+                38
+              ]
+            ],
+            [
+              14,
+              [
+                34,
+                35,
+                36,
+                37
+              ]
+            ]
+          ]
+        }
+      ],
+      "correct_scroll_for_reward_not_specified": true,
+      "prior_index_stage3_scrolls": [
+        [
+          10,
+          [
+            31,
+            35,
+            36,
+            40
+          ]
+        ],
+        [
+          11,
+          [
+            31,
+            35,
+            36,
+            40
+          ]
+        ],
+        [
+          12,
+          [
+            33,
+            35,
+            36,
+            38
+          ]
+        ],
+        [
+          13,
+          [
+            34,
+            35,
+            36,
+            37
+          ]
+        ],
+        [
+          14,
+          [
+            32,
+            35,
+            36,
+            39
+          ]
+        ]
+      ],
+      "prior_index_scroll11_availability_uncertain": true,
+      "prior_index_only_scroll10_reported_success": true,
+      "conflict_policy": "Do not harmonize third-stage numbers or infer exact successful scroll from either source; prior index not full body verified.",
+      "reported_skill": {
+        "name": "烏力化",
+        "reported_target_scope": "player or pet",
+        "reported_player_dismount": true,
+        "reported_allowed_skills_while_transformed": [
+          "攻擊",
+          "防禦"
+        ],
+        "reported_reversal_item": "烏力丸",
+        "duration_exact": null,
+        "official_runtime_verified": false
+      },
+      "official_reward_verified": false,
+      "official_birth_skill_verified": false,
+      "prior_index_full_body_verified": false,
+      "third_stage_comparison_is_index_context_not_two_verified_primary_texts": true
+    }
+  ],
+  "input_capture_rows": [
+    {
+      "name": "烏力",
+      "qualification": "DATED_REPRINT_REPORTED_INPUT_PET_CAPTURE_CONTEXT",
+      "location_precision": "REPORTED_COORDINATES",
+      "area_label": "北島薩伊那斯",
+      "official_capture_verified": false
+    }
+  ],
+  "capture_comparison": {
+    "scope": "Historical input-pet acquisition coordinates compared against earlier accepted mixed25 static reports; no original same-deployment execution.",
+    "template_ids": [
+      1,
+      3
+    ],
+    "floor": 100,
+    "mapwide_overlap": {
+      "area": 36,
+      "area_pointer": ["projection", "area_metadata", 14],
+      "raw_rectangle": [1, 1, 799, 799],
+      "raw_rate_fields": [0, 0],
+      "positive_routes_for_compared_templates_in_projection": 0
+    },
+    "native_overlapping_area_resolution_verified": false,
+    "rows": [
+      {
+        "point": [
+          97,
+          640
+        ],
+        "reported_level": [
+          1,
+          1
+        ],
+        "area": 28,
+        "rectangle": [
+          11,
+          567,
+          155,
+          707
+        ],
+        "groups": [
+          104,
+          107
+        ],
+        "instances": [
+          140,
+          143
+        ],
+        "level": [
+          1,
+          1
+        ],
+        "other_level_comparison_at_same_point": {
+          "area": 64,
+          "area_pointer": ["projection", "area_metadata", 41],
+          "level": [2, 3]
+        },
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          7
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              0
+            ],
+            "route": [
+              28,
+              0,
+              104,
+              0,
+              140,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              14
+            ],
+            "instance": {
+              "id": 140,
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                1,
+                1
+              ],
+              "source_line": 74,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              0
+            ],
+            "route": [
+              28,
+              1,
+              107,
+              0,
+              143,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              17
+            ],
+            "instance": {
+              "id": 143,
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                1,
+                1
+              ],
+              "source_line": 77,
+              "template_id": 3
+            }
+          }
+        ]
+      },
+      {
+        "point": [
+          92,
+          566
+        ],
+        "reported_level": [
+          2,
+          3
+        ],
+        "area": 64,
+        "rectangle": [
+          11,
+          524,
+          208,
+          708
+        ],
+        "groups": [
+          105,
+          108
+        ],
+        "instances": [
+          141,
+          144
+        ],
+        "level": [
+          2,
+          3
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          41
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              8
+            ],
+            "route": [
+              64,
+              0,
+              105,
+              0,
+              141,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              15
+            ],
+            "instance": {
+              "id": 141,
+              "level": [
+                2,
+                3
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                2,
+                3
+              ],
+              "source_line": 75,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              9
+            ],
+            "route": [
+              64,
+              1,
+              108,
+              0,
+              144,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              18
+            ],
+            "instance": {
+              "id": 144,
+              "level": [
+                2,
+                3
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                2,
+                3
+              ],
+              "source_line": 78,
+              "template_id": 3
+            }
+          }
+        ]
+      },
+      {
+        "point": [
+          338,
+          549
+        ],
+        "reported_level": [
+          3,
+          5
+        ],
+        "area": 31,
+        "rectangle": [
+          308,
+          524,
+          426,
+          691
+        ],
+        "groups": [
+          106,
+          109
+        ],
+        "instances": [
+          142,
+          145
+        ],
+        "level": [
+          3,
+          5
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          10
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              2
+            ],
+            "route": [
+              31,
+              0,
+              106,
+              0,
+              142,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              16
+            ],
+            "instance": {
+              "id": 142,
+              "level": [
+                3,
+                5
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                3,
+                5
+              ],
+              "source_line": 76,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              3
+            ],
+            "route": [
+              31,
+              1,
+              109,
+              0,
+              145,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              19
+            ],
+            "instance": {
+              "id": 145,
+              "level": [
+                3,
+                5
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                3,
+                5
+              ],
+              "source_line": 79,
+              "template_id": 3
+            }
+          }
+        ]
+      },
+      {
+        "point": [
+          604,
+          363
+        ],
+        "reported_level": [
+          15,
+          20
+        ],
+        "area": 54,
+        "rectangle": [
+          556,
+          345,
+          621,
+          393
+        ],
+        "groups": [
+          169,
+          170
+        ],
+        "instances": [
+          255,
+          256
+        ],
+        "level": [
+          15,
+          20
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          31
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              3
+            ],
+            "route": [
+              54,
+              0,
+              169,
+              0,
+              255,
+              1,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              60
+            ],
+            "instance": {
+              "id": 255,
+              "level": [
+                15,
+                20
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                15,
+                20
+              ],
+              "source_line": 122,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              4
+            ],
+            "route": [
+              54,
+              1,
+              170,
+              0,
+              256,
+              1,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              61
+            ],
+            "instance": {
+              "id": 256,
+              "level": [
+                15,
+                20
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                15,
+                20
+              ],
+              "source_line": 123,
+              "template_id": 3
+            }
+          }
+        ]
+      }
+    ],
+    "same_name_template6_not_selected": true,
+    "official_capture_verified": false
+  },
+  "reward_comparison": {
+    "template_id": 170,
+    "graphic": 101766,
+    "source_row_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+    "elements": [
+      10,
+      90,
+      0,
+      0
+    ],
+    "conditional_birth_bounds": [
+      [
+        56,
+        72
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "capacity": 7,
+    "configured_skill_ids": [
+      1,
+      2,
+      631
+    ],
+    "skill_631_callback": "PETSKILL_BecomePig",
+    "skill_631_definition_sha256": "094304948168806b58e43ebc7b8c4ab0424ade481a6eabb82b44ed5e771c2054",
+    "later_level1_instance_count": 1,
+    "later_positive_encounter_routes": 0,
+    "prior_later_catalogue_reward": "两周年纪念礼盒",
+    "different_reward_routes_not_same_deployment": true,
+    "official_same_deployment_verified": false,
+    "catalogue": {
+      "reported_birth_bounds": [
+        [
+          55,
+          63
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.287,
+          11.86
+        ],
+        [
+          2.034,
+          2.5
+        ],
+        [
+          1.565,
+          1.858
+        ],
+        [
+          0.924,
+          1.597
+        ]
+      ],
+      "positions_reused": 23,
+      "eligible_unreborn_level1": 11,
+      "conditional_matches": 10,
+      "conditional_exclusions": 1,
+      "matched_skill_labels": [
+        "攻擊",
+        "防禦",
+        "烏力化"
+      ],
+      "compiled_tw_positions": 4,
+      "compiled_cn_positions": 2,
+      "portrait_alias": 28523,
+      "new_numeric_positions": 0
+    }
+  },
+  "summary": {
+    "candidate_readable_dated_reprint_pages": 1,
+    "prior_index_reused": 1,
+    "candidate_reward_rows": 1,
+    "source_scrolls": 14,
+    "comparison_coordinates": 4,
+    "comparison_route_pairs": 8,
+    "new_original_server_bytes": 0,
+    "new_numeric_panel_positions": 0,
+    "official_closures": 0,
+    "qualified_dated_reprint_pages": 1,
+    "qualified_reward_context_rows": 1,
+    "qualified_shared_input_capture_context_rows": 1,
+    "new_independent_original_authors": 0,
+    "catalogue_positions_reused": 23
+  },
+  "next": "Seek distinct original same-build quest grant/skill evidence or another unresolved pet. Reopen scroll discrepancy only when original source text or script is acquired; do not count prior catalogue positions as new."
+}
