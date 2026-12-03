@@ -122,12 +122,13 @@ def restart_suffix(raw, first, stop):
     return None
 
 
-def recover_cab_tail(entry, end, rows, report):
+def recover_cab_tail(entry, end, rows, report, prefix=None):
     first_member = min(x["offset"] for x in rows)
     if entry["uncompressed_bytes"] - first_member >= ZIP_SUFFIX_BYTES - 2 * 1024 * 1024:
         report["tail_result"] = "TARGETS_OUTSIDE_BOUNDED_SUFFIX"
         return {}
-    prefix = cab_prefix(entry, 84, report)
+    if prefix is None:
+        prefix = cab_prefix(entry, 84, report)
     if prefix is None:
         report["tail_result"] = "CAB_HEADER_UNAVAILABLE"
         return {}
