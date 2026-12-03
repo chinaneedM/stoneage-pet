@@ -1,0 +1,809 @@
+{
+  "schema": "stoneage.pet.mixed25.special_skill_option_projection.r1",
+  "date": "2026-12-03",
+  "base": "82b009f4b539dd0e3d83ead4fd37838173a977ba",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "execution": {
+    "run": 47102545132,
+    "job": 144239747263,
+    "head": "eb61f4ac351e4250c4f076683c934c6e15c36ea4",
+    "probe_blob": "97ad92838c8cd6f3c2990c81bf1ee7a7aec5c76d",
+    "conclusion": "success"
+  },
+  "status": "TWO_EXACT_MEMBERS_AND_19_SPECIAL_OPTION_PROJECTIONS_VERIFIED",
+  "pins": {
+    "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json": "0005e7d7943907c01024f5dd24132b126e4bb3f3",
+    "research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+  },
+  "members": [
+    {
+      "name": "data/petskill.txt",
+      "bytes": 15112,
+      "sha256": "f9cefefda40e3a5de9b8cdcb9f8d5c75cd768257bb9b12f7591e86d61fe2f6d4",
+      "crc32": 815411557,
+      "header_sha256": "05616e504db91b3aaeffbeafc0091eb29fd1867cf6e099e4bf443895d23714f3",
+      "packed_sha256": "30bad9bf9f7c828b80ebbe05d061b196eb94d67bff1e3de97158283721ce44de",
+      "dual_decoder_equal": true
+    },
+    {
+      "name": "setup.cf",
+      "bytes": 9715,
+      "sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+      "crc32": 914480129,
+      "header_sha256": "c953d11775fa19c279f71ef4380f11a6c40de5eb296e6caf785a12bc1b6d8730",
+      "packed_sha256": "1ba77f491e170a41407062159d72c184f02b240b794cedb6ba90d3832fab0918",
+      "dual_decoder_equal": true
+    }
+  ],
+  "original_payload_published": false,
+  "same_deployment_verified": false,
+  "official_closures": 0,
+  "requests": [
+    {
+      "part": 2,
+      "start": 150159360,
+      "end": 150175743,
+      "bytes": 16384,
+      "sha256": "d860112db0e2eea7adc156fb5405e7b106b8d3cb85b8781e708d27f8b1a5db20"
+    },
+    {
+      "part": 2,
+      "start": 150798336,
+      "end": 150814719,
+      "bytes": 16384,
+      "sha256": "f8fd566191546be91823ea05bec9f0b6aef68d24a0ccae92b7bdee8e0f5111e2"
+    }
+  ],
+  "pages": [
+    {
+      "part": 2,
+      "normal_download": "https://www.mediafire.com/file/ytaa168o5jih0lx/",
+      "bytes": 320009,
+      "sha256": "d0958186ed721ca6b65243c7b7b59c609bae3ab0e20244b63d8045019570fe1e"
+    }
+  ],
+  "configured_paths": {
+    "petskillfile2": "./data/petskill.txt",
+    "petskillfile1": "./data/petskill.txt"
+  },
+  "rows": [
+    {
+      "skill_id": 210,
+      "definition_line": 31,
+      "definition_row_sha256": "17dd2b7498b195328d92dcd904c97fef36c9f18f7114ff4ca819060b4025a15b",
+      "callback": "PETSKILL_FallGround",
+      "numeric_fields": {
+        "ID": 210,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 3000
+      },
+      "option": {
+        "bytes": 6,
+        "sha256": "d45477b1b516ad1ec7b23ff1ca22bb433c16636acb4fde6404974ba311759a84",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 294,
+          "template_id": 810,
+          "template_sha256": "0f8bddc4a72a1ef1db203309d23d08f14788f585255cd30695b7762ccbad7c3f",
+          "name": "塔斯夫",
+          "slot_index": 2
+        },
+        {
+          "position": 316,
+          "template_id": 910,
+          "template_sha256": "89b24706ba421d867767646cc08161b33180e1788f3ab88522654e11ffec4c3c",
+          "name": "吉比",
+          "slot_index": 2
+        },
+        {
+          "position": 385,
+          "template_id": 1036,
+          "template_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+          "name": "斑尼迪克",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 503,
+      "definition_line": 61,
+      "definition_row_sha256": "f449380f6b9eec5c9915a85cb2234b44b63f0d8f076c8a3f81aac57319e422d2",
+      "callback": "PETSKILL_DamageToHp",
+      "numeric_fields": {
+        "ID": 503,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 2000
+      },
+      "option": {
+        "bytes": 5,
+        "sha256": "6eff5d26e65a3d7ab4146493007e9f32d973d6810705bd51ccf6894f9d34be5c",
+        "ascii": true,
+        "numeric_tokens": [
+          30,
+          50
+        ],
+        "grammar": "ASCII_PIPE_NUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 323,
+          "template_id": 957,
+          "template_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+          "name": "卡恩格登",
+          "slot_index": 2
+        },
+        {
+          "position": 324,
+          "template_id": 958,
+          "template_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+          "name": "卡恩米茲",
+          "slot_index": 2
+        },
+        {
+          "position": 325,
+          "template_id": 959,
+          "template_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+          "name": "卡恩法爾",
+          "slot_index": 2
+        },
+        {
+          "position": 326,
+          "template_id": 960,
+          "template_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+          "name": "卡恩修比",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 506,
+      "definition_line": 64,
+      "definition_row_sha256": "599d145a23fe45bc58ceecb44f4cd45d612f6d01bac5d98c89438164c89c7e79",
+      "callback": "PETSKILL_MpDamage",
+      "numeric_fields": {
+        "ID": 506,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 2000
+      },
+      "option": {
+        "bytes": 5,
+        "sha256": "f5ca4c3adca52ae66e4e937d1cf7829526e9e5da225f4226bf1dab8f84109bb0",
+        "ascii": true,
+        "numeric_tokens": [
+          50,
+          50
+        ],
+        "grammar": "ASCII_PIPE_NUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 320,
+          "template_id": 918,
+          "template_sha256": "ec99430415c9df622f519608b612b260ac2851b31d2a773928ca13142f4c6c19",
+          "name": "凱恩",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 540,
+      "definition_line": 67,
+      "definition_row_sha256": "b2d786c7d8a555d7137740a6c0da204b14e41af8d8942feb78ea27a93371df8f",
+      "callback": "PETSKILL_Fixitem",
+      "numeric_fields": {
+        "ID": 540,
+        "FIELD": 2,
+        "TARGET": 0,
+        "COST": 1,
+        "ILLEGAL": 300
+      },
+      "option": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ascii": true,
+        "numeric_tokens": null,
+        "grammar": "EMPTY"
+      },
+      "configured_positions": [
+        {
+          "position": 405,
+          "template_id": 1064,
+          "template_sha256": "ea62e2d64453b0608f8f7ec77d8840c4593f057bbd725cf61c37d05e4239f543",
+          "name": "威伯",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 541,
+      "definition_line": 68,
+      "definition_row_sha256": "b46e9cbce75ac9e080590405e3680fadf30891ca03baaa400a787992e158cde1",
+      "callback": "PETSKILL_WildViolentAttack",
+      "numeric_fields": {
+        "ID": 541,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 1000
+      },
+      "option": {
+        "bytes": 20,
+        "sha256": "f63637633ee0e144f8807548d25f51b72f654756f1ec7858e40be0a5f796cb2c",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 116,
+          "template_id": 169,
+          "template_sha256": "cc527ee40d798ece0f98d8f3f5487d0dbb42b0d53295f02418ca32b85752074f",
+          "name": "布爾摩",
+          "slot_index": 2
+        },
+        {
+          "position": 329,
+          "template_id": 965,
+          "template_sha256": "d237e9666e71e8a4baae0d8dcf7bdc5a8818e9e6cb4704d975da1dc197078c51",
+          "name": "魯比",
+          "slot_index": 2
+        },
+        {
+          "position": 333,
+          "template_id": 979,
+          "template_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+          "name": "朵巴奈特",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 542,
+      "definition_line": 69,
+      "definition_row_sha256": "4e38ad1186ba2bb1730f8f4abe32e97269756e67cf7dbb45c1ff63837bf80db9",
+      "callback": "PETSKILL_SpeedyAttack",
+      "numeric_fields": {
+        "ID": 542,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 1000
+      },
+      "option": {
+        "bytes": 13,
+        "sha256": "6197665781d0954218fdc1ae9455df38baa147296b91d479f76ae460846df44c",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 331,
+          "template_id": 968,
+          "template_sha256": "5d3f9c8cd989f2448144c7243edeed5806b8c977d08ec17a3b4a6f933e81c3da",
+          "name": "艾迪希洛",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 543,
+      "definition_line": 70,
+      "definition_row_sha256": "0301f7f9ea095c7fc3c6932d1e4087200247c4fd3473918b30524aab507cbe82",
+      "callback": "PETSKILL_GuardBreak2",
+      "numeric_fields": {
+        "ID": 543,
+        "FIELD": 1,
+        "TARGET": 6,
+        "COST": 2,
+        "ILLEGAL": 1000
+      },
+      "option": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ascii": true,
+        "numeric_tokens": null,
+        "grammar": "EMPTY"
+      },
+      "configured_positions": [
+        {
+          "position": 252,
+          "template_id": 768,
+          "template_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+          "name": "戈登爾頓",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 580,
+      "definition_line": 88,
+      "definition_row_sha256": "07c3dd6563be5806826a2383766fd7f4c8759f56f0388c81219348f66bdc2eec",
+      "callback": "PETSKILL_Nocast",
+      "numeric_fields": {
+        "ID": 580,
+        "FIELD": 1,
+        "TARGET": 3,
+        "COST": 2,
+        "ILLEGAL": 1000
+      },
+      "option": {
+        "bytes": 15,
+        "sha256": "28c465f3106af23dafc91aa2c54c7c7c8ff147dd26d8ee92382ecd4862dd871f",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 332,
+          "template_id": 969,
+          "template_sha256": "7bd9c862d10b2bde2e86414bfb3c04de59e1ee45aae95c7644040515f0660fcc",
+          "name": "蒙奇",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 583,
+      "definition_line": 91,
+      "definition_row_sha256": "147dec81834d2306f4a7e055e4750d4146dc3a595f2bfacb8eb4a69082c29cbe",
+      "callback": "PETSKILL_Refresh",
+      "numeric_fields": {
+        "ID": 583,
+        "FIELD": 1,
+        "TARGET": 2,
+        "COST": 2,
+        "ILLEGAL": 2000
+      },
+      "option": {
+        "bytes": 2,
+        "sha256": "e74d4cfac9bf29fbc42059b2082102066ba14d8580014e75a7d84bac762a41d2",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 112,
+          "template_id": 165,
+          "template_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+          "name": "奇朋菲德",
+          "slot_index": 2
+        },
+        {
+          "position": 113,
+          "template_id": 166,
+          "template_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+          "name": "奇朋亞斯",
+          "slot_index": 2
+        },
+        {
+          "position": 114,
+          "template_id": 167,
+          "template_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+          "name": "奇朋德美",
+          "slot_index": 2
+        },
+        {
+          "position": 115,
+          "template_id": 168,
+          "template_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+          "name": "奇朋洛依",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 600,
+      "definition_line": 98,
+      "definition_row_sha256": "fa62dffc35be9583a340a73610a08e91035eda7f2b1f10433efea1fdc7f54e02",
+      "callback": "PETSKILL_Vary",
+      "numeric_fields": {
+        "ID": 600,
+        "FIELD": 1,
+        "TARGET": 5,
+        "COST": 2,
+        "ILLEGAL": 1000
+      },
+      "option": {
+        "bytes": 22,
+        "sha256": "17e7ff6e7530a5fc2a0964432699f6c82a3dcc79374a2bad6fc547bbdc5e6f99",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 334,
+          "template_id": 981,
+          "template_sha256": "181513c2f705399a0ea75e9819b651c49d3eb15f2c259d4994e60efeb7255f67",
+          "name": "格林巴肯",
+          "slot_index": 2
+        },
+        {
+          "position": 335,
+          "template_id": 982,
+          "template_sha256": "18cf048ec2c36992a7ad1588a22d84ac727cc0f467d10d166661c3f93cc079e9",
+          "name": "雷恩巴肯",
+          "slot_index": 2
+        },
+        {
+          "position": 336,
+          "template_id": 983,
+          "template_sha256": "1f0bdf56261f92db7aef2567774f85d8b3784e4f3428e0b396e3f6383fe6c439",
+          "name": "法亞巴肯",
+          "slot_index": 2
+        },
+        {
+          "position": 337,
+          "template_id": 984,
+          "template_sha256": "1fb1f6cac337d180c399055e1a9fadee9944ad550428066ca8dcc6468dc0415f",
+          "name": "奇歐巴肯",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 625,
+      "definition_line": 123,
+      "definition_row_sha256": "1a5735773ec59e81273aef209e2e45ef81e7b0d2de80bab57ebd32ea4f3a1b99",
+      "callback": "PETSKILL_BecomeFox",
+      "numeric_fields": {
+        "ID": 625,
+        "FIELD": 1,
+        "TARGET": 1,
+        "COST": 2,
+        "ILLEGAL": 3000
+      },
+      "option": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ascii": true,
+        "numeric_tokens": null,
+        "grammar": "EMPTY"
+      },
+      "configured_positions": [
+        {
+          "position": 104,
+          "template_id": 148,
+          "template_sha256": "20a33d53c4435355ea3478b80d6491ccba7b3c2dd9c81485ebadf4c7239ea6f6",
+          "name": "弗麗雅",
+          "slot_index": 2
+        },
+        {
+          "position": 105,
+          "template_id": 149,
+          "template_sha256": "fe52d340cfdc11a7ba29551195f5dd895c6612b70c5a7dc1524b0f6e66b44357",
+          "name": "弗麗露",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 627,
+      "definition_line": 125,
+      "definition_row_sha256": "8af1f89a1f62b7bfecba2b14091f42aede289557e4b91fdd7cb5beaa90067a6b",
+      "callback": "PETSKILL_Combined",
+      "numeric_fields": {
+        "ID": 627,
+        "FIELD": 1,
+        "TARGET": 3,
+        "COST": 2,
+        "ILLEGAL": 2000
+      },
+      "option": {
+        "bytes": 31,
+        "sha256": "edc61332cbc425bd8a4796b40a9100f095499a8720bf8f914d4d4726b5326d3c",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 107,
+          "template_id": 160,
+          "template_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+          "name": "倫迪",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 631,
+      "definition_line": 129,
+      "definition_row_sha256": "094304948168806b58e43ebc7b8c4ab0424ade481a6eabb82b44ed5e771c2054",
+      "callback": "PETSKILL_BecomePig",
+      "numeric_fields": {
+        "ID": 631,
+        "FIELD": 1,
+        "TARGET": 7,
+        "COST": 2,
+        "ILLEGAL": 20000
+      },
+      "option": {
+        "bytes": 6,
+        "sha256": "d85413c542901fa592fc345cbaf6e7c3a0d186eb44ed86ffe12c028a5fdbe04e",
+        "ascii": true,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 117,
+          "template_id": 170,
+          "template_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+          "name": "烏力王",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 632,
+      "definition_line": 130,
+      "definition_row_sha256": "9e3a97082cbe0af0451b68d15cd841d2dd37d440f4467395d0b9f4dd870f8933",
+      "callback": "PETSKILL_Combined",
+      "numeric_fields": {
+        "ID": 632,
+        "FIELD": 1,
+        "TARGET": 1,
+        "COST": 2,
+        "ILLEGAL": 5000
+      },
+      "option": {
+        "bytes": 12,
+        "sha256": "a62d9d9c5ecf463dfbaff7ee5f92ff027c7b014904241b559831cba864a02002",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 123,
+          "template_id": 176,
+          "template_sha256": "3cece217ad44ebee6853d39fa4bd4b40d5ccf56af052f258609841b705a4e610",
+          "name": "哈沃恩",
+          "slot_index": 2
+        },
+        {
+          "position": 124,
+          "template_id": 177,
+          "template_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "name": "哈沃斯",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 635,
+      "definition_line": 133,
+      "definition_row_sha256": "56c48c875a097cbc9a9bbe9b16067a84415caa6c8027cf6ea63b7430c5d1fdfe",
+      "callback": "PETSKILL_BecomePig",
+      "numeric_fields": {
+        "ID": 635,
+        "FIELD": 1,
+        "TARGET": 7,
+        "COST": 2,
+        "ILLEGAL": 20000
+      },
+      "option": {
+        "bytes": 13,
+        "sha256": "6f95294f982d8aa64e4b05f1b4a991463fc62c391d8a90ebb8ae02aecaa4814a",
+        "ascii": true,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 455,
+          "template_id": 1147,
+          "template_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+          "name": "黑烏力王",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 636,
+      "definition_line": 134,
+      "definition_row_sha256": "390547b31e3f784f9f3529c8aa8e6062af4a06f0ee4fb327307af4dacf287e41",
+      "callback": "PETSKILL_2BattleTimid",
+      "numeric_fields": {
+        "ID": 636,
+        "FIELD": 1,
+        "TARGET": 7,
+        "COST": 2,
+        "ILLEGAL": 10000
+      },
+      "option": {
+        "bytes": 17,
+        "sha256": "8e6b5dd952bf3bc81e522f1df382db48473b1aeec13f9ff08c7bb76d2c06f9e5",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 125,
+          "template_id": 178,
+          "template_sha256": "f77f8cb9c3f3228a4d10dd99b2d3734f7c48db9a9e16dcfc02e104a9587e2183",
+          "name": "萊恩奇夫",
+          "slot_index": 2
+        },
+        {
+          "position": 126,
+          "template_id": 179,
+          "template_sha256": "b2f5c44344ca8c57c17add435b6350d54bf76e790e86368c86150b3afed85f38",
+          "name": "萊恩洛克",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 637,
+      "definition_line": 135,
+      "definition_row_sha256": "771e3eeb203e52da0a8a3de70343123114fd15b966843c622c196663a2f9d680",
+      "callback": "PETSKILL_Combined",
+      "numeric_fields": {
+        "ID": 637,
+        "FIELD": 1,
+        "TARGET": 2,
+        "COST": 2,
+        "ILLEGAL": 20000
+      },
+      "option": {
+        "bytes": 11,
+        "sha256": "449f3b09480c3de8c57c76cb1226ec0da407f02450004f99cdf01cf9fa6437f5",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 460,
+          "template_id": 1180,
+          "template_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+          "name": "巴雅",
+          "slot_index": 2
+        },
+        {
+          "position": 461,
+          "template_id": 1181,
+          "template_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "name": "巴特",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 638,
+      "definition_line": 136,
+      "definition_row_sha256": "6c6afa8759e172929e2b7123055050dded871abb75c53588d508cf9da1ffd13d",
+      "callback": "PETSKILL_BattleModel",
+      "numeric_fields": {
+        "ID": 638,
+        "FIELD": 1,
+        "TARGET": 3,
+        "COST": 3,
+        "ILLEGAL": 10000
+      },
+      "option": {
+        "bytes": 32,
+        "sha256": "690101963c1d05be1151cc54644e453c5a96c4e03eaf6b8dd6cbfd406d9a50a4",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 458,
+          "template_id": 1178,
+          "template_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+          "name": "沃克比",
+          "slot_index": 2
+        },
+        {
+          "position": 459,
+          "template_id": 1179,
+          "template_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+          "name": "沃斯姆",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 640,
+      "definition_line": 138,
+      "definition_row_sha256": "1b6791a2b129246d718dcddded02df57b28acbeff4206cf07efd820a73f13f83",
+      "callback": "PETSKILL_Regret",
+      "numeric_fields": {
+        "ID": 640,
+        "FIELD": 1,
+        "TARGET": 7,
+        "COST": 2,
+        "ILLEGAL": 10000
+      },
+      "option": {
+        "bytes": 18,
+        "sha256": "80b8d08b22c64f3c874c6938ae2ac219de90e983a77f68e1adce1f35dd57c31b",
+        "ascii": false,
+        "numeric_tokens": null,
+        "grammar": "UNRESOLVED_NONNUMERIC"
+      },
+      "configured_positions": [
+        {
+          "position": 465,
+          "template_id": 1186,
+          "template_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+          "name": "奈坎特",
+          "slot_index": 2
+        }
+      ],
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    }
+  ],
+  "summary": {
+    "skill_ids": 19,
+    "configured_positions": 37,
+    "numeric_options": 2,
+    "empty_options": 3,
+    "unresolved_options": 14,
+    "range_requests": 2,
+    "transfer_bytes": 32768,
+    "official_closures": 0
+  },
+  "limits": [
+    "Saved mixed25 community preservation specimen, not original official deployment authentication.",
+    "Numeric tokens are literal source data, not interpreted effects. Non-numeric options retain byte lengths and hashes, no raw original option strings published.",
+    "No official birth skill, actual execution or acquisition promotion. Original members transient; not retained."
+  ],
+  "next": "Use accepted exact row fingerprints to qualify OPTION parsing for nonnumeric skills via callback-specific source evidence. No repeat source fetch without distinct analysis purpose."
+}
