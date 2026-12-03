@@ -1,0 +1,1614 @@
+{
+  "schema": "stoneage.pet.cn2011.seven_pet_field_comparison.r1",
+  "date": "2026-12-03",
+  "pet_base": "647f66ae1dee593de373da1ff942eea7d87348c6",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Comparison overlay on seven already accepted dated mainland acquisition contexts. Name comparison only; model marginals not official observed ranges.",
+  "pins": {
+    "master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "marginals": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "later": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "mixed": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "revision": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "647f66ae1dee593de373da1ff942eea7d87348c6",
+      "path": "evidence/source-screen/CN2011-growth-revision-and-reward-context.json",
+      "git_blob": "15083c696f18139f4773fcb3c0750d8ff2d80fca"
+    },
+    "mine": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "647f66ae1dee593de373da1ff942eea7d87348c6",
+      "path": "evidence/source-screen/CN2011-mine-and-quiz-acquisition.json",
+      "git_blob": "84b9399e45f5cac0d938ae73ef811d452ec0e93a"
+    }
+  },
+  "panel_order": [
+    "max_hp",
+    "attack",
+    "defense",
+    "quick"
+  ],
+  "internal_increment_order": [
+    "vital",
+    "strength",
+    "toughness",
+    "dexterity"
+  ],
+  "rows": [
+    {
+      "name": "巴朵兰恩",
+      "master_name": "巴朵蘭恩",
+      "source_pin": "revision",
+      "source_pointer": [
+        "records",
+        0
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 106,
+          "master_name": "巴朵蘭恩",
+          "row_sha256": "dd9fea1fe302f2c197ce01ae5d4d3a4fc12f28ffe4057c0077c5f9b42cdcef9f",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            67
+          ],
+          "marginal_pointer": [
+            "rows",
+            67
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            67
+          ],
+          "later_pointer": [
+            "rows",
+            67
+          ],
+          "graphic": 100373,
+          "elements": [
+            0,
+            20,
+            80,
+            0
+          ],
+          "base": [
+            23,
+            37,
+            20,
+            25
+          ],
+          "initnum": 27,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            110,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 110,
+              "legacy_name": "催眠攻击",
+              "extended_name": "催眠攻击"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              45,
+              61
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              94,
+              175
+            ],
+            [
+              157,
+              245
+            ],
+            [
+              81,
+              160
+            ],
+            [
+              103,
+              185
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        },
+        {
+          "template_id": 303,
+          "master_name": "巴朵蘭恩",
+          "row_sha256": "4b8a7573a855330f7dcb50556f74e28c1a836da9b822b694f26b4210352e2b97",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            171
+          ],
+          "marginal_pointer": [
+            "rows",
+            171
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            171
+          ],
+          "later_pointer": [
+            "rows",
+            171
+          ],
+          "graphic": 100373,
+          "elements": [
+            0,
+            20,
+            80,
+            0
+          ],
+          "base": [
+            23,
+            37,
+            20,
+            25
+          ],
+          "initnum": 27,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              45,
+              61
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              94,
+              175
+            ],
+            [
+              157,
+              245
+            ],
+            [
+              81,
+              160
+            ],
+            [
+              103,
+              185
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 9,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 9,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        },
+        {
+          "template_id": 724,
+          "master_name": "巴朵蘭恩",
+          "row_sha256": "f5239f237c9cf3429f9cca9d2e25b8473306028ed8bd95ab49f841426c08040d",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            208
+          ],
+          "marginal_pointer": [
+            "rows",
+            208
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            208
+          ],
+          "later_pointer": [
+            "rows",
+            208
+          ],
+          "graphic": 100373,
+          "elements": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "base": [
+            23,
+            37,
+            20,
+            25
+          ],
+          "initnum": 37,
+          "lvup_literal": "4.50",
+          "capacity": 7,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              62,
+              84
+            ],
+            [
+              15,
+              20
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              94,
+              175
+            ],
+            [
+              157,
+              245
+            ],
+            [
+              81,
+              160
+            ],
+            [
+              103,
+              185
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "史卡鲁",
+      "master_name": "史卡魯",
+      "source_pin": "revision",
+      "source_pointer": [
+        "records",
+        1
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 1110,
+          "master_name": "史卡魯",
+          "row_sha256": "64f3e493739fbe43674df51a3e14b5d27ad61fb81a5d90f3d5dc15761be9221a",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            443
+          ],
+          "marginal_pointer": [
+            "rows",
+            443
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            443
+          ],
+          "later_pointer": [
+            "rows",
+            443
+          ],
+          "graphic": 101532,
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "base": [
+            28,
+            43,
+            22,
+            28
+          ],
+          "initnum": 20,
+          "lvup_literal": "4.50",
+          "capacity": 5,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              40,
+              51
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              117,
+              200
+            ],
+            [
+              184,
+              275
+            ],
+            [
+              90,
+              170
+            ],
+            [
+              117,
+              200
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+          "later_positive_routes": 20,
+          "later_lv1_routes": 1,
+          "later_first_lv1_route": {
+            "floor": 817,
+            "rect": [
+              331,
+              226,
+              337,
+              234
+            ],
+            "encounter_index": 1031,
+            "encounter_row_ordinal": 967,
+            "group_id": 1276,
+            "enemy_id": 2138,
+            "level": [
+              1,
+              1
+            ],
+            "group_item_gates": [
+              -1,
+              -1
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "weights": [
+              1,
+              1
+            ],
+            "encounter_rate_fields": [
+              1,
+              3
+            ]
+          },
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "乌拉拉",
+      "master_name": "烏拉拉",
+      "source_pin": "revision",
+      "source_pointer": [
+        "records",
+        2
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 738,
+          "master_name": "烏拉拉",
+          "row_sha256": "9f7f2eae5e2f58c236299258fd153d532f233b26f2fccbe5bfa2eba52bfa35df",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            222
+          ],
+          "marginal_pointer": [
+            "rows",
+            222
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            222
+          ],
+          "later_pointer": [
+            "rows",
+            222
+          ],
+          "graphic": 100833,
+          "elements": [
+            90,
+            0,
+            0,
+            10
+          ],
+          "base": [
+            26,
+            22,
+            19,
+            33
+          ],
+          "initnum": 16,
+          "lvup_literal": "4.50",
+          "capacity": 6,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              27,
+              37
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              108,
+              190
+            ],
+            [
+              90,
+              170
+            ],
+            [
+              76,
+              155
+            ],
+            [
+              139,
+              225
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "格尔希洛",
+      "master_name": "格爾希洛",
+      "source_pin": "revision",
+      "source_pointer": [
+        "records",
+        3
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 766,
+          "master_name": "格爾希洛",
+          "row_sha256": "451987dcd4dac4af8faceeda218844a03e74e44adf775728ffe142a8e91acd41",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            250
+          ],
+          "marginal_pointer": [
+            "rows",
+            250
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            250
+          ],
+          "later_pointer": [
+            "rows",
+            250
+          ],
+          "graphic": 100861,
+          "elements": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "base": [
+            26,
+            42,
+            28,
+            21
+          ],
+          "initnum": 27,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              51,
+              67
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              108,
+              190
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              117,
+              200
+            ],
+            [
+              85,
+              165
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 1,
+          "later_lv1_routes": 1,
+          "later_first_lv1_route": {
+            "floor": 31203,
+            "rect": [
+              4,
+              34,
+              9,
+              43
+            ],
+            "encounter_index": 913,
+            "encounter_row_ordinal": 858,
+            "group_id": 1132,
+            "enemy_id": 1599,
+            "level": [
+              1,
+              1
+            ],
+            "group_item_gates": [
+              -1,
+              -1
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "weights": [
+              1,
+              1
+            ],
+            "encounter_rate_fields": [
+              1,
+              3
+            ]
+          },
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "奥卡洛斯",
+      "master_name": "奧卡洛斯",
+      "source_pin": "mine",
+      "source_pointer": [
+        "rows",
+        0
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 100,
+          "master_name": "奧卡洛斯",
+          "row_sha256": "a0898adbad7e06b47f7951de3d2cd3e023c37f25838f8d9807c341a4312db0c0",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            61
+          ],
+          "marginal_pointer": [
+            "rows",
+            61
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            61
+          ],
+          "later_pointer": [
+            "rows",
+            61
+          ],
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            80,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 40,
+              "legacy_name": "一击必杀",
+              "extended_name": "一击必杀"
+            },
+            {
+              "id": 80,
+              "legacy_name": "石化攻击",
+              "extended_name": "石化攻击"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              108,
+              190
+            ],
+            [
+              121,
+              205
+            ],
+            [
+              117,
+              200
+            ],
+            [
+              81,
+              160
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        },
+        {
+          "template_id": 301,
+          "master_name": "奧卡洛斯",
+          "row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            169
+          ],
+          "marginal_pointer": [
+            "rows",
+            169
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            169
+          ],
+          "later_pointer": [
+            "rows",
+            169
+          ],
+          "graphic": 100371,
+          "elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 40,
+              "legacy_name": "一击必杀",
+              "extended_name": "一击必杀"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              108,
+              190
+            ],
+            [
+              121,
+              205
+            ],
+            [
+              117,
+              200
+            ],
+            [
+              81,
+              160
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 35,
+          "mixed25_lv1_double_flag_routes": [
+            {
+              "area_id": 363,
+              "source_line": 335,
+              "floor": 31806,
+              "rectangle": [
+                36,
+                36,
+                39,
+                39
+              ],
+              "group_id": 500,
+              "enemy_instance_id": 1037,
+              "level": [
+                1,
+                1
+              ],
+              "weights": [
+                1,
+                1
+              ]
+            }
+          ],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 41,
+          "later_lv1_routes": 1,
+          "later_first_lv1_route": {
+            "floor": 31806,
+            "rect": [
+              36,
+              36,
+              39,
+              39
+            ],
+            "encounter_index": 363,
+            "encounter_row_ordinal": 335,
+            "group_id": 500,
+            "enemy_id": 1037,
+            "level": [
+              1,
+              1
+            ],
+            "group_item_gates": [
+              -1,
+              -1
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "weights": [
+              1,
+              1
+            ],
+            "encounter_rate_fields": [
+              1,
+              2
+            ]
+          },
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "奇卡宝斯",
+      "master_name": "奇卡寶斯",
+      "source_pin": "mine",
+      "source_pointer": [
+        "rows",
+        1
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 233,
+          "master_name": "奇卡寶斯",
+          "row_sha256": "8668f6403a9a5d6a2f910fbde9022d8dff9d52f878c4d5ade652641706646cee",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            146
+          ],
+          "marginal_pointer": [
+            "rows",
+            146
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            146
+          ],
+          "later_pointer": [
+            "rows",
+            146
+          ],
+          "graphic": 100345,
+          "elements": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "base": [
+            28,
+            33,
+            28,
+            14
+          ],
+          "initnum": 25,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            61,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 61,
+              "legacy_name": "猛毒攻击",
+              "extended_name": "猛毒攻击"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              45,
+              60
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              117,
+              200
+            ],
+            [
+              139,
+              225
+            ],
+            [
+              117,
+              200
+            ],
+            [
+              54,
+              130
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 4,
+          "mixed25_lv1_double_flag_routes": [
+            {
+              "area_id": 362,
+              "source_line": 334,
+              "floor": 31806,
+              "rectangle": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "group_id": 498,
+              "enemy_instance_id": 1035,
+              "level": [
+                1,
+                1
+              ],
+              "weights": [
+                1,
+                1
+              ]
+            }
+          ],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 5,
+          "later_lv1_routes": 2,
+          "later_first_lv1_route": {
+            "floor": 31806,
+            "rect": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "encounter_index": 362,
+            "encounter_row_ordinal": 334,
+            "group_id": 498,
+            "enemy_id": 1035,
+            "level": [
+              1,
+              1
+            ],
+            "group_item_gates": [
+              -1,
+              -1
+            ],
+            "event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "weights": [
+              1,
+              1
+            ],
+            "encounter_rate_fields": [
+              1,
+              2
+            ]
+          },
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    },
+    {
+      "name": "左迪洛斯",
+      "master_name": "左迪洛斯",
+      "source_pin": "mine",
+      "source_pointer": [
+        "rows",
+        2
+      ],
+      "source_join": "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY",
+      "candidates": [
+        {
+          "template_id": 105,
+          "master_name": "左迪洛斯",
+          "row_sha256": "4f64ded05756b4766d0d841da7413b3b69266dd06ecc871981134a916ba8341b",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            66
+          ],
+          "marginal_pointer": [
+            "rows",
+            66
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            66
+          ],
+          "later_pointer": [
+            "rows",
+            66
+          ],
+          "graphic": 100372,
+          "elements": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "base": [
+            28,
+            30,
+            22,
+            22
+          ],
+          "initnum": 26,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            90,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 40,
+              "legacy_name": "一击必杀",
+              "extended_name": "一击必杀"
+            },
+            {
+              "id": 90,
+              "legacy_name": "混乱攻击",
+              "extended_name": "混乱攻击"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              47,
+              62
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              117,
+              200
+            ],
+            [
+              126,
+              210
+            ],
+            [
+              90,
+              170
+            ],
+            [
+              90,
+              170
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        },
+        {
+          "template_id": 302,
+          "master_name": "左迪洛斯",
+          "row_sha256": "4ee5141c63814cbca7694bed974057772254de3d18634a0e9aed2072bbbf57d1",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            170
+          ],
+          "marginal_pointer": [
+            "rows",
+            170
+          ],
+          "mixed_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            170
+          ],
+          "later_pointer": [
+            "rows",
+            170
+          ],
+          "graphic": 100372,
+          "elements": [
+            0,
+            80,
+            20,
+            0
+          ],
+          "base": [
+            28,
+            30,
+            22,
+            22
+          ],
+          "initnum": 26,
+          "lvup_literal": "4.50",
+          "capacity": 4,
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            null,
+            null,
+            null,
+            null
+          ],
+          "comparison_skill_labels": [
+            {
+              "id": 1,
+              "legacy_name": "攻击",
+              "extended_name": "攻击"
+            },
+            {
+              "id": 2,
+              "legacy_name": "防御",
+              "extended_name": "防御"
+            },
+            {
+              "id": 40,
+              "legacy_name": "一击必杀",
+              "extended_name": "一击必杀"
+            }
+          ],
+          "conditional_level1_marginals": [
+            [
+              47,
+              62
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "conditional_internal_increment_marginals": [
+            [
+              117,
+              200
+            ],
+            [
+              126,
+              210
+            ],
+            [
+              90,
+              170
+            ],
+            [
+              90,
+              170
+            ]
+          ],
+          "mixed25_exact_template_match": "EXACT_SHARED_TEMPLATE_ROW",
+          "mixed25_positive_routes": 0,
+          "mixed25_lv1_double_flag_routes": [],
+          "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+          "later_positive_routes": 0,
+          "later_lv1_routes": 0,
+          "later_first_lv1_route": null,
+          "same_deployment_verified": false,
+          "official_birth_range_verified": false,
+          "official_growth_verified": false,
+          "official_innate_skill_verified": false,
+          "official_acquisition_verified": false
+        }
+      ],
+      "official_fields_closed": 0
+    }
+  ],
+  "findings": {
+    "baduolanen": {
+      "template_ids": [
+        106,
+        303,
+        724
+      ],
+      "same_graphic": true,
+      "first_two_initial_marginals_equal": true,
+      "third_initial_marginals_distinct": true,
+      "all_internal_growth_marginals_equal": true,
+      "actual_2011_reward_variant": null
+    },
+    "shikalu": {
+      "template_id": 1110,
+      "mixed25_positive_routes": 0,
+      "later_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+      "later_route_not_transferable": true,
+      "pre_post_growth_values": null
+    },
+    "mine": {
+      "template_ids": [
+        233,
+        301
+      ],
+      "same_mixed25_floor": true,
+      "distinct_level1_rectangles": [
+        [
+          3,
+          5,
+          7,
+          9
+        ],
+        [
+          36,
+          36,
+          39,
+          39
+        ]
+      ],
+      "official_2011_coordinates": null
+    },
+    "quiz": {
+      "template_ids": [
+        105,
+        302
+      ],
+      "same_conditional_initial_marginals": true,
+      "both_contain_configured_skill_40": true,
+      "configured_skill_40_label": "一击必杀",
+      "actual_saved_reward_template": 302,
+      "official_birth_skill": null
+    }
+  },
+  "summary": {
+    "existing_contexts_linked": 7,
+    "comparison_templates": 11,
+    "exact_mixed25_template_rows": 11,
+    "later_same_id_different_tail": 1,
+    "mixed25_level1_routes": 2,
+    "new_historical_source_observations": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Conditional model uses the claimed Taiwan 7.5 template with later PC arithmetic, not original mainland generation.",
+    "Internal growth increments are not displayed growth rates; do not divide or add them as a claimed official rate.",
+    "The two distinct source comparison carriers remain independent. No same-deployment or official release claim.",
+    "No new raw source acquisition. Existing dated source rows are augmented, not duplicated."
+  ],
+  "next": "Obtain new same-deployment original numerical, reward or capture evidence. Use comparison fields for targeted search, not as official values.",
+  "original_assets_published": false
+}
