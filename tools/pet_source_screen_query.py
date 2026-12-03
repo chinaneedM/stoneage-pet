@@ -3338,9 +3338,10 @@ def recent_period_context(read=read_local):
         ("CN2004-70-first-person-growth-witness.json", "d53f389d6a3a78b1965bb92254816281a409126f"),
         ("CN2001-2002-TW2011-2012-growth-witness-screen.json", "f6cef16c66b2f59238d8567d83a6435ecdcad279"),
         ("TW2016-duanwu-zero-rebirth-growth-delta.json", "53cb2357248af56e22485f994823033d79792e8a"),
+        ("TW2004-snake-hunter-and-christmas-context.json", "63b0c6e3aae893b68dd292e5e65a991ecdfb4c02"),
     )
     docs = [load(PREFIX + path, blob, read) for path, blob in pins]
-    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu = docs
+    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt = docs
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
@@ -3596,6 +3597,26 @@ def recent_period_context(read=read_local):
                 "Duanwu exact row and conditional template, not paired individual")
         add(9, ["rows", i], row, "INDEXED_ZERO_REBIRTH_PANEL", [row["label"]], [row["candidate"]],
             {"source_grade": "SEARCH_INDEX_ONLY", "limits": duanwu["limits"]})
+    require(snake_hunt["pins"]["candidate_master"]["git_blob"] == MASTER and
+            snake_hunt["pins"]["airway_sample"]["git_blob"] == pins[3][1] and
+            snake_hunt["pins"]["airway_comparison"]["git_blob"] == cross_blob and
+            len(snake_hunt["rows"]) == 4, "snake hunter evidence chain")
+    for i, row in enumerate(snake_hunt["rows"]):
+        add(10, ["rows", i], row, "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT", [row["label"]],
+            row["candidate_references"], {"christmas": snake_hunt["christmas"] if row["christmas_reward_reports"] else None,
+                                          "related_sightings": snake_hunt["related_sightings"],
+                                          "limits": snake_hunt["limits"]})
+    floor_context = snake_hunt["separate_airway"]
+    airway_parent = parents[(PREFIX + pins[3][0], tuple(floor_context["earlier_sample_pointer"]))]
+    require(floor_context["template_id"] == airway_parent["candidate_references"][0]["template_id"] and
+            floor_context["reported_point"] == sample["reported_level1_acquisition_location"]["xy"] and
+            floor_context["reported_floor_name"] == sample["reported_level1_acquisition_location"]["map"] and
+            floor_context["later_rect"] ==
+            cross["rows"][0]["candidates"][0]["later_comparison"]["first_lv1_route"]["rect"],
+            "named floor attaches only to the earlier Airway report")
+    airway_parent["later_named_floor_context"] = {
+        "source": {"path": PREFIX + pins[10][0], "git_blob": pins[10][1], "pointer": ["separate_airway"]},
+        "qualification": QUAL, "record": floor_context}
     attach_duanwu_red_comparisons(out, read, "recent")
     return out
 
@@ -3609,7 +3630,8 @@ def verify_recent_period_context(rows):
         "REPORTED_FIRST_PERSON_GROWTH": 4,
         "REPORTED_PERIOD_GROWTH_REFERENCE": 6, "REPORTED_PERIOD_GROWTH_AGGREGATE": 2,
         "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
-        "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6}, "recent context counts")
+        "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6,
+        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     dog = select_period_numeric(rows, name="拉奇魯哥")
@@ -3617,7 +3639,8 @@ def verify_recent_period_context(rows):
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
     require([c["template_id"] for c in dog[1]["state_comparison"]["record"]["comparison"]] == [71, 99],
             "enhanced exclusions remain visible")
-    air = [r for r in select_period_numeric(rows, name="艾柏瑞") if r["kind"] != "REPORTED_MARINE_REFERENCE"]
+    air = [r for r in select_period_numeric(rows, name="艾柏瑞")
+           if r["kind"] in ("REPORTED_LEVEL1_ACQUISITION_SAMPLE", "REPORTED_SKILL_ROUTE_ROLE")]
     require(len(air) == 2 and len(select_period_numeric(air, template=121)) == 1 and
             [h["matching_combinations"] for h in air[0]["joint_birth_comparison"]["rows"][0]["hits"]]
             == [694, 961, 126, 0, 835] and not air[1]["candidate_references"], "Airway source roles and joint match")
@@ -3626,7 +3649,22 @@ def verify_recent_period_context(rows):
             not select_period_numeric(rows, name="摩洛索思", kind="REPORTED_SKILL_ROUTE_ROLE"),
             "exact printed skill subjects only")
     require(not select_period_numeric(rows, name="卡芙娜")[0]["candidate_references"], "unmatched reward identity")
-    require(sum(len(r["candidate_references"]) for r in rows) == 74, "conditional candidate reference count")
+    require(sum(len(r["candidate_references"]) for r in rows) == 81, "conditional candidate reference count")
+    snake_rewards = select_period_numeric(rows, kind="REPORTED_SNAKE_HUNTER_REWARD_CONTEXT")
+    require([r["record"]["catalogue_number"] for r in snake_rewards] == [256, 257, 258, 259] and
+            [[c["template_id"] for c in r["candidate_references"]] for r in snake_rewards] ==
+            [[135, 993], [136, 994], [121, 995], [996]], "exact snake reward labels and conditional variants")
+    matching = [c for r in snake_rewards for c in r["record"]["candidate_references"] if c["catalogue_fields_match"]]
+    require([c["template_id"] for c in matching] == [993, 994, 995, 996] and
+            [c["later_instances"][0]["instance_id"] for c in matching] == [1988, 1989, 1990, 1991] and
+            all(c["later_instances"][0]["group_reference_count"] == 0 for c in matching) and
+            all(r["record"]["reported_hunt"]["eligibility"] is None for r in snake_rewards),
+            "saved instances and unknown hunt eligibility")
+    require([r["name"] for r in snake_rewards if r["christmas"]] == ["艾柏瑞", "拉特利"] and
+            len([r for r in rows if "later_named_floor_context" in r]) == 1 and
+            air[0]["later_named_floor_context"]["record"]["later_floor"] == 8000 and
+            not any(r["record"].get("official_acquisition_verified") for r in snake_rewards),
+            "Christmas alternative prize context and distinct Airway floor")
     attached = [r for r in rows if "saved_configuration_crosscheck" in r]
     require(len(attached) == 8 and not any(r["kind"] == "REPORTED_SKILL_ROUTE_ROLE" for r in attached),
             "crosscheck only acquisition and reward parents")

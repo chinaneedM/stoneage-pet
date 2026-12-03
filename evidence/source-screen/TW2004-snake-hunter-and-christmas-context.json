@@ -1,0 +1,827 @@
+{
+  "schema": "stoneage.pet.tw2004.snake_hunter_and_christmas_context.r1",
+  "date": "2026-12-03",
+  "pet_base": "b197f54718198c4c7fa26298b63dc4f52818df29",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic Taiwan PC 2004 reported event rewards, mainland catalogue fields and a later community comparison configuration.",
+  "sources": [
+    {
+      "id": "TW2005_RECALL",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=60144&sn=2614",
+      "visible_edit_date": "2005-06-24",
+      "grade": "DATED_PLAYER_RECALL_SEARCH_INDEX_ONLY",
+      "source_family": "BAHAMUT_FORUM_2614",
+      "prior_other_sections_reused": true
+    },
+    {
+      "id": "CN_17173_CAT256_259",
+      "url": "https://news.17173.com/z/stoneage/chongwu/petshow37.htm",
+      "index_url": "https://news.17173.com/z/stoneage/chongwu/petshow.htm",
+      "published": null,
+      "grade": "UNDATED_LEGACY_CATALOGUE_DIRECT_TEXT",
+      "links": [
+        184,
+        189,
+        194,
+        199
+      ],
+      "same_detail_page": true
+    },
+    {
+      "id": "TW_WIKI_256",
+      "url": "https://wiki2.gamer.com.tw/wiki.php?f=M&n=2198%3A2004%E5%8F%B2%E5%A5%88%E5%85%8B%E7%89%B9&ss=2198",
+      "grade": "LATER_PLAYER_WIKI_SEARCH_INDEX_ONLY",
+      "supports_catalogue_numbers": [
+        256
+      ],
+      "independence_from_forum_unverified": true
+    },
+    {
+      "id": "TW_WIKI_257",
+      "url": "https://wiki2.gamer.com.tw/wiki.php?f=M&n=2198%3A2004%E8%91%9B%E5%88%A9%E6%96%AF%E5%A5%88&ss=2198",
+      "grade": "LATER_PLAYER_WIKI_SEARCH_INDEX_ONLY",
+      "supports_catalogue_numbers": [
+        257
+      ],
+      "independence_from_forum_unverified": true
+    },
+    {
+      "id": "TW_XMAS_GNN",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=18112",
+      "published": "2004-12-14",
+      "grade": "CONTEMPORARY_OPERATOR_ATTRIBUTED_MEDIA_SEARCH_INDEX_ONLY",
+      "source_family": "WAEI_CHRISTMAS_2004_PUBLICITY"
+    },
+    {
+      "id": "TW_XMAS_GAMES",
+      "url": "https://www.games.idv.tw/news.php?nid=239",
+      "published": "2004-12-15",
+      "grade": "CONTEMPORARY_OPERATOR_ATTRIBUTED_MEDIA_SEARCH_INDEX_ONLY",
+      "source_family": "WAEI_CHRISTMAS_2004_PUBLICITY"
+    },
+    {
+      "id": "TW_XMAS_SINA",
+      "url": "https://games.sina.com.cn/o/n/2004-12-15/68221.shtml",
+      "published": "2004-12-15",
+      "grade": "CONTEMPORARY_PUBLICITY_REPRINT_SEARCH_INDEX_ONLY",
+      "source_family": "WAEI_CHRISTMAS_2004_PUBLICITY"
+    }
+  ],
+  "pins": {
+    "candidate_master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "saved_acquisition": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "reward_crosswalk": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-42-EXACT-TEMPLATE-CROSSWALK-R1.json",
+      "git_blob": "c6667a6190283f4ec3ad3813c570357b18906ccc"
+    },
+    "later_acquisition": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "later_map_headers": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    "airway_sample": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b197f54718198c4c7fa26298b63dc4f52818df29",
+      "path": "evidence/source-screen/TW2004-2005-airway-skill-actor-context.json",
+      "git_blob": "232e50c38b8ff1e185cedab5081663f6372d2d54"
+    },
+    "airway_comparison": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b197f54718198c4c7fa26298b63dc4f52818df29",
+      "path": "evidence/source-screen/TW2004-airway-hunt-saved-config-crosscheck.json",
+      "git_blob": "9e68dffbd177df0934255399304ae98fbae6ae7a"
+    },
+    "other_snake_rewards": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b197f54718198c4c7fa26298b63dc4f52818df29",
+      "path": "evidence/source-screen/legacy-359-360-snake-acquisition-context.json",
+      "git_blob": "90aaee2f65cb9fe9369c33c76d91dc21f549c29a"
+    },
+    "same_forum_earlier_section": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b197f54718198c4c7fa26298b63dc4f52818df29",
+      "path": "evidence/source-screen/TW-CN2002-duanwu-card-context.json",
+      "git_blob": "55f7cef40c90a8d5d8f1f1f167fa4d1d898d71ff"
+    },
+    "later_enemies": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/enemy1.txt",
+      "git_blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+    },
+    "later_groups": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/group1.txt",
+      "git_blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+    },
+    "later_encounters": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/data/encount.txt",
+      "git_blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    }
+  },
+  "rows": [
+    {
+      "label": "史奈克特",
+      "catalogue_number": 256,
+      "reported_hunt": {
+        "source_id": "TW2005_RECALL",
+        "event_year": 2004,
+        "element_literal": "地7風3",
+        "exact_event_dates": null,
+        "eligibility": null,
+        "exchange_or_distribution_rules": null
+      },
+      "catalogue": {
+        "source_id": "CN_17173_CAT256_259",
+        "lines": [
+          9,
+          22
+        ],
+        "element_literal": "地7风3",
+        "elements": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "talent_skill_names": [
+          "攻击",
+          "防御"
+        ],
+        "skill_capacity": 7,
+        "level_one_origin_label": "孵化后宠物",
+        "appearance_label": "未出现",
+        "numeric_birth_or_growth_values_present": false
+      },
+      "candidate_references": [
+        {
+          "template_id": 135,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            95
+          ],
+          "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+          "graphic": 101722,
+          "elements": [
+            90,
+            10,
+            0,
+            0
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": false,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            95
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            95
+          ],
+          "later_instances": [
+            {
+              "line": 1942,
+              "instance_id": 2419,
+              "source_label": "地三头蛇",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        },
+        {
+          "template_id": 993,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            344
+          ],
+          "row_sha256": "5db4704b9a7966812e0e104fa186044f020304af224e4c472d2c1009a009fd16",
+          "graphic": 101448,
+          "elements": [
+            70,
+            0,
+            0,
+            30
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": true,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            344
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            344
+          ],
+          "later_instances": [
+            {
+              "line": 1534,
+              "instance_id": 1988,
+              "source_label": "史奈克特",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        }
+      ],
+      "christmas_reward_reports": [],
+      "official_acquisition_verified": false,
+      "official_birth_skills_verified": false
+    },
+    {
+      "label": "葛利斯奈",
+      "catalogue_number": 257,
+      "reported_hunt": {
+        "source_id": "TW2005_RECALL",
+        "event_year": 2004,
+        "element_literal": "水7地3",
+        "exact_event_dates": null,
+        "eligibility": null,
+        "exchange_or_distribution_rules": null
+      },
+      "catalogue": {
+        "source_id": "CN_17173_CAT256_259",
+        "lines": [
+          24,
+          36
+        ],
+        "element_literal": "地3水7",
+        "elements": [
+          30,
+          70,
+          0,
+          0
+        ],
+        "talent_skill_names": [
+          "攻击",
+          "防御"
+        ],
+        "skill_capacity": 7,
+        "level_one_origin_label": "孵化后宠物",
+        "appearance_label": "未出现",
+        "numeric_birth_or_growth_values_present": false
+      },
+      "candidate_references": [
+        {
+          "template_id": 136,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            96
+          ],
+          "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+          "graphic": 101721,
+          "elements": [
+            0,
+            0,
+            90,
+            10
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": false,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            96
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            96
+          ],
+          "later_instances": [
+            {
+              "line": 1943,
+              "instance_id": 2420,
+              "source_label": "火三头蛇",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        },
+        {
+          "template_id": 994,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            345
+          ],
+          "row_sha256": "199b86919962418e87d046096cb3ef0f0b92dd6d4d6d38599cb8f9b66c7fa57e",
+          "graphic": 101449,
+          "elements": [
+            30,
+            70,
+            0,
+            0
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": true,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            345
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            345
+          ],
+          "later_instances": [
+            {
+              "line": 1535,
+              "instance_id": 1989,
+              "source_label": "葛利斯奈",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        }
+      ],
+      "christmas_reward_reports": [],
+      "official_acquisition_verified": false,
+      "official_birth_skills_verified": false
+    },
+    {
+      "label": "艾柏瑞",
+      "catalogue_number": 258,
+      "reported_hunt": {
+        "source_id": "TW2005_RECALL",
+        "event_year": 2004,
+        "element_literal": "火7水3",
+        "exact_event_dates": null,
+        "eligibility": null,
+        "exchange_or_distribution_rules": null
+      },
+      "catalogue": {
+        "source_id": "CN_17173_CAT256_259",
+        "lines": [
+          38,
+          50
+        ],
+        "element_literal": "水3火7",
+        "elements": [
+          0,
+          30,
+          70,
+          0
+        ],
+        "talent_skill_names": [
+          "攻击",
+          "防御"
+        ],
+        "skill_capacity": 7,
+        "level_one_origin_label": "孵化后宠物",
+        "appearance_label": "未出现",
+        "numeric_birth_or_growth_values_present": false
+      },
+      "candidate_references": [
+        {
+          "template_id": 121,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            81
+          ],
+          "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+          "graphic": 101723,
+          "elements": [
+            0,
+            0,
+            20,
+            80
+          ],
+          "skill_capacity": 5,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": false,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            81
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            81
+          ],
+          "later_instances": [
+            {
+              "line": 1928,
+              "instance_id": 2404,
+              "source_label": "火伞蜥蜴",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 1,
+              "group_references": [
+                {
+                  "line": 1086,
+                  "id": 1283,
+                  "slot": 0,
+                  "weight": "1"
+                }
+              ]
+            },
+            {
+              "line": 1964,
+              "instance_id": 2443,
+              "source_label": "70艾柏瑞",
+              "level": [
+                70,
+                80
+              ],
+              "pet_flag": 0,
+              "group_reference_count": 4,
+              "group_references": [
+                {
+                  "line": 1082,
+                  "id": 1279,
+                  "slot": 1,
+                  "weight": "1"
+                },
+                {
+                  "line": 1084,
+                  "id": 1281,
+                  "slot": 0,
+                  "weight": "1"
+                },
+                {
+                  "line": 1085,
+                  "id": 1282,
+                  "slot": 1,
+                  "weight": "1"
+                },
+                {
+                  "line": 1086,
+                  "id": 1283,
+                  "slot": 2,
+                  "weight": "1"
+                }
+              ]
+            }
+          ],
+          "later_level1_positive_encounter_routes": 1
+        },
+        {
+          "template_id": 995,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            346
+          ],
+          "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+          "graphic": 101450,
+          "elements": [
+            0,
+            30,
+            70,
+            0
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": true,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            346
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            346
+          ],
+          "later_instances": [
+            {
+              "line": 1536,
+              "instance_id": 1990,
+              "source_label": "艾柏瑞",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        }
+      ],
+      "christmas_reward_reports": [
+        "TW_XMAS_GNN",
+        "TW_XMAS_GAMES",
+        "TW_XMAS_SINA"
+      ],
+      "official_acquisition_verified": false,
+      "official_birth_skills_verified": false
+    },
+    {
+      "label": "拉特利",
+      "catalogue_number": 259,
+      "reported_hunt": {
+        "source_id": "TW2005_RECALL",
+        "event_year": 2004,
+        "element_literal": "風7火3",
+        "exact_event_dates": null,
+        "eligibility": null,
+        "exchange_or_distribution_rules": null
+      },
+      "catalogue": {
+        "source_id": "CN_17173_CAT256_259",
+        "lines": [
+          52,
+          64
+        ],
+        "element_literal": "火3风7",
+        "elements": [
+          0,
+          0,
+          30,
+          70
+        ],
+        "talent_skill_names": [
+          "攻击",
+          "防御"
+        ],
+        "skill_capacity": 7,
+        "level_one_origin_label": "孵化后宠物",
+        "appearance_label": "未出现",
+        "numeric_birth_or_growth_values_present": false
+      },
+      "candidate_references": [
+        {
+          "template_id": 996,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            347
+          ],
+          "row_sha256": "ff0945128bee75fd26140b97991ae455d1cec3dacfca130399fb346e66403009",
+          "graphic": 101451,
+          "elements": [
+            0,
+            0,
+            30,
+            70
+          ],
+          "skill_capacity": 7,
+          "skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "catalogue_fields_match": true,
+          "reported_event_identity_verified": false,
+          "saved_acquisition_pointer": [
+            "projection",
+            "claimed_tw75_rows",
+            347
+          ],
+          "saved_positive_encounter_routes": 0,
+          "saved_level1_double_flag_routes": 0,
+          "reward_crosswalk_matching_positions": [],
+          "later_acquisition_pointer": [
+            "rows",
+            347
+          ],
+          "later_instances": [
+            {
+              "line": 1537,
+              "instance_id": 1991,
+              "source_label": "拉特利",
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "group_reference_count": 0,
+              "group_references": []
+            }
+          ],
+          "later_level1_positive_encounter_routes": 0
+        }
+      ],
+      "christmas_reward_reports": [
+        "TW_XMAS_GNN",
+        "TW_XMAS_GAMES",
+        "TW_XMAS_SINA"
+      ],
+      "official_acquisition_verified": false,
+      "official_birth_skills_verified": false
+    }
+  ],
+  "related_sightings": {
+    "other_reported_rewards": [
+      {
+        "label": "巴羅多",
+        "catalogue_number": 359,
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      {
+        "label": "巴羅特",
+        "catalogue_number": 360,
+        "pointer": [
+          "rows",
+          1
+        ]
+      }
+    ],
+    "qualification": "Same player post, already recorded in the pinned legacy 359/360 receipt. Four new rows do not exhaust the reported event roster."
+  },
+  "christmas": {
+    "source_family": "WAEI_CHRISTMAS_2004_PUBLICITY",
+    "reported_named_options": [
+      "艾柏瑞",
+      "拉特利"
+    ],
+    "format": "ALTERNATIVE_NAMED_EXTRA_PRIZES",
+    "selector_rule": null,
+    "actual_delivery_verified": false,
+    "official_template_binding_verified": false,
+    "limits": "The reports also describe a crystal collection prize. They do not identify a threshold, choice or lottery rule specifically for the added two snake options."
+  },
+  "separate_airway": {
+    "catalogue_number_from_earlier_player": 383,
+    "earlier_sample_pointer": [
+      "pet_sample"
+    ],
+    "prior_comparison_pointer": [
+      "rows",
+      0,
+      "candidates",
+      0
+    ],
+    "template_id": 121,
+    "disjoint_from_matching_catalogue_template": 995,
+    "reported_floor_name": "史東爾換氣道",
+    "reported_point": [
+      44,
+      15
+    ],
+    "later_map_header_pointer": [
+      "rows",
+      47,
+      "candidates",
+      0
+    ],
+    "later_floor": 8000,
+    "later_floor_name": "史东尔换气道",
+    "later_dimensions": [
+      60,
+      60
+    ],
+    "later_rect": [
+      41,
+      14,
+      45,
+      18
+    ],
+    "reported_point_inside": true,
+    "encounter_line": 974,
+    "group_line": 1086,
+    "level1_enemy_source_label": "火伞蜥蜴",
+    "official_capture_verified": false,
+    "official_map_identity_verified": false
+  },
+  "summary": {
+    "reported_secondary_family_rewards": 4,
+    "related_already_recorded_reward_labels": 2,
+    "exact_name_candidates": 7,
+    "four_catalogue_field_matches": 4,
+    "matching_level1_instances_with_no_group_reference": 4,
+    "named_christmas_prize_options": 2,
+    "independent_christmas_publicity_families": 1,
+    "official_closures": 0
+  },
+  "limits": [
+    "Named hunt rewards are from a player report. No contemporaneous hunt rules, original reward table, named redemption or same-deployment field authority was recovered.",
+    "The undated catalogue reports hatching and no appearance. Treat these as catalogue fields and keep their relationship to the Taiwan event open.",
+    "Four matching later level-one instance rows have zero references in the pinned group file. This bounds wild encounter evidence only. No global claim about all scripts or original reward availability.",
+    "The saved and later comparison scopes do not authenticate official deployment. The earlier Airway point agrees with a later named map and its rectangle under candidate 121. Its instance uses another printed name, and the hunt/Christmas reports cannot inherit this spot.",
+    "No numeric growth or birth ranges were inferred from blank fields. No original game assets published."
+  ],
+  "next": "Reopen hunt acquisition on a named original event notice, a dated redemption witness, or authenticated reward-generation files. Advance a different unresolved official PC pet field in the meantime.",
+  "original_assets_published": false
+}
