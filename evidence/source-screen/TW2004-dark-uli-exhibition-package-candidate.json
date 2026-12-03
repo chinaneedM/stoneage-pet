@@ -1,0 +1,87 @@
+{
+  "schema": "stoneage.pet.dark_uli_exhibition_package_candidate.r1",
+  "date": "2026-12-04",
+  "scope": "Taiwan PC Wayi 2004 historical documentary acquisition context; not a same-deployment master, actual grant or official identity closure.",
+  "base": {
+    "pet_commit": "41ae90f9e921790009807b862f5c0e2f02b5ede4",
+    "pet_tree": "27f1d81604e23f82e38eb0d709bb098188fdbb47",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "governance_tree": "0c2a0069248bc2d6b08d1714c01c00594c0cb761"
+  },
+  "sources": [
+    {
+      "id": "TW20040721-GAMEZONE-188",
+      "url": "https://www.games.idv.tw/news.php?nid=188",
+      "date": "2004-07-21",
+      "grade": "CONTEMPORARY_PROMOTION_REPORT_INDEXED_BODY",
+      "retrieval": "Search-index body readable; direct open unavailable; raw HTML and hash not acquired.",
+      "operator": "華義",
+      "product_label": "精緻烏力包",
+      "announced_pet_label": "暗黑烏力王",
+      "announced_pet_quantity_per_package": 1,
+      "other_announced_pet": "猴年獸",
+      "price_twd": 599,
+      "exhibition_start": "2004-07-29",
+      "exhibition_end": "2004-08-02",
+      "venue": "台北世貿展覽三館",
+      "actual_redemption_verified": false
+    },
+    {
+      "id": "TW20040802-ITHOME-25577",
+      "url": "https://www.ithome.com.tw/news/25577",
+      "date": "2004-08-02",
+      "grade": "CONTEMPORARY_POST_EVENT_PRESS_INDEXED_BODY",
+      "author": "楊惠芬",
+      "retrieval": "Search-index body readable; raw HTML not acquired.",
+      "product_label": "精緻烏力包",
+      "reported_sold_out": true,
+      "reported_combined_revenue_twd": 6000000,
+      "revenue_scope": "All three named Wayi limited exhibition products over five days; not this package alone.",
+      "pet_redemption_or_quantity_sold_reported": false
+    }
+  ],
+  "prior": {
+    "period_claims": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-14-TW85-PERIOD-CLAIMS-R1.json",
+      "git_blob": "35e9597e2b01fbc73670932116f3099130b34a84",
+      "observation_ids": [
+        "TW85-OBS-20040819-DARK-PIG",
+        "TW85-OBS-20050424-SKILLS"
+      ]
+    },
+    "skill_training": {
+      "path": "evidence/source-screen/HF89-2007-skill-training-index-delta.json",
+      "git_blob": "e3aff3b40bf6fde6c101656d3d9ad918eb4ae639"
+    },
+    "later_comparison": {
+      "path": "evidence/source-screen/black-uli-king-saved-route-comparison.json",
+      "git_blob": "9cd3096fb8f2821940c7c4582120bf8ea462e69b",
+      "template_id": 1147,
+      "instance_id": 2493,
+      "identity_verified": false
+    }
+  },
+  "deduplication": {
+    "method": "Bounded code-search across both repositories for exact source URL substrings and product label; no hits for nid=188, ithome.com.tw/news/25577 or 精緻烏力包. Search indexing not exhaustive; exact tracked-tree URL preflight still required before accepted source counting.",
+    "existing_skill_sources_2005_2007_reused_not_recounted": true,
+    "existing_2019_event_reused_not_recounted": true
+  },
+  "finding": {
+    "new_candidate_acquisition_channel": "Exhibition-limited retail package; post-event independent press corroborates sale of named package, not redemption of virtual pet.",
+    "earlier_documentary_date_than_existing_august_event": true,
+    "raw_labels_preserved": [
+      "暗黑烏力王",
+      "暗黑烏利王",
+      "黑烏力王"
+    ],
+    "same_identity_verified": false,
+    "actual_grant_verified": false,
+    "official_capture_verified": false,
+    "official_birth_skill_verified": false,
+    "official_closures": 0,
+    "new_numeric_positions": 0,
+    "original_assets_published": false
+  },
+  "next": "Before integration run exact tracked-tree URL/label preflight; if already documented, reuse source and add only missing field context. Seek original Wayi package serial redemption instructions, package contents or operator award record; otherwise rotate to distinct actionable birth/growth/acquisition gap. Do not rerun unchanged 2005/2007 skill sources, 2019 event queries or later community route extraction."
+}
