@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.cn2011.rebirth_gold_dragon_white_tiger_candidate.r1",
-  "status": "CANDIDATE_PENDING_TRACKED_SOURCE_PREFLIGHT_AND_REVIEW",
+  "status": "SOURCE_SCREENED_FIELD_DELTA_PENDING_INTEGRATION_ACCEPTANCE",
   "date": "2026-12-03",
   "pet_base": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
   "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
@@ -28,6 +28,26 @@
       "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
       "path": "docs/pets/CN-2012-2013-ACQUISITION-AND-SKILLS.md",
       "git_blob": "bae38df1a8c4d028c168ccd98309447c62683645"
+    },
+    "prior_august": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+      "path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+      "git_blob": "ce2bea4fb5352738d076e70c4901accbd898b6d9",
+      "source_pointer": [
+        "historical_sources",
+        7
+      ]
+    },
+    "prior_february": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+      "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+      "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+      "source_pointer": [
+        "sources",
+        1
+      ]
     }
   },
   "sources": [
@@ -41,7 +61,18 @@
       ],
       "qualification": "DATED_OPERATOR_RELAY",
       "specific_version": null,
-      "html_bytes_verified": false
+      "html_bytes_verified": false,
+      "prior_reference": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+        "git_blob": "ce2bea4fb5352738d076e70c4901accbd898b6d9",
+        "source_pointer": [
+          "historical_sources",
+          7
+        ]
+      },
+      "new_url_reference": false
     },
     {
       "id": "JUL20",
@@ -53,7 +84,9 @@
       ],
       "qualification": "DATED_OPERATOR_RELAY",
       "specific_version": null,
-      "html_bytes_verified": false
+      "html_bytes_verified": false,
+      "new_url_reference": true,
+      "novelty_scope": "No exact URL hit in the two declared tracked path scopes; not proof of universal novelty."
     },
     {
       "id": "FEB17_CONTROL",
@@ -65,7 +98,18 @@
       ],
       "qualification": "ALREADY_INDEXED_2012_SOURCE_CONTEXT_ONLY",
       "specific_version": "CN85",
-      "html_bytes_verified": false
+      "html_bytes_verified": false,
+      "new_url_reference": false,
+      "prior_reference": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+        "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+        "source_pointer": [
+          "sources",
+          1
+        ]
+      }
     }
   ],
   "panel_order": [
@@ -105,7 +149,12 @@
         "access": "DIRECT_RENDERED_IMAGE_READ"
       },
       "same_deployment_verified": false,
-      "official_growth_verified": false
+      "official_growth_verified": false,
+      "source_status": "EXISTING_ARTICLE_NEWLY_EXTRACTED_ENDPOINT",
+      "prior_source_pointer": [
+        "historical_sources",
+        7
+      ]
     },
     {
       "name": "玛蕾菲雅",
@@ -134,11 +183,33 @@
         "required_mm_level": 79,
         "rebirth_npc": "精灵王",
         "rebirth_map": "漆黑洞窟",
-        "target_prior_rebirth_count": 1
+        "target_prior_rebirth_count": 1,
+        "free_inventory_slots_as_reported": 13,
+        "inventory_slots_verified_runtime": false,
+        "crystal_item_as_printed": "绿珀石"
       },
       "prior_2012_control": "FEB17_CONTROL",
       "actual_grant_verified": false,
-      "official_acquisition_verified": false
+      "official_acquisition_verified": false,
+      "source_status": "EXISTING_ARTICLE_DETAIL_OVERLAY",
+      "existing_context": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+        "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+        "source_pointer": [
+          "sources",
+          1
+        ]
+      },
+      "new_detail_fields": [
+        "free_inventory_slots",
+        "volcano_passage_limit_seconds",
+        "excludes_battle_time",
+        "protection_npc",
+        "protection_map",
+        "crystal_item"
+      ]
     },
     {
       "name": "佩露夏",
@@ -158,7 +229,8 @@
         "extension_days": 7
       },
       "actual_grant_verified": false,
-      "official_acquisition_verified": false
+      "official_acquisition_verified": false,
+      "source_status": "NEW_URL_REFERENCE_SCOPED_TO_PREFLIGHT"
     }
   ],
   "comparisons": [
@@ -614,7 +686,7 @@
     }
   ],
   "preflight": {
-    "status": "PENDING",
+    "status": "PASSED_BOTH_PINNED_TRACKED_PATH_SCANS",
     "base_commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
     "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
     "expected_source_urls": [
@@ -623,11 +695,53 @@
     ],
     "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
     "archive_control": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
-    "rule": "Do not count the 2012 control as new; inspect prior exact pointers and field coverage."
+    "rule": "Do not count the 2012 control as new; inspect prior exact pointers and field coverage.",
+    "run_id": 47094597705,
+    "job_id": 144212098328,
+    "candidate_head": "bc12708ac8bdc40024177091009ac36f501b9e00",
+    "artifact": {
+      "id": 15711728661,
+      "digest": "sha256:dac8decb101cc0127530f4a8130efc34941a4b96159097c7c7f9dd1e9040aacc",
+      "downloaded_and_verified": false
+    },
+    "controls": [
+      {
+        "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+        "active_hits": 5,
+        "historical_hits": 0
+      },
+      {
+        "url": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+        "active_hits": 1,
+        "historical_hits": 1
+      }
+    ],
+    "results": [
+      {
+        "source_id": "AUG10",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "existing_path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+        "existing_pointer": [
+          "historical_sources",
+          7
+        ]
+      },
+      {
+        "source_id": "JUL20",
+        "active_hits": 0,
+        "historical_hits": 0
+      }
+    ],
+    "log_read_verified": true
   },
   "summary": {
-    "new_accepted_sources": 0,
-    "new_independent_panels": 0,
+    "distinct_new_url_references": 1,
+    "reused_article_references": 2,
+    "new_extracted_endpoint_panels": 1,
+    "new_unreborn_growth_trajectories": 0,
+    "new_query_contexts": 2,
+    "detail_overlays": 1,
     "official_closures": 0
   },
   "limits": [
@@ -635,8 +749,11 @@
     "Two gold-dragon template configurations differ; comparison is by name, not identity or actual rebirth result.",
     "Two 瑪蕾菲雅 graphics and template IDs remain distinct; no exact simplified printed-name match in the two compiled mainland inventories, not proof of absence.",
     "The white tiger announcement explicitly offers a time-limited pet, not permanent delivery or a proved base duration. Historical 2.5 recollection does not establish the 2011 open-test build.",
-    "2012 article is prior material, not an independent newly acquired witness."
+    "2012 article is prior material, not an independent newly acquired witness.",
+    "The August article was indexed in R101 for MM rebirth but no endpoint panel is present in its cited source entry; the panel is a new extraction from an existing article, not a new independent source.",
+    "The 2012 MM account is reused; only the August specific route details augment that context.",
+    "The candidate endpoint has not been independently checked against all prior numerical panel values; no claim of a new independent individual sample."
   ],
   "original_assets_published": false,
-  "next": "Run tracked two-tree preflight and inspect previous reference coverage before accepting the candidate. Keep endpoint and limited-time reward roles separate from official birth and growth ranges."
+  "next": "Seek genuinely independent same-pet level trajectories or original birth/reward fields on other pet families. Do not repeat the August and July articles absent new evidence."
 }
