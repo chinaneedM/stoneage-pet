@@ -1,0 +1,672 @@
+{
+  "schema": "stoneage.pet.cn85.whale_honor_and_regional_panels.r1",
+  "date": "2026-12-03",
+  "pet_base": "d42958baf1eefaa0eb13886121964666f4733996",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "2012-02-13 mainland CINS PC Honor Mall promotion and a five-pet comparison of already accepted mainland promotional status panels and Taiwan player catalogue ranges.",
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "pins": {
+    "mainland_2010_panels": {
+      "path": "research/pets/PET-HIGH-FIRST-24-CN2010-NAMED-PANEL-CROSSWALK-R1.json",
+      "git_blob": "b64e622b140b103780df2d3735eb544bf2b32c1f",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "mainland_client_name_bridge": {
+      "path": "evidence/asset-comparison/CN85-2010-whale-period-client-bridge.json",
+      "git_blob": "14d35dd145ee1d786ab6bd4d0fd9e9b461cfffc2",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d42958baf1eefaa0eb13886121964666f4733996"
+    },
+    "taiwan_player_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-31-cetaceans.json",
+      "git_blob": "506300a2cdda296554573db825c85c58d3028bde",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d42958baf1eefaa0eb13886121964666f4733996"
+    },
+    "previous_period_image_bank": {
+      "path": "evidence/asset-comparison/CN2010-2013-period-image-decode-receipt.json",
+      "git_blob": "010ac37126d90e241ea9bb527e5f82f4a92570f5",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d42958baf1eefaa0eb13886121964666f4733996"
+    },
+    "later_period_image_bank": {
+      "path": "evidence/asset-comparison/CN2012-2013-period-image-byte-receipt.json",
+      "git_blob": "d0dc36cd0bb1d501780109256bfa1e5c106483f8",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "d42958baf1eefaa0eb13886121964666f4733996"
+    }
+  },
+  "source": {
+    "id": "WHALES",
+    "date": "2012-02-13",
+    "role": "CINS_OPERATOR_PROMOTION_RELAY",
+    "article_lines": [
+      251,
+      264
+    ],
+    "url": "https://games.sina.com.cn/o/n/2012-02-13/1510582293.shtml",
+    "status": 200,
+    "bytes": 144648,
+    "sha256": "0c4ba7f1a44ed61eed5fc77db8eeaf10cfe54df8c10d7102ee3b127d7b42ee84",
+    "mime": "text/html",
+    "image_filenames_found": [
+      "SUMMER_BLACK",
+      "SUMMER_EARTH",
+      "SUMMER_WIND"
+    ]
+  },
+  "image_verification": {
+    "repository": "chinaneedM/stoneage-pet",
+    "run_id": 47084105358,
+    "job_id": 144175433328,
+    "head": "0e8253f720ae9bf9827938a7332bea1b6615ac7f",
+    "probe_git_blob": "0fb54b3b418d21b4ddded6b89b7bb9685bade3ea",
+    "conclusion": "success",
+    "decoder": "Pillow 12.0.0 full RGB JPEG decode; direct visual review of rendered source images"
+  },
+  "images": [
+    {
+      "id": "SUMMER_BLACK",
+      "url": "https://i1.sinaimg.cn/gm/2012/0213/U4511P115DT20120213150931.jpg",
+      "status": 200,
+      "bytes": 34596,
+      "sha256": "20dbfe8233ca270f4d59d40230b69e7e16e62cd0634910485a877496c5f792e0",
+      "mime": "image/jpeg",
+      "source_id": "WHALES",
+      "width": 430,
+      "height": 380,
+      "pixel_sha256": "712fbef72e59908157dfe841720fb8706af0430a73082e2075fb8bbe91c257f1",
+      "pixel_mode": "RGB",
+      "observation_role": "NAMED_PROMOTIONAL_ILLUSTRATION",
+      "status_panel_present": false
+    },
+    {
+      "id": "SUMMER_EARTH",
+      "url": "https://i1.sinaimg.cn/gm/2012/0213/U4511P115DT20120213150939.jpg",
+      "status": 200,
+      "bytes": 50265,
+      "sha256": "a989a22e2155910161eb13fb417c150853c7f740a263b18c2c164b4445088343",
+      "mime": "image/jpeg",
+      "source_id": "WHALES",
+      "width": 400,
+      "height": 526,
+      "pixel_sha256": "07a26e632fb66ddecd6ffc87d1ee3e2fb496bf3b1e8e42a9114bbc7413d9a316",
+      "pixel_mode": "RGB",
+      "observation_role": "NAMED_PROMOTIONAL_ILLUSTRATION",
+      "status_panel_present": false
+    },
+    {
+      "id": "SUMMER_WIND",
+      "url": "https://i1.sinaimg.cn/gm/2012/0213/U4511P115DT20120213150948.jpg",
+      "status": 200,
+      "bytes": 54771,
+      "sha256": "1c0dc1ca0a82e0d8cb43c0f214af63b246408b02938411859a67625e9e7cbf55",
+      "mime": "image/jpeg",
+      "source_id": "WHALES",
+      "width": 400,
+      "height": 566,
+      "pixel_sha256": "8589521299c74a74b6241f64217d1eee9251c6addaa2ae89725c810feb3d6b52",
+      "pixel_mode": "RGB",
+      "observation_role": "NAMED_PROMOTIONAL_ILLUSTRATION",
+      "status_panel_present": false
+    }
+  ],
+  "advertised_acquisition": [
+    {
+      "name": "夏乐地",
+      "image_id": "SUMMER_BLACK",
+      "display_descriptor": "黑虎鲸",
+      "illustrated_item": "带骨刺的重型武器",
+      "numeric_comparison_index": 4,
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "currency": "HONOR_VALUE",
+      "venue": "荣誉商城",
+      "honor_source": "日常活动",
+      "exact_dated_server": null,
+      "point_price": null,
+      "product_id": null,
+      "granted_level": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "夏波",
+      "image_id": "SUMMER_EARTH",
+      "display_descriptor": "虎鲸地",
+      "illustrated_item": "鱿鱼",
+      "numeric_comparison_index": 2,
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "currency": "HONOR_VALUE",
+      "venue": "荣誉商城",
+      "honor_source": "日常活动",
+      "exact_dated_server": null,
+      "point_price": null,
+      "product_id": null,
+      "granted_level": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "夏莫",
+      "image_id": "SUMMER_WIND",
+      "display_descriptor": "虎鲸风",
+      "illustrated_item": "海星",
+      "numeric_comparison_index": 1,
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "currency": "HONOR_VALUE",
+      "venue": "荣誉商城",
+      "honor_source": "日常活动",
+      "exact_dated_server": null,
+      "point_price": null,
+      "product_id": null,
+      "granted_level": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "numeric_comparisons": [
+    {
+      "mainland_name": "夏克",
+      "taiwan_name": "夏克",
+      "label_comparison": "EXACT_WRITTEN_NAME",
+      "mainland_panel_pointer": [
+        "rows",
+        1,
+        "sample"
+      ],
+      "mainland_2010_image_pointer": [
+        "rows",
+        7
+      ],
+      "mainland_later_client_pointer": [
+        "rows",
+        0,
+        "cn85_carriers"
+      ],
+      "mainland_client_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "ordinal": 549,
+          "slot": 492,
+          "face": 28646,
+          "source_record_sha256": "471e90ebf662adfb001b39906214d442b2c643e7e7ddcc58e9d608e5c520c25c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "ordinal": 549,
+          "slot": 492,
+          "face": 28646,
+          "source_record_sha256": "471e90ebf662adfb001b39906214d442b2c643e7e7ddcc58e9d608e5c520c25c"
+        }
+      ],
+      "mainland_level_one_observation": [
+        74,
+        16,
+        9,
+        11
+      ],
+      "mainland_experience": 0,
+      "mainland_rebirth_count": null,
+      "mainland_nonzero_element_bars": [
+        "water"
+      ],
+      "taiwan_row_pointer": [
+        "rows",
+        3
+      ],
+      "taiwan_reported_element_ratio": [
+        0,
+        10,
+        0,
+        0
+      ],
+      "taiwan_nonzero_element_bars": [
+        "water"
+      ],
+      "taiwan_listed_level_one_ranges": [
+        [
+          52,
+          60
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "taiwan_listed_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "夏季轉轉樂、歡慶週年轉轉樂(絕版)、迷失之海衝浪包(絕版)"
+      },
+      "taiwan_zero_rebirth_level_one_sample_count": 6,
+      "exact_taiwan_sample_matches": [],
+      "mainland_fields_outside_taiwan_listed_ranges": [
+        "hp",
+        "attack",
+        "agility"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "mainland_name": "夏莫",
+      "taiwan_name": "夏莫",
+      "label_comparison": "EXACT_WRITTEN_NAME",
+      "mainland_panel_pointer": [
+        "rows",
+        2,
+        "sample"
+      ],
+      "mainland_2010_image_pointer": [
+        "rows",
+        8
+      ],
+      "mainland_later_client_pointer": [
+        "rows",
+        1,
+        "cn85_carriers"
+      ],
+      "mainland_client_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "ordinal": 612,
+          "slot": 555,
+          "face": 28708,
+          "source_record_sha256": "98b8fc1a569da52fff36e345f0f8968f6b530fbbc1bd01a538d6a3bfb865e5ab"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "ordinal": 612,
+          "slot": 555,
+          "face": 28708,
+          "source_record_sha256": "98b8fc1a569da52fff36e345f0f8968f6b530fbbc1bd01a538d6a3bfb865e5ab"
+        }
+      ],
+      "mainland_level_one_observation": [
+        67,
+        17,
+        8,
+        12
+      ],
+      "mainland_experience": 0,
+      "mainland_rebirth_count": null,
+      "mainland_nonzero_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "taiwan_row_pointer": [
+        "rows",
+        5
+      ],
+      "taiwan_reported_element_ratio": [
+        0,
+        0,
+        2,
+        8
+      ],
+      "taiwan_nonzero_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "taiwan_listed_level_one_ranges": [
+        [
+          47,
+          58
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "taiwan_listed_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "夏季轉轉樂、歡慶週年轉轉樂(絕版)、夏日衝浪包(絕版)"
+      },
+      "taiwan_zero_rebirth_level_one_sample_count": 4,
+      "exact_taiwan_sample_matches": [],
+      "mainland_fields_outside_taiwan_listed_ranges": [
+        "hp",
+        "attack",
+        "agility"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "mainland_name": "夏波",
+      "taiwan_name": "夏波",
+      "label_comparison": "EXACT_WRITTEN_NAME",
+      "mainland_panel_pointer": [
+        "rows",
+        3,
+        "sample"
+      ],
+      "mainland_2010_image_pointer": [
+        "rows",
+        9
+      ],
+      "mainland_later_client_pointer": [
+        "rows",
+        2,
+        "cn85_carriers"
+      ],
+      "mainland_client_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "ordinal": 613,
+          "slot": 556,
+          "face": 28709,
+          "source_record_sha256": "584d03bebe2955eba388cba9d6643b7e453ad9de399debe4c3ddb48fb55bad43"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "ordinal": 613,
+          "slot": 556,
+          "face": 28709,
+          "source_record_sha256": "584d03bebe2955eba388cba9d6643b7e453ad9de399debe4c3ddb48fb55bad43"
+        }
+      ],
+      "mainland_level_one_observation": [
+        65,
+        16,
+        9,
+        12
+      ],
+      "mainland_experience": 0,
+      "mainland_rebirth_count": null,
+      "mainland_nonzero_element_bars": [
+        "earth",
+        "wind"
+      ],
+      "taiwan_row_pointer": [
+        "rows",
+        6
+      ],
+      "taiwan_reported_element_ratio": [
+        8,
+        0,
+        0,
+        2
+      ],
+      "taiwan_nonzero_element_bars": [
+        "earth",
+        "wind"
+      ],
+      "taiwan_listed_level_one_ranges": [
+        [
+          47,
+          54
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "taiwan_listed_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "夏季轉轉樂、歡慶週年轉轉樂(絕版)、迷失之海衝浪包(絕版)"
+      },
+      "taiwan_zero_rebirth_level_one_sample_count": 4,
+      "exact_taiwan_sample_matches": [],
+      "mainland_fields_outside_taiwan_listed_ranges": [
+        "hp",
+        "attack",
+        "agility"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "mainland_name": "夏基",
+      "taiwan_name": "夏基",
+      "label_comparison": "EXACT_WRITTEN_NAME",
+      "mainland_panel_pointer": [
+        "rows",
+        4,
+        "sample"
+      ],
+      "mainland_2010_image_pointer": [
+        "rows",
+        10
+      ],
+      "mainland_later_client_pointer": [
+        "rows",
+        3,
+        "cn85_carriers"
+      ],
+      "mainland_client_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "ordinal": 550,
+          "slot": 493,
+          "face": 28647,
+          "source_record_sha256": "dbfe9afaf18e5c68cc45994a19c21726ba411674782e709ab711cc26b131da01"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "ordinal": 550,
+          "slot": 493,
+          "face": 28647,
+          "source_record_sha256": "dbfe9afaf18e5c68cc45994a19c21726ba411674782e709ab711cc26b131da01"
+        }
+      ],
+      "mainland_level_one_observation": [
+        63,
+        17,
+        10,
+        10
+      ],
+      "mainland_experience": 0,
+      "mainland_rebirth_count": null,
+      "mainland_nonzero_element_bars": [
+        "water",
+        "fire"
+      ],
+      "taiwan_row_pointer": [
+        "rows",
+        4
+      ],
+      "taiwan_reported_element_ratio": [
+        0,
+        2,
+        8,
+        0
+      ],
+      "taiwan_nonzero_element_bars": [
+        "water",
+        "fire"
+      ],
+      "taiwan_listed_level_one_ranges": [
+        [
+          48,
+          54
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "taiwan_listed_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "夏季轉轉樂、歡慶週年轉轉樂(絕版)、夏日衝浪包(絕版)"
+      },
+      "taiwan_zero_rebirth_level_one_sample_count": 2,
+      "exact_taiwan_sample_matches": [],
+      "mainland_fields_outside_taiwan_listed_ranges": [
+        "hp",
+        "attack",
+        "defense",
+        "agility"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "mainland_name": "夏乐地",
+      "taiwan_name": "夏樂地",
+      "label_comparison": "EXPLICIT_SIMPLIFIED_TRADITIONAL_SPELLING_PAIR",
+      "mainland_panel_pointer": [
+        "rows",
+        5,
+        "sample"
+      ],
+      "mainland_2010_image_pointer": [
+        "rows",
+        11
+      ],
+      "mainland_later_client_pointer": [
+        "rows",
+        4,
+        "cn85_carriers"
+      ],
+      "mainland_client_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "ordinal": 614,
+          "slot": 557,
+          "face": 28710,
+          "source_record_sha256": "1e814a3a905c2706c534fd668ed81a7987b2c89782cafaa9d95782d46babbf01"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "ordinal": 614,
+          "slot": 557,
+          "face": 28710,
+          "source_record_sha256": "1e814a3a905c2706c534fd668ed81a7987b2c89782cafaa9d95782d46babbf01"
+        }
+      ],
+      "mainland_level_one_observation": [
+        68,
+        15,
+        12,
+        11
+      ],
+      "mainland_experience": 0,
+      "mainland_rebirth_count": null,
+      "mainland_nonzero_element_bars": [
+        "earth",
+        "water"
+      ],
+      "taiwan_row_pointer": [
+        "rows",
+        7
+      ],
+      "taiwan_reported_element_ratio": [
+        5,
+        5,
+        0,
+        0
+      ],
+      "taiwan_nonzero_element_bars": [
+        "earth",
+        "water"
+      ],
+      "taiwan_listed_level_one_ranges": [
+        [
+          47,
+          57
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "taiwan_listed_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "歡慶週年轉轉樂、夏日衝浪包(絕版)"
+      },
+      "taiwan_zero_rebirth_level_one_sample_count": 7,
+      "exact_taiwan_sample_matches": [],
+      "mainland_fields_outside_taiwan_listed_ranges": [
+        "hp",
+        "attack",
+        "defense",
+        "agility"
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "limits": [
+    "The three 2012 named illustrations support the dated offer and visual description. The dated numeric panels come from the separately accepted 2010 promotion.",
+    "The Taiwan ranges and unchanged samples come from the player catalogue. Shared active element types support label comparison. Exact mainland element ratios remain open.",
+    "The five mismatches justify keeping mainland observations and Taiwan numeric references separate in the evidence query. Mainland initial ranges, original birth formula and runtime element ratios remain open.",
+    "The 2012 promotion gives a way to earn Honor Value and a venue for exchange. Prices, NPC identifiers, server scope, actual grants and grant attributes remain open."
+  ],
+  "next": "Find a same-deployment Honor Mall item entry or reward handler and authentic birth ranges. Continue with period status panels from a new mainland family when available.",
+  "original_assets_published": false,
+  "summary": {
+    "named_honor_offers": 3,
+    "new_illustration_fingerprints": 3,
+    "older_image_aliases": 0,
+    "new_status_panels": 0,
+    "previous_mainland_panels_cross_compared": 5,
+    "cross_compared_existing_taiwan_level_one_examples": 23,
+    "exact_taiwan_numeric_sample_matches": 0,
+    "cross_region_active_element_type_matches": 5,
+    "all_three_fields_hp_attack_agility_outside_taiwan_listed_range": 5,
+    "actual_grants_verified": 0,
+    "official_closures": 0
+  }
+}
