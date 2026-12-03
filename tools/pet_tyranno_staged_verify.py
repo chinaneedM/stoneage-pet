@@ -10,7 +10,7 @@ import json
 from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
-    PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING,
+    PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING, PERIOD_CN2003_GOLD_BLACK,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1152,6 +1152,54 @@ def verify_spirit_king_acquisition():
     print("PET_SPIRIT_KING_ACQUISITION_REPLAY_PASS compositions=178750 plausible_orders=3 distinct_panel_in_checked_scope=1 official_closures=0")
 
 
+def verify_gold_flight_black_tyranno_context():
+    data = load(PREFIX + PERIOD_CN2003_GOLD_BLACK[0], PERIOD_CN2003_GOLD_BLACK[1], read_local)
+    no_promotion(data)
+    black, gold = data["context_rows"]
+    bc, gc = data["comparison"]["black"], data["comparison"]["gold"]
+    bp, gp = data["pins"]["black_catalogue"], data["pins"]["gold_catalogue"]
+    br = load(bp["path"], bp["git_blob"], read_local)["rows"][4]
+    gr = load(gp["path"], gp["git_blob"], read_local)["rows"][3]
+    candidates = br["candidate_comparisons"]
+    require([x["template_id"] for x in candidates] == bc["template_ids"] == [811,979]
+            and [x["row_sha256"] for x in candidates] == bc["row_hashes"]
+            and [x["master_skill_ids"] for x in candidates] == bc["skills"] == [[1,2],[1,2,541]]
+            and all(x["bounds"] == bc["conditional_birth_bounds"] for x in candidates),
+            "Black tyranno exact candidate references")
+    t0, t1 = [replay(x) for x in candidates]
+    require(t0 == t1, "Black tyranno same birth model not same skill")
+    groups = br["sample_groups"]
+    eligible = [g for g in groups if g["rebirth"] == 0 and g["level"] == 1]
+    matches = sum(g["multiplicity"] for g in eligible if t0[tuple(g["panel"])] > 0)
+    excluded = sum(g["multiplicity"] for g in eligible if t0[tuple(g["panel"])] == 0)
+    require(sum(g["multiplicity"] for g in groups) == bc["source_numeric_positions_reused"] == 570
+            and (matches,excluded) == (bc["matched_both"],bc["excluded_both"]) == (84,63),
+            "Black tyranno prior catalogue reuse")
+    candidate, = gr["candidate_comparisons"]
+    require(candidate["template_id"] == gc["template_id"] == 274
+            and candidate["row_sha256"] == gc["row_sha256"]
+            and candidate["bounds"] == gc["conditional_birth_bounds"], "Gold flight candidate pin")
+    require([lo <= a <= b <= hi for (lo,hi),(a,b) in zip(candidate["bounds"],gold["reported_birth_bounds"])]
+            == gc["reported_marginal_intervals_contained"] == [True]*4, "Gold flight marginal containment")
+    tally = replay(candidate)
+    recommendations = [tuple(x["panel"]) for x in gold["recommendations_not_observed_panels"]]
+    require(all(tally[p] > 0 for p in recommendations), "Gold flight conditional recommendations")
+    groups = gr["sample_groups"]
+    endpoint, = data["partial_numeric_rows"]
+    require(sum(g["lines"][1]-g["lines"][0]+1 for g in groups) == endpoint["checked_catalogue_positions"] == 116
+            and not [g for g in groups if g["values"][1] == 120 or g["values"][2] == 1209]
+            and [g["lines"] for g in groups if tuple(g["values"][2:6]) in recommendations] == [[111,111]]
+            and endpoint["panel"] == [1209,None,None,None] and endpoint["initial_panel"] is None,
+            "Gold flight partial endpoint and recommendation dedup")
+    h = endpoint["conditional_hp_growth_if_reported_birth_range_applies"]
+    require(h["level_intervals"] == endpoint["level"]-1 == 119
+            and h["assumed_birth_hp_range"] == gold["reported_birth_bounds"][0]
+            and h["derived_range"] == [round((endpoint["hp"]-v)/119,6) for v in reversed(h["assumed_birth_hp_range"])]
+            and not h["same_individual_birth_verified"] and h["not_observed_growth"]
+            and data["summary"]["official_closures"] == 0, "Gold flight conditional HP arithmetic")
+    print("PET_GOLD_BLACK_CONTEXT_REPLAY_PASS reused=686 black_matches=84 black_exclusions=63 partial_endpoints=1 complete_new_trajectories=0 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1180,3 +1228,4 @@ if __name__ == "__main__":
     verify_evolution_panels()
     verify_cn_thunder_frog_discussions()
     verify_spirit_king_acquisition()
+    verify_gold_flight_black_tyranno_context()
