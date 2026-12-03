@@ -1,0 +1,83 @@
+name: PET Yanggesi exact comparison source probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pet-yanggesi-source-probe.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: gavinlinasd/StoneAge
+          ref: 1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56
+          persist-credentials: false
+          sparse-checkout: |
+            gmsv/data/group1.txt
+            gmsv/data/enemy1.txt
+            gmsv/data/encount.txt
+            gmsv/data/enemybase1.txt
+          sparse-checkout-cone-mode: false
+      - name: Exact Git objects and narrow encounter group projection
+        run: |
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from collections import Counter
+          commit = "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56"
+          assert subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip() == commit
+          pins = [
+              ("gmsv/data/group1.txt", "1be75eb3e56ab16d4b433146ec59538ad651c874", 24, 1392),
+              ("gmsv/data/enemy1.txt", "bf245a391adeace09915b6e425754b54ab69a8f6", 34, 2958),
+              ("gmsv/data/encount.txt", "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f", 33, 1197),
+              ("gmsv/data/enemybase1.txt", "a19a508975e3a982fada323861b35b2edab79349", 56, 1816),
+          ]
+          tables, source = [], []
+          for path, pin, width, count in pins:
+              raw = subprocess.check_output(["git","show",commit+":"+path])
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == pin
+              rows = [[x.strip() for x in line.strip().split(b",")] for line in raw.splitlines()
+                      if line.strip() and not line.lstrip().startswith(b"#")]
+              assert len(rows) == count and all(len(x) == width for x in rows)
+              source.append(dict(path=path,blob=pin,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),rows=len(rows)))
+              tables.append(rows)
+          g,e,c,b = tables
+          def n(x): return int(x) if x else -1
+          def unique(rows,col,value):
+              out = [(i+1,r) for i,r in enumerate(rows) if n(r[col]) == value]
+              assert len(out) == 1, (col,value,len(out))
+              return out[0]
+          def level(row):
+              lo, hi = n(row[5]),n(row[6])
+              if lo == 0: lo = hi
+              return sorted([lo,hi])
+          ordinal, row = unique(c,0,854) if sum(n(x[0]) == 854 for x in c)==1 else (811,c[810])
+          assert ordinal == 811 and list(map(n,row[:6])) == [854,60341,29,14,26,16]
+          assert list(map(n,row[10:15])) == [1042,999,1000,1001,1002]
+          assert list(map(n,row[20:25])) == [1,25,25,25,25]
+          result = []
+          for slot,(gid,gw) in enumerate(zip(map(n,row[10:20]),map(n,row[20:30]))):
+              if gid < 0 or gw <= 0: continue
+              g_ord,gr = unique(g,1,gid)
+              members = []
+              for mslot,(eid,ew) in enumerate(zip(map(n,gr[4:14]),map(n,gr[14:24]))):
+                  if eid < 0 or ew <= 0: continue
+                  e_ord,inst = unique(e,3,eid)
+                  b_ord,base = unique(b,6,n(inst[4]))
+                  members.append(dict(slot=mslot,enemy_id=eid,enemy_row_ordinal=e_ord,template_id=n(inst[4]),
+                                      base_row_ordinal=b_ord,level=level(inst),pet_flag=n(inst[13]),weight=ew))
+              assert len({m["enemy_id"] for m in members}) == len(members)
+              result.append(dict(slot=slot,group_id=gid,group_row_ordinal=g_ord,weight=gw,
+                                 item_gate_literals=list(map(n,gr[2:4])),members=members))
+          one = [m for m in result[0]["members"] if m["enemy_id"]==1660]
+          assert len(one)==1 and one[0]["template_id"]==755 and one[0]["level"]==[1,1] and one[0]["pet_flag"]==1
+          doc=dict(schema="stoneage.pet.yanggesi.later_comparison_group_probe.r1",source_commit=commit,
+                   source=source,encounter_row_ordinal=ordinal,encounter_index=854,floor=60341,
+                   rectangle=list(map(n,row[2:6])),event_fields=list(map(n,row[30:33])),
+                   groups=result,official_capture_verified=False,same_deployment_verified=False,
+                   runtime_executed=False,original_assets_published=False)
+          print("YANGGESI_EXACT_PROJECTION "+json.dumps(doc,separators=(",",":")))
+          PY
