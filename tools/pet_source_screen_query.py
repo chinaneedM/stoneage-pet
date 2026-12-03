@@ -3338,7 +3338,7 @@ def recent_period_context(read=read_local):
         ("CN2004-70-first-person-growth-witness.json", "d53f389d6a3a78b1965bb92254816281a409126f"),
         ("CN2001-2002-TW2011-2012-growth-witness-screen.json", "f6cef16c66b2f59238d8567d83a6435ecdcad279"),
         ("TW2016-duanwu-zero-rebirth-growth-delta.json", "53cb2357248af56e22485f994823033d79792e8a"),
-        ("TW2004-snake-hunter-and-christmas-context.json", "63b0c6e3aae893b68dd292e5e65a991ecdfb4c02"),
+        ("TW2004-snake-hunter-and-christmas-context.json", "5d0d430faa5fced4e1e427be21bb4f9401d0968d"),
     )
     docs = [load(PREFIX + path, blob, read) for path, blob in pins]
     riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt = docs
