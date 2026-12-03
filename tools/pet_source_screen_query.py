@@ -3353,6 +3353,20 @@ def period_numeric_rows(read=read_local):
                 "reward_pools": saved_routes["later_reward_pool_configurations"],
                 "event_reward_matches_later_pool_verified": saved_routes["reused_2019_context"]["event_reward_matches_later_pool_verified"],
             }
+            exhibit_path = PREFIX + "TW2004-dark-uli-exhibition-package-candidate.json"
+            exhibit_blob = "8e3edeebd499c4c2f9501b06bd42523b4c2637b4"
+            exhibit = load(exhibit_path, exhibit_blob, read)
+            no_promotion(exhibit)
+            require(exhibit["prior"]["later_comparison"]["git_blob"] == BLACK_ULI_KING_SAVED_ROUTES[1]
+                    and exhibit["prior"]["later_comparison"]["template_id"] == candidate["template_id"]
+                    and exhibit["finding"]["same_identity_verified"] is False
+                    and exhibit["finding"]["actual_grant_verified"] is False
+                    and exhibit["preflight"]["active_hits"] == exhibit["preflight"]["historical_hits"] == [0, 0],
+                    "separate 2004 promotional context, not the 2019 event or verified template identity")
+            out[-1]["earlier_documentary_context_identity_unverified"] = {
+                "receipt": {"path": exhibit_path, "git_blob": exhibit_blob},
+                "scope": exhibit["scope"], "sources": exhibit["sources"], "finding": exhibit["finding"],
+            }
     seasonal = load(PREFIX + PERIOD_CN_SEASONAL[0], PERIOD_CN_SEASONAL[1], read)
     no_promotion(seasonal)
     require(seasonal["master_blob"] == MASTER and seasonal["archive"] == {
@@ -4855,6 +4869,19 @@ def verify_period_numeric(rows):
             and pig["黑烏力王"]["player_reported_reward_skill_literal"] == "黑烏利化"
             and pig["黑烏力王"]["advertised_enhanced_skill"] == "黑烏力化改", "TW2019 skill-state boundary")
     black_uli, = select_period_numeric(rows, name="黑烏力王", kind="REPORTED_EVENT_CONTEXT")
+    exhibit = black_uli["earlier_documentary_context_identity_unverified"]
+    require(len(exhibit["sources"]) == 2
+            and [s["date"] for s in exhibit["sources"]] == ["2004-07-21", "2004-08-02"]
+            and exhibit["sources"][0]["announced_pet_label"] == "暗黑烏力王"
+            and exhibit["sources"][0]["other_announced_pet"] == "猴年獸"
+            and exhibit["sources"][0]["price_twd"] == 599
+            and exhibit["sources"][1]["reported_sold_out"] is True
+            and exhibit["finding"]["same_identity_verified"] is False
+            and exhibit["finding"]["actual_grant_verified"] is False
+            and exhibit["finding"]["new_numeric_positions"] == exhibit["finding"]["official_closures"] == 0
+            and all("earlier_documentary_context_identity_unverified" not in r
+                    for r in rows if r is not black_uli),
+            "2004 exhibit context must stay distinct from 2019 grant and other pets")
     saved = black_uli["later_configuration_comparison"]
     require(saved["instance"]["template_id"] == 1147 and saved["instance"]["enemy_instance_id"] == 2493
             and saved["group"]["id"] == 1400 and saved["group"]["member_id"] == 2493
