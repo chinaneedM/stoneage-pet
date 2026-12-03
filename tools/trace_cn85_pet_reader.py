@@ -14,7 +14,7 @@ ABSOLUTE = re.compile(r"0x([0-9a-f]+)\b")
 CHAR_REGISTERS = re.compile(r"\b(?:[abcd][lh]|sil|dil)\b")
 
 
-def pe_literals(data):
+def pe_sections(data):
     assert data[:2] == b"MZ"
     start = struct.unpack_from("<I", data, 0x3C)[0]
     assert data[start:start + 4] == b"PE\0\0"
@@ -23,16 +23,31 @@ def pe_literals(data):
     optional = start + 24
     assert machine == 0x14C and struct.unpack_from("<H", data, optional)[0] == 0x10B
     base = struct.unpack_from("<I", data, optional + 28)[0]
-    hits = {name: [] for name in TABLE_FILES}
+    sections = []
     for i in range(count):
         section = optional + optional_size + i * 40
         _, rva, size, off = struct.unpack_from("<4I", data, section + 8)
         assert off + size <= len(data)
+        sections.append((base + rva, off, size))
+    return sections
+
+
+def pe_bytes(data, address, length):
+    for va, start, size in pe_sections(data):
+        if va <= address and address + length <= va + size:
+            offset = start + address - va
+            return data[offset:offset + length]
+    raise ValueError(f"Virtual span {address:#x}+{length:#x} is not file-backed")
+
+
+def pe_literals(data):
+    hits = {name: [] for name in TABLE_FILES}
+    for va, off, size in pe_sections(data):
         for name in TABLE_FILES:
             needle = name.encode("ascii") + b"\0"
             pos = data.find(needle, off, off + size)
             while pos != -1:
-                hits[name].append(base + rva + pos - off)
+                hits[name].append(va + pos - off)
                 pos = data.find(needle, pos + 1, off + size)
     return hits
 
@@ -62,6 +77,10 @@ def inspect(name, data):
                     literal_refs[key]["references"].append({"va": hex(addr), "following_calls": calls})
     return {
         "file_readers": literal_refs,
+        "key_load_and_copy": [[hex(addr - start), op, args] for addr, op, args in decoded
+                              if 0x25 <= addr - start <= 0x55 and op == "mov"],
+        "key_advance": [[hex(addr - start), op, args] for addr, op, args in decoded
+                        if 0xA6 <= addr - start <= 0xB9],
         "character_operations": [
             [hex(addr - start), op, args] for addr, op, args in decoded
             if op in {"cmp", "test", "and", "xor", "or", "add", "sub", "not", "neg", "mov", "movzx", "lea"}

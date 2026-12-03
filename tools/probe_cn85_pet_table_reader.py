@@ -92,16 +92,37 @@ def recover(report):
     return decoded
 
 
-def guarded_fixed_key_probes(raw):
-    results = []
-    for key in range(1, 256):
-        preserved = {0, 10, key, 10 ^ key}
-        decoded = bytes(value if value in preserved else value ^ key for value in raw)
-        rows = replay.classify_table(decoded)
-        if rows:
-            results.append({"key": key, "ids": [row["index"] for row in rows],
-                            "decoded_sha256": replay.digest(decoded)})
-    return results
+def key_from_nearby_client_data(name, exe):
+    # Each independently identified reader loads a byte from the end of this span.
+    addresses = {"sa_85_free.exe": 0x4BF3F0, "sa_25_payment.exe": 0x4A8340}
+    seed = trace.pe_bytes(exe, addresses[name] - 20, 21)
+    key, end, _ = seed.partition(b"\0")
+    assert end and 1 < len(key) <= 20
+    return key
+
+
+def guarded_cycle(raw, key, shift, per_line, crlf):
+    output = bytearray()
+    index = shift
+    if crlf:
+        raw = raw.replace(b"\r\n", b"\n")
+    for value in raw:
+        mask = key[index % len(key)]
+        output.append(value if value in (0, 10, mask, 10 ^ mask) else value ^ mask)
+        index = shift if value == 10 and per_line else index + 1
+    return bytes(output)
+
+
+def probe_cycle(raw, key):
+    matches = []
+    for shift in range(len(key)):
+        for per_line, crlf in ((True, False), (False, False), (True, True), (False, True)):
+            converted = guarded_cycle(raw, key, shift, per_line, crlf)
+            rows = replay.classify_table(converted)
+            if rows:
+                matches.append({"shift": shift, "line_reset": per_line, "text_crlf": crlf,
+                                "decoded_sha256": replay.digest(converted), "rows": rows})
+    return matches
 
 
 def run():
@@ -109,7 +130,11 @@ def run():
     decoded = recover(report)
     assert set(decoded) == set(replay.TARGETS) | set(PROGRAMS), "Authenticated inputs unavailable"
     report["static_trace"] = {name: trace.inspect(name, decoded[name]) for name in PROGRAMS}
-    report["guarded_fixed_key_probes"] = guarded_fixed_key_probes(decoded["petlifetype.bin"])
+    keys = {name: key_from_nearby_client_data(name, decoded[name]) for name in PROGRAMS}
+    report["key_material"] = {name: {"length": len(key), "sha256": replay.digest(key)}
+                              for name, key in keys.items()}
+    report["cycle_probes"] = {name: probe_cycle(decoded["petlifetype.bin"], key)
+                              for name, key in keys.items()}
     return report
 
 
