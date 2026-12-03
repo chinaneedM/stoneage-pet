@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.descendant_rebirth_static_core.r1",
   "date": "2026-12-04",
-  "status": "STATIC_SOURCE_PARTIAL",
+  "status": "STATIC_CORE_CALL_CHAIN_RESOLVED_RUNTIME_UNVERIFIED",
   "scope": "Retained community descendant implementation, not certified official historical PC deployment.",
   "original_assets_published": false,
   "same_deployment_verified": false,
@@ -38,6 +38,22 @@
         }
       ],
       "compiled_binary_verified": false
+    },
+    "total_function": {
+      "path": "gmsv/src/char/char_data.c",
+      "git_blob": "924238fa29c5fd06024721493e509c2bae305e59",
+      "lines": [
+        1726,
+        1761
+      ]
+    },
+    "creation_function": {
+      "path": "gmsv/src/char/enemy.c",
+      "git_blob": "65e5a2e352253a214407f07425427f539db5e863",
+      "lines": [
+        2461,
+        2563
+      ]
     }
   },
   "prior": {
@@ -146,7 +162,7 @@
     "integer_division": "C truncation toward zero; for nonnegative values equals floor",
     "helper_components_not_clamped_individually": true,
     "zero_denominator_not_guarded_in_excerpt": true,
-    "ans_formula_unresolved": true
+    "ans_formula_unresolved": false
   },
   "transition": {
     "lines": [
@@ -156,7 +172,7 @@
     "same_template_lookup": "ENEMY_TEMPNO == CHAR_PETID",
     "helper_removal_before_create": true,
     "create_function": "GetNewPet",
-    "create_definition_unresolved": true,
+    "create_definition_unresolved": false,
     "item_removal_ranges": [
       [
         19629,
@@ -176,14 +192,149 @@
   },
   "limits": [
     "No official same-version server/build authentication.",
-    "No claims about effective historical death, spirit-stone replenishment or fortune mechanics; hidden helper allocation may be changed elsewhere.",
-    "No full rebirth formula until GetAns and GetNewPet definitions are found.",
-    "No raw logs or private game assets published."
+    "Helper allocation mutation from stones, death, fortune and training remains untraced.",
+    "Full native RNG, exact binary/build and runtime execution not verified.",
+    "Separate alternate caller must not be silently normalized to NPC formula.",
+    "No raw logs or proprietary game assets published."
   ],
   "summary": {
-    "new_static_function_read": 1,
+    "static_function_definitions_read": 3,
+    "independent_c_arithmetic_cases": 7,
     "new_official_closures": 0,
     "new_numeric_pet_observations": 0
   },
-  "next": "Locate definitions of NPC_PetTransManGetAns and GetNewPet in same pinned source or distinguish missing linkage; trace helper parameter mutations and reproduce integer allocation with controlled tests, then compare other lineages. No repeat extraction of old NPC archive."
+  "next": "Validate static model against fixed synthetic cases, then trace helper allocation mutation and callers across preserved lineages. Do not equate descendant model with official retail rule.",
+  "total_formula": {
+    "level_cap": 130,
+    "helper_power": 5,
+    "helper_divisor": 100,
+    "helper_min_power": 1,
+    "helper_multiplier": 1.3,
+    "rank_divisor": "trunc((5-rank)*1.2)+5",
+    "level_baseline": 100,
+    "level_term_integer_division": "truncate toward zero, including negative values",
+    "cap_first": 150,
+    "cap_second_if_2trans": 200,
+    "helper_input_clamp_in_npc_caller": 150,
+    "comment_conflict": "GetAns comment says helper maximum 200; the NPC caller actually clamps sum to 150. Do not apply the comment's 200 as NPC input.",
+    "float_semantics": "binary32 division and four sequential binary32 multiplications; multiply by double literal 1.3 then assign float; truncate."
+  },
+  "creation": {
+    "level": 1,
+    "random_offsets": [
+      -2,
+      2
+    ],
+    "pack_before_ten_allocations": true,
+    "rank_after_offsets_thresholds": [
+      130,
+      100,
+      95,
+      85,
+      80,
+      0
+    ],
+    "rank_thresholds_differ_from_ordinary_birth": true,
+    "random_allocations": 10,
+    "allocation_destinations": 4,
+    "internal_stat_multiplier": "E_T_INITNUM because level=1",
+    "max_exp_setter_argument": 0,
+    "skill_slot_capacity": 7,
+    "skill_slots_rewritten": false,
+    "hp_set_to_compliance_max": true,
+    "owner_fields_rewritten": true,
+    "trans_count": "increment in _PET_2TRANS branch, else set 1",
+    "same_pet_index_returned": true,
+    "actual_runtime_verified": false,
+    "negative_or_overflow_work_components": "not normalized in source; exclude from portable model until C behavior is verified"
+  },
+  "other_caller": {
+    "path": "gmsv/src/char/char_data.c",
+    "lines": [
+      1702,
+      1724,
+      1763,
+      1803
+    ],
+    "scope": "PETTRANS_PetTransManStatus helper path, separate from NPC_PetTransManStatus",
+    "helper_invalid_index_fallback": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "valid_sum_clamp": 150,
+    "observed_expression": "work (first pet) multiplied by four; denominator total1 + sum(4*work_before), numerator base(second pet)+4*work(first pet)",
+    "same_as_npc_path": false,
+    "callers_and_runtime_unverified": true
+  },
+  "local_c_arithmetic_witness": {
+    "qualification": "Locally compiled standalone equivalent arithmetic, not original full server runtime; cc -O0 -ffp-contract=off. Seven uncapped outputs; capped and allocation checks in regression test.",
+    "columns": [
+      "helper_sum",
+      "target_sum",
+      "input_level",
+      "rank",
+      "helper_bonus",
+      "uncapped_answer"
+    ],
+    "rows": [
+      [
+        99,
+        100,
+        80,
+        0,
+        0,
+        99
+      ],
+      [
+        100,
+        100,
+        100,
+        0,
+        1,
+        101
+      ],
+      [
+        150,
+        100,
+        130,
+        0,
+        9,
+        111
+      ],
+      [
+        150,
+        145,
+        130,
+        5,
+        9,
+        160
+      ],
+      [
+        150,
+        190,
+        140,
+        5,
+        9,
+        205
+      ],
+      [
+        120,
+        100,
+        99,
+        0,
+        3,
+        103
+      ],
+      [
+        150,
+        130,
+        90,
+        5,
+        9,
+        137
+      ]
+    ]
+  }
 }
