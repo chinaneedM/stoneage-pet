@@ -461,6 +461,7 @@ BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855
 
 PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "74392949c191fa65d5ac7df24f2b1b5dfed5ac4f")
 PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "954d8feaf97e78c0a698ee69bc729d3eeb0af39e")
+PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", "3dcacf61acf5338fe9a091df648a796b58fd2f34")
 
 
 def period_numeric_rows(read=read_local):
@@ -3532,6 +3533,12 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_BRUTON_FORUM_DANA, "actors", i, actor, dana_source,
             "OPERATOR_EVENT_CONTEXT", actor["name"])
         out[-1]["dana_rite_context"] = forum_dana["dana_rite"]
+    thunder_frog = load(PREFIX + PERIOD_CN_THUNDER_FROG[0], PERIOD_CN_THUNDER_FROG[1], read)
+    no_promotion(thunder_frog)
+    discussion_sources = {source["id"]: source for source in thunder_frog["sources"]}
+    for field, kind in (("trajectories", "REPORTED_TRAJECTORY"), ("encounter_contexts", "REPORTED_WILD_CAPTURE")):
+        for i, row in enumerate(thunder_frog[field]):
+            add(PERIOD_CN_THUNDER_FROG, field, i, row, discussion_sources[row["source_id"]], kind, row["name"])
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4121,7 +4128,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":12,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4140,6 +4147,19 @@ def verify_period_numeric(rows):
     require(len([r for r in rows if r["kind"]=="REPORTED_RIDING" and r["record"]["reported_unreborn_growth"]["lower"] is None])==3,"upper only retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING")),"no new speculative join")
     require(len(select_period_numeric(rows,name="红人龙",kind="REPORTED_WILD_CAPTURE"))==1,"wild encounter lookup")
+    new_discussions = [row for row in rows if row["source"]["git_blob"] == PERIOD_CN_THUNDER_FROG[1]]
+    require(len(select_period_numeric(new_discussions, name="邦恩多斯", kind="REPORTED_TRAJECTORY")) == 3,
+            "Three dated gold thunder dragon source rows")
+    gold_route, frog_route = [row["record"] for row in select_period_numeric(new_discussions, kind="REPORTED_WILD_CAPTURE")]
+    gold_saved = gold_route["saved_configuration"]
+    frog_saved = frog_route["saved_configuration"]
+    require(gold_route["reported_item_id"] is None and gold_saved["item_gate_literals"] == [-1, -1]
+            and gold_saved["level_one_route"]["raw_rectangle"] == [614, 409, 481, 621]
+            and gold_saved["level_one_route"]["rectangle_inverted"]
+            and frog_route["original_requirement_event_id"] is None
+            and frog_saved["level_one_route"]["enemy_instance_id"] == 1624
+            and frog_saved["later_map_header"]["native_map_name"] == "天空之岛火之界"
+            and not frog_route["one_reported_lv1_panel"]["new_independent_panel"], "Capture and map evidence boundaries")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")

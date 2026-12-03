@@ -10,6 +10,7 @@ import json
 from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
+    PERIOD_CN_THUNDER_FROG,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1086,6 +1087,35 @@ def verify_evolution_panels():
     print("PET_EVOLUTION_PANEL_REPLAY_PASS panels=12 new_source_panels=11 repeated=1 element_conflicts=3 official_closures=0")
 
 
+def verify_cn_thunder_frog_discussions():
+    data = load(PREFIX + PERIOD_CN_THUNDER_FROG[0], PERIOD_CN_THUNDER_FROG[1], read_local)
+    no_promotion(data)
+    gold, frog = [load(data["pins"][key]["path"], data["pins"][key]["git_blob"], read_local)["rows"][i]
+                  for key, i in (("gold_catalogue", 4), ("frog_catalogue", 7))]
+    gold_model, = gold["candidate_comparisons"]
+    frog_model, = frog["candidate_comparisons"]
+    gold_tally, frog_tally = replay(gold_model), replay(frog_model)
+    for row in data["trajectories"]:
+        birth, end = row["initial"], row["endpoint"]
+        steps = end["level"] - birth["level"]
+        gain = [b - a for a, b in zip(birth["panel"], end["panel"])]
+        values = [format((Decimal(value) / steps).quantize(Decimal(".001"), rounding=ROUND_HALF_UP), "f")
+                  for value in (*gain, sum(gain[1:]))]
+        comparison = row["conditional_initial_panel_fit"]
+        require(row["rebirth_count"] is None and row["level_intervals"] == steps and row["panel_gain"] == gain
+                and values == [*row["reported_per_level"], row["reported_combat_growth_total"]]
+                and comparison["template_id"] == gold_model["template_id"]
+                and comparison["matching_compositions"] == gold_tally[tuple(birth["panel"])]
+                and comparison["same_numeric_panel_catalogue_lines"] == [
+                    g["lines"] for g in gold["sample_groups"] if g["values"][2:6] == birth["panel"]],
+                "Gold thunder dragon arithmetic and conditional initial-panel comparison")
+    frog_panel = data["encounter_contexts"][1]["one_reported_lv1_panel"]
+    require(frog_panel["conditional_template_id"] == frog_model["template_id"]
+            and frog_panel["matching_compositions"] == frog_tally[tuple(frog_panel["panel"])]
+            and data["summary"]["official_closures"] == 0,
+            "Lion frog conditional match and official boundary")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1112,3 +1142,4 @@ if __name__ == "__main__":
     verify_mainland_horse_panels()
     verify_sheep_honor_panels()
     verify_evolution_panels()
+    verify_cn_thunder_frog_discussions()
