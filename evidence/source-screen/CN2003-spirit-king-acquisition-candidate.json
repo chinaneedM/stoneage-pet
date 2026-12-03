@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.cn2003.spirit_king_acquisition_candidate.r1",
   "date": "2026-12-03",
-  "status": "CANDIDATE_PENDING_TRACKED_PREFLIGHT_AND_QUERY_INTEGRATION",
+  "status": "QUALIFIED_PERIOD_PLAYER_CONTEXT_NOT_OFFICIAL_REWARD",
   "original_assets_published": false,
   "same_deployment_verified": false,
   "scope": "Dated PC player account, source-scoped static comparisons, no official historical issuance or gameplay promotion.",
@@ -13,7 +13,21 @@
     "expected_source_urls": [
       "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html?_platform=PC",
       "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html"
-    ]
+    ],
+    "accepted_run": 47137691225,
+    "accepted_job": 144364218405,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "control_hits": {
+      "active": 13,
+      "historical": 3
+    }
   },
   "source": {
     "url": "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html?_platform=PC",
@@ -71,117 +85,22 @@
     "prior_frog": {
       "path": "evidence/source-screen/CN2003-bangen-thunder-and-lion-frog-candidate.json",
       "git_blob": "3dcacf61acf5338fe9a091df648a796b58fd2f34"
-    }
-  },
-  "reward": {
-    "source_label": "黑羊",
-    "level": 1,
-    "role": "REPORTED_DIRECT_QUEST_REWARD",
-    "printed_panel": [
-      9,
-      10,
-      9,
-      52
-    ],
-    "hp_inferred": 52,
-    "order_of_other_three_fields_explicit": false,
-    "friend_max_reported_hp": 57,
-    "friend_other_stats": null,
-    "rebirth_count": null,
-    "official_reward_verified": false,
-    "earlier_reward_already_documented": true,
-    "identity_context": {
-      "reference_url": "https://news.17173.com/z/stoneage/chongwu/pet10.htm",
-      "reference_scope": "Already indexed undated legacy catalogue; name/nickname bridge, player range and product acquisition claim, not same deployment.",
-      "name_candidate": "邦达霍恩",
-      "template_name": "邦達霍恩",
-      "template_id": 315,
-      "master_pointer": [
-        "pet_flag_1_field_projections",
-        177
-      ],
-      "row_sha256": "bae2892dc4d4c986b9ffb328eb186948a80f5a3ea64e4ffc1c5a7a83ef5cc22c",
-      "elements": [
-        0,
-        0,
-        50,
-        50
-      ],
-      "skill_slot_capacity": 7,
-      "reported_marginal_ranges": [
-        [
-          48,
-          57
-        ],
-        [
-          9,
-          12
-        ],
-        [
-          7,
-          10
-        ],
-        [
-          9,
-          12
-        ]
-      ],
-      "same_individual_identity_verified": false
     },
-    "conditional_model": {
-      "template_base": [
-        20,
-        28,
-        20,
-        32
-      ],
-      "init_num": 30,
-      "offset_range": [
-        -2,
-        2
-      ],
-      "allocation_total": 10,
-      "allocation_compositions": 286,
-      "enumerated_offset_allocation_combinations": 178750,
-      "panel_order": [
-        "hp",
-        "attack",
-        "defense",
-        "agility"
-      ],
-      "all_distinct_plausible_panels": [
-        {
-          "panel": [
-            52,
-            9,
-            10,
-            9
-          ],
-          "matching_compositions": 100
-        },
-        {
-          "panel": [
-            52,
-            9,
-            9,
-            10
-          ],
-          "matching_compositions": 126
-        },
-        {
-          "panel": [
-            52,
-            10,
-            9,
-            9
-          ],
-          "matching_compositions": 1139
-        }
-      ],
-      "original_field_order_verified": false,
-      "probability_computed": false,
-      "conditional_model_replay": "ECMASCRIPT_ENUMERATION_WITH_FLOAT32_HP_AND_DOUBLE_ATTACK_DEFENSE",
-      "official_birth_verified": false
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-26-compressed.json",
+      "git_blob": "eb57707b0d7c99b0a4c3eb063fb8af28d3bca29e",
+      "pointer": [
+        "rows",
+        4
+      ]
+    },
+    "legacy": {
+      "path": "evidence/source-screen/legacy-antelope-catalogue-joint-birth.json",
+      "git_blob": "c03c6f611147527c796a5a9546129953d72ebbfb",
+      "pointer": [
+        "rows",
+        4
+      ]
     }
   },
   "wild_capture_contexts": [
@@ -280,7 +199,11 @@
         "name": "天空之岛水之界",
         "blob": "80f01f7dab7c8d4dc9c4cebfd326ce3cd5775864"
       },
-      "official_capture_verified": false
+      "official_capture_verified": false,
+      "name": "洛克司",
+      "qualification": "DATED_PLAYER_REPORTED_WILD_CAPTURE",
+      "location_precision": "REPORTED_NAMED_MAP",
+      "same_deployment_verified": false
     },
     {
       "name_as_written": "里昂蛙",
@@ -344,15 +267,164 @@
         }
       ],
       "new_original_configuration": false,
-      "official_capture_verified": false
+      "official_capture_verified": false,
+      "name": "里昂蛙",
+      "qualification": "DATED_PLAYER_REPORTED_WILD_CAPTURE",
+      "location_precision": "REPORTED_NAMED_MAP",
+      "same_deployment_verified": false
     }
   ],
   "summary": {
     "candidate_period_sources": 1,
     "candidate_context_rows": 3,
-    "new_independent_numeric_observations_pending_dedup": 1,
     "original_server_bytes_added": 0,
-    "official_closures": 0
+    "official_closures": 0,
+    "qualified_period_source_records": 1,
+    "qualified_context_rows": 3,
+    "distinct_reported_panel_in_checked_scope": 1,
+    "independent_individual_verified": false
   },
-  "next": "Inspect preflight exact-tree URL hits and existing black sheep panel records, replay model independently in Python and preserve unknown order. Verify query integration only after prior PR226 resolves; do not promote nickname or spelling candidate to same-deployment identity. Exact original frog exchange, grant callbacks, and reward configuration remain open."
+  "next": "Seek exact same-build reward generation or frog exchange/grant callbacks; if unavailable rotate to Yanggesi dated capture evidence and original encounter comparisons. Do not recount the earlier black sheep reward or frog route as new configuration.",
+  "reward_rows": [
+    {
+      "source_label": "黑羊",
+      "level": 1,
+      "role": "REPORTED_DIRECT_QUEST_REWARD",
+      "printed_panel": [
+        9,
+        10,
+        9,
+        52
+      ],
+      "hp_inferred": 52,
+      "order_of_other_three_fields_explicit": false,
+      "friend_max_reported_hp": 57,
+      "friend_other_stats": null,
+      "rebirth_count": null,
+      "official_reward_verified": false,
+      "earlier_reward_already_documented": true,
+      "identity_context": {
+        "reference_url": "https://news.17173.com/z/stoneage/chongwu/pet10.htm",
+        "reference_scope": "Already indexed undated legacy catalogue; name/nickname bridge, player range and product acquisition claim, not same deployment.",
+        "name_candidate": "邦达霍恩",
+        "template_name": "邦達霍恩",
+        "template_id": 315,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          177
+        ],
+        "row_sha256": "bae2892dc4d4c986b9ffb328eb186948a80f5a3ea64e4ffc1c5a7a83ef5cc22c",
+        "elements": [
+          0,
+          0,
+          50,
+          50
+        ],
+        "skill_slot_capacity": 7,
+        "reported_marginal_ranges": [
+          [
+            48,
+            57
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        "same_individual_identity_verified": false
+      },
+      "conditional_model": {
+        "template_base": [
+          20,
+          28,
+          20,
+          32
+        ],
+        "init_num": 30,
+        "offset_range": [
+          -2,
+          2
+        ],
+        "allocation_total": 10,
+        "allocation_compositions": 286,
+        "enumerated_offset_allocation_combinations": 178750,
+        "panel_order": [
+          "hp",
+          "attack",
+          "defense",
+          "agility"
+        ],
+        "all_distinct_plausible_panels": [
+          {
+            "panel": [
+              52,
+              9,
+              10,
+              9
+            ],
+            "matching_compositions": 100
+          },
+          {
+            "panel": [
+              52,
+              9,
+              9,
+              10
+            ],
+            "matching_compositions": 126
+          },
+          {
+            "panel": [
+              52,
+              10,
+              9,
+              9
+            ],
+            "matching_compositions": 1139
+          }
+        ],
+        "original_field_order_verified": false,
+        "probability_computed": false,
+        "conditional_model_replay": "ECMASCRIPT_ENUMERATION_WITH_FLOAT32_HP_AND_DOUBLE_ATTACK_DEFENSE",
+        "official_birth_verified": false,
+        "bounds": [
+          [
+            46,
+            64
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "distinct_panels": 875
+      },
+      "name": "黑羊",
+      "qualification": "DATED_PLAYER_REPORTED_DIRECT_QUEST_REWARD",
+      "panel_dedup": {
+        "checked_catalogue_positions": 11,
+        "checked_legacy_single_panels": 1,
+        "matching_catalogue_lines": [],
+        "matching_legacy_panel": false,
+        "distinct_numeric_panel_in_checked_scope": true,
+        "independent_individual_verified": false
+      }
+    }
+  ]
 }
