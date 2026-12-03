@@ -385,7 +385,13 @@
   "verification": {
     "local_previous_model_tests_passed": 11,
     "local_full_replay_completed": true,
-    "prior_marginals_exactly_equal": true
+    "prior_marginals_exactly_equal": true,
+    "code_replay_run": {
+      "run_id": 47062311630,
+      "head": "a9a3b4752127067cdb2f16619eece0cb49aa2d72",
+      "conclusion": "success",
+      "code_blob": "6b540643e934c6ead205a30b1512199aa5411373"
+    }
   },
   "limits": {
     "birth_model_is_same_cn85_deployment_verified": false,
@@ -396,6 +402,103 @@
     "same_build_payload": null,
     "original_assets_published": false
   },
-  "next": "Follow the source-qualified client shop index where executable bytes are available and validate table associations with a same-build paired product and payload or actual grant. For growth, prioritize original CN85 birth computation or additional independent level-one observations with known equipment and rebirth context.",
-  "original_assets_published": false
+  "next": "With client-side first-column indexing established, recover an authenticated table span and same-build evidence tying a product key to a named pet or reward payload. Keep historical screenshots as observations. Where the table remains unavailable, original CN85 birth computation or a qualified level-one sample with known equipment and rebirth context is the next route to compare values.",
+  "original_assets_published": false,
+  "native_shop_index": {
+    "status": "DUAL_BUILD_OFFLINE_STATIC_FIRST_COLUMN_RECORD_KEY_PROVEN",
+    "input_file": "shopsellitems.bin",
+    "source_numeric_column": 1,
+    "dataflow": "The first numeric parse result is saved on the parser's stack. After the documented argument cleanup, that local occupies offset 0x50. Both readers copy the value into the leading pair slot and insert the pair in the same index used by the lookup wrapper. The insert and finder compare signed 32-bit keys. Existing values start at node offset 0x10, and the miss path constructs a zero-initialized value.",
+    "node_key_offset_bytes": 12,
+    "node_payload_offset_bytes": 16,
+    "record_payload_bytes": 540,
+    "builds": {
+      "sa_85_free.exe": {
+        "parser": "0x425fc0",
+        "field1_value_store": "0x426022",
+        "record_key_copy": "0x426193",
+        "index_object": "0x610694",
+        "insert_call": "0x4261c2",
+        "insert": "0x425d60",
+        "insert_key_compare": "0x425d83",
+        "finder": "0x4263c0",
+        "finder_key_compare": "0x4263ea",
+        "finder_wrapper": "0x4264c0",
+        "finder_wrapper_call": "0x4264ca",
+        "present_payload_return": "0x426439",
+        "missing_payload_zeroing": "0x4263fd",
+        "missing_payload_return": "0x42642b",
+        "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+        "bounded_direct_call_operands_found": 0
+      },
+      "sa_25_payment.exe": {
+        "parser": "0x41d070",
+        "field1_value_store": "0x41d0d2",
+        "record_key_copy": "0x41d243",
+        "index_object": "0x5d9804",
+        "insert_call": "0x41d272",
+        "insert": "0x41ce10",
+        "insert_key_compare": "0x41ce33",
+        "finder": "0x41d470",
+        "finder_key_compare": "0x41d49a",
+        "finder_wrapper": "0x41d570",
+        "finder_wrapper_call": "0x41d57a",
+        "present_payload_return": "0x41d4e9",
+        "missing_payload_zeroing": "0x41d4ad",
+        "missing_payload_return": "0x41d4db",
+        "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+        "bounded_direct_call_operands_found": 0
+      }
+    },
+    "execution": {
+      "run_id": 47062311665,
+      "job_id": 144100579739,
+      "head": "a9a3b4752127067cdb2f16619eece0cb49aa2d72",
+      "conclusion": "success",
+      "probe_blob": "c8ff067fb6f2f85bc63819562f84131047099b2c",
+      "exact_associated_prefix": {
+        "start": 937247,
+        "end": 5131550,
+        "requested_bytes": 4194304,
+        "status": 206,
+        "content_range": "bytes 937247-5131550/1351371747",
+        "content_length": "4194304",
+        "response_bytes": 4194304,
+        "response_sha256": "da1cdc71a658188b4e82258fc571bb79c074cb5d7d18d3b45a12006189af3047",
+        "result": "EXACT_RANGE"
+      },
+      "capture": "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip"
+    },
+    "earlier_pair_join": {
+      "run_id": 47061878328,
+      "job_id": 144099121672,
+      "head": "602acc08889c2650f590203ef9c2898fa0fb099a",
+      "probe_blob": "4ec444393780c2220b9ecd5d9fac3f7b10107a76",
+      "verification": "VERIFIED_EXES_TABLE_TAIL_INCOMPLETE",
+      "table_span_attempts": [
+        {
+          "capture": "https://web.archive.org/web/20120508023725id_/http://download1.cinsgame.com/StoneAge.zip",
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "HTTPError",
+          "error": "HTTP Error 502: Bad Gateway"
+        },
+        {
+          "capture": "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip",
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "TimeoutError",
+          "error": "The read operation timed out"
+        }
+      ]
+    },
+    "external_website_product_id": null,
+    "server_grant_key": null,
+    "original_runtime_executed": false,
+    "lookup_origin_unresolved": "The bounded direct-call operand scan did not find callers of the wrapper. The source of the runtime lookup argument and any link to the period Web storefront still require evidence."
+  }
 }
