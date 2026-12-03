@@ -462,7 +462,7 @@ BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855
 PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "74392949c191fa65d5ac7df24f2b1b5dfed5ac4f")
 PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "954d8feaf97e78c0a698ee69bc729d3eeb0af39e")
 PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", "3dcacf61acf5338fe9a091df648a796b58fd2f34")
-PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "794b7293ae149dd83c29ccdc6b15484a9de7c60e")
+PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885bdc99c728b946752812be812c00ecfafad")
 
 
 def period_numeric_rows(read=read_local):
