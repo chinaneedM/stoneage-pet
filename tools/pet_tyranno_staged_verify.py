@@ -10,7 +10,7 @@ import json
 from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
-    PERIOD_CN_THUNDER_FROG,
+    PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1116,6 +1116,42 @@ def verify_cn_thunder_frog_discussions():
             "Lion frog conditional match and official boundary")
 
 
+def verify_spirit_king_acquisition():
+    data = load(PREFIX + PERIOD_CN2003_SPIRIT_KING[0], PERIOD_CN2003_SPIRIT_KING[1], read_local)
+    no_promotion(data)
+    reward, = data["reward_rows"]
+    model = reward["conditional_model"]
+    catpin = data["pins"]["catalogue"]
+    legpin = data["pins"]["legacy"]
+    cat = load(catpin["path"], catpin["git_blob"], read_local)["rows"][4]
+    legacy = load(legpin["path"], legpin["git_blob"], read_local)["rows"][4]
+    candidate, = cat["candidate_comparisons"]
+    require(candidate["template_id"] == reward["identity_context"]["template_id"] == 315
+            and candidate["row_sha256"] == reward["identity_context"]["row_sha256"]
+            and candidate["base"] == model["template_base"]
+            and candidate["initnum"] == model["init_num"]
+            and candidate["bounds"] == model["bounds"]
+            and candidate["distinct_panels"] == model["distinct_panels"], "Spirit King model pin")
+    tally = replay(candidate)
+    hp = reward["hp_inferred"]
+    from itertools import permutations
+    possibilities = {(hp, *p) for p in permutations(reward["printed_panel"][:3])}
+    observed = {tuple(x["panel"]): x["matching_compositions"] for x in model["all_distinct_plausible_panels"]}
+    require(possibilities == set(observed)
+            and all(tally[p] == n > 0 for p, n in observed.items())
+            and sum(tally.values()) == model["enumerated_offset_allocation_combinations"]
+            and not model["original_field_order_verified"] and not model["probability_computed"], "Spirit King independent panel replay")
+    groups = cat["sample_groups"]
+    legacy_panel = tuple(v[0] for v in legacy["birth_bounds"])
+    dedup = reward["panel_dedup"]
+    require(len(groups) == dedup["checked_catalogue_positions"] == 11
+            and [g["lines"] for g in groups if tuple(g["panel"]) in possibilities] == dedup["matching_catalogue_lines"] == []
+            and (legacy_panel in possibilities) == dedup["matching_legacy_panel"] == False
+            and not dedup["independent_individual_verified"]
+            and data["summary"]["official_closures"] == 0, "Spirit King bounded panel dedup")
+    print("PET_SPIRIT_KING_ACQUISITION_REPLAY_PASS compositions=178750 plausible_orders=3 distinct_panel_in_checked_scope=1 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1143,3 +1179,4 @@ if __name__ == "__main__":
     verify_sheep_honor_panels()
     verify_evolution_panels()
     verify_cn_thunder_frog_discussions()
+    verify_spirit_king_acquisition()
