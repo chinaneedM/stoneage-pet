@@ -1,922 +1,127 @@
 {
-  "schema": "stoneage.pet.cn2002_2004.growth_field_candidate.r1",
-  "status": "CANDIDATE_PENDING_TRACKED_SOURCE_PREFLIGHT_AND_REVIEW",
+  "schema": "stoneage.pet.cn2004.player_skill_context_overlay.r1",
+  "status": "DEDUPLICATED_EXISTING_SOURCE_FIELD_OVERLAY_PENDING_FINAL_CI",
   "date": "2026-12-03",
   "pet_base": "751d407495f9d6d4d622a7f2897ed1a32b124c97",
   "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
-  "pins": {
-    "master": {
-      "repository": "chinaneedM/stoneage-rebuild",
-      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
-      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
-      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+  "prior": {
+    "wild": {
+      "path": "evidence/source-screen/CN2002-wild-capture-growth.json",
+      "git_blob": "339e120d1aeedbe8fa92464fcbd72cd1666403f2",
+      "pointers": [
+        [
+          "growth_rows",
+          2
+        ],
+        [
+          "growth_rows",
+          3
+        ]
+      ],
+      "source_pointer": [
+        "sources",
+        1
+      ]
     },
     "ranges": {
-      "repository": "chinaneedM/stoneage-rebuild",
-      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
-      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
-      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
-    },
-    "prior_blue": {
-      "repository": "chinaneedM/stoneage-rebuild",
-      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
-      "path": "research/pets/PET-DETAIL-EVIDENCE24-2001-YANGQILUOSI-SINGLE-PET-LV1-LV71-R1.json",
-      "git_blob": "fc9724737a7657d23026314d8bada9a7774a088e"
+      "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+      "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+      "pointers": [
+        [
+          "trajectories",
+          1
+        ],
+        [
+          "rows",
+          0
+        ],
+        [
+          "rows",
+          1
+        ],
+        [
+          "rows",
+          2
+        ],
+        [
+          "rows",
+          3
+        ],
+        [
+          "rows",
+          4
+        ]
+      ],
+      "source_pointers": [
+        [
+          "sources",
+          1
+        ],
+        [
+          "sources",
+          2
+        ]
+      ]
     }
   },
-  "sources": [
-    {
-      "id": "MAR27_2002",
-      "url": "https://news.17173.com/z/stoneage/content/2002-3-27/n504_421013.html",
-      "date": "2002-03-27",
-      "lines": [
-        26,
-        31
-      ],
-      "qualification": "DIRECT_PLAYER_TEXT",
-      "exact_version": null
-    },
-    {
-      "id": "JUN22_2003",
-      "url": "https://news.17173.com/z/stoneage/content/2003-6-22/n29_945274.html",
-      "date": "2003-06-22",
-      "lines": [
-        14,
-        20
-      ],
-      "qualification": "DIRECT_PLAYER_TEXT",
-      "exact_version": null
-    },
-    {
-      "id": "JAN26_2004",
-      "url": "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html",
-      "date": "2004-01-26",
-      "lines": [
-        15,
-        25
-      ],
-      "qualification": "DIRECT_PLAYER_TEXT",
-      "exact_version": null
-    }
-  ],
-  "panel_order": [
-    "hp",
-    "attack",
-    "defense",
-    "agility"
-  ],
-  "element_order": [
-    "earth",
-    "water",
-    "fire",
-    "wind"
-  ],
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html?_platform=PC",
+    "date": "2004-01-26",
+    "lines": [
+      16,
+      21
+    ],
+    "kind": "DATED_PLAYER_TEXT",
+    "server_as_reported": "上海3",
+    "exact_build": null,
+    "raw_html_verified": false
+  },
   "rows": [
     {
-      "name": "斑尼迪克",
-      "source_id": "JAN26_2004",
-      "qualification": "DATED_PLAYER_REPORTED_REFERENCE_RANGE_NOT_CONTROLLED_SAMPLE",
-      "elements": [
-        0,
-        0,
-        10,
-        90
-      ],
-      "initial": [
-        [
-          60,
-          72
-        ],
-        [
-          15,
-          18
-        ],
-        [
-          8,
-          11
-        ],
-        [
-          8,
-          11
-        ]
-      ],
-      "reported_growth_ranges": [
-        [
-          10.2,
-          10.9
-        ],
-        [
-          2.6,
-          2.85
-        ],
-        [
-          1.45,
-          1.65
-        ],
-        [
-          1.4,
-          1.65
-        ]
-      ],
-      "reported_skill_capacity": 6,
-      "reported_skill_context": null,
-      "rebirth_status_for_range": null,
-      "individual_panel": null,
-      "actual_innate_skill_verified": false,
-      "candidates": [
-        {
-          "template_id": 812,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            296
-          ],
-          "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
-          "graphic": 100907,
-          "elements": [
-            0,
-            0,
-            10,
-            90
-          ],
-          "element_exact": true,
-          "conditional_initial_marginals": [
-            [
-              59,
-              76
-            ],
-            [
-              15,
-              19
-            ],
-            [
-              8,
-              12
-            ],
-            [
-              8,
-              12
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              60,
-              72
-            ],
-            [
-              15,
-              18
-            ],
-            [
-              8,
-              11
-            ],
-            [
-              8,
-              11
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            true,
-            true,
-            true,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              108,
-              190
-            ],
-            [
-              207,
-              300
-            ],
-            [
-              85,
-              165
-            ],
-            [
-              121,
-              205
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        },
-        {
-          "template_id": 1036,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            385
-          ],
-          "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
-          "graphic": 100907,
-          "elements": [
-            0,
-            0,
-            10,
-            90
-          ],
-          "element_exact": true,
-          "conditional_initial_marginals": [
-            [
-              63,
-              81
-            ],
-            [
-              16,
-              21
-            ],
-            [
-              9,
-              13
-            ],
-            [
-              8,
-              13
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              63,
-              72
-            ],
-            [
-              16,
-              18
-            ],
-            [
-              9,
-              11
-            ],
-            [
-              8,
-              11
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            false,
-            false,
-            false,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              112,
-              195
-            ],
-            [
-              211,
-              305
-            ],
-            [
-              90,
-              170
-            ],
-            [
-              126,
-              210
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            210,
-            30,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        }
-      ],
-      "official_range_verified": false,
-      "official_growth_verified": false
-    },
-    {
       "name": "佩露夏",
-      "source_id": "JAN26_2004",
-      "qualification": "DATED_PLAYER_REPORTED_REFERENCE_RANGE_NOT_CONTROLLED_SAMPLE",
-      "elements": [
-        0,
-        100,
-        0,
-        0
+      "prior_pointer": [
+        "rows",
+        1
       ],
-      "initial": [
-        [
-          60,
-          71
-        ],
-        [
-          13,
-          17
-        ],
-        [
-          8,
-          10
-        ],
-        [
-          8,
-          10
-        ]
-      ],
-      "reported_growth_ranges": [
-        [
-          9.7,
-          10.7
-        ],
-        [
-          2.3,
-          2.6
-        ],
-        [
-          1.4,
-          1.5
-        ],
-        [
-          1.4,
-          1.5
-        ]
-      ],
-      "reported_skill_capacity": null,
-      "reported_skill_context": "作者称当时特技尚未开放",
-      "rebirth_status_for_range": null,
-      "individual_panel": null,
-      "actual_innate_skill_verified": false,
-      "candidates": [
-        {
-          "template_id": 777,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            261
-          ],
-          "row_sha256": "9f185b4be2c6dfdb35185995764239be26a4aab819794b939ace04d9360978b7",
-          "graphic": 100872,
-          "elements": [
-            0,
-            100,
-            0,
-            0
-          ],
-          "element_exact": true,
-          "conditional_initial_marginals": [
-            [
-              58,
-              75
-            ],
-            [
-              14,
-              18
-            ],
-            [
-              7,
-              11
-            ],
-            [
-              7,
-              12
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              60,
-              71
-            ],
-            [
-              14,
-              17
-            ],
-            [
-              8,
-              10
-            ],
-            [
-              8,
-              10
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            true,
-            false,
-            true,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              112,
-              195
-            ],
-            [
-              184,
-              275
-            ],
-            [
-              76,
-              155
-            ],
-            [
-              117,
-              200
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        }
-      ],
-      "official_range_verified": false,
-      "official_growth_verified": false
+      "line": 17,
+      "reported_special_skill_available": false,
+      "scope": "作者称当时尚未开放；未证具体服、版本或实际技能配置",
+      "official_innate_skill_verified": false
     },
     {
       "name": "凯恩",
-      "source_id": "JAN26_2004",
-      "qualification": "DATED_PLAYER_REPORTED_REFERENCE_RANGE_NOT_CONTROLLED_SAMPLE",
-      "elements": [
-        0,
-        0,
-        0,
-        100
+      "prior_pointer": [
+        "rows",
+        2
       ],
-      "initial": [
-        [
-          52,
-          62
-        ],
-        [
-          11,
-          13
-        ],
-        [
-          5,
-          7
-        ],
-        [
-          13,
-          15
-        ]
-      ],
-      "reported_growth_ranges": null,
-      "reported_skill_capacity": null,
-      "reported_skill_context": "MP功击：作者称攻击下降50%、损害对方50%MP",
-      "rebirth_status_for_range": null,
-      "individual_panel": null,
-      "actual_innate_skill_verified": false,
-      "candidates": [
-        {
-          "template_id": 918,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            320
-          ],
-          "row_sha256": "ec99430415c9df622f519608b612b260ac2851b31d2a773928ca13142f4c6c19",
-          "graphic": 101180,
-          "elements": [
-            0,
-            0,
-            0,
-            100
-          ],
-          "element_exact": true,
-          "conditional_initial_marginals": [
-            [
-              54,
-              72
-            ],
-            [
-              12,
-              16
-            ],
-            [
-              5,
-              9
-            ],
-            [
-              13,
-              17
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              54,
-              62
-            ],
-            [
-              12,
-              13
-            ],
-            [
-              5,
-              7
-            ],
-            [
-              13,
-              15
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            false,
-            false,
-            true,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              94,
-              175
-            ],
-            [
-              157,
-              245
-            ],
-            [
-              45,
-              120
-            ],
-            [
-              198,
-              290
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            506,
-            null,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        }
-      ],
-      "official_range_verified": false,
-      "official_growth_verified": false
+      "line": 18,
+      "reported_skill_label": "MP功击",
+      "reported_effect": {
+        "attack_change_percent": -50,
+        "opponent_mp_damage_percent": 50,
+        "mp_denominator": null,
+        "actual_damage_formula": null
+      },
+      "actual_availability_verified": false,
+      "official_innate_skill_verified": false
     },
     {
       "name": "艾迪希洛",
-      "source_id": "JAN26_2004",
-      "qualification": "DATED_PLAYER_REPORTED_REFERENCE_RANGE_NOT_CONTROLLED_SAMPLE",
-      "elements": [
-        50,
-        0,
-        0,
-        50
+      "prior_pointer": [
+        "rows",
+        3
       ],
-      "initial": [
-        [
-          60,
-          69
-        ],
-        [
-          15,
-          18
-        ],
-        [
-          6,
-          9
-        ],
-        [
-          10,
-          13
-        ]
-      ],
-      "reported_growth_ranges": null,
-      "reported_skill_capacity": null,
-      "reported_skill_context": "疾速攻击：作者称防-30%、敏+30%",
-      "rebirth_status_for_range": null,
-      "individual_panel": null,
-      "actual_innate_skill_verified": false,
-      "candidates": [
-        {
-          "template_id": 968,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            331
-          ],
-          "row_sha256": "5d3f9c8cd989f2448144c7243edeed5806b8c977d08ec17a3b4a6f933e81c3da",
-          "graphic": 101423,
-          "elements": [
-            50,
-            50,
-            0,
-            0
-          ],
-          "element_exact": false,
-          "conditional_initial_marginals": [
-            [
-              58,
-              77
-            ],
-            [
-              15,
-              20
-            ],
-            [
-              7,
-              11
-            ],
-            [
-              10,
-              15
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              60,
-              69
-            ],
-            [
-              15,
-              18
-            ],
-            [
-              7,
-              9
-            ],
-            [
-              10,
-              13
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            true,
-            true,
-            false,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              94,
-              175
-            ],
-            [
-              193,
-              285
-            ],
-            [
-              63,
-              140
-            ],
-            [
-              148,
-              235
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            542,
-            null,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        }
-      ],
-      "official_range_verified": false,
-      "official_growth_verified": false
-    },
-    {
-      "name": "帖拉所伊朵",
-      "source_id": "JAN26_2004",
-      "qualification": "DATED_PLAYER_REPORTED_REFERENCE_RANGE_NOT_CONTROLLED_SAMPLE",
-      "elements": [
-        0,
-        0,
-        50,
-        50
-      ],
-      "initial": [
-        [
-          46,
-          58
-        ],
-        [
-          11,
-          14
-        ],
-        [
-          8,
-          11
-        ],
-        [
-          5,
-          7
-        ]
-      ],
-      "reported_growth_ranges": null,
-      "reported_skill_capacity": null,
-      "reported_skill_context": null,
-      "rebirth_status_for_range": null,
-      "individual_panel": null,
-      "actual_innate_skill_verified": false,
-      "candidates": [
-        {
-          "template_id": 304,
-          "master_pointer": [
-            "pet_flag_1_field_projections",
-            172
-          ],
-          "row_sha256": "1d4137af4e88529d58134272bb37492e83233ce492ea0ece1753945b4bab1f3b",
-          "graphic": 100374,
-          "elements": [
-            0,
-            0,
-            50,
-            50
-          ],
-          "element_exact": true,
-          "conditional_initial_marginals": [
-            [
-              47,
-              63
-            ],
-            [
-              10,
-              14
-            ],
-            [
-              8,
-              12
-            ],
-            [
-              5,
-              9
-            ]
-          ],
-          "overlap_marginals": [
-            [
-              47,
-              58
-            ],
-            [
-              11,
-              14
-            ],
-            [
-              8,
-              11
-            ],
-            [
-              5,
-              7
-            ]
-          ],
-          "reported_interval_contained_by_model": [
-            false,
-            true,
-            true,
-            true
-          ],
-          "conditional_internal_growth_marginals": [
-            [
-              94,
-              175
-            ],
-            [
-              148,
-              235
-            ],
-            [
-              103,
-              185
-            ],
-            [
-              85,
-              165
-            ]
-          ],
-          "configured_skill_slots": [
-            1,
-            2,
-            30,
-            null,
-            null,
-            null,
-            null
-          ],
-          "official_same_deployment_verified": false
-        }
-      ],
-      "official_range_verified": false,
-      "official_growth_verified": false
-    },
-    {
-      "name": "黄虎",
-      "source_id": "MAR27_2002",
-      "qualification": "PLAYER_REPORTED_INITIAL_AND_AGGREGATE_GROWTH",
-      "initial_panel": [
-        41,
-        9,
-        5,
-        6
-      ],
-      "reported_aggregate_growth": 4.85,
-      "end_level": null,
-      "end_panel": null,
-      "rebirth_count": null,
-      "nickname_mapping": null,
-      "official_growth_verified": false
-    },
-    {
-      "name": "红人龙",
-      "source_id": "MAR27_2002",
-      "qualification": "PLAYER_REPORTED_INITIAL_AND_AGGREGATE_GROWTH",
-      "initial_panel": [
-        46,
-        11,
-        6,
-        5
-      ],
-      "reported_aggregate_growth": 4.85,
-      "end_level": null,
-      "end_panel": null,
-      "rebirth_count": null,
-      "nickname_mapping": null,
-      "official_growth_verified": false
-    },
-    {
-      "name": "机豹",
-      "source_id": "JUN22_2003",
-      "qualification": "PLAYER_REPORTED_GROWTH_DISPLAY_SERIES_NO_RAW_PANELS",
-      "observations": [
-        {
-          "level_interval": [
-            1,
-            2
-          ],
-          "reported": 6.1
-        },
-        {
-          "level_interval": [
-            2,
-            3
-          ],
-          "reported": 5.9
-        },
-        {
-          "level_interval": [
-            30,
-            31
-          ],
-          "reported": 5.79
-        },
-        {
-          "level_interval": [
-            31,
-            32
-          ],
-          "reported": 5.78
-        },
-        {
-          "level_context": 60,
-          "reported_series": [
-            5.76,
-            5.74,
-            5.72,
-            5.77,
-            5.74,
-            5.72
-          ],
-          "exact_levels": null
-        },
-        {
-          "level_context": 85,
-          "reported_series": [
-            5.754,
-            5.756,
-            5.753
-          ],
-          "exact_levels": null
-        }
-      ],
-      "author_estimate": 5.75,
-      "initial_panel": null,
-      "endpoint_panel": null,
-      "rebirth_count": null,
-      "display_definition_verified": false,
-      "nickname_mapping": null,
-      "official_growth_verified": false
+      "line": 20,
+      "reported_skill_label": "疾速攻击",
+      "reported_effect": {
+        "defense_change_percent": -30,
+        "agility_change_percent": 30
+      },
+      "official_innate_skill_verified": false
     }
   ],
   "preflight": {
-    "status": "PENDING",
+    "status": "PRIOR_RUN_PASSED_ALIAS_FALSE_NEGATIVE_IDENTIFIED",
     "base_commit": "751d407495f9d6d4d622a7f2897ed1a32b124c97",
     "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
     "expected_source_urls": [
@@ -931,22 +136,146 @@
       "failed_run": 47095871088,
       "failed_job": 144216538185,
       "reason": "Control used a tracking query absent in exact stored URL; non-Sina URL normalization intentionally preserves query semantics. Corrected from exact pinned prior_blue.new_source.url; do not relax matching for arbitrary query parameters."
+    },
+    "run_id": 47097520837,
+    "job_id": 144222328181,
+    "head": "363054433c228c8774039909209207c3bfdaae46",
+    "results": [
+      {
+        "source_id": "MAR27_2002",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "prior": {
+          "path": "evidence/source-screen/CN2002-wild-capture-growth.json",
+          "git_blob": "339e120d1aeedbe8fa92464fcbd72cd1666403f2",
+          "pointers": [
+            [
+              "growth_rows",
+              2
+            ],
+            [
+              "growth_rows",
+              3
+            ]
+          ],
+          "source_pointer": [
+            "sources",
+            1
+          ]
+        }
+      },
+      {
+        "source_id": "JUN22_2003",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "prior": {
+          "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+          "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+          "pointers": [
+            [
+              "trajectories",
+              1
+            ],
+            [
+              "rows",
+              0
+            ],
+            [
+              "rows",
+              1
+            ],
+            [
+              "rows",
+              2
+            ],
+            [
+              "rows",
+              3
+            ],
+            [
+              "rows",
+              4
+            ]
+          ],
+          "source_pointers": [
+            [
+              "sources",
+              1
+            ],
+            [
+              "sources",
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "source_id": "JAN26_2004",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "actual_prior": {
+          "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+          "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+          "pointers": [
+            [
+              "trajectories",
+              1
+            ],
+            [
+              "rows",
+              0
+            ],
+            [
+              "rows",
+              1
+            ],
+            [
+              "rows",
+              2
+            ],
+            [
+              "rows",
+              3
+            ],
+            [
+              "rows",
+              4
+            ]
+          ],
+          "source_pointers": [
+            [
+              "sources",
+              1
+            ],
+            [
+              "sources",
+              2
+            ]
+          ]
+        },
+        "root_cause": "_platform=PC omitted in candidate URL, present in accepted source URL",
+        "source_reread": true
+      }
+    ],
+    "normalization_fix": {
+      "path": "tools/pet_source_url_preflight.py",
+      "git_blob": "b20116cf518f4c6c091256a9970f9f9c709518e2",
+      "rule": "Only legacy 17173 StoneAge article paths, empty query versus exact _platform=PC. Other query semantics retained. Final CI pending."
     }
   },
   "summary": {
-    "candidate_urls": 3,
-    "candidate_named_ranges": 5,
-    "candidate_partial_player_reports": 3,
-    "accepted_new_sources": 0,
+    "existing_numeric_rows_reused": 8,
+    "distinct_new_url_references": 0,
+    "new_numeric_rows": 0,
+    "new_query_rows": 0,
+    "skill_context_overlays": 3,
     "official_closures": 0
   },
   "limits": [
-    "2004 figures are period player reference ranges, not verified measured extrema; do not assume birth/ordinary growth limits.",
-    "Five printed names have six source-scoped candidate templates, not identity. 艾迪希洛 attributes conflict; no alias promotion.",
-    "黄虎 and 红人龙 are literal nicknames and not joined to specific template IDs; no end panel, denominator or verified rebirth state.",
-    "机豹 values are reported growth displays; exact display semantics and individual level endpoints are unknown. No synthetic trajectory.",
-    "The 2001 author blue-dragon trajectory is already recovered; no repeat extraction. No private server sources."
+    "No duplicate initial ranges or growth sequences. Three skill descriptions are source context only; no original effect computation, learned/innate skill or availability validation.",
+    "2004 player text contains future-version expectations; do not promote to official implementation.",
+    "Prior source matched by dated article path and reread accepted variant, not raw-byte equivalence."
   ],
   "original_assets_published": false,
-  "next": "Inspect tracked preflight and prior exact pointers, then add only missing fields to existing query."
+  "next": "Do not repeat any of these three articles or eight numeric records. Use corrected URL preflight before full extraction; prioritize original client/server evidence and independent growth trajectories."
 }
