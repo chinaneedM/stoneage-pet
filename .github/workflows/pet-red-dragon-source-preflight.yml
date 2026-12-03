@@ -1,0 +1,56 @@
+name: PET red dragon tracked-source preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/CN2011-2012-red-dragon-route-delta-candidate.json'
+      - '.github/workflows/pet-red-dragon-source-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: historical-governance
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read candidate URL controls and inspect both pinned source trees
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "tools")
+          from pet_source_url_preflight import report
+          receipt = json.loads(pathlib.Path("evidence/source-screen/CN2011-2012-red-dragon-route-delta-candidate.json").read_text())
+          plan = receipt["preflight"]
+          assert os.environ["BASE"] == plan["base_commit"]
+          urls = [plan["prior_known_control"], plan["archive_control"], *plan["expected_source_urls"]]
+          reports = [report(u, ".", os.environ["BASE"], "historical-governance", plan["archive_commit"]) for u in urls]
+          assert reports[0]["active"]["hits"], "known active control missing"
+          assert reports[1]["historical"]["hits"], "known archive control missing"
+          for entry in reports:
+              print("PREFLIGHT_URL", entry["requested_url"], entry["decision"])
+              for lane in ("active", "historical"):
+                  result = entry[lane]
+                  print("PREFLIGHT_LANE", lane, result["commit"], len(result["hits"]))
+                  for hit in result["hits"]:
+                      print("PREFLIGHT_HIT", lane, hit["path"], hit.get("pointer", hit.get("line")))
+          pathlib.Path("red-dragon-preflight-report.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-dragon-preflight-report
+          path: red-dragon-preflight-report.json
+          retention-days: 7
