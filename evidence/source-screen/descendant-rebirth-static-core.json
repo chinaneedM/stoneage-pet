@@ -1,0 +1,189 @@
+{
+  "schema": "stoneage.pet.descendant_rebirth_static_core.r1",
+  "date": "2026-12-04",
+  "status": "STATIC_SOURCE_PARTIAL",
+  "scope": "Retained community descendant implementation, not certified official historical PC deployment.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "base": {
+    "pet_commit": "1dfb6855bddf94e465248139794f12234a0e4ae0",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+  },
+  "upstream": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "source": {
+      "path": "gmsv/src/npc/npc_transmigration.c",
+      "git_blob": "adf3b3c07053e8ed120cb614203f71de65c0eb8e",
+      "lines": [
+        1435,
+        1754
+      ],
+      "bytes": 52693
+    },
+    "version": {
+      "path": "gmsv/src/include/version.h",
+      "git_blob": "af6c866fd609a39e2960236275f6bf39e7f47b2c",
+      "flags": [
+        {
+          "line": 84,
+          "name": "_PET_TRANS",
+          "defined": true
+        },
+        {
+          "line": 511,
+          "name": "_PET_2TRANS",
+          "defined": true
+        }
+      ],
+      "compiled_binary_verified": false
+    }
+  },
+  "prior": {
+    "npc_receipt": {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/recovered/STONEAGE-GAMEPLAY01-ORIGINAL-FAMILY-ARENA-PET-REBIRTH-R1.json",
+      "git_blob": "d0e35bef1a60fdff1822a3b48c0c5230220e81f4",
+      "scope": "Mixed25 NPC parameter only; do not assert same deployment"
+    },
+    "growth_core": {
+      "path": "research/mechanics/STONEAGE-PET-GROWTH-CORE-R1.md",
+      "git_blob": "568f461f31370a1b537d42791a1d333597672e77",
+      "scope": "already documented ordinary growth, not new evidence"
+    },
+    "historical_pairs": {
+      "path": "evidence/source-screen/CN2002-2003-rebirth-trajectories-candidate.json",
+      "git_blob": "a4426f5c593398bfb6a97b117f6502a2568eaa40",
+      "scope": "player testimony, no hidden parameter values"
+    }
+  },
+  "eligibility": {
+    "selected_pet": {
+      "lines": [
+        1435,
+        1471
+      ],
+      "min_level": 80,
+      "fusion_flag_1_excluded": true,
+      "ridden_excluded_if_2trans": true,
+      "excluded_pet_ids_default": [
+        718
+      ],
+      "excluded_pet_ids_2trans": [
+        718,
+        401
+      ],
+      "max_prior_rebirth_default": 0,
+      "max_prior_rebirth_2trans": 1
+    },
+    "owner": {
+      "lines": [
+        1497,
+        1552
+      ],
+      "min_level": 80,
+      "event_flags": [
+        4,
+        69,
+        70
+      ],
+      "exactly_one_helper_id_candidate": true
+    },
+    "helper": {
+      "lines": [
+        1571,
+        1608
+      ],
+      "required_level": 79,
+      "owner_key_and_name_equal": true,
+      "allowed_ids_first_with_2trans": [
+        718,
+        401
+      ],
+      "allowed_ids_second_with_2trans": [
+        401
+      ],
+      "allowed_ids_without_2trans": [
+        718
+      ]
+    }
+  },
+  "allocation": {
+    "lines": [
+      1610,
+      1639
+    ],
+    "order": [
+      "vital",
+      "strength",
+      "toughness",
+      "dexterity"
+    ],
+    "packed_shifts": [
+      24,
+      16,
+      8,
+      0
+    ],
+    "byte_mask": 255,
+    "helper_sum_clamp": [
+      0,
+      150
+    ],
+    "target_weight": 4,
+    "helper_weight": 1,
+    "total_function": "NPC_PetTransManGetAns",
+    "inputs_without_2trans": [
+      "clamped_helper_sum",
+      "target_sum",
+      "target_level",
+      "target_rank"
+    ],
+    "additional_input_with_2trans": "prior_rebirth_count",
+    "denominator": "clamped_helper_sum + 4 * target_sum",
+    "component_numerator": "ans * (helper_component + 4 * target_component)",
+    "integer_division": "C truncation toward zero; for nonnegative values equals floor",
+    "helper_components_not_clamped_individually": true,
+    "zero_denominator_not_guarded_in_excerpt": true,
+    "ans_formula_unresolved": true
+  },
+  "transition": {
+    "lines": [
+      1641,
+      1753
+    ],
+    "same_template_lookup": "ENEMY_TEMPNO == CHAR_PETID",
+    "helper_removal_before_create": true,
+    "create_function": "GetNewPet",
+    "create_definition_unresolved": true,
+    "item_removal_ranges": [
+      [
+        19629,
+        19632
+      ],
+      [
+        19672,
+        19687
+      ],
+      [
+        19625,
+        19628
+      ]
+    ],
+    "end_event_flag": 71,
+    "full_runtime_executed": false
+  },
+  "limits": [
+    "No official same-version server/build authentication.",
+    "No claims about effective historical death, spirit-stone replenishment or fortune mechanics; hidden helper allocation may be changed elsewhere.",
+    "No full rebirth formula until GetAns and GetNewPet definitions are found.",
+    "No raw logs or private game assets published."
+  ],
+  "summary": {
+    "new_static_function_read": 1,
+    "new_official_closures": 0,
+    "new_numeric_pet_observations": 0
+  },
+  "next": "Locate definitions of NPC_PetTransManGetAns and GetNewPet in same pinned source or distinguish missing linkage; trace helper parameter mutations and reproduce integer allocation with controlled tests, then compare other lineages. No repeat extraction of old NPC archive."
+}
