@@ -26,10 +26,6 @@ jobs:
             /tools/
             /research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json
             /research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json
-      - name: Obtain the InstallShield data reader
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq unshield
       - name: Replay identified archive ranges
         working-directory: governance
         env:
