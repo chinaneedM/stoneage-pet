@@ -702,6 +702,30 @@ def period_numeric_rows(read=read_local):
         require(source["specific_version_stated"] is False, "unqualified version")
         add(mine_pin, "rows", i, row, source, "OPERATOR_EVENT_CONTEXT", row["name"])
         out[-1]["acquisition_route"] = mine["routes"][row["route_id"]]
+    field_pin = ("CN2011-seven-pet-field-comparison.json", "69acfb9bfef166b92a5a580ea16c7dd070210c79")
+    fields = load(PREFIX + field_pin[0], field_pin[1], read)
+    no_promotion(fields)
+    require(fields["pins"]["revision"]["git_blob"] == revision_pin[1]
+            and fields["pins"]["mine"]["git_blob"] == mine_pin[1]
+            and fields["pins"]["master"]["git_blob"] == MASTER, "field overlay source pins")
+    for i, row in enumerate(fields["rows"]):
+        source_blob = fields["pins"][row["source_pin"]]["git_blob"]
+        targets = [x for x in out if x["source"]["git_blob"] == source_blob
+                   and x["source"]["pointer"] == row["source_pointer"]]
+        require(len(targets) == 1 and targets[0]["name"] == row["name"], "field overlay exact context")
+        require(row["source_join"] == "EXPLICIT_PRINTED_NAME_COMPARISON_ONLY_NOT_IDENTITY"
+                and row["official_fields_closed"] == 0 and len(row["candidates"]) >= 1, "field comparison scope")
+        for c in row["candidates"]:
+            require(c["master_name"] == row["master_name"]
+                    and re.fullmatch(r"[0-9a-f]{64}", c["row_sha256"])
+                    and c["mixed25_exact_template_match"] == "EXACT_SHARED_TEMPLATE_ROW"
+                    and len(c["conditional_level1_marginals"]) == 4
+                    and len(c["conditional_internal_increment_marginals"]) == 4,
+                    "field comparison fingerprint")
+        targets[0]["conditional_field_comparison"] = {
+            "receipt": {"path": PREFIX + field_pin[0], "git_blob": field_pin[1], "pointer": ["rows", i]},
+            "panel_order": fields["panel_order"], "internal_increment_order": fields["internal_increment_order"],
+            "qualification": row["source_join"], "candidates": row["candidates"]}
     family=load(PREFIX+PERIOD_CN2012_FAMILY[0],PERIOD_CN2012_FAMILY[1],read)
     require(family["pins"]["master"]==MASTER and family["element_order"]==ranges["element_order"],"family source pins")
     fs={r["id"]:r for r in family["sources"]}
@@ -4524,6 +4548,20 @@ def verify_period_numeric(rows):
             and [r["record"]["route_id"] for r in mine_rows] == ["MINE_PERMIT", "MINE_PERMIT", "QUIZ_REWARD"]
             and mine_rows[0]["acquisition_route"] == mine_rows[1]["acquisition_route"]
             and mine_rows[2]["record"]["skill_is_innate"] is None, "mine and quiz field safety")
+    comparisons = {r["name"]: r["conditional_field_comparison"]["candidates"] for r in new_routes}
+    require({name: [c["template_id"] for c in cs] for name, cs in comparisons.items()} ==
+            {"巴朵兰恩": [106,303,724], "史卡鲁": [1110], "乌拉拉": [738], "格尔希洛": [766],
+             "奥卡洛斯": [100,301], "奇卡宝斯": [233], "左迪洛斯": [105,302]}, "field overlay candidate scope")
+    bad = comparisons["巴朵兰恩"]
+    require(bad[0]["conditional_level1_marginals"] == bad[1]["conditional_level1_marginals"]
+            != bad[2]["conditional_level1_marginals"]
+            and comparisons["史卡鲁"][0]["later_comparison_status"] == "SAME_ID_DIFFERENT_TAIL"
+            and comparisons["史卡鲁"][0]["mixed25_positive_routes"] == 0,
+            "variant and later-source boundaries")
+    require(comparisons["奥卡洛斯"][1]["mixed25_lv1_double_flag_routes"][0]["rectangle"] == [36,36,39,39]
+            and comparisons["奇卡宝斯"][0]["mixed25_lv1_double_flag_routes"][0]["rectangle"] == [3,5,7,9]
+            and all(40 in c["configured_skill_slots"] for c in comparisons["左迪洛斯"]),
+            "saved mine and quiz comparisons")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
