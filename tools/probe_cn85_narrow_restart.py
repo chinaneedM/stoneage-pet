@@ -128,6 +128,10 @@ def get_key(raw, native):
     assert len(cab)==needed
     exe=extract(row,cab[row["offset"]:needed])
     assert sha(exe)=="88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+    return key_from_exe(exe)
+
+
+def key_from_exe(exe):
     pe=struct.unpack_from("<I",exe,0x3c)[0]
     assert exe[pe:pe+4]==b"PE\0\0"
     count=struct.unpack_from("<H",exe,pe+6)[0]
@@ -233,6 +237,36 @@ def run():
     return report
 
 
+def local_members(directory):
+    """Use only authorized, already extracted original members; no network or publication."""
+    receipt=load(RECEIPT)
+    native=load(NATIVE)
+    album=load(ALBUM,GOV)
+    directory=Path(directory)
+    members={}
+    for row in receipt["members"]:
+        name=row["name"]
+        path=directory/name
+        assert path.is_file() and path.stat().st_size==row["bytes"], f"{name}: size mismatch"
+        raw=path.read_bytes()
+        assert sha(raw)==row["decoded_sha256"], f"{name}: SHA-256 mismatch"
+        assert hashlib.md5(raw).hexdigest()==row["member_md5"], f"{name}: MD5 mismatch"
+        members[name]=raw
+    exe_name="sa_85_free.exe"
+    exe_row=next(x for x in native["archive_recovery"]["executable_descriptors"]
+                 if x["name"]==exe_name and x["link_flags"]==2)
+    path=directory/exe_name
+    assert path.is_file() and path.stat().st_size==exe_row["bytes"], "executable size mismatch"
+    exe=path.read_bytes()
+    assert sha(exe)=="88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+    assert hashlib.md5(exe).hexdigest()==exe_row["member_md5"]
+    key=key_from_exe(exe)
+    return {"strategy":"AUTHORIZED_LOCAL_MEMBERS","result":"ORIGINAL_TABLES_AND_EXACT_LABEL_COMPARISON_VERIFIED",
+            "verified_members":{k:{"bytes":len(v),"sha256":sha(v)} for k,v in members.items()},
+            "verified_executable_sha256":sha(exe),"analysis":analyze(members,key,album),
+            "original_assets_published":False}
+
+
 def verify_album():
     album=load(ALBUM,GOV)
     named,unknown=album_index(album)
@@ -244,7 +278,14 @@ def verify_album():
 
 
 if __name__=="__main__":
-    import sys
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-album",action="store_true")
+    mode.add_argument("--local-members",type=Path)
+    mode.add_argument("--network",action="store_true")
+    args=parser.parse_args()
     verify_album()
-    if "--verify-album" not in sys.argv:
-        print("CN85_NARROW_RESTART="+json.dumps(run(),ensure_ascii=True,separators=(",",":")),flush=True)
+    if args.local_members is not None or args.network:
+        report=local_members(args.local_members) if args.local_members is not None else run()
+        print("CN85_NARROW_RESTART="+json.dumps(report,ensure_ascii=True,separators=(",",":")),flush=True)
