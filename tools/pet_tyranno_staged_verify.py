@@ -11,6 +11,7 @@ from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
     PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING, PERIOD_CN2003_GOLD_BLACK,
+    PERIOD_TW2006_ULI_KING,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1200,6 +1201,67 @@ def verify_gold_flight_black_tyranno_context():
     print("PET_GOLD_BLACK_CONTEXT_REPLAY_PASS reused=686 black_matches=84 black_exclusions=63 partial_endpoints=1 complete_new_trajectories=0 official_closures=0")
 
 
+def verify_uli_king_quest_context():
+    data = load(PREFIX + PERIOD_TW2006_ULI_KING[0], PERIOD_TW2006_ULI_KING[1], read_local)
+    no_promotion(data)
+    reward, = data["reward_rows"]
+    comparison = data["reward_comparison"]
+    catpin = data["pins"]["catalogue"]
+    cat = load(catpin["path"], catpin["git_blob"], read_local)["rows"][8]
+    candidate, = cat["candidate_comparisons"]
+    prior = comparison["catalogue"]
+    require(cat["web_id"] == 399 and cat["name"] == reward["name"] == "烏力王"
+            and candidate["template_id"] == comparison["template_id"] == 170
+            and candidate["row_sha256"] == comparison["source_row_sha256"]
+            and candidate["bounds"] == comparison["conditional_birth_bounds"]
+            and candidate["master_skill_slots"][:3] == comparison["configured_skill_ids"] == [1,2,631]
+            and candidate["master_elements"] == [10*v for v in reward["reported_elements"]]
+            and cat["reported_initial_skills"] == prior["matched_skill_labels"]
+            and cat["reported_birth_bounds"] == prior["reported_birth_bounds"]
+            and cat["reported_growth_bounds"] == prior["reported_growth_bounds"],
+            "Uli King pinned catalogue and conditional model")
+    tally = replay(candidate)
+    groups = cat["sample_groups"]
+    count = lambda g: g["ordinals"][1] - g["ordinals"][0] + 1
+    eligible = [g for g in groups if g["values"][:2] == [0,1] and any(g["values"][2:6])]
+    matches = sum(count(g) for g in eligible if tally[tuple(g["values"][2:6])] > 0)
+    excluded = sum(count(g) for g in eligible if tally[tuple(g["values"][2:6])] == 0)
+    require(sum(count(g) for g in groups) == prior["positions_reused"] == 23
+            and sum(count(g) for g in eligible) == prior["eligible_unreborn_level1"] == 11
+            and (matches,excluded) == (prior["conditional_matches"],prior["conditional_exclusions"]) == (10,1)
+            and prior["new_numeric_positions"] == 0, "Uli King independent prior numeric replay")
+    cap = data["capture_comparison"]
+    expected = [
+        ([97,640], [1,1], 28, [104,107], [140,143]),
+        ([92,566], [2,3], 64, [105,108], [141,144]),
+        ([338,549], [3,5], 31, [106,109], [142,145]),
+        ([604,363], [15,20], 54, [169,170], [255,256]),
+    ]
+    require([(r["point"],r["level"],r["area"],r["groups"],r["instances"]) for r in cap["rows"]]
+            == expected and cap["floor"] == 100 and cap["template_ids"] == [1,3],
+            "Uli King captured input coordinates and levels")
+    for row in cap["rows"]:
+        x,y = row["point"]
+        x1,y1,x2,y2 = row["rectangle"]
+        require(x1 <= x <= x2 and y1 <= y <= y2 and row["reported_level"] == row["level"],
+                "Uli King coordinate inside saved area")
+        for i, e in enumerate(row["route_evidence"]):
+            route, inst = e["route"], e["instance"]
+            require(len(route) == 7 and route[0] == row["area"] and route[2] == row["groups"][i]
+                    and route[4] == row["instances"][i] == inst["id"]
+                    and route[5] > 0 and route[6] > 0
+                    and e["template_id"] == inst["template_id"] == cap["template_ids"][i]
+                    and inst["level"] == row["level"] and inst["pet_flag"] == 1
+                    and e["route_pointer"][:3] == ["projection","mixed25_template_routes",2*i]
+                    and e["instance_pointer"][:2] == ["projection","instance_metadata"],
+                    "Uli King pinned positive route receipt")
+    require(not data["prior_source"]["independent_from_reprint_verified"]
+            and data["summary"]["new_independent_original_authors"] == 0
+            and data["summary"]["official_closures"] == 0 and not cap["official_capture_verified"]
+            and not reward["official_reward_verified"], "Uli King source independence and grant boundary")
+    print("PET_ULI_KING_QUEST_REPLAY_PASS prior_positions=23 eligible=11 matches=10 exclusions=1 coordinate_pairs=8 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1229,3 +1291,4 @@ if __name__ == "__main__":
     verify_cn_thunder_frog_discussions()
     verify_spirit_king_acquisition()
     verify_gold_flight_black_tyranno_context()
+    verify_uli_king_quest_context()
