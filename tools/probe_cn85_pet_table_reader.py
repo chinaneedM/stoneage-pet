@@ -52,13 +52,9 @@ def recover(report):
         header, {name: source[0] for name, source in PROGRAMS.items()}, 2 * 1024 * 1024
     )
     report["executable_descriptors"] = descriptor["targets"]
+    volume2 = members["data2.cab"]
     tables = replay.cabinet_rows(header)["targets"]
     programs = [physical_program(descriptor["targets"], name) for name in PROGRAMS]
-    return recover_described_members(members, programs, tables, report)
-
-
-def recover_described_members(members, programs, tables, report):
-    volume2 = members["data2.cab"]
     assert all(row["volume"] == 2 for row in programs + tables)
     prefix_size = max(member_end(row) for row in programs)
     assert prefix_size <= replay.ZIP_PREFIX_LIMIT - 2 * 1024 * 1024

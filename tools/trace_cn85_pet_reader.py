@@ -52,7 +52,8 @@ def pe_literals(data):
     return hits
 
 
-def disassemble(name, data):
+def inspect(name, data):
+    start, stop = TRANSFORMS[name]
     with TemporaryDirectory() as folder:
         path = Path(folder) / name
         path.write_bytes(data)
@@ -61,12 +62,6 @@ def disassemble(name, data):
     instructions = [(int(addr, 16), opcode, args.split(" #", 1)[0].strip())
                     for addr, opcode, args in INSTRUCTION.findall(output)]
     assert len(instructions) > 1000
-    return instructions
-
-
-def inspect(name, data):
-    start, stop = TRANSFORMS[name]
-    instructions = disassemble(name, data)
     decoded = [(addr, op, args) for addr, op, args in instructions if start <= addr < stop]
     assert decoded and decoded[0][0] == start
     literal_refs = {key: {"literal_va": [hex(v) for v in values], "references": []}

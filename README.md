@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [CN85 shop, activity and quest table structure](evidence/asset-comparison/CN85-native-shop-and-auxiliary-tables.json) records 551 nine-column shop rows, 15 eleven-column activity rows and two thirteen-column quest rows decoded from exact original installer members. Both independently verified shop runtimes read seven numeric columns and two text columns, with three pipe subfields read from column 9. The full original shop-to-album comparison is pending archive range access. NEXT validate the shop index consumer and product-to-pet payload identity; trace the activity and quest reader and reward links.
+
 - [CN85 original pet type labels](evidence/asset-comparison/CN85-petlifetype-native-labels.json) confirms seven numeric display labels from the exact `petlifetype.bin` using the 8.5 free and 2.5 payment readers from the same installer capture. IDs 1–7 are S, A, B, C, D, E and F classes. Both builds reproduce the archived member byte for byte on re-encoding. Individual pet assignments and growth rules remain open. Two shop-table dispatch references per build were located. NEXT trace the shop reader to its field meanings, locate the activity and quest loaders, and bind per-pet categories through original status or same-build tables.
 
 - [CN85 authenticated installer member replay](evidence/asset-comparison/CN85-authenticated-installer-member-replay.json) recovered four exact original client input payloads from 13,136,770 archived bytes. All 41,032 expanded bytes pass their cabinet descriptor MD5 checks, and the 303-byte pet type table also matches the earlier full-transfer SHA-256. The manual replay prints metadata only.

@@ -74,14 +74,7 @@ def exact_range(start, end, report):
     for _ in range(attempts):
         receipt, raw = zip_index.read_range(CAPTURE, start, end)
         report["requests"].append(receipt)
-        if raw is not None:
-            break
-        error_type = receipt.get("error_type")
-        transient_transport = error_type in ("TimeoutError", "ConnectionResetError", "URLError")
-        transient_gateway = error_type == "HTTPError" and receipt.get("error", "").startswith(
-            ("HTTP Error 502:", "HTTP Error 503:", "HTTP Error 504:")
-        )
-        if not (transient_transport or transient_gateway):
+        if raw is not None or receipt.get("error_type") not in ("TimeoutError", "ConnectionResetError", "URLError"):
             break
     return raw
 
