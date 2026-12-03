@@ -1,0 +1,285 @@
+{
+  "schema": "stoneage.pet.cn2002.tiger_red_dragon_comparison_overlay.r1",
+  "date": "2026-12-04",
+  "scope": "Comparison overlay on four accepted historical source positions. No new source, individual observation, query row, or official identity closure.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "base": {
+    "pet_commit": "c7e04aee8505f2912499d89c0d5e39dc2d50eb9e",
+    "pet_tree": "8a97bbfdbdfc929f6459031c3a67cc1760ce7883",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "governance_tree": "0c2a0069248bc2d6b08d1714c01c00594c0cb761"
+  },
+  "pins": {
+    "master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "legacy_tiger": {
+      "path": "evidence/source-screen/legacy-book-kakeru-tiger-joint-birth.json",
+      "git_blob": "9394d1a37e923530965893c3873907b04e6eecc1",
+      "pointer": [
+        "rows",
+        17
+      ]
+    },
+    "legacy_dragon": {
+      "path": "evidence/source-screen/legacy-hubaba-armadillo-human-dragon-joint-birth.json",
+      "git_blob": "ed6264ff42c3f4888388e52198c7ed49e1db1d32",
+      "pointer": [
+        "rows",
+        19
+      ]
+    },
+    "early_tiger": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-DETAIL-EVIDENCE07-CN2001-LEVEL1-20-NUMERIC-SOURCE-CLAIMS-R1.json",
+      "git_blob": "bd2b5d560c20663dcd22259d562aef8bef2ea90c",
+      "obs_id": "OBS-CN2001-MILK-LV1-0017",
+      "semantic_limit": "Source four numeric slots under three-stat heading; no formal fourth-stat confirmation."
+    }
+  },
+  "model": {
+    "method": "Reuse replay_goat_birth conditional work-panel model: four offsets -2..2, all nonnegative allocations sum 10; scale initnum; float32 HP rounding, truncate HP and combat values.",
+    "compositions_per_candidate": 178750,
+    "probability_interpretation": false,
+    "official_formula_verified": false
+  },
+  "rows": [
+    {
+      "name": "黄虎",
+      "prior_pointer": [
+        "growth_rows",
+        2
+      ],
+      "guide_pointer": [
+        "rows",
+        9
+      ],
+      "legacy_pin": "legacy_tiger",
+      "candidates": [
+        {
+          "template_id": 192,
+          "matching_compositions": 1454,
+          "distinct_panels": 479,
+          "bounds": [
+            [
+              34,
+              48
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        },
+        {
+          "template_id": 162,
+          "matching_compositions": 0,
+          "distinct_panels": 237,
+          "bounds": [
+            [
+              19,
+              29
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        }
+      ],
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-16-tigers.json",
+        "git_blob": "4792578c3a2f7256e390c202fc3ce8444a2a8929",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "positions": 377,
+        "level1": 333,
+        "zero_rebirth_level1": 320,
+        "matching_level1_positions": [],
+        "joint_panel_and_growth_matches": 0
+      },
+      "identity_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "name": "红人龙",
+      "prior_pointer": [
+        "growth_rows",
+        3
+      ],
+      "guide_pointer": [
+        "rows",
+        1
+      ],
+      "legacy_pin": "legacy_dragon",
+      "candidates": [
+        {
+          "template_id": 94,
+          "matching_compositions": 1246,
+          "distinct_panels": 753,
+          "bounds": [
+            [
+              43,
+              58
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "template_id": 695,
+          "matching_compositions": 175,
+          "distinct_panels": 600,
+          "bounds": [
+            [
+              36,
+              51
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+        "git_blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0",
+        "pointer": [
+          "rows",
+          3
+        ],
+        "positions": 422,
+        "level1": 375,
+        "zero_rebirth_level1": 319,
+        "matching_level1_positions": [
+          {
+            "line": 105,
+            "total": 4.54
+          },
+          {
+            "line": 110,
+            "total": 4.56
+          },
+          {
+            "line": 144,
+            "total": 4.63
+          }
+        ],
+        "joint_panel_and_growth_matches": 0
+      },
+      "identity_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "mechanic_conflict": {
+    "source_0_pointer": [
+      "sources",
+      1
+    ],
+    "source_1_pointer": [
+      "sources",
+      0
+    ],
+    "source_0": "Author reports no growth effect from deaths and non-full-HP upgrades; no controlled paired records.",
+    "source_1": "Author claims deaths below level 30 may affect growth and fortune/element/character can matter; no controlled paired records.",
+    "resolved": false,
+    "official_rule_verified": false
+  },
+  "preflight": {
+    "base_commit": "c7e04aee8505f2912499d89c0d5e39dc2d50eb9e",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://news.17173.com/z/stoneage/content/2002-3-27/n504_421013.html",
+      "https://news.17173.com/z/stoneage/content/2002-4-1/n638_554329.html"
+    ],
+    "no_match_not_proof_of_novelty": true,
+    "accepted_run": 47217753112,
+    "accepted_job": 144651635996,
+    "checked_head": "0d99ab197382a7b229685d475dc616fbf396192e",
+    "active_hits": [
+      2,
+      1
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "decision": "REUSE_EXISTING_POINTERS"
+  },
+  "summary": {
+    "existing_source_urls_reused": 2,
+    "existing_numeric_positions_reused": 4,
+    "existing_catalogue_positions_checked": 799,
+    "conditional_compositions": 715000,
+    "new_independent_sources": 0,
+    "new_numeric_positions": 0,
+    "new_query_rows": 0,
+    "official_closures": 0
+  },
+  "next": "Do not repeat these two articles or count the four positions again. Seek distinct paired endpoints or original runtime evidence. Reopen only on new data.",
+  "status": "DEDUPLICATED_EXISTING_ROWS_COMPARISON_ONLY",
+  "prior": {
+    "wild": {
+      "path": "evidence/source-screen/CN2002-wild-capture-growth.json",
+      "git_blob": "339e120d1aeedbe8fa92464fcbd72cd1666403f2",
+      "source_pointer": [
+        "sources",
+        1
+      ]
+    },
+    "guide": {
+      "path": "evidence/source-screen/CN2002-2003-growth-reference.json",
+      "git_blob": "de7001316ba34c963bfee3e6acc951d37ef7746b",
+      "source_pointer": [
+        "sources",
+        0
+      ]
+    },
+    "previous_overlay": {
+      "path": "evidence/source-screen/CN2002-2004-growth-field-candidate.json",
+      "git_blob": "0aaaba93b847c683e9f110ce99dfbecb84ddc83f"
+    }
+  }
+}
