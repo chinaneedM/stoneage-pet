@@ -1,0 +1,518 @@
+{
+  "schema": "stoneage.pet.cn2003.gold_thunder_black_frog_review.r1",
+  "date": "2026-12-03",
+  "scope": "Two dated Sina player discussions for mainland classic PC, compared against separately preserved mixed 2.5 and later static data.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "c6e8c7eba6c3d92e976c27c5fbfb6adeac003bc2",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-23/2512.shtml",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-23/2512.shtml?from=wap",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-30/3814.shtml",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-30/3814.shtml?from=wap"
+    ],
+    "active_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "sources": [
+    {
+      "id": "GOLD",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-04-23/2512.shtml",
+      "date": "2003-04-23",
+      "bytes": 51214,
+      "sha256": "338873e158cec0a7048a161805ba24bb20c6ccfdb41a1ae6440db5f1b952f18c",
+      "encoding": "GB18030_STRICT",
+      "access": "DIRECT_CURRENT_HISTORICAL_ARTICLE"
+    },
+    {
+      "id": "FROG",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-04-30/3814.shtml",
+      "date": "2003-04-30",
+      "bytes": 51049,
+      "sha256": "14ef82ceabef4679eb3439017d9f27c98301d638568802d4fdacf59cec862f99",
+      "encoding": "GB18030_STRICT",
+      "access": "DIRECT_CURRENT_HISTORICAL_ARTICLE"
+    }
+  ],
+  "pins": {
+    "gold_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-21-thunder-dragons.json",
+      "git_blob": "e3644d1922a486ef5f6a90d994c0bac9565b865d"
+    },
+    "frog_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-19-flying-frogs.json",
+      "git_blob": "0d92efe01faa8c0c9e809022225624f977718505"
+    },
+    "frog_legacy_panel": {
+      "path": "evidence/source-screen/legacy-rhinoceros-shark-frog-joint-birth.json",
+      "git_blob": "f8f9b7da0bcddf399afb3b1e8a69d1b19f0a85fc"
+    },
+    "frog_early_growth_summary": {
+      "path": "research/recovered/STONEAGE-CN2003-PET-GROWTH-PLAYER-CLAIMS-SOURCE-R1.json",
+      "git_blob": "863a773feecaa1d129789e46b966078b9e6c7b3b"
+    },
+    "saved_routes": {
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "saved_floor_references": {
+      "path": "research/pets/PET-HIGH-FIRST-45-FLOOR-REFERENCES-R1.json",
+      "git_blob": "fa15a2a93ed820160571aef28294c029d5196666"
+    },
+    "later_encounter_comparison": {
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "later_map_headers": {
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    "saved_gold_lv1_context": {
+      "path": "research/pets/PET-HIGH-FIRST-41-MIXED25-ACQUISITION-R1.json",
+      "git_blob": "746107dc2265e66629d64419fb039934de9baa11"
+    },
+    "hero_accessory": {
+      "path": "research/recovered/STONEAGE-INTEGRATION73-SAMUGIRU-SOURCE-12-ORIGINAL-ITEM-PIXELS-R1.json",
+      "git_blob": "89dd58d9c9282981fdc87ca012dc4b7e156226aa"
+    }
+  },
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "trajectories": [
+    {
+      "name": "邦恩多斯",
+      "source_id": "GOLD",
+      "source_html_line": 325,
+      "qualification": "CONTEMPORARY_QUOTED_PLAYER_TABLE_PAIRED_ENDPOINTS",
+      "initial": {
+        "level": 1,
+        "level_basis": "INFERRED_FROM_PRINTED_GROWTH_AND_ENDPOINT",
+        "panel": [
+          63,
+          9,
+          10,
+          3
+        ]
+      },
+      "endpoint": {
+        "level": 122,
+        "panel": [
+          1445,
+          243,
+          237,
+          63
+        ]
+      },
+      "rebirth_count": null,
+      "reported_per_level": [
+        "11.421",
+        "1.934",
+        "1.876",
+        "0.496"
+      ],
+      "reported_combat_growth_total": "4.306",
+      "level_intervals": 121,
+      "panel_gain": [
+        1382,
+        234,
+        227,
+        60
+      ],
+      "conditional_initial_panel_fit": {
+        "template_id": 255,
+        "matching_compositions": 175,
+        "same_numeric_panel_catalogue_lines": []
+      },
+      "same_individual_catalogue_link_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "邦恩多斯",
+      "source_id": "GOLD",
+      "source_html_line": 327,
+      "qualification": "CONTEMPORARY_QUOTED_PLAYER_TABLE_PAIRED_ENDPOINTS",
+      "initial": {
+        "level": 1,
+        "level_basis": "INFERRED_FROM_PRINTED_GROWTH_AND_ENDPOINT",
+        "panel": [
+          70,
+          11,
+          11,
+          3
+        ]
+      },
+      "endpoint": {
+        "level": 117,
+        "panel": [
+          1417,
+          244,
+          229,
+          76
+        ]
+      },
+      "rebirth_count": null,
+      "reported_per_level": [
+        "11.612",
+        "2.009",
+        "1.879",
+        "0.629"
+      ],
+      "reported_combat_growth_total": "4.517",
+      "level_intervals": 116,
+      "panel_gain": [
+        1347,
+        233,
+        218,
+        73
+      ],
+      "conditional_initial_panel_fit": {
+        "template_id": 255,
+        "matching_compositions": 121,
+        "same_numeric_panel_catalogue_lines": [
+          [
+            110,
+            110
+          ],
+          [
+            111,
+            111
+          ],
+          [
+            116,
+            116
+          ],
+          [
+            120,
+            120
+          ]
+        ]
+      },
+      "same_individual_catalogue_link_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "邦恩多斯",
+      "source_id": "GOLD",
+      "source_html_line": 329,
+      "qualification": "CONTEMPORARY_QUOTED_PLAYER_TABLE_PAIRED_ENDPOINTS",
+      "initial": {
+        "level": 1,
+        "level_basis": "INFERRED_FROM_PRINTED_GROWTH_AND_ENDPOINT",
+        "panel": [
+          69,
+          11,
+          10,
+          3
+        ]
+      },
+      "endpoint": {
+        "level": 30,
+        "panel": [
+          401,
+          70,
+          60,
+          22
+        ]
+      },
+      "rebirth_count": null,
+      "reported_per_level": [
+        "11.448",
+        "2.034",
+        "1.724",
+        "0.655"
+      ],
+      "reported_combat_growth_total": "4.414",
+      "level_intervals": 29,
+      "panel_gain": [
+        332,
+        59,
+        50,
+        19
+      ],
+      "conditional_initial_panel_fit": {
+        "template_id": 255,
+        "matching_compositions": 979,
+        "same_numeric_panel_catalogue_lines": []
+      },
+      "same_individual_catalogue_link_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "encounter_contexts": [
+    {
+      "name": "邦恩多斯",
+      "source_id": "GOLD",
+      "qualification": "PERIOD_PLAYER_REPORTED_CAPTURE_REQUIREMENT",
+      "location_as_written": "50年前的波拉岛",
+      "alternate_label_as_written": "50年前的英雄岛",
+      "historical_context_as_reported": "2.0",
+      "reported_level": 1,
+      "reported_points": [
+        [
+          500,
+          517
+        ],
+        [
+          489,
+          532
+        ]
+      ],
+      "reported_required_item_label": "萨首饰",
+      "reported_item_id": null,
+      "saved_item_name_candidate": {
+        "item_id": 18537,
+        "name": "薩姆吉爾的首飾",
+        "pointer": [
+          "cross_source_12_item_pixel_candidates",
+          10
+        ],
+        "same_item_as_reported_verified": false
+      },
+      "reported_birth_range_repeated_in_legacy_catalogue": [
+        [
+          59,
+          70
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "rebirth_ranges_as_separate_reported_claim": {
+        "combat_total": [
+          "5.42",
+          "5.46"
+        ],
+        "not_linked_to_paired_endpoint_rows": true
+      },
+      "saved_configuration": {
+        "template_id": 255,
+        "source_template_row_sha256": "3081e66fe7a905998171fb8eb510c91216c892c13b0131792a73a038ec9a7693",
+        "saved_positive_route_count": 26,
+        "level_one_route": {
+          "route_pointer": [
+            "projection",
+            "mixed25_template_routes",
+            82,
+            "routes",
+            23
+          ],
+          "area_pointer": [
+            "projection",
+            "area_metadata",
+            614
+          ],
+          "instance_pointer": [
+            "projection",
+            "instance_metadata",
+            621
+          ],
+          "floor_id": 500,
+          "group_id": 775,
+          "enemy_instance_id": 1451,
+          "level": [
+            1,
+            1
+          ],
+          "raw_rectangle": [
+            614,
+            409,
+            481,
+            621
+          ],
+          "rectangle_inverted": true,
+          "weights": [
+            2,
+            2
+          ]
+        },
+        "saved_map_file": null,
+        "saved_map_pointer": [
+          "rows",
+          10
+        ],
+        "later_comparison_route_pointer": [
+          "rows",
+          156,
+          "first_lv1_route"
+        ],
+        "later_map_header": {
+          "pointer": [
+            "rows",
+            11
+          ],
+          "native_map_name": "五十年前波拉岛",
+          "source_map_blob": "43f0a0b58a3d7d8b34fac6dd796b9a438d8688d8",
+          "width": 800,
+          "height": 800,
+          "same_deployment_verified": false
+        },
+        "official_capture_verified": false,
+        "item_gate_literals": [
+          -1,
+          -1
+        ],
+        "event_field_literals": [
+          -1,
+          -1,
+          -1
+        ],
+        "other_same_name_template": {
+          "template_id": 1220,
+          "source_pointer": [
+            "projection",
+            "capture_candidates",
+            133
+          ],
+          "positive_route_count_in_report": 0
+        }
+      },
+      "actual_capture_verified": false,
+      "location_precision": "REPORTED_COORDINATE_POINTS"
+    },
+    {
+      "name": "里昂蛙",
+      "source_id": "FROG",
+      "qualification": "PERIOD_PLAYER_REPORTED_ROUTE_WITH_STATIC_MAP_COMPARISON",
+      "location_as_written": "天空岛火之界",
+      "historical_context_as_reported": "2.5",
+      "reported_level": 1,
+      "reported_requirement": "精灵王前段任务",
+      "original_requirement_event_id": null,
+      "other_reported_acquisition": [
+        "恶魔宝石交换",
+        "来吉获得"
+      ],
+      "one_reported_lv1_panel": {
+        "panel": [
+          62,
+          10,
+          11,
+          3
+        ],
+        "legacy_pointer": [
+          "rows",
+          23
+        ],
+        "same_numeric_panel_as_legacy": true,
+        "new_independent_panel": false,
+        "conditional_template_id": 791,
+        "matching_compositions": 2668
+      },
+      "reported_range_already_present_in_earlier_source": {
+        "pointer": [
+          "records",
+          6
+        ],
+        "separate_report_not_counted_as_new_range": true
+      },
+      "saved_configuration": {
+        "template_id": 791,
+        "source_template_row_sha256": "6c8a5557df8bcf404950dbd964b55f077acea8ab09249ff9e8d6b4fc18bd145f",
+        "saved_positive_route_count": 2,
+        "level_one_route": {
+          "route_pointer": [
+            "projection",
+            "mixed25_template_routes",
+            121,
+            "routes",
+            0
+          ],
+          "area_pointer": [
+            "projection",
+            "area_metadata",
+            657
+          ],
+          "instance_pointer": [
+            "projection",
+            "instance_metadata",
+            672
+          ],
+          "floor_id": 30693,
+          "group_id": 848,
+          "enemy_instance_id": 1624,
+          "level": [
+            1,
+            1
+          ],
+          "raw_rectangle": [
+            1,
+            1,
+            80,
+            80
+          ],
+          "rectangle_inverted": false,
+          "weights": [
+            10,
+            1
+          ]
+        },
+        "saved_map_file": {
+          "source_row_index": 403,
+          "filename": "30693.dat",
+          "sha256": "0607b238011204f8b480c79a7a01d841f43ab12de6a6db139a1cea6705e6a407",
+          "width": 80,
+          "height": 80,
+          "qualification": "SAME_ARCHIVE_FILE_NOT_NATIVE_RUNTIME"
+        },
+        "saved_map_pointer": [
+          "rows",
+          225
+        ],
+        "later_comparison_route_pointer": [
+          "rows",
+          275,
+          "first_lv1_route"
+        ],
+        "later_map_header": {
+          "pointer": [
+            "rows",
+            242
+          ],
+          "native_map_name": "天空之岛火之界",
+          "source_map_blob": "26ec735a0e5dae82e5a7250d2a20e688e36a4691",
+          "width": 80,
+          "height": 80,
+          "same_deployment_verified": false
+        },
+        "official_capture_verified": false
+      },
+      "actual_capture_verified": false,
+      "location_precision": "REPORTED_NAMED_MAP"
+    }
+  ],
+  "summary": {
+    "period_player_pages": 2,
+    "paired_endpoint_rows_added": 3,
+    "new_unreborn_trajectories_verified": 0,
+    "new_independent_panels_for_frog": 0,
+    "official_closures": 0
+  },
+  "next": "Seek original same-build capture gate evidence for 邦恩多斯 or original 里昂蛙 exchange and grant data. A period observation with explicit rebirth state would qualify additional growth evidence."
+}
