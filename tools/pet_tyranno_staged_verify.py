@@ -11,7 +11,7 @@ from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
     PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING, PERIOD_CN2003_GOLD_BLACK,
-    PERIOD_TW2006_ULI_KING,
+    PERIOD_TW2006_ULI_KING, ULI_KING_TRADE_COMPARISON,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1230,13 +1230,15 @@ def verify_uli_king_quest_context():
             and sum(count(g) for g in eligible) == prior["eligible_unreborn_level1"] == 11
             and (matches,excluded) == (prior["conditional_matches"],prior["conditional_exclusions"]) == (10,1)
             and prior["new_numeric_positions"] == 0, "Uli King independent prior numeric replay")
-    trade_pin = data["pins"]["trade_panel"]
+    trade_comparison = load(PREFIX + ULI_KING_TRADE_COMPARISON[0], ULI_KING_TRADE_COMPARISON[1], read_local)
+    no_promotion(trade_comparison)
+    trade_pin = trade_comparison["trade_panel"]
     trade_source = load(trade_pin["path"], trade_pin["git_blob"], read_local)
     key, index = trade_pin["pointer"]
     trade = trade_source[key][index]
     fields = ("hp", "attack", "defense", "agility")
     panel = tuple(trade["panel"][field] for field in fields)
-    trade_replay = comparison["trade_panel_comparison"]
+    trade_replay = trade_comparison["trade_panel_comparison"]
     require(trade_source["source"]["post_date"] == "2007-05-31" and trade["line"] == 98
             and trade["source_name"] == cat["name"] and (trade["rebirth"], trade["level"]) == (0, 1)
             and trade["reported_skill_label"] == reward["reported_skill"]["name"]
