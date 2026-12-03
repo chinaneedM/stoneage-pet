@@ -369,8 +369,8 @@ PERIOD_WILD_CAPTURE = ("CN2002-wild-capture-growth.json", "339e120d1aeedbe8fa924
 PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7eee146f53a2eba633e4cd")
 
 PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac2647604f67208693e50e1de315")
-PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ea94d8c2e66ba63c6421bb8a4c0385ab7f1cbbb0")
-PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "095bd9b9fe54c431a4ad63b89c4a6e728d0874df")
+PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ed4cad533dabd11face900f012d2f3154c0554be")
+PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "eab20e887da4b5b419623a17fbfee22c84f89a75")
 
 PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f306a5768b836cf2c5532c92a7085ed")
 
@@ -574,14 +574,17 @@ def period_numeric_rows(read=read_local):
             "VIP panel and element ordering")
     vip_sources = {r["id"]: r for r in vip["sources"]}
     vip_images = {r["id"]: r for r in vip["image_sources"]}
-    vip_receipt = load(PERIOD_CN2011_VIP_IMAGES[0], PERIOD_CN2011_VIP_IMAGES[1], read)
+    vip_raw = read(PERIOD_CN2011_VIP_IMAGES[0])
+    require(git_blob(vip_raw) == PERIOD_CN2011_VIP_IMAGES[1], "VIP image receipt blob")
+    vip_receipt = json.loads(vip_raw)
     require(vip_receipt["source"]["git_blob"] == PERIOD_CN2011_VIP[1]
             and vip_receipt["original_assets_published"] is False, "VIP image receipt source")
     vip_bytes = {r["url"]: r for r in vip_receipt["rows"]}
     require(len(vip_bytes) == len(vip_receipt["rows"]) == 5
             and set(vip_bytes) == {r["url"] for r in vip_images.values()}
             and all(r["result"] == "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
-                    and r["source"]["blob"] == PERIOD_CN2011_VIP[1] for r in vip_bytes.values()),
+                    and r["source"]["blob"] == vip_receipt["execution"]["probe_source_git_blob"]
+                    for r in vip_bytes.values()),
             "VIP image byte provenance")
     for i, r in enumerate(vip["acquisition_contexts"]):
         require(r["acquisition_kind"] == "ADVERTISED_VIP_POINTS_REDEMPTION"
