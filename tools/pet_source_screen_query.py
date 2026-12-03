@@ -460,6 +460,7 @@ BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855
 
 
 PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "74392949c191fa65d5ac7df24f2b1b5dfed5ac4f")
+PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "954d8feaf97e78c0a698ee69bc729d3eeb0af39e")
 
 
 def period_numeric_rows(read=read_local):
@@ -3520,6 +3521,17 @@ def period_numeric_rows(read=read_local):
         "REPORTED_REBIRTH_TRAJECTORY", row["name"])
     out[-1]["linked_final_panel"] = trajectory["linked_image"]
     out[-1]["nearby_catalogue_comparison"] = trajectory["nearby_catalogue_comparison"]
+    forum_dana = load(PREFIX + PERIOD_BRUTON_FORUM_DANA[0], PERIOD_BRUTON_FORUM_DANA[1], read)
+    no_promotion(forum_dana)
+    forum_source, dana_source = forum_dana["sources"]
+    forum, = forum_dana["index_context"]
+    add(PERIOD_BRUTON_FORUM_DANA, "index_context", 0, forum, forum_source,
+        "REPORTED_PERIOD_UNCONTROLLED_CONTEXT", forum["name"])
+    out[-1]["conditional_panel_comparison"] = forum_dana["conditional_comparison"]
+    for i, actor in enumerate(forum_dana["actors"]):
+        add(PERIOD_BRUTON_FORUM_DANA, "actors", i, actor, dana_source,
+            "OPERATOR_EVENT_CONTEXT", actor["name"])
+        out[-1]["dana_rite_context"] = forum_dana["dana_rite"]
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4109,7 +4121,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":69,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4771,6 +4783,17 @@ def verify_period_numeric(rows):
             and reported["author_reply"]["zero_rebirth_initial_panel"] is None
             and reported["author_reply"]["zero_rebirth_final_panel"] is None,
             "Bruton catalogue dedup and isolated zero-rebirth reply")
+    forum, *actors = [row for row in rows if row["source"]["git_blob"] == PERIOD_BRUTON_FORUM_DANA[1]]
+    require(forum["name"] == "布鲁顿" and forum["record"]["level"] is None and forum["record"]["rebirth_count"] is None
+            and len(forum["record"]["panels"]) == 14 and forum["source"]["date"] is None,
+            "Bruton title numerals preserve unknown level, date and rebirth state")
+    require([(row["name"], row["record"]["reported_material"]) for row in actors]
+                == [("奇诺", "奇诺的脚爪"), ("扬奇洛斯", "扬奇洛斯的手爪"), ("布鲁顿", "布鲁顿的牙")]
+            and all(row["record"]["individual_encounter_level"] is None and row["record"]["advertised_version"] is None
+                    and not row["record"]["pet_reward_verified"] and not row["candidate_references"] for row in actors)
+            and actors[-1]["dana_rite_context"]["regional_level_context"] == [50, 60]
+            and actors[-1]["dana_rite_context"]["task_reward"]["reward_kind"] == "ITEM",
+            "Dana named battle targets, regional level and item reward stay distinct")
     skills2004 = {r["name"]: r["reported_skill_context"]["record"] for r in rows
                   if r["source"]["git_blob"] == PERIOD_RANGES[1] and "reported_skill_context" in r}
     require(set(skills2004) == {"佩露夏","凯恩","艾迪希洛"}, "2004 skill overlay scope")

@@ -8,7 +8,10 @@ from hashlib import sha256
 from itertools import product
 import json
 from struct import pack, unpack
-from pet_source_screen_query import BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY, PERIOD_SHEEP_HONOR
+from pet_source_screen_query import (
+    BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
+    PERIOD_SHEEP_HONOR,
+)
 from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
@@ -521,6 +524,18 @@ def verify_bruton_guardian_panel_comparison(row, primary_tally):
     require(overlap == comparison["overlap"]
             and sum(overlap.values()) == comparison["complete_level_one_rebirth_zero_positions"]
             and guardian_matches == comparison["guardian_match_line_groups"], "Bruton guardian comparison replay")
+    forum = load(PREFIX + PERIOD_BRUTON_FORUM_DANA[0], PERIOD_BRUTON_FORUM_DANA[1], read_local)
+    no_promotion(forum)
+    panels = forum["index_context"][0]["panels"]
+    require(len({panel["post_id"] for panel in panels}) == len(panels) == 14, "Bruton forum post references")
+    for panel in panels:
+        numbers = panel["displayed_numbers"]
+        require(panel["actual_level"] is None and panel["actual_rebirth_count"] is None
+                and panel["conditional_matching_compositions"]
+                    == {"95": primary_tally[tuple(numbers)], "696": guardian_tally[tuple(numbers)]}
+                and panel["same_numeric_tuple_catalogue_line_groups"]
+                    == [group["lines"] for group in row["sample_groups"] if group["values"][2:6] == numbers],
+                "Bruton forum caption conditional result and catalogue tuple comparison")
 
 
 
