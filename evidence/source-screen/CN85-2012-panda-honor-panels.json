@@ -1,0 +1,413 @@
+{
+  "schema": "stoneage.pet.cn85.2012.panda_honor_panels.r1",
+  "date": "2026-12-03",
+  "pet_base": "a6ca4e232051d8bb92f7037ce0675003a07e26d0",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Two contemporaneous mainland classic PC operator level-one status panels, dated Honor Mall context and a joint conditional comparison to configured Taiwan candidates.",
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "pins": {
+    "original_cn85_album": {
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "tw_panda_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "git_blob": "5d055b4e45e3517e42ef016f9e0db739f96aa2da",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "a6ca4e232051d8bb92f7037ce0675003a07e26d0"
+    },
+    "claimed_tw75_master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "conditional_marginals": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+    },
+    "replay_code": {
+      "path": "tools/pet_cn85_vip_birth_comparison.py",
+      "git_blob": "6b540643e934c6ead205a30b1512199aa5411373",
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "a6ca4e232051d8bb92f7037ce0675003a07e26d0"
+    }
+  },
+  "source": {
+    "id": "PANDAS",
+    "date": "2012-02-09",
+    "scope": "CINS_OPERATOR_PROMOTION_RELAY",
+    "article_lines": [
+      251,
+      264
+    ],
+    "url": "https://games.sina.com.cn/o/n/2012-02-09/1338581086.shtml",
+    "status": 200,
+    "bytes": 146156,
+    "sha256": "b14b4d0029a622bedbb8a2962e224eac859cb78775a6776d2b2902cb731f521c",
+    "mime": "text/html",
+    "image_filenames_found": [
+      "PANDA_LI",
+      "PANDA_DUO"
+    ]
+  },
+  "verification": {
+    "repository": "chinaneedM/stoneage-pet",
+    "run_id": 47086758587,
+    "job_id": 144184792759,
+    "head": "53b1cb02833806cab9adf9f4a97f8c2805f394c7",
+    "probe_blob": "f1aa5edd87ba0febb6d8043c91ec62ae358f58df",
+    "conclusion": "success",
+    "decoder": "Pillow 12.0.0 JPEG byte fingerprint and complete RGB decode"
+  },
+  "images": [
+    {
+      "id": "PANDA_LI",
+      "url": "https://i1.sinaimg.cn/gm/2012/0209/U4512P115DT20120209132828.jpg",
+      "status": 200,
+      "bytes": 78776,
+      "sha256": "9cec3fdfc631244f0b02920a9a3ec30d9e37d57ab54ef3205fb5ba1abdd73fda",
+      "mime": "image/jpeg",
+      "source_id": "PANDAS",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "996d47d8e1edbe2657cfa33a8352134618aea70bd2a2174bd7271b7b08ea49a0",
+      "pixel_mode": "RGB",
+      "observation_role": "PET_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    },
+    {
+      "id": "PANDA_DUO",
+      "url": "https://i1.sinaimg.cn/gm/2012/0209/U4512P115DT20120209132842.jpg",
+      "status": 200,
+      "bytes": 96658,
+      "sha256": "74c6424b70c3ece913c6a45b457490bda23df4a492d3e7a7ae94216621accfd9",
+      "mime": "image/jpeg",
+      "source_id": "PANDAS",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "d9db256a76e0f56cb0c13ed7866e0d900d25ab3e30d0374d438a3842293143d9",
+      "pixel_mode": "RGB",
+      "observation_role": "PET_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    }
+  ],
+  "panels": [
+    {
+      "name": "胖达利",
+      "image_id": "PANDA_LI",
+      "article_lines": [
+        255,
+        257
+      ],
+      "level": 1,
+      "experience": 0,
+      "next_experience_shown": 2,
+      "rebirth_count": null,
+      "current_hp": 48,
+      "panel": {
+        "hp": 48,
+        "attack": 10,
+        "defense": 9,
+        "agility": 7
+      },
+      "nonempty_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_mainland_element_ratios": null,
+      "qualification": "DATED_OPERATOR_LEVEL_ONE_DISPLAY_OBSERVATION",
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 435,
+          "slot": 378,
+          "face": 28503,
+          "source_record_sha256": "f8fea621e5edb7fdbdac24fbd3d4e8f2e227decad5ba1842327474010570dc53"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 435,
+          "slot": 378,
+          "face": 28503,
+          "source_record_sha256": "f8fea621e5edb7fdbdac24fbd3d4e8f2e227decad5ba1842327474010570dc53"
+        }
+      ],
+      "taiwan_player_catalogue": {
+        "row_pointer": [
+          "rows",
+          2
+        ],
+        "unreborn_level_one_examples": 1,
+        "exact_panel_match": false
+      },
+      "taiwan_candidate": {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          68
+        ],
+        "marginal_pointer": [
+          "rows",
+          68
+        ],
+        "configured_element_percentages": [
+          0,
+          0,
+          50,
+          50
+        ],
+        "template_id": 108,
+        "master_name": "胖達利",
+        "source_row_sha256": "e7617d882dc1b8e84a198540be6f31712ccec19f7c58ae871d8d54277501da42",
+        "template_graphic": 101719,
+        "tw85_names_at_graphic": {
+          "sa.exe": "胖達利",
+          "sb.exe": "胖達利",
+          "sc.exe": "胖達利",
+          "sd.exe": "胖達利"
+        },
+        "tw85_graphic_name_agrees": true,
+        "source_base": [
+          27,
+          37,
+          25,
+          29
+        ],
+        "source_initnum": 23,
+        "marginal_ranges": [
+          [
+            44,
+            58
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            6,
+            9
+          ]
+        ],
+        "outside_marginals": {},
+        "offset_allocation_compositions": 178750,
+        "distinct_feasible_panels": 397,
+        "matching_compositions": 1651,
+        "example_matching_composition": {
+          "offsets": [
+            -2,
+            -2,
+            1,
+            2
+          ],
+          "allocation_counts": [
+            3,
+            1,
+            6,
+            0
+          ]
+        },
+        "original_same_deployment_verified": false
+      },
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "name": "胖达多",
+      "image_id": "PANDA_DUO",
+      "article_lines": [
+        259,
+        261
+      ],
+      "level": 1,
+      "experience": 0,
+      "next_experience_shown": 2,
+      "rebirth_count": null,
+      "current_hp": 49,
+      "panel": {
+        "hp": 49,
+        "attack": 10,
+        "defense": 8,
+        "agility": 7
+      },
+      "nonempty_element_bars": [
+        "water",
+        "fire"
+      ],
+      "exact_mainland_element_ratios": null,
+      "qualification": "DATED_OPERATOR_LEVEL_ONE_DISPLAY_OBSERVATION",
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 436,
+          "slot": 379,
+          "face": 28504,
+          "source_record_sha256": "995efadec1dd42b2bc469aa6cd5f2d7da4558b22c85602ab3e5efb7b7783dace"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 436,
+          "slot": 379,
+          "face": 28504,
+          "source_record_sha256": "995efadec1dd42b2bc469aa6cd5f2d7da4558b22c85602ab3e5efb7b7783dace"
+        }
+      ],
+      "taiwan_player_catalogue": null,
+      "taiwan_candidate": {
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          75
+        ],
+        "marginal_pointer": [
+          "rows",
+          75
+        ],
+        "configured_element_percentages": [
+          0,
+          50,
+          50,
+          0
+        ],
+        "template_id": 115,
+        "master_name": "胖達多",
+        "source_row_sha256": "c55e86429f8a24e687eadfe681e7ef3ddd24fd19125605531445367767d69f41",
+        "template_graphic": 101720,
+        "tw85_names_at_graphic": {
+          "sa.exe": "胖達多",
+          "sb.exe": "胖達多",
+          "sc.exe": "胖達多",
+          "sd.exe": "胖達多"
+        },
+        "tw85_graphic_name_agrees": true,
+        "source_base": [
+          29,
+          37,
+          25,
+          27
+        ],
+        "source_initnum": 23,
+        "marginal_ranges": [
+          [
+            46,
+            59
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "outside_marginals": {},
+        "offset_allocation_compositions": 178750,
+        "distinct_feasible_panels": 459,
+        "matching_compositions": 2424,
+        "example_matching_composition": {
+          "offsets": [
+            -2,
+            -2,
+            -1,
+            2
+          ],
+          "allocation_counts": [
+            3,
+            2,
+            3,
+            2
+          ]
+        },
+        "original_same_deployment_verified": false
+      },
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "advertised_acquisition": [
+    {
+      "name": "胖达利",
+      "panel_pointer": [
+        "panels",
+        0
+      ],
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "venue": "荣誉商城",
+      "currency": "HONOR_VALUE",
+      "notice_examples": [
+        "生存者证明",
+        "急速练宠",
+        "战败的勇者"
+      ],
+      "point_price": null,
+      "client_product_id": null,
+      "granted_level": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "胖达多",
+      "panel_pointer": [
+        "panels",
+        1
+      ],
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "venue": "荣誉商城",
+      "currency": "HONOR_VALUE",
+      "notice_examples": [
+        "生存者证明",
+        "急速练宠",
+        "战败的勇者"
+      ],
+      "point_price": null,
+      "client_product_id": null,
+      "granted_level": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "limits": [
+    "The two observations come from dated operator screenshots. Rebirth state, server selection, original generation algorithm and complete initial ranges remain open.",
+    "Mainland element evidence gives active bar types. Numeric proportions are retained only as Taiwan candidate configuration values.",
+    "The candidate replay counts offset/allocation compositions that reproduce each whole panel. Original RNG probabilities and server identity remain open.",
+    "The Honor Value campaign advertises a route through daily tasks and the Honor Mall. Point price, original product identifier and delivery records remain open."
+  ],
+  "summary": {
+    "new_level_one_observations": 2,
+    "verified_status_image_payloads": 2,
+    "advertised_honor_exchange_routes": 2,
+    "confirmed_matching_client_name_positions": 4,
+    "conditional_candidate_matches": 2,
+    "official_closures": 0
+  },
+  "next": "Find same-deployment birth or reward evidence and new dated original panels for other unfilled mainland PC entries.",
+  "original_assets_published": false
+}

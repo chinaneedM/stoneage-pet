@@ -371,6 +371,7 @@ PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7ee
 PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac2647604f67208693e50e1de315")
 PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ed4cad533dabd11face900f012d2f3154c0554be")
 PERIOD_CN2011_VIP_LIST = ("CN85-2011-vip-shop-listing-delta.json", "acd6c9984e89222feb937b291a4c197415aad554")
+PERIOD_CN85_PANDA_HONOR = ("CN85-2012-panda-honor-panels.json", "91152d6a4b15680ca3fc43a0ec72760ba255a6f2")
 PERIOD_CN85_WHALE_HONOR = ("CN85-2012-whale-honor-and-panel-comparison.json", "b17fe65a184b9784d11436891183b8c3791665d7")
 PERIOD_CN85_SNAKE_WATER = ("CN85-2011-2012-snake-water-pet-panels.json", "7870c145a888b7bcb659c4feea29d8a14ae09323")
 PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "eab20e887da4b5b419623a17fbfee22c84f89a75")
@@ -652,6 +653,26 @@ def period_numeric_rows(read=read_local):
                         ("advertised_skill_contexts", "OPERATOR_PET_SKILL_CONTEXT")):
         for i, row in enumerate(dated[array]):
             add(PERIOD_CN85_SNAKE_WATER, array, i, row, dated_sources[row["source_id"]], kind, row["name"])
+    panda = load(PREFIX + PERIOD_CN85_PANDA_HONOR[0], PERIOD_CN85_PANDA_HONOR[1], read)
+    panda_source = panda["source"]
+    panda_images = {row["id"]: row for row in panda["images"]}
+    require(panda["panel_order"] == ranges["panel_order"] and panda["element_order"] == ranges["element_order"]
+            and panda["original_assets_published"] is False
+            and set(panda_images) == set(panda_source["image_filenames_found"])
+            and len({row["sha256"] for row in panda_images.values()}) == 2, "panda original image references")
+    for i, row in enumerate(panda["panels"]):
+        image = panda_images[row["image_id"]]
+        require(row["level"] == 1 and row["experience"] == 0 and row["rebirth_count"] is None
+                and row["current_hp"] == row["panel"]["hp"] and row["exact_mainland_element_ratios"] is None
+                and image["source_id"] == panda_source["id"] and image["status"] == 200
+                and image["observation_role"] == "PET_STATUS_PANEL", "panda status panel scope")
+        add(PERIOD_CN85_PANDA_HONOR, "panels", i, row, panda_source, "OPERATOR_PROMO_PANEL", row["name"])
+        out[-1]["image_evidence"] = image
+    for i, row in enumerate(panda["advertised_acquisition"]):
+        section, index = row["panel_pointer"]
+        require(row["name"] == panda[section][index]["name"] and row["currency"] == "HONOR_VALUE"
+                and row["point_price"] is None and row["actual_grant_verified"] is False, "panda honor offer scope")
+        add(PERIOD_CN85_PANDA_HONOR, "advertised_acquisition", i, row, panda_source, "OPERATOR_EVENT_CONTEXT", row["name"])
     family=load(PREFIX+PERIOD_CN2012_FAMILY[0],PERIOD_CN2012_FAMILY[1],read)
     require(family["pins"]["master"]==MASTER and family["element_order"]==ranges["element_order"],"family source pins")
     fs={r["id"]:r for r in family["sources"]}
@@ -3916,7 +3937,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":34,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":50,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":52,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4450,6 +4471,19 @@ def verify_period_numeric(rows):
     whale = [row for row in rows if row["source"]["git_blob"] == PERIOD_CN85_WHALE_HONOR[1]]
     require(len(whale) == 3 and {row["name"] for row in whale} == {"夏乐地", "夏波", "夏莫"}
             and all(row["kind"] == "OPERATOR_EVENT_CONTEXT" for row in whale), "whale offers by exact name")
+    panda = [row for row in rows if row["source"]["git_blob"] == PERIOD_CN85_PANDA_HONOR[1]]
+    panda_panels = select_period_numeric(panda, kind="OPERATOR_PROMO_PANEL")
+    panda_offers = select_period_numeric(panda, kind="OPERATOR_EVENT_CONTEXT")
+    expected = {"胖达利": ((48, 10, 9, 7), 108, 1651), "胖达多": ((49, 10, 8, 7), 115, 2424)}
+    actual = {}
+    for offer in panda_panels:
+        row = offer["record"]
+        replay = row["taiwan_candidate"]
+        require(replay["original_same_deployment_verified"] is False, "panda candidate source scope")
+        actual[offer["name"]] = (tuple(row["panel"][field] for field in ("hp", "attack", "defense", "agility")),
+                                 replay["template_id"], replay["matching_compositions"])
+    require(len(panda_panels) == len(panda_offers) == 2 and actual == expected
+            and {row["name"] for row in panda_offers} == set(expected), "panda panel and offer query")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
