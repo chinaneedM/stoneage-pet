@@ -1,0 +1,775 @@
+{
+  "schema": "stoneage.pet.cn2011.rebirth_gold_dragon_white_tiger_candidate.r1",
+  "status": "SOURCE_SCREENED_FIELD_DELTA_PENDING_INTEGRATION_ACCEPTANCE",
+  "date": "2026-12-03",
+  "pet_base": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "album": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "ranges": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "prior_2012": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "docs/pets/CN-2012-2013-ACQUISITION-AND-SKILLS.md",
+      "git_blob": "bae38df1a8c4d028c168ccd98309447c62683645"
+    },
+    "prior_august": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+      "path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+      "git_blob": "ce2bea4fb5352738d076e70c4901accbd898b6d9",
+      "source_pointer": [
+        "historical_sources",
+        7
+      ]
+    },
+    "prior_february": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+      "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+      "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+      "source_pointer": [
+        "sources",
+        1
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "AUG10",
+      "url": "https://games.sina.com.cn/o/n/2011-08-10/1500521102.shtml",
+      "date": "2011-08-10",
+      "lines": [
+        41,
+        61
+      ],
+      "qualification": "DATED_OPERATOR_RELAY",
+      "specific_version": null,
+      "html_bytes_verified": false,
+      "prior_reference": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+        "git_blob": "ce2bea4fb5352738d076e70c4901accbd898b6d9",
+        "source_pointer": [
+          "historical_sources",
+          7
+        ]
+      },
+      "new_url_reference": false
+    },
+    {
+      "id": "JUL20",
+      "url": "https://games.sina.com.cn/o/n/2011-07-20/1525515399.shtml",
+      "date": "2011-07-20",
+      "lines": [
+        34,
+        49
+      ],
+      "qualification": "DATED_OPERATOR_RELAY",
+      "specific_version": null,
+      "html_bytes_verified": false,
+      "new_url_reference": true,
+      "novelty_scope": "No exact URL hit in the two declared tracked path scopes; not proof of universal novelty."
+    },
+    {
+      "id": "FEB17_CONTROL",
+      "url": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+      "date": "2012-02-17",
+      "lines": [
+        251,
+        272
+      ],
+      "qualification": "ALREADY_INDEXED_2012_SOURCE_CONTEXT_ONLY",
+      "specific_version": "CN85",
+      "html_bytes_verified": false,
+      "new_url_reference": false,
+      "prior_reference": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+        "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+        "source_pointer": [
+          "sources",
+          1
+        ]
+      }
+    }
+  ],
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "rows": [
+    {
+      "name": "斑尼迪克",
+      "source_id": "AUG10",
+      "qualification": "DIRECT_RENDERED_PERIOD_ENDPOINT_CAPTION_REBIRTH_COUNT",
+      "level": 140,
+      "panel": [
+        1967,
+        429,
+        336,
+        285
+      ],
+      "current_hp": 1967,
+      "loyalty": 100,
+      "rebirth_count_as_caption": 2,
+      "rebirth_count_independently_visible": null,
+      "active_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_element_ratio": null,
+      "initial_panel": null,
+      "individual_growth": null,
+      "equipment_state": null,
+      "image": {
+        "url": "https://i1.sinaimg.cn/gm/2011/0810/U4511P115DT20110810145951.jpg",
+        "article_line": 48,
+        "raw_sha256": null,
+        "access": "DIRECT_RENDERED_IMAGE_READ"
+      },
+      "same_deployment_verified": false,
+      "official_growth_verified": false,
+      "source_status": "EXISTING_ARTICLE_NEWLY_EXTRACTED_ENDPOINT",
+      "prior_source_pointer": [
+        "historical_sources",
+        7
+      ],
+      "separate_prior_birth_observation": {
+        "path": "evidence/source-screen/R124-2007-nakuz-panel-reference.json",
+        "git_blob": "95f77e95de472e3a573346a0c9845492252c5b9c",
+        "line": 91,
+        "level": 1,
+        "rebirth": 0,
+        "panel": [
+          68,
+          17,
+          9,
+          9
+        ],
+        "same_individual_verified": false,
+        "may_compute_growth_from_two_panels": false
+      }
+    },
+    {
+      "name": "玛蕾菲雅",
+      "source_id": "AUG10",
+      "qualification": "DATED_OPERATOR_RELAY_SECOND_REBIRTH_INTERMEDIARY",
+      "version": null,
+      "route": {
+        "requires_prior_pet_rebirth": true,
+        "start_item": "雪蒟花",
+        "start_npc": "考古学者",
+        "start_map": "吉鲁岛没落洞窟",
+        "subsequent_npc": "沃夫伊",
+        "subsequent_village": "达那村",
+        "medicine_quest": "逃走的呼拔拔",
+        "map_reward": "沃夫伊绘制的地图",
+        "protection_item": "火的守护",
+        "protection_npc": "女神伊拉",
+        "protection_map": "深红洞窟",
+        "free_inventory_slots": 13,
+        "volcano_passage_limit_seconds": 60,
+        "excludes_battle_time": true,
+        "crystal_item": "绿珀石",
+        "required_crystal_colors": 4,
+        "grant_npc": "火的使者",
+        "grant_location": "水晶洞窟",
+        "required_mm_level": 79,
+        "rebirth_npc": "精灵王",
+        "rebirth_map": "漆黑洞窟",
+        "target_prior_rebirth_count": 1,
+        "free_inventory_slots_as_reported": 13,
+        "inventory_slots_verified_runtime": false,
+        "crystal_item_as_printed": "绿珀石"
+      },
+      "prior_2012_control": "FEB17_CONTROL",
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false,
+      "source_status": "EXISTING_ARTICLE_DETAIL_OVERLAY",
+      "existing_context": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+        "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+        "git_blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+        "source_pointer": [
+          "sources",
+          1
+        ]
+      },
+      "new_detail_fields": [
+        "free_inventory_slots",
+        "volcano_passage_limit_seconds",
+        "excludes_battle_time",
+        "protection_npc",
+        "protection_map",
+        "crystal_item"
+      ]
+    },
+    {
+      "name": "佩露夏",
+      "source_id": "JUL20",
+      "qualification": "DATED_OPERATOR_RELAY_LIMITED_TIME_PROMOTIONAL_REWARD",
+      "version": null,
+      "advertised_start": "2011-07-22",
+      "requires_card": "新手白虎卡",
+      "limited_time": true,
+      "initial_duration_days": null,
+      "extension_conditions": {
+        "within_days_of_claim": 7,
+        "minimum_pet_level": 120,
+        "npc": "圣兽管理员",
+        "location": "玛丽娜丝渔村村长家",
+        "reward_item": "活力之心S",
+        "extension_days": 7
+      },
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false,
+      "source_status": "NEW_URL_REFERENCE_SCOPED_TO_PREFLIGHT"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "斑尼迪克",
+      "traditional": "斑尼迪克",
+      "qualification": "PRINTED_NAME_COMPARISON_ONLY",
+      "mainland_album_exact_label_matches": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": [
+            {
+              "ordinal": 268,
+              "slot": 197,
+              "face": 28306,
+              "source_record_sha256": "5eab55126c278eb0ccc2fca860a1795da61b5da6b6503009904730443bcc4198"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": [
+            {
+              "ordinal": 268,
+              "slot": 197,
+              "face": 28306,
+              "source_record_sha256": "5eab55126c278eb0ccc2fca860a1795da61b5da6b6503009904730443bcc4198"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 812,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            296
+          ],
+          "marginal_pointer": [
+            "rows",
+            296
+          ],
+          "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+          "graphic": 100907,
+          "base": [
+            26,
+            48,
+            21,
+            29
+          ],
+          "initnum": 30,
+          "lvup_literal": "4.50",
+          "elements": [
+            0,
+            0,
+            10,
+            90
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "conditional_level1_marginals": [
+            [
+              59,
+              76
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          "conditional_internal_growth_marginals": [
+            [
+              108,
+              190
+            ],
+            [
+              207,
+              300
+            ],
+            [
+              85,
+              165
+            ],
+            [
+              121,
+              205
+            ]
+          ],
+          "original_same_deployment_verified": false
+        },
+        {
+          "template_id": 1036,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            385
+          ],
+          "marginal_pointer": [
+            "rows",
+            385
+          ],
+          "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+          "graphic": 100907,
+          "base": [
+            27,
+            49,
+            22,
+            30
+          ],
+          "initnum": 31,
+          "lvup_literal": "5.00",
+          "elements": [
+            0,
+            0,
+            10,
+            90
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            210,
+            30,
+            null,
+            null,
+            null
+          ],
+          "conditional_level1_marginals": [
+            [
+              63,
+              81
+            ],
+            [
+              16,
+              21
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              8,
+              13
+            ]
+          ],
+          "conditional_internal_growth_marginals": [
+            [
+              112,
+              195
+            ],
+            [
+              211,
+              305
+            ],
+            [
+              90,
+              170
+            ],
+            [
+              126,
+              210
+            ]
+          ],
+          "original_same_deployment_verified": false
+        }
+      ]
+    },
+    {
+      "name": "玛蕾菲雅",
+      "traditional": "瑪蕾菲雅",
+      "qualification": "PRINTED_NAME_COMPARISON_ONLY",
+      "mainland_album_exact_label_matches": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": []
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": []
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 401,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            188
+          ],
+          "marginal_pointer": [
+            "rows",
+            188
+          ],
+          "row_sha256": "413d65b8ba21c9a4a739a8847bc8de5300978a62357edd96c8a8a3cc8a484d4f",
+          "graphic": 100454,
+          "base": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "initnum": 20,
+          "lvup_literal": "5.00",
+          "elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "conditional_level1_marginals": [
+            [
+              34,
+              45
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "conditional_internal_growth_marginals": [
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ]
+          ],
+          "original_same_deployment_verified": false
+        },
+        {
+          "template_id": 718,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            204
+          ],
+          "marginal_pointer": [
+            "rows",
+            204
+          ],
+          "row_sha256": "1d7e737ee254a94aee09654a7e7ddfb4bed8fdcf99090d578b01d88918eb58b1",
+          "graphic": 100451,
+          "base": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "initnum": 20,
+          "lvup_literal": "5.00",
+          "elements": [
+            100,
+            0,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "conditional_level1_marginals": [
+            [
+              34,
+              45
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "conditional_internal_growth_marginals": [
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ],
+            [
+              103,
+              185
+            ]
+          ],
+          "original_same_deployment_verified": false
+        }
+      ]
+    },
+    {
+      "name": "佩露夏",
+      "traditional": "佩露夏",
+      "qualification": "PRINTED_NAME_COMPARISON_ONLY",
+      "mainland_album_exact_label_matches": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": [
+            {
+              "ordinal": 233,
+              "slot": 125,
+              "face": 28196,
+              "source_record_sha256": "e325974af32184ec278abf65e7e5a4591d351b006c10857a702b92efa9434ea9"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": [
+            {
+              "ordinal": 233,
+              "slot": 125,
+              "face": 28196,
+              "source_record_sha256": "e325974af32184ec278abf65e7e5a4591d351b006c10857a702b92efa9434ea9"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 777,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            261
+          ],
+          "marginal_pointer": [
+            "rows",
+            261
+          ],
+          "row_sha256": "9f185b4be2c6dfdb35185995764239be26a4aab819794b939ace04d9360978b7",
+          "graphic": 100872,
+          "base": [
+            27,
+            43,
+            19,
+            28
+          ],
+          "initnum": 30,
+          "lvup_literal": "4.50",
+          "elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "conditional_level1_marginals": [
+            [
+              58,
+              75
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              12
+            ]
+          ],
+          "conditional_internal_growth_marginals": [
+            [
+              112,
+              195
+            ],
+            [
+              184,
+              275
+            ],
+            [
+              76,
+              155
+            ],
+            [
+              117,
+              200
+            ]
+          ],
+          "original_same_deployment_verified": false
+        }
+      ]
+    }
+  ],
+  "preflight": {
+    "status": "PASSED_BOTH_PINNED_TRACKED_PATH_SCANS",
+    "base_commit": "81291e9624fe990dd87c8dee0c6d7a768a4de432",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/o/n/2011-08-10/1500521102.shtml",
+      "https://games.sina.com.cn/o/n/2011-07-20/1525515399.shtml"
+    ],
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+    "rule": "Do not count the 2012 control as new; inspect prior exact pointers and field coverage.",
+    "run_id": 47094597705,
+    "job_id": 144212098328,
+    "candidate_head": "bc12708ac8bdc40024177091009ac36f501b9e00",
+    "artifact": {
+      "id": 15711728661,
+      "digest": "sha256:dac8decb101cc0127530f4a8130efc34941a4b96159097c7c7f9dd1e9040aacc",
+      "downloaded_and_verified": false
+    },
+    "controls": [
+      {
+        "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+        "active_hits": 5,
+        "historical_hits": 0
+      },
+      {
+        "url": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+        "active_hits": 1,
+        "historical_hits": 1
+      }
+    ],
+    "results": [
+      {
+        "source_id": "AUG10",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "existing_path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+        "existing_pointer": [
+          "historical_sources",
+          7
+        ]
+      },
+      {
+        "source_id": "JUL20",
+        "active_hits": 0,
+        "historical_hits": 0
+      }
+    ],
+    "log_read_verified": true
+  },
+  "summary": {
+    "distinct_new_url_references": 1,
+    "reused_article_references": 2,
+    "new_extracted_endpoint_panels": 1,
+    "new_unreborn_growth_trajectories": 0,
+    "new_query_contexts": 3,
+    "detail_overlays": 1,
+    "official_closures": 0,
+    "new_query_contexts_note": "Endpoint, detailed 2011 MM context linked to existing 2012 account, and white tiger; no duplicate source or independent growth trajectory."
+  },
+  "limits": [
+    "Endpoint caption claims second rebirth, not an unreborn growth trajectory. Never infer growth from the final panel or combine with unrelated model births.",
+    "Two gold-dragon template configurations differ; comparison is by name, not identity or actual rebirth result.",
+    "Two 瑪蕾菲雅 graphics and template IDs remain distinct; no exact simplified printed-name match in the two compiled mainland inventories, not proof of absence.",
+    "The white tiger announcement explicitly offers a time-limited pet, not permanent delivery or a proved base duration. Historical 2.5 recollection does not establish the 2011 open-test build.",
+    "2012 article is prior material, not an independent newly acquired witness.",
+    "The August article was indexed in R101 for MM rebirth but no endpoint panel is present in its cited source entry; the panel is a new extraction from an existing article, not a new independent source.",
+    "The 2012 MM account is reused; only the August specific route details augment that context.",
+    "The candidate endpoint has not been independently checked against all prior numerical panel values; no claim of a new independent individual sample."
+  ],
+  "original_assets_published": false,
+  "next": "Seek genuinely independent same-pet level trajectories or original birth/reward fields on other pet families. Do not repeat the August and July articles absent new evidence."
+}
