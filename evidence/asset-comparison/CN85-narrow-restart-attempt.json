@@ -1,0 +1,93 @@
+{
+  "schema": "stoneage.pet.cn85.narrow_restart_recovery_attempt.r1",
+  "date": "2026-12-03",
+  "base": "b21307194790add268d27c9ecce31a943af4641b",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "original_member_receipt": "7f53caa8dc1463e797d4fe768d737a7c8094d3d5",
+    "native_reader": "38b97556cd88d6b4577095dcbe056766fc23a991",
+    "album": "17a42f4de1d9e508b580c88de70bb012d7e03c9b",
+    "prior_residual_crosscheck": "49ec91be55b8466db9b6d05a1f55ee4ebc71f853",
+    "local_member_probe": "4d73581430f883338ee4b13341d8396ff0f6ddf5"
+  },
+  "attempts": [
+    {
+      "head": "88561cd76ed9ad3c9a79fcca7a4a16540582822c",
+      "run": 47099251080,
+      "job": 144228336007,
+      "conclusion": "failure",
+      "observed": "KeyError compiled_label in analyze, after member checks and key extraction per exact source control flow",
+      "qualification": "CONTROL_FLOW_INFERENCE_NO_SEPARATE_MEMBER_LOG_OR_RETAINED_BYTES"
+    },
+    {
+      "head": "49ad2a45d039a5abfc7195edf2191eee4f2a9f17",
+      "run": 47099704447,
+      "job": 144229928937,
+      "conclusion": "success",
+      "result": "NARROW_TAIL_UNAVAILABLE_OR_UNVERIFIED",
+      "album_preflight": "1210 named positions; 44 unresolved positions",
+      "requests": [
+        {
+          "capture": "20120508023725",
+          "start": 1339450630,
+          "end": 1342577665,
+          "requested_bytes": 3127036,
+          "result": "ACCESS_ERROR",
+          "error": "TimeoutError"
+        },
+        {
+          "capture": "20120113130058",
+          "start": 1339450630,
+          "end": 1342577665,
+          "requested_bytes": 3127036,
+          "status": 206,
+          "response_bytes": 0,
+          "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result": "RANGE_LENGTH_MISMATCH"
+        }
+      ],
+      "member_stage_log": false,
+      "prefix_stage_log": false
+    }
+  ],
+  "album": {
+    "positions_per_program": 627,
+    "named_per_program": 605,
+    "unresolved_per_program": 22,
+    "programs": 2,
+    "residual_crosscheck_already_exists": true
+  },
+  "custody": {
+    "asset_repo": "chinaneedM/stoneage-assets",
+    "asset_head": "cbb188d30df2d02563f24d37d50376be21d9954e",
+    "asset_index_blob": "f5d30d0a42a7c152be582900b460185f25119d43",
+    "exact_member_custody_found": false,
+    "original_bytes_retained": false
+  },
+  "local_input": {
+    "status": "IMPLEMENTED_NOT_ORIGINAL_INPUT_EXECUTED",
+    "required": [
+      "activities.bin",
+      "petlifetype.bin",
+      "quest.bin",
+      "shopsellitems.bin",
+      "sa_85_free.exe"
+    ],
+    "checks": [
+      "size",
+      "SHA-256",
+      "MD5",
+      "native mask SHA-256",
+      "plaintext SHA-256",
+      "exact encode/decode round trip"
+    ],
+    "network_default": false
+  },
+  "summary": {
+    "new_original_bytes_retained": 0,
+    "shop_rows_matched": null,
+    "official_acquisition_closed": 0,
+    "original_assets_published": false
+  },
+  "next": "No repeated remote range retries without new carrier or authorization. Use --local-members with lawful exact members if available. Continue independent original source lane; do not repeat existing residual crosscheck. Network run explicitly --network, offline CI only."
+}

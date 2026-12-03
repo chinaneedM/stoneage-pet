@@ -1,0 +1,29 @@
+name: CN85 narrow restart source recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/probe_cn85_narrow_restart.py'
+      - '.github/workflows/cn85-narrow-restart.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json
+      - run: python3 -m py_compile tools/probe_cn85_narrow_restart.py
+      - name: Verify pinned album offline (network replay opt-in only)
+        run: python3 tools/probe_cn85_narrow_restart.py --verify-album
