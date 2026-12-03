@@ -1,0 +1,458 @@
+{
+  "schema": "stoneage.pet.uli_king_acquisition_source_comparison.r1",
+  "date": "2026-12-04",
+  "qualification": "EXACT_MIXED25_STATIC_PREREQUISITE_AND_PET_TALK_WITH_OPEN_OFFICIAL_GRANT",
+  "scope": "Pet acquisition and item boundary. Community preservation carrier, with unsupported official deployment identity.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "governance": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "quest11": {
+      "path": "research/recovered/STONEAGE-QUEST11-TWO-TRIBES-ORIGINAL-SOURCE-R1.json",
+      "git_blob": "d1248d3a1976332f57eab46d7a09d854075c3805"
+    },
+    "npc_inventory": {
+      "path": "research/recovered/STONEAGE-MIXED25-SERVER-FULL-SOURCE-R18.json",
+      "git_blob": "f4ac9b805724bcd847c9632cad3c35bc4309a526"
+    },
+    "pet_talk": {
+      "path": "research/recovered/STONEAGE-O79-ORIGINAL-PET-TALK-SOURCE-R1.json",
+      "git_blob": "5d7902d2b2c5984c0ad6b46a6e85625567cda5ff"
+    }
+  },
+  "pet_parent": {
+    "commit": "9307e1fd516c0d1c47de25c853cf23e6269d6661",
+    "path": "evidence/source-screen/TW2006-uli-king-quest-candidate.json",
+    "git_blob": "cbb35c66e2e20942e36afd04774143e93c95033d",
+    "pointer": [
+      "reward_rows",
+      0
+    ]
+  },
+  "corpus_replay": {
+    "archive_sha256": "c35ed12638f5ff1eb7e076d8989010b083fe529db5543d50bfc52a179f3eab2f",
+    "npc_files": 2205,
+    "npc_bytes": 1930332,
+    "all_crc_and_path_size_sha256_match": true,
+    "source_digests_seen_before": true,
+    "bracelet_exact_name_hits": [
+      "npc/giiru/event/garunaev6"
+    ],
+    "old_uli_god_name_hits": [],
+    "reported_spawn_pair_candidates_checked": [
+      [
+        642,
+        396
+      ],
+      [
+        642,
+        397
+      ]
+    ],
+    "exact_create_spawn_pair_matches": [],
+    "negative_scope": "Literal six-encoding name and exact CREATE born-origin screen. Other names, scripts or distributions may contain the encounter.",
+    "uli_king_exact_name_hits": [
+      "npc/giiru/event/garunaev6",
+      "npc/pettalk/ptalk05.arg",
+      "npc/pettalk/ptalk07.arg"
+    ]
+  },
+  "bracelet_route": {
+    "actor": {
+      "name": "加洛",
+      "floor_id": 31205,
+      "born_corner": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "graphic_alias": 100252,
+      "quest11_pointer": [
+        "source_creates",
+        5
+      ],
+      "source": {
+        "path": "npc/giiru/event/garunaev1.create",
+        "bytes": 1983,
+        "sha256": "014b99bdb836d775f56fc7e84a3f8ff400cdb3d58eb1792d49877a440929be35"
+      },
+      "block_sha256": "0f42a7d77ae0ad605f72e1fb82f2d07f3cc3b5a88dfdc7b1c9548cb9d46ea6e6"
+    },
+    "event_end_controls": [
+      {
+        "quest11_pointer": [
+          "source_event_scripts",
+          0,
+          "events",
+          6
+        ],
+        "source": {
+          "path": "npc/giiru/event/garunaev1",
+          "bytes": 3859,
+          "sha256": "66cc395f3a2bb219a76fa989bb10b3f16a8dcedb0dd9774a4361aa86fe9c7db6"
+        },
+        "event": 25,
+        "required_item_id": 2502,
+        "exchange_item_id": 2504,
+        "ending_flag": 25,
+        "block_sha256": "f24939ba9b38da07085839011ea9b679f883f6720bbfa4dc7178a505f8dddee3"
+      },
+      {
+        "quest11_pointer": [
+          "source_event_scripts",
+          3,
+          "events",
+          6
+        ],
+        "source": {
+          "path": "npc/giiru/event/garunaev4",
+          "bytes": 3894,
+          "sha256": "eb4075ff97ef5ad00001de33d7ddf4a7676248eae463f625f8e622bc874a5fad"
+        },
+        "event": 26,
+        "required_item_id": 2501,
+        "exchange_item_id": 2503,
+        "ending_flag": 26,
+        "block_sha256": "7c712f108d50657b581a881cd3fa56ea3799a535a8c9d355ee79fe7aaa871d69"
+      }
+    ],
+    "required_item": {
+      "item_id": 2414,
+      "name": "不可思議的貝殼",
+      "source_name_sha256": "a190daca9ca6d4f583a4e8be5aa2beb2c905075c9795a6c2a9434b84bbdcc1e8",
+      "quest11_pointer": [
+        "source_item_evidence",
+        4
+      ],
+      "shared_itemset_row_sha256": "4618977dbec344a77f7a307dc996d2f1774bef4967b0c345910d5f0fd498eb96"
+    },
+    "issued_item": {
+      "item_id": 2883,
+      "name": "烏力手環",
+      "source_name_sha256": "5898c99851a00374b18daf78782967eb47476b090c8a08de0af5fa83a9b11590",
+      "quest11_pointer": [
+        "source_item_evidence",
+        12
+      ],
+      "shared_itemset_row_sha256": "0aa2566a4b520bd7d508a0e3466f482b5bfe565b4fa3804ef54aecc42eb66d95"
+    },
+    "source_block": {
+      "source": {
+        "path": "npc/giiru/event/garunaev6",
+        "bytes": 3704,
+        "sha256": "7e65595abe618ab67d2d2d444b6f3aeeadbe79a7b015efdb40f1b3865e04a45f"
+      },
+      "quest11_pointer": [
+        "source_event_scripts",
+        5,
+        "events",
+        4
+      ],
+      "condition_token_groups": [
+        [
+          "ENDEV=25",
+          "ITEM=2414"
+        ],
+        [
+          "ENDEV=26",
+          "ITEM=2414"
+        ]
+      ],
+      "grant_command": "GetItem",
+      "explicit_quantity": null,
+      "block_sha256": "0ccfb064b40685eb421d41326e26e99d1fc074d1271249d7da8d1dc5e7cbfd91"
+    },
+    "already_held_block": {
+      "quest11_pointer": [
+        "source_event_scripts",
+        5,
+        "events",
+        3
+      ],
+      "literal_header_key": "EvebtNo",
+      "required_item_id": 2883,
+      "has_grant_command": false,
+      "block_sha256": "f4c739207d76f741b2749814dece48eb095a52d00a09398ca09122f4269d3630"
+    },
+    "reported_guide_trigger": "The 2006 republication names the same actor and bracelet as a prerequisite to speaking to 老烏力神.",
+    "condition_parser_execution_verified": false,
+    "source_branch_priority_verified": false,
+    "official_bracelet_grant_verified": false,
+    "official_pet_reward_verified": false
+  },
+  "pet_talk_comparison": {
+    "item_id": 2848,
+    "name": "烏力丸",
+    "item_row_sha256": "df50272de718235330abc2eb24b1613a5b3cf4b8a4284351346810a40f99ca60",
+    "template_rules": [
+      {
+        "pet_template_id": 170,
+        "source": {
+          "path": "npc/pettalk/ptalk05.arg",
+          "bytes": 406,
+          "sha256": "2d42edd6875e492bd882496bd3bbd30a3961c5dacbac5ef88a716e2b82b0aa7c"
+        },
+        "pettalk_menu_pointer": [
+          "menu_order",
+          4
+        ],
+        "item_already_held_source_line": 8,
+        "required_character_bbi_literal": 100250,
+        "grant_character_condition_tokens": [
+          "LV>0",
+          "BBI=100250"
+        ],
+        "grant_pet_condition_tokens": [
+          "LV>0"
+        ],
+        "item_id": 2848
+      },
+      {
+        "pet_template_id": 1147,
+        "source": {
+          "path": "npc/pettalk/ptalk07.arg",
+          "bytes": 449,
+          "sha256": "0766de9a276e474e3b6695a55dc31d84a728c280b18b664a2cf5222697e3b025"
+        },
+        "pettalk_menu_pointer": [
+          "menu_order",
+          6
+        ],
+        "item_already_held_source_line": 9,
+        "required_character_bbi_literal": 100388,
+        "grant_character_condition_tokens": [
+          "LV>0",
+          "BBI=100388"
+        ],
+        "grant_pet_condition_tokens": [
+          "LV>0"
+        ],
+        "item_id": 2848
+      }
+    ],
+    "native_item_grant_verified": false,
+    "native_cure_effect_verified": false,
+    "official_birth_skill_verified": false
+  },
+  "anniversary_search": {
+    "head": "e8e5e03f1766026e2714942d3adaac61179b0494",
+    "run_id": 47202631894,
+    "job_id": 144598152393,
+    "indexes": [
+      {
+        "target": "http://www.stoneage.tw/",
+        "match_type": "exact",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage.tw%2F&matchType=exact&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": 200,
+          "bytes_read": 171,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "032824d8ba934b2100cc0f967162da62f643d190f46c61424738540fb0e80ac6"
+        },
+        "parsed": true,
+        "rows": [
+          {
+            "timestamp": "20130721072155",
+            "original": "http://stoneage.tw/",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "4NMYLLFUYI5QEGD42MJENAHXBBMFCM5W",
+            "length": "2447"
+          }
+        ]
+      },
+      {
+        "target": "http://www.stoneage.tw/index.php",
+        "match_type": "exact",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage.tw%2Findex.php&matchType=exact&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "parsed": true,
+        "rows": []
+      },
+      {
+        "target": "http://www.stoneage.tw/news.php",
+        "match_type": "prefix",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage.tw%2Fnews.php&matchType=prefix&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": 503,
+          "error": "HTTP_ERROR"
+        },
+        "parsed": false,
+        "rows": []
+      },
+      {
+        "target": "http://www.stoneage2.com.tw/",
+        "match_type": "exact",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2F&matchType=exact&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": 200,
+          "bytes_read": 401,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "9c08f9a176b02d962fe2a50e104c3cc2e5afd42ee9218d7ced624b6765552f7a"
+        },
+        "parsed": true,
+        "rows": [
+          {
+            "timestamp": "20130520045922",
+            "original": "http://www.stoneage2.com.tw:80/",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "NOON6N7GSACFRKZXVRDETODBXIV2ULBR",
+            "length": "2290"
+          },
+          {
+            "timestamp": "20130521101416",
+            "original": "http://stoneage2.com.tw/",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "NOON6N7GSACFRKZXVRDETODBXIV2ULBR",
+            "length": "2441"
+          },
+          {
+            "timestamp": "20130603093333",
+            "original": "http://www.stoneage2.com.tw/",
+            "statuscode": "200",
+            "mimetype": "text/html",
+            "digest": "LIDXYVXENRH27Z75BSKNWCQBXVJAOP6K",
+            "length": "2436"
+          }
+        ]
+      },
+      {
+        "target": "http://www.stoneage2.com.tw/index.php",
+        "match_type": "exact",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2Findex.php&matchType=exact&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": 200,
+          "bytes_read": 3,
+          "truncated": false,
+          "content_type": "application/json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "parsed": true,
+        "rows": []
+      },
+      {
+        "target": "http://www.stoneage2.com.tw/news.php",
+        "match_type": "prefix",
+        "request": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.stoneage2.com.tw%2Fnews.php&matchType=prefix&from=20130418&to=20130731&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest%2Clength&limit=120",
+        "response": {
+          "http": null,
+          "error": "TimeoutError",
+          "detail": "The read operation timed out"
+        },
+        "parsed": false,
+        "rows": []
+      }
+    ],
+    "html_replays": [
+      {
+        "capture": {
+          "timestamp": "20130721072155",
+          "original": "http://stoneage.tw/",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "4NMYLLFUYI5QEGD42MJENAHXBBMFCM5W",
+          "length": "2447"
+        },
+        "replay": "https://web.archive.org/web/20130721072155id_/http://stoneage.tw/",
+        "response": {
+          "http": null,
+          "error": "URLError",
+          "detail": "<urlopen error timed out>"
+        },
+        "payload_digest_verified": false
+      },
+      {
+        "capture": {
+          "timestamp": "20130520045922",
+          "original": "http://www.stoneage2.com.tw:80/",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "NOON6N7GSACFRKZXVRDETODBXIV2ULBR",
+          "length": "2290"
+        },
+        "replay": "https://web.archive.org/web/20130520045922id_/http://www.stoneage2.com.tw:80/",
+        "response": {
+          "http": null,
+          "error": "URLError",
+          "detail": "<urlopen error timed out>"
+        },
+        "payload_digest_verified": false
+      },
+      {
+        "capture": {
+          "timestamp": "20130603093333",
+          "original": "http://www.stoneage2.com.tw/",
+          "statuscode": "200",
+          "mimetype": "text/html",
+          "digest": "LIDXYVXENRH27Z75BSKNWCQBXVJAOP6K",
+          "length": "2436"
+        },
+        "replay": "https://web.archive.org/web/20130603093333id_/http://www.stoneage2.com.tw/",
+        "response": {
+          "http": null,
+          "error": "URLError",
+          "detail": "<urlopen error timed out>"
+        },
+        "payload_digest_verified": false
+      }
+    ],
+    "summary": {
+      "indexes": 6,
+      "parsed": 4,
+      "replays": 3,
+      "digest_matches": 0
+    },
+    "eligible_original_anniversary_notice_payloads": 0,
+    "official_reward_box_contents_verified": false,
+    "bounded_other_news_index_attempts": [
+      {
+        "service": "Common Crawl",
+        "collection": "CC-MAIN-2013-20",
+        "routes": [
+          "stoneage.tw/news.php*",
+          "stoneage2.com.tw/news.php*"
+        ],
+        "http_results": [
+          503,
+          503
+        ]
+      }
+    ],
+    "reported_event": {
+      "date": "2013-05-03",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4519",
+      "access": "LATER_PLAYER_CHRONOLOGY_SEARCH_INDEX"
+    },
+    "reported_gift_box": {
+      "url": "https://www.welovesa.com/pet.php?pet_id=399&pet_type=1",
+      "grade": "LATER_CATALOGUE"
+    },
+    "reported_switch_to_time_limited_route": {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=5358",
+      "edited": "2025-10-23",
+      "row": 59,
+      "access": "LATER_PLAYER_TASK_INDEX_SEARCH_INDEX"
+    },
+    "gift_box_link_to_dated_event_verified": false
+  },
+  "summary": {
+    "new_pet_numeric_positions": 0,
+    "newly_acquired_original_files": 0,
+    "new_pet_acquisition_comparisons": 1,
+    "official_closures": 0,
+    "final_scroll_or_pet_grant_verified": false
+  },
+  "next": "Reopen the final grant only with an exact third-stage PC script or dated same-build primary evidence. Reopen the anniversary claim on an authenticated operator reward list or archived capture with actual reward text. Do not repeat unchanged blocked prefixes or raw corpus extraction."
+}
