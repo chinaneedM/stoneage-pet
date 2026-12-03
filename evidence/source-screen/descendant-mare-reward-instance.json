@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.descendant_mare_reward_instance.r1",
   "date": "2026-12-04",
-  "status": "SOURCE_BYTE_PROBE_PENDING",
+  "status": "SAME_SOURCE_STATIC_IDENTITY_VERIFIED",
   "parent": {
     "commit": "0e9d54a4d02503572625a548f82098ff05d6e537",
     "path": "evidence/source-screen/descendant-necklace-reward-dispatch.json",
@@ -110,14 +110,74 @@
     "additional_allocations": 10,
     "parameter_formula": "((level-1)*atoi(growth_literal)+init)*adjusted_component",
     "byte_verified_files": [
+      "gmsv/data/enemy.txt",
+      "gmsv/data/enemybase.txt",
       "gmsv/src/char/enemy.c",
-      "gmsv/src/include/enemy.h"
+      "gmsv/src/include/enemy.h",
+      "gmsv/src/npc/npc_exchangeman.c"
     ],
-    "handler_raw_verified": false
+    "handler_raw_verified": true
   },
-  "probe_result": null,
+  "probe_result": {
+    "candidate_head": "31770ff7eee2e8b8562a9fd43bf94f15fb4757ee",
+    "run_id": 47227636037,
+    "job_id": 144686047198,
+    "conclusion": "success",
+    "exact_source_files": 5,
+    "total_bytes": 459281,
+    "git_fingerprints_match": true,
+    "unique_instance_row": true,
+    "unique_template_row": true,
+    "name_gbk_roundtrip": true,
+    "projection_matches": true,
+    "full_runtime_executed": false
+  },
   "original_assets_published": false,
   "same_official_deployment_verified": false,
   "official_closures": 0,
-  "next": "Read candidate raw-byte probe logs, then accept numeric projection only if all five exact fingerprints and assertions pass; do not repeat prior event69_7 retrieval."
+  "next": "Trace exact CHAR_complianceParameter panel conversion and level-up rule for template 718; compare ID-specific cultivation paths and only compute source-scoped bounds after verifying formulas. Do not re-fetch unchanged source tables or event69_7.",
+  "projection": {
+    "instance_line": 1103,
+    "instance_id": 1479,
+    "template_id": 718,
+    "level_range": [
+      1,
+      1
+    ],
+    "template_line": 311,
+    "name": "玛蕾菲雅",
+    "graphic": 100451,
+    "init": 20,
+    "growth_literal": "5.00",
+    "growth_atoi": 5,
+    "base_vstd": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "elements_ewfw": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "skill_ids": [
+      1,
+      2,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "skill_slots": 7,
+    "limit_level": 10
+  },
+  "limits": [
+    "Same pinned descendant source only; no official regional release identification.",
+    "Configured level cap field 10 is not a demonstrated runtime cap; growth 5 is parser integer, not measured panel growth.",
+    "GetPet literal and ENEMY_ID join are verified; branch eligibility, successful delivery and failure side effects remain static/unexecuted.",
+    "Raw initial component offsets and ten allocation draws do not by themselves establish displayed HP/ATK/DEF/AGI ranges."
+  ]
 }
