@@ -1,0 +1,157 @@
+{
+  "schema": "stoneage.pet.tw20120320.bruton.reported_rebirth_trajectory.r1",
+  "date": "2026-12-03",
+  "scope": "Dated Taiwan PC player report giving two endpoints in the same first-rebirth state; the linked screenshot shows the later panel.",
+  "original_assets_published": false,
+  "preflight": {
+    "base_commit": "0250685c54f6442c80acaefecf4784c52903d904",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://www.ptt.cc/bbs/StoneAge/M.1332241512.A.1A1.html",
+      "https://www.pttweb.cc/bbs/StoneAge/M.1332241512.A.1A1"
+    ],
+    "previous_scan": {
+      "base_commit": "f708a497d37bee9f52c4d53f869ae7016d00b4a7",
+      "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "active_hits": [
+        0,
+        0
+      ],
+      "historical_hits": [
+        0,
+        0
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "PTT",
+      "url": "https://www.ptt.cc/bbs/StoneAge/M.1332241512.A.1A1.html",
+      "date": "2012-03-20",
+      "post_local_time": "19:05:08",
+      "access": "DIRECT_ORIGINAL_BOARD_READ",
+      "bytes": 9866,
+      "sha256": "e00adb3e8746fd3e0b7a3e2abab9546fa1c92eab68740a292b31afbb75af06ac",
+      "numeric_html_line": 66
+    },
+    {
+      "id": "MIRROR",
+      "url": "https://www.pttweb.cc/bbs/StoneAge/M.1332241512.A.1A1",
+      "date": "2012-03-20",
+      "access": "DIRECT_MIRROR_READ_SAME_POST_NOT_AN_INDEPENDENT_OBSERVATION",
+      "bytes": 322686,
+      "sha256": "cfd376dd3c7b4b7e5e8e963b6ab6935a8b18ab9e1f5f1b9932aaf1b505ee2c27"
+    }
+  ],
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "rows": [
+    {
+      "name": "布魯頓",
+      "source_id": "PTT",
+      "printed_catalogue_label": "No.077",
+      "qualification": "PLAYER_REPORTED_FIRST_REBIRTH_PAIRED_ENDPOINTS_WITH_FINAL_PANEL_SCREENSHOT",
+      "rebirth_count_as_printed": 1,
+      "build": null,
+      "operator": null,
+      "native_template_id": null,
+      "official_identity_verified": false,
+      "initial": {
+        "panel": [
+          47,
+          10,
+          6,
+          9
+        ],
+        "level": 1,
+        "level_basis": "INFERRED_FROM_PRINTED_AVERAGES_AND_FINAL_LEVEL",
+        "evidence": "AUTHOR_TEXT_ONLY",
+        "screenshot_confirmed": false
+      },
+      "endpoint": {
+        "level": 122,
+        "panel": [
+          1180,
+          264,
+          145,
+          246
+        ],
+        "nickname_as_shown": "4222",
+        "visible_element_types": [
+          "fire",
+          "wind"
+        ],
+        "element_ratios": null,
+        "screenshot_matches_text": true
+      },
+      "reported_growth_per_level": [
+        "9.36",
+        "2.10",
+        "1.15",
+        "1.96"
+      ],
+      "reported_combat_growth_total": "5.21",
+      "derived_arithmetic": {
+        "level_intervals": 121,
+        "panel_gain": [
+          1133,
+          254,
+          139,
+          237
+        ],
+        "rounded_growth_per_level": [
+          "9.36",
+          "2.10",
+          "1.15",
+          "1.96"
+        ],
+        "rounded_combat_growth_total": "5.21",
+        "combat_total_excludes_hp": true
+      },
+      "author_reply": {
+        "reported_zero_rebirth_agility_growth": "1.41",
+        "zero_rebirth_initial_panel": null,
+        "zero_rebirth_final_panel": null,
+        "html_line": 87
+      },
+      "intermediate_levels_documented": false,
+      "official_growth_verified": false
+    }
+  ],
+  "linked_image": {
+    "wrapper_url": "https://ppt.cc/dng7",
+    "url": "https://ppt.cc/dng7@.jpg",
+    "bytes": 59348,
+    "sha256": "755567671c312e31671c83c6eddaf5e7bbe9ca18ea789fcbd3582154284d76a1",
+    "jpeg_size": [
+      274,
+      335
+    ],
+    "visual_scope": "LINKED_PLAYER_SCREENSHOT_FINAL_PANEL_ONLY"
+  },
+  "nearby_catalogue_comparison": {
+    "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+    "git_blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0",
+    "pointer": [
+      "rows",
+      4
+    ],
+    "checked_positions": 218,
+    "exact_initial_panel_positions": 0,
+    "exact_endpoint_panel_positions": 0,
+    "exact_printed_growth_tuple_positions": 0,
+    "same_individual_previously_verified": false
+  },
+  "summary": {
+    "first_rebirth_player_trajectories_added": 1,
+    "visible_final_panels_added": 1,
+    "official_closures": 0
+  },
+  "next": "Seek corresponding zero-rebirth panels, additional level checkpoints with the same pet, or the original CINS encounter/grant tables. Keep the one reported 1.41 zero-rebirth reply separate from a full trajectory."
+}

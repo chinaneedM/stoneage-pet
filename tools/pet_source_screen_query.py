@@ -459,6 +459,9 @@ PERIOD_CN_ZOO_CAVE = ("CN2012-zoo-cave-acquisition-candidate.json", "91c6c9d24f3
 BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855aa90f57f1b25387247832b")
 
 
+PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "74392949c191fa65d5ac7df24f2b1b5dfed5ac4f")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -3510,6 +3513,13 @@ def period_numeric_rows(read=read_local):
             "source": {"path": PREFIX + BRUTON_SAVED_JOIN[0], "git_blob": BRUTON_SAVED_JOIN[1]},
             "record": bruton,
         }
+    trajectory = load(PREFIX + PERIOD_BRUTON_REBIRTH[0], PERIOD_BRUTON_REBIRTH[1], read)
+    no_promotion(trajectory)
+    row, = trajectory["rows"]
+    add(PERIOD_BRUTON_REBIRTH, "rows", 0, row, trajectory["sources"][0],
+        "REPORTED_REBIRTH_TRAJECTORY", row["name"])
+    out[-1]["linked_final_panel"] = trajectory["linked_image"]
+    out[-1]["nearby_catalogue_comparison"] = trajectory["nearby_catalogue_comparison"]
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4099,7 +4109,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":69,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":69,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4738,6 +4748,29 @@ def verify_period_numeric(rows):
             and config["reward"]["template_id"] == config["template_id"] == 95
             and comparison["client_visual_comparison"]["selected_for_2012"] is None
             and not bruton["candidate_references"], "Bruton scope separation in query output")
+    trajectory, = [row for row in rows if row["source"]["git_blob"] == PERIOD_BRUTON_REBIRTH[1]]
+    reported = trajectory["record"]
+    require(trajectory["name"] == "布魯頓" and reported["rebirth_count_as_printed"] == 1
+            and not trajectory["candidate_references"] and reported["native_template_id"] is None
+            and reported["initial"]["level"] == 1 and not reported["initial"]["screenshot_confirmed"]
+            and reported["endpoint"]["level"] == 122 and reported["endpoint"]["screenshot_matches_text"],
+            "Bruton rebirth and screenshot scope")
+    start, end = reported["initial"]["panel"], reported["endpoint"]["panel"]
+    gain = [b - a for a, b in zip(start, end)]
+    intervals = reported["endpoint"]["level"] - reported["initial"]["level"]
+    require(gain == reported["derived_arithmetic"]["panel_gain"]
+            and intervals == reported["derived_arithmetic"]["level_intervals"]
+            and [format(v / intervals, ".2f") for v in gain] == reported["reported_growth_per_level"]
+            and format(sum(gain[1:]) / intervals, ".2f") == reported["reported_combat_growth_total"],
+            "Bruton paired panel arithmetic")
+    pin = trajectory["nearby_catalogue_comparison"]
+    catalogue, = [row for row in rows if row["source"]["path"] == pin["path"]
+                  and row["source"]["git_blob"] == pin["git_blob"] and row["source"]["pointer"] == pin["pointer"]]
+    require(catalogue["record"]["numeric_positions"] == pin["checked_positions"]
+            and all(group["values"][2:6] not in (start, end) for group in catalogue["record"]["sample_groups"])
+            and reported["author_reply"]["zero_rebirth_initial_panel"] is None
+            and reported["author_reply"]["zero_rebirth_final_panel"] is None,
+            "Bruton catalogue dedup and isolated zero-rebirth reply")
     skills2004 = {r["name"]: r["reported_skill_context"]["record"] for r in rows
                   if r["source"]["git_blob"] == PERIOD_RANGES[1] and "reported_skill_context" in r}
     require(set(skills2004) == {"佩露夏","凯恩","艾迪希洛"}, "2004 skill overlay scope")
