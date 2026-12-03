@@ -155,16 +155,28 @@ def decode(raw,key):
     return bytes(out)
 
 
-def analyze(members,key,album):
+def album_index(album):
     entries=album["analysis"]["programs"]
     byname={}
+    unknown=[]
     for program in entries:
         for row in program["entries"]:
-            byname.setdefault(row["compiled_label"],[]).append({
+            label=row.get("compiled_label")
+            if not label:
+                unknown.append({"program":program["program"],"ordinal":row["ordinal"],"slot":row["slot"],"face":row["face"],"classification":row["classification"]})
+                continue
+            byname.setdefault(label,[]).append({
                 "program":program["program"],"ordinal":row["ordinal"],
                 "slot":row["slot"],"face":row["face"],
                 "source_record_sha256":row["source_record_sha256"]})
-    result={"tables":{},"exact_title_matches":[],"official_grants":0}
+    return byname,unknown
+
+
+def analyze(members,key,album):
+    byname,unknown=album_index(album)
+    result={"tables":{},"exact_title_matches":[],"official_grants":0,
+            "album_named_positions":sum(map(len,byname.values())),
+            "album_unresolved_positions":len(unknown),"unresolved_album_records":unknown}
     for name,raw in members.items():
         plain=decode(raw,key)
         assert sha(plain)==PLAIN_HASHES[name] and decode(plain,key)==raw
@@ -207,6 +219,7 @@ def run():
         report["result"]="NARROW_TAIL_UNAVAILABLE_OR_UNVERIFIED"
         return report
     report["verified_members"]={k:{"bytes":len(v),"sha256":sha(v)} for k,v in members.items()}
+    print("CN85_VERIFIED_MEMBER_STAGE="+json.dumps(report,ensure_ascii=True,separators=(",",":")),flush=True)
     # No prefix request at all unless the actual table members are authenticated.
     info,raw=read_range(CAPTURES[1],PREFIX_START,PREFIX_END)
     report["requests"].append(info)
@@ -214,10 +227,24 @@ def run():
         report["result"]="TABLES_VERIFIED_PREFIX_UNAVAILABLE"
         return report
     key=get_key(raw,native)
+    print("CN85_VERIFIED_PREFIX_STAGE="+json.dumps({"prefix_sha256":sha(raw),"key_sha256":sha(key),"original_assets_published":False},separators=(",",":")),flush=True)
     report["analysis"]=analyze(members,key,album)
     report["result"]="ORIGINAL_TABLES_AND_EXACT_LABEL_COMPARISON_VERIFIED"
     return report
 
 
+def verify_album():
+    album=load(ALBUM,GOV)
+    named,unknown=album_index(album)
+    assert sum(map(len,named.values()))==1210
+    assert len(unknown)==44
+    assert all(x["classification"]=="UNRESOLVED_RECORD_SHAPE" for x in unknown)
+    assert {x["program"] for x in unknown}=={"sa_85_free.exe","sa_25_payment.exe"}
+    print("CN85_ALBUM_INDEX_PASS 1210 named positions; 44 unresolved positions",flush=True)
+
+
 if __name__=="__main__":
-    print("CN85_NARROW_RESTART="+json.dumps(run(),ensure_ascii=True,separators=(",",":")),flush=True)
+    import sys
+    verify_album()
+    if "--verify-album" not in sys.argv:
+        print("CN85_NARROW_RESTART="+json.dumps(run(),ensure_ascii=True,separators=(",",":")),flush=True)
