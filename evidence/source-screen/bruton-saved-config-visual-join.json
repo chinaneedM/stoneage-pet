@@ -1,0 +1,501 @@
+{
+  "schema": "stoneage.pet.bruton.saved_config_visual_join.r1",
+  "date": "2026-12-03",
+  "parent_commit": "f708a497d37bee9f52c4d53f869ae7016d00b4a7",
+  "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "parent_pointer": [
+    "rows",
+    3
+  ],
+  "name": "布鲁顿",
+  "profile": "PET-000121",
+  "scope": "Cross-reference of already preserved receipts for a later mixed 2.5 server bundle and separately authenticated client visual resources.",
+  "pins": {
+    "parent": {
+      "path": "evidence/source-screen/CN2012-zoo-cave-acquisition-candidate.json",
+      "git_blob": "91c6c9d24f3d88c28dc5320eea33e0db4e35b4d6"
+    },
+    "routes": {
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "capture": {
+      "path": "research/pets/PET-HIGH-FIRST-41-MIXED25-ACQUISITION-R1.json",
+      "git_blob": "746107dc2265e66629d64419fb039934de9baa11"
+    },
+    "reward": {
+      "path": "research/pets/PET-HIGH-FIRST-42-ORIGINAL-MEMBER-REPLAY-R1.json",
+      "git_blob": "779077c98b745f6045733d4ba1410768e989f73e"
+    },
+    "quest": {
+      "path": "research/recovered/STONEAGE-QUEST20-FIVE-BROTHERS-MODULE-REVIEW-R1.json",
+      "git_blob": "b7f4c7309bf4ae173994ee3ef8b7bd8301081d34"
+    },
+    "coordinates": {
+      "path": "research/pets/PET-HIGH-FIRST-19B-GRAPHIC-AND-COORDINATE-R1.json",
+      "git_blob": "2f846a04ca1b42f23b90677912803a52795ca58d"
+    },
+    "birth": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "tw10": {
+      "path": "research/pets/profiles/TW10-G100394.json",
+      "git_blob": "e495b744b379b336745c4c848db16be9ce759766"
+    },
+    "cn85_album": {
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "cn85_spr": {
+      "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+      "git_blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+    },
+    "cn50_spr": {
+      "path": "research/pets/PET-CN50-CN85-SPR-INHERITANCE-R1.json",
+      "git_blob": "26763873998c93075342028752c40074fe472934"
+    },
+    "tw_player_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+      "git_blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0"
+    }
+  },
+  "matching_source_member_hashes": {
+    "encount.txt": "70bbd997d98508a0587df183b5bdd48222ff42db91bf21bea632e0ed6f2fea87",
+    "enemy.txt": "cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6",
+    "enemybase.txt": "1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7"
+  },
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "saved_server": {
+    "template_id": 95,
+    "graphic": 100394,
+    "source_name": "布魯頓",
+    "template_row_sha256": "93970f8cbf0153211b9a930502efe3c1064e1869e17ffe35493553121f7f1a40",
+    "configured_element_order": [
+      "earth",
+      "water",
+      "fire",
+      "wind"
+    ],
+    "configured_element_points": [
+      0,
+      0,
+      20,
+      80
+    ],
+    "configured_skill_slots": [
+      1,
+      2,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "encounters": {
+      "source_pointer": [
+        "projection",
+        "mixed25_template_routes",
+        43
+      ],
+      "level_groups": [
+        {
+          "levels": [
+            1,
+            1
+          ],
+          "routes": 1,
+          "floors": [
+            300
+          ]
+        },
+        {
+          "levels": [
+            43,
+            45
+          ],
+          "routes": 6,
+          "floors": [
+            300
+          ]
+        },
+        {
+          "levels": [
+            88,
+            90
+          ],
+          "routes": 10,
+          "floors": [
+            32006,
+            32007,
+            32008,
+            32009,
+            32010
+          ]
+        }
+      ],
+      "level_one": {
+        "floor": 300,
+        "rectangle": [
+          403,
+          346,
+          418,
+          363
+        ],
+        "level": [
+          1,
+          1
+        ],
+        "area_id": 333,
+        "group_id": 440,
+        "enemy_instance_id": 981,
+        "earlier_reported_point": [
+          410,
+          357
+        ],
+        "point_inside_rectangle": true,
+        "actual_capture_verified": false
+      }
+    },
+    "reward": {
+      "source_pointers": [
+        [
+          "rows",
+          29
+        ],
+        [
+          "scripts",
+          4,
+          "commands",
+          0
+        ]
+      ],
+      "placement_pointer": [
+        "source_create_positions",
+        29
+      ],
+      "script": "giiru/event/ev28_ed5",
+      "floor": 31706,
+      "xy": [
+        32,
+        4
+      ],
+      "level": [
+        1,
+        1
+      ],
+      "instance_id": 481,
+      "template_id": 95,
+      "required_item_id": 2517,
+      "co_reward_item_id": 2525,
+      "actual_award_verified": false
+    },
+    "collision": {
+      "template_id": 696,
+      "source_name": "風的守護獸",
+      "graphic": 100394,
+      "source_pointer": [
+        "projection",
+        "mixed25_template_routes",
+        117
+      ],
+      "level_groups": [
+        {
+          "levels": [
+            50,
+            50
+          ],
+          "routes": 4,
+          "floors": [
+            32004,
+            32006,
+            32008,
+            32012
+          ]
+        }
+      ],
+      "same_template": false
+    }
+  },
+  "conditional_birth_model": {
+    "source_pointer": [
+      "rows",
+      57
+    ],
+    "panel_order": [
+      "max_hp",
+      "attack",
+      "defense",
+      "quick"
+    ],
+    "level_one_panel_marginals": [
+      [
+        42,
+        56
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        9
+      ]
+    ],
+    "per_level_internal_order": [
+      "vital",
+      "strength",
+      "toughness",
+      "dexterity"
+    ],
+    "per_level_internal_increment_marginals": [
+      [
+        108,
+        192
+      ],
+      [
+        155,
+        244
+      ],
+      [
+        56,
+        135
+      ],
+      [
+        103,
+        187
+      ]
+    ],
+    "qualification": "Existing pinned model projection for the exact saved template. Marginals do not guarantee a joint panel and are not actual growth observations."
+  },
+  "player_catalogue_panel_comparison": {
+    "catalogue_pointer": [
+      "rows",
+      4
+    ],
+    "prior_primary_replay_pointer": [
+      "replay",
+      "rows",
+      4
+    ],
+    "candidate_template_ids": [
+      95,
+      696
+    ],
+    "source_positions": 218,
+    "complete_level_one_rebirth_zero_positions": 139,
+    "empty_level_one_rebirth_zero_panels": 3,
+    "guardian_model": {
+      "base": [
+        22,
+        32,
+        11,
+        21
+      ],
+      "initnum": 25,
+      "bounds": [
+        [
+          37,
+          51
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    "guardian_match_line_groups": [
+      [
+        81,
+        81
+      ],
+      [
+        83,
+        83
+      ],
+      [
+        86,
+        86
+      ],
+      [
+        87,
+        87
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        90,
+        90
+      ],
+      [
+        91,
+        91
+      ],
+      [
+        92,
+        92
+      ],
+      [
+        94,
+        95
+      ],
+      [
+        96,
+        96
+      ],
+      [
+        97,
+        97
+      ],
+      [
+        98,
+        98
+      ],
+      [
+        99,
+        99
+      ],
+      [
+        103,
+        103
+      ],
+      [
+        108,
+        108
+      ],
+      [
+        111,
+        111
+      ],
+      [
+        115,
+        115
+      ],
+      [
+        118,
+        118
+      ],
+      [
+        124,
+        124
+      ],
+      [
+        125,
+        125
+      ],
+      [
+        126,
+        126
+      ],
+      [
+        128,
+        128
+      ],
+      [
+        130,
+        130
+      ],
+      [
+        131,
+        131
+      ],
+      [
+        167,
+        167
+      ],
+      [
+        206,
+        206
+      ],
+      [
+        216,
+        216
+      ],
+      [
+        236,
+        236
+      ]
+    ],
+    "overlap": {
+      "primary_only": 96,
+      "guardian_only": 0,
+      "both": 29,
+      "neither": 14
+    },
+    "same_individual_growth_verified": false,
+    "qualification": "Reuses the prior primary replay and adds the same-graphic guardian as a conditional comparison. Displayed positions are not independent animals."
+  },
+  "client_visual_comparison": {
+    "tw10_asset_graphic": 100394,
+    "tw10_portrait_alias": 28095,
+    "positions": [
+      {
+        "ordinal": 144,
+        "slot": 76,
+        "face": 28095,
+        "portrait_sha256": "07fd10d8145f3fc2c303cdc1578e582f4c79239d51f60fd9e61f902ad9ff9abd",
+        "portrait_matches_tw10": true,
+        "ordinal_spr_group": 360,
+        "ordinal_spr_graphic": 100394,
+        "ordinal_spr_sha256": "3df3893d1528273fdd935d46c729713ec5ff4efd73df4eb64fc47b9e5ab7225e",
+        "ordinal_spr_matches_tw10": true,
+        "slot_spr_groups": [
+          300
+        ],
+        "source_pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          120
+        ],
+        "native_selector_verified": false
+      },
+      {
+        "ordinal": 470,
+        "slot": 413,
+        "face": 28538,
+        "portrait_sha256": "ac2b873de8d83b908dd3a416840dc5786840ae783a7055567a6232b4b0a036cf",
+        "portrait_matches_tw10": false,
+        "ordinal_spr_group": 484,
+        "ordinal_spr_graphic": 100720,
+        "ordinal_spr_sha256": "c24f6b2737dc788d6dee6f0957f4ee96be7e918c4dda69f59434d09e57b6fd40",
+        "ordinal_spr_matches_tw10": false,
+        "slot_spr_groups": [],
+        "source_pointer": [
+          "analysis",
+          "resource_links",
+          "rows",
+          413
+        ],
+        "native_selector_verified": false
+      }
+    ],
+    "cn50_spr_source_pointer": [
+      "rows",
+      120
+    ],
+    "qualification": "Only ordinal 144 matches both retained TW1.0 asset hashes in this two-position comparison. Ordinal and slot links are distinct candidates; neither proves a live selector.",
+    "selected_for_2012": null
+  },
+  "summary": {
+    "new_source_bytes": 0,
+    "new_source_observations": 0,
+    "official_closures": 0
+  },
+  "next": "A CINS build-specific encounter or grant table, identifiable live observation, or same-individual level progression is needed to bind the reported 2012 route. The zoo labels remain venue-level documentary evidence."
+}
