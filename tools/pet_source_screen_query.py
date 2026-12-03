@@ -673,6 +673,35 @@ def period_numeric_rows(read=read_local):
         require(row["name"] == panda[section][index]["name"] and row["currency"] == "HONOR_VALUE"
                 and row["point_price"] is None and row["actual_grant_verified"] is False, "panda honor offer scope")
         add(PERIOD_CN85_PANDA_HONOR, "advertised_acquisition", i, row, panda_source, "OPERATOR_EVENT_CONTEXT", row["name"])
+    # Dated operator context, never a birth-range or same-deployment promotion.
+    revision_pin = ("CN2011-growth-revision-and-reward-context.json", "15083c696f18139f4773fcb3c0750d8ff2d80fca")
+    revision = load(PREFIX + revision_pin[0], revision_pin[1], read)
+    no_promotion(revision)
+    revision_sources = {row["id"]: row for row in revision["sources"]}
+    require(len(revision["records"]) == 5 and revision["summary"]["official_closures"] == 0
+            and revision["records"][4]["kind"] == "EARLY_PET_ILLUSTRATION_CAPTION_ONLY", "revision source scope")
+    for i, row in enumerate(revision["records"][:4]):
+        require(row["kind"].endswith("_ADVERTISED") and row["original_grant_verified"] is False
+                and row["advertised_version"] in ("CN25", "CN85"), "advertised route scope")
+        record = dict(row, qualification="DATED_OPERATOR_RELAY_ADVERTISED_ACQUISITION")
+        add(revision_pin, "records", i, record, revision_sources[row["source"]], "OPERATOR_EVENT_CONTEXT", row["name"])
+        if row["name"] == "史卡鲁":
+            context = revision["revision_observations"][0]
+            require(context["name"] == row["name"] and context["version"] == row["advertised_version"]
+                    and context["old_growth"] is None and context["new_growth"] is None, "growth revision boundary")
+            out[-1]["growth_revision_context"] = context
+    mine_pin = ("CN2011-mine-and-quiz-acquisition.json", "84b9399e45f5cac0d938ae73ef811d452ec0e93a")
+    mine = load(PREFIX + mine_pin[0], mine_pin[1], read)
+    no_promotion(mine)
+    mine_sources = {row["id"]: row for row in mine["sources"]}
+    require(len(mine["rows"]) == 3 and mine["summary"]["official_closures"] == 0, "mine and quiz receipt scope")
+    for i, row in enumerate(mine["rows"]):
+        require(row["advertised_version"] is None and row["actual_grant_verified"] is False
+                and len(row["mainland_album_positions"]) == 2, "mine and quiz deployment boundary")
+        source = mine_sources[row["source_id"]]
+        require(source["specific_version_stated"] is False, "unqualified version")
+        add(mine_pin, "rows", i, row, source, "OPERATOR_EVENT_CONTEXT", row["name"])
+        out[-1]["acquisition_route"] = mine["routes"][row["route_id"]]
     family=load(PREFIX+PERIOD_CN2012_FAMILY[0],PERIOD_CN2012_FAMILY[1],read)
     require(family["pins"]["master"]==MASTER and family["element_order"]==ranges["element_order"],"family source pins")
     fs={r["id"]:r for r in family["sources"]}
@@ -3937,7 +3966,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":52,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":59,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4484,6 +4513,17 @@ def verify_period_numeric(rows):
                                  replay["template_id"], replay["matching_compositions"])
     require(len(panda_panels) == len(panda_offers) == 2 and actual == expected
             and {row["name"] for row in panda_offers} == set(expected), "panda panel and offer query")
+    new_routes = [r for r in rows if r["source"]["git_blob"] in
+                  ("15083c696f18139f4773fcb3c0750d8ff2d80fca", "84b9399e45f5cac0d938ae73ef811d452ec0e93a")]
+    require(len(new_routes) == 7 and {r["name"] for r in new_routes} ==
+            {"巴朵兰恩", "史卡鲁", "乌拉拉", "格尔希洛", "奥卡洛斯", "奇卡宝斯", "左迪洛斯"}
+            and all(r["kind"] == "OPERATOR_EVENT_CONTEXT" and not r["candidate_references"] for r in new_routes),
+            "dated CN routes, no inferred template join")
+    mine_rows = [r for r in new_routes if r["source"]["git_blob"] == "84b9399e45f5cac0d938ae73ef811d452ec0e93a"]
+    require(all(r["record"]["advertised_version"] is None for r in mine_rows)
+            and [r["record"]["route_id"] for r in mine_rows] == ["MINE_PERMIT", "MINE_PERMIT", "QUIZ_REWARD"]
+            and mine_rows[0]["acquisition_route"] == mine_rows[1]["acquisition_route"]
+            and mine_rows[2]["record"]["skill_is_innate"] is None, "mine and quiz field safety")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

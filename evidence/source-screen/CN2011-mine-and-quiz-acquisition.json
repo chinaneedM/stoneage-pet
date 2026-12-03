@@ -1,0 +1,419 @@
+{
+  "schema": "stoneage.pet.cn2011.mine_quiz_acquisition.r1",
+  "date": "2026-12-03",
+  "pet_base": "0613eacd944366c739e57990d4a046ecc94729a9",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "album": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "quiz": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-41-MIXED25-ACQUISITION-R1.json",
+      "git_blob": "746107dc2265e66629d64419fb039934de9baa11"
+    },
+    "frog": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-19D-2001-DIRECTORY-CLOSURE-R1.json",
+      "git_blob": "030e57dd6240671b5080b9311586e2be80f0c1d0"
+    },
+    "dino": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-DETAIL-EVIDENCE26-2001-LV1-DINO-THUNDER-ALIAS-CONFLICT-R1.json",
+      "git_blob": "633bf856e7204258810f3b0912e07640a5b3faec"
+    }
+  },
+  "sources": [
+    {
+      "id": "MINE",
+      "date": "2011-12-07",
+      "url": "https://games.sina.com.cn/o/n/2011-12-07/1215558533.shtml",
+      "article_lines": [
+        41,
+        56
+      ],
+      "qualification": "CONTEMPORARY_OPERATOR_PROMOTION_RELAY",
+      "specific_version_stated": false
+    },
+    {
+      "id": "QUIZ",
+      "date": "2011-12-27",
+      "url": "https://games.sina.com.cn/o/n/2011-12-27/1546566654.shtml",
+      "article_lines": [
+        42,
+        57
+      ],
+      "qualification": "CONTEMPORARY_OPERATOR_PROMOTION_RELAY",
+      "specific_version_stated": false
+    }
+  ],
+  "routes": {
+    "MINE_PERMIT": {
+      "ordered_steps": [
+        {
+          "floor_label": 5,
+          "npc": "帖尼姆",
+          "action": "obtain competition document"
+        },
+        {
+          "npc": "巴巴洛",
+          "action": "obtain ore, exchange for competition permit",
+          "required_item": "阿斯玛鲁矿石",
+          "result_item": "参加许可证"
+        },
+        {
+          "npc": "矿工巴卡斯",
+          "action": "win battle",
+          "result_item": "最上层入场许可证"
+        },
+        {
+          "npc": "入场管理人",
+          "action": "show upper-floor permit"
+        },
+        {
+          "floor_label": 6,
+          "action": "eligible to encounter 奥卡洛斯宝宝 and 奇卡宝斯宝宝"
+        }
+      ],
+      "exact_ore_location": null,
+      "exact_map_ids": null,
+      "encounter_rates": null
+    },
+    "QUIZ_REWARD": {
+      "quest": "猜谜三兄弟",
+      "reward_name": "左迪洛斯",
+      "exact_quest_steps_from_article": null,
+      "grant_level_from_article": null
+    }
+  },
+  "rows": [
+    {
+      "name": "奥卡洛斯",
+      "source_id": "MINE",
+      "qualification": "DATED_OPERATOR_RELAY_WILD_ENCOUNTER_CONTEXT",
+      "article_lines": [
+        41,
+        54
+      ],
+      "reported_location": {
+        "name": "阿斯玛鲁矿山",
+        "floor_label": 6,
+        "original_map_id": null,
+        "coordinates": null,
+        "level": null
+      },
+      "route_id": "MINE_PERMIT",
+      "prior_comparison": {
+        "pin": "dino",
+        "pointer": [
+          "kuaiji_claimed_level_one_records",
+          0
+        ],
+        "claim": "2001 player common ranges and same named floor; no same-deployment link",
+        "reported_initial_bounds": [
+          {
+            "min": 47,
+            "max": 53
+          },
+          {
+            "min": 8,
+            "max": 10
+          },
+          {
+            "min": 8,
+            "max": 10
+          },
+          {
+            "min": 5,
+            "max": 6
+          }
+        ],
+        "reported_elements": {
+          "earth": 6,
+          "water": 4
+        },
+        "reported_location": {
+          "place": "吉鲁岛阿斯玛鲁矿山6F",
+          "original_map_id": null,
+          "server_spawn_table_verified": false
+        }
+      },
+      "growth_revision_reference": {
+        "repository": "chinaneedM/stoneage-pet",
+        "commit": "0613eacd944366c739e57990d4a046ecc94729a9",
+        "path": "evidence/source-screen/CN2011-growth-revision-and-reward-context.json",
+        "pointer": [
+          "records",
+          4
+        ],
+        "scope": "illustrated early pet, not proven growth change"
+      },
+      "advertised_version": null,
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 121,
+          "slot": 192,
+          "face": 28301,
+          "source_record_sha256": "dd79311e8a4e48dd63c36614c82ebb5efe5d49f47cd1988b01d48d19376e0561"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 121,
+          "slot": 192,
+          "face": 28301,
+          "source_record_sha256": "dd79311e8a4e48dd63c36614c82ebb5efe5d49f47cd1988b01d48d19376e0561"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "奇卡宝斯",
+      "source_id": "MINE",
+      "qualification": "DATED_OPERATOR_RELAY_WILD_ENCOUNTER_CONTEXT",
+      "article_lines": [
+        41,
+        54
+      ],
+      "reported_location": {
+        "name": "阿斯玛鲁矿山",
+        "floor_label": 6,
+        "original_map_id": null,
+        "coordinates": null,
+        "level": null
+      },
+      "route_id": "MINE_PERMIT",
+      "prior_comparison": {
+        "pin": "frog",
+        "pointer": [
+          "rows",
+          22
+        ],
+        "reported_2001_coordinates": [
+          [
+            5,
+            7
+          ]
+        ],
+        "comparison_template": 233,
+        "comparison_route": {
+          "floor": 31806,
+          "rect": [
+            3,
+            5,
+            7,
+            9
+          ],
+          "encounter_index": 362,
+          "encounter_row_ordinal": 334,
+          "group_id": 498,
+          "enemy_id": 1035,
+          "level": [
+            1,
+            1
+          ],
+          "group_item_gates": [
+            -1,
+            -1
+          ],
+          "event_fields": [
+            -1,
+            -1,
+            -1
+          ],
+          "weights": [
+            1,
+            1
+          ],
+          "encounter_rate_fields": [
+            1,
+            2
+          ]
+        },
+        "comparison_map_names": [
+          "阿斯玛鲁矿山６楼|0"
+        ],
+        "scope": "Historical player guide and later saved encounter configuration; not authenticated 2011 coordinates or map ID"
+      },
+      "advertised_version": null,
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 95,
+          "slot": 146,
+          "face": 28233,
+          "source_record_sha256": "e207a018c189b33ffbe327b1643c3c08d7f981d49aa8703f9f28059be3797861"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 95,
+          "slot": 146,
+          "face": 28233,
+          "source_record_sha256": "e207a018c189b33ffbe327b1643c3c08d7f981d49aa8703f9f28059be3797861"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "左迪洛斯",
+      "source_id": "QUIZ",
+      "qualification": "DATED_OPERATOR_RELAY_QUEST_REWARD_CONTEXT",
+      "article_lines": [
+        44,
+        51
+      ],
+      "route_id": "QUIZ_REWARD",
+      "reported_element_points": {
+        "earth": 0,
+        "water": 8,
+        "fire": 2,
+        "wind": 0
+      },
+      "reported_skill": "一击必杀",
+      "skill_is_innate": null,
+      "riding": {
+        "manor": "玛丽娜丝庄园",
+        "certificate_maker_roles": [
+          "族长",
+          "长老"
+        ],
+        "reported_certificate_required": true
+      },
+      "prior_comparison": {
+        "pin": "quiz",
+        "pointer": [
+          "projection",
+          "award_commands",
+          2
+        ],
+        "award_instance_id": 351,
+        "template_id": 302,
+        "configured_level": [
+          1,
+          1
+        ],
+        "configured_elements": [
+          0,
+          80,
+          20,
+          0
+        ],
+        "configured_skill_slots": [
+          1,
+          2,
+          40,
+          null,
+          null,
+          null,
+          null
+        ],
+        "configured_base": [
+          28,
+          30,
+          22,
+          22
+        ],
+        "configured_initnum": 26,
+        "configured_lvup": "4.50",
+        "event_fields": {
+          "delitem": [
+            "2759"
+          ],
+          "endsetflg": [
+            "47"
+          ],
+          "event": [
+            "ENDEV=44&NOWEV=47&ITEM=2759"
+          ],
+          "eventno": [
+            "47"
+          ],
+          "type": [
+            "ACCEPT"
+          ]
+        },
+        "create_references": [
+          {
+            "corner": [
+              32,
+              24,
+              32,
+              24
+            ],
+            "floor": 812,
+            "line": 2,
+            "path": "npc/quiz/quiz.create",
+            "target": "npc/quiz/equiz_04"
+          }
+        ],
+        "element_scale_agreement": true,
+        "scope": "Mixed saved 2.5 configuration; no official 2011 same-deployment proof. Skill-slot IDs not equated with article skill."
+      },
+      "advertised_version": null,
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 122,
+          "slot": 193,
+          "face": 28302,
+          "source_record_sha256": "504c05dba3da2b39c3a843e7a2db8a39a11a91d6737b45a2fa97940c782dbeda"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 122,
+          "slot": 193,
+          "face": 28302,
+          "source_record_sha256": "504c05dba3da2b39c3a843e7a2db8a39a11a91d6737b45a2fa97940c782dbeda"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "actual_grant_verified": false
+    }
+  ],
+  "verification": {
+    "method": "Read two direct rendered article texts, reread and cross-check exact prior repository JSON rows and both native compiled tables. Search article IDs in both repositories returned no matching text; bounded search not exhaustive. Two adjacent articles already indexed and not duplicated.",
+    "raw_html_verified": false,
+    "images_verified": false,
+    "source_specific_server_build_verified": false
+  },
+  "summary": {
+    "new_article_sources": 2,
+    "new_named_contexts": 3,
+    "matched_program_positions": 6,
+    "prior_comparison_pointers": 3,
+    "reported_element_profiles": 1,
+    "reported_named_skills": 1,
+    "official_closures": 0
+  },
+  "limits": [
+    "The articles refer to classic mainland PC operation, but neither explicitly attaches its specific pet acquisition route to CN2.5 or CN8.5. Leave version null.",
+    "Do not assign prior player numerical ranges to 2011 or apply the saved comparison floor/rectangle as original mainland coordinates.",
+    "Article skill availability does not establish innate skill or reward slot.",
+    "No original quest execution, original reward or spawn configuration from the 2011 deployment, raw image, complete birth range, growth values or exact client/server build was verified."
+  ],
+  "next": "Seek original same-deployment capture/reward configuration and growth tables or dated source panels for remaining unfilled entries.",
+  "original_assets_published": false
+}
