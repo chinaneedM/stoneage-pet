@@ -1,10 +1,6 @@
-name: CN85 bounded pet table reader investigation
+name: CN85 original pet type table replay
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/cn85-pet-reader-investigation.yml'
-      - 'tools/probe_cn85_pet_table_reader.py'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -26,7 +22,7 @@ jobs:
             /tools/
             /research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json
             /research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json
-      - name: Replay identified archive ranges
+      - name: Verify original reader and category labels
         working-directory: governance
         env:
           PYTHONPATH: .
