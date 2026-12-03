@@ -1,0 +1,45 @@
+name: Verify CN85 historical level-one replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/CN85-2011-vip-conditional-birth-replay.json'
+      - 'tools/pet_cn85_vip_birth_comparison.py'
+      - '.github/workflows/cn85-vip-birth-replay-investigation.yml'
+permissions:
+  contents: read
+jobs:
+  conditional-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /tests/test_stoneage_pet_growth_model.py
+            /research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
+            /research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json
+      - name: Verify pinned model tests
+        working-directory: governance
+        run: python3 -m unittest discover -s tests -p test_stoneage_pet_growth_model.py -q
+      - name: Compare exact replay to the evidence receipt
+        run: |
+          python3 tools/pet_cn85_vip_birth_comparison.py --governance-root governance > /tmp/stoneage-cn85-birth.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          actual = json.loads(Path("/tmp/stoneage-cn85-birth.json").read_text())
+          receipt = json.loads(Path("evidence/asset-comparison/CN85-2011-vip-conditional-birth-replay.json").read_text())
+          assert actual == receipt["comparison"]
+          assert actual["summary"]["joint_compatible"] == 2 and actual["summary"]["joint_incompatible"] == 1
+          print("CN85_VIP_PINNED_COMPARISON_PASS", actual["summary"])
+          PY
