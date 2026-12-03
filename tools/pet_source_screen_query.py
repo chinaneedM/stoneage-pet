@@ -369,6 +369,8 @@ PERIOD_WILD_CAPTURE = ("CN2002-wild-capture-growth.json", "339e120d1aeedbe8fa924
 PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7eee146f53a2eba633e4cd")
 
 PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac2647604f67208693e50e1de315")
+PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ed4cad533dabd11face900f012d2f3154c0554be")
+PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "eab20e887da4b5b419623a17fbfee22c84f89a75")
 
 PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f306a5768b836cf2c5532c92a7085ed")
 
@@ -567,6 +569,40 @@ def period_numeric_rows(read=read_local):
             require(c["panel_inside_all_marginals"]==all(lo<=x<=hi for x,(lo,hi) in zip(v,c["conditional_initial_marginals"])),"2011 compatibility")
             refs.append({"template_id":c["template_id"],"row_sha256":c["row_sha256"],"master_blob":MASTER,"role":c["role"]})
         add(PERIOD_CN2011_PROMO,"rows",i,r,ps[r["source_id"]],"OPERATOR_PROMO_PANEL",r["name"],refs)
+    vip = load(PREFIX + PERIOD_CN2011_VIP[0], PERIOD_CN2011_VIP[1], read)
+    require(vip["panel_order"] == ranges["panel_order"] and vip["element_order"] == ranges["element_order"],
+            "VIP panel and element ordering")
+    vip_sources = {r["id"]: r for r in vip["sources"]}
+    vip_images = {r["id"]: r for r in vip["image_sources"]}
+    vip_raw = read(PERIOD_CN2011_VIP_IMAGES[0])
+    require(git_blob(vip_raw) == PERIOD_CN2011_VIP_IMAGES[1], "VIP image receipt blob")
+    vip_receipt = json.loads(vip_raw)
+    require(vip_receipt["source"]["git_blob"] == PERIOD_CN2011_VIP[1]
+            and vip_receipt["original_assets_published"] is False, "VIP image receipt source")
+    vip_bytes = {r["url"]: r for r in vip_receipt["rows"]}
+    require(len(vip_bytes) == len(vip_receipt["rows"]) == 5
+            and set(vip_bytes) == {r["url"] for r in vip_images.values()}
+            and all(r["result"] == "JPEG_FULL_DECODE_AND_HASH_VERIFIED"
+                    and r["source"]["blob"] == vip_receipt["execution"]["probe_source_git_blob"]
+                    for r in vip_bytes.values()),
+            "VIP image byte provenance")
+    for i, r in enumerate(vip["acquisition_contexts"]):
+        require(r["acquisition_kind"] == "ADVERTISED_VIP_POINTS_REDEMPTION"
+                and r["native_album"]["original_server_pet_id"] is None, "VIP redemption context")
+        add(PERIOD_CN2011_VIP, "acquisition_contexts", i, r, vip_sources[r["source_id"]],
+            "OPERATOR_EVENT_CONTEXT", r["name"])
+    for i, r in enumerate(vip["panels"]):
+        values = [r["panel"][field] for field in ranges["panel_order"]]
+        require(r["level"] == 1 and r["rebirth_count"] is None and r["exact_image_element_ratio"] is None
+                and all(type(value) is int and value > 0 for value in values)
+                and 0 < r["current_hp"] <= r["panel"]["hp"], "VIP panel scope")
+        image = vip_images[r["image_id"]]
+        require(r["image_url"] == image["url"] and r["source_id"] == image["source_id"],
+                "VIP panel source image")
+        add(PERIOD_CN2011_VIP, "panels", i, r, vip_sources[r["source_id"]],
+            "OPERATOR_PROMO_PANEL", r["name"])
+        image_bytes = vip_bytes[image["url"]]
+        out[-1]["image_evidence"] = {**image_bytes, "receipt_blob": PERIOD_CN2011_VIP_IMAGES[1]}
     family=load(PREFIX+PERIOD_CN2012_FAMILY[0],PERIOD_CN2012_FAMILY[1],read)
     require(family["pins"]["master"]==MASTER and family["element_order"]==ranges["element_order"],"family source pins")
     fs={r["id"]:r for r in family["sources"]}
@@ -3797,7 +3833,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":25,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":41,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":31,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":45,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4286,6 +4322,18 @@ def verify_period_numeric(rows):
             and not select_period_numeric(rows, name="布依布魯", kind="REPORTED_EVENT_CONTEXT")
             and select_period_numeric(rows, name="布伊布魯", template=728, kind="REPORTED_EVENT_CONTEXT"),
             "TW2019 reported target and spelling preserved")
+    vip = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN2011_VIP[1]]
+    redemptions = select_period_numeric(vip, kind="OPERATOR_EVENT_CONTEXT")
+    panels = select_period_numeric(vip, kind="OPERATOR_PROMO_PANEL")
+    require({r["name"] for r in redemptions} == {"巴雅", "巴特", "维奇", "维特"}
+            and len(redemptions) == 4 and len(panels) == 6
+            and all(not r["candidate_references"] for r in vip), "VIP per-name evidence scope")
+    require([r["record"]["listed_offer"]["points"] for r in redemptions
+             if r["record"]["listed_offer"] is not None] == [50000, 50000]
+            and [r["record"]["listed_offer"]["points"] for r in panels
+                 if r["record"]["listed_offer"] is not None] == [80000] * 4, "VIP displayed points")
+    require(select_period_numeric(panels, name="怀肯沃")[0]["record"]["panel"]
+            == {"hp": 60, "attack": 17, "defense": 8, "agility": 9}, "VIP February wolf panel")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

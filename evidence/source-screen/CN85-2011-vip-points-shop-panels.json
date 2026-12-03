@@ -1,0 +1,1067 @@
+{
+  "schema": "stoneage.pet.cn85.2011.vip_points_shop_context.r1",
+  "date": "2026-12-03",
+  "pet_base": "592c7dca9057cb1ddc96331734c4d5c7ec18057c",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Mainland CINS classic PC VIP points shop launch context in the 2011 closed beta. Published listings and displayed level-one observations are source-scoped.",
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "sources": [
+    {
+      "id": "FEB21_GAME",
+      "date": "2011-02-21",
+      "url": "https://games.sina.com.cn/o/n/2011-02-21/1340476268.shtml",
+      "access": "DIRECT_ARTICLE_AND_LINKED_IMAGE_READ",
+      "article_lines": [
+        42,
+        57
+      ],
+      "role": "CINS_CAMPAIGN_PROMOTIONAL_RELAY"
+    },
+    {
+      "id": "FEB21_TECH",
+      "date": "2011-02-21",
+      "url": "https://tech.sina.com.cn/e/2011-02-21/13521661371.shtml",
+      "access": "DIRECT_ARTICLE_AND_RAW_RESPONSE_HASH",
+      "article_lines": [
+        33,
+        52
+      ],
+      "role": "SAME_CAMPAIGN_SYNDICATION",
+      "http_receipt": {
+        "url": "https://tech.sina.com.cn/e/2011-02-21/13521661371.shtml",
+        "resolved": "https://tech.sina.com.cn/e/2011-02-21/13521661371.shtml",
+        "status": 200,
+        "bytes": 79379,
+        "sha256": "aa160e43f4b9d1efa84882037cbfc63b6f5865efbf430bc131668a77f2ba18a3",
+        "display_encoding": "gb18030",
+        "source_names_found": [
+          "维奇",
+          "维特"
+        ],
+        "category_locator_found": true,
+        "storefront_product_links": []
+      }
+    },
+    {
+      "id": "MAR01",
+      "date": "2011-03-01",
+      "url": "https://games.sina.com.cn/o/n/2011-03-01/1300478383.shtml",
+      "access": "DIRECT_ARTICLE_AND_LINKED_IMAGE_READ",
+      "article_lines": [
+        43,
+        60
+      ],
+      "role": "CINS_BUTTERFLY_PROMOTIONAL_RELAY"
+    },
+    {
+      "id": "MAR02",
+      "date": "2011-03-02",
+      "url": "https://news.yzz.cn/internalnews/2011%2C271302.shtml",
+      "access": "INDEX_BODY_AND_DIRECT_RAW_RESPONSE_NAME_VERIFICATION",
+      "role": "SAME_CAMPAIGN_TEN_NAME_ROSTER",
+      "http_receipt": {
+        "url": "https://news.yzz.cn/internalnews/2011,271302.shtml",
+        "resolved": "http://news.yzz.cn/internalnews/2011,271302.shtml",
+        "status": 200,
+        "bytes": 55405,
+        "sha256": "358d86fd7be38d9a6569fe41a39f28a55ef5625eaecdde18805d00529bd62d93",
+        "display_encoding": "gb18030",
+        "source_names_found": [
+          "奈坎特",
+          "奈宇罗",
+          "阔米尔",
+          "怀沃夫",
+          "阔尔达",
+          "怀肯沃",
+          "巴雅",
+          "巴特",
+          "维奇",
+          "维特"
+        ],
+        "category_locator_found": false,
+        "storefront_product_links": [
+          "http://vip.yzz.cn/product/list.php?catid=85"
+        ]
+      }
+    }
+  ],
+  "pins": {
+    "album": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "prior_shop_parser": {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/CN85-native-shop-and-auxiliary-tables.json",
+      "git_blob": "085d1ccb00f20e2287b796e4d6809a4610e94d04"
+    },
+    "prior_bovine_context": {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/source-screen/TW2004-CN2011-bovine-acquisition-skill-context.json",
+      "git_blob": "8b223259547d6ecd3812f0655fa997654a568f5c"
+    },
+    "prior_wolf_context": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-34-CN2011-2012-PERIOD-FIELD-WITNESSES-R1.json",
+      "git_blob": "46364ecdb9c75791c1b11a4901e5191fbd701868"
+    },
+    "prior_black_wolf_panels": {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/source-screen/CN2011-2012-training-reward-context.json",
+      "git_blob": "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2"
+    }
+  },
+  "category_locator": {
+    "original_url": "http://vip.cins.cn/product/list.php?catid=85",
+    "category_query_value": 85,
+    "search_method": "Internet Archive Availability API",
+    "metadata": {
+      "url": "https://archive.org/wayback/available?url=http%3A%2F%2Fvip.cins.cn%2Fproduct%2Flist.php%3Fcatid%3D85&timestamp=20110302",
+      "resolved": "https://archive.org/wayback/available?url=http%3A%2F%2Fvip.cins.cn%2Fproduct%2Flist.php%3Fcatid%3D85&timestamp=20110302",
+      "status": 200,
+      "bytes": 284,
+      "sha256": "7494ec8dff0ec9bba625acdb3b72f6b96e2830a246ec5dc766203bef9ac8f29b",
+      "archived_snapshots": {
+        "closest": {
+          "status": "200",
+          "available": true,
+          "url": "http://web.archive.org/web/20110219192229/http://vip.cins.cn:80/product/list.php?catid=85",
+          "timestamp": "20110219192229"
+        }
+      }
+    },
+    "archive_body_observed": false,
+    "archive_body_browser_observation": "NET_ERR_HTTP2_PROTOCOL_ERROR",
+    "product_detail_ids_verified": 0,
+    "relation_of_web_and_client_ids": null
+  },
+  "technical_probe": {
+    "run_id": 47057872301,
+    "job_id": 144085691647,
+    "head": "4460013bd1eae3f1fa1347a3534adbd5083149e7",
+    "workflow_conclusion": "success",
+    "probe_blob": "8118c8df0d875cf263e9506d9f5c3ee8de570b00",
+    "executable_prefix_result": {
+      "requests": [
+        {
+          "start": 937247,
+          "end": 5131550,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "TimeoutError",
+          "error": "The read operation timed out"
+        }
+      ],
+      "range_attempt_limit": 1,
+      "result": "NO_USABLE_ARCHIVE_PREFIX"
+    }
+  },
+  "image_sources": [
+    {
+      "id": "VIP_LIST",
+      "source_id": "FEB21_GAME",
+      "name": "商品列表",
+      "url": "https://i1.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133914.jpg",
+      "width": 518,
+      "height": 480,
+      "article_line": 46,
+      "access": "DIRECT_ORIGINAL_LINK_RENDERED_IMAGE"
+    },
+    {
+      "id": "WOLF_RED_YELLOW",
+      "source_id": "FEB21_GAME",
+      "name": "阔尔达、阔米尔一级面板",
+      "url": "https://i1.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133936.jpg",
+      "width": 480,
+      "height": 280,
+      "article_line": 49,
+      "access": "DIRECT_ORIGINAL_LINK_RENDERED_IMAGE"
+    },
+    {
+      "id": "WOLF_WHITE_BLACK",
+      "source_id": "FEB21_GAME",
+      "name": "怀沃夫、怀肯沃一级面板",
+      "url": "https://i0.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133944.jpg",
+      "width": 480,
+      "height": 280,
+      "article_line": 55,
+      "access": "DIRECT_ORIGINAL_LINK_RENDERED_IMAGE"
+    },
+    {
+      "id": "BA_YA",
+      "source_id": "MAR01",
+      "name": "巴雅一级面板",
+      "url": "https://i0.sinaimg.cn/gm/2011/0301/U4512P115DT20110301125939.jpg",
+      "width": 550,
+      "height": 413,
+      "article_line": 45,
+      "access": "DIRECT_ORIGINAL_LINK_RENDERED_IMAGE"
+    },
+    {
+      "id": "BA_TE",
+      "source_id": "MAR01",
+      "name": "巴特一级面板",
+      "url": "https://i0.sinaimg.cn/gm/2011/0301/U4512P115DT20110301125948.jpg",
+      "width": 550,
+      "height": 413,
+      "article_line": 48,
+      "access": "DIRECT_ORIGINAL_LINK_RENDERED_IMAGE"
+    }
+  ],
+  "transcribed_shop_listings": [
+    {
+      "name": "阔米尔",
+      "title": "阔米尔礼包",
+      "points": 80000,
+      "grid_row": 2,
+      "grid_column": 1,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    },
+    {
+      "name": "阔尔达",
+      "title": "阔尔达礼包",
+      "points": 80000,
+      "grid_row": 2,
+      "grid_column": 2,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    },
+    {
+      "name": "怀沃夫",
+      "title": "怀沃夫礼包",
+      "points": 80000,
+      "grid_row": 2,
+      "grid_column": 3,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    },
+    {
+      "name": "怀肯沃",
+      "title": "怀肯沃礼包",
+      "points": 80000,
+      "grid_row": 2,
+      "grid_column": 4,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    },
+    {
+      "name": "维奇",
+      "title": "小狐猴-维奇礼包",
+      "points": 50000,
+      "grid_row": 2,
+      "grid_column": 5,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    },
+    {
+      "name": "维特",
+      "title": "小狐猴-维特礼包",
+      "points": 50000,
+      "grid_row": 3,
+      "grid_column": 1,
+      "image_id": "VIP_LIST",
+      "currency": "VIP积分",
+      "web_product_id": null,
+      "client_shop_key": null,
+      "actually_redeemed_verified": false,
+      "payload_verified": false
+    }
+  ],
+  "contemporaneous_roster": {
+    "bovine": [
+      "奈坎特",
+      "奈宇罗"
+    ],
+    "wolf": [
+      "阔米尔",
+      "怀沃夫",
+      "阔尔达",
+      "怀肯沃"
+    ],
+    "butterfly": [
+      "巴雅",
+      "巴特"
+    ],
+    "fox_monkey": [
+      "维奇",
+      "维特"
+    ]
+  },
+  "compiled_matches": {
+    "奈坎特": {
+      "ordinal": 484,
+      "slot": 427,
+      "face": 28558,
+      "source_record_sha256": "2dab4c13d0f080023fd95f21d28e575e52679e06e0c082f30ebeb8702f71636a",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "奈宇罗": {
+      "ordinal": 485,
+      "slot": 428,
+      "face": 28559,
+      "source_record_sha256": "6d1bf4ecdac70dceffa9cc5fe0bbc2ea80c4344bebe4daf60bd24ce24766be23",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "阔米尔": {
+      "ordinal": 582,
+      "slot": 525,
+      "face": 28678,
+      "source_record_sha256": "c29869dee2eade5ab20f06f895d40d84a0836df0811ed33aa57519e75f56144b",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "怀沃夫": {
+      "ordinal": 480,
+      "slot": 423,
+      "face": 28548,
+      "source_record_sha256": "617982175a43de4a91d1ab95e92a4815a78c21e5a5cb80d5d5c9290a2dda33dd",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "阔尔达": {
+      "ordinal": 583,
+      "slot": 526,
+      "face": 28679,
+      "source_record_sha256": "de92c1530f989f8bd77b2e436d30cf3a0b32ea56dae1aafba063659a3fe377dd",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "怀肯沃": {
+      "ordinal": 599,
+      "slot": 542,
+      "face": 28695,
+      "source_record_sha256": "c1ed0c442aca332bd749123a873c643b263aa9a76a2d3ef55c0ded25b90c8b27",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "巴雅": {
+      "ordinal": 474,
+      "slot": 417,
+      "face": 28542,
+      "source_record_sha256": "2aa04fb5148830927427a64b2a4d2b6a259330ebc7b1dbf5bea1336e379a0e75",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "巴特": {
+      "ordinal": 475,
+      "slot": 418,
+      "face": 28543,
+      "source_record_sha256": "1f94d6fb695ad1e2fc87e9e8061674945e78cc31acca80a71b80c8355b87f2fe",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "维奇": {
+      "ordinal": 557,
+      "slot": 500,
+      "face": 28654,
+      "source_record_sha256": "46ace97af6ffec1c0753bfc0d8230b110b3182141c555612047f41b291f17085",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    },
+    "维特": {
+      "ordinal": 556,
+      "slot": 499,
+      "face": 28653,
+      "source_record_sha256": "782ddc3c5e272b5b9e717aeee15997542b146b3a26c1bc63197c56b24582dfae",
+      "builds": [
+        {
+          "program": "sa_85_free.exe",
+          "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+        }
+      ],
+      "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+      "original_server_pet_id": null,
+      "same_deployment_identity_verified": false
+    }
+  },
+  "acquisition_contexts": [
+    {
+      "name": "巴雅",
+      "source_id": "MAR01",
+      "version_lane": "CINS_CN_PC_85_CAMPAIGN_EXACT_BUILD_UNRESOLVED",
+      "acquisition_kind": "ADVERTISED_VIP_POINTS_REDEMPTION",
+      "advertised_by": "2011-03-01",
+      "listed_offer": null,
+      "reported_elements": [
+        0,
+        0,
+        30,
+        70
+      ],
+      "reported_element_pair": [
+        "fire",
+        "wind"
+      ],
+      "advertised_innate_skill": "净化之舞",
+      "corroborating_campaign_article": "MAR02",
+      "native_album": {
+        "ordinal": 474,
+        "slot": 417,
+        "face": 28542,
+        "source_record_sha256": "2aa04fb5148830927427a64b2a4d2b6a259330ebc7b1dbf5bea1336e379a0e75",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "qualification": "CONTEMPORARY_OPERATOR_ASSOCIATED_SHOP_PROMOTION_GRANT_UNVERIFIED",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "巴特",
+      "source_id": "MAR01",
+      "version_lane": "CINS_CN_PC_85_CAMPAIGN_EXACT_BUILD_UNRESOLVED",
+      "acquisition_kind": "ADVERTISED_VIP_POINTS_REDEMPTION",
+      "advertised_by": "2011-03-01",
+      "listed_offer": null,
+      "reported_elements": null,
+      "reported_element_pair": [
+        "earth",
+        "water"
+      ],
+      "advertised_innate_skill": "净化之舞",
+      "corroborating_campaign_article": "MAR02",
+      "native_album": {
+        "ordinal": 475,
+        "slot": 418,
+        "face": 28543,
+        "source_record_sha256": "1f94d6fb695ad1e2fc87e9e8061674945e78cc31acca80a71b80c8355b87f2fe",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "qualification": "CONTEMPORARY_OPERATOR_ASSOCIATED_SHOP_PROMOTION_GRANT_UNVERIFIED",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "维奇",
+      "source_id": "FEB21_GAME",
+      "version_lane": "CINS_CN_PC_85_CAMPAIGN_EXACT_BUILD_UNRESOLVED",
+      "acquisition_kind": "ADVERTISED_VIP_POINTS_REDEMPTION",
+      "advertised_by": "2011-02-21",
+      "listed_offer": {
+        "name": "维奇",
+        "title": "小狐猴-维奇礼包",
+        "points": 50000,
+        "grid_row": 2,
+        "grid_column": 5,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "reported_elements": null,
+      "reported_element_pair": null,
+      "advertised_innate_skill": null,
+      "corroborating_campaign_article": "MAR02",
+      "native_album": {
+        "ordinal": 557,
+        "slot": 500,
+        "face": 28654,
+        "source_record_sha256": "46ace97af6ffec1c0753bfc0d8230b110b3182141c555612047f41b291f17085",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "qualification": "CONTEMPORARY_OPERATOR_ASSOCIATED_SHOP_PROMOTION_GRANT_UNVERIFIED",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_skill_verified": false
+    },
+    {
+      "name": "维特",
+      "source_id": "FEB21_GAME",
+      "version_lane": "CINS_CN_PC_85_CAMPAIGN_EXACT_BUILD_UNRESOLVED",
+      "acquisition_kind": "ADVERTISED_VIP_POINTS_REDEMPTION",
+      "advertised_by": "2011-02-21",
+      "listed_offer": {
+        "name": "维特",
+        "title": "小狐猴-维特礼包",
+        "points": 50000,
+        "grid_row": 3,
+        "grid_column": 1,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "reported_elements": null,
+      "reported_element_pair": null,
+      "advertised_innate_skill": null,
+      "corroborating_campaign_article": "MAR02",
+      "native_album": {
+        "ordinal": 556,
+        "slot": 499,
+        "face": 28653,
+        "source_record_sha256": "782ddc3c5e272b5b9e717aeee15997542b146b3a26c1bc63197c56b24582dfae",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "qualification": "CONTEMPORARY_OPERATOR_ASSOCIATED_SHOP_PROMOTION_GRANT_UNVERIFIED",
+      "official_acquisition_verified": false,
+      "official_release_verified": false,
+      "official_skill_verified": false
+    }
+  ],
+  "panels": [
+    {
+      "name": "阔尔达",
+      "image_id": "WOLF_RED_YELLOW",
+      "image_url": "https://i1.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133936.jpg",
+      "image_position": "left",
+      "source_id": "FEB21_GAME",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 0,
+      "current_hp": 56,
+      "panel": {
+        "hp": 56,
+        "attack": 12,
+        "defense": 8,
+        "agility": 11
+      },
+      "visible_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 583,
+        "slot": 526,
+        "face": 28679,
+        "source_record_sha256": "de92c1530f989f8bd77b2e436d30cf3a0b32ea56dae1aafba063659a3fe377dd",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": {
+        "name": "阔尔达",
+        "title": "阔尔达礼包",
+        "points": 80000,
+        "grid_row": 2,
+        "grid_column": 2,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "阔米尔",
+      "image_id": "WOLF_RED_YELLOW",
+      "image_url": "https://i1.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133936.jpg",
+      "image_position": "right",
+      "source_id": "FEB21_GAME",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 0,
+      "current_hp": 60,
+      "panel": {
+        "hp": 60,
+        "attack": 16,
+        "defense": 8,
+        "agility": 10
+      },
+      "visible_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 582,
+        "slot": 525,
+        "face": 28678,
+        "source_record_sha256": "c29869dee2eade5ab20f06f895d40d84a0836df0811ed33aa57519e75f56144b",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": {
+        "name": "阔米尔",
+        "title": "阔米尔礼包",
+        "points": 80000,
+        "grid_row": 2,
+        "grid_column": 1,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "怀沃夫",
+      "image_id": "WOLF_WHITE_BLACK",
+      "image_url": "https://i0.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133944.jpg",
+      "image_position": "left",
+      "source_id": "FEB21_GAME",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 0,
+      "current_hp": 68,
+      "panel": {
+        "hp": 68,
+        "attack": 16,
+        "defense": 8,
+        "agility": 10
+      },
+      "visible_element_bars": [
+        "water",
+        "fire"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 480,
+        "slot": 423,
+        "face": 28548,
+        "source_record_sha256": "617982175a43de4a91d1ab95e92a4815a78c21e5a5cb80d5d5c9290a2dda33dd",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": {
+        "name": "怀沃夫",
+        "title": "怀沃夫礼包",
+        "points": 80000,
+        "grid_row": 2,
+        "grid_column": 3,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "怀肯沃",
+      "image_id": "WOLF_WHITE_BLACK",
+      "image_url": "https://i0.sinaimg.cn/gm/2011/0221/U4511P115DT20110221133944.jpg",
+      "image_position": "right",
+      "source_id": "FEB21_GAME",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 0,
+      "current_hp": 60,
+      "panel": {
+        "hp": 60,
+        "attack": 17,
+        "defense": 8,
+        "agility": 9
+      },
+      "visible_element_bars": [
+        "fire"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 599,
+        "slot": 542,
+        "face": 28695,
+        "source_record_sha256": "c1ed0c442aca332bd749123a873c643b263aa9a76a2d3ef55c0ded25b90c8b27",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": {
+        "name": "怀肯沃",
+        "title": "怀肯沃礼包",
+        "points": 80000,
+        "grid_row": 2,
+        "grid_column": 4,
+        "image_id": "VIP_LIST",
+        "currency": "VIP积分",
+        "web_product_id": null,
+        "client_shop_key": null,
+        "actually_redeemed_verified": false,
+        "payload_verified": false
+      },
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "巴雅",
+      "image_id": "BA_YA",
+      "image_url": "https://i0.sinaimg.cn/gm/2011/0301/U4512P115DT20110301125939.jpg",
+      "image_position": "single",
+      "source_id": "MAR01",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 100,
+      "current_hp": 60,
+      "panel": {
+        "hp": 60,
+        "attack": 10,
+        "defense": 7,
+        "agility": 8
+      },
+      "visible_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 474,
+        "slot": 417,
+        "face": 28542,
+        "source_record_sha256": "2aa04fb5148830927427a64b2a4d2b6a259330ebc7b1dbf5bea1336e379a0e75",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": null,
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "巴特",
+      "image_id": "BA_TE",
+      "image_url": "https://i0.sinaimg.cn/gm/2011/0301/U4512P115DT20110301125948.jpg",
+      "image_position": "single",
+      "source_id": "MAR01",
+      "level": 1,
+      "rebirth_count": null,
+      "experience": 0,
+      "next_experience_display": 2,
+      "loyalty": 100,
+      "current_hp": 49,
+      "panel": {
+        "hp": 49,
+        "attack": 10,
+        "defense": 8,
+        "agility": 7
+      },
+      "visible_element_bars": [
+        "earth",
+        "water"
+      ],
+      "exact_image_element_ratio": null,
+      "native_album": {
+        "ordinal": 475,
+        "slot": 418,
+        "face": 28543,
+        "source_record_sha256": "1f94d6fb695ad1e2fc87e9e8061674945e78cc31acca80a71b80c8355b87f2fe",
+        "builds": [
+          {
+            "program": "sa_85_free.exe",
+            "source_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+          },
+          {
+            "program": "sa_25_payment.exe",
+            "source_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+          }
+        ],
+        "qualification": "EXACT_PRINTED_NAME_TO_LATER_COMPILED_ALBUM_POSITION",
+        "original_server_pet_id": null,
+        "same_deployment_identity_verified": false
+      },
+      "listed_offer": null,
+      "qualification": "ORIGINAL_PROMOTION_IMAGE_LEVEL_ONE_OBSERVATION",
+      "official_range_verified": false,
+      "official_growth_verified": false,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "prior_black_wolf_boundary": {
+    "name": "怀肯沃",
+    "this_promotion_level1_hp": 60,
+    "later_promotion_level1_hp": 61,
+    "later_source_panel_indices": [
+      1,
+      3
+    ],
+    "same_individual_verified": false,
+    "established_initial_range": null
+  },
+  "summary": {
+    "matched_compiled_labels": 10,
+    "matched_positions_across_two_builds": 20,
+    "new_named_redemption_contexts": 4,
+    "prior_named_redemption_contexts_reused": 6,
+    "price_observations": 6,
+    "promotion_level_one_panel_observations": 6,
+    "official_field_closures": 0,
+    "original_assets_published": false
+  },
+  "limits": {
+    "actual_grant": null,
+    "first_release": null,
+    "exact_server_build": null,
+    "payload_quantity": null,
+    "numeric_growth_ranges": null,
+    "initial_ranges": null,
+    "original_assets_published": false
+  },
+  "next": "Reopen the original dated product detail pages or same-build shop payload data before assigning product IDs and fulfillment. Reconcile the six screenshot observations with qualified same-deployment samples. Activity and quest rewards remain pending native linkage.",
+  "original_assets_published": false
+}
