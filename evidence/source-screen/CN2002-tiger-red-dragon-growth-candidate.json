@@ -1,0 +1,359 @@
+{
+  "schema": "stoneage.pet.cn2002.tiger_red_dragon_growth_candidate.r1",
+  "date": "2026-12-04",
+  "scope": "Historical mainland PC player testimony, not an authenticated deployment or official formula.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "base": {
+    "pet_commit": "c7e04aee8505f2912499d89c0d5e39dc2d50eb9e",
+    "pet_tree": "8a97bbfdbdfc929f6459031c3a67cc1760ce7883",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "governance_tree": "0c2a0069248bc2d6b08d1714c01c00594c0cb761"
+  },
+  "sources": [
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2002-3-27/n504_421013.html",
+      "date": "2002-03-27",
+      "author": "大个子",
+      "title": "石器宠物成长率分析",
+      "self_reported_server": "广州网通一",
+      "grade": "DATED_PLAYER_SELF_REPORTED_BIRTH_AND_TOTAL_GROWTH",
+      "body_access": "DIRECT_RENDERED_TEXT",
+      "raw_html_sha256": null,
+      "excluded_hypothetical_blue_dragon_examples": true,
+      "red_dragon_level115_loss_report_same_individual_unverified": true
+    },
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2002-4-1/n638_554329.html",
+      "date": "2002-04-01",
+      "author": "Typhoon",
+      "title": "关于石器养宠(新手)",
+      "self_reported_server": "广3",
+      "grade": "DATED_PLAYER_RECOMMENDED_PANEL_AND_RANGE_NOT_INDIVIDUAL_OBSERVATION",
+      "body_access": "DIRECT_RENDERED_TEXT",
+      "raw_html_sha256": null,
+      "scope": "Two target pets only; other thirteen labels not counted in this receipt."
+    }
+  ],
+  "pins": {
+    "master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "legacy_tiger": {
+      "path": "evidence/source-screen/legacy-book-kakeru-tiger-joint-birth.json",
+      "git_blob": "9394d1a37e923530965893c3873907b04e6eecc1",
+      "pointer": [
+        "rows",
+        17
+      ]
+    },
+    "legacy_dragon": {
+      "path": "evidence/source-screen/legacy-hubaba-armadillo-human-dragon-joint-birth.json",
+      "git_blob": "ed6264ff42c3f4888388e52198c7ed49e1db1d32",
+      "pointer": [
+        "rows",
+        19
+      ]
+    },
+    "early_tiger": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-DETAIL-EVIDENCE07-CN2001-LEVEL1-20-NUMERIC-SOURCE-CLAIMS-R1.json",
+      "git_blob": "bd2b5d560c20663dcd22259d562aef8bef2ea90c",
+      "obs_id": "OBS-CN2001-MILK-LV1-0017",
+      "semantic_limit": "Source four numeric slots under three-stat heading; no formal fourth-stat confirmation."
+    }
+  },
+  "model": {
+    "method": "Reuse replay_goat_birth conditional work-panel model: four offsets -2..2, all nonnegative allocations sum 10; scale initnum; float32 HP rounding, truncate HP and combat values.",
+    "compositions_per_candidate": 178750,
+    "probability_interpretation": false,
+    "official_formula_verified": false
+  },
+  "rows": [
+    {
+      "name": "黄虎",
+      "source_index": 0,
+      "level": 1,
+      "rebirth": null,
+      "panel": [
+        41,
+        9,
+        5,
+        6
+      ],
+      "reported_combat_growth_total": 4.85,
+      "growth_end_level": null,
+      "growth_end_panel": null,
+      "reported_obtaining": "拾得玩家丢弃的宠物",
+      "reported_riding_context": true,
+      "reported_never_full_hp_level_up": true,
+      "identity_candidate": "貝魯伊卡",
+      "identity_verified": false,
+      "candidates": [
+        {
+          "template_id": 192,
+          "name": "貝魯伊卡",
+          "graphic": 100328,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            132
+          ],
+          "row_sha256": "8436f06f06fdfaec664a49c44f0be3366c91a3239f603f868d2a28fcdcef84fb",
+          "base": [
+            21,
+            30,
+            13,
+            28
+          ],
+          "initnum": 23,
+          "distinct_panels": 479,
+          "matching_compositions": 1454,
+          "bounds": [
+            [
+              34,
+              48
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        },
+        {
+          "template_id": 162,
+          "name": "新手貝魯伊卡",
+          "graphic": 100328,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            109
+          ],
+          "row_sha256": "a1c01650eaf1d15f97764f6e54e93bde3bf3df67e71e96e987b591916407eade",
+          "base": [
+            16,
+            20,
+            10,
+            25
+          ],
+          "initnum": 17,
+          "distinct_panels": 237,
+          "matching_compositions": 0,
+          "bounds": [
+            [
+              19,
+              29
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        }
+      ],
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-16-tigers.json",
+        "git_blob": "4792578c3a2f7256e390c202fc3ce8444a2a8929",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "positions": 377,
+        "level1": 333,
+        "zero_rebirth_level1": 320,
+        "matching_level1_positions": [],
+        "joint_panel_and_growth_matches": 0
+      },
+      "independent_guide": {
+        "source_index": 1,
+        "recommended_panel": [
+          40,
+          9,
+          5,
+          7
+        ],
+        "reported_growth_range": [
+          4.7,
+          5.06
+        ],
+        "observed_individual": false
+      }
+    },
+    {
+      "name": "红人龙",
+      "source_index": 0,
+      "level": 1,
+      "rebirth": null,
+      "panel": [
+        46,
+        11,
+        6,
+        5
+      ],
+      "reported_combat_growth_total": 4.85,
+      "growth_end_level": null,
+      "growth_end_panel": null,
+      "reported_obtaining": "拾得玩家丢弃的宠物",
+      "identity_candidate": "邦奇諾",
+      "identity_verified": false,
+      "candidates": [
+        {
+          "template_id": 94,
+          "name": "邦奇諾",
+          "graphic": 100290,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            56
+          ],
+          "row_sha256": "1340995134b9d6386c42476f45054d73a0edb56db316519a7de9fb37ab4e4d3a",
+          "base": [
+            24,
+            38,
+            16,
+            20
+          ],
+          "initnum": 26,
+          "distinct_panels": 753,
+          "matching_compositions": 1246,
+          "bounds": [
+            [
+              43,
+              58
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              4,
+              8
+            ]
+          ]
+        },
+        {
+          "template_id": 695,
+          "name": "火的守護獸",
+          "graphic": 100290,
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            200
+          ],
+          "row_sha256": "d929e6c7d440ec50707049921f81328414cd6498a3446886c4748c828a8c33a2",
+          "base": [
+            20,
+            34,
+            13,
+            18
+          ],
+          "initnum": 26,
+          "distinct_panels": 600,
+          "matching_compositions": 175,
+          "bounds": [
+            [
+              36,
+              51
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        }
+      ],
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+        "git_blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0",
+        "pointer": [
+          "rows",
+          3
+        ],
+        "positions": 422,
+        "level1": 375,
+        "zero_rebirth_level1": 319,
+        "matching_level1_positions": [
+          {
+            "line": 105,
+            "total": 4.54
+          },
+          {
+            "line": 110,
+            "total": 4.56
+          },
+          {
+            "line": 144,
+            "total": 4.63
+          }
+        ],
+        "joint_panel_and_growth_matches": 0
+      },
+      "independent_guide": {
+        "source_index": 1,
+        "recommended_panel": [
+          54,
+          13,
+          7,
+          7
+        ],
+        "reported_growth_range": [
+          4.75,
+          5.07
+        ],
+        "observed_individual": false
+      }
+    }
+  ],
+  "mechanic_conflict": {
+    "source_0": "Author believes fixed growth, reports no effect from deaths and non-full-HP upgrades; no controlled paired records.",
+    "source_1": "Author believes deaths below level 30 may affect growth and fortune/element/character can matter; no controlled paired records.",
+    "resolved": false,
+    "official_rule_verified": false
+  },
+  "preflight": {
+    "base_commit": "c7e04aee8505f2912499d89c0d5e39dc2d50eb9e",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://news.17173.com/z/stoneage/content/2002-3-27/n504_421013.html",
+      "https://news.17173.com/z/stoneage/content/2002-4-1/n638_554329.html"
+    ],
+    "no_match_not_proof_of_novelty": true
+  },
+  "summary": {
+    "existing_catalogue_positions_checked": 799,
+    "conditional_compositions": 715000,
+    "reported_individual_panels": 2,
+    "new_independent_numeric_observations_pending_dedup": 2,
+    "guide_recommendations_not_observations": 2,
+    "official_closures": 0
+  },
+  "next": "Verify both URL preflights and pinned replay independently. Query explicit source aliases without treating same graphic as species identity; seek controlled paired growth endpoints or original implementation rather than repeat anecdotal growth folklore."
+}
