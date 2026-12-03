@@ -154,7 +154,22 @@
       "prior_source_pointer": [
         "historical_sources",
         7
-      ]
+      ],
+      "separate_prior_birth_observation": {
+        "path": "evidence/source-screen/R124-2007-nakuz-panel-reference.json",
+        "git_blob": "95f77e95de472e3a573346a0c9845492252c5b9c",
+        "line": 91,
+        "level": 1,
+        "rebirth": 0,
+        "panel": [
+          68,
+          17,
+          9,
+          9
+        ],
+        "same_individual_verified": false,
+        "may_compute_growth_from_two_panels": false
+      }
     },
     {
       "name": "玛蕾菲雅",
@@ -740,9 +755,10 @@
     "reused_article_references": 2,
     "new_extracted_endpoint_panels": 1,
     "new_unreborn_growth_trajectories": 0,
-    "new_query_contexts": 2,
+    "new_query_contexts": 3,
     "detail_overlays": 1,
-    "official_closures": 0
+    "official_closures": 0,
+    "new_query_contexts_note": "Endpoint, detailed 2011 MM context linked to existing 2012 account, and white tiger; no duplicate source or independent growth trajectory."
   },
   "limits": [
     "Endpoint caption claims second rebirth, not an unreborn growth trajectory. Never infer growth from the final panel or combine with unrelated model births.",
