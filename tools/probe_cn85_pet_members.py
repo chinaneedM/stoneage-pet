@@ -14,6 +14,7 @@ CAPTURE = "https://web.archive.org/web/20120508023725id_/http://download1.cinsga
 ZIP_INDEX_BLOB = "7449e7397e4fe6c1386b8c69008ee1eb46b83c8c"
 CAB_PAIR_BLOB = "1f07c9ad89d4506abf31ca8c8927b747a56c253a"
 ZIP_PREFIX_LIMIT = 16 * 1024 * 1024
+ZIP_SUFFIX_BYTES = 12 * 1024 * 1024
 TARGETS = {
     "petlifetype.bin": 303,
     "activities.bin": 1613,
@@ -63,7 +64,8 @@ def cabinet_rows(header):
             link_flags = header[record + 0x54]
             assert size == expected_size and 0 < packed <= 65536 and volume in (1, 2)
             rows.append(dict(name=name, descriptor=i, offset=disk_offset, volume=volume,
-                             bytes=size, compressed_bytes=packed, flags=flags, link_flags=link_flags))
+                             bytes=size, compressed_bytes=packed, flags=flags, link_flags=link_flags,
+                             member_md5=header[record + 26:record + 42].hex()))
     assert sorted(x["name"] for x in rows) == sorted(TARGETS)
     return {"version": version, "file_count": count, "directory_count": directory_count, "targets": rows}
 
@@ -76,7 +78,8 @@ def exact_range(start, end, report):
 
 def cab_prefix(entry, required, report):
     start = entry["local_header_offset"]
-    end = min(start + ZIP_PREFIX_LIMIT, start + 30 + 65535 * 2 + entry["compressed_bytes"])
+    end = min(start + (65536 if required <= 128 else ZIP_PREFIX_LIMIT),
+              start + 30 + 65535 * 2 + entry["compressed_bytes"])
     decoder = zlib.decompressobj(-15)
     out = bytearray()
     for off in range(start, end, zip_index.CDCAP):
@@ -89,11 +92,78 @@ def cab_prefix(entry, required, report):
             assert sig == b"PK\x03\x04" and flags == 0 and method == 8
             assert f"{crc:08x}" == entry["crc32"] and size == entry["compressed_bytes"]
             assert unpacked == entry["uncompressed_bytes"] and raw[30:30 + nlen] == b"data2.cab"
+            report["data2_local_payload_offset"] = start + 30 + nlen + xlen
             raw = raw[30 + nlen + xlen:]
         out.extend(decoder.decompress(raw, required - len(out)))
         if len(out) == required:
             return out
     return None
+
+
+def restart_suffix(raw, first, stop):
+    """Try stored-block anchors while checking the final DEFLATE boundary."""
+    for pos in range(first, stop):
+        lo, hi, nlo, nhi = raw[pos:pos + 4]
+        if lo ^ nlo != 255 or hi ^ nhi != 255 or hi < 16:
+            continue
+        decoder = zlib.decompressobj(-15, zdict=bytes(32768))
+        try:
+            # A stored block is byte-aligned after its header. Recreate only
+            # that header and let zlib follow the original data and later blocks.
+            decoder.decompress(b"\0")
+            tail = decoder.decompress(memoryview(raw)[pos:], ZIP_PREFIX_LIMIT)
+        except zlib.error:
+            continue
+        if decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail:
+            return pos, tail
+    return None
+
+
+def recover_cab_tail(root, entry, end, rows, report):
+    first_member = min(x["offset"] for x in rows)
+    if entry["uncompressed_bytes"] - first_member >= ZIP_SUFFIX_BYTES - 2 * 1024 * 1024:
+        report["tail_result"] = "TARGETS_OUTSIDE_BOUNDED_SUFFIX"
+        return False
+    prefix = cab_prefix(entry, 84, report)
+    if prefix is None:
+        report["tail_result"] = "CAB_HEADER_UNAVAILABLE"
+        return False
+    assert prefix[:4] == b"ISc("
+    assert end == report["data2_local_payload_offset"] + entry["compressed_bytes"]
+    start = end - ZIP_SUFFIX_BYTES
+    assert start > report["data2_local_payload_offset"]
+    suffix = bytearray()
+    for cursor in range(start, end, zip_index.CDCAP):
+        raw = exact_range(cursor, min(cursor + zip_index.CDCAP, end) - 1, report)
+        if raw is None:
+            report["tail_result"] = "CAB_SUFFIX_RANGE_UNAVAILABLE"
+            return False
+        suffix.extend(raw)
+    anchors = [restart_suffix(suffix, 0, 512 * 1024),
+               restart_suffix(suffix, 1024 * 1024, 1536 * 1024)]
+    if any(a is None for a in anchors):
+        report["tail_result"] = "TWO_INDEPENDENT_RESTARTS_UNAVAILABLE"
+        return False
+    origins = [entry["uncompressed_bytes"] - len(x[1]) for x in anchors]
+    assert origins[0] < origins[1] < first_member - 32768
+    matching = []
+    for row in rows:
+        lo = row["offset"]
+        hi = lo + row["compressed_bytes"]
+        assert hi <= entry["uncompressed_bytes"]
+        parts = [data[lo - org:hi - org] for (_, data), org in zip(anchors, origins)]
+        assert len(parts[0]) == row["compressed_bytes"] and parts[0] == parts[1]
+        matching.append({"name": row["name"], "compressed_member_sha256": digest(parts[0])})
+    with (root / "data2.cab").open("wb") as stream:
+        stream.write(prefix)
+        stream.seek(origins[1])
+        stream.write(anchors[1][1])
+        assert stream.tell() == entry["uncompressed_bytes"]
+    report["tail_result"] = "TWO_RESTARTS_AGREE_ON_TARGETS"
+    report["tail_anchors"] = [{"archive_length_word_offset": start + a[0], "cabinet_offset": org,
+                               "output_bytes": len(a[1])} for a, org in zip(anchors, origins)]
+    report["matched_compressed_members"] = matching
+    return True
 
 
 def classify_table(raw):
@@ -129,7 +199,9 @@ def extract(root, row):
                 "stderr_sha256": digest(result.stderr)}
     raw = path.read_bytes()
     assert len(raw) == row["bytes"]
+    assert hashlib.md5(raw).hexdigest() == row["member_md5"]
     data = {"status": "EXTRACTED", "bytes": len(raw), "sha256": digest(raw),
+            "authenticated_descriptor_md5_matches": True,
             "tabs": raw.count(b"\t"), "newlines": raw.count(b"\n")}
     if target == "petlifetype.bin":
         assert data["sha256"] == TABLE_SHA
@@ -169,8 +241,13 @@ def run():
             prefix = cab_prefix(members["data2.cab"], needed, report)
             if prefix is not None:
                 (root / "data2.cab").write_bytes(prefix)
+        late = [x for x in descriptor["targets"] if x["volume"] == 2 and x not in bounded and
+                not x["link_flags"] and x["flags"] == 4]
+        tail_ok = bool(late) and recover_cab_tail(
+            root, members["data2.cab"], members["ISSetup.dll"]["local_header_offset"],
+            late, report)
         for row in descriptor["targets"]:
-            if row["volume"] == 1 or (row in bounded and (root / "data2.cab").is_file()):
+            if row["volume"] == 1 or (row in bounded and (root / "data2.cab").is_file()) or (row in late and tail_ok):
                 status = extract(root, row)
             elif row in bounded:
                 status = {"status": "CAB_PREFIX_UNAVAILABLE"}
