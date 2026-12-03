@@ -462,6 +462,7 @@ BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855
 PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "74392949c191fa65d5ac7df24f2b1b5dfed5ac4f")
 PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "954d8feaf97e78c0a698ee69bc729d3eeb0af39e")
 PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", "3dcacf61acf5338fe9a091df648a796b58fd2f34")
+PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885bdc99c728b946752812be812c00ecfafad")
 
 
 def period_numeric_rows(read=read_local):
@@ -3539,6 +3540,11 @@ def period_numeric_rows(read=read_local):
     for field, kind in (("trajectories", "REPORTED_TRAJECTORY"), ("encounter_contexts", "REPORTED_WILD_CAPTURE")):
         for i, row in enumerate(thunder_frog[field]):
             add(PERIOD_CN_THUNDER_FROG, field, i, row, discussion_sources[row["source_id"]], kind, row["name"])
+    bangen = load(PREFIX + PERIOD_CN2001_BANGEN[0], PERIOD_CN2001_BANGEN[1], read)
+    no_promotion(bangen)
+    row, = bangen["encounter_contexts"]
+    add(PERIOD_CN2001_BANGEN, "encounter_contexts", 0, row, bangen["source"], "REPORTED_WILD_CAPTURE", row["name"])
+    out[-1]["saved_route_comparison"] = bangen["comparison"]
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4128,7 +4134,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":12,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":13,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4160,6 +4166,21 @@ def verify_period_numeric(rows):
             and frog_saved["level_one_route"]["enemy_instance_id"] == 1624
             and frog_saved["later_map_header"]["native_map_name"] == "天空之岛火之界"
             and not frog_route["one_reported_lv1_panel"]["new_independent_panel"], "Capture and map evidence boundaries")
+    capture, = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN2001_BANGEN[1]]
+    context, comparison = capture["record"], capture["saved_route_comparison"]
+    require(capture["source"]["date"] == "2001-11-15" and capture["name"] == "邦恩多斯"
+            and context["reported_level"] == 1 and context["required_for_lv1_encounter"] is None
+            and context["official_item_id"] is None and not context["official_capture_verified"]
+            and comparison["prior_receipt_blob"] == PERIOD_CN_THUNDER_FROG[1]
+            and comparison["raw_rectangle"] == gold_saved["level_one_route"]["raw_rectangle"]
+            and comparison["rectangle_inverted"] and not comparison["native_rectangle_semantics_verified"]
+            and not comparison["same_item_identity_verified"], "2001 capture gate separation")
+    a, b, c, d = comparison["raw_rectangle"]
+    bounds = [min(a,c), min(b,d), max(a,c), max(b,d)]
+    require(bounds == comparison["comparison_only_normalized_bounds"]
+            and context["reported_capture_vicinities"] == [[510,502],[503,573]]
+            and [bounds[0] <= x <= bounds[2] and bounds[1] <= y <= bounds[3] for x,y in context["reported_capture_vicinities"]]
+            == comparison["reported_capture_points_inside_normalized_bounds"] == [True,True], "conditional rectangle check")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")

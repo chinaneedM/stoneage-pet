@@ -1,0 +1,156 @@
+{
+  "schema": "stoneage.pet.cn2001.bangen_capture_context_candidate.r1",
+  "date": "2026-12-03",
+  "status": "QUALIFIED_PERIOD_PLAYER_CONTEXT_NOT_OFFICIAL_GATE",
+  "scope": "Mainland period PC player account, version 2.0 as titled; not original official configuration.",
+  "preflight": {
+    "base_commit": "8560d75072b2895a8734432ee50ebe50f6739730",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://news.17173.com/z/stoneage/content/2001-11-15/n270_186989.html?_platform=PC",
+      "https://news.17173.com/z/stoneage/content/2001-11-15/n270_186989.html"
+    ],
+    "accepted_run": 47135544787,
+    "accepted_job": 144356518760,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "control_hits": {
+      "active": 12,
+      "historical": 3
+    }
+  },
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/content/2001-11-15/n270_186989.html?_platform=PC",
+    "title": "2.0抓金雷龙究极大法",
+    "publication_date": "2001-11-15",
+    "author": "张艺宏",
+    "server_as_self_reported": "上海网通5",
+    "qualification": "DATED_PLAYER_FIRST_PERSON_ACCOUNT",
+    "access": "RENDERED_WEB_TEXT",
+    "raw_http_bytes": null,
+    "raw_html_sha256": null,
+    "source_locator": "Rendered body lines 13–32, numbered sections 2,4,5,7.",
+    "date": "2001-11-15"
+  },
+  "comparison": {
+    "prior_receipt": "evidence/source-screen/CN2003-bangen-thunder-and-lion-frog-candidate.json",
+    "prior_receipt_commit": "8560d75072b2895a8734432ee50ebe50f6739730",
+    "saved_template": 255,
+    "saved_floor": 500,
+    "saved_group": 775,
+    "saved_enemy_instance": 1451,
+    "raw_rectangle": [
+      614,
+      409,
+      481,
+      621
+    ],
+    "rectangle_inverted": true,
+    "comparison_only_normalized_bounds": [
+      481,
+      409,
+      614,
+      621
+    ],
+    "reported_capture_points_inside_normalized_bounds": [
+      true,
+      true
+    ],
+    "native_rectangle_semantics_verified": false,
+    "prior_reported_points": [
+      [
+        500,
+        517
+      ],
+      [
+        489,
+        532
+      ]
+    ],
+    "prior_required_item_label": "萨首饰",
+    "same_item_identity_verified": false,
+    "interpretation": "The 2001 account describes combat/escape benefits; it neither proves nor disproves the 2003 claimed mandatory encounter gate. Do not normalize saved rectangle in source data or equate 勾玉 with 首饰.",
+    "prior_receipt_blob": "3dcacf61acf5338fe9a091df648a796b58fd2f34",
+    "distinct_publication_from_2003": true
+  },
+  "already_indexed_sources": [
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2002-9-18/n877_793175.html?_platform=PC",
+      "reuse_paths": [
+        "research/pets/PET-HIGH-FIRST-93-DATED-FAMILY-CLAIMS-R1.json",
+        "research/pets/PET-HIGH-FIRST-49-DATED-PC-ACQUISITION-GAP-R1.json"
+      ],
+      "decision": "NO_NEW_FROG_SOURCE"
+    },
+    {
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-06-04/10857.shtml",
+      "reuse_paths": [
+        "docs/specs/STONEAGE-CN2001-2003-SHELL-QUEST-SOURCE-R1.md",
+        "research/recovered/STONEAGE-CN2001-2003-SHELL-QUEST-SOURCE-R1.json"
+      ],
+      "decision": "REUSE_PRIOR_QUEST_CONTEXT_NOT_CAPTURE_GATE"
+    }
+  ],
+  "summary": {
+    "new_official_closures": 0,
+    "new_growth_panels": 0,
+    "source_assets_published": false,
+    "new_qualified_period_context_rows": 1,
+    "novelty_boundary": "Distinct dated article; zero matching URL references in scanned paths, not exhaustive historical source independence.",
+    "distinct_new_dated_article": 1
+  },
+  "next": "Seek exact same-build encounter item condition or quest grant record, or independent period growth evidence with explicit rebirth count. Do not rescreen these two capture articles without changed evidence.",
+  "encounter_contexts": [
+    {
+      "name": "邦恩多斯",
+      "reported_level": 1,
+      "reported_area": "英雄岛",
+      "reported_segment_waypoints": [
+        [
+          500,
+          502
+        ],
+        [
+          502,
+          580
+        ]
+      ],
+      "reported_capture_vicinities": [
+        [
+          510,
+          502
+        ],
+        [
+          503,
+          573
+        ]
+      ],
+      "reported_equipment_label": "萨姆吉尔的钩玉第二块",
+      "reported_equipment_context": {
+        "luck_bonus": 5,
+        "first_round_escape_benefit": true,
+        "ambush_avoidance": true,
+        "encounter_advantage_reported": "COMBAT_SURPRISE_ADVANTAGE_NOT_LV1_SPAWN_RATE",
+        "first_round_escape_requires_high_agility_as_reported": true
+      },
+      "required_for_lv1_encounter": null,
+      "official_item_id": null,
+      "actual_original_runtime_verified": false,
+      "third_party_tool_mentioned_by_source": true,
+      "qualification": "DATED_PLAYER_FIRST_PERSON_ACCOUNT",
+      "location_precision": "REPORTED_COORDINATE_POINTS",
+      "official_capture_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "original_assets_published": false,
+  "same_deployment_verified": false
+}
