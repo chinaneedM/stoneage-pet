@@ -371,6 +371,7 @@ PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7ee
 PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac2647604f67208693e50e1de315")
 PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ed4cad533dabd11face900f012d2f3154c0554be")
 PERIOD_CN2011_VIP_LIST = ("CN85-2011-vip-shop-listing-delta.json", "acd6c9984e89222feb937b291a4c197415aad554")
+PERIOD_CN85_SNAKE_WATER = ("CN85-2011-2012-snake-water-pet-panels.json", "7870c145a888b7bcb659c4feea29d8a14ae09323")
 PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "eab20e887da4b5b419623a17fbfee22c84f89a75")
 
 PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f306a5768b836cf2c5532c92a7085ed")
@@ -626,6 +627,30 @@ def period_numeric_rows(read=read_local):
     non_pet = {tuple(position) for position in storefront["known_non_pet_listing_positions"]}
     require(not positions & non_pet and positions | non_pet
             == {(r, c) for r in range(1, 4) for c in range(1, 6)}, "VIP full published grid coverage")
+    dated = load(PREFIX + PERIOD_CN85_SNAKE_WATER[0], PERIOD_CN85_SNAKE_WATER[1], read)
+    dated_sources = {row["id"]: row for row in dated["sources"]}
+    dated_images = {row["id"]: row for row in dated["images"]}
+    require(dated["panel_order"] == ranges["panel_order"] and dated["element_order"] == ranges["element_order"]
+            and dated["original_assets_published"] is False
+            and dated["pins"]["previous_mainland_shop"]["git_blob"] == PERIOD_CN2011_VIP_LIST[1]
+            and len(dated_images) == 4
+            and len({item["sha256"] for item in dated_images.values()}) == 4,
+            "dated CN85 panel and source order")
+    for i, row in enumerate(dated["panels"]):
+        source = dated_sources[row["source_id"]]
+        image = dated_images[row["image_id"]]
+        require(row["level"] == 1 and row["experience"] == 0 and row["rebirth_count"] is None
+                and 0 < row["current_hp"] <= row["panel"]["hp"]
+                and image["source_id"] == row["source_id"] and image["status"] == 200
+                and image["observation_role"] == "PET_STATUS_PANEL"
+                and row["image_id"] in source["image_filenames_found"],
+                "dated CN85 status image provenance")
+        add(PERIOD_CN85_SNAKE_WATER, "panels", i, row, source, "OPERATOR_PROMO_PANEL", row["name"])
+        out[-1]["image_evidence"] = image
+    for array, kind in (("advertised_acquisition", "OPERATOR_EVENT_CONTEXT"),
+                        ("advertised_skill_contexts", "OPERATOR_PET_SKILL_CONTEXT")):
+        for i, row in enumerate(dated[array]):
+            add(PERIOD_CN85_SNAKE_WATER, array, i, row, dated_sources[row["source_id"]], kind, row["name"])
     family=load(PREFIX+PERIOD_CN2012_FAMILY[0],PERIOD_CN2012_FAMILY[1],read)
     require(family["pins"]["master"]==MASTER and family["element_order"]==ranges["element_order"],"family source pins")
     fs={r["id"]:r for r in family["sources"]}
@@ -3856,7 +3881,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":31,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":45,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":34,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":47,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4365,6 +4390,28 @@ def verify_period_numeric(rows):
     require(len(packages) == 4 and all(r["record"]["points"] == 50000 for r in packages)
             and {r["record"]["bundle_variant"] for r in packages} == {"碧华", None, "洛炎", "温特"},
             "VIP bundle variants")
+    dated = [row for row in rows if row["source"]["git_blob"] == PERIOD_CN85_SNAKE_WATER[1]]
+    panels = {row["name"]: row["record"] for row in select_period_numeric(dated, kind="OPERATOR_PROMO_PANEL")}
+    expected_panels = {"司卡奇": (67, 14, 12, 13), "莫里卡奇": (61, 17, 8, 14), "洛奇斯德": (82, 20, 13, 10)}
+    panel_fields = ("hp", "attack", "defense", "agility")
+    require({name: tuple(row["panel"][field] for field in panel_fields) for name, row in panels.items()}
+            == expected_panels, "dated snake and water beast panels")
+    require(panels["司卡奇"]["exact_text_ratio"] == [2, 8, 0, 0]
+            and panels["莫里卡奇"]["exact_text_ratio"] is None, "dated snake element source scope")
+    replay = panels["洛奇斯德"]["claimed_tw75_name_only_candidates"]
+    require(len(replay) == 1 and replay[0]["template_id"] == 1047
+            and replay[0]["matching_compositions"] == 641
+            and replay[0]["original_same_deployment_verified"] is False, "water beast source comparison")
+    honor = select_period_numeric(dated, kind="OPERATOR_EVENT_CONTEXT")
+    skill = select_period_numeric(dated, kind="OPERATOR_PET_SKILL_CONTEXT")
+    require({row["name"] for row in honor} == {"司卡奇", "莫里卡奇"}
+            and all(row["record"]["currency"] == "HONOR_VALUE" and row["record"]["point_price"] is None
+                    and row["record"]["actual_grant_verified"] is False for row in honor)
+            and len(skill) == 1 and skill[0]["name"] == "洛奇斯德"
+            and skill[0]["record"]["skill_name"] == "水灵滋润"
+            and skill[0]["record"]["advertised_effect"]["amount"] == 300
+            and skill[0]["record"]["initial_skill_on_grant_verified"] is False,
+            "dated honor route and skill effect")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
