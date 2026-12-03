@@ -1,0 +1,123 @@
+{
+  "schema": "stoneage.pet.descendant_mare_reward_instance.r1",
+  "date": "2026-12-04",
+  "status": "SOURCE_BYTE_PROBE_PENDING",
+  "parent": {
+    "commit": "0e9d54a4d02503572625a548f82098ff05d6e537",
+    "path": "evidence/source-screen/descendant-necklace-reward-dispatch.json",
+    "blob": "019aa444e1e8c51b7915519416695c3ccdec524f"
+  },
+  "source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "files": [
+      {
+        "path": "gmsv/data/enemy.txt",
+        "size": 153425,
+        "blob": "83f9a5c1920727121aa26cb452f945f91060e447"
+      },
+      {
+        "path": "gmsv/data/enemybase.txt",
+        "size": 94248,
+        "blob": "9add6f6f9f3c26ee63e0e147ab964c244566aebf"
+      },
+      {
+        "path": "gmsv/src/char/enemy.c",
+        "size": 81973,
+        "blob": "65e5a2e352253a214407f07425427f539db5e863"
+      },
+      {
+        "path": "gmsv/src/include/enemy.h",
+        "size": 6439,
+        "blob": "e19b5251378c3a3310454ac05b357f63ce9dd38b"
+      },
+      {
+        "path": "gmsv/src/npc/npc_exchangeman.c",
+        "size": 123196,
+        "blob": "5d74290ed6f27163e0698b4375d5dc5e187c77c4"
+      }
+    ]
+  },
+  "interface_failure": [
+    {
+      "path": "gmsv/data/enemy.txt",
+      "returned_size": 158098,
+      "returned_git_sha1": "08eaa0458be2d971cc1ecabd888ceda83c9859d5"
+    },
+    {
+      "path": "gmsv/data/enemybase.txt",
+      "returned_size": 98897,
+      "returned_git_sha1": "70b0dc13238612c75c64eb52c5c9332a9eaf4c76"
+    }
+  ],
+  "lead": {
+    "instance_line": 1103,
+    "instance_id": 1479,
+    "template_id": 718,
+    "level_range": [
+      1,
+      1
+    ],
+    "template_line": 311,
+    "name": "玛蕾菲雅",
+    "graphic": 100451,
+    "init": 20,
+    "growth_literal": "5.00",
+    "growth_atoi": 5,
+    "base_vstd": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "elements_ewfw": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "skill_ids": [
+      1,
+      2,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "skill_slots": 7,
+    "limit_level": 10
+  },
+  "static_link": {
+    "script_line": 120,
+    "dispatcher_lines": [
+      2578,
+      2582,
+      3210,
+      3213
+    ],
+    "handler_lines": [
+      3390,
+      3478
+    ],
+    "lookup": "ENEMY_ID, not template number",
+    "creation_line": 1581,
+    "creation_initial_offsets": [
+      -2,
+      2
+    ],
+    "additional_allocations": 10,
+    "parameter_formula": "((level-1)*atoi(growth_literal)+init)*adjusted_component",
+    "byte_verified_files": [
+      "gmsv/src/char/enemy.c",
+      "gmsv/src/include/enemy.h"
+    ],
+    "handler_raw_verified": false
+  },
+  "probe_result": null,
+  "original_assets_published": false,
+  "same_official_deployment_verified": false,
+  "official_closures": 0,
+  "next": "Read candidate raw-byte probe logs, then accept numeric projection only if all five exact fingerprints and assertions pass; do not repeat prior event69_7 retrieval."
+}
