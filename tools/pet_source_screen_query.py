@@ -729,6 +729,27 @@ def period_numeric_rows(read=read_local):
         require(source["specific_version_stated"] is False, "unqualified version")
         add(mine_pin, "rows", i, row, source, "OPERATOR_EVENT_CONTEXT", row["name"])
         out[-1]["acquisition_route"] = mine["routes"][row["route_id"]]
+    red_pin = ("CN2011-2012-red-dragon-route-delta-candidate.json", "5120ab608bdb8dd1f605cc364886a941c2073894")
+    red = load(PREFIX + red_pin[0], red_pin[1], read)
+    no_promotion(red)
+    require(red["preflight"]["status"] == "PASSED_BOTH_PINNED_TRACKED_PATH_SCANS"
+            and len(red["preflight"]["results"]) == 5
+            and all(r["active_hits"] == r["historical_hits"] == 0 for r in red["preflight"]["results"])
+            and red["summary"]["publication_date_groups"] == 4
+            and red["summary"]["new_independent_panels"] == 0, "red-dragon bounded preflight")
+    red_sources = {x["id"]: x for x in red["sources"]}
+    require(len(red["rows"]) == 3 and red["comparison"]["ordinary_candidates"] == [106,303]
+            and red["comparison"]["special_candidate"]["template_id"] == 724
+            and red["comparison"]["special_candidate"]["ordinary_ratio_compatible"] is False,
+            "red-dragon ordinary versus special variants")
+    for i, row in enumerate(red["rows"]):
+        require(row["name"] == "巴朵兰恩" and row["actual_grant_verified"] is False,
+                "red-dragon source context only")
+        add(red_pin, "rows", i, row, red_sources[row["source_id"]], "OPERATOR_EVENT_CONTEXT", row["name"])
+        out[-1]["source_scoped_comparison"] = red["comparison"]
+        out[-1]["source_reference_family"] = [red_sources[x] for x in
+            ([row["source_id"]] + row.get("supplement_source_ids", [])
+             + ([row["riding_context"]["mirror_source_id"]] if "riding_context" in row else []))]
     field_pin = ("CN2011-seven-pet-field-comparison.json", "69acfb9bfef166b92a5a580ea16c7dd070210c79")
     fields = load(PREFIX + field_pin[0], field_pin[1], read)
     no_promotion(fields)
@@ -4017,7 +4038,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":60,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":63,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4597,6 +4618,21 @@ def verify_period_numeric(rows):
                 for c in r["attribute_revision_comparison"]["record"]["candidates"]), "DEC21 composition count")
     require(len([r for r in rows if r["source"]["git_blob"] ==
                  "289d6d7b69d2a0a037c0c56768a597302d81510c"]) == 1, "DEC21 no duplicate panels")
+    red = [r for r in rows if r["source"]["git_blob"] == "5120ab608bdb8dd1f605cc364886a941c2073894"]
+    require(len(red) == 3 and all(r["name"] == "巴朵兰恩" and not r["candidate_references"] for r in red)
+            and [len(r["source_reference_family"]) for r in red] == [2,1,2], "red-dragon publication grouping")
+    q, ratio, ride = [r["record"] for r in red]
+    require(q["advertised_version"] == "CN25" and q["route"]["minimum_character_level"] == 80
+            and q["route"]["adult_rite_required"] and q["route"]["reward_instance_id"] is None
+            and q["route"]["august_supplement"]["additional_reward"]["required_jades"] == 5
+            and q["route"]["august_supplement"]["jade_exchange_required_for_pet"] is None,
+            "red-dragon quest boundary")
+    require(ratio["reported_elements"] == [0,20,80,0] and ratio["advertised_version"] is None
+            and ratio["ratio_context"]["boss_label_differs_from_sep_mar"]
+            and ride["advertised_version"] is None
+            and ride["riding_context"]["reported_versions"] == ["CN25","CN85"]
+            and ride["riding_context"]["applies_to_riding_only_not_proof_of_both_quest_deployments"],
+            "red-dragon ratio and riding source scope")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
