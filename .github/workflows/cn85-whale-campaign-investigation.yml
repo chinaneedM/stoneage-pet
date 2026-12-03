@@ -1,0 +1,22 @@
+name: Verify CN85 whale campaign image fingerprints
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/probe_cn85_whale_campaign_images.py'
+      - '.github/workflows/cn85-whale-campaign-investigation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.0.0
+      - run: python tools/probe_cn85_whale_campaign_images.py
