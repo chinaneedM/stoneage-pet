@@ -68,15 +68,113 @@ def raw_trace(name, data):
     code = trace.disassemble(name, data)
     windows = {}
     for label, origin in ENTRY_POINTS[name].items():
-        size = 0x50 if label == "dispatch" else 0x320
-        rows = [(va, op, args) for va, op, args in code if origin <= va < origin + size]
+        size = {"dispatch": 0x30, "loader": 0x19, "index": 0x220}[label]
+        rows = [(va, op, args) for va, op, args in code if origin <= va < origin + size and op != "int3"]
         assert rows and rows[0][0] == origin
         windows[label] = {
             "entry": hex(origin),
-            "instructions": [(hex(va), op, args) for va, op, args in rows[:160]],
+            "instructions": [(hex(va), op, args) for va, op, args in rows],
             "format_literals": safe_literals(data, rows),
         }
+    parser = ENTRY_POINTS[name]["index"]
+    parser_tail = [row for row in code if parser + 0x1F0 <= row[0] < parser + 0x210 and row[1] == "call"]
+    windows["parser_tail_targets"] = {hex(addr): {
+        "target": args,
+        "window": [(hex(va), op, text) for va, op, text in code
+                   if int(args, 16) <= va < int(args, 16) + 0x78 and op != "int3"]
+    } for addr, _, args in parser_tail if re.fullmatch(r"(?:0x)?[0-9a-f]+", args)}
     return windows
+
+
+
+ALBUM_BLOB = "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+ALBUM_PATH = "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json"
+NUMERIC_COLUMNS = (1, 2, 4, 5, 6, 7, 8)
+
+
+def read_columns(payload):
+    rows = []
+    for line_number, line in enumerate(payload.split(b"\n"), 1):
+        active = line.split(b"#", 1)[0]
+        if not active.strip():
+            continue
+        cells = active.split(b",")
+        assert len(cells) == 9
+        scalars = {}
+        for column in NUMERIC_COLUMNS:
+            value = cells[column - 1].strip()
+            scalars[column] = int(value) if INTEGER.fullmatch(value) else None
+        title_bytes = cells[2]
+        parts = cells[8].split(b"|")
+        rows.append((line_number, scalars, title_bytes.decode("gb18030"),
+                     len(title_bytes), [len(part) for part in parts],
+                     archive.digest(active)))
+    return rows
+
+
+def compare_album(rows, programs):
+    by_name = {}
+    for name in source.PROGRAMS:
+        receipt = next(program for program in programs if program["program"] == name)
+        assert receipt["source_sha256"] == source.PROGRAMS[name][1]
+        by_name[name] = {}
+        for entry in receipt["entries"]:
+            label = entry.get("compiled_label")
+            if label:
+                by_name[name].setdefault(label, []).append(entry)
+    assert by_name["sa_85_free.exe"] == by_name["sa_25_payment.exe"]
+    album = by_name["sa_85_free.exe"]
+    name_hits = []
+    suffix_hits = []
+    term_hits = Counter()
+    suffixes = ("蛋", "宠", "幼崽", "兑换券", "兑换卡", "召唤券", "召唤卡", "礼包")
+    for line_number, scalars, title, _, _, line_hash in rows:
+        normalized = title.strip()
+        for term in ("宠物", "宠蛋", "宠物蛋", "兑换", "坐骑"):
+            if term in normalized:
+                term_hits[term] += 1
+        if normalized in album:
+            name_hits.append((line_number, scalars, normalized, line_hash))
+        for suffix in suffixes:
+            if normalized.endswith(suffix) and normalized[:-len(suffix)] in album:
+                suffix_hits.append((line_number, scalars, normalized[:-len(suffix)], line_hash, suffix))
+    catalogue_fields = ("face", "ordinal", "slot")
+    namespaces = {field: {entry[field] for entries in album.values() for entry in entries}
+                  for field in catalogue_fields}
+    numeric_overlap = {col: {kind: sum(values[col] in identifiers for _, values, *rest in rows)
+                             for kind, identifiers in namespaces.items()} for col in NUMERIC_COLUMNS}
+    return {
+        "album_entries_per_build": sum(map(len, album.values())),
+        "distinct_nonempty_labels_per_build": len(album),
+        "same_raw_album_label_identity_set": True,
+        "exact_display_title": [
+            {"line": line, "column_values": values, "compiled_label": title, "line_sha256": line_hash,
+             "album_candidates": [{field: e[field] for field in catalogue_fields} for e in album[title]]}
+            for line, values, title, line_hash in name_hits
+        ],
+        "exact_album_stem_with_fixed_suffix": [
+            {"line": line, "column_values": values, "compiled_label": stem, "suffix": suffix,
+             "line_sha256": line_hash,
+             "album_candidates": [{field: e[field] for field in catalogue_fields} for e in album[stem]]}
+            for line, values, stem, line_hash, suffix in suffix_hits
+        ],
+        "title_marker_row_counts": term_hits,
+        "numeric_overlap_counts_only": numeric_overlap,
+    }
+
+
+def column_summary(rows, album):
+    summary = {}
+    for col in NUMERIC_COLUMNS:
+        values = [scalars[col] for _, scalars, *rest in rows if scalars[col] is not None]
+        summary[col] = {"numeric_rows": len(values), "min": min(values, default=None), "max": max(values, default=None),
+                        "distinct": len(set(values)),
+                        "small_value_counts": dict(Counter(values)) if len(set(values)) <= 20 else {}}
+    return {"rows": len(rows), "numeric_columns": summary,
+            "string_3_max_bytes": max(row[3] for row in rows),
+            "string_9_pipe_part_counts": Counter(len(row[4]) for row in rows),
+            "string_9_max_part_bytes": max(max(row[4]) for row in rows),
+            "album_candidate_screen": compare_album(rows, album)}
 
 
 def run():
@@ -91,6 +189,9 @@ def run():
         report["table_shapes"][name] = {"raw": shape(raw)}
         if b"\0" not in raw:
             report["table_shapes"][name]["pet_type_codec_probe"] = shape(source.decode_lines(raw, key))
+    album_source = archive.load_pin(ALBUM_PATH, ALBUM_BLOB)["analysis"]["programs"]
+    shop = source.decode_lines(recovered[SHOP_TABLE], key)
+    report["shop_columns"] = column_summary(read_columns(shop), album_source)
     for label, data in [("SHAPE", report), *[(name, raw_trace(name, recovered[name])) for name in source.PROGRAMS]]:
         print("CN85_SHOP_" + label + "=" + json.dumps(data, ensure_ascii=True, separators=(",", ":")),
               flush=True)
