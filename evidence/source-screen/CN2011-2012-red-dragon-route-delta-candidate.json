@@ -1,0 +1,208 @@
+{
+  "schema": "stoneage.pet.cn2011_2012.red_dragon_route_delta_candidate.r1",
+  "status": "CANDIDATE_PENDING_TRACKED_SOURCE_PREFLIGHT_AND_REVIEW",
+  "date": "2026-12-03",
+  "pet_base": "f90587ebe87210be7a48f8213c844dad65aa55f1",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "variants": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-52-NAMED-VISUAL-ACQUISITION-VARIANTS-R1.json",
+      "git_blob": "6fdfcc6b039fafe59f5cda3fbb541e00eed6e118"
+    },
+    "commercial": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-53-COMMERCIAL-HONOR-REWARD-REFERENCES-R1.json",
+      "git_blob": "d0d6317382636bf14caf811eb1102e3b41f85da2"
+    },
+    "hero_bridge": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-CN2001-2003-SHELL-QUEST-SOURCE-R1.json",
+      "git_blob": "7157f1aca0e4f806334bb4892d294d93d106690d"
+    }
+  },
+  "sources": [
+    {
+      "id": "AUG11",
+      "date": "2011-08-11",
+      "url": "https://games.sina.com.cn/o/n/2011-08-11/1627521559.shtml",
+      "lines": [
+        43,
+        55
+      ],
+      "specific_version": null,
+      "role": "same operator quest account; not independent proof of actual server execution"
+    },
+    {
+      "id": "SEP19",
+      "date": "2011-09-19",
+      "url": "https://games.sina.com.cn/o/n/2011-09-19/1509531923.shtml",
+      "lines": [
+        29,
+        54
+      ],
+      "specific_version": "CN25",
+      "role": "explicit title version, quest prerequisites and preparation"
+    },
+    {
+      "id": "JAN06",
+      "date": "2012-01-06",
+      "url": "https://games.sina.com.cn/o/n/2012-01-06/1632570965.shtml",
+      "lines": [
+        255,
+        268
+      ],
+      "specific_version": null,
+      "role": "ordinary water2 fire8 printed ratio, boss reward and riding certificate"
+    },
+    {
+      "id": "MAR28A",
+      "date": "2012-03-28",
+      "url": "https://games.sina.com.cn/o/n/2012-03-28/1241599201.shtml",
+      "lines": [
+        253,
+        266
+      ],
+      "specific_version": null,
+      "role": "explicit CN25 and CN85 riding scope; boss reward description with no separate version qualifier"
+    },
+    {
+      "id": "MAR28B",
+      "date": "2012-03-28",
+      "url": "https://games.sina.com.cn/o/n/2012-03-28/1343599230.shtml",
+      "lines": [
+        255,
+        268
+      ],
+      "specific_version": null,
+      "role": "same relay as MAR28A; no independent count"
+    }
+  ],
+  "name": "巴朵兰恩",
+  "comparison_name": "巴朵蘭恩",
+  "route_context": {
+    "title_version": "CN25",
+    "source_id": "SEP19",
+    "minimum_character_level": 80,
+    "adult_rite_required": true,
+    "required_carried_item": "不可思议的贝壳",
+    "entry_npc": "黑乌力",
+    "entry_village": "萨姆吉尔村",
+    "destination": "五十年前的波拉岛",
+    "preparation": {
+      "npc": "可怜的特产商人",
+      "required_recipe_ingredients": [
+        "黑胡椒",
+        "香味浓厚的胡椒"
+      ],
+      "cooked_items": [
+        "烤猪排",
+        "味道爽口的肉汤",
+        "威力上升的蘑菇"
+      ],
+      "approximate_hp_recovery": 200,
+      "approximate_mp_recovery": 60
+    },
+    "progress": [
+      "meet grandfather at refuge",
+      "assist 萨姆吉尔 with prepared items and receive 勾玉",
+      "pass 水坝洞窟 and 波拉山谷",
+      "defeat 龙王守护者 at 波拉山顶"
+    ],
+    "reported_reward_name": "巴朵兰恩",
+    "reward_instance_id": null,
+    "level_at_grant": null,
+    "actual_grant_verified": false
+  },
+  "ratio_context": {
+    "source_id": "JAN06",
+    "reported_elements": [
+      0,
+      20,
+      80,
+      0
+    ],
+    "element_order": [
+      "earth",
+      "water",
+      "fire",
+      "wind"
+    ],
+    "scale": "10 points normalized to 100",
+    "exact_version": null
+  },
+  "riding_context": {
+    "source_id": "MAR28A",
+    "reported_versions": [
+      "CN25",
+      "CN85"
+    ],
+    "manor": "萨姆吉尔村庄园",
+    "certificate_maker_roles": [
+      "族长",
+      "长老"
+    ],
+    "actual_grant_verified": false
+  },
+  "comparison": {
+    "archive_variant_pointer": [
+      "rows",
+      1
+    ],
+    "archive_commercial_pointer": [
+      "rows",
+      0
+    ],
+    "archive_bridge_pointer": [
+      "s2003_hero_island_bridge"
+    ],
+    "ordinary_candidates": [
+      106,
+      303
+    ],
+    "ordinary_reward_saved_instance": {
+      "id": 352,
+      "template_id": 303,
+      "script": "poru/boy04",
+      "floor": 5511
+    },
+    "special_candidate": {
+      "template_id": 724,
+      "ratio": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "skill_capacity": 7,
+      "ordinary_ratio_compatible": false,
+      "commercial_pack_context": "existing archive only"
+    },
+    "source_scope": "Do not transfer the archived saved reward instance to the 2011 official deployment; no new original server data."
+  },
+  "preflight": {
+    "status": "PENDING",
+    "base_commit": "f90587ebe87210be7a48f8213c844dad65aa55f1",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/o/n/2011-08-11/1627521559.shtml",
+      "https://games.sina.com.cn/o/n/2011-09-19/1509531923.shtml",
+      "https://games.sina.com.cn/o/n/2012-01-06/1632570965.shtml",
+      "https://games.sina.com.cn/o/n/2012-03-28/1241599201.shtml",
+      "https://games.sina.com.cn/o/n/2012-03-28/1343599230.shtml"
+    ],
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/zhqu/sta/article/2003-06-04/10857.shtml",
+    "rule": "Inspect exact prior pointers and field coverage before integrating or counting any source; the March relays are one publication family."
+  },
+  "summary": {
+    "new_accepted_sources": 0,
+    "new_independent_panels": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Run two-repository tracked preflight on candidate PR, inspect results and reuse existing source references. Only integrate missing dated field context; no numeric or actual grant promotion."
+}
