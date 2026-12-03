@@ -178,7 +178,7 @@ def column_summary(rows, album):
 
 
 def run():
-    report = {"requests": [], "range_attempt_limit": 2}
+    report = {"requests": [], "range_attempt_limit": 3}
     recovered = source.recover(report)
     assert set(recovered) == set(source.PROGRAMS) | set(archive.TARGETS), report
     assert archive.digest(recovered[SHOP_TABLE]) == SHOP_SHA256
