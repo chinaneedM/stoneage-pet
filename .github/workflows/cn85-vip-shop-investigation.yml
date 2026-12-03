@@ -1,0 +1,33 @@
+name: CN85 historical VIP category and shop index investigation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/cn85-vip-shop-investigation.yml'
+      - 'tools/probe_cn85_vip_shop.py'
+permissions:
+  contents: read
+jobs:
+  member-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json
+            /research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json
+      - name: Check source articles and one authenticated prefix
+        working-directory: governance
+        env:
+          PYTHONPATH: .
+        run: python3 ../tools/probe_cn85_vip_shop.py
