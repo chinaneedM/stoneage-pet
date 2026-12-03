@@ -27,10 +27,4 @@ jobs:
             /research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
             /research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json
             /research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
-      - run: python3 tools/probe_pet_special_skill_options.py
-      - run: python3 -m pip install libarchive-c==5.3
-      - run: sudo apt-get update -qq && sudo apt-get install -y unar libarchive-tools
-      - name: Read pinned members by offset without archive traversal
-        env:
-          PYTHONPATH: governance
-        run: python3 tools/probe_pet_special_skill_options.py --read-original
+      - run: python3 tools/probe_pet_special_skill_options.py --verify-receipt
