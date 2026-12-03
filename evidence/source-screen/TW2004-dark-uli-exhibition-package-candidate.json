@@ -14,7 +14,7 @@
       "url": "https://www.games.idv.tw/news.php?nid=188",
       "date": "2004-07-21",
       "grade": "CONTEMPORARY_PROMOTION_REPORT_INDEXED_BODY",
-      "retrieval": "Search-index body readable; direct open unavailable; raw HTML and hash not acquired.",
+      "retrieval": "Search-index article body readable and rechecked 2026-12-04; direct open unavailable; raw HTML and hash not acquired.",
       "operator": "華義",
       "product_label": "精緻烏力包",
       "announced_pet_label": "暗黑烏力王",
@@ -32,7 +32,7 @@
       "date": "2004-08-02",
       "grade": "CONTEMPORARY_POST_EVENT_PRESS_READABLE_BODY",
       "author": "楊惠芬",
-      "retrieval": "Direct rendered article body readable, date and author confirmed; raw HTML hash not acquired.",
+      "retrieval": "Direct rendered article body rechecked 2026-12-04, date and author confirmed; raw HTML hash not acquired.",
       "product_label": "精緻烏力包",
       "reported_sold_out": true,
       "reported_combined_revenue_twd": 6000000,
@@ -116,11 +116,20 @@
     "conclusion": "failure",
     "root_cause": "Candidate omitted required preflight object; schema corrected without weakening gate.",
     "first_native_evidence_run": 47214313669,
-    "first_native_evidence_conclusion": "success"
+    "first_native_evidence_conclusion": "success",
+    "query_integration_failure": {
+      "run": 47215012719,
+      "job": 144642118167,
+      "head": "db7b4f19cb8a6b93b51fa33585cacf2fe759b609",
+      "conclusion": "failure",
+      "root_cause": "Receipt only declared original_assets_published inside finding; shared load() requires explicit top-level false. Preserve gate; correct schema."
+    }
   },
   "redemption_followup": {
     "search_scope": "2026-12-04 bounded search for package name, serial/redemption, operator, exact article URLs",
     "result": "Two known reports re-confirmed by search index; no additional specific original redemption instructions or actual pet award record located. Do not count repeat search as new evidence.",
     "reopen_on": "Original packaging or serial redemption instructions, operator grant log or independently authenticated same-pet record."
-  }
+  },
+  "original_assets_published": false,
+  "same_deployment_verified": false
 }
