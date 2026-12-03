@@ -2,6 +2,7 @@
 import json
 import re
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import probe_cn85_pet_members as archive
@@ -178,6 +179,28 @@ def column_summary(rows, album):
             "album_candidate_screen": compare_album(rows, album)}
 
 
+def segmented_replay(lo, hi, report):
+    expected = report["exact_replay_digests"][f"{lo}:{hi}"]
+    size = 1024 * 1024
+    spans = [(start, min(start + size - 1, hi)) for start in range(lo, hi + 1, size)]
+
+    def read(span):
+        return archive.zip_index.read_range(archive.CAPTURE, *span)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        parts = list(pool.map(read, spans))
+    report.setdefault("range_segments", []).extend(row for row, _ in parts)
+    if any(data is None for _, data in parts):
+        report["requests"].append({"start": lo, "end": hi, "result": "SEGMENT_UNAVAILABLE"})
+        return None
+    output = b"".join(data for _, data in parts)
+    digest = archive.digest(output)
+    assert len(output) == hi - lo + 1 and digest == expected
+    report["requests"].append({"start": lo, "end": hi, "response_bytes": len(output),
+                               "response_sha256": digest, "result": "EXACT_RANGE"})
+    return output
+
+
 def recover_from_verified_descriptors(report):
     # Earlier receipts authenticated the directory and every retained compressed span.
     evidence = Path(__file__).resolve().parents[1] / "evidence" / "asset-comparison"
@@ -196,7 +219,13 @@ def recover_from_verified_descriptors(report):
     descriptors = reader["archive_recovery"]["executable_descriptors"]
     programs = [source.physical_program(descriptors, name) for name in source.PROGRAMS]
     report["pinned_member_descriptors"] = True
-    decoded = source.recover_described_members(members, programs, installer["members"], report)
+    report["exact_replay_digests"] = {f"{lo}:{hi}": digest for (lo, hi), digest in exact_ranges.items()}
+    original_read_range = archive.exact_range
+    archive.exact_range = segmented_replay
+    try:
+        decoded = source.recover_described_members(members, programs, installer["members"], report)
+    finally:
+        archive.exact_range = original_read_range
     good_ranges = [row for row in report["requests"] if row["result"] == "EXACT_RANGE"]
     assert all(exact_ranges[(row["start"], row["end"])] == row["response_sha256"] for row in good_ranges)
     if decoded:
