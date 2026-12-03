@@ -1,8 +1,8 @@
 {
-  "schema": "stoneage.pet.cn2002_2003.rebirth_source_preflight.r1",
-  "status": "SOURCE_PREFLIGHT_ONLY_NOT_EXTRACTED",
+  "schema": "stoneage.pet.cn2002_2003.reported_rebirth_growth_pairs.r1",
+  "status": "DIRECT_PERIOD_SOURCE_GROWTH_PAIR_CANDIDATE",
   "date": "2026-12-04",
-  "scope": "PC mainland period player articles; preflight before detailed extraction, no official facts or numerical observations claimed.",
+  "scope": "Dated mainland PC player testimony. Growth-rate pairs only, not raw joint stat endpoints, controlled experiment, verified official mechanics or same deployment.",
   "original_assets_published": false,
   "same_deployment_verified": false,
   "base": {
@@ -16,19 +16,23 @@
       "url": "https://news.17173.com/z/stoneage/content/2002-10-29/n237_153572.html",
       "date": "2002-10-29",
       "title": "论转出极品宠之关键(二)",
-      "reason": "Search index mentions individual rebirth examples and growth increments; check tracked source references before opening full text."
+      "reason": "Search index mentions individual rebirth examples and growth increments; check tracked source references before opening full text.",
+      "status": "DIRECT_READ_EXTRACTED"
     },
     {
       "url": "https://news.17173.com/z/stoneage/content/2003-5-7/n29_945336.html",
       "date": "2003-05-07",
       "title": "转宠篇",
-      "reason": "Search index mentions pre-rebirth level claims and post-rebirth initial panel/ranges; distinguish benchmarks from individual paired records."
+      "reason": "Search index mentions pre-rebirth level claims and post-rebirth initial panel/ranges; distinguish benchmarks from individual paired records.",
+      "status": "DIRECT_READ_EXTRACTED_LIMITED"
     },
     {
       "url": "https://news.17173.com/z/stoneage/content/2002-12-19/n330_246727.html",
       "date": "2002-12-19",
       "title": "宠物转生",
-      "reason": "Search index describes multiple named pet rebirth comparisons; precise numeric usefulness not yet determined."
+      "reason": "Search index describes multiple named pet rebirth comparisons; precise numeric usefulness not yet determined.",
+      "status": "UNREADABLE_DIRECT_OPEN_AND_NO_CONFIRMED_INDEX_BODY",
+      "title_verified": false
     }
   ],
   "preflight": {
@@ -41,14 +45,486 @@
       "https://news.17173.com/z/stoneage/content/2003-5-7/n29_945336.html",
       "https://news.17173.com/z/stoneage/content/2002-12-19/n330_246727.html"
     ],
-    "no_match_not_proof_of_novelty": true
+    "no_match_not_proof_of_novelty": true,
+    "accepted_run": 47220686195,
+    "accepted_job": 144661799414,
+    "checked_head": "1204b264ccc2bac28d020e6bc7e50f45de62817c",
+    "active_hits": [
+      0,
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0,
+      0
+    ],
+    "decision": "NO_MATCH_IN_SCOPED_TRACKED_TREES_NOT_PROOF_OF_NOVELTY"
   },
   "summary": {
     "candidate_urls": 3,
-    "accepted_new_sources": 0,
-    "new_numeric_positions": 0,
-    "new_query_rows": 0,
+    "readable_sources": 2,
+    "unreadable_leads": 1,
+    "exact_reported_growth_pairs": 5,
+    "approximate_reported_growth_pairs": 1,
+    "partial_context_only": 5,
+    "author_delta_disagreements": 2,
+    "raw_paired_stat_endpoints": 0,
+    "new_query_rows": 6,
     "official_closures": 0
   },
-  "next": "Read exact URL preflight results with positive controls. Reuse existing source pointers rather than transcribe again. For no-hit leads inspect direct body, identify named same-individual observations with explicit pre/post state and raw levels/panels; discard mere recommendations or repetitions. Do not merge preflight-only receipt as a substantive new evidence batch."
+  "next": "Do not repeat these articles. Reopen inaccessible December lead only on distinct readable source. Seek raw paired stat endpoints and actual original rebirth implementation; never use these testimonies as official algorithm.",
+  "sources": [
+    {
+      "id": "CN20021029",
+      "url": "https://news.17173.com/z/stoneage/content/2002-10-29/n237_153572.html",
+      "date": "2002-10-29",
+      "author": "郝春生",
+      "title": "论转出极品宠之关键(二)",
+      "reported_server": "北京中华网",
+      "lines": [
+        24,
+        61
+      ],
+      "grade": "DIRECT_READ_PLAYER_TESTIMONY",
+      "raw_html_sha256": null
+    },
+    {
+      "id": "CN20030507",
+      "url": "https://news.17173.com/z/stoneage/content/2003-5-7/n29_945336.html",
+      "date": "2003-05-07",
+      "author": "NO名",
+      "title": "转宠篇",
+      "reported_server": "重庆2 (case context, not authenticated deployment)",
+      "lines": [
+        20,
+        46
+      ],
+      "grade": "DIRECT_READ_PLAYER_TESTIMONY_PARTIAL_ARTICLE",
+      "raw_html_sha256": null,
+      "tail_truncated": true
+    }
+  ],
+  "growth_order": [
+    "hp_growth",
+    "reported_combat_total_growth"
+  ],
+  "rows": [
+    {
+      "id": "CN20021029-1",
+      "source_id": "CN20021029",
+      "lines": [
+        26,
+        30
+      ],
+      "name": "机暴",
+      "qualification": "PLAYER_REPORTED_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_OWN",
+      "rebirth_at_level": 124,
+      "post_rebirth_observed_level": 127,
+      "before_growth": [
+        "9.42",
+        "5.13"
+      ],
+      "after_growth": [
+        "11.25",
+        "6.088"
+      ],
+      "author_delta": [
+        "1.83",
+        "0.98"
+      ],
+      "recomputed_delta": [
+        "1.83",
+        "0.958"
+      ],
+      "delta_agrees": false,
+      "mare": {
+        "level": 79,
+        "growth": [
+          "17.35",
+          "8.64"
+        ],
+        "replenishment_context": [
+          {
+            "level": 30,
+            "stones": 4
+          },
+          {
+            "level": 40,
+            "event": "fainted",
+            "stones": 12
+          },
+          {
+            "level_approx": 60,
+            "event": "not full HP; replenished about five levels later",
+            "stones": 8
+          },
+          {
+            "level": 75,
+            "stones": 5
+          }
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "id": "CN20021029-2",
+      "source_id": "CN20021029",
+      "lines": [
+        31,
+        34
+      ],
+      "name": "黄虎",
+      "qualification": "PLAYER_REPORTED_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_OWN",
+      "rebirth_at_level": 124,
+      "post_rebirth_observed_level": 124,
+      "before_growth": [
+        "9.2",
+        "4.92"
+      ],
+      "after_growth": [
+        "11.15",
+        "5.915"
+      ],
+      "author_delta": [
+        "1.95",
+        "0.995"
+      ],
+      "recomputed_delta": [
+        "1.95",
+        "0.995"
+      ],
+      "delta_agrees": true,
+      "mare": {
+        "level": 79,
+        "growth": [
+          "17.4",
+          "8.65"
+        ],
+        "replenishment_context": [
+          {
+            "level": 30,
+            "stones": 4
+          },
+          {
+            "level_approx": 40,
+            "event": "fainted",
+            "stones": 10
+          },
+          {
+            "level": 75,
+            "stones": 6
+          }
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "id": "CN20021029-3",
+      "source_id": "CN20021029",
+      "lines": [
+        35,
+        38
+      ],
+      "name": "机暴",
+      "qualification": "PLAYER_REPORTED_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_OWN",
+      "rebirth_at_level": 121,
+      "post_rebirth_observed_level": 120,
+      "before_growth": [
+        "9.22",
+        "4.88"
+      ],
+      "after_growth": [
+        "11.08",
+        "5.83"
+      ],
+      "author_delta": [
+        "1.86",
+        "0.95"
+      ],
+      "recomputed_delta": [
+        "1.86",
+        "0.95"
+      ],
+      "delta_agrees": true,
+      "mare": {
+        "level": 79,
+        "growth": [
+          "17.30",
+          "8.625"
+        ],
+        "replenishment_context": [
+          {
+            "level": 30,
+            "stones": 4
+          },
+          {
+            "level": 50,
+            "stones": 6,
+            "mare_combat_growth_before": "8.65",
+            "mare_combat_growth_after_decline": "8.58"
+          },
+          {
+            "level": 75,
+            "stones": 5
+          }
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "id": "CN20021029-4",
+      "source_id": "CN20021029",
+      "lines": [
+        39,
+        42
+      ],
+      "name": "机暴",
+      "qualification": "PLAYER_REPORTED_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_REPORTS_FRIEND",
+      "rebirth_at_level": 124,
+      "post_rebirth_observed_level": 124,
+      "before_growth": [
+        "9.64",
+        "5.2"
+      ],
+      "after_growth": [
+        "11.36",
+        "6.13"
+      ],
+      "author_delta": [
+        "1.72",
+        "0.993"
+      ],
+      "recomputed_delta": [
+        "1.72",
+        "0.93"
+      ],
+      "delta_agrees": false,
+      "mare": {
+        "level": 79,
+        "growth": null,
+        "replenishment_context": [
+          {
+            "level": 30,
+            "event": "replenished",
+            "stones": null
+          },
+          {
+            "level": 75,
+            "event": "replenished",
+            "stones": null
+          }
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "id": "CN20021029-5",
+      "source_id": "CN20021029",
+      "lines": [
+        43,
+        47
+      ],
+      "name": "机暴",
+      "qualification": "PLAYER_REPORTED_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_REPORTS_FRIEND",
+      "rebirth_at_level": 122,
+      "post_rebirth_observed_level": 110,
+      "before_growth": [
+        "8.85",
+        "4.80"
+      ],
+      "after_growth": [
+        "10.98",
+        "5.88"
+      ],
+      "author_delta": [
+        "2.13",
+        "1.08"
+      ],
+      "recomputed_delta": [
+        "2.13",
+        "1.08"
+      ],
+      "delta_agrees": true,
+      "mare": {
+        "level": 79,
+        "growth": [
+          "17.3",
+          "8.604"
+        ],
+        "replenishment_context": [
+          {
+            "level": 40,
+            "event": "replenished",
+            "stones": null
+          },
+          {
+            "level": null,
+            "event": "fainted then replenished",
+            "stones": null
+          },
+          {
+            "level": 75,
+            "event": "replenished",
+            "stones": null
+          }
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "id": "CN20030507-1",
+      "source_id": "CN20030507",
+      "lines": [
+        34,
+        34
+      ],
+      "name": "风魔",
+      "qualification": "PLAYER_REPORTED_APPROXIMATE_REBIRTH_GROWTH_PAIR_NOT_RAW_ENDPOINTS",
+      "observer_role": "AUTHOR_REPORTS_OTHER_PLAYER",
+      "rebirth_at_level": null,
+      "rebirth_at_level_literal": "13X",
+      "post_rebirth_observed_level": null,
+      "before_growth": [
+        null,
+        "6.0X"
+      ],
+      "after_growth": [
+        null,
+        "6.67"
+      ],
+      "author_delta": [
+        null,
+        "0.6"
+      ],
+      "recomputed_delta": null,
+      "delta_agrees": null,
+      "mare": {
+        "level": 79,
+        "growth": [
+          null,
+          "8.73"
+        ]
+      },
+      "before_panel": null,
+      "after_panel": null,
+      "rebirth_count": null,
+      "template_join": null,
+      "official_identity_verified": false,
+      "official_growth_rule_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "partial_context": [
+    {
+      "source_id": "CN20021029",
+      "lines": [
+        50,
+        52
+      ],
+      "name": "红虎",
+      "before_combat_literal": "几乎5",
+      "after_combat_literal": "5.5多",
+      "mare_context": "replenished at 30, not 75",
+      "qualification": "APPROXIMATE_NOT_EXACT_PAIR"
+    },
+    {
+      "source_id": "CN20021029",
+      "lines": [
+        53,
+        55
+      ],
+      "name": "机暴",
+      "before_combat_literal": "4.88左右",
+      "after_combat_literal": "5.6以下",
+      "mare_context": "replenished at 30, not 75",
+      "qualification": "APPROXIMATE_NOT_EXACT_PAIR"
+    },
+    {
+      "source_id": "CN20021029",
+      "lines": [
+        56,
+        56
+      ],
+      "name": "机暴",
+      "after_combat_literal": "5.5",
+      "qualification": "NO_EXACT_BEFORE_GROWTH"
+    },
+    {
+      "source_id": "CN20021029",
+      "lines": [
+        57,
+        59
+      ],
+      "name": "年兽",
+      "after_combat_literal": "6.0",
+      "mare_combat_literal": "8.3",
+      "mare_context": "fainted twice without replenishment as reported",
+      "qualification": "NO_BEFORE_GROWTH_OR_EXACT_SPECIES"
+    },
+    {
+      "source_id": "CN20030507",
+      "lines": [
+        34,
+        34
+      ],
+      "name": "黑暴",
+      "after_combat_literal": "6.3X",
+      "mare_combat_literal": "8.3X",
+      "qualification": "NO_BEFORE_GROWTH_OR_EXACT_SPECIES"
+    }
+  ],
+  "mechanic_claims": {
+    "source_2002": {
+      "lines": [
+        14,
+        24
+      ],
+      "claim": "Author hypothesizes damage affects Mare spirit-stone state, and replenishment affects rebirth result; explicitly unverified parameters and no native source."
+    },
+    "source_2003": {
+      "lines": [
+        21,
+        35
+      ],
+      "claim": "Author proposes random post-rebirth birth panels and Mare effects on growth within a panel; claims no direct pre-level dependence above threshold; suggested growth intervals are theory, not observed pairs."
+    },
+    "controlled_comparison": false,
+    "official_mechanics_verified": false
+  }
 }
