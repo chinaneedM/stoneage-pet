@@ -492,6 +492,21 @@ def period_numeric_rows(read=read_local):
                          "master_blob":MASTER,"role":"CONDITIONAL_RANGE_COMPARISON_NOT_IDENTITY",
                          "element_exact":v["element_exact"]})
         add(PERIOD_RANGES,"rows",i,r,sources[ranges["range_source"]],"REPORTED_RANGE",r["name"],refs)
+    skill_delta_pin = ("CN2002-2004-growth-field-candidate.json", "0aaaba93b847c683e9f110ce99dfbecb84ddc83f")
+    skill_delta = load(PREFIX + skill_delta_pin[0], skill_delta_pin[1], read)
+    no_promotion(skill_delta)
+    require(skill_delta["prior"]["ranges"]["git_blob"] == PERIOD_RANGES[1]
+            and skill_delta["prior"]["wild"]["git_blob"] == PERIOD_WILD_CAPTURE[1]
+            and skill_delta["source"]["url"] == sources[ranges["range_source"]]["url"]
+            and skill_delta["summary"]["new_query_rows"] == skill_delta["summary"]["distinct_new_url_references"] == 0,
+            "2004 skill overlay existing source only")
+    for i, detail in enumerate(skill_delta["rows"]):
+        target = [r for r in out if r["source"]["git_blob"] == PERIOD_RANGES[1]
+                  and r["source"]["pointer"] == detail["prior_pointer"]]
+        require(len(target) == 1 and target[0]["name"] == detail["name"]
+                and target[0]["kind"] == "REPORTED_RANGE", "exact skill overlay pointer")
+        target[0]["reported_skill_context"] = {"receipt": {"path": PREFIX + skill_delta_pin[0],
+            "git_blob": skill_delta_pin[1], "pointer": ["rows", i]}, "record": detail}
     for i,r in enumerate(ranges["trajectories"]):
         require(r["template_join"] is None and r["endpoint_panel"] is None, "unverified trajectory pairing")
         add(PERIOD_RANGES,"trajectories",i,r,sources[r["source_id"]],"REPORTED_TRAJECTORY",r["source_name"])
@@ -4666,6 +4681,14 @@ def verify_period_numeric(rows):
             and tiger["extension_conditions"]["extension_days"] == 7
             and tiger["extension_conditions"]["minimum_pet_level"] == 120,
             "white tiger limited duration")
+    skills2004 = {r["name"]: r["reported_skill_context"]["record"] for r in rows
+                  if r["source"]["git_blob"] == PERIOD_RANGES[1] and "reported_skill_context" in r}
+    require(set(skills2004) == {"佩露夏","凯恩","艾迪希洛"}, "2004 skill overlay scope")
+    require(skills2004["佩露夏"]["reported_special_skill_available"] is False
+            and skills2004["凯恩"]["reported_effect"]["mp_denominator"] is None
+            and skills2004["艾迪希洛"]["reported_effect"] == {"defense_change_percent":-30,"agility_change_percent":30}
+            and all(r["official_innate_skill_verified"] is False for r in skills2004.values()),
+            "2004 skill descriptions not runtime or innate skill verification")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

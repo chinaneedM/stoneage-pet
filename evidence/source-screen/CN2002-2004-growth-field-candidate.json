@@ -1,0 +1,281 @@
+{
+  "schema": "stoneage.pet.cn2004.player_skill_context_overlay.r1",
+  "status": "DEDUPLICATED_EXISTING_SOURCE_FIELD_OVERLAY_PENDING_FINAL_CI",
+  "date": "2026-12-03",
+  "pet_base": "751d407495f9d6d4d622a7f2897ed1a32b124c97",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "prior": {
+    "wild": {
+      "path": "evidence/source-screen/CN2002-wild-capture-growth.json",
+      "git_blob": "339e120d1aeedbe8fa92464fcbd72cd1666403f2",
+      "pointers": [
+        [
+          "growth_rows",
+          2
+        ],
+        [
+          "growth_rows",
+          3
+        ]
+      ],
+      "source_pointer": [
+        "sources",
+        1
+      ]
+    },
+    "ranges": {
+      "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+      "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+      "pointers": [
+        [
+          "trajectories",
+          1
+        ],
+        [
+          "rows",
+          0
+        ],
+        [
+          "rows",
+          1
+        ],
+        [
+          "rows",
+          2
+        ],
+        [
+          "rows",
+          3
+        ],
+        [
+          "rows",
+          4
+        ]
+      ],
+      "source_pointers": [
+        [
+          "sources",
+          1
+        ],
+        [
+          "sources",
+          2
+        ]
+      ]
+    }
+  },
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html?_platform=PC",
+    "date": "2004-01-26",
+    "lines": [
+      16,
+      21
+    ],
+    "kind": "DATED_PLAYER_TEXT",
+    "server_as_reported": "上海3",
+    "exact_build": null,
+    "raw_html_verified": false
+  },
+  "rows": [
+    {
+      "name": "佩露夏",
+      "prior_pointer": [
+        "rows",
+        1
+      ],
+      "line": 17,
+      "reported_special_skill_available": false,
+      "scope": "作者称当时尚未开放；未证具体服、版本或实际技能配置",
+      "official_innate_skill_verified": false
+    },
+    {
+      "name": "凯恩",
+      "prior_pointer": [
+        "rows",
+        2
+      ],
+      "line": 18,
+      "reported_skill_label": "MP功击",
+      "reported_effect": {
+        "attack_change_percent": -50,
+        "opponent_mp_damage_percent": 50,
+        "mp_denominator": null,
+        "actual_damage_formula": null
+      },
+      "actual_availability_verified": false,
+      "official_innate_skill_verified": false
+    },
+    {
+      "name": "艾迪希洛",
+      "prior_pointer": [
+        "rows",
+        3
+      ],
+      "line": 20,
+      "reported_skill_label": "疾速攻击",
+      "reported_effect": {
+        "defense_change_percent": -30,
+        "agility_change_percent": 30
+      },
+      "official_innate_skill_verified": false
+    }
+  ],
+  "preflight": {
+    "status": "PRIOR_RUN_PASSED_ALIAS_FALSE_NEGATIVE_IDENTIFIED",
+    "base_commit": "751d407495f9d6d4d622a7f2897ed1a32b124c97",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "expected_source_urls": [
+      "https://news.17173.com/z/stoneage/content/2002-3-27/n504_421013.html",
+      "https://news.17173.com/z/stoneage/content/2003-6-22/n29_945274.html",
+      "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html"
+    ],
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://news.17173.com/z/stoneage/content/2001-6-14/n822_739098.html",
+    "rule": "Already recovered 2001 eight-level trajectory is positive control only; inspect prior hits before accepting any new row.",
+    "control_correction": {
+      "failed_run": 47095871088,
+      "failed_job": 144216538185,
+      "reason": "Control used a tracking query absent in exact stored URL; non-Sina URL normalization intentionally preserves query semantics. Corrected from exact pinned prior_blue.new_source.url; do not relax matching for arbitrary query parameters."
+    },
+    "run_id": 47097520837,
+    "job_id": 144222328181,
+    "head": "363054433c228c8774039909209207c3bfdaae46",
+    "results": [
+      {
+        "source_id": "MAR27_2002",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "prior": {
+          "path": "evidence/source-screen/CN2002-wild-capture-growth.json",
+          "git_blob": "339e120d1aeedbe8fa92464fcbd72cd1666403f2",
+          "pointers": [
+            [
+              "growth_rows",
+              2
+            ],
+            [
+              "growth_rows",
+              3
+            ]
+          ],
+          "source_pointer": [
+            "sources",
+            1
+          ]
+        }
+      },
+      {
+        "source_id": "JUN22_2003",
+        "active_hits": 1,
+        "historical_hits": 0,
+        "prior": {
+          "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+          "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+          "pointers": [
+            [
+              "trajectories",
+              1
+            ],
+            [
+              "rows",
+              0
+            ],
+            [
+              "rows",
+              1
+            ],
+            [
+              "rows",
+              2
+            ],
+            [
+              "rows",
+              3
+            ],
+            [
+              "rows",
+              4
+            ]
+          ],
+          "source_pointers": [
+            [
+              "sources",
+              1
+            ],
+            [
+              "sources",
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "source_id": "JAN26_2004",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "actual_prior": {
+          "path": "evidence/source-screen/CN2002-2004-growth-range-comparison.json",
+          "git_blob": "470092c2fff8a7b30c1638cfbe5de782c3c796f5",
+          "pointers": [
+            [
+              "trajectories",
+              1
+            ],
+            [
+              "rows",
+              0
+            ],
+            [
+              "rows",
+              1
+            ],
+            [
+              "rows",
+              2
+            ],
+            [
+              "rows",
+              3
+            ],
+            [
+              "rows",
+              4
+            ]
+          ],
+          "source_pointers": [
+            [
+              "sources",
+              1
+            ],
+            [
+              "sources",
+              2
+            ]
+          ]
+        },
+        "root_cause": "_platform=PC omitted in candidate URL, present in accepted source URL",
+        "source_reread": true
+      }
+    ],
+    "normalization_fix": {
+      "path": "tools/pet_source_url_preflight.py",
+      "git_blob": "b20116cf518f4c6c091256a9970f9f9c709518e2",
+      "rule": "Only legacy 17173 StoneAge article paths, empty query versus exact _platform=PC. Other query semantics retained. Final CI pending."
+    }
+  },
+  "summary": {
+    "existing_numeric_rows_reused": 8,
+    "distinct_new_url_references": 0,
+    "new_numeric_rows": 0,
+    "new_query_rows": 0,
+    "skill_context_overlays": 3,
+    "official_closures": 0
+  },
+  "limits": [
+    "No duplicate initial ranges or growth sequences. Three skill descriptions are source context only; no original effect computation, learned/innate skill or availability validation.",
+    "2004 player text contains future-version expectations; do not promote to official implementation.",
+    "Prior source matched by dated article path and reread accepted variant, not raw-byte equivalence."
+  ],
+  "original_assets_published": false,
+  "next": "Do not repeat any of these three articles or eight numeric records. Use corrected URL preflight before full extraction; prioritize original client/server evidence and independent growth trajectories."
+}
