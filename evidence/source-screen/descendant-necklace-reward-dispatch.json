@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.descendant_necklace_reward_dispatch.r1",
   "date": "2026-12-04",
-  "status": "STATIC_DISPATCH_REPLAY_CANDIDATE",
+  "status": "STATIC_DISPATCH_AND_RAW_SCRIPT_VERIFIED",
   "original_assets_published": false,
   "same_deployment_verified": false,
   "parent": {
@@ -263,9 +263,69 @@
     "connector_returned_size": 7223,
     "connector_returned_sha": "0c2a85f8a3cdf0bc047a80d21269b1ee1c7b67ce",
     "local_raw_host_dns_failed": true,
-    "exact_bytes_verified": false,
+    "exact_bytes_verified": true,
     "probe": "tools/pet_necklace_script_probe.py",
-    "probe_result": null
+    "probe_result": {
+      "candidate_head": "cf1ccdbdc71c728822e7aecf96744276038b5c2f",
+      "run_id": 47226433062,
+      "job_id": 144681844375,
+      "conclusion": "success",
+      "verified_size": 5739,
+      "verified_git_sha1": "d1df08da8256cb4de3274e323583504c43a9f13a",
+      "numeric_lines": [
+        {
+          "line": 66,
+          "command": "GetRandItem",
+          "operand": "19629"
+        },
+        {
+          "line": 67,
+          "command": "DelItem",
+          "operand": "19625*1"
+        },
+        {
+          "line": 77,
+          "command": "GetRandItem",
+          "operand": "19630"
+        },
+        {
+          "line": 78,
+          "command": "DelItem",
+          "operand": "19626*1"
+        },
+        {
+          "line": 88,
+          "command": "GetRandItem",
+          "operand": "19631"
+        },
+        {
+          "line": 89,
+          "command": "DelItem",
+          "operand": "19627*1"
+        },
+        {
+          "line": 99,
+          "command": "GetRandItem",
+          "operand": "19632"
+        },
+        {
+          "line": 100,
+          "command": "DelItem",
+          "operand": "19628*1"
+        },
+        {
+          "line": 120,
+          "command": "GetPet",
+          "operand": "1479"
+        },
+        {
+          "line": 122,
+          "command": "EndSetFlg",
+          "operand": "70"
+        }
+      ],
+      "scope": "Exact raw-byte Git fingerprint and matching numeric command lines only; no raw script stored; no full branch execution."
+    }
   },
   "prior": {
     "repo": "chinaneedM/stoneage-rebuild",
@@ -277,7 +337,75 @@
   "summary": {
     "new_official_closures": 0,
     "new_pet_observations": 0,
-    "conditional_routes": 4
+    "conditional_routes": 4,
+    "verified_descendant_literal_routes": 4,
+    "raw_script_numeric_lines": 10
   },
-  "next": "Read exact candidate probe run and verify source script hash before accepting raw script ASCII reward lists; compare other lineages only if new data changes conclusions."
+  "next": "Resolve GetPet 1479 namespace and actual grant linkage from the same pinned descendant source, then compare with authenticated historical carriers only when identity and deployment evidence permit. No re-fetch of unchanged event69_7.",
+  "descendant_literal_replay": {
+    "qualification": "Same pinned descendant source commit for script and selector, not actual runtime delivery or authenticated official deployment.",
+    "routes": [
+      {
+        "reward_line": 66,
+        "consumption_line": 67,
+        "consumed_item": 19625,
+        "slots": [
+          19629
+        ],
+        "effective_slots": [
+          19629,
+          19629
+        ],
+        "distinct_reward_ids": 1
+      },
+      {
+        "reward_line": 77,
+        "consumption_line": 78,
+        "consumed_item": 19626,
+        "slots": [
+          19630
+        ],
+        "effective_slots": [
+          19630,
+          19630
+        ],
+        "distinct_reward_ids": 1
+      },
+      {
+        "reward_line": 88,
+        "consumption_line": 89,
+        "consumed_item": 19627,
+        "slots": [
+          19631
+        ],
+        "effective_slots": [
+          19631,
+          19631
+        ],
+        "distinct_reward_ids": 1
+      },
+      {
+        "reward_line": 99,
+        "consumption_line": 100,
+        "consumed_item": 19628,
+        "slots": [
+          19632
+        ],
+        "effective_slots": [
+          19632,
+          19632
+        ],
+        "distinct_reward_ids": 1
+      }
+    ],
+    "helper_grant": {
+      "line": 120,
+      "operand": 1479,
+      "namespace_and_identity_verified": false
+    },
+    "ending_flag": {
+      "line": 122,
+      "value": 70
+    }
+  }
 }
