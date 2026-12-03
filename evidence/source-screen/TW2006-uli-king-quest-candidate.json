@@ -1,0 +1,521 @@
+{
+  "schema": "stoneage.pet.tw2006.uli_king_quest_candidate.r1",
+  "date": "2026-12-03",
+  "status": "CANDIDATE_PENDING_TRACKED_PREFLIGHT_AND_QUERY_INTEGRATION",
+  "scope": "Accessible dated Taiwan PC player guide republication, historical acquisition and skill evidence; existing indexed guide and saved static encounter projections retained separately.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "128ddb966fd214d809aa3ac8183676dbc061786a",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://froggfrogg.pixnet.net/blog/posts/48937372",
+      "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=15"
+    ]
+  },
+  "source": {
+    "url": "https://froggfrogg.pixnet.net/blog/posts/48937372",
+    "title": "烏力王任務",
+    "date": "2006-04-27",
+    "date_basis": "VISIBLE_BLOG_PUBLICATION",
+    "publisher": "froggfrogg",
+    "attributed_original": "決戰大陸人",
+    "access": "RENDERED_WEB_TEXT",
+    "locator": "lines 4–206",
+    "qualification": "DATED_PLAYER_GUIDE_REPUBLICATION_NOT_INDEPENDENT_ORIGINAL_AUTHOR",
+    "raw_html_sha256": null,
+    "raw_http_bytes": null,
+    "exact_server": null,
+    "exact_version": null
+  },
+  "prior_source": {
+    "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=15",
+    "access": "SEARCH_INDEX_ONLY_DIRECT_OPEN_FAILED",
+    "date": "2005-02-20",
+    "qualification": "PREVIOUSLY_INDEXED_GUIDE_NOT_FULL_BODY_VERIFIED",
+    "independent_from_reprint_verified": false
+  },
+  "pins": {
+    "prior_acquisition": {
+      "path": "research/pets/PET-HIGH-FIRST-81-LATE-PC-ACQUISITION-REFERENCES-R1.json",
+      "git_blob": "9a5b75b365b67d4231a15b71212f90ba451d7359",
+      "pointer": [
+        "rows",
+        7
+      ],
+      "prior_source_pointer": [
+        "supplementary_sources",
+        2
+      ]
+    },
+    "skill_period": {
+      "path": "research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json",
+      "git_blob": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "pointer": [
+        "rows",
+        12
+      ]
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "pointer": [
+        "pet_flag_1_field_projections",
+        117
+      ]
+    },
+    "conditional": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "pointer": [
+        "rows",
+        117
+      ]
+    },
+    "later": {
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+      "pointer": [
+        "rows",
+        117
+      ]
+    },
+    "mixed25": {
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808",
+      "pointers": [
+        [
+          "projection",
+          "mixed25_template_routes",
+          0
+        ],
+        [
+          "projection",
+          "mixed25_template_routes",
+          2
+        ]
+      ]
+    }
+  },
+  "reward_rows": [
+    {
+      "name": "烏力王",
+      "qualification": "DATED_REPRINT_REPORTED_QUEST_REWARD",
+      "reported_elements": [
+        1,
+        9,
+        0,
+        0
+      ],
+      "reward_quantity": 1,
+      "reward_level": null,
+      "prerequisite": "小豬愛情故事",
+      "reported_character_limit": "一個人物一轉一次",
+      "prerequisite_item": "烏力手環",
+      "prerequisite_location": {
+        "island": "吉魯",
+        "entrance": [
+          444,
+          494
+        ],
+        "floor_label": "沒落的礦坑4樓",
+        "npc": "加洛"
+      },
+      "reward_npc": {
+        "name": "老烏力神",
+        "location": "北島薩伊那斯小豬島",
+        "point": [
+          642,
+          396
+        ]
+      },
+      "requested_pet_names": [
+        "烏力",
+        "烏力斯坦"
+      ],
+      "species_must_match_scroll": true,
+      "scroll_loss_restart_reported": true,
+      "random_reassignment_reported": true,
+      "stages": [
+        {
+          "stage": 1,
+          "scrolls": [
+            [
+              1,
+              [
+                1,
+                8
+              ]
+            ],
+            [
+              2,
+              [
+                2,
+                7
+              ]
+            ],
+            [
+              3,
+              [
+                3,
+                6
+              ]
+            ],
+            [
+              4,
+              [
+                4,
+                5
+              ]
+            ]
+          ]
+        },
+        {
+          "stage": 2,
+          "scrolls": [
+            [
+              5,
+              [
+                19,
+                21,
+                30
+              ]
+            ],
+            [
+              6,
+              [
+                18,
+                22,
+                29
+              ]
+            ],
+            [
+              7,
+              [
+                17,
+                23,
+                28
+              ]
+            ],
+            [
+              8,
+              [
+                16,
+                24,
+                27
+              ]
+            ],
+            [
+              9,
+              [
+                15,
+                25,
+                26
+              ]
+            ]
+          ]
+        },
+        {
+          "stage": 3,
+          "scrolls": [
+            [
+              10,
+              [
+                32,
+                35,
+                38,
+                40
+              ]
+            ],
+            [
+              11,
+              [
+                32,
+                35,
+                36,
+                39
+              ]
+            ],
+            [
+              12,
+              [
+                31,
+                35,
+                36,
+                40
+              ]
+            ],
+            [
+              13,
+              [
+                33,
+                35,
+                36,
+                38
+              ]
+            ],
+            [
+              14,
+              [
+                34,
+                35,
+                36,
+                37
+              ]
+            ]
+          ]
+        }
+      ],
+      "correct_scroll_for_reward_not_specified": true,
+      "prior_index_stage3_scrolls": [
+        [
+          10,
+          [
+            31,
+            35,
+            36,
+            40
+          ]
+        ],
+        [
+          11,
+          [
+            31,
+            35,
+            36,
+            40
+          ]
+        ],
+        [
+          12,
+          [
+            33,
+            35,
+            36,
+            38
+          ]
+        ],
+        [
+          13,
+          [
+            34,
+            35,
+            36,
+            37
+          ]
+        ],
+        [
+          14,
+          [
+            32,
+            35,
+            36,
+            39
+          ]
+        ]
+      ],
+      "prior_index_scroll11_availability_uncertain": true,
+      "prior_index_only_scroll10_reported_success": true,
+      "conflict_policy": "Do not harmonize third-stage numbers or infer exact successful scroll from either source; prior index not full body verified.",
+      "reported_skill": {
+        "name": "烏力化",
+        "reported_target_scope": "player or pet",
+        "reported_player_dismount": true,
+        "reported_allowed_skills_while_transformed": [
+          "攻擊",
+          "防禦"
+        ],
+        "reported_reversal_item": "烏力丸",
+        "duration_exact": null,
+        "official_runtime_verified": false
+      },
+      "official_reward_verified": false,
+      "official_birth_skill_verified": false
+    }
+  ],
+  "capture_comparison": {
+    "scope": "Historical input-pet acquisition coordinates compared against earlier accepted mixed25 static reports; no original same-deployment execution.",
+    "template_ids": [
+      1,
+      3
+    ],
+    "floor": 100,
+    "rows": [
+      {
+        "point": [
+          97,
+          640
+        ],
+        "reported_level": [
+          1,
+          1
+        ],
+        "area": 28,
+        "rectangle": [
+          11,
+          567,
+          155,
+          707
+        ],
+        "groups": [
+          104,
+          107
+        ],
+        "instances": [
+          140,
+          143
+        ],
+        "level": [
+          1,
+          1
+        ],
+        "also_overlapping_area": 64
+      },
+      {
+        "point": [
+          92,
+          566
+        ],
+        "reported_level": [
+          2,
+          3
+        ],
+        "area": 64,
+        "rectangle": [
+          11,
+          524,
+          208,
+          708
+        ],
+        "groups": [
+          105,
+          108
+        ],
+        "instances": [
+          141,
+          144
+        ],
+        "level": [
+          2,
+          3
+        ]
+      },
+      {
+        "point": [
+          338,
+          549
+        ],
+        "reported_level": [
+          3,
+          5
+        ],
+        "area": 31,
+        "rectangle": [
+          308,
+          524,
+          426,
+          691
+        ],
+        "groups": [
+          106,
+          109
+        ],
+        "instances": [
+          142,
+          145
+        ],
+        "level": [
+          3,
+          5
+        ]
+      },
+      {
+        "point": [
+          604,
+          363
+        ],
+        "reported_level": [
+          15,
+          20
+        ],
+        "area": 54,
+        "rectangle": [
+          556,
+          345,
+          621,
+          393
+        ],
+        "groups": [
+          169,
+          170
+        ],
+        "instances": [
+          255,
+          256
+        ],
+        "level": [
+          15,
+          20
+        ]
+      }
+    ],
+    "same_name_template6_not_selected": true,
+    "official_capture_verified": false
+  },
+  "reward_comparison": {
+    "template_id": 170,
+    "graphic": 101766,
+    "source_row_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+    "elements": [
+      10,
+      90,
+      0,
+      0
+    ],
+    "conditional_birth_bounds": [
+      [
+        56,
+        72
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "capacity": 7,
+    "configured_skill_ids": [
+      1,
+      2,
+      631
+    ],
+    "skill_631_callback": "PETSKILL_BecomePig",
+    "skill_631_definition_sha256": "094304948168806b58e43ebc7b8c4ab0424ade481a6eabb82b44ed5e771c2054",
+    "later_level1_instance_count": 1,
+    "later_positive_encounter_routes": 0,
+    "prior_later_catalogue_reward": "两周年纪念礼盒",
+    "different_reward_routes_not_same_deployment": true,
+    "official_same_deployment_verified": false
+  },
+  "summary": {
+    "candidate_readable_dated_reprint_pages": 1,
+    "prior_index_reused": 1,
+    "candidate_reward_rows": 1,
+    "source_scrolls": 14,
+    "comparison_coordinates": 4,
+    "comparison_route_pairs": 8,
+    "new_original_server_bytes": 0,
+    "new_numeric_panel_positions": 0,
+    "official_closures": 0
+  },
+  "next": "Inspect exact tracked preflight, compare prior indexed source and republication as non-independent. Qualify reward/skill context, verify four coordinate-level comparisons from existing pinned reports; exact original quest scripts and third-stage successful scroll remain open."
+}
