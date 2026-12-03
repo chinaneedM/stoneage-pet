@@ -30,13 +30,13 @@
       "id": "TW20040802-ITHOME-25577",
       "url": "https://www.ithome.com.tw/news/25577",
       "date": "2004-08-02",
-      "grade": "CONTEMPORARY_POST_EVENT_PRESS_INDEXED_BODY",
+      "grade": "CONTEMPORARY_POST_EVENT_PRESS_READABLE_BODY",
       "author": "楊惠芬",
-      "retrieval": "Search-index body readable; raw HTML not acquired.",
+      "retrieval": "Direct rendered article body readable, date and author confirmed; raw HTML hash not acquired.",
       "product_label": "精緻烏力包",
       "reported_sold_out": true,
       "reported_combined_revenue_twd": 6000000,
-      "revenue_scope": "All three named Wayi limited exhibition products over five days; not this package alone.",
+      "revenue_scope": "Wayi five-day exhibition turnover as reported after naming three sold-out packages; not attributed to StoneAge alone or established as exclusive to those three packages.",
       "pet_redemption_or_quantity_sold_reported": false
     }
   ],
@@ -63,7 +63,7 @@
     }
   },
   "deduplication": {
-    "method": "Bounded code-search across both repositories for exact source URL substrings and product label; no hits for nid=188, ithome.com.tw/news/25577 or 精緻烏力包. Search indexing not exhaustive; exact tracked-tree URL preflight still required before accepted source counting.",
+    "method": "Exact tracked-tree URL scan on pinned base and archive paths; both source URLs absent; controls passed. Label search index no hits, not exhaustive alias dedup.",
     "existing_skill_sources_2005_2007_reused_not_recounted": true,
     "existing_2019_event_reused_not_recounted": true
   },
@@ -83,7 +83,7 @@
     "new_numeric_positions": 0,
     "original_assets_published": false
   },
-  "next": "Before integration run exact tracked-tree URL/label preflight; if already documented, reuse source and add only missing field context. Seek original Wayi package serial redemption instructions, package contents or operator award record; otherwise rotate to distinct actionable birth/growth/acquisition gap. Do not rerun unchanged 2005/2007 skill sources, 2019 event queries or later community route extraction.",
+  "next": "Original redemption and identity remain open. Reopen only on genuinely new package contents/serial instructions or grant evidence, otherwise rotate to a distinct pet birth/growth/acquisition gap.",
   "preflight": {
     "base_commit": "41ae90f9e921790009807b862f5c0e2f02b5ede4",
     "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
@@ -93,7 +93,22 @@
       "https://www.games.idv.tw/news.php?nid=188",
       "https://www.ithome.com.tw/news/25577"
     ],
-    "no_match_not_proof_of_novelty": true
+    "no_match_not_proof_of_novelty": true,
+    "accepted_run": 47214735363,
+    "accepted_job": 144641133353,
+    "checked_head": "53b0ac3afeb3078fc7749be736f3921a8c653d28",
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "positive_control_hits": {
+      "active": 17,
+      "historical": 3
+    }
   },
   "validation_history": {
     "first_run": 47214313675,

@@ -3353,6 +3353,20 @@ def period_numeric_rows(read=read_local):
                 "reward_pools": saved_routes["later_reward_pool_configurations"],
                 "event_reward_matches_later_pool_verified": saved_routes["reused_2019_context"]["event_reward_matches_later_pool_verified"],
             }
+            exhibit_path = PREFIX + "TW2004-dark-uli-exhibition-package-candidate.json"
+            exhibit_blob = "3feb4a9129e610255180a62ad32909b102755bfa"
+            exhibit = load(exhibit_path, exhibit_blob, read)
+            no_promotion(exhibit)
+            require(exhibit["prior"]["later_comparison"]["git_blob"] == BLACK_ULI_KING_SAVED_ROUTES[1]
+                    and exhibit["prior"]["later_comparison"]["template_id"] == candidate["template_id"]
+                    and exhibit["finding"]["same_identity_verified"] is False
+                    and exhibit["finding"]["actual_grant_verified"] is False
+                    and exhibit["preflight"]["active_hits"] == exhibit["preflight"]["historical_hits"] == [0, 0],
+                    "separate 2004 promotional context, not the 2019 event or verified template identity")
+            out[-1]["earlier_documentary_context_identity_unverified"] = {
+                "receipt": {"path": exhibit_path, "git_blob": exhibit_blob},
+                "scope": exhibit["scope"], "sources": exhibit["sources"], "finding": exhibit["finding"],
+            }
     seasonal = load(PREFIX + PERIOD_CN_SEASONAL[0], PERIOD_CN_SEASONAL[1], read)
     no_promotion(seasonal)
     require(seasonal["master_blob"] == MASTER and seasonal["archive"] == {
