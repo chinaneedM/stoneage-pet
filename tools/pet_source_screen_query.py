@@ -464,6 +464,7 @@ PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "95
 PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", "3dcacf61acf5338fe9a091df648a796b58fd2f34")
 PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885bdc99c728b946752812be812c00ecfafad")
 PERIOD_CN2003_SPIRIT_KING = ("CN2003-spirit-king-acquisition-candidate.json", "ecb4d2bd5729e450d4db5b022469b43e1531681b")
+PERIOD_CN2002_YANGGESI = ("CN2002-yanggesi-capture-candidate.json", "fd685558c5ecbbd65a3b06e548efb0b9fa64b888")
 
 
 def period_numeric_rows(read=read_local):
@@ -3552,6 +3553,11 @@ def period_numeric_rows(read=read_local):
         add(PERIOD_CN2003_SPIRIT_KING, "reward_rows", i, row, spirit["source"], "REPORTED_QUEST_REWARD", row["name"])
     for i, row in enumerate(spirit["wild_capture_contexts"]):
         add(PERIOD_CN2003_SPIRIT_KING, "wild_capture_contexts", i, row, spirit["source"], "REPORTED_WILD_CAPTURE", row["name"])
+    yanggesi = load(PREFIX + PERIOD_CN2002_YANGGESI[0], PERIOD_CN2002_YANGGESI[1], read)
+    no_promotion(yanggesi)
+    row, = yanggesi["encounter_contexts"]
+    add(PERIOD_CN2002_YANGGESI, "encounter_contexts", 0, row, yanggesi["source"], "REPORTED_WILD_CAPTURE", row["name"])
+    out[-1]["later_static_comparison"] = yanggesi["comparison"]
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4141,7 +4147,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":15,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":16,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4201,6 +4207,44 @@ def verify_period_numeric(rows):
             and all(r["record"]["not_direct_quest_reward"] and not r["record"]["official_capture_verified"]
                     and [a["level"] for a in r["record"]["instances"]] == [[1,1],[100,100]]
                     for r in wild), "Spirit King wild versus reward roles")
+    yang, = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN2002_YANGGESI[1]]
+    context, comparison = yang["record"], yang["later_static_comparison"]
+    later = comparison["later_configuration"]
+    replay = later["exact_group_replay"]
+    projection = replay["projection"]
+    require(yang["name"] == "杨格斯" and yang["source"]["date"] == "2002-10-06"
+            and context["reported_point"] == [29,14] and context["reported_level"] == 1
+            and not context["official_capture_verified"] and not context["mandatory_spawn_gate_verified"]
+            and not context["same_deployment_verified"], "Yanggesi player evidence boundary")
+    require(replay["conclusion"] == "success" and projection["floor"] == later["floor"] == 60341
+            and projection["encounter_row_ordinal"] == 811 and projection["encounter_index"] == 854
+            and projection["rectangle"] == later["rectangle"] == [29,14,26,16]
+            and projection["event_fields"] == [-1,-1,-1]
+            and not projection["runtime_executed"] and not projection["same_deployment_verified"]
+            and not projection["original_assets_published"] and not projection["official_capture_verified"],
+            "Yanggesi static source boundary")
+    require([(x["blob"],x["bytes"],x["rows"]) for x in projection["source"]] == [
+        ("1be75eb3e56ab16d4b433146ec59538ad651c874",77339,1392),
+        ("bf245a391adeace09915b6e425754b54ab69a8f6",309882,2958),
+        ("89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",84810,1197),
+        ("a19a508975e3a982fada323861b35b2edab79349",262635,1816)]
+        and all(re.fullmatch("[0-9a-f]{64}", x["sha256"]) for x in projection["source"]),
+        "Yanggesi exact source fingerprints")
+    groups = projection["groups"]
+    require([(g["group_id"],g["weight"],len(g["members"])) for g in groups]
+            == [(1042,1,2),(999,25,3),(1000,25,3),(1001,25,3),(1002,25,3)]
+            and all(g["item_gate_literals"] == [-1,-1] for g in groups), "Yanggesi five positive group slots")
+    require([(m["enemy_id"],m["template_id"],m["level"],m["weight"]) for m in groups[0]["members"]]
+            == [(1930,755,[90,95],8),(1660,755,[1,1],1)]
+            and all(m["level"][0] > 1 for g in groups[1:] for m in g["members"])
+            and all(any(m["enemy_id"]==1930 for m in g["members"]) for g in groups[1:]),
+            "Yanggesi same-template level-one group versus mixed groups")
+    require(comparison["legacy_catalogue"]["element_points"] == [0,0,2,8]
+            and comparison["taiwan_catalogue"]["element_points"] == [0,0,8,2]
+            and comparison["taiwan_catalogue"]["prior_conditional_matches"] == 18
+            and comparison["taiwan_catalogue"]["prior_conditional_exclusions"] == 28
+            and comparison["taiwan_catalogue"]["new_numeric_positions"] == 0,
+            "Yanggesi retained element conflict and prior numeric replay")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")
