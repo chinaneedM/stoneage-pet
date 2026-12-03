@@ -72,7 +72,16 @@ class CultivationTest(unittest.TestCase):
         self.assertFalse(j["same_deployment_verified"])
         rows=j["item_rule"]["exact_item_modifiers"]["rows"]
         self.assertEqual([r["id"] for r in rows],list(range(19629,19633))+list(range(19672,19688)))
+        self.assertTrue(j["upstream"]["files"]["item_table"]["git_sha1_match"])
+        self.assertEqual(len({r["name"] for r in rows}),4)
+        for route in j["acquisition_comparison"]["historical_mixed25"]["routes"]:
+            self.assertEqual(len(route["ordered_slots"]),9)
+            self.assertEqual(sorted(__import__("collections").Counter(route["ordered_slots"]).values()),[1,1,2,2,3])
+            self.assertTrue(set(route["ordered_slots"]) <= {r["id"] for r in rows})
+        self.assertFalse(j["acquisition_comparison"]["descendant_script"]["exact_bytes_verified"])
         for r in rows:
+            self.assertEqual(bytes.fromhex(r["name_hex"]).decode("gbk"),r["name"])
+            self.assertEqual(r["name"].encode("gbk").hex(),r["secret_name_hex"])
             pairs=r["raw_pairs_atk_def_quick_hp"]
             self.assertTrue(all(a==b for a,b in pairs))
             self.assertEqual(r["delta_vital_str_tough_dex"],[pairs[i][0] for i in (3,0,1,2)])
