@@ -17,6 +17,7 @@ HISTORIC = ("research/pets", "research/recovered", "docs/pets", "docs/continuity
             "docs/specs", "README.md")
 URL = re.compile(r"""https?://[^\s<>"'\\]+""", re.I)
 SINA = re.compile(r"^/o/n/\d{4}-\d{2}-\d{2}/(\d+)\.shtml$", re.I)
+LEGACY_17173 = re.compile(r"^/z/stoneage/content/\d{4}-\d{1,2}-\d{1,2}/n\d+_\d+\.html$")
 
 
 def git(repo, *args, allow_empty=False):
@@ -40,6 +41,11 @@ def url_key(raw):
         # Sina's article ID and dated path identify this specific article.
         # Known article URL variants differ only by scheme/query/fragment.
         return ("sina-article", host, p.path)
+    # Legacy 17173 StoneAge article path plus the known PC presentation flag.
+    # Treat as a prior-reference lead, not proof that returned bytes are identical.
+    # Other query strings, including unknown extra parameters, remain distinct.
+    if host == "news.17173.com" and LEGACY_17173.fullmatch(p.path) and p.query in ("", "_platform=PC"):
+        return ("17173-legacy-article", host, p.path)
     return ("url", host, p.path or "/", p.query)
 
 
@@ -132,6 +138,13 @@ def selftest():
         # Untracked files and a changed worktree must not be mistaken for HEAD.
         (repo / "evidence/receipt.json").write_text("{}", encoding="utf-8")
         assert len(report(known, repo)["active"]["hits"]) == 2
+    legacy = "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html"
+    assert url_key(legacy) == url_key(legacy + "?_platform=PC")
+    assert url_key(legacy) != url_key(legacy + "?_platform=PC&id=2")
+    assert url_key(legacy) != url_key(legacy.replace("244682","244683"))
+    prior = report(legacy, ROOT)
+    assert any(x["path"] == "evidence/source-screen/CN2002-2004-growth-range-comparison.json"
+               and x.get("pointer") == ["sources", 2, "url"] for x in prior["active"]["hits"])
     actual = report(known, ROOT)
     assert any(x["path"] == "evidence/source-screen/CN2011-operator-promo-panels.json"
                and x.get("pointer") == ["sources", 0, "url"] for x in actual["active"]["hits"])
