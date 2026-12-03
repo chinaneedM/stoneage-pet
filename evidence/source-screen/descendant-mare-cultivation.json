@@ -71,8 +71,8 @@
         "path": "gmsv/data/itemset6.txt",
         "blob": "eac985796b59286c547db2abce7b3d604a5e6226",
         "bytes": 2777181,
-        "content_status": "UTF8_LINE_FETCH_FAILED_UNICODE_DECODE",
-        "exact_item_rows_verified": false
+        "content_status": "BASE64_FULL_BYTE_READ_ASCII_FIELDS_PROJECTED",
+        "exact_item_rows_verified": true
       }
     }
   },
@@ -115,7 +115,697 @@
     "rank_preserved": true,
     "delete_after_valid_indices_and_item_even_if_unqualified": true,
     "outer_dispatch_unverified": true,
-    "exact_item_modifiers": null
+    "exact_item_modifiers": {
+      "source_parser": {
+        "path": "gmsv/src/item/item.c",
+        "blob": "ff3d18514367905c8dd72316908508dd60272018",
+        "lines": [
+          319,
+          379,
+          976,
+          995,
+          1032,
+          1195
+        ],
+        "active_macros": [
+          "_ITEM_INSLAY",
+          "_Item_ReLifeAct",
+          "_ITEM_MAXUSERNUM",
+          "_ITEMSET2_ITEM",
+          "_ITEMSET4_TXT",
+          "_TAKE_ITEMDAMAGE",
+          "_ADD_DEAMGEDEFC",
+          "_SUIT_ITEM"
+        ],
+        "one_based_fields": {
+          "usefunc": 11,
+          "id": 17,
+          "graphic": 18,
+          "attack": [
+            38,
+            39
+          ],
+          "defence": [
+            40,
+            41
+          ],
+          "quick": [
+            42,
+            43
+          ],
+          "hp": [
+            44,
+            45
+          ]
+        }
+      },
+      "rows": [
+        {
+          "line": 9193,
+          "id": 19629,
+          "graphic": 24328,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9194,
+          "id": 19630,
+          "graphic": 24329,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9195,
+          "id": 19631,
+          "graphic": 24330,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9196,
+          "id": 19632,
+          "graphic": 24331,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9236,
+          "id": 19672,
+          "graphic": 24328,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              -1,
+              -1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            -1,
+            2,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9237,
+          "id": 19673,
+          "graphic": 24328,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            -1,
+            1,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9238,
+          "id": 19674,
+          "graphic": 24328,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            -1,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9239,
+          "id": 19675,
+          "graphic": 24328,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              -2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            -2,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9240,
+          "id": 19676,
+          "graphic": 24329,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            2,
+            0,
+            0,
+            -1
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9241,
+          "id": 19677,
+          "graphic": 24329,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            1,
+            0,
+            0,
+            -1
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9242,
+          "id": 19678,
+          "graphic": 24329,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            -1,
+            0,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9243,
+          "id": 19679,
+          "graphic": 24329,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              -2
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            -2,
+            0,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9244,
+          "id": 19680,
+          "graphic": 24330,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              2,
+              2
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            2,
+            -1,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9245,
+          "id": 19681,
+          "graphic": 24330,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            1,
+            -1,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9246,
+          "id": 19682,
+          "graphic": 24330,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            -1,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9247,
+          "id": 19683,
+          "graphic": 24330,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              -2,
+              -2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            -2,
+            0,
+            0
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9248,
+          "id": 19684,
+          "graphic": 24331,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            -1,
+            0,
+            0,
+            2
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9249,
+          "id": 19685,
+          "graphic": 24331,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            -1,
+            0,
+            0,
+            1
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9250,
+          "id": 19686,
+          "graphic": 24331,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            0,
+            -1
+          ],
+          "field_type": 2,
+          "target": 1
+        },
+        {
+          "line": 9251,
+          "id": 19687,
+          "graphic": 24331,
+          "raw_pairs_atk_def_quick_hp": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              -2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "delta_vital_str_tough_dex": [
+            0,
+            0,
+            0,
+            -2
+          ],
+          "field_type": 2,
+          "target": 1
+        }
+      ],
+      "other_deletion_range_rows": [
+        {
+          "id": 19625,
+          "line": 9189,
+          "usefunc": ""
+        },
+        {
+          "id": 19626,
+          "line": 9190,
+          "usefunc": ""
+        },
+        {
+          "id": 19627,
+          "line": 9191,
+          "usefunc": ""
+        },
+        {
+          "id": 19628,
+          "line": 9192,
+          "usefunc": ""
+        }
+      ],
+      "scope": "All 20 exact handler matches in full decoded bytes, not names or official provenance; pairs equal so zero random width. No raw table or non-ASCII text republished.",
+      "byte_count": 2777181
+    }
   },
   "level_rule": {
     "ids_default": [
@@ -186,7 +876,7 @@
     "all_battle_modes_verified": false
   },
   "limits": [
-    "No item row contents or individual item modifier amounts recovered; do not equate item deletion ranges with proven spirit-stone definitions.",
+    "Original names remain undecoded; no official deployment or actual item use established. Item deletion range alone does not prove handler assignment.",
     "Caller passes old level before increment, not newly reached 20/40/60.",
     "Death branch only checks ID 718, even with second-helper flags defined; do not generalize to 401.",
     "Full original server execution, RNG distribution and official deployment unverified."
@@ -194,7 +884,8 @@
   "summary": {
     "static_rules": 3,
     "new_official_closures": 0,
-    "new_pet_observations": 0
+    "new_pet_observations": 0,
+    "exact_handler_rows": 20
   },
-  "next": "Recover exact byte-verified item table rows and dispatch linkage; use code-derived item modifiers rather than historical anecdote. Compare second-helper death path and source lineages."
+  "next": "Trace acquisition and outer dispatch; confirm full table byte hash independently and compare other lineages, without repeating extraction."
 }

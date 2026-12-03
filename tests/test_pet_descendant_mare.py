@@ -70,7 +70,16 @@ class CultivationTest(unittest.TestCase):
     def test_receipt(self):
         j=json.loads(RECEIPT.read_text())
         self.assertFalse(j["same_deployment_verified"])
-        self.assertIsNone(j["item_rule"]["exact_item_modifiers"])
+        rows=j["item_rule"]["exact_item_modifiers"]["rows"]
+        self.assertEqual([r["id"] for r in rows],list(range(19629,19633))+list(range(19672,19688)))
+        for r in rows:
+            pairs=r["raw_pairs_atk_def_quick_hp"]
+            self.assertTrue(all(a==b for a,b in pairs))
+            self.assertEqual(r["delta_vital_str_tough_dex"],[pairs[i][0] for i in (3,0,1,2)])
+            self.assertEqual(stone([25]*4,718,73,[a for a,b in pairs])[0],
+                             [25+x for x in r["delta_vital_str_tough_dex"]])
+        self.assertEqual([r["delta_vital_str_tough_dex"] for r in rows[:4]],
+                         [[0,0,2,0],[2,0,0,0],[0,2,0,0],[0,0,0,2]])
         self.assertEqual(j["level_rule"]["new_level_examples"],[21,41,61])
         self.assertEqual(j["death_rule"]["ids"],[718])
         self.assertEqual(j["summary"]["new_official_closures"],0)
