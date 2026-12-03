@@ -96,9 +96,8 @@ def key_from_nearby_client_data(name, exe):
     # Each independently identified reader loads a byte from the end of this span.
     addresses = {"sa_85_free.exe": 0x4BF3F0, "sa_25_payment.exe": 0x4A8340}
     seed = trace.pe_bytes(exe, addresses[name] - 20, 21)
-    key, end, _ = seed.partition(b"\0")
-    assert end and 1 < len(key) <= 20
-    return key
+    key = seed.split(b"\0", 1)[0]
+    return key if len(key) >= 2 else None
 
 
 def guarded_cycle(raw, key, shift, per_line, crlf):
@@ -117,11 +116,14 @@ def probe_cycle(raw, key):
     matches = []
     for shift in range(len(key)):
         for per_line, crlf in ((True, False), (False, False), (True, True), (False, True)):
-            converted = guarded_cycle(raw, key, shift, per_line, crlf)
-            rows = replay.classify_table(converted)
-            if rows:
-                matches.append({"shift": shift, "line_reset": per_line, "text_crlf": crlf,
-                                "decoded_sha256": replay.digest(converted), "rows": rows})
+            for terminal_zero in (False, True):
+                effective = key + b"\0" if terminal_zero else key
+                converted = guarded_cycle(raw, effective, shift, per_line, crlf)
+                rows = replay.classify_table(converted)
+                if rows:
+                    matches.append({"shift": shift, "line_reset": per_line, "text_crlf": crlf,
+                                    "terminal_zero": terminal_zero,
+                                    "decoded_sha256": replay.digest(converted), "rows": rows})
     return matches
 
 
@@ -132,9 +134,9 @@ def run():
     report["static_trace"] = {name: trace.inspect(name, decoded[name]) for name in PROGRAMS}
     keys = {name: key_from_nearby_client_data(name, decoded[name]) for name in PROGRAMS}
     report["key_material"] = {name: {"length": len(key), "sha256": replay.digest(key)}
-                              for name, key in keys.items()}
+                              for name, key in keys.items() if key is not None}
     report["cycle_probes"] = {name: probe_cycle(decoded["petlifetype.bin"], key)
-                              for name, key in keys.items()}
+                              for name, key in keys.items() if key is not None}
     return report
 
 
