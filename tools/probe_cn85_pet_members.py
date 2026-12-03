@@ -59,10 +59,11 @@ def cabinet_rows(header, targets=TARGETS, packed_limit=65536):
             assert 0 <= directory < directory_count and 0 <= start < len(header)
             flags, size, packed, disk_offset = struct.unpack_from("<HQQQ", header, record)
             volume = struct.unpack_from("<H", header, record + 0x55)[0]
-            link_flags = header[record + 0x54]
+            link_prev, link_next, link_flags = struct.unpack_from("<IIB", header, record + 0x4C)
             assert size == expected_size and 0 < packed <= packed_limit and volume in (1, 2)
             rows.append(dict(name=name, descriptor=i, offset=disk_offset, volume=volume,
                              bytes=size, compressed_bytes=packed, flags=flags, link_flags=link_flags,
+                             link_previous=link_prev, link_next=link_next,
                              member_md5=header[record + 26:record + 42].hex()))
     assert {x["name"] for x in rows} == set(targets)
     return {"version": version, "file_count": count, "directory_count": directory_count, "targets": rows}
@@ -165,7 +166,7 @@ def recover_cab_tail(entry, end, rows, report):
 
 
 def decode_member(packed, row):
-    assert row["flags"] == 4 and row["link_flags"] == 0
+    assert row["flags"] == 4 and row["link_flags"] in (0, 2)
     output = bytearray()
     cursor = 0
     frames = 0

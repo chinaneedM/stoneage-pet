@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 TRANSFORMS = {"sa_85_free.exe": (0x40D770, 0x40D850),
               "sa_25_payment.exe": (0x40ACF0, 0x40ADD0)}
 TABLE_FILES = ("petlifetype.bin", "activities.bin", "quest.bin", "shopsellitems.bin")
-INSTRUCTION = re.compile(r"^\s*([0-9a-f]+):\s+([a-z][a-z0-9]*)\s*(.*)$", re.M)
+INSTRUCTION = re.compile(r"^[ \t]*([0-9a-f]+):[ \t]+([a-z][a-z0-9]*)[ \t]*(.*)$", re.M)
 ABSOLUTE = re.compile(r"0x([0-9a-f]+)\b")
 CHAR_REGISTERS = re.compile(r"\b(?:[abcd][lh]|sil|dil)\b")
 

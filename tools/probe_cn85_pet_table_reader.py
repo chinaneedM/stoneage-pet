@@ -19,7 +19,7 @@ def extract(row, cabinet, packed):
     if packed is None:
         packed = cabinet[row["offset"]:member_end(row)]
     assert len(packed) == row["compressed_bytes"]
-    if row["flags"] == 0 and row["link_flags"] == 0:
+    if row["flags"] == 0 and row["link_flags"] in (0, 2):
         raw = bytes(packed)
         frames = 0
     else:
@@ -32,6 +32,19 @@ def extract(row, cabinet, packed):
     elif name == "petlifetype.bin":
         assert replay.digest(raw) == replay.TABLE_SHA
     return raw, frames
+
+
+def physical_program(descriptors, name):
+    rows = [row for row in descriptors if row["name"] == name]
+    assert len(rows) == 2
+    physical, alias = sorted(rows, key=lambda row: -row["link_flags"])
+    assert physical["link_flags"] == 2 and alias["link_flags"] == 1
+    assert physical["link_next"] == alias["descriptor"]
+    assert alias["link_previous"] == physical["descriptor"]
+    for key in ("volume", "offset", "bytes", "compressed_bytes", "flags", "member_md5"):
+        assert physical[key] == alias[key]
+    assert physical["flags"] in (0, 4)
+    return physical
 
 
 def recover(report):
@@ -47,8 +60,7 @@ def recover(report):
     tables = replay.cabinet_rows(header)["targets"]
     programs = {}
     for name in PROGRAMS:
-        candidates = [row for row in descriptor["targets"] if row["name"] == name
-                      and row["link_flags"] == 0 and row["flags"] in (0, 4)]
+        candidates = [physical_program(descriptor["targets"], name)]
         available = [row for row in candidates if (
             row["volume"] == 1 and member_end(row) <= len(cabinet) or
             row["volume"] == 2 and (member_end(row) <= replay.ZIP_PREFIX_LIMIT - 2 * 1024 * 1024 or
