@@ -25,5 +25,5 @@ jobs:
           sparse-checkout: |
             /research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json
       - run: python3 -m py_compile tools/probe_cn85_narrow_restart.py
-      - name: Verify narrow original members before requesting executable prefix
-        run: python3 tools/probe_cn85_narrow_restart.py
+      - name: Verify pinned album offline (network replay opt-in only)
+        run: python3 tools/probe_cn85_narrow_restart.py --verify-album
