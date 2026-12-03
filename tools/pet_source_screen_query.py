@@ -578,6 +578,62 @@ def period_numeric_rows(read=read_local):
         require(r["initial_panel"] is None or (len(r["initial_panel"])==4 and all(type(v) is int and v>0 for v in r["initial_panel"])),"historic initial panel")
         require("calculation_reference_panel" not in r or (r["initial_panel"] is None and "calculation_reference_semantics" in r),"reference panel misrepresented")
         add(PERIOD_WILD_CAPTURE,"growth_rows",i,r,ws[r["source_id"]],"REPORTED_GROWTH_CONTEXT",r["name"])
+    tiger_dragon_path = PREFIX + "CN2002-tiger-red-dragon-growth-candidate.json"
+    tiger_dragon_blob = "f11d340ebf323d73c1a1c5c0ad46e14706831a9c"
+    comparison = load(tiger_dragon_path, tiger_dragon_blob, read)
+    no_promotion(comparison)
+    require(comparison["prior"]["wild"]["git_blob"] == PERIOD_WILD_CAPTURE[1]
+            and comparison["prior"]["guide"]["git_blob"] == PERIOD_GROWTH_REFERENCE[1]
+            and comparison["preflight"]["active_hits"] == [2,1]
+            and comparison["summary"]["new_numeric_positions"] == comparison["summary"]["new_query_rows"]
+            == comparison["summary"]["new_independent_sources"] == 0, "existing 2002 sources reused")
+    for i, detail in enumerate(comparison["rows"]):
+        array, index = detail["prior_pointer"]
+        prior_row = wild[array][index]
+        ga, gi = detail["guide_pointer"]
+        guide = ref[ga][gi]
+        require(prior_row["name"] == guide["name"] == detail["name"]
+                and prior_row["reported_growth"] >= guide["reported_growth_interval"][0]
+                and prior_row["reported_growth"] <= guide["reported_growth_interval"][1],
+                "2002 observation and guide kept as distinct prior pointers")
+        lp = comparison["pins"][detail["legacy_pin"]]
+        legacy = load(lp["path"], lp["git_blob"], read)
+        require(legacy["pins"]["master"] == MASTER, "2002 pinned candidate master")
+        lc = legacy[lp["pointer"][0]][lp["pointer"][1]]["candidates"]
+        require([x["template_id"] for x in lc] == [x["template_id"] for x in detail["candidates"]],
+                "same graphic alternatives not omitted")
+        for prior_candidate, result in zip(lc, detail["candidates"]):
+            conditional = prior_candidate["conditional"]
+            require(conditional["distinct_panels"] == result["distinct_panels"]
+                    and conditional["bounds"] == result["bounds"]
+                    and conditional["combinations"] == comparison["model"]["compositions_per_candidate"],
+                    "reused conditional bounds")
+            replay_goat_birth({"conditional_birth":{
+                "base":prior_candidate["base"], "initnum":prior_candidate["initnum"],
+                "compositions":conditional["combinations"], "distinct_panels":result["distinct_panels"],
+                "matching_compositions":result["matching_compositions"], "bounds":result["bounds"]}},
+                prior_row["initial_panel"])
+        cp = detail["catalogue"]
+        cat = load(cp["path"], cp["git_blob"], read)
+        cr = cat[cp["pointer"][0]][cp["pointer"][1]]
+        groups = cr["sample_groups"]
+        def positions(gs):
+            return sum(g["lines"][1]-g["lines"][0]+1 for g in gs)
+        level1 = [g for g in groups if g["values"][1] == 1]
+        matched = [g for g in level1 if g["values"][2:6] == prior_row["initial_panel"]]
+        require(positions(groups) == cp["positions"] and positions(level1) == cp["level1"]
+                and positions([g for g in level1 if g["values"][0] == 0]) == cp["zero_rebirth_level1"]
+                and [{"line":ln,"total":g["values"][10]} for g in matched
+                    for ln in range(g["lines"][0],g["lines"][1]+1)] == cp["matching_level1_positions"]
+                and positions([g for g in matched if g["values"][10] == prior_row["reported_growth"]])
+                == cp["joint_panel_and_growth_matches"], "2002 versus later catalogue exact position comparison")
+        target = [r for r in out if r["source"]["git_blob"] == PERIOD_WILD_CAPTURE[1]
+                  and r["source"]["pointer"] == detail["prior_pointer"]]
+        require(len(target) == 1 and target[0]["kind"] == "REPORTED_GROWTH_CONTEXT"
+                and not target[0]["candidate_references"], "2002 overlay only, no identity join")
+        target[0]["historical_birth_comparison"] = {
+            "receipt":{"path":tiger_dragon_path,"git_blob":tiger_dragon_blob,"pointer":["rows",i]},
+            "record":detail, "mechanic_conflict":comparison["mechanic_conflict"]}
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4238,6 +4294,11 @@ def verify_period_numeric(rows):
     require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    compared = [r for r in rows if "historical_birth_comparison" in r]
+    require([r["name"] for r in compared] == ["黄虎","红人龙"]
+            and [[c["matching_compositions"] for c in r["historical_birth_comparison"]["record"]["candidates"]]
+                 for r in compared] == [[1454,0],[1246,175]]
+            and all(not r["candidate_references"] for r in compared), "2002 exact two-row overlay isolation")
     gold=select_period_numeric(rows,name="斑尼迪克")
     require(len(gold)==5 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
     require(len(select_period_numeric(rows,template=812))==3,"do not join player panel to candidate")
