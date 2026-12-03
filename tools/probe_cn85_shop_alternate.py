@@ -1,13 +1,21 @@
 """One bounded alternate archive capture and two source-linked shop index checks."""
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
+import struct
+import subprocess
+from tempfile import TemporaryDirectory
+import zlib
 from pathlib import Path
 import urllib.parse
 import urllib.request
 
 import probe_cn85_pet_members as archive
 import probe_cn85_pet_table_reader as source
+import trace_cn85_pet_reader as trace
 
+ORIGINAL_CAPTURE = archive.CAPTURE
+INDEX = {"sa_85_free.exe": 0x425FC0, "sa_25_payment.exe": 0x41D070}
 EARLIER_CAPTURE = "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip"
 PUBLISHED_SHOP = "http://vip.yzz.cn/product/list.php?catid=85"
 PUBLISHED_DRAW = "http://vip.cins.cn/product/activity.php"
@@ -62,6 +70,72 @@ def inspect_tables(decoded):
     return report
 
 
+def code_rows(name, exe):
+    with TemporaryDirectory() as folder:
+        target = Path(folder) / name
+        target.write_bytes(exe)
+        output = subprocess.run(["objdump", "-d", "-Mintel", "--no-show-raw-insn", str(target)],
+                                stdout=subprocess.PIPE, check=True, text=True, timeout=25).stdout
+    return [(int(a, 16), op, text.split(" #", 1)[0].strip())
+            for a, op, text in trace.INSTRUCTION.findall(output)]
+
+
+def shop_tail(name, exe):
+    parser = INDEX[name]
+    code = code_rows(name, exe)
+    tail = [row for row in code if parser + 0x1CD <= row[0] < parser + 0x213]
+    globals_seen = sorted({int(value, 16) for _, _, args in tail for value in trace.ABSOLUTE.findall(args)
+                           if 0x500000 <= int(value, 16) <= 0x1FFFFFF})
+    consumers = {}
+    for symbol in globals_seen:
+        needle = re.compile(r"\b0x" + f"{symbol:x}" + r"\b")
+        matching = []
+        for i, (address, op, args) in enumerate(code):
+            if op in ("mov", "lea", "push", "cmp") and needle.search(args):
+                if len(matching) < 12:
+                    matching.append({"ref": hex(address), "subsequent": [
+                        [hex(va), item, arg] for va, item, arg in code[i:i + 8]]})
+        consumers[hex(symbol)] = matching
+    return {"parser": hex(parser), "tail": [[hex(a), op, text] for a, op, text in tail],
+            "global_operand_references": consumers}
+
+
+def anchored_table_spans(native, rows, report):
+    replay = native["native_conversion"]["replay"]
+    start = 1338383362
+    end = 1342577665
+    span = next(item for item in replay["requests"] if item["start"] == start and item["end"] == end)
+    raw = None
+    report["new_tail_requests"] = []
+    for capture in (ORIGINAL_CAPTURE, EARLIER_CAPTURE):
+        item, raw = archive.zip_index.read_range(capture, start, end)
+        report["new_tail_requests"].append({"capture": capture, **item})
+        if raw is not None:
+            assert item["response_sha256"] == span["response_sha256"]
+            break
+    if raw is None:
+        return {}
+    slices = []
+    for anchor in replay["archive_restarts"]:
+        cursor = anchor["archive_length_word_offset"] - start
+        origin = anchor["cabinet_offset"]
+        declared_size, inverse = struct.unpack_from("<HH", raw, cursor)
+        assert declared_size ^ inverse == 0xFFFF and declared_size > 0
+        assert min(row["offset"] for row in rows) - origin > 32768
+        required = max(source.member_end(row) for row in rows) - origin
+        parser = zlib.decompressobj(-15, zdict=bytes(32768))
+        parser.decompress(b"\0")
+        data = parser.decompress(raw[cursor:], max_length=required)
+        if len(data) != required:
+            report["partial_anchor_result"] = "AUTHENTICATED_4M_WINDOW_INSUFFICIENT"
+            return {}
+        slices.append({row["name"]: data[row["offset"] - origin:source.member_end(row) - origin]
+                       for row in rows})
+    assert len(slices) == 2 and slices[0] == slices[1]
+    report["partial_anchor_result"] = "TWO_PINNED_ANCHORS_AGREE_IN_ONE_4M_WINDOW"
+    return slices[0]
+
+
 def alternate():
     root = DATA / "asset-comparison"
     native = archive.load_pin(root / "CN85-petlifetype-native-labels.json",
@@ -89,9 +163,10 @@ def alternate():
         data, _ = source.extract(row, prefix[row["offset"]:source.member_end(row)])
         decoded[row["name"]] = data
     report["verified_programs"] = {k: archive.digest(v) for k, v in decoded.items()}
+    report["index_tail"] = {k: shop_tail(k, v) for k, v in decoded.items()}
+    print("CN85_NATIVE_INDEX=" + json.dumps(report["index_tail"], ensure_ascii=True, separators=(",", ":")), flush=True)
     table_rows = table_receipt["members"]
-    tail = archive.recover_cab_tail(members["data2.cab"], members["ISSetup.dll"]["local_header_offset"],
-                                   table_rows, report, prefix=prefix)
+    tail = anchored_table_spans(native, table_rows, report)
     for row in report["requests"]:
         if row["result"] == "EXACT_RANGE":
             assert expected[(row["start"], row["end"])] == row["response_sha256"]
@@ -107,11 +182,7 @@ def alternate():
 
 
 def run():
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        portals = [pool.submit(availability, url) for url in (PUBLISHED_SHOP, PUBLISHED_DRAW)]
-        carrier = pool.submit(alternate)
-        return {"linked_portals": [future.result() for future in portals], "carrier": carrier.result(),
-                "original_assets_published": False}
+    return {"carrier": alternate(), "original_assets_published": False}
 
 
 if __name__ == "__main__":
