@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.cn2002.yanggesi_capture_context_candidate.r1",
   "date": "2026-12-03",
-  "status": "CANDIDATE_PENDING_TRACKED_PREFLIGHT_AND_QUERY_INTEGRATION",
+  "status": "QUALIFIED_PERIOD_PLAYER_CONTEXT_WITH_EXACT_LATER_STATIC_GROUP_REPLAY",
   "scope": "Dated mainland PC player report of 4.0, compared with explicitly later community PC static configuration; no official deployment inference.",
   "original_assets_published": false,
   "same_deployment_verified": false,
@@ -13,7 +13,21 @@
     "expected_source_urls": [
       "https://games.sina.com.cn/zhqu/sta/article/2003-05-19/6756.shtml?from=wap",
       "https://games.sina.com.cn/zhqu/sta/article/2003-05-19/6756.shtml"
-    ]
+    ],
+    "accepted_run": 47139841294,
+    "accepted_job": 144371981874,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "control_hits": {
+      "active": 14,
+      "historical": 3
+    }
   },
   "source": {
     "url": "https://games.sina.com.cn/zhqu/sta/article/2003-05-19/6756.shtml?from=wap",
@@ -262,7 +276,7 @@
         -1,
         -1
       ],
-      "native_group_composition_verified_this_turn": false,
+      "native_group_composition_verified_this_turn": true,
       "encounter_row_readback": {
         "path": "gmsv/data/encount.txt",
         "blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",
@@ -304,6 +318,309 @@
           -1
         ],
         "weight_probability_computed": false
+      },
+      "exact_group_replay": {
+        "run_id": 47140410697,
+        "job_id": 144374019732,
+        "probe_head": "2307cbd2f3ad3dd09348d6f3c049c7018ce7d87c",
+        "conclusion": "success",
+        "projection": {
+          "schema": "stoneage.pet.yanggesi.later_comparison_group_probe.r1",
+          "source_commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+          "source": [
+            {
+              "path": "gmsv/data/group1.txt",
+              "blob": "1be75eb3e56ab16d4b433146ec59538ad651c874",
+              "bytes": 77339,
+              "sha256": "06f41ed8a779c47881b7b0e3de4372b50f328e173ebbf1ed5259cf86fd5bad26",
+              "rows": 1392
+            },
+            {
+              "path": "gmsv/data/enemy1.txt",
+              "blob": "bf245a391adeace09915b6e425754b54ab69a8f6",
+              "bytes": 309882,
+              "sha256": "7e06e1eff0abdf833c0fba2ce57de25170b9fad508237e3f535f7a40044e01ff",
+              "rows": 2958
+            },
+            {
+              "path": "gmsv/data/encount.txt",
+              "blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",
+              "bytes": 84810,
+              "sha256": "cde55b31a92aaadd24e8bad82a68916ba9b220c6151e74e58161aef8c069d068",
+              "rows": 1197
+            },
+            {
+              "path": "gmsv/data/enemybase1.txt",
+              "blob": "a19a508975e3a982fada323861b35b2edab79349",
+              "bytes": 262635,
+              "sha256": "7ffb17b161c9d66fcbbaa4e8bcf48d1a9a56223b35770074ae9c3401d270f5d7",
+              "rows": 1816
+            }
+          ],
+          "encounter_row_ordinal": 811,
+          "encounter_index": 854,
+          "floor": 60341,
+          "rectangle": [
+            29,
+            14,
+            26,
+            16
+          ],
+          "event_fields": [
+            -1,
+            -1,
+            -1
+          ],
+          "groups": [
+            {
+              "slot": 0,
+              "group_id": 1042,
+              "group_row_ordinal": 875,
+              "weight": 1,
+              "item_gate_literals": [
+                -1,
+                -1
+              ],
+              "members": [
+                {
+                  "slot": 0,
+                  "enemy_id": 1930,
+                  "enemy_row_ordinal": 1479,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    90,
+                    95
+                  ],
+                  "pet_flag": 1,
+                  "weight": 8
+                },
+                {
+                  "slot": 1,
+                  "enemy_id": 1660,
+                  "enemy_row_ordinal": 1237,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    1,
+                    1
+                  ],
+                  "pet_flag": 1,
+                  "weight": 1
+                }
+              ]
+            },
+            {
+              "slot": 1,
+              "group_id": 999,
+              "group_row_ordinal": 832,
+              "weight": 25,
+              "item_gate_literals": [
+                -1,
+                -1
+              ],
+              "members": [
+                {
+                  "slot": 0,
+                  "enemy_id": 1853,
+                  "enemy_row_ordinal": 1408,
+                  "template_id": 758,
+                  "base_row_ordinal": 547,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 1,
+                  "enemy_id": 1854,
+                  "enemy_row_ordinal": 1409,
+                  "template_id": 770,
+                  "base_row_ordinal": 559,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 2,
+                  "enemy_id": 1930,
+                  "enemy_row_ordinal": 1479,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    90,
+                    95
+                  ],
+                  "pet_flag": 1,
+                  "weight": 5
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "group_id": 1000,
+              "group_row_ordinal": 833,
+              "weight": 25,
+              "item_gate_literals": [
+                -1,
+                -1
+              ],
+              "members": [
+                {
+                  "slot": 0,
+                  "enemy_id": 1855,
+                  "enemy_row_ordinal": 1410,
+                  "template_id": 774,
+                  "base_row_ordinal": 563,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 1,
+                  "enemy_id": 1856,
+                  "enemy_row_ordinal": 1411,
+                  "template_id": 742,
+                  "base_row_ordinal": 531,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 0,
+                  "weight": 10
+                },
+                {
+                  "slot": 2,
+                  "enemy_id": 1930,
+                  "enemy_row_ordinal": 1479,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    90,
+                    95
+                  ],
+                  "pet_flag": 1,
+                  "weight": 5
+                }
+              ]
+            },
+            {
+              "slot": 3,
+              "group_id": 1001,
+              "group_row_ordinal": 834,
+              "weight": 25,
+              "item_gate_literals": [
+                -1,
+                -1
+              ],
+              "members": [
+                {
+                  "slot": 0,
+                  "enemy_id": 1853,
+                  "enemy_row_ordinal": 1408,
+                  "template_id": 758,
+                  "base_row_ordinal": 547,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 1,
+                  "enemy_id": 1855,
+                  "enemy_row_ordinal": 1410,
+                  "template_id": 774,
+                  "base_row_ordinal": 563,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 2,
+                  "enemy_id": 1930,
+                  "enemy_row_ordinal": 1479,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    90,
+                    95
+                  ],
+                  "pet_flag": 1,
+                  "weight": 5
+                }
+              ]
+            },
+            {
+              "slot": 4,
+              "group_id": 1002,
+              "group_row_ordinal": 835,
+              "weight": 25,
+              "item_gate_literals": [
+                -1,
+                -1
+              ],
+              "members": [
+                {
+                  "slot": 0,
+                  "enemy_id": 1854,
+                  "enemy_row_ordinal": 1409,
+                  "template_id": 770,
+                  "base_row_ordinal": 559,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 1,
+                  "weight": 10
+                },
+                {
+                  "slot": 1,
+                  "enemy_id": 1856,
+                  "enemy_row_ordinal": 1411,
+                  "template_id": 742,
+                  "base_row_ordinal": 531,
+                  "level": [
+                    80,
+                    90
+                  ],
+                  "pet_flag": 0,
+                  "weight": 10
+                },
+                {
+                  "slot": 2,
+                  "enemy_id": 1930,
+                  "enemy_row_ordinal": 1479,
+                  "template_id": 755,
+                  "base_row_ordinal": 544,
+                  "level": [
+                    90,
+                    95
+                  ],
+                  "pet_flag": 1,
+                  "weight": 5
+                }
+              ]
+            }
+          ],
+          "official_capture_verified": false,
+          "same_deployment_verified": false,
+          "runtime_executed": false,
+          "original_assets_published": false
+        },
+        "qualification": "STATIC_POSITIVE_MEMBER_SLOTS_NOT_NATIVE_BATTLE_GROUP_SIZE_OR_DRAW_PROBABILITY"
       }
     }
   },
@@ -326,13 +643,24 @@
       }
     ],
     "failure_cause_verified": false,
-    "action": "Discard mismatching payloads. Use pinned prior route report only for group and instance projections. Do not repeat identical connector read. Obtain exact comparison bytes via bounded raw source CI or clean checkout if group membership is material."
+    "action": "Resolved for these exact four objects by checkout; do not re-read original objects in routine CI; use accepted projection. Earlier connector byte mismatches remain historical.",
+    "resolution": {
+      "method": "Exact sparse checkout and git show, Python hashlib SHA1 and SHA256, four full blobs",
+      "source_run": 47140410697,
+      "verified_bytes": 734666,
+      "all_four_blobs_match": true,
+      "prior_connector_mismatches_preserved": true,
+      "root_cause_verified": false
+    }
   },
   "summary": {
     "candidate_period_sources": 1,
     "candidate_context_rows": 1,
     "new_growth_panels": 0,
-    "new_official_closures": 0
+    "new_official_closures": 0,
+    "qualified_period_source_records": 1,
+    "qualified_context_rows": 1,
+    "new_verified_later_static_group_memberships": 14
   },
-  "next": "Inspect exact-tree preflight; resolve same-content mirrors if any. Verify exact group and enemy source blobs in clean checkout (no repeated connector payload), then independently project group membership and compare same-kind encounter report. Keep 4.0 official runtime and attribute conflict open."
+  "next": "Verify the receipt offline, then rotate to a new original same-build pet field target. Do not re-download four later comparison tables or rescreen the same article without new evidence. Historical 4.0 runtime/element conflict and original same-build gate remain unresolved."
 }
