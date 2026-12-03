@@ -1,0 +1,504 @@
+{
+  "schema": "stoneage.pet.cn85.vip_conditional_birth_replay.r1",
+  "date": "2026-12-03",
+  "pet_base": "d69676f191dd9271ab7ba7524051961a2751ac8e",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "source_comparison_scope": "Six actual dated mainland CINS level-one observations compared against explicitly name-matched, claimed TW75 template candidates using the pinned later PC unmodified work-panel model and all allowed offset/allocation compositions.",
+  "comparison": {
+    "scope": "NAME_ONLY_CLAIMED_TW75_TEMPLATE_AND_LATER_PC_BASE_PANEL_MODEL_CONDITIONAL",
+    "panel_order": [
+      "hp",
+      "attack",
+      "defense",
+      "agility"
+    ],
+    "source_vip_blob": "ed4cad533dabd11face900f012d2f3154c0554be",
+    "source_model_blobs": {
+      "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+      "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+      "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc",
+      "tools/stoneage_pet_high_first_tw75_conditional_ranges.py": "5b9338878786d20e0c25664b77a513f0191d0245"
+    },
+    "rows": [
+      {
+        "name": "阔尔达",
+        "panel_pointer": [
+          "panels",
+          0
+        ],
+        "observation": [
+          56,
+          12,
+          8,
+          11
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "阔尔达",
+          "闊爾達"
+        ],
+        "cn85_compiled_album_face": 28679,
+        "candidates": []
+      },
+      {
+        "name": "阔米尔",
+        "panel_pointer": [
+          "panels",
+          1
+        ],
+        "observation": [
+          60,
+          16,
+          8,
+          10
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "阔米尔",
+          "闊米爾"
+        ],
+        "cn85_compiled_album_face": 28678,
+        "candidates": []
+      },
+      {
+        "name": "怀沃夫",
+        "panel_pointer": [
+          "panels",
+          2
+        ],
+        "observation": [
+          68,
+          16,
+          8,
+          10
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "怀沃夫",
+          "懷沃夫"
+        ],
+        "cn85_compiled_album_face": 28548,
+        "candidates": [
+          {
+            "template_id": 150,
+            "master_name": "懷沃夫",
+            "source_row_sha256": "1d1f6800990282aac47dd90c6df692283622e47a166f89541ef200563a75ac6b",
+            "template_graphic": 101875,
+            "tw85_names_at_graphic": {
+              "sa.exe": "邦浦洛斯",
+              "sb.exe": "邦浦洛斯",
+              "sd.exe": "灰人龍"
+            },
+            "tw85_graphic_name_agrees": false,
+            "source_base": [
+              33,
+              49,
+              21,
+              36
+            ],
+            "source_initnum": 27,
+            "marginal_ranges": [
+              [
+                63,
+                78
+              ],
+              [
+                14,
+                18
+              ],
+              [
+                7,
+                11
+              ],
+              [
+                9,
+                12
+              ]
+            ],
+            "outside_marginals": {},
+            "offset_allocation_compositions": 178750,
+            "distinct_feasible_panels": 641,
+            "matching_compositions": 1952,
+            "example_matching_composition": {
+              "offsets": [
+                -2,
+                -2,
+                -2,
+                2
+              ],
+              "allocation_counts": [
+                5,
+                5,
+                0,
+                0
+              ]
+            },
+            "original_same_deployment_verified": false
+          }
+        ]
+      },
+      {
+        "name": "怀肯沃",
+        "panel_pointer": [
+          "panels",
+          3
+        ],
+        "observation": [
+          60,
+          17,
+          8,
+          9
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "怀肯沃",
+          "懷肯沃"
+        ],
+        "cn85_compiled_album_face": 28695,
+        "candidates": []
+      },
+      {
+        "name": "巴雅",
+        "panel_pointer": [
+          "panels",
+          4
+        ],
+        "observation": [
+          60,
+          10,
+          7,
+          8
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "巴雅"
+        ],
+        "cn85_compiled_album_face": 28542,
+        "candidates": [
+          {
+            "template_id": 1180,
+            "master_name": "巴雅",
+            "source_row_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+            "template_graphic": 101869,
+            "tw85_names_at_graphic": {
+              "sa.exe": "沃斯姆",
+              "sb.exe": "沃斯姆",
+              "sd.exe": "沃斯姆"
+            },
+            "tw85_graphic_name_agrees": false,
+            "source_base": [
+              26,
+              36,
+              21,
+              34
+            ],
+            "source_initnum": 23,
+            "marginal_ranges": [
+              [
+                43,
+                57
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                6,
+                9
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            "outside_marginals": {
+              "hp": 3
+            },
+            "offset_allocation_compositions": 178750,
+            "distinct_feasible_panels": 371,
+            "matching_compositions": 0,
+            "example_matching_composition": null,
+            "original_same_deployment_verified": false
+          }
+        ]
+      },
+      {
+        "name": "巴特",
+        "panel_pointer": [
+          "panels",
+          5
+        ],
+        "observation": [
+          49,
+          10,
+          8,
+          7
+        ],
+        "level": 1,
+        "rebirth_count": null,
+        "accepted_search_spellings": [
+          "巴特"
+        ],
+        "cn85_compiled_album_face": 28543,
+        "candidates": [
+          {
+            "template_id": 1181,
+            "master_name": "巴特",
+            "source_row_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+            "template_graphic": 101870,
+            "tw85_names_at_graphic": {
+              "sa.exe": "巴雅",
+              "sb.exe": "巴雅",
+              "sd.exe": "巴雅"
+            },
+            "tw85_graphic_name_agrees": false,
+            "source_base": [
+              29,
+              33,
+              25,
+              29
+            ],
+            "source_initnum": 23,
+            "marginal_ranges": [
+              [
+                45,
+                59
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "outside_marginals": {},
+            "offset_allocation_compositions": 178750,
+            "distinct_feasible_panels": 411,
+            "matching_compositions": 2131,
+            "example_matching_composition": {
+              "offsets": [
+                -2,
+                -2,
+                1,
+                2
+              ],
+              "allocation_counts": [
+                3,
+                6,
+                1,
+                0
+              ]
+            },
+            "original_same_deployment_verified": false
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "observations": 6,
+      "name_only_candidates": 3,
+      "without_candidate": 3,
+      "joint_compatible": 2,
+      "joint_incompatible": 1,
+      "graphic_name_conflicts": 3,
+      "official_field_closures": 0
+    },
+    "compositions_are_probabilities": false,
+    "original_assets_published": false
+  },
+  "alternate_archive": {
+    "run_id": 47061335537,
+    "job_id": 144097296485,
+    "head": "e841d473a0b5b51a3860c7d3fea05be7130187fa",
+    "conclusion": "success",
+    "probe_blob": "87043aae464b39d10d529ba939201e4c4b6573a7",
+    "carrier": {
+      "capture": "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip",
+      "requests": [
+        {
+          "start": 937247,
+          "end": 5131550,
+          "requested_bytes": 4194304,
+          "status": 206,
+          "content_range": "bytes 937247-5131550/1351371747",
+          "content_length": "4194304",
+          "response_bytes": 4194304,
+          "response_sha256": "da1cdc71a658188b4e82258fc571bb79c074cb5d7d18d3b45a12006189af3047",
+          "result": "EXACT_RANGE"
+        },
+        {
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "TimeoutError",
+          "error": "The read operation timed out"
+        }
+      ],
+      "range_attempt_limit": 1,
+      "data2_local_payload_offset": 937286,
+      "verified_programs": {
+        "sa_85_free.exe": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+        "sa_25_payment.exe": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+      },
+      "tail_result": "CAB_SUFFIX_RANGE_UNAVAILABLE",
+      "result": "VERIFIED_EXES_TABLE_TAIL_INCOMPLETE"
+    },
+    "linked_portal_indexes": [
+      {
+        "input": "http://vip.yzz.cn/product/list.php?catid=85",
+        "endpoint": "https://archive.org/wayback/available?url=http%3A%2F%2Fvip.yzz.cn%2Fproduct%2Flist.php%3Fcatid%3D85&timestamp=20110302",
+        "status": 200,
+        "sha256": "b2e457852e3f6bb69261ecea99c21c505e24a8f3221c921c9c6b7421316ce32a",
+        "snapshots": {}
+      },
+      {
+        "input": "http://vip.cins.cn/product/activity.php",
+        "endpoint": "https://archive.org/wayback/available?url=http%3A%2F%2Fvip.cins.cn%2Fproduct%2Factivity.php&timestamp=20110302",
+        "status": 200,
+        "sha256": "99216846516a35b71b6142ecf7c0648c5955f46aa58f01dbff2c9e7841787023",
+        "snapshots": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20110211223827/http://vip.cins.cn:80/product/activity.php",
+            "timestamp": "20110211223827"
+          }
+        }
+      }
+    ],
+    "qualification": "The earlier ZIP replay returned the exact authenticated executable byte span. The two original executable hashes match the established carrier. The table suffix request timed out. Linked activity and merchant indexes do not expose item detail or show fulfilled pet payloads."
+  },
+  "verification": {
+    "local_previous_model_tests_passed": 11,
+    "local_full_replay_completed": true,
+    "prior_marginals_exactly_equal": true,
+    "code_replay_run": {
+      "run_id": 47062311630,
+      "head": "a9a3b4752127067cdb2f16619eece0cb49aa2d72",
+      "conclusion": "success",
+      "code_blob": "6b540643e934c6ead205a30b1512199aa5411373"
+    }
+  },
+  "limits": {
+    "birth_model_is_same_cn85_deployment_verified": false,
+    "official_per_pet_initial_ranges": null,
+    "observed_level_is_first_birth": null,
+    "slot_or_graphic_identity_verified": false,
+    "retail_shop_product_ids": null,
+    "same_build_payload": null,
+    "original_assets_published": false
+  },
+  "next": "With client-side first-column indexing established, recover an authenticated table span and same-build evidence tying a product key to a named pet or reward payload. Keep historical screenshots as observations. Where the table remains unavailable, original CN85 birth computation or a qualified level-one sample with known equipment and rebirth context is the next route to compare values.",
+  "original_assets_published": false,
+  "native_shop_index": {
+    "status": "DUAL_BUILD_OFFLINE_STATIC_FIRST_COLUMN_RECORD_KEY_PROVEN",
+    "input_file": "shopsellitems.bin",
+    "source_numeric_column": 1,
+    "dataflow": "The first numeric parse result is saved on the parser's stack. After the documented argument cleanup, that local occupies offset 0x50. Both readers copy the value into the leading pair slot and insert the pair in the same index used by the lookup wrapper. The insert and finder compare signed 32-bit keys. Existing values start at node offset 0x10, and the miss path constructs a zero-initialized value.",
+    "node_key_offset_bytes": 12,
+    "node_payload_offset_bytes": 16,
+    "record_payload_bytes": 540,
+    "builds": {
+      "sa_85_free.exe": {
+        "parser": "0x425fc0",
+        "field1_value_store": "0x426022",
+        "record_key_copy": "0x426193",
+        "index_object": "0x610694",
+        "insert_call": "0x4261c2",
+        "insert": "0x425d60",
+        "insert_key_compare": "0x425d83",
+        "finder": "0x4263c0",
+        "finder_key_compare": "0x4263ea",
+        "finder_wrapper": "0x4264c0",
+        "finder_wrapper_call": "0x4264ca",
+        "present_payload_return": "0x426439",
+        "missing_payload_zeroing": "0x4263fd",
+        "missing_payload_return": "0x42642b",
+        "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+        "bounded_direct_call_operands_found": 0
+      },
+      "sa_25_payment.exe": {
+        "parser": "0x41d070",
+        "field1_value_store": "0x41d0d2",
+        "record_key_copy": "0x41d243",
+        "index_object": "0x5d9804",
+        "insert_call": "0x41d272",
+        "insert": "0x41ce10",
+        "insert_key_compare": "0x41ce33",
+        "finder": "0x41d470",
+        "finder_key_compare": "0x41d49a",
+        "finder_wrapper": "0x41d570",
+        "finder_wrapper_call": "0x41d57a",
+        "present_payload_return": "0x41d4e9",
+        "missing_payload_zeroing": "0x41d4ad",
+        "missing_payload_return": "0x41d4db",
+        "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+        "bounded_direct_call_operands_found": 0
+      }
+    },
+    "execution": {
+      "run_id": 47062311665,
+      "job_id": 144100579739,
+      "head": "a9a3b4752127067cdb2f16619eece0cb49aa2d72",
+      "conclusion": "success",
+      "probe_blob": "c8ff067fb6f2f85bc63819562f84131047099b2c",
+      "exact_associated_prefix": {
+        "start": 937247,
+        "end": 5131550,
+        "requested_bytes": 4194304,
+        "status": 206,
+        "content_range": "bytes 937247-5131550/1351371747",
+        "content_length": "4194304",
+        "response_bytes": 4194304,
+        "response_sha256": "da1cdc71a658188b4e82258fc571bb79c074cb5d7d18d3b45a12006189af3047",
+        "result": "EXACT_RANGE"
+      },
+      "capture": "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip"
+    },
+    "earlier_pair_join": {
+      "run_id": 47061878328,
+      "job_id": 144099121672,
+      "head": "602acc08889c2650f590203ef9c2898fa0fb099a",
+      "probe_blob": "4ec444393780c2220b9ecd5d9fac3f7b10107a76",
+      "verification": "VERIFIED_EXES_TABLE_TAIL_INCOMPLETE",
+      "table_span_attempts": [
+        {
+          "capture": "https://web.archive.org/web/20120508023725id_/http://download1.cinsgame.com/StoneAge.zip",
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "HTTPError",
+          "error": "HTTP Error 502: Bad Gateway"
+        },
+        {
+          "capture": "https://web.archive.org/web/20120113130058id_/http://download1.cinsgame.com/StoneAge.zip",
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "result": "ACCESS_OR_PARSE_ERROR",
+          "error_type": "TimeoutError",
+          "error": "The read operation timed out"
+        }
+      ]
+    },
+    "external_website_product_id": null,
+    "server_grant_key": null,
+    "original_runtime_executed": false,
+    "lookup_origin_unresolved": "The bounded direct-call operand scan did not find callers of the wrapper. The source of the runtime lookup argument and any link to the period Web storefront still require evidence."
+  }
+}
