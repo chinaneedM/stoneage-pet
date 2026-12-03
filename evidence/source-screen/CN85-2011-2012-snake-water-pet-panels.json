@@ -1,0 +1,654 @@
+{
+  "schema": "stoneage.pet.cn85.dated_snake_water_panels.r1",
+  "date": "2026-12-03",
+  "pet_base": "85fe262c2fb6a8225d33aad63a5bb0c559c59f36",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Contemporary mainland classic PC operator promotion images and text in 2011–2012, with later PC executable label anchors and bounded comparisons to already accepted Taiwan evidence.",
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "pins": {
+    "previous_mainland_shop": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "85fe262c2fb6a8225d33aad63a5bb0c559c59f36",
+      "path": "evidence/source-screen/CN85-2011-vip-shop-listing-delta.json",
+      "git_blob": "acd6c9984e89222feb937b291a4c197415aad554"
+    },
+    "taiwan_duanwu_catalogue": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "85fe262c2fb6a8225d33aad63a5bb0c559c59f36",
+      "path": "evidence/source-screen/TW-catalogue-51-duanwu-family.json",
+      "git_blob": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0"
+    },
+    "taiwan_water_catalogue": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "85fe262c2fb6a8225d33aad63a5bb0c559c59f36",
+      "path": "evidence/source-screen/TW-catalogue-47-water-wind.json",
+      "git_blob": "0e06195caf7467e69234597542495cafb3d45ec9"
+    },
+    "original_cn85_album": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "claimed_tw75_master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "conditional_marginals": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "replay_code": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "85fe262c2fb6a8225d33aad63a5bb0c559c59f36",
+      "path": "tools/pet_cn85_vip_birth_comparison.py",
+      "git_blob": "6b540643e934c6ead205a30b1512199aa5411373"
+    }
+  },
+  "sources": [
+    {
+      "id": "SNAKES",
+      "date": "2012-02-15",
+      "role": "CINS_PROMOTION_RELAY",
+      "lines": [
+        251,
+        268
+      ],
+      "url": "https://games.sina.com.cn/o/n/2012-02-15/1217583223.shtml",
+      "status": 200,
+      "bytes": 146282,
+      "sha256": "34fd2f67bfb5aa98b0d19b7eed79145bffef0b2b94fb1aadc475c8bfd4c267a7",
+      "mime": "text/html",
+      "image_filenames_found": [
+        "ANGEL",
+        "BAT"
+      ]
+    },
+    {
+      "id": "WATER",
+      "date": "2011-02-28",
+      "role": "CINS_PROMOTION_RELAY",
+      "lines": [
+        41,
+        64
+      ],
+      "url": "https://games.sina.com.cn/o/n/2011-02-28/1320478055.shtml",
+      "status": 200,
+      "bytes": 77600,
+      "sha256": "f051903d2a431e61179ffc60643727ad54f336a1610ccbe2cc63eb69aced5d79",
+      "mime": "text/html",
+      "image_filenames_found": [
+        "WATER_STATUS",
+        "WATER_BATTLE"
+      ]
+    }
+  ],
+  "image_verification": {
+    "repository": "chinaneedM/stoneage-pet",
+    "run_id": 47066555778,
+    "job_id": 144114922404,
+    "head": "8abd29e0e3e17b4698bf65813d4ac14744b112fe",
+    "probe_blob": "5f8cc61cd59d8d7f2023a20ad6e2f786bf63a8b4",
+    "conclusion": "success",
+    "size": [
+      550,
+      413
+    ],
+    "decoder": "Pillow 12.0.0 JPEG verify and full RGB decode"
+  },
+  "images": [
+    {
+      "id": "ANGEL",
+      "url": "https://i0.sinaimg.cn/gm/2012/0215/U7232P115DT20120215121618.jpg",
+      "status": 200,
+      "bytes": 80913,
+      "sha256": "9de4cf72314bc3e127c1ed70aa4cb020dd2ec02045bcb97d0f2abd13b844a06c",
+      "mime": "image/jpeg",
+      "source_id": "SNAKES",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "cf5472bbad7b42f3cac7bd7e6e17c763f682403be9fca4c516d137dfdd86324e",
+      "pixel_mode": "RGB",
+      "observation_role": "PET_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    },
+    {
+      "id": "BAT",
+      "url": "https://i2.sinaimg.cn/gm/2012/0215/U7232P115DT20120215121607.jpg",
+      "status": 200,
+      "bytes": 95703,
+      "sha256": "b70707f17166a8a77db2074e0c4c7a2fe889412f89e6620975a31ed933e05efd",
+      "mime": "image/jpeg",
+      "source_id": "SNAKES",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "f2fdc0dcd5c7ceb160b8b5f2115f6bb6938f628a4a18b1d6562ff433b0382b82",
+      "pixel_mode": "RGB",
+      "observation_role": "PET_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    },
+    {
+      "id": "WATER_STATUS",
+      "url": "https://i2.sinaimg.cn/gm/2011/0228/U4512P115DT20110228131945.jpg",
+      "status": 200,
+      "bytes": 60687,
+      "sha256": "7b506e2405c18889cf9988e7cb67c38d61086ab1153e190a804359b1835c9286",
+      "mime": "image/jpeg",
+      "source_id": "WATER",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "7c7907941c1cda940c7bfe6c94d5aa81f7ad8301866d31729517ec5a2eea145b",
+      "pixel_mode": "RGB",
+      "observation_role": "PET_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    },
+    {
+      "id": "WATER_BATTLE",
+      "url": "https://i1.sinaimg.cn/gm/2011/0228/U4512P115DT20110228131957.jpg",
+      "status": 200,
+      "bytes": 47071,
+      "sha256": "792969afe2e0709e62e052565007d314d1a023af44d90c72c3d1734111f2269f",
+      "mime": "image/jpeg",
+      "source_id": "WATER",
+      "width": 550,
+      "height": 413,
+      "pixel_sha256": "bbfd54113fb61627b5ea4f038375513888f0205874d094e657658b6758fcc727",
+      "pixel_mode": "RGB",
+      "observation_role": "BATTLE_SCENE_WITHOUT_STATUS_PANEL",
+      "visual_review": "DIRECT_RENDERED_ORIGINAL_JPEG"
+    }
+  ],
+  "panels": [
+    {
+      "name": "司卡奇",
+      "source_id": "SNAKES",
+      "image_id": "ANGEL",
+      "level": 1,
+      "experience": 0,
+      "next_experience_shown": 2,
+      "rebirth_count": null,
+      "current_hp": 67,
+      "panel": {
+        "hp": 67,
+        "attack": 14,
+        "defense": 12,
+        "agility": 13
+      },
+      "nonempty_element_bars": [
+        "earth",
+        "water"
+      ],
+      "exact_text_ratio": [
+        2,
+        8,
+        0,
+        0
+      ],
+      "qualification": "DATED_OPERATOR_LEVEL_ONE_DISPLAY_OBSERVATION",
+      "compiled_album": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 540,
+          "slot": 483,
+          "face": 28637,
+          "source_record_sha256": "6b5bf18f274096e6407f62cadbbdfa0ab550eb823f396f44830b755b958dd7d8"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 540,
+          "slot": 483,
+          "face": 28637,
+          "source_record_sha256": "6b5bf18f274096e6407f62cadbbdfa0ab550eb823f396f44830b755b958dd7d8"
+        }
+      ],
+      "taiwan_catalogue_comparison": {
+        "pinned_source": "taiwan_duanwu_catalogue",
+        "pointer": [
+          "rows",
+          4
+        ],
+        "zero_rebirth_level_one_examples": 14,
+        "listed_element_ratio": [
+          2,
+          8,
+          0,
+          0
+        ],
+        "listed_level_one_ranges": [
+          [
+            62,
+            79
+          ],
+          [
+            14,
+            21
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            10,
+            16
+          ]
+        ],
+        "observed_sample_marginal_ranges": [
+          [
+            66,
+            74
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "fields_outside_sample_marginals": [
+          "agility"
+        ],
+        "within_listed_ranges": true,
+        "exact_four_value_sample_match_lines": []
+      },
+      "claimed_tw75_name_only_candidates": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "name": "莫里卡奇",
+      "source_id": "SNAKES",
+      "image_id": "BAT",
+      "level": 1,
+      "experience": 0,
+      "next_experience_shown": 2,
+      "rebirth_count": null,
+      "current_hp": 61,
+      "panel": {
+        "hp": 61,
+        "attack": 17,
+        "defense": 8,
+        "agility": 14
+      },
+      "nonempty_element_bars": [
+        "fire",
+        "wind"
+      ],
+      "exact_text_ratio": null,
+      "qualification": "DATED_OPERATOR_LEVEL_ONE_DISPLAY_OBSERVATION",
+      "compiled_album": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 541,
+          "slot": 484,
+          "face": 28638,
+          "source_record_sha256": "c5be807ce83ce2d3bdc86941f3ece6bf269b3a74f1f81328515ecedf45895131"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 541,
+          "slot": 484,
+          "face": 28638,
+          "source_record_sha256": "c5be807ce83ce2d3bdc86941f3ece6bf269b3a74f1f81328515ecedf45895131"
+        }
+      ],
+      "taiwan_catalogue_comparison": {
+        "pinned_source": "taiwan_duanwu_catalogue",
+        "pointer": [
+          "rows",
+          5
+        ],
+        "zero_rebirth_level_one_examples": 16,
+        "listed_element_ratio": [
+          0,
+          0,
+          7,
+          3
+        ],
+        "listed_level_one_ranges": [
+          [
+            56,
+            68
+          ],
+          [
+            14,
+            17
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            6,
+            17
+          ]
+        ],
+        "observed_sample_marginal_ranges": [
+          [
+            57,
+            66
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            15,
+            17
+          ]
+        ],
+        "fields_outside_sample_marginals": [
+          "agility"
+        ],
+        "within_listed_ranges": true,
+        "exact_four_value_sample_match_lines": []
+      },
+      "claimed_tw75_name_only_candidates": [],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "name": "洛奇斯德",
+      "source_id": "WATER",
+      "image_id": "WATER_STATUS",
+      "level": 1,
+      "experience": 0,
+      "next_experience_shown": 2,
+      "rebirth_count": null,
+      "current_hp": 82,
+      "panel": {
+        "hp": 82,
+        "attack": 20,
+        "defense": 13,
+        "agility": 10
+      },
+      "nonempty_element_bars": [
+        "water"
+      ],
+      "exact_text_ratio": null,
+      "qualification": "DATED_OPERATOR_LEVEL_ONE_DISPLAY_OBSERVATION",
+      "compiled_album": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "ordinal": 306,
+          "slot": 249,
+          "face": 28370,
+          "source_record_sha256": "640684490d9a0e22f4979e7afe3758e3d8c6fbbadba8ab2f0515541116441a66"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "ordinal": 306,
+          "slot": 249,
+          "face": 28370,
+          "source_record_sha256": "640684490d9a0e22f4979e7afe3758e3d8c6fbbadba8ab2f0515541116441a66"
+        }
+      ],
+      "taiwan_catalogue_comparison": {
+        "pinned_source": "taiwan_water_catalogue",
+        "pointer": [
+          "rows",
+          0
+        ],
+        "zero_rebirth_level_one_examples": 43,
+        "listed_element_ratio": [
+          0,
+          10,
+          0,
+          0
+        ],
+        "listed_level_one_ranges": [
+          [
+            79,
+            118
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            9,
+            15
+          ]
+        ],
+        "observed_sample_marginal_ranges": [
+          [
+            68,
+            118
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            9,
+            18
+          ]
+        ],
+        "fields_outside_sample_marginals": [],
+        "within_listed_ranges": true,
+        "exact_four_value_sample_match_lines": []
+      },
+      "claimed_tw75_name_only_candidates": [
+        {
+          "template_id": 1047,
+          "master_name": "洛奇斯德",
+          "source_row_sha256": "ab640f96ffaf6e3f9efea509074a02dc30cb6de115dc664d6ee302474d8479e3",
+          "template_graphic": 101442,
+          "tw85_names_at_graphic": {},
+          "tw85_graphic_name_agrees": false,
+          "source_base": [
+            28,
+            41,
+            24,
+            24
+          ],
+          "source_initnum": 39,
+          "marginal_ranges": [
+            [
+              76,
+              99
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              11,
+              17
+            ],
+            [
+              8,
+              14
+            ]
+          ],
+          "outside_marginals": {},
+          "offset_allocation_compositions": 178750,
+          "distinct_feasible_panels": 2081,
+          "matching_compositions": 641,
+          "example_matching_composition": {
+            "offsets": [
+              -2,
+              -2,
+              0,
+              2
+            ],
+            "allocation_counts": [
+              3,
+              6,
+              1,
+              0
+            ]
+          },
+          "original_same_deployment_verified": false
+        }
+      ],
+      "official_identity_verified": false,
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "advertised_acquisition": [
+    {
+      "name": "司卡奇",
+      "source_id": "SNAKES",
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "currency": "HONOR_VALUE",
+      "redemption_venue": "荣誉商城",
+      "described_honor_earning_activities": [
+        "高厨料理",
+        "急速拯救",
+        "快速练宠"
+      ],
+      "point_price": null,
+      "previous_vip_listing_pointers": [
+        [
+          "rows",
+          4
+        ],
+        [
+          "rows",
+          5
+        ],
+        [
+          "rows",
+          6
+        ],
+        [
+          "rows",
+          7
+        ]
+      ],
+      "original_server_pet_id": null,
+      "client_shop_key": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "莫里卡奇",
+      "source_id": "SNAKES",
+      "qualification": "DATED_OPERATOR_HONOR_REDEMPTION_ADVERTISEMENT",
+      "currency": "HONOR_VALUE",
+      "redemption_venue": "荣誉商城",
+      "described_honor_earning_activities": [
+        "高厨料理",
+        "急速拯救",
+        "快速练宠"
+      ],
+      "point_price": null,
+      "previous_vip_listing_pointers": [],
+      "original_server_pet_id": null,
+      "client_shop_key": null,
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    }
+  ],
+  "advertised_skill_contexts": [
+    {
+      "name": "洛奇斯德",
+      "source_id": "WATER",
+      "qualification": "DATED_OPERATOR_PET_SKILL_EFFECT_ADVERTISEMENT",
+      "skill_name": "水灵滋润",
+      "advertised_effect": {
+        "target": "OWN_SIDE_ALL_TEAM_MEMBERS",
+        "operation": "RESTORE_HP",
+        "amount": 300
+      },
+      "operator_text_describes_pet_as_possessing_skill": true,
+      "initial_skill_on_grant_verified": false,
+      "screenshot_shows_skill_panel": false,
+      "original_skill_id": null,
+      "comparisons": {
+        "prior_taiwan_player_catalogue": {
+          "pointer": [
+            "rows",
+            0
+          ],
+          "initial_skill_display_label": "水靈滋潤"
+        },
+        "claimed_tw75_master": {
+          "pointer": [
+            "pet_flag_1_field_projections",
+            388
+          ],
+          "template_id": 1047,
+          "configured_skill_ids": [
+            1,
+            2
+          ]
+        }
+      },
+      "official_skill_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "advertised_growth_comparison": {
+    "source_id": "SNAKES",
+    "stronger_defense": "司卡奇",
+    "stronger_attack_and_agility": "莫里卡奇",
+    "numeric_growth_rates": null
+  },
+  "limits": [
+    "The operator JPEGs give three level-one display observations. Experience was zero, and rebirth, server, acquisition state and original birth computation remain unverified.",
+    "The exact compiled album labels anchor later PC clients. Original server identity and reward assignments remain open.",
+    "The claimed TW75 name-only replay counts 641 matching offset/allocation compositions. Original odds and shared deployment remain open.",
+    "The 2011 VIP offer and 2012 in-game Honor Value advertisement are different dated routes. Honor prices and actual fulfillment remain unverified.",
+    "The older water monster promotion describes a healing effect. The skill slot and initial grant require their own evidence."
+  ],
+  "summary": {
+    "dated_level_one_panels": 3,
+    "verified_original_image_payloads": 4,
+    "battle_images_without_status_panel": 1,
+    "matched_cn85_programs": 2,
+    "added_honor_redemption_contexts": 2,
+    "added_operator_skill_effects": 1,
+    "eligible_tw_reference_samples_compared": 73,
+    "observed_exact_tw_panel_matches": 0,
+    "claimed_tw75_jointly_compatible_candidates": 1,
+    "official_closures": 0
+  },
+  "next": "Recover original CN birth or reward records for these named pets, and treat the panel observations as witnesses for the relevant historic downloads.",
+  "original_assets_published": false
+}
