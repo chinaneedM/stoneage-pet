@@ -1,0 +1,283 @@
+{
+  "schema": "stoneage.pet.descendant_necklace_reward_dispatch.r1",
+  "date": "2026-12-04",
+  "status": "STATIC_DISPATCH_REPLAY_CANDIDATE",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "parent": {
+    "commit": "129b2d151c0f20402f17206d6ea1b42c387a52e8",
+    "path": "evidence/source-screen/descendant-mare-cultivation.json",
+    "blob": "0833d8769ad4f807f701b377d378d5108bef8dcd"
+  },
+  "source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "caller": {
+      "path": "gmsv/src/npc/npc_eventaction.c",
+      "blob": "85010d54104dfff9d386b30c2ba33dbe26d1e4e6",
+      "lines": [
+        340,
+        348
+      ]
+    },
+    "selector": {
+      "path": "gmsv/src/npc/npc_eventaction.c",
+      "blob": "85010d54104dfff9d386b30c2ba33dbe26d1e4e6",
+      "lines": [
+        2888,
+        2943
+      ]
+    },
+    "delimiter": {
+      "path": "gmsv/src/util.c",
+      "blob": "c1e0530194839585281288750fd37a566997f812",
+      "lines": [
+        982,
+        1032
+      ]
+    }
+  },
+  "rules": {
+    "caller_count_initial": 1,
+    "caller_increments_per_successful_field": true,
+    "selector": "rand()%rand_j; zero remapped to rand_j",
+    "delimiter_index_base": 1,
+    "past_last_index_copies_last_field": true,
+    "past_last_index_returns_false": true,
+    "selector_checks_delimiter_result": false,
+    "item_creation": "ITEM_makeItemAndRegist(atoi(buff2))",
+    "actual_inventory_delivery_may_fail": true
+  },
+  "conditional_replay": {
+    "qualification": "Synthetic replay of pinned descendant caller/selector/delimiter on historical mixed25 lists; not same deployment, official rates, or RNG distribution.",
+    "routes": [
+      {
+        "ordinal": 7,
+        "slots": [
+          19629,
+          19672,
+          19673,
+          19674,
+          19675,
+          19674,
+          19673,
+          19672,
+          19673
+        ],
+        "effective_slots": [
+          19629,
+          19672,
+          19673,
+          19674,
+          19675,
+          19674,
+          19673,
+          19672,
+          19673,
+          19673
+        ],
+        "counts": [
+          {
+            "id": 19629,
+            "count": 1
+          },
+          {
+            "id": 19672,
+            "count": 2
+          },
+          {
+            "id": 19673,
+            "count": 4
+          },
+          {
+            "id": 19674,
+            "count": 2
+          },
+          {
+            "id": 19675,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "ordinal": 8,
+        "slots": [
+          19630,
+          19676,
+          19677,
+          19678,
+          19679,
+          19678,
+          19677,
+          19676,
+          19677
+        ],
+        "effective_slots": [
+          19630,
+          19676,
+          19677,
+          19678,
+          19679,
+          19678,
+          19677,
+          19676,
+          19677,
+          19677
+        ],
+        "counts": [
+          {
+            "id": 19630,
+            "count": 1
+          },
+          {
+            "id": 19676,
+            "count": 2
+          },
+          {
+            "id": 19677,
+            "count": 4
+          },
+          {
+            "id": 19678,
+            "count": 2
+          },
+          {
+            "id": 19679,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "ordinal": 9,
+        "slots": [
+          19631,
+          19680,
+          19681,
+          19682,
+          19683,
+          19682,
+          19681,
+          19680,
+          19681
+        ],
+        "effective_slots": [
+          19631,
+          19680,
+          19681,
+          19682,
+          19683,
+          19682,
+          19681,
+          19680,
+          19681,
+          19681
+        ],
+        "counts": [
+          {
+            "id": 19631,
+            "count": 1
+          },
+          {
+            "id": 19680,
+            "count": 2
+          },
+          {
+            "id": 19681,
+            "count": 4
+          },
+          {
+            "id": 19682,
+            "count": 2
+          },
+          {
+            "id": 19683,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "ordinal": 10,
+        "slots": [
+          19632,
+          19684,
+          19685,
+          19686,
+          19687,
+          19686,
+          19685,
+          19684,
+          19685
+        ],
+        "effective_slots": [
+          19632,
+          19684,
+          19685,
+          19686,
+          19687,
+          19686,
+          19685,
+          19684,
+          19685,
+          19685
+        ],
+        "counts": [
+          {
+            "id": 19632,
+            "count": 1
+          },
+          {
+            "id": 19684,
+            "count": 2
+          },
+          {
+            "id": 19685,
+            "count": 4
+          },
+          {
+            "id": 19686,
+            "count": 2
+          },
+          {
+            "id": 19687,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "single_literal_example": {
+      "slots": [
+        19629
+      ],
+      "effective_slots": [
+        19629,
+        19629
+      ]
+    },
+    "modulo_bias_possible": true
+  },
+  "raw_script": {
+    "path": "gmsv/data/npc/king/event69_7",
+    "expected_blob": "d1df08da8256cb4de3274e323583504c43a9f13a",
+    "expected_size": 5739,
+    "connector_returned_size": 7223,
+    "connector_returned_sha": "0c2a85f8a3cdf0bc047a80d21269b1ee1c7b67ce",
+    "local_raw_host_dns_failed": true,
+    "exact_bytes_verified": false,
+    "probe": "tools/pet_necklace_script_probe.py",
+    "probe_result": null
+  },
+  "prior": {
+    "repo": "chinaneedM/stoneage-rebuild",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "path": "research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-09-GETRANDITEM-SOURCE-SLOTS-R1.json",
+    "blob": "0c0841b43cfb6b3964b7f1f2753fc8405b004bfb",
+    "scope": "earlier separate selector semantics only, now add caller + delimiter from this lineage"
+  },
+  "summary": {
+    "new_official_closures": 0,
+    "new_pet_observations": 0,
+    "conditional_routes": 4
+  },
+  "next": "Read exact candidate probe run and verify source script hash before accepting raw script ASCII reward lists; compare other lineages only if new data changes conclusions."
+}
