@@ -37,7 +37,7 @@ def load_pin(path, expected):
     return json.loads(raw)
 
 
-def cabinet_rows(header):
+def cabinet_rows(header, targets=TARGETS, packed_limit=65536):
     signature, version, _, base, _ = struct.unpack_from("<5I", header)
     assert signature == 0x28635349
     major = (version >> 12) & 0xF if version >> 24 == 1 else (version & 0xFFFF) // 100
@@ -53,18 +53,18 @@ def cabinet_rows(header):
         record = first + i * 0x57
         label, directory = struct.unpack_from("<IH", header, record + 0x3A)
         start = table_start + label
-        for name, expected_size in TARGETS.items():
+        for name, expected_size in targets.items():
             if not any(header.startswith((name + "\0").encode(enc), start) for enc in encodings):
                 continue
             assert 0 <= directory < directory_count and 0 <= start < len(header)
             flags, size, packed, disk_offset = struct.unpack_from("<HQQQ", header, record)
             volume = struct.unpack_from("<H", header, record + 0x55)[0]
             link_flags = header[record + 0x54]
-            assert size == expected_size and 0 < packed <= 65536 and volume in (1, 2)
+            assert size == expected_size and 0 < packed <= packed_limit and volume in (1, 2)
             rows.append(dict(name=name, descriptor=i, offset=disk_offset, volume=volume,
                              bytes=size, compressed_bytes=packed, flags=flags, link_flags=link_flags,
                              member_md5=header[record + 26:record + 42].hex()))
-    assert sorted(x["name"] for x in rows) == sorted(TARGETS)
+    assert {x["name"] for x in rows} == set(targets)
     return {"version": version, "file_count": count, "directory_count": directory_count, "targets": rows}
 
 
@@ -219,26 +219,36 @@ def describe_payload(raw, row, frames=None):
     return data
 
 
-def run():
+def open_capture(report):
     base = "research/pets/PET-HIGH-FIRST-"
     existing = load_pin(base + "117-CN85-ZIP-DIRECTORY-R1.json", ZIP_INDEX_BLOB)["results"][0]
     paired = load_pin(base + "119-CN85-CAB-HDR-PAIR-R1.json", CAB_PAIR_BLOB)["results"][0]
     assert paired["cdx"] == existing["cdx"] and existing["replay_url"] == CAPTURE
-    report = {"requests": [], "archive": paired["cdx"], "payloads": {},
-              "prefix_limit": ZIP_PREFIX_LIMIT, "original_assets_published": False}
+    report.update(archive=paired["cdx"], prefix_limit=ZIP_PREFIX_LIMIT,
+                  original_assets_published=False)
     members = {x["name"]: x for x in existing["entries"]}
     start, middle, end = (members[n]["local_header_offset"]
                           for n in ("data1.cab", "data1.hdr", "data2.cab"))
     pair = exact_range(start, end - 1, report)
     if pair is None:
         report["status"] = "CAB_HEADER_RANGE_UNAVAILABLE"
-        return report
+        return None
     assert digest(pair) == paired["attempts"][0]["range"]["response_sha256"]
     cabinet = zip_member.member(pair[:middle - start], members["data1.cab"])
     header = zip_member.member(pair[middle - start:], members["data1.hdr"])
     assert digest(cabinet) == CAB_HASH["data1.cab"] and digest(header) == CAB_HASH["data1.hdr"]
     report["authenticated_pair_sha256"] = digest(pair)
+    return members, cabinet, header
+
+
+def run():
+    report = {"requests": [], "payloads": {}}
+    source = open_capture(report)
+    if source is None:
+        return report
+    members, _, header = source
     descriptor = cabinet_rows(header)
+    assert len(descriptor["targets"]) == len(TARGETS)
     report["cabinet"] = descriptor
     assert all(x["volume"] == 2 and not x["link_flags"] and x["flags"] == 4
                for x in descriptor["targets"])
