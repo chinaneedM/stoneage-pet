@@ -364,6 +364,15 @@
       "third_stage_comparison_is_index_context_not_two_verified_primary_texts": true
     }
   ],
+  "input_capture_rows": [
+    {
+      "name": "烏力",
+      "qualification": "DATED_REPRINT_REPORTED_INPUT_PET_CAPTURE_CONTEXT",
+      "location_precision": "REPORTED_COORDINATES",
+      "area_label": "北島薩伊那斯",
+      "official_capture_verified": false
+    }
+  ],
   "capture_comparison": {
     "scope": "Historical input-pet acquisition coordinates compared against earlier accepted mixed25 static reports; no original same-deployment execution.",
     "template_ids": [
@@ -371,6 +380,14 @@
       3
     ],
     "floor": 100,
+    "mapwide_overlap": {
+      "area": 36,
+      "area_pointer": ["projection", "area_metadata", 14],
+      "raw_rectangle": [1, 1, 799, 799],
+      "raw_rate_fields": [0, 0],
+      "positive_routes_for_compared_templates_in_projection": 0
+    },
+    "native_overlapping_area_resolution_verified": false,
     "rows": [
       {
         "point": [
@@ -400,7 +417,11 @@
           1,
           1
         ],
-        "also_overlapping_area": 64,
+        "other_level_comparison_at_same_point": {
+          "area": 64,
+          "area_pointer": ["projection", "area_metadata", 41],
+          "level": [2, 3]
+        },
         "area_pointer": [
           "projection",
           "area_metadata",
@@ -930,6 +951,7 @@
     "official_closures": 0,
     "qualified_dated_reprint_pages": 1,
     "qualified_reward_context_rows": 1,
+    "qualified_shared_input_capture_context_rows": 1,
     "new_independent_original_authors": 0,
     "catalogue_positions_reused": 23
   },

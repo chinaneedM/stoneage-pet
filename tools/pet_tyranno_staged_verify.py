@@ -1240,11 +1240,25 @@ def verify_uli_king_quest_context():
     require([(r["point"],r["level"],r["area"],r["groups"],r["instances"]) for r in cap["rows"]]
             == expected and cap["floor"] == 100 and cap["template_ids"] == [1,3],
             "Uli King captured input coordinates and levels")
+    overlap = cap["mapwide_overlap"]
+    require(overlap["area"] == 36 and overlap["raw_rate_fields"] == [0, 0]
+            and overlap["positive_routes_for_compared_templates_in_projection"] == 0
+            and not cap["native_overlapping_area_resolution_verified"], "Uli King mapwide overlap boundary")
+    first, second = cap["rows"][:2]
+    other = first["other_level_comparison_at_same_point"]
+    x, y = first["point"]
+    x1, y1, x2, y2 = second["rectangle"]
+    require(other["area"] == second["area"] and other["area_pointer"] == second["area_pointer"]
+            and other["level"] == second["level"] != first["level"]
+            and x1 <= x <= x2 and y1 <= y <= y2, "Uli King first reported location overlaps a different level range")
+    wide_x1, wide_y1, wide_x2, wide_y2 = overlap["raw_rectangle"]
     for row in cap["rows"]:
         x,y = row["point"]
         x1,y1,x2,y2 = row["rectangle"]
         require(x1 <= x <= x2 and y1 <= y <= y2 and row["reported_level"] == row["level"],
                 "Uli King coordinate inside saved area")
+        require(wide_x1 <= x <= wide_x2 and wide_y1 <= y <= wide_y2,
+                "Uli King coordinate inside mapwide overlap")
         for i, e in enumerate(row["route_evidence"]):
             route, inst = e["route"], e["instance"]
             require(len(route) == 7 and route[0] == row["area"] and route[2] == row["groups"][i]
