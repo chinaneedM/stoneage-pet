@@ -1,0 +1,200 @@
+{
+  "schema": "stoneage.pet.descendant_mare_cultivation.r1",
+  "date": "2026-12-04",
+  "status": "STATIC_SOURCE_RULES_REPLAY_CANDIDATE",
+  "scope": "Pinned community descendant PC server, not historical official deployment.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "upstream": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "files": {
+      "item": {
+        "path": "gmsv/src/item/item_event.c",
+        "blob": "00e05ebe58ef3988f7e0121f2a3aa5ede78344b5",
+        "function": "ITEM_useOtherEditBase",
+        "lines": [
+          1117,
+          1198
+        ]
+      },
+      "item_enum": {
+        "path": "gmsv/src/include/item.h",
+        "blob": "0e99c7a0f3b180d7b635cc683add12df0e3381d2",
+        "lines": [
+          119,
+          123
+        ]
+      },
+      "registration": {
+        "path": "gmsv/src/function.c",
+        "blob": "d297fff5e33a96539ccfa951459faddb623f2029",
+        "lines": [
+          599,
+          601
+        ]
+      },
+      "level": {
+        "path": "gmsv/src/char/char_data.c",
+        "blob": "924238fa29c5fd06024721493e509c2bae305e59",
+        "function": "CHAR_CheckPetDoLimitlevel",
+        "lines": [
+          1184,
+          1323
+        ]
+      },
+      "death": {
+        "path": "gmsv/src/battle/battle.c",
+        "blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c",
+        "function": "Pet_Check_Die",
+        "lines": [
+          5096,
+          5167
+        ]
+      },
+      "flags": {
+        "path": "gmsv/src/include/version.h",
+        "blob": "af6c866fd609a39e2960236275f6bf39e7f47b2c",
+        "defined": [
+          [
+            "_PET_LIMITLEVEL",
+            87
+          ],
+          [
+            "_PET_2LIMITLEVEL",
+            512
+          ]
+        ]
+      },
+      "item_table": {
+        "path": "gmsv/data/itemset6.txt",
+        "blob": "eac985796b59286c547db2abce7b3d604a5e6226",
+        "bytes": 2777181,
+        "content_status": "UTF8_LINE_FETCH_FAILED_UNICODE_DECODE",
+        "exact_item_rows_verified": false
+      }
+    }
+  },
+  "prior": {
+    "path": "evidence/source-screen/descendant-rebirth-static-core.json",
+    "blob": "bc28f430238772778a3be3bdb6e8d528960d2273",
+    "pet_commit": "d340d3ac9cbace1e1b435e8103af9b0d1701a248"
+  },
+  "order": [
+    "vital",
+    "strength",
+    "toughness",
+    "dexterity"
+  ],
+  "item_rule": {
+    "ids_default": [
+      718
+    ],
+    "ids_second_enabled": [
+      718,
+      401
+    ],
+    "level_exclusive_upper": 74,
+    "enum_order": [
+      "ITEM_MODIFYATTACK",
+      "ITEM_MODIFYDEFENCE",
+      "ITEM_MODIFYQUICK",
+      "ITEM_MODIFYHP"
+    ],
+    "map_to_internal": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "clamp": [
+      0,
+      50
+    ],
+    "rank_preserved": true,
+    "delete_after_valid_indices_and_item_even_if_unqualified": true,
+    "outer_dispatch_unverified": true,
+    "exact_item_modifiers": null
+  },
+  "level_rule": {
+    "ids_default": [
+      718
+    ],
+    "ids_second_enabled": [
+      718,
+      401
+    ],
+    "owner_mismatch_checks": [
+      "owner_cdkey",
+      "owner_character_name"
+    ],
+    "owner_mismatch_draws": 4,
+    "owner_mismatch_range": [
+      2,
+      10
+    ],
+    "periodic_old_level_divisor": 20,
+    "periodic_draws": 3,
+    "periodic_draw_destinations": 4,
+    "min_component": 0,
+    "upper_clamp": null,
+    "call_before_level_increment": true,
+    "old_level_examples": [
+      20,
+      40,
+      60
+    ],
+    "new_level_examples": [
+      21,
+      41,
+      61
+    ],
+    "owner_penalty_precedes_periodic": true,
+    "rank_preserved": true
+  },
+  "death_rule": {
+    "ids": [
+      718
+    ],
+    "no_401_branch_in_function": true,
+    "draw_ranges": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "clamp": [
+      0,
+      50
+    ],
+    "modai_multiplier": "float32 integer_input minus float32 percentage term, then integer conversion",
+    "rank_preserved": true,
+    "call_after_set_isdie": true,
+    "all_battle_modes_verified": false
+  },
+  "limits": [
+    "No item row contents or individual item modifier amounts recovered; do not equate item deletion ranges with proven spirit-stone definitions.",
+    "Caller passes old level before increment, not newly reached 20/40/60.",
+    "Death branch only checks ID 718, even with second-helper flags defined; do not generalize to 401.",
+    "Full original server execution, RNG distribution and official deployment unverified."
+  ],
+  "summary": {
+    "static_rules": 3,
+    "new_official_closures": 0,
+    "new_pet_observations": 0
+  },
+  "next": "Recover exact byte-verified item table rows and dispatch linkage; use code-derived item modifiers rather than historical anecdote. Compare second-helper death path and source lineages."
+}

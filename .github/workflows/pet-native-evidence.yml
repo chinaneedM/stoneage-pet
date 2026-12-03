@@ -12,6 +12,7 @@ on:
       - 'tools/stoneage_pet_r124_actions.py'
       - 'tools/r124-action-preview.js'
       - 'tests/test_pet_descendant_rebirth.py'
+      - 'tests/test_pet_descendant_mare.py'
       - 'tests/test_pet_native_evidence.py'
       - 'tests/test_stoneage_pet_r124_actions.py'
       - '.github/workflows/pet-native-evidence.yml'
@@ -35,6 +36,7 @@ jobs:
         run: python tools/pet_native_evidence.py --base "$BASE" --verify
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_rebirth.py -v
+      - run: python -m unittest discover -s tests -p test_pet_descendant_mare.py -v
       - run: python -m unittest discover -s tests -p test_stoneage_pet_r124_actions.py -v
       - run: node --check tools/r124-action-preview.js
       - run: python tools/pet_native_evidence.py --template 115
