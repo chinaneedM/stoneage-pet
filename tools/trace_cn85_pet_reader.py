@@ -64,11 +64,12 @@ def inspect(name, data):
         "file_readers": literal_refs,
         "character_operations": [
             [hex(addr - start), op, args] for addr, op, args in decoded
-            if op in {"cmp", "test", "and", "xor", "or", "add", "sub", "not", "neg"}
-            and ("BYTE PTR" in args or CHAR_REGISTERS.search(args))
+            if op in {"cmp", "test", "and", "xor", "or", "add", "sub", "not", "neg", "mov", "movzx", "lea"}
+            and ("BYTE PTR" in args or CHAR_REGISTERS.search(args) or op in {"lea", "movzx"}
+                 or op == "mov" and re.match(r"[a-z]{2,3},0x", args))
         ],
         "branches": [[hex(addr - start), op, hex(int(args.split()[0], 16) - start)]
                      for addr, op, args in decoded
-                     if op.startswith("j") and re.match(r"[0-9a-f]+(?:\s|$)", args)],
+                     if op.startswith("j") and re.match(r"(?:0x)?[0-9a-f]+(?:\s|$)", args)],
         "calls": [[hex(addr - start), args] for addr, op, args in decoded if op == "call"],
     }

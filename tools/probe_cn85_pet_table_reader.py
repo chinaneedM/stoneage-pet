@@ -92,11 +92,24 @@ def recover(report):
     return decoded
 
 
+def guarded_fixed_key_probes(raw):
+    results = []
+    for key in range(1, 256):
+        preserved = {0, 10, key, 10 ^ key}
+        decoded = bytes(value if value in preserved else value ^ key for value in raw)
+        rows = replay.classify_table(decoded)
+        if rows:
+            results.append({"key": key, "ids": [row["index"] for row in rows],
+                            "decoded_sha256": replay.digest(decoded)})
+    return results
+
+
 def run():
     report = {"requests": [], "range_attempt_limit": 2}
     decoded = recover(report)
-    report["static_trace"] = {name: trace.inspect(name, decoded[name])
-                              for name in PROGRAMS if name in decoded}
+    assert set(decoded) == set(replay.TARGETS) | set(PROGRAMS), "Authenticated inputs unavailable"
+    report["static_trace"] = {name: trace.inspect(name, decoded[name]) for name in PROGRAMS}
+    report["guarded_fixed_key_probes"] = guarded_fixed_key_probes(decoded["petlifetype.bin"])
     return report
 
 
