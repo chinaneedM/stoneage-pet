@@ -465,6 +465,7 @@ PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", 
 PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885bdc99c728b946752812be812c00ecfafad")
 PERIOD_CN2003_SPIRIT_KING = ("CN2003-spirit-king-acquisition-candidate.json", "ecb4d2bd5729e450d4db5b022469b43e1531681b")
 PERIOD_CN2002_YANGGESI = ("CN2002-yanggesi-capture-candidate.json", "fd685558c5ecbbd65a3b06e548efb0b9fa64b888")
+PERIOD_CN2003_GOLD_BLACK = ("CN2003-gold-flight-black-tyranno-candidate.json", "2b136bbeefcea69b37b2a2eae54c0afbaddf6f27")
 
 
 def period_numeric_rows(read=read_local):
@@ -3558,6 +3559,16 @@ def period_numeric_rows(read=read_local):
     row, = yanggesi["encounter_contexts"]
     add(PERIOD_CN2002_YANGGESI, "encounter_contexts", 0, row, yanggesi["source"], "REPORTED_WILD_CAPTURE", row["name"])
     out[-1]["later_static_comparison"] = yanggesi["comparison"]
+    gold_black = load(PREFIX + PERIOD_CN2003_GOLD_BLACK[0], PERIOD_CN2003_GOLD_BLACK[1], read)
+    no_promotion(gold_black)
+    sources = {s["id"]: s for s in gold_black["sources"]}
+    for i, row in enumerate(gold_black["context_rows"]):
+        add(PERIOD_CN2003_GOLD_BLACK, "context_rows", i, row, sources[row["source_id"]],
+            "REPORTED_GROWTH_CONTEXT", row["name"])
+        out[-1]["historical_static_comparison"] = gold_black["comparison"]["black" if i == 0 else "gold"]
+    for i, row in enumerate(gold_black["partial_numeric_rows"]):
+        add(PERIOD_CN2003_GOLD_BLACK, "partial_numeric_rows", i, row, sources[row["source_id"]],
+            "REPORTED_PARTIAL_PANEL", row["name"])
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4147,7 +4158,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":16,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":16,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4245,6 +4256,28 @@ def verify_period_numeric(rows):
             and comparison["taiwan_catalogue"]["prior_conditional_exclusions"] == 28
             and comparison["taiwan_catalogue"]["new_numeric_positions"] == 0,
             "Yanggesi retained element conflict and prior numeric replay")
+    gb_rows = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN2003_GOLD_BLACK[1]]
+    black, = select_period_numeric(gb_rows, name="朵巴奈特", kind="REPORTED_GROWTH_CONTEXT")
+    gold, = select_period_numeric(gb_rows, name="朵拉比斯", kind="REPORTED_GROWTH_CONTEXT")
+    endpoint, = select_period_numeric(gb_rows, name="朵拉比斯", kind="REPORTED_PARTIAL_PANEL")
+    bc, gc = black["historical_static_comparison"], gold["historical_static_comparison"]
+    require(black["record"]["stage_and_author_conflicts_retained"]
+            and not black["record"]["actual_6_0_issuance_verified"]
+            and bc["template_ids"] == [811,979] and bc["skills"] == [[1,2],[1,2,541]]
+            and bc["matched_both"] + bc["excluded_both"] == bc["eligible_prior_positions"] == 147
+            and bc["new_numeric_positions"] == 0 and not bc["exact_variant_identity_verified"],
+            "Black tyranno historical skill boundary")
+    require(gold["record"]["attack_upper_endpoint_conflict"] == [1.98,2.05]
+            and gc["reported_marginal_intervals_contained"] == [True]*4
+            and gc["recommendations_not_new_numeric_samples"]
+            and not gc["reported_joint_population_verified"], "Gold flight range and recommendation boundary")
+    require(endpoint["record"]["panel"] == [1209,None,None,None]
+            and endpoint["record"]["level"] == 120 and endpoint["record"]["rebirth_count"] == 0
+            and endpoint["record"]["initial_panel"] is None
+            and endpoint["record"]["reported_combat_growth_total"] == "5.0222"
+            and endpoint["record"]["matching_exact_endpoint_groups"] == []
+            and not endpoint["record"]["individual_birth_or_full_trajectory_verified"],
+            "Gold flight incomplete endpoint boundary")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")

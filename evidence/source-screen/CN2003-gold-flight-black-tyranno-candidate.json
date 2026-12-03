@@ -1,0 +1,546 @@
+{
+  "schema": "stoneage.pet.cn2003.gold_flight_black_tyranno_candidate.r1",
+  "date": "2026-12-03",
+  "status": "QUALIFIED_DATED_PLAYER_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+  "scope": "Two dated mainland PC player discussion pages; reported acquisition, skill/version distinctions and partial numeric observations; comparison against existing pinned data only.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "c4d4996e84646cf4ba91ec8dda790814467d8730",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/zhqu/sta/article/2003-05-04/4249.shtml?from=wap",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-05-04/4249.shtml",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-05-07/4590.shtml?from=wap",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-05-07/4590.shtml"
+    ],
+    "accepted_run": 47141581749,
+    "accepted_job": 144378236150,
+    "active_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "no_match_not_proof_of_novelty": true
+  },
+  "sources": [
+    {
+      "id": "BLACK",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-05-04/4249.shtml?from=wap",
+      "date": "2003-05-04",
+      "title": "宠物讨论：朵巴耐特",
+      "locator": "rendered lines 27–30",
+      "access": "RENDERED_WEB_TEXT",
+      "qualification": "DATED_MULTIPLE_PLAYER_DISCUSSION_NOT_OPERATOR",
+      "raw_html_sha256": null,
+      "raw_http_bytes": null
+    },
+    {
+      "id": "GOLD",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-05-07/4590.shtml?from=wap",
+      "date": "2003-05-07",
+      "title": "宠物讨论：朵拉比斯",
+      "locator": "rendered lines 27–31",
+      "access": "RENDERED_WEB_TEXT",
+      "qualification": "DATED_MULTIPLE_PLAYER_DISCUSSION_NOT_OPERATOR",
+      "raw_html_sha256": null,
+      "raw_http_bytes": null
+    }
+  ],
+  "pins": {
+    "gold_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-23-flying-dragons.json",
+      "git_blob": "953a755fbbeb1e49ab4b7d1a11b0f3d9ecd1c94d",
+      "pointer": [
+        "rows",
+        3
+      ]
+    },
+    "black_catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "git_blob": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011",
+      "pointer": [
+        "rows",
+        4
+      ]
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "later_routes": {
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "later_map_headers": {
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    "prior_2011_exchange": {
+      "path": "research/recovered/STONEAGE-PET85-YEAR2011-CN85-TW-OFFICIAL-PET-EVENT-CANDIDATES-R1.json",
+      "git_blob": "e6a6fce5f548203c09d9a8c1caca4a2c4dd0dbf4",
+      "pointer": [
+        "exact_event_contracts",
+        "2011_CN_JAN26_FEB09"
+      ]
+    }
+  },
+  "context_rows": [
+    {
+      "source_id": "BLACK",
+      "name": "朵巴奈特",
+      "alternate_title_spelling": "朵巴耐特",
+      "qualification": "DATED_PLAYER_REPORTED_VERSION_AND_SKILL_CONTEXT",
+      "reported_elements": [
+        0,
+        0,
+        4,
+        6
+      ],
+      "authors": [
+        {
+          "label": "边缘1999",
+          "reported_opened_version": "4.0",
+          "reported_lv1_capture_available_as_of_article": false,
+          "growth_approx": [
+            "10.2",
+            "2.3",
+            "1.7",
+            "1.3X"
+          ],
+          "wild_growth_claim_max": 5.2
+        },
+        {
+          "label": "快要杀人",
+          "future_version": "6.0",
+          "projected_lv1_opening": true,
+          "projected_skill": "狂暴攻击",
+          "reported_skill_effects": {
+            "attack_increase_pct": 100,
+            "defense_decrease_pct": 30,
+            "hit_rate_decrease_pct": 30,
+            "repeat_attack_possible": true
+          },
+          "skill_effects_runtime_verified": false
+        },
+        {
+          "label": "水柔剑法",
+          "reported_wild_location": "火城外面周围地区",
+          "reported_lv1_unavailable": true,
+          "reported_growth_range_unspecified_stage": [
+            5.6,
+            6
+          ]
+        },
+        {
+          "label": "赛特boss",
+          "reported_lv1_unavailable": true,
+          "reported_special_skill": "无",
+          "reported_wild_level_label": "9x",
+          "reported_combat_growth": [
+            4.6,
+            5
+          ],
+          "other_reported_growth": 5.1,
+          "reported_wild_location": "火城外面"
+        }
+      ],
+      "stage_and_author_conflicts_retained": true,
+      "actual_6_0_issuance_verified": false,
+      "official_capture_verified": false,
+      "official_skill_verified": false,
+      "reported_opening_claims_are_not_actual_release_evidence": true
+    },
+    {
+      "source_id": "GOLD",
+      "name": "朵拉比斯",
+      "qualification": "DATED_PLAYER_REPORTED_BIRTH_GROWTH_AND_ACQUISITION_CONTEXT",
+      "reported_elements": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "reported_birth_bounds": [
+        [
+          40,
+          48
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "growth_reports": [
+        {
+          "author": "中国网5花溪渔隐",
+          "raw_order_high_low": [
+            [
+              9.78,
+              9.375
+            ],
+            [
+              2.05,
+              1.819
+            ],
+            [
+              1.531,
+              1.36
+            ],
+            [
+              1.646,
+              1.493
+            ]
+          ],
+          "reported_combat_total_approx": 5.21
+        },
+        {
+          "author": "边缘1999",
+          "raw_order_high_low": [
+            [
+              9.78,
+              9.375
+            ],
+            [
+              1.98,
+              1.819
+            ],
+            [
+              1.531,
+              1.36
+            ],
+            [
+              1.646,
+              1.493
+            ]
+          ]
+        },
+        {
+          "author": "xinglin200",
+          "raw_order_high_low": [
+            [
+              9.78,
+              9.375
+            ],
+            [
+              1.98,
+              1.819
+            ],
+            [
+              1.531,
+              1.36
+            ],
+            [
+              1.646,
+              1.493
+            ]
+          ],
+          "explicit_borrowed_source": "SACHMX B6"
+        }
+      ],
+      "independent_growth_tables_not_assumed": true,
+      "attack_upper_endpoint_conflict": [
+        1.98,
+        2.05
+      ],
+      "reported_acquisition": [
+        {
+          "type": "QUEST",
+          "label": "卡坦的愿望",
+          "task_inputs_context": "four chickens and four fish as reported; chicken level 25 reported",
+          "prior_route_already_known": true
+        },
+        {
+          "type": "CARD",
+          "label": "第三弹来吉卡",
+          "actual_grant_verified": false
+        }
+      ],
+      "reported_riding_context": "4.0九大骑宠；亚伊欧庄园家族成员或骑乘证",
+      "recommendations_not_observed_panels": [
+        {
+          "author": "中国网5花溪渔隐",
+          "panel": [
+            46,
+            10,
+            7,
+            7
+          ]
+        },
+        {
+          "author": "边缘1999",
+          "panel": [
+            46,
+            9,
+            7,
+            7
+          ]
+        }
+      ],
+      "official_birth_verified": false,
+      "official_reward_verified": false,
+      "official_skill_verified": false,
+      "growth_endpoint_conflict_preserved": true
+    }
+  ],
+  "partial_numeric_rows": [
+    {
+      "source_id": "GOLD",
+      "name": "朵拉比斯",
+      "qualification": "REPORTED_PARTIAL_UNREBORN_ENDPOINT",
+      "author": "coolabel",
+      "level": 120,
+      "rebirth_count": 0,
+      "hp": 1209,
+      "attack": null,
+      "defense": null,
+      "agility": null,
+      "reported_combat_growth_total": "5.0222",
+      "initial_panel": null,
+      "individual_birth_or_full_trajectory_verified": false,
+      "checked_catalogue_positions": 116,
+      "matching_exact_endpoint_groups": [],
+      "distinct_panel_or_individual_verified": false,
+      "panel": [
+        1209,
+        null,
+        null,
+        null
+      ],
+      "checked_catalogue_positions_at_level120": 0,
+      "checked_catalogue_positions_with_hp1209": 0,
+      "rebirth_qualification": "PLAYER_REPORTED_UNREBORN",
+      "template_join": null,
+      "conditional_hp_growth_if_reported_birth_range_applies": {
+        "level_intervals": 119,
+        "assumed_birth_hp_range": [
+          40,
+          48
+        ],
+        "derived_range": [
+          9.756303,
+          9.823529
+        ],
+        "same_individual_birth_verified": false,
+        "not_observed_growth": true
+      }
+    }
+  ],
+  "comparison": {
+    "black": {
+      "template_ids": [
+        811,
+        979
+      ],
+      "master_pointers": [
+        [
+          "pet_flag_1_field_projections",
+          295
+        ],
+        [
+          "pet_flag_1_field_projections",
+          333
+        ]
+      ],
+      "row_hashes": [
+        "5295b02d170744095c1bea9e63449f833e77bbf75d8ca5cd815f9bb2df9c7f57",
+        "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef"
+      ],
+      "conditional_birth_bounds": [
+        [
+          52,
+          68
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "skills": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          541
+        ]
+      ],
+      "skill_541_later_label": "狂暴攻击",
+      "skill_541_later_callback": "PETSKILL_WildViolentAttack",
+      "same_template_numerical_model": true,
+      "source_numeric_positions_reused": 570,
+      "eligible_prior_positions": 147,
+      "matched_both": 84,
+      "excluded_both": 63,
+      "new_numeric_positions": 0,
+      "later_routes": [
+        {
+          "template_id": 811,
+          "pointer": [
+            "rows",
+            295
+          ],
+          "positive_references": 46,
+          "level1_references": 4,
+          "first_high_route": {
+            "floor": 705,
+            "group_id": 897,
+            "instance_id": 1940,
+            "level": [
+              90,
+              95
+            ]
+          },
+          "first_level1_route": {
+            "floor": 8016,
+            "group_id": 1128,
+            "instance_id": 1644,
+            "level": [
+              1,
+              1
+            ],
+            "map_header_missing": true
+          }
+        },
+        {
+          "template_id": 979,
+          "pointer": [
+            "rows",
+            333
+          ],
+          "positive_references": 4,
+          "level1_references": 4,
+          "first_level1_route": {
+            "floor": 7025,
+            "map_header_name": "饲养丛林",
+            "group_id": 1389,
+            "instance_id": 1973,
+            "level": [
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "historical_2003_lv1_absence_not_contradicted_by_later_static_routes": true,
+      "prior_2011_exchange_reused": true,
+      "exact_variant_identity_verified": false
+    },
+    "gold": {
+      "template_id": 274,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        164
+      ],
+      "row_sha256": "ac5e168832416529fc5e32d9694a518d5699cc43e5f2243f0af3d754f2e5f9f3",
+      "conditional_birth_bounds": [
+        [
+          39,
+          53
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "reported_birth_bounds": [
+        [
+          40,
+          48
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "reported_marginal_intervals_contained": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "reported_joint_population_verified": false,
+      "catalogue_positions_reused": 116,
+      "reported_recommended_panel_also_in_catalogue": [
+        46,
+        9,
+        7,
+        7
+      ],
+      "recommended_panel_catalogue_pointer_lines": [
+        111,
+        111
+      ],
+      "recommendations_not_new_numeric_samples": true,
+      "later_static_route": {
+        "floor": 9000,
+        "group_id": 1305,
+        "instance_id": 341,
+        "level": [
+          1,
+          1
+        ],
+        "map_header_missing": true
+      },
+      "quest_reward_not_disproved_by_later_static_route": true
+    }
+  },
+  "summary": {
+    "candidate_period_pages": 2,
+    "candidate_context_rows": 2,
+    "candidate_partial_endpoint_rows": 1,
+    "previous_numeric_positions_reused": 686,
+    "new_complete_trajectories": 0,
+    "new_original_server_bytes": 0,
+    "official_closures": 0,
+    "qualified_period_pages": 2,
+    "qualified_context_rows": 2,
+    "qualified_partial_endpoint_rows": 1,
+    "new_independent_complete_panels": 0,
+    "source_content_dedup_scope": "URL forms checked in both pinned trees; catalogue endpoint and recommendation compared; shared historical claims and reused ranges not counted as independent observations."
+  },
+  "next": "Seek genuinely distinct original same-build grant, growth, or skill execution evidence for other unresolved pets; reopen these two only on materially changed evidence. Preserve dated claims separately from later static configurations."
+}
