@@ -8,7 +8,7 @@ from hashlib import sha256
 from itertools import product
 import json
 from struct import pack, unpack
-from pet_source_screen_query import load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY, PERIOD_SHEEP_HONOR
+from pet_source_screen_query import BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_CN_HORSE_HISTORY, PERIOD_SHEEP_HONOR
 from pet_native_evidence import read_local, require
 
 BASE = ("TW-catalogue-25-tyranno.json", "41c766eb245ca04bd4f05b37c3ab6c9568f8d011")
@@ -478,6 +478,8 @@ def verify_category_10():
                       "candidate_panel_count": len(tally) if tally is not None else None,
                       "compositions": 178750 if tally is not None else 0}
         require(all(expected[k] == val for k, val in row_counts.items()), "cat10 replay " + row["name"])
+        if tid == 95:
+            verify_bruton_guardian_panel_comparison(row, tally)
         total.update({"positions": len(values), "distinct_tuples_within_labels": row_counts["distinct"],
                       "zero_panels": zero, "zero_growth": zg, "printed_total_difference": delta})
         if tally is not None:
@@ -494,6 +496,31 @@ def verify_category_10():
     require(sum(len(r["cn_exact_label_positions"]) for r in data["rows"]) == 28
             and sum(len(r["tw_exact_label_positions"]) for r in data["rows"]) == 45, "cat10 portrait scope")
     print("PET_HUMAN_DRAGON_REPLAY_PASS positions=2546 eligible=1386 matches=1076 exclusions=310 official_closures=0")
+
+
+def verify_bruton_guardian_panel_comparison(row, primary_tally):
+    record = load(PREFIX + BRUTON_SAVED_JOIN[0], BRUTON_SAVED_JOIN[1], read_local)
+    no_promotion(record)
+    comparison = record["player_catalogue_panel_comparison"]
+    require(row["web_id"] == 77 and comparison["candidate_template_ids"] == [95, 696], "Bruton comparison scope")
+    guardian_tally = replay(comparison["guardian_model"])
+    overlap = {"primary_only": 0, "guardian_only": 0, "both": 0, "neither": 0}
+    outcomes = {(True, False): "primary_only", (False, True): "guardian_only",
+                (True, True): "both", (False, False): "neither"}
+    guardian_matches = []
+    for group in row["sample_groups"]:
+        lo, hi = group["lines"]
+        values = group["values"]
+        panel = tuple(values[2:6])
+        if values[:2] != [0, 1] or not any(panel):
+            continue
+        guardian_match = bool(guardian_tally[panel])
+        overlap[outcomes[bool(primary_tally[panel]), guardian_match]] += hi - lo + 1
+        if guardian_match:
+            guardian_matches.append([lo, hi])
+    require(overlap == comparison["overlap"]
+            and sum(overlap.values()) == comparison["complete_level_one_rebirth_zero_positions"]
+            and guardian_matches == comparison["guardian_match_line_groups"], "Bruton guardian comparison replay")
 
 
 

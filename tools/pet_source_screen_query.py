@@ -456,6 +456,7 @@ PERIOD_TW_WHITE_TIGER = ("TW-catalogue-54-white-tiger-full-sample-delta.json", "
 
 
 PERIOD_CN_ZOO_CAVE = ("CN2012-zoo-cave-acquisition-candidate.json", "91c6c9d24f3d88c28dc5320eea33e0db4e35b4d6")
+BRUTON_SAVED_JOIN = ("bruton-saved-config-visual-join.json", "78996041a7984d5855aa90f57f1b25387247832b")
 
 
 def period_numeric_rows(read=read_local):
@@ -3495,6 +3496,20 @@ def period_numeric_rows(read=read_local):
     for i, row in enumerate(evolution["rows"]):
         add(evolution_pin, "rows", i, row, evolution["sources"][row["source_id"]],
             "REPORTED_EVOLUTION_PANEL", row["name"], row["candidate_references"])
+    bruton = load(PREFIX + BRUTON_SAVED_JOIN[0], BRUTON_SAVED_JOIN[1], read)
+    no_promotion(bruton)
+    for pin_name, pointer, name in (
+        ("parent", bruton["parent_pointer"], "布鲁顿"),
+        ("tw_player_catalogue", bruton["player_catalogue_panel_comparison"]["catalogue_pointer"], "布魯頓"),
+    ):
+        pin = bruton["pins"][pin_name]
+        matches = [row for row in out if row["source"]["path"] == pin["path"]
+                   and row["source"]["git_blob"] == pin["git_blob"] and row["source"]["pointer"] == pointer]
+        require(len(matches) == 1 and matches[0]["name"] == name, "Bruton exact comparison parent")
+        matches[0]["saved_configuration_and_visual_comparison"] = {
+            "source": {"path": PREFIX + BRUTON_SAVED_JOIN[0], "git_blob": BRUTON_SAVED_JOIN[1]},
+            "record": bruton,
+        }
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4714,6 +4729,15 @@ def verify_period_numeric(rows):
                 == [144, 470, 144, 470]
             and bruton["source_scoped_comparison"]["candidate_selector"] is None,
             "Bruton capture and distinct exchange input; preserve both same-name positions per program")
+    attached = [row for row in rows if "saved_configuration_and_visual_comparison" in row]
+    require([row["name"] for row in attached] == ["布鲁顿", "布魯頓"], "Bruton two existing parents only")
+    comparison = bruton["saved_configuration_and_visual_comparison"]["record"]
+    config = comparison["saved_server"]
+    require(config["encounters"]["level_one"]["enemy_instance_id"] == 981
+            and config["reward"]["instance_id"] == 481
+            and config["reward"]["template_id"] == config["template_id"] == 95
+            and comparison["client_visual_comparison"]["selected_for_2012"] is None
+            and not bruton["candidate_references"], "Bruton scope separation in query output")
     skills2004 = {r["name"]: r["reported_skill_context"]["record"] for r in rows
                   if r["source"]["git_blob"] == PERIOD_RANGES[1] and "reported_skill_context" in r}
     require(set(skills2004) == {"佩露夏","凯恩","艾迪希洛"}, "2004 skill overlay scope")
