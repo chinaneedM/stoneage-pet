@@ -1,0 +1,430 @@
+{
+  "schema": "stoneage.pet.cn2003.spirit_king_acquisition_candidate.r1",
+  "date": "2026-12-03",
+  "status": "QUALIFIED_PERIOD_PLAYER_CONTEXT_NOT_OFFICIAL_REWARD",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "scope": "Dated PC player account, source-scoped static comparisons, no official historical issuance or gameplay promotion.",
+  "preflight": {
+    "base_commit": "7d1251065cd4f83f313ac153fe7acf4edb033371",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html?_platform=PC",
+      "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html"
+    ],
+    "accepted_run": 47137691225,
+    "accepted_job": 144364218405,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ],
+    "control_hits": {
+      "active": 13,
+      "historical": 3
+    }
+  },
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/content/2003-8-8/n447_364021.html?_platform=PC",
+    "date": "2003-08-08",
+    "author": "寂寞",
+    "title": "精灵王任务心得",
+    "qualification": "DATED_PLAYER_FIRST_PERSON_ACCOUNT",
+    "access": "RENDERED_WEB_TEXT",
+    "raw_http_bytes": null,
+    "raw_html_sha256": null,
+    "body_locator": "lines 19–26",
+    "exact_version": null,
+    "server": null
+  },
+  "duplicate_mirror": {
+    "url": "https://blog.shiqi.so/shiqi255.htm",
+    "qualification": "LATER_REPUBLICATION_MATCHING_REPORTED_PANEL_AND_TEXT_NOT_NEW_WITNESS"
+  },
+  "pins": {
+    "prior_reward": {
+      "path": "research/recovered/STONEAGE-PET62-CN25-GIFT-BLACKSHEEP-QINGLONG-TW1-SOURCE-GRADE-R1.json",
+      "git_blob": "e09b837934304b17b4d692cabeccdfa9faf82b9d",
+      "pointer": [
+        "CN2_5_20020520_firstperson_black_sheep"
+      ]
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "conditional": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "birth_model": {
+      "path": "tools/stoneage_pet_growth_model.py",
+      "git_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+    },
+    "panel_model": {
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "git_blob": "364005a85983a93a286873bcd2f94b71a14da06b"
+    },
+    "routes": {
+      "path": "research/pets/PET-HIGH-FIRST-45-BULK-ACQUISITION-R1.json",
+      "git_blob": "5273e2c3f6a71fa9ea8a2f7b51139f280a9e9808"
+    },
+    "floors": {
+      "path": "research/pets/PET-HIGH-FIRST-45-FLOOR-REFERENCES-R1.json",
+      "git_blob": "fa15a2a93ed820160571aef28294c029d5196666"
+    },
+    "later_maps": {
+      "path": "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json",
+      "git_blob": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    },
+    "prior_frog": {
+      "path": "evidence/source-screen/CN2003-bangen-thunder-and-lion-frog-candidate.json",
+      "git_blob": "3dcacf61acf5338fe9a091df648a796b58fd2f34"
+    },
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-26-compressed.json",
+      "git_blob": "eb57707b0d7c99b0a4c3eb063fb8af28d3bca29e",
+      "pointer": [
+        "rows",
+        4
+      ]
+    },
+    "legacy": {
+      "path": "evidence/source-screen/legacy-antelope-catalogue-joint-birth.json",
+      "git_blob": "c03c6f611147527c796a5a9546129953d72ebbfb",
+      "pointer": [
+        "rows",
+        4
+      ]
+    }
+  },
+  "wild_capture_contexts": [
+    {
+      "name_as_written": "洛克司",
+      "comparison_name": "洛克斯",
+      "name_variant_not_official_identity": true,
+      "reported_level": 1,
+      "reported_location": "水界",
+      "not_direct_quest_reward": true,
+      "source_guide_cross_reference": "https://news.17173.com/z/stoneage/renwu/sa25_02.htm",
+      "template_id": 85,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        47
+      ],
+      "source_row_sha256": "b827203077b4e8b9a18fa2d66b83623da93c4aa0b52440b12d1bb299f885f600",
+      "saved_route_pointer": [
+        "projection",
+        "mixed25_template_routes",
+        35
+      ],
+      "area_pointer": [
+        "projection",
+        "area_metadata",
+        656
+      ],
+      "floor": 30692,
+      "area": 695,
+      "group": 847,
+      "raw_rectangle": [
+        1,
+        1,
+        80,
+        80
+      ],
+      "instances": [
+        {
+          "id": 477,
+          "level": [
+            1,
+            1
+          ],
+          "pointer": [
+            "projection",
+            "instance_metadata",
+            185
+          ],
+          "route": [
+            695,
+            0,
+            847,
+            1,
+            477,
+            10,
+            1
+          ]
+        },
+        {
+          "id": 1701,
+          "level": [
+            100,
+            100
+          ],
+          "pointer": [
+            "projection",
+            "instance_metadata",
+            696
+          ],
+          "route": [
+            695,
+            0,
+            847,
+            2,
+            1701,
+            10,
+            10
+          ]
+        }
+      ],
+      "same_archive_map": {
+        "pointer": [
+          "rows",
+          224
+        ],
+        "filename": "30692.dat",
+        "sha256": "fca6b347262fcd718df914b0d09a9aa531674fa7f519a0d9b21fd4ec22bdd2cf",
+        "width": 80,
+        "height": 80
+      },
+      "later_map": {
+        "pointer": [
+          "rows",
+          241
+        ],
+        "name": "天空之岛水之界",
+        "blob": "80f01f7dab7c8d4dc9c4cebfd326ce3cd5775864"
+      },
+      "official_capture_verified": false,
+      "name": "洛克司",
+      "qualification": "DATED_PLAYER_REPORTED_WILD_CAPTURE",
+      "location_precision": "REPORTED_NAMED_MAP",
+      "same_deployment_verified": false
+    },
+    {
+      "name_as_written": "里昂蛙",
+      "reported_level": 1,
+      "reported_location": "火界",
+      "not_direct_quest_reward": true,
+      "prior_context_pointer": [
+        "encounter_contexts",
+        1
+      ],
+      "template_id": 791,
+      "saved_route_pointer": [
+        "projection",
+        "mixed25_template_routes",
+        121
+      ],
+      "floor": 30693,
+      "group": 848,
+      "instances": [
+        {
+          "id": 1624,
+          "level": [
+            1,
+            1
+          ],
+          "pointer": [
+            "projection",
+            "instance_metadata",
+            672
+          ],
+          "route": [
+            696,
+            0,
+            848,
+            1,
+            1624,
+            10,
+            1
+          ]
+        },
+        {
+          "id": 1703,
+          "level": [
+            100,
+            100
+          ],
+          "pointer": [
+            "projection",
+            "instance_metadata",
+            697
+          ],
+          "route": [
+            696,
+            0,
+            848,
+            2,
+            1703,
+            10,
+            20
+          ]
+        }
+      ],
+      "new_original_configuration": false,
+      "official_capture_verified": false,
+      "name": "里昂蛙",
+      "qualification": "DATED_PLAYER_REPORTED_WILD_CAPTURE",
+      "location_precision": "REPORTED_NAMED_MAP",
+      "same_deployment_verified": false
+    }
+  ],
+  "summary": {
+    "candidate_period_sources": 1,
+    "candidate_context_rows": 3,
+    "original_server_bytes_added": 0,
+    "official_closures": 0,
+    "qualified_period_source_records": 1,
+    "qualified_context_rows": 3,
+    "distinct_reported_panel_in_checked_scope": 1,
+    "independent_individual_verified": false
+  },
+  "next": "Seek exact same-build reward generation or frog exchange/grant callbacks; if unavailable rotate to Yanggesi dated capture evidence and original encounter comparisons. Do not recount the earlier black sheep reward or frog route as new configuration.",
+  "reward_rows": [
+    {
+      "source_label": "黑羊",
+      "level": 1,
+      "role": "REPORTED_DIRECT_QUEST_REWARD",
+      "printed_panel": [
+        9,
+        10,
+        9,
+        52
+      ],
+      "hp_inferred": 52,
+      "order_of_other_three_fields_explicit": false,
+      "friend_max_reported_hp": 57,
+      "friend_other_stats": null,
+      "rebirth_count": null,
+      "official_reward_verified": false,
+      "earlier_reward_already_documented": true,
+      "identity_context": {
+        "reference_url": "https://news.17173.com/z/stoneage/chongwu/pet10.htm",
+        "reference_scope": "Already indexed undated legacy catalogue; name/nickname bridge, player range and product acquisition claim, not same deployment.",
+        "name_candidate": "邦达霍恩",
+        "template_name": "邦達霍恩",
+        "template_id": 315,
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          177
+        ],
+        "row_sha256": "bae2892dc4d4c986b9ffb328eb186948a80f5a3ea64e4ffc1c5a7a83ef5cc22c",
+        "elements": [
+          0,
+          0,
+          50,
+          50
+        ],
+        "skill_slot_capacity": 7,
+        "reported_marginal_ranges": [
+          [
+            48,
+            57
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            12
+          ]
+        ],
+        "same_individual_identity_verified": false
+      },
+      "conditional_model": {
+        "template_base": [
+          20,
+          28,
+          20,
+          32
+        ],
+        "init_num": 30,
+        "offset_range": [
+          -2,
+          2
+        ],
+        "allocation_total": 10,
+        "allocation_compositions": 286,
+        "enumerated_offset_allocation_combinations": 178750,
+        "panel_order": [
+          "hp",
+          "attack",
+          "defense",
+          "agility"
+        ],
+        "all_distinct_plausible_panels": [
+          {
+            "panel": [
+              52,
+              9,
+              10,
+              9
+            ],
+            "matching_compositions": 100
+          },
+          {
+            "panel": [
+              52,
+              9,
+              9,
+              10
+            ],
+            "matching_compositions": 126
+          },
+          {
+            "panel": [
+              52,
+              10,
+              9,
+              9
+            ],
+            "matching_compositions": 1139
+          }
+        ],
+        "original_field_order_verified": false,
+        "probability_computed": false,
+        "conditional_model_replay": "ECMASCRIPT_ENUMERATION_WITH_FLOAT32_HP_AND_DOUBLE_ATTACK_DEFENSE",
+        "official_birth_verified": false,
+        "bounds": [
+          [
+            46,
+            64
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "distinct_panels": 875
+      },
+      "name": "黑羊",
+      "qualification": "DATED_PLAYER_REPORTED_DIRECT_QUEST_REWARD",
+      "panel_dedup": {
+        "checked_catalogue_positions": 11,
+        "checked_legacy_single_panels": 1,
+        "matching_catalogue_lines": [],
+        "matching_legacy_panel": false,
+        "distinct_numeric_panel_in_checked_scope": true,
+        "independent_individual_verified": false
+      }
+    }
+  ]
+}

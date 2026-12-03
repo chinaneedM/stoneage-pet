@@ -463,6 +463,7 @@ PERIOD_BRUTON_REBIRTH = ("TW2012-bruton-rebirth-trajectory-candidate.json", "743
 PERIOD_BRUTON_FORUM_DANA = ("CN-bruton-forum-and-dana-actor-candidate.json", "954d8feaf97e78c0a698ee69bc729d3eeb0af39e")
 PERIOD_CN_THUNDER_FROG = ("CN2003-bangen-thunder-and-lion-frog-candidate.json", "3dcacf61acf5338fe9a091df648a796b58fd2f34")
 PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885bdc99c728b946752812be812c00ecfafad")
+PERIOD_CN2003_SPIRIT_KING = ("CN2003-spirit-king-acquisition-candidate.json", "ecb4d2bd5729e450d4db5b022469b43e1531681b")
 
 
 def period_numeric_rows(read=read_local):
@@ -3545,6 +3546,12 @@ def period_numeric_rows(read=read_local):
     row, = bangen["encounter_contexts"]
     add(PERIOD_CN2001_BANGEN, "encounter_contexts", 0, row, bangen["source"], "REPORTED_WILD_CAPTURE", row["name"])
     out[-1]["saved_route_comparison"] = bangen["comparison"]
+    spirit = load(PREFIX + PERIOD_CN2003_SPIRIT_KING[0], PERIOD_CN2003_SPIRIT_KING[1], read)
+    no_promotion(spirit)
+    for i, row in enumerate(spirit["reward_rows"]):
+        add(PERIOD_CN2003_SPIRIT_KING, "reward_rows", i, row, spirit["source"], "REPORTED_QUEST_REWARD", row["name"])
+    for i, row in enumerate(spirit["wild_capture_contexts"]):
+        add(PERIOD_CN2003_SPIRIT_KING, "wild_capture_contexts", i, row, spirit["source"], "REPORTED_WILD_CAPTURE", row["name"])
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4134,7 +4141,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":13,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":15,"REPORTED_QUEST_REWARD":1,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4181,6 +4188,19 @@ def verify_period_numeric(rows):
             and context["reported_capture_vicinities"] == [[510,502],[503,573]]
             and [bounds[0] <= x <= bounds[2] and bounds[1] <= y <= bounds[3] for x,y in context["reported_capture_vicinities"]]
             == comparison["reported_capture_points_inside_normalized_bounds"] == [True,True], "conditional rectangle check")
+    spirit_rows = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN2003_SPIRIT_KING[1]]
+    reward, = select_period_numeric(spirit_rows, name="黑羊", kind="REPORTED_QUEST_REWARD")
+    require(reward["record"]["printed_panel"] == [9,10,9,52]
+            and not reward["record"]["order_of_other_three_fields_explicit"]
+            and reward["record"]["earlier_reward_already_documented"]
+            and reward["record"]["rebirth_count"] is None
+            and not reward["record"]["official_reward_verified"], "Spirit King reward evidence boundary")
+    wild = select_period_numeric(spirit_rows, kind="REPORTED_WILD_CAPTURE")
+    require([(r["name"], r["record"]["floor"], r["record"]["group"]) for r in wild]
+            == [("洛克司",30692,847),("里昂蛙",30693,848)]
+            and all(r["record"]["not_direct_quest_reward"] and not r["record"]["official_capture_verified"]
+                    and [a["level"] for a in r["record"]["instances"]] == [[1,1],[100,100]]
+                    for r in wild), "Spirit King wild versus reward roles")
     require(len([r for r in rows if r["kind"]=="REPORTED_WILD_CAPTURE" and r["record"]["location_precision"]=="RELATIVE_UNRESOLVED_REFERENCE"])==7,"relative locations retained")
     require(all(not r["candidate_references"] for r in rows if r["kind"] in ("REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT")),"no wild template join")
     require(select_period_numeric(rows,name="奇宝",kind="REPORTED_GROWTH_CONTEXT")[0]["record"]["initial_panel"] is None,"selection reference not raw panel")
