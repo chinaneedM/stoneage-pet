@@ -925,8 +925,13 @@
       "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html"
     ],
     "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
-    "archive_control": "https://news.17173.com/z/stoneage/content/2001-6-14/n822_739098.html?_platform=PC",
-    "rule": "Already recovered 2001 eight-level trajectory is positive control only; inspect prior hits before accepting any new row."
+    "archive_control": "https://news.17173.com/z/stoneage/content/2001-6-14/n822_739098.html",
+    "rule": "Already recovered 2001 eight-level trajectory is positive control only; inspect prior hits before accepting any new row.",
+    "control_correction": {
+      "failed_run": 47095871088,
+      "failed_job": 144216538185,
+      "reason": "Control used a tracking query absent in exact stored URL; non-Sina URL normalization intentionally preserves query semantics. Corrected from exact pinned prior_blue.new_source.url; do not relax matching for arbitrary query parameters."
+    }
   },
   "summary": {
     "candidate_urls": 3,
