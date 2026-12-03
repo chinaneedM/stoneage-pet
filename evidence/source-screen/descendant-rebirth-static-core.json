@@ -1,0 +1,340 @@
+{
+  "schema": "stoneage.pet.descendant_rebirth_static_core.r1",
+  "date": "2026-12-04",
+  "status": "STATIC_CORE_CALL_CHAIN_RESOLVED_RUNTIME_UNVERIFIED",
+  "scope": "Retained community descendant implementation, not certified official historical PC deployment.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "base": {
+    "pet_commit": "1dfb6855bddf94e465248139794f12234a0e4ae0",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+  },
+  "upstream": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "source": {
+      "path": "gmsv/src/npc/npc_transmigration.c",
+      "git_blob": "adf3b3c07053e8ed120cb614203f71de65c0eb8e",
+      "lines": [
+        1435,
+        1754
+      ],
+      "bytes": 52693
+    },
+    "version": {
+      "path": "gmsv/src/include/version.h",
+      "git_blob": "af6c866fd609a39e2960236275f6bf39e7f47b2c",
+      "flags": [
+        {
+          "line": 84,
+          "name": "_PET_TRANS",
+          "defined": true
+        },
+        {
+          "line": 511,
+          "name": "_PET_2TRANS",
+          "defined": true
+        }
+      ],
+      "compiled_binary_verified": false
+    },
+    "total_function": {
+      "path": "gmsv/src/char/char_data.c",
+      "git_blob": "924238fa29c5fd06024721493e509c2bae305e59",
+      "lines": [
+        1726,
+        1761
+      ]
+    },
+    "creation_function": {
+      "path": "gmsv/src/char/enemy.c",
+      "git_blob": "65e5a2e352253a214407f07425427f539db5e863",
+      "lines": [
+        2461,
+        2563
+      ]
+    }
+  },
+  "prior": {
+    "npc_receipt": {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/recovered/STONEAGE-GAMEPLAY01-ORIGINAL-FAMILY-ARENA-PET-REBIRTH-R1.json",
+      "git_blob": "d0e35bef1a60fdff1822a3b48c0c5230220e81f4",
+      "scope": "Mixed25 NPC parameter only; do not assert same deployment"
+    },
+    "growth_core": {
+      "path": "research/mechanics/STONEAGE-PET-GROWTH-CORE-R1.md",
+      "git_blob": "568f461f31370a1b537d42791a1d333597672e77",
+      "scope": "already documented ordinary growth, not new evidence"
+    },
+    "historical_pairs": {
+      "path": "evidence/source-screen/CN2002-2003-rebirth-trajectories-candidate.json",
+      "git_blob": "a4426f5c593398bfb6a97b117f6502a2568eaa40",
+      "scope": "player testimony, no hidden parameter values"
+    }
+  },
+  "eligibility": {
+    "selected_pet": {
+      "lines": [
+        1435,
+        1471
+      ],
+      "min_level": 80,
+      "fusion_flag_1_excluded": true,
+      "ridden_excluded_if_2trans": true,
+      "excluded_pet_ids_default": [
+        718
+      ],
+      "excluded_pet_ids_2trans": [
+        718,
+        401
+      ],
+      "max_prior_rebirth_default": 0,
+      "max_prior_rebirth_2trans": 1
+    },
+    "owner": {
+      "lines": [
+        1497,
+        1552
+      ],
+      "min_level": 80,
+      "event_flags": [
+        4,
+        69,
+        70
+      ],
+      "exactly_one_helper_id_candidate": true
+    },
+    "helper": {
+      "lines": [
+        1571,
+        1608
+      ],
+      "required_level": 79,
+      "owner_key_and_name_equal": true,
+      "allowed_ids_first_with_2trans": [
+        718,
+        401
+      ],
+      "allowed_ids_second_with_2trans": [
+        401
+      ],
+      "allowed_ids_without_2trans": [
+        718
+      ]
+    }
+  },
+  "allocation": {
+    "lines": [
+      1610,
+      1639
+    ],
+    "order": [
+      "vital",
+      "strength",
+      "toughness",
+      "dexterity"
+    ],
+    "packed_shifts": [
+      24,
+      16,
+      8,
+      0
+    ],
+    "byte_mask": 255,
+    "helper_sum_clamp": [
+      0,
+      150
+    ],
+    "target_weight": 4,
+    "helper_weight": 1,
+    "total_function": "NPC_PetTransManGetAns",
+    "inputs_without_2trans": [
+      "clamped_helper_sum",
+      "target_sum",
+      "target_level",
+      "target_rank"
+    ],
+    "additional_input_with_2trans": "prior_rebirth_count",
+    "denominator": "clamped_helper_sum + 4 * target_sum",
+    "component_numerator": "ans * (helper_component + 4 * target_component)",
+    "integer_division": "C truncation toward zero; for nonnegative values equals floor",
+    "helper_components_not_clamped_individually": true,
+    "zero_denominator_not_guarded_in_excerpt": true,
+    "ans_formula_unresolved": false
+  },
+  "transition": {
+    "lines": [
+      1641,
+      1753
+    ],
+    "same_template_lookup": "ENEMY_TEMPNO == CHAR_PETID",
+    "helper_removal_before_create": true,
+    "create_function": "GetNewPet",
+    "create_definition_unresolved": false,
+    "item_removal_ranges": [
+      [
+        19629,
+        19632
+      ],
+      [
+        19672,
+        19687
+      ],
+      [
+        19625,
+        19628
+      ]
+    ],
+    "end_event_flag": 71,
+    "full_runtime_executed": false
+  },
+  "limits": [
+    "No official same-version server/build authentication.",
+    "Helper allocation mutation from stones, death, fortune and training remains untraced.",
+    "Full native RNG, exact binary/build and runtime execution not verified.",
+    "Separate alternate caller must not be silently normalized to NPC formula.",
+    "No raw logs or proprietary game assets published."
+  ],
+  "summary": {
+    "static_function_definitions_read": 3,
+    "independent_c_arithmetic_cases": 7,
+    "new_official_closures": 0,
+    "new_numeric_pet_observations": 0
+  },
+  "next": "Validate static model against fixed synthetic cases, then trace helper allocation mutation and callers across preserved lineages. Do not equate descendant model with official retail rule.",
+  "total_formula": {
+    "level_cap": 130,
+    "helper_power": 5,
+    "helper_divisor": 100,
+    "helper_min_power": 1,
+    "helper_multiplier": 1.3,
+    "rank_divisor": "trunc((5-rank)*1.2)+5",
+    "level_baseline": 100,
+    "level_term_integer_division": "truncate toward zero, including negative values",
+    "cap_first": 150,
+    "cap_second_if_2trans": 200,
+    "helper_input_clamp_in_npc_caller": 150,
+    "comment_conflict": "GetAns comment says helper maximum 200; the NPC caller actually clamps sum to 150. Do not apply the comment's 200 as NPC input.",
+    "float_semantics": "binary32 division and four sequential binary32 multiplications; multiply by double literal 1.3 then assign float; truncate."
+  },
+  "creation": {
+    "level": 1,
+    "random_offsets": [
+      -2,
+      2
+    ],
+    "pack_before_ten_allocations": true,
+    "rank_after_offsets_thresholds": [
+      130,
+      100,
+      95,
+      85,
+      80,
+      0
+    ],
+    "rank_thresholds_differ_from_ordinary_birth": true,
+    "random_allocations": 10,
+    "allocation_destinations": 4,
+    "internal_stat_multiplier": "E_T_INITNUM because level=1",
+    "max_exp_setter_argument": 0,
+    "skill_slot_capacity": 7,
+    "skill_slots_rewritten": false,
+    "hp_set_to_compliance_max": true,
+    "owner_fields_rewritten": true,
+    "trans_count": "increment in _PET_2TRANS branch, else set 1",
+    "same_pet_index_returned": true,
+    "actual_runtime_verified": false,
+    "negative_or_overflow_work_components": "not normalized in source; exclude from portable model until C behavior is verified"
+  },
+  "other_caller": {
+    "path": "gmsv/src/char/char_data.c",
+    "lines": [
+      1702,
+      1724,
+      1763,
+      1803
+    ],
+    "scope": "PETTRANS_PetTransManStatus helper path, separate from NPC_PetTransManStatus",
+    "helper_invalid_index_fallback": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "valid_sum_clamp": 150,
+    "observed_expression": "work (first pet) multiplied by four; denominator total1 + sum(4*work_before), numerator base(second pet)+4*work(first pet)",
+    "same_as_npc_path": false,
+    "callers_and_runtime_unverified": true
+  },
+  "local_c_arithmetic_witness": {
+    "qualification": "Locally compiled standalone equivalent arithmetic, not original full server runtime; cc -O0 -ffp-contract=off. Seven uncapped outputs; capped and allocation checks in regression test.",
+    "columns": [
+      "helper_sum",
+      "target_sum",
+      "input_level",
+      "rank",
+      "helper_bonus",
+      "uncapped_answer"
+    ],
+    "rows": [
+      [
+        99,
+        100,
+        80,
+        0,
+        0,
+        99
+      ],
+      [
+        100,
+        100,
+        100,
+        0,
+        1,
+        101
+      ],
+      [
+        150,
+        100,
+        130,
+        0,
+        9,
+        111
+      ],
+      [
+        150,
+        145,
+        130,
+        5,
+        9,
+        160
+      ],
+      [
+        150,
+        190,
+        140,
+        5,
+        9,
+        205
+      ],
+      [
+        120,
+        100,
+        99,
+        0,
+        3,
+        103
+      ],
+      [
+        150,
+        130,
+        90,
+        5,
+        9,
+        137
+      ]
+    ]
+  }
+}
