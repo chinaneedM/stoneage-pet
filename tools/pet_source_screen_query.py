@@ -573,6 +573,33 @@ def period_numeric_rows(read=read_local):
             require(c["panel_inside_all_marginals"]==all(lo<=x<=hi for x,(lo,hi) in zip(v,c["conditional_initial_marginals"])),"2011 compatibility")
             refs.append({"template_id":c["template_id"],"row_sha256":c["row_sha256"],"master_blob":MASTER,"role":c["role"]})
         add(PERIOD_CN2011_PROMO,"rows",i,r,ps[r["source_id"]],"OPERATOR_PROMO_PANEL",r["name"],refs)
+    dec21_pin = ("CN85-2011-12-21-growth-adjustment-panels.json", "289d6d7b69d2a0a037c0c56768a597302d81510c")
+    dec21 = load(PREFIX + dec21_pin[0], dec21_pin[1], read)
+    no_promotion(dec21)
+    require(dec21["pins"]["existing_panels"]["git_blob"] == PERIOD_CN2011_PROMO[1]
+            and dec21["pins"]["master"]["git_blob"] == MASTER
+            and dec21["summary"]["new_distinct_rendered_level_one_panels"] == 0
+            and dec21["source"]["url"] == ps["DEC21"]["url"], "DEC21 existing source boundary")
+    for i, row in enumerate(dec21["rows"][:2]):
+        prior = promo2011["rows"][i]
+        target = [r for r in out if r["source"]["git_blob"] == PERIOD_CN2011_PROMO[1]
+                  and r["source"]["pointer"] == ["rows", i]]
+        require(len(target) == 1 and row["existing_panel_pointer"] == ["rows", i]
+                and row["new_independent_panel"] is False and prior["name"] == row["name"]
+                and row["level_one_observation"]["panel"] == [prior["panel"][k] for k in dec21["panel_order"]],
+                "DEC21 panel reuse")
+        require([(c["template_id"],c["row_sha256"]) for c in row["candidates"]] ==
+                [(c["template_id"],c["row_sha256"]) for c in prior["candidate_comparisons"]], "DEC21 candidate pins")
+        target[0]["attribute_revision_comparison"] = {"receipt": {"path": PREFIX + dec21_pin[0],
+            "git_blob": dec21_pin[1], "pointer": ["rows", i]}, "record": row,
+            "announced_update_date": dec21["source"]["announced_update_date"], "images": dec21["images"]}
+    row = dec21["rows"][2]
+    require(row["name"] == "邦奇诺" and row["level_one_observation"] is None
+            and row["reported_acquisition"]["kind"] == "QUEST_REWARD_CHOICE"
+            and all(len(p["positions"]) == 2 for p in row["mainland_album_positions"])
+            and dec21["images"][2]["visible_subject"] == "加格"
+            and dec21["images"][2]["excluded_as_independent_panel"], "DEC21 caption and quest scope")
+    add(dec21_pin, "rows", 2, row, dec21["source"], "OPERATOR_EVENT_CONTEXT", row["name"])
     vip = load(PREFIX + PERIOD_CN2011_VIP[0], PERIOD_CN2011_VIP[1], read)
     require(vip["panel_order"] == ranges["panel_order"] and vip["element_order"] == ranges["element_order"],
             "VIP panel and element ordering")
@@ -3990,7 +4017,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":59,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":60,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4562,6 +4589,14 @@ def verify_period_numeric(rows):
             and comparisons["奇卡宝斯"][0]["mixed25_lv1_double_flag_routes"][0]["rectangle"] == [3,5,7,9]
             and all(40 in c["configured_skill_slots"] for c in comparisons["左迪洛斯"]),
             "saved mine and quiz comparisons")
+    dec21_panels = [r for r in p2011 if "attribute_revision_comparison" in r]
+    require(len(dec21_panels) == 2 and
+            [[c["matching_compositions"] for c in r["attribute_revision_comparison"]["record"]["candidates"]]
+             for r in dec21_panels] == [[1224,1224],[0]], "DEC21 conditional joint replay")
+    require(all(c["compositions"] == 178750 for r in dec21_panels
+                for c in r["attribute_revision_comparison"]["record"]["candidates"]), "DEC21 composition count")
+    require(len([r for r in rows if r["source"]["git_blob"] ==
+                 "289d6d7b69d2a0a037c0c56768a597302d81510c"]) == 1, "DEC21 no duplicate panels")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 

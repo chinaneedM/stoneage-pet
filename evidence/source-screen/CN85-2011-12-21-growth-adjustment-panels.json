@@ -1,0 +1,664 @@
+{
+  "schema": "stoneage.pet.cn85.2011-12-21.attribute_revision_panels.r1",
+  "date": "2026-12-03",
+  "pet_base": "647f66ae1dee593de373da1ff942eea7d87348c6",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Delta on existing DEC21 operator panels: one previously unavailable image link rendered, joint candidate replay, caption mismatch retained, named attribute-revision and acquisition context. No new independent status samples.",
+  "pins": {
+    "album": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    "master": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "git_blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "marginals": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "git_blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    },
+    "skills": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "existing_panels": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccebcbcca36e445c950dcb61ce09dfbf383b6fed",
+      "path": "evidence/source-screen/CN2011-operator-promo-panels.json",
+      "git_blob": "356b8ad1e8dbac2647604f67208693e50e1de315"
+    }
+  },
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "element_order": [
+    "earth",
+    "water",
+    "fire",
+    "wind"
+  ],
+  "source": {
+    "id": "DEC21",
+    "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "date": "2011-12-21",
+    "article_lines": [
+      41,
+      56
+    ],
+    "qualification": "CONTEMPORARY_OPERATOR_PROMOTION_RELAY",
+    "original_html_bytes_verified": false,
+    "announced_update_date": "2011-12-21",
+    "named_affected_pets": [
+      "奥卡洛斯",
+      "加格",
+      "邦奇诺"
+    ],
+    "announced_families": [
+      "人龙系",
+      "老虎系",
+      "暴龙系"
+    ],
+    "exact_patch_build": null,
+    "actual_deployment_verified": false
+  },
+  "images": [
+    {
+      "id": "AOKALUOSI",
+      "url": "https://i1.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161333.jpg",
+      "article_line": 45,
+      "caption_subject": "奥卡洛斯",
+      "visible_subject": "奥卡洛斯",
+      "visual_review": "DIRECT_RENDERED_IMAGE",
+      "raw_sha256": null
+    },
+    {
+      "id": "JIAGE",
+      "url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161343.jpg",
+      "article_line": 48,
+      "caption_subject": "加格",
+      "visible_subject": "加格",
+      "visual_review": "DIRECT_RENDERED_IMAGE",
+      "raw_sha256": null
+    },
+    {
+      "id": "BANGQINUO_CAPTION",
+      "url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161352.jpg",
+      "article_line": 52,
+      "caption_subject": "邦奇诺",
+      "visible_subject": "加格",
+      "visual_review": "DIRECT_RENDERED_IMAGE_SAME_VISIBLE_PANEL_AS_JIAGE",
+      "same_visible_panel_as": "JIAGE",
+      "byte_identity_verified": false,
+      "raw_sha256": null,
+      "excluded_as_independent_panel": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "奥卡洛斯",
+      "source_id": "DEC21",
+      "article_lines": [
+        43,
+        45
+      ],
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_ATTRIBUTE_REVISION",
+      "advertised_version": "CN85",
+      "announced_update_date": "2011-12-21",
+      "actual_update_execution_verified": false,
+      "reported_elements": {
+        "description": "earth-oriented",
+        "exact_points": null
+      },
+      "reported_talent_skill": "一击必杀",
+      "reported_acquisition": {
+        "kind": "WILD_CONTEXT",
+        "location": "阿斯玛鲁矿坑"
+      },
+      "level_one_observation": {
+        "image_id": "AOKALUOSI",
+        "level": 1,
+        "experience": 0,
+        "next_experience_shown": 2,
+        "rebirth_count": null,
+        "loyalty": 100,
+        "panel": [
+          52,
+          10,
+          9,
+          5
+        ],
+        "nonempty_element_bars": [
+          "earth",
+          "water"
+        ],
+        "qualification": "DIRECT_RENDERED_PERIOD_STATUS_PANEL"
+      },
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": [
+            {
+              "ordinal": 121,
+              "slot": 192,
+              "face": 28301,
+              "source_record_sha256": "dd79311e8a4e48dd63c36614c82ebb5efe5d49f47cd1988b01d48d19376e0561"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": [
+            {
+              "ordinal": 121,
+              "slot": 192,
+              "face": 28301,
+              "source_record_sha256": "dd79311e8a4e48dd63c36614c82ebb5efe5d49f47cd1988b01d48d19376e0561"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 100,
+          "master_name": "奧卡洛斯",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            61
+          ],
+          "marginal_pointer": [
+            "rows",
+            61
+          ],
+          "row_sha256": "a0898adbad7e06b47f7951de3d2cd3e023c37f25838f8d9807c341a4312db0c0",
+          "graphic": 100371,
+          "configured_elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            80,
+            null,
+            null,
+            null
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "conditional_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "observed_outside_marginals": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "compositions": 178750,
+          "distinct_panels": 543,
+          "matching_compositions": 1224,
+          "example_matching_composition": {
+            "offsets": [
+              -2,
+              1,
+              1,
+              2
+            ],
+            "allocation": [
+              7,
+              3,
+              0,
+              0
+            ]
+          },
+          "original_same_deployment_verified": false
+        },
+        {
+          "template_id": 301,
+          "master_name": "奧卡洛斯",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            169
+          ],
+          "marginal_pointer": [
+            "rows",
+            169
+          ],
+          "row_sha256": "1f7c3a9f57e4d208743ba7b22fcfd2087b9f32b8d9927fa3edb0e78b8a800302",
+          "graphic": 100371,
+          "configured_elements": [
+            60,
+            40,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            40,
+            null,
+            null,
+            null,
+            null
+          ],
+          "base": [
+            26,
+            29,
+            28,
+            20
+          ],
+          "initnum": 25,
+          "conditional_marginals": [
+            [
+              44,
+              58
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "observed_outside_marginals": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "compositions": 178750,
+          "distinct_panels": 543,
+          "matching_compositions": 1224,
+          "example_matching_composition": {
+            "offsets": [
+              -2,
+              1,
+              1,
+              2
+            ],
+            "allocation": [
+              7,
+              3,
+              0,
+              0
+            ]
+          },
+          "original_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_innate_skill_verified": false,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "existing_panel_pointer": [
+        "rows",
+        0
+      ],
+      "new_independent_panel": false
+    },
+    {
+      "name": "加格",
+      "source_id": "DEC21",
+      "article_lines": [
+        46,
+        48
+      ],
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_ATTRIBUTE_REVISION",
+      "advertised_version": "CN85",
+      "announced_update_date": "2011-12-21",
+      "actual_update_execution_verified": false,
+      "reported_elements": {
+        "description": "all water",
+        "exact_points": [
+          0,
+          10,
+          0,
+          0
+        ]
+      },
+      "reported_talent_skill": "背水之战其之一",
+      "reported_acquisition": {
+        "kind": "WILD_CONTEXT",
+        "location": "南岛海底隧道"
+      },
+      "level_one_observation": {
+        "image_id": "JIAGE",
+        "level": 1,
+        "experience": 0,
+        "next_experience_shown": 2,
+        "rebirth_count": null,
+        "loyalty": 100,
+        "panel": [
+          58,
+          9,
+          6,
+          5
+        ],
+        "nonempty_element_bars": [
+          "water"
+        ],
+        "qualification": "DIRECT_RENDERED_PERIOD_STATUS_PANEL"
+      },
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": [
+            {
+              "ordinal": 91,
+              "slot": 138,
+              "face": 28223,
+              "source_record_sha256": "729a296cf0b5bd200f22a15d79e0b3cc1dc6ced531590e121b3e84bc7ac345fd"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": [
+            {
+              "ordinal": 91,
+              "slot": 138,
+              "face": 28223,
+              "source_record_sha256": "729a296cf0b5bd200f22a15d79e0b3cc1dc6ced531590e121b3e84bc7ac345fd"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 223,
+          "master_name": "加格",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            142
+          ],
+          "marginal_pointer": [
+            "rows",
+            142
+          ],
+          "row_sha256": "b292f36aba1f7f3ccb993c4c0be6a6dd8af50853b1847d92e9f146a6c6d4f1a8",
+          "graphic": 100341,
+          "configured_elements": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            50,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "base": [
+            30,
+            27,
+            13,
+            16
+          ],
+          "initnum": 23,
+          "conditional_marginals": [
+            [
+              39,
+              52
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "observed_outside_marginals": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "compositions": 178750,
+          "distinct_panels": 352,
+          "matching_compositions": 0,
+          "example_matching_composition": null,
+          "original_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_innate_skill_verified": false,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "existing_panel_pointer": [
+        "rows",
+        1
+      ],
+      "new_independent_panel": false
+    },
+    {
+      "name": "邦奇诺",
+      "source_id": "DEC21",
+      "article_lines": [
+        50,
+        52
+      ],
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_ATTRIBUTE_REVISION",
+      "advertised_version": "CN85",
+      "announced_update_date": "2011-12-21",
+      "actual_update_execution_verified": false,
+      "reported_elements": {
+        "description": "all fire",
+        "exact_points": [
+          0,
+          0,
+          10,
+          0
+        ]
+      },
+      "reported_talent_skill": null,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_CHOICE",
+        "location": "五兄弟的山寨地下",
+        "quest": "五兄弟之谜"
+      },
+      "level_one_observation": null,
+      "mainland_album_positions": [
+        {
+          "program": "sa_85_free.exe",
+          "program_sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c",
+          "positions": [
+            {
+              "ordinal": 40,
+              "slot": 75,
+              "face": 28094,
+              "source_record_sha256": "62fdf937da1778afd9f7969f32daf674135dd4d2370599471c3f138cdd62116f"
+            },
+            {
+              "ordinal": 469,
+              "slot": 412,
+              "face": 28537,
+              "source_record_sha256": "9ce9c6056e9b53e9a2319c58e24123568c80f793bf8ae7a763d57dd9b7e7bb1e"
+            }
+          ]
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "program_sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a",
+          "positions": [
+            {
+              "ordinal": 40,
+              "slot": 75,
+              "face": 28094,
+              "source_record_sha256": "62fdf937da1778afd9f7969f32daf674135dd4d2370599471c3f138cdd62116f"
+            },
+            {
+              "ordinal": 469,
+              "slot": 412,
+              "face": 28537,
+              "source_record_sha256": "9ce9c6056e9b53e9a2319c58e24123568c80f793bf8ae7a763d57dd9b7e7bb1e"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "template_id": 94,
+          "master_name": "邦奇諾",
+          "master_pointer": [
+            "pet_flag_1_field_projections",
+            56
+          ],
+          "marginal_pointer": [
+            "rows",
+            56
+          ],
+          "row_sha256": "1340995134b9d6386c42476f45054d73a0edb56db316519a7de9fb37ab4e4d3a",
+          "graphic": 100290,
+          "configured_elements": [
+            0,
+            0,
+            100,
+            0
+          ],
+          "configured_skill_slots": [
+            1,
+            2,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "base": [
+            24,
+            38,
+            16,
+            20
+          ],
+          "initnum": 26,
+          "conditional_marginals": [
+            [
+              43,
+              58
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "observed_outside_marginals": null,
+          "compositions": 178750,
+          "distinct_panels": 753,
+          "matching_compositions": null,
+          "example_matching_composition": null,
+          "original_same_deployment_verified": false
+        }
+      ],
+      "official_birth_range_verified": false,
+      "official_growth_verified": false,
+      "official_innate_skill_verified": false,
+      "official_acquisition_verified": false,
+      "same_deployment_verified": false,
+      "existing_panel_pointer": null
+    }
+  ],
+  "verification": {
+    "direct_article_read": true,
+    "direct_rendered_images": 3,
+    "raw_download_attempt": "Local network DNS resolution failed for all three source hosts; no original bytes hashed or stored.",
+    "conditional_replay": "625 offsets × 286 allocation compositions per candidate; f32 HP conversion and prior later-PC arithmetic; JS replay of four name-only candidates; not original RNG probability.",
+    "prior_search": "Bounded GitHub text search missed an existing PET-local receipt. Query integration exposed it; exact prior source URL, two panel values and original image pointers were re-read and matched. Existing source and panel IDs retained, no duplicate samples.",
+    "prior_image_delta": {
+      "previous_timeout_url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161343.jpg",
+      "now_visible_subject": "加格",
+      "same_visible_panel_as_prior_row": [
+        "rows",
+        1
+      ],
+      "byte_equality_verified": false
+    }
+  },
+  "summary": {
+    "named_revision_subjects": 3,
+    "new_distinct_rendered_level_one_panels": 0,
+    "caption_subject_mismatch": 1,
+    "compiled_positions": 8,
+    "conditional_candidates": 4,
+    "matched_observed_candidate_variants": 2,
+    "excluded_observed_candidate_variants": 1,
+    "official_closures": 0,
+    "reconfirmed_existing_panels": 2,
+    "previously_unavailable_image_link_now_rendered": 1,
+    "new_independent_article_sources": 0
+  },
+  "limits": [
+    "The announced attribute update date and listed subjects do not prove actual rollout, specific adjusted fields, pre/post ranges or historical build identity.",
+    "The screenshots have publication-date context; exact pre-update or post-update capture state and rebirth count are unknown.",
+    "奥卡洛斯 panel is conditionally feasible under two saved Taiwan variants. 加格 HP58 is outside the saved model HP maximum 52, not proof the announced update caused the difference.",
+    "邦奇诺 appears twice in both later original compiled inventories; neither slot is selected by the miscaptioned image.",
+    "Reported talent skill and acquisition context are source statements, not original reward payload or proven initial slots.",
+    "Original JPEG bytes remain unhashed; visual equality is not byte equality.",
+    "Existing source already recorded the date and two panel values; the new results are joint replay, recovery of previously unavailable rendered link, compiled-label variants and structured named context only."
+  ],
+  "next": "Obtain original JPEG hashes and distinct 邦奇诺 panel if recoverable; seek same-deployment before/after observations or patch configuration. Do not repeat DEC21 panel extraction absent new evidence.",
+  "original_assets_published": false
+}
