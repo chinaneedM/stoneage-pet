@@ -1,0 +1,709 @@
+{
+  "schema": "stoneage.pet.mixed25.combined_magic_reference_links.r1",
+  "date": "2026-12-03",
+  "base": "6a64f9476851538ade2b1652ef9dfe6a2a260d4b",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "inputs": {
+    "skill": {
+      "path": "research/recovered/STONEAGE-25-COMBINED-PROBE-R1.txt",
+      "git_blob": "41b3019c2399faf196cbc55ecf193ef087ee4aa5"
+    },
+    "magic": {
+      "path": "research/recovered/STONEAGE-25-COMBINED-MAGIC-CROSSLINK-R1.txt",
+      "git_blob": "4462787b54e3e7921df8469c33299c27cfaea6f3"
+    },
+    "status": {
+      "path": "research/recovered/STONEAGE-25-COMBINED-STATUS-MAGIC-PROBE-R1.txt",
+      "git_blob": "231bb08a9bb0d22704c77c084287ba55b77e7490"
+    },
+    "workflow": {
+      "path": ".github/workflows/probe-stoneage-25-combined-magic.yml",
+      "git_blob": "85e336a034e4d7394fd8a28df9f679ca049d0673"
+    }
+  },
+  "compound": {
+    "path": "evidence/asset-comparison/MIXED25-compound-skill-option-projection.json",
+    "git_blob": "9ac5c1bba4ddbe093ebb6bc0e8b44ad3573e1bb4"
+  },
+  "source_hashes": {
+    "petskill": "f9cefefda40e3a5de9b8cdcb9f8d5c75cd768257bb9b12f7591e86d61fe2f6d4",
+    "magic": "b3a57b595bd60dfab571fe7af4dd6e2d43a5839c934eb644ba462897b1bcb6bb",
+    "archive": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+  },
+  "links": [
+    {
+      "skill_id": 627,
+      "option_sha256": "edc61332cbc425bd8a4796b40a9100f095499a8720bf8f914d4d4726b5326d3c",
+      "prior_skill_report_line": 7,
+      "configured_positions": [
+        {
+          "position": 107,
+          "template_id": 160,
+          "template_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+          "name": "倫迪",
+          "slot_index": 2
+        }
+      ],
+      "magic_ids": [
+        21,
+        139,
+        159,
+        169,
+        179,
+        189
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 632,
+      "option_sha256": "a62d9d9c5ecf463dfbaff7ee5f92ff027c7b014904241b559831cba864a02002",
+      "prior_skill_report_line": 10,
+      "configured_positions": [
+        {
+          "position": 123,
+          "template_id": 176,
+          "template_sha256": "3cece217ad44ebee6853d39fa4bd4b40d5ccf56af052f258609841b705a4e610",
+          "name": "哈沃恩",
+          "slot_index": 2
+        },
+        {
+          "position": 124,
+          "template_id": 177,
+          "template_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+          "name": "哈沃斯",
+          "slot_index": 2
+        }
+      ],
+      "magic_ids": [
+        240
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 637,
+      "option_sha256": "449f3b09480c3de8c57c76cb1226ec0da407f02450004f99cdf01cf9fa6437f5",
+      "prior_skill_report_line": 11,
+      "configured_positions": [
+        {
+          "position": 460,
+          "template_id": 1180,
+          "template_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+          "name": "巴雅",
+          "slot_index": 2
+        },
+        {
+          "position": 461,
+          "template_id": 1181,
+          "template_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+          "name": "巴特",
+          "slot_index": 2
+        }
+      ],
+      "magic_ids": [
+        61
+      ],
+      "official_runtime_verified": false
+    }
+  ],
+  "definitions": [
+    {
+      "id": 21,
+      "prior_magic_report_line": 7,
+      "callback": "MAGIC_Recovery",
+      "callback_sha256": "0b3af9808d0d5d77f9d093223c13425b8a5b07b5c1542271e90d8afbbe5a62b8",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "ad57366865126e55649ecb23ae1d48887544976efea46a48eb5d85a6eeb4d306",
+      "option_bytes": 3,
+      "conditional_recovery": {
+        "power": 100,
+        "percent": false
+      },
+      "conditional_status_matrix": [],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 61,
+      "prior_magic_report_line": 12,
+      "callback": "MAGIC_StatusRecovery",
+      "callback_sha256": "563ba971f2073415ac2fd0370498070737a8f831331b4516c500adaff2cc050d",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "ac95b687bdf0d6fbcc9773bcc0eeeb1d57598e2034919156fd52b74ae193334e",
+      "option_bytes": 2,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 16,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 23,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 45,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 52,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 59,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 0,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 81,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 88,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 139,
+      "prior_magic_report_line": 18,
+      "callback": "MAGIC_StatusChange",
+      "callback_sha256": "cf577a259d8fa201c0311da5148f7ad8c52bbe6fc4796e5c1c8282f53a94e799",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "b8c793be8f9dfdd1c27e7f0cfdf11144d1bcc9652dac62926b03c6cad01f5a95",
+      "option_bytes": 15,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 17,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 24,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 46,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 53,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 60,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 1,
+          "turn": 5,
+          "success": 15,
+          "reason": null
+        },
+        {
+          "line": 82,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 89,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 159,
+      "prior_magic_report_line": 19,
+      "callback": "MAGIC_StatusChange",
+      "callback_sha256": "cf577a259d8fa201c0311da5148f7ad8c52bbe6fc4796e5c1c8282f53a94e799",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "8eb7bdfe4f29de0b6e433eb76e81e8ca2d33a3f86ad743a571fcd56f4bff17a1",
+      "option_bytes": 15,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 18,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 25,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 47,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 54,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 61,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 4,
+          "turn": 5,
+          "success": 15,
+          "reason": null
+        },
+        {
+          "line": 83,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 90,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 169,
+      "prior_magic_report_line": 20,
+      "callback": "MAGIC_StatusChange",
+      "callback_sha256": "cf577a259d8fa201c0311da5148f7ad8c52bbe6fc4796e5c1c8282f53a94e799",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "296bde1ddf6cbdadfdbbe5f7d8859fb2565ddc344656fec5d79d5f32c4a36442",
+      "option_bytes": 15,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 19,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 26,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 48,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 55,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 62,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 6,
+          "turn": 5,
+          "success": 15,
+          "reason": null
+        },
+        {
+          "line": 84,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 91,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 179,
+      "prior_magic_report_line": 21,
+      "callback": "MAGIC_StatusChange",
+      "callback_sha256": "cf577a259d8fa201c0311da5148f7ad8c52bbe6fc4796e5c1c8282f53a94e799",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "2d1dfbe7933c69f7a52141db899fee139b9ad970d83b115d8f0f1543a03f8e36",
+      "option_bytes": 15,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 20,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 27,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 49,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 56,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 63,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 5,
+          "turn": 5,
+          "success": 15,
+          "reason": null
+        },
+        {
+          "line": 85,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 92,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 189,
+      "prior_magic_report_line": 22,
+      "callback": "MAGIC_StatusChange",
+      "callback_sha256": "cf577a259d8fa201c0311da5148f7ad8c52bbe6fc4796e5c1c8282f53a94e799",
+      "field": 1,
+      "target": 8,
+      "target_deadflg": 0,
+      "option_sha256": "3457f9a963785728cf910ee3f20c82ca0651b3c916ff76c37b42fde650e6893a",
+      "option_bytes": 15,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [
+        {
+          "line": 21,
+          "profile": "gavin",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 28,
+          "profile": "gavin",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 50,
+          "profile": "iris",
+          "charset": "utf-8",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 57,
+          "profile": "iris",
+          "charset": "gbk",
+          "domain": "unsafe",
+          "accepted": null,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": "short_status_table_scan_unsafe"
+        },
+        {
+          "line": 64,
+          "profile": "iris",
+          "charset": "cp950",
+          "domain": "defined",
+          "accepted": true,
+          "status": 3,
+          "turn": 5,
+          "success": 15,
+          "reason": null
+        },
+        {
+          "line": 86,
+          "profile": "bismarck",
+          "charset": "utf-8",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        },
+        {
+          "line": 93,
+          "profile": "bismarck",
+          "charset": "gbk",
+          "domain": "defined",
+          "accepted": false,
+          "status": null,
+          "turn": null,
+          "success": null,
+          "reason": null
+        }
+      ],
+      "official_runtime_verified": false
+    },
+    {
+      "id": 240,
+      "prior_magic_report_line": 23,
+      "callback": "MAGIC_AttReverse",
+      "callback_sha256": "8c2e6d0e960a00c086a3812027e4df6792eca99b6f21b3e3791e8cdeddd64b0f",
+      "field": 1,
+      "target": 1,
+      "target_deadflg": 0,
+      "option_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "option_bytes": 0,
+      "conditional_recovery": null,
+      "conditional_status_matrix": [],
+      "official_runtime_verified": false
+    }
+  ],
+  "summary": {
+    "skill_ids": 3,
+    "configured_positions": 5,
+    "magic_ids": 8,
+    "conditional_status_outcomes": 42,
+    "new_source_bytes": 0,
+    "new_magic_definitions": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Reuse existing accepted recovered25 magic and skill reports, no additional independent evidence counted.",
+    "Matching full petskill hash and individual OPTION hashes; original magic report pinned to preservation bundle. Not a verified official deployment.",
+    "Conditional parser outcomes do not prove actual HP/status mutation or original execution charset. Display spell names not recovered here.",
+    "No new battle implementation."
+  ],
+  "next": "Finish PET field coverage and prioritize still actionable original birth/growth/acquisition evidence; do not repeat Combined source audit or expand battle runtime now."
+}

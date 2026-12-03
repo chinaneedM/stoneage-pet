@@ -1,0 +1,31 @@
+name: PET combined magic reference links
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/verify_pet_combined_magic_links.py'
+      - 'evidence/asset-comparison/MIXED25-combined-magic-reference-links.json'
+      - '.github/workflows/pet-combined-magic-links.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/recovered/STONEAGE-25-COMBINED-PROBE-R1.txt
+            /research/recovered/STONEAGE-25-COMBINED-MAGIC-CROSSLINK-R1.txt
+            /research/recovered/STONEAGE-25-COMBINED-STATUS-MAGIC-PROBE-R1.txt
+            /.github/workflows/probe-stoneage-25-combined-magic.yml
+      - run: python3 tools/verify_pet_combined_magic_links.py
