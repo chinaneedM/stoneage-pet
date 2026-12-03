@@ -7,6 +7,7 @@ on:
       - 'research/pets/**'
       - 'tools/pet_native_evidence.py'
       - 'tools/pet_source_screen_query.py'
+      - 'tools/pet_source_url_preflight.py'
       - 'tools/pet_tyranno_staged_verify.py'
       - 'tools/stoneage_pet_r124_actions.py'
       - 'tools/r124-action-preview.js'
@@ -35,5 +36,6 @@ jobs:
       - run: python -m unittest discover -s tests -p test_stoneage_pet_r124_actions.py -v
       - run: node --check tools/r124-action-preview.js
       - run: python tools/pet_native_evidence.py --template 115
+      - run: python tools/pet_source_url_preflight.py --verify
       - run: python tools/pet_source_screen_query.py --verify
       - run: python tools/pet_tyranno_staged_verify.py
