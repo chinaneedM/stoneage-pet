@@ -1230,6 +1230,28 @@ def verify_uli_king_quest_context():
             and sum(count(g) for g in eligible) == prior["eligible_unreborn_level1"] == 11
             and (matches,excluded) == (prior["conditional_matches"],prior["conditional_exclusions"]) == (10,1)
             and prior["new_numeric_positions"] == 0, "Uli King independent prior numeric replay")
+    trade_pin = data["pins"]["trade_panel"]
+    trade_source = load(trade_pin["path"], trade_pin["git_blob"], read_local)
+    key, index = trade_pin["pointer"]
+    trade = trade_source[key][index]
+    fields = ("hp", "attack", "defense", "agility")
+    panel = tuple(trade["panel"][field] for field in fields)
+    trade_replay = comparison["trade_panel_comparison"]
+    require(trade_source["source"]["post_date"] == "2007-05-31" and trade["line"] == 98
+            and trade["source_name"] == cat["name"] and (trade["rebirth"], trade["level"]) == (0, 1)
+            and trade["reported_skill_label"] == reward["reported_skill"]["name"]
+            and trade["template_join"] is None and panel == (65, 12, 10, 8), "Uli King dated trade panel source")
+    outside = [field for field, value, bounds in zip(fields, panel, cat["reported_birth_bounds"])
+               if not bounds[0] <= value <= bounds[1]]
+    matched_ordinals = [ordinal for g in eligible if tuple(g["values"][2:6]) == panel
+                        for ordinal in range(g["ordinals"][0], g["ordinals"][1] + 1)]
+    require(trade_replay["template_id"] == candidate["template_id"]
+            and sum(tally.values()) == trade_replay["model_compositions"]
+            and tally[panel] == trade_replay["matching_compositions"] == 594
+            and outside == trade_replay["catalogue_headline_exceeded_fields"] == ["hp"]
+            and matched_ordinals == trade_replay["matching_catalogue_level1_ordinals"] == []
+            and not trade_replay["counts_are_probabilities"] and trade_replay["new_numeric_positions"] == 0,
+            "Uli King same-panel model support and separate catalogue comparison")
     cap = data["capture_comparison"]
     expected = [
         ([97,640], [1,1], 28, [104,107], [140,143]),
@@ -1273,7 +1295,7 @@ def verify_uli_king_quest_context():
             and data["summary"]["new_independent_original_authors"] == 0
             and data["summary"]["official_closures"] == 0 and not cap["official_capture_verified"]
             and not reward["official_reward_verified"], "Uli King source independence and grant boundary")
-    print("PET_ULI_KING_QUEST_REPLAY_PASS prior_positions=23 eligible=11 matches=10 exclusions=1 coordinate_pairs=8 official_closures=0")
+    print("PET_ULI_KING_QUEST_REPLAY_PASS prior_positions=23 eligible=11 matches=10 exclusions=1 trade_panel_compositions=594 coordinate_pairs=8 official_closures=0")
 
 
 if __name__ == "__main__":

@@ -466,7 +466,7 @@ PERIOD_CN2001_BANGEN = ("CN2001-bangen-capture-context-candidate.json", "4b6885b
 PERIOD_CN2003_SPIRIT_KING = ("CN2003-spirit-king-acquisition-candidate.json", "ecb4d2bd5729e450d4db5b022469b43e1531681b")
 PERIOD_CN2002_YANGGESI = ("CN2002-yanggesi-capture-candidate.json", "fd685558c5ecbbd65a3b06e548efb0b9fa64b888")
 PERIOD_CN2003_GOLD_BLACK = ("CN2003-gold-flight-black-tyranno-candidate.json", "2b136bbeefcea69b37b2a2eae54c0afbaddf6f27")
-PERIOD_TW2006_ULI_KING = ("TW2006-uli-king-quest-candidate.json", "cbb35c66e2e20942e36afd04774143e93c95033d")
+PERIOD_TW2006_ULI_KING = ("TW2006-uli-king-quest-candidate.json", "e6335e31870e70eb1fbcb4fd73103de097b9867f")
 
 
 def period_numeric_rows(read=read_local):
@@ -3580,6 +3580,16 @@ def period_numeric_rows(read=read_local):
         "REPORTED_WILD_CAPTURE", capture["name"])
     out[-1]["exact_source_labels"] = row["requested_pet_names"]
     out[-1]["historical_static_comparison"] = {"capture": uli["capture_comparison"]}
+    panel_pin = uli["pins"]["trade_panel"]
+    panel, = [r for r in out if r["source"]["git_blob"] == panel_pin["git_blob"]
+              and r["source"]["path"] == panel_pin["path"]
+              and r["source"]["pointer"] == panel_pin["pointer"]]
+    require(panel["kind"] == "REPORTED_PANEL" and panel["name"] == row["name"], "Uli King trade panel pointer")
+    panel["conditional_birth_comparison"] = {
+        "receipt": {"path": PREFIX + PERIOD_TW2006_ULI_KING[0], "git_blob": PERIOD_TW2006_ULI_KING[1],
+                    "pointer": ["reward_comparison", "trade_panel_comparison"]},
+        "record": uli["reward_comparison"]["trade_panel_comparison"],
+    }
     attach_duanwu_red_comparisons(out, read, "catalogue")
     return out
 
@@ -4318,6 +4328,12 @@ def verify_period_numeric(rows):
             and uc["reward"]["catalogue"]["new_numeric_positions"] == 0
             and not ur["reported_skill"]["official_runtime_verified"],
             "Uli King historical static comparison boundary")
+    trade, = select_period_numeric(rows, name="烏力王", kind="REPORTED_PANEL")
+    trade_replay = trade["conditional_birth_comparison"]["record"]
+    require(trade["source"]["git_blob"] == PERIOD_PANELS[1] and trade["source"]["pointer"] == ["rows", 2]
+            and not trade["candidate_references"] and trade["record"]["template_join"] is None
+            and trade_replay == uc["reward"]["trade_panel_comparison"]
+            and trade_replay["new_numeric_positions"] == 0, "Uli King birth comparison preserves the existing panel")
     require(len(uc["capture"]["rows"]) == 4 and not uc["capture"]["official_capture_verified"]
             and not uc["capture"]["native_overlapping_area_resolution_verified"]
             and all(len(r["route_evidence"]) == 2 for r in uc["capture"]["rows"]),
