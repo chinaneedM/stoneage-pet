@@ -3,6 +3,7 @@ import hashlib
 import json
 
 import probe_cn85_pet_members as replay
+import trace_cn85_pet_reader as trace
 
 PROGRAMS = {
     "sa_85_free.exe": (1060864, "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"),
@@ -80,8 +81,10 @@ def recover(report):
 
 
 def run():
-    report = {"requests": []}
-    recover(report)
+    report = {"requests": [], "range_attempt_limit": 2}
+    decoded = recover(report)
+    report["static_trace"] = {name: trace.inspect(name, decoded[name])
+                              for name in PROGRAMS if name in decoded}
     return report
 
 

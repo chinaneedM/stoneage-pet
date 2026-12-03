@@ -69,8 +69,12 @@ def cabinet_rows(header, targets=TARGETS, packed_limit=65536):
 
 
 def exact_range(start, end, report):
-    receipt, raw = zip_index.read_range(CAPTURE, start, end)
-    report["requests"].append(receipt)
+    attempts = report.get("range_attempt_limit", 1)
+    for _ in range(attempts):
+        receipt, raw = zip_index.read_range(CAPTURE, start, end)
+        report["requests"].append(receipt)
+        if raw is not None or receipt.get("error_type") not in ("TimeoutError", "ConnectionResetError"):
+            break
     return raw
 
 
