@@ -128,15 +128,45 @@ def acquire(members,report):
     return out
 
 
+def verify_receipt(refs,defs):
+    p=ROOT/"evidence/asset-comparison/MIXED25-special-skill-option-projection.json"
+    raw=p.read_bytes()
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()=="b2b0b462d60fb45ec73859b1e341727f9e3790d9"
+    data=json.loads(raw)
+    assert data["execution"]["head"]=="eb61f4ac351e4250c4f076683c934c6e15c36ea4"
+    assert data["status"]=="TWO_EXACT_MEMBERS_AND_19_SPECIAL_OPTION_PROJECTIONS_VERIFIED"
+    assert {r["skill_id"] for r in data["rows"]}==WANTED and len(data["rows"])==19
+    assert len(data["requests"])==2 and sum(x["bytes"] for x in data["requests"])==32768
+    assert len(data["members"])==2 and all(x["dual_decoder_equal"] for x in data["members"])
+    for row in data["rows"]:
+        sid=row["skill_id"]
+        assert row["definition_row_sha256"]==defs[sid]["row_sha256"]
+        assert row["numeric_fields"]==defs[sid]["numeric_fields"]
+        assert row["configured_positions"]==refs[sid]["configured_positions"]
+        assert row["official_birth_skill_verified"] is False and row["official_runtime_verified"] is False
+    assert data["summary"]["configured_positions"]==37
+    assert {r["skill_id"]:r["option"]["numeric_tokens"] for r in data["rows"] if r["option"]["numeric_tokens"] is not None}=={503:[30,50],506:[50,50]}
+    assert {r["skill_id"] for r in data["rows"] if r["option"]["grammar"]=="EMPTY"}=={540,543,625}
+    assert data["official_closures"]==0 and data["same_deployment_verified"] is False
+    print("PET_SPECIAL_OPTION_RECEIPT_PASS 19 skill IDs; 37 references")
+    return data
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--read-original",action="store_true")
+    parser.add_argument("--verify-receipt",action="store_true")
+    parser.add_argument("--template",type=int)
     a=parser.parse_args()
     members,refs,defs=plan()
     assert option_projection(b"50|50")["numeric_tokens"]==[50,50]
     assert option_projection(b"-30|30.5")["numeric_tokens"]==[-30,30.5]
     assert option_projection(b"50|unknown")["numeric_tokens"] is None
     print("PET_SPECIAL_OPTION_PLAN",len(refs),"skill IDs",sum(len(r["configured_positions"]) for r in refs.values()),"configured references",flush=True)
+    if a.verify_receipt or a.template is not None:
+        data=verify_receipt(refs,defs)
+        if a.template is not None:
+            print(json.dumps([r for r in data["rows"] if any(p["template_id"]==a.template for p in r["configured_positions"])],ensure_ascii=False,indent=2))
     if not a.read_original:
         return
     report={"status":"NOT_ACQUIRED","pins":PINS,"members":[],"original_payload_published":False,
