@@ -2,6 +2,7 @@
 import json
 import re
 from collections import Counter
+from pathlib import Path
 
 import probe_cn85_pet_members as archive
 import probe_cn85_pet_table_reader as source
@@ -177,9 +178,35 @@ def column_summary(rows, album):
             "album_candidate_screen": compare_album(rows, album)}
 
 
+def recover_from_verified_descriptors(report):
+    # Earlier receipts authenticated the directory and every retained compressed span.
+    evidence = Path(__file__).resolve().parents[1] / "evidence" / "asset-comparison"
+    reader = archive.load_pin(evidence / "CN85-petlifetype-native-labels.json", "38b97556cd88d6b4577095dcbe056766fc23a991")
+    installer = archive.load_pin(evidence / "CN85-authenticated-installer-member-replay.json", "7f53caa8dc1463e797d4fe768d737a7c8094d3d5")
+    directory = archive.load_pin(
+        "research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json", archive.ZIP_INDEX_BLOB
+    )["results"][0]
+    assert directory["replay_url"] == archive.CAPTURE
+    assert directory["cdx"] == reader["archive_recovery"]["capture"]
+    members = {entry["name"]: entry for entry in directory["entries"]}
+    reference = reader["native_conversion"]["replay"]["requests"]
+    exact_ranges = {(row["start"], row["end"]): row["response_sha256"]
+                    for row in reference if row["result"] == "EXACT_RANGE"
+                    and row["start"] >= members["data2.cab"]["local_header_offset"]}
+    descriptors = reader["archive_recovery"]["executable_descriptors"]
+    programs = [source.physical_program(descriptors, name) for name in source.PROGRAMS]
+    report["pinned_member_descriptors"] = True
+    decoded = source.recover_described_members(members, programs, installer["members"], report)
+    good_ranges = [row for row in report["requests"] if row["result"] == "EXACT_RANGE"]
+    assert all(exact_ranges[(row["start"], row["end"])] == row["response_sha256"] for row in good_ranges)
+    if decoded:
+        assert len(good_ranges) == len(exact_ranges) == 4
+    return decoded
+
+
 def run():
     report = {"requests": [], "range_attempt_limit": 3}
-    recovered = source.recover(report)
+    recovered = recover_from_verified_descriptors(report)
     assert set(recovered) == set(source.PROGRAMS) | set(archive.TARGETS), report
     assert archive.digest(recovered[SHOP_TABLE]) == SHOP_SHA256
     report["table_shapes"] = {}
