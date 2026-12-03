@@ -371,6 +371,7 @@ PERIOD_WOKEBI = ("CN85-20121025-wokebi-event-panel.json", "bad34d2cb3cc14181c7ee
 PERIOD_CN2011_PROMO = ("CN2011-operator-promo-panels.json", "356b8ad1e8dbac2647604f67208693e50e1de315")
 PERIOD_CN2011_VIP = ("CN85-2011-vip-points-shop-panels.json", "ed4cad533dabd11face900f012d2f3154c0554be")
 PERIOD_CN2011_VIP_LIST = ("CN85-2011-vip-shop-listing-delta.json", "acd6c9984e89222feb937b291a4c197415aad554")
+PERIOD_CN85_WHALE_HONOR = ("CN85-2012-whale-honor-and-panel-comparison.json", "b17fe65a184b9784d11436891183b8c3791665d7")
 PERIOD_CN85_SNAKE_WATER = ("CN85-2011-2012-snake-water-pet-panels.json", "7870c145a888b7bcb659c4feea29d8a14ae09323")
 PERIOD_CN2011_VIP_IMAGES = ("evidence/asset-comparison/CN85-2011-vip-shop-image-decode-receipt.json", "eab20e887da4b5b419623a17fbfee22c84f89a75")
 
@@ -2142,6 +2143,40 @@ def period_numeric_rows(read=read_local):
         raw = read(prior_ref["path"])
         require(git_blob(raw) == prior_ref["blob"] and not cetacean_prior_hit(json.loads(raw))
                 and prior_ref["matching_exact_labels_or_template_ids"] == 0, "cetacean prior scope")
+    whale = load(PREFIX + PERIOD_CN85_WHALE_HONOR[0], PERIOD_CN85_WHALE_HONOR[1], read)
+    no_promotion(whale)
+    require(whale["pins"]["taiwan_player_catalogue"]["git_blob"] == cetacean_pin[1]
+            and whale["panel_order"] == ranges["panel_order"] and whale["element_order"] == ranges["element_order"],
+            "whale regional comparison source pins")
+    comparisons = whale["numeric_comparisons"]
+    for comparison in comparisons:
+        section, index = comparison["taiwan_row_pointer"]
+        reference = cetacean[section][index]
+        panel = comparison["mainland_level_one_observation"]
+        bounds = reference["reported_birth_bounds"]
+        samples = [sample for sample in reference["samples"] if sample["level"] == 1 and sample["rebirth"] == 0]
+        outside = [field for field, value, (low, high) in zip(whale["panel_order"], panel, bounds)
+                   if not low <= value <= high]
+        require(reference["name"] == comparison["taiwan_name"]
+                and bounds == comparison["taiwan_listed_level_one_ranges"]
+                and len(samples) == comparison["taiwan_zero_rebirth_level_one_sample_count"]
+                and [sample["line"] for sample in samples if sample["panel"] == panel]
+                == comparison["exact_taiwan_sample_matches"]
+                and outside == comparison["mainland_fields_outside_taiwan_listed_ranges"]
+                and {"hp", "attack", "agility"} <= set(outside), "whale observed comparison")
+    source = whale["source"]
+    images = {item["id"]: item for item in whale["images"]}
+    require(set(images) == set(source["image_filenames_found"]) and len(images) == 3, "whale source image links")
+    for i, row in enumerate(whale["advertised_acquisition"]):
+        image = images[row["image_id"]]
+        comparison = comparisons[row["numeric_comparison_index"]]
+        require(row["name"] == comparison["mainland_name"] and row["currency"] == "HONOR_VALUE"
+                and row["point_price"] is None and row["actual_grant_verified"] is False
+                and image["source_id"] == source["id"] and image["status_panel_present"] is False,
+                "whale campaign offer and image scope")
+        add(PERIOD_CN85_WHALE_HONOR, "advertised_acquisition", i, row, source, "OPERATOR_EVENT_CONTEXT", row["name"])
+        out[-1]["image_evidence"] = image
+        out[-1]["regional_panel_comparison"] = comparison
     horse_pin = ("TW-catalogue-30-horse-year-part1.json", "cfc8a9133dc73c91848154a8021856df3d79d1e1")
     horse = load(PREFIX + horse_pin[0], horse_pin[1], read)
     no_promotion(horse)
@@ -3881,7 +3916,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":34,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":47,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":34,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":50,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4412,6 +4447,9 @@ def verify_period_numeric(rows):
             and skill[0]["record"]["advertised_effect"]["amount"] == 300
             and skill[0]["record"]["initial_skill_on_grant_verified"] is False,
             "dated honor route and skill effect")
+    whale = [row for row in rows if row["source"]["git_blob"] == PERIOD_CN85_WHALE_HONOR[1]]
+    require(len(whale) == 3 and {row["name"] for row in whale} == {"夏乐地", "夏波", "夏莫"}
+            and all(row["kind"] == "OPERATOR_EVENT_CONTEXT" for row in whale), "whale offers by exact name")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -4421,7 +4459,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
