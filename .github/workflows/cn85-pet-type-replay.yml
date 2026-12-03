@@ -1,0 +1,29 @@
+name: CN85 original pet type table replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  member-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json
+            /research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json
+      - name: Verify original reader and category labels
+        working-directory: governance
+        env:
+          PYTHONPATH: .
+        run: python3 ../tools/probe_cn85_pet_table_reader.py

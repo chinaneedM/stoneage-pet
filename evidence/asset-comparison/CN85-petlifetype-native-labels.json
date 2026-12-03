@@ -1,0 +1,510 @@
+{
+  "schema": "stoneage.pet.cn85.native_pet_type_rows.r1",
+  "date": "2026-12-03",
+  "pet_base": "b8bf5e345fec20975615a84ee57c4890a0af1d3b",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Archived mainland classic PC dual-client installer captured 2012-05-08. Bound the client file format, label-table and local consumer; qualify release and entity facts separately.",
+  "sources": {
+    "archive_replay": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b8bf5e345fec20975615a84ee57c4890a0af1d3b",
+      "path": "evidence/asset-comparison/CN85-authenticated-installer-member-replay.json",
+      "git_blob": "7f53caa8dc1463e797d4fe768d737a7c8094d3d5"
+    },
+    "prior_label_reader": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b8bf5e345fec20975615a84ee57c4890a0af1d3b",
+      "path": "evidence/asset-comparison/CN85-petlifetype-static-reader.json",
+      "git_blob": "afef16cc1f0ce30c72423604db91b0b7b4e3dbea"
+    },
+    "previous_status_origin": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b8bf5e345fec20975615a84ee57c4890a0af1d3b",
+      "path": "evidence/asset-comparison/CN85-CN25-petlifetype-status-origin.json",
+      "git_blob": "a38e148d0e54ba2710a57db55e06a70fb34c1f42"
+    },
+    "full_transfer": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+      "git_blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+    }
+  },
+  "archive_recovery": {
+    "capture": {
+      "digest": "HPHIMJS3N6XJWPGDS3LNPYHDAHFPDCZB",
+      "length": "1351783621",
+      "mimetype": "application/zip",
+      "original": "http://download1.cinsgame.com/StoneAge.zip",
+      "statuscode": "200",
+      "timestamp": "20120508023725"
+    },
+    "run_id": 47051399545,
+    "job_id": 144063950774,
+    "head": "979f4e62b8e4d718b7d837171f63e532f1842294",
+    "conclusion": "success",
+    "request_count": 6,
+    "body_bytes": 17331074,
+    "prefix_request": {
+      "start": 937247,
+      "end": 5131550,
+      "requested_bytes": 4194304,
+      "status": 206,
+      "content_range": "bytes 937247-5131550/1351371747",
+      "content_length": "4194304",
+      "response_bytes": 4194304,
+      "response_sha256": "da1cdc71a658188b4e82258fc571bb79c074cb5d7d18d3b45a12006189af3047",
+      "result": "EXACT_RANGE"
+    },
+    "executable_descriptors": [
+      {
+        "name": "sa_25_payment.exe",
+        "descriptor": 38,
+        "offset": 2108242,
+        "volume": 2,
+        "bytes": 950272,
+        "compressed_bytes": 420953,
+        "flags": 4,
+        "link_flags": 2,
+        "link_previous": 0,
+        "link_next": 317,
+        "member_md5": "ca9a0f5e1d0d1dc1a973473c76528e26"
+      },
+      {
+        "name": "sa_85_free.exe",
+        "descriptor": 39,
+        "offset": 2529195,
+        "volume": 2,
+        "bytes": 1060864,
+        "compressed_bytes": 478292,
+        "flags": 4,
+        "link_flags": 2,
+        "link_previous": 0,
+        "link_next": 318,
+        "member_md5": "ad1d4b0aa4a4859d5d41c22323d2c9ad"
+      },
+      {
+        "name": "sa_25_payment.exe",
+        "descriptor": 317,
+        "offset": 2108242,
+        "volume": 2,
+        "bytes": 950272,
+        "compressed_bytes": 420953,
+        "flags": 4,
+        "link_flags": 1,
+        "link_previous": 38,
+        "link_next": 0,
+        "member_md5": "ca9a0f5e1d0d1dc1a973473c76528e26"
+      },
+      {
+        "name": "sa_85_free.exe",
+        "descriptor": 318,
+        "offset": 2529195,
+        "volume": 2,
+        "bytes": 1060864,
+        "compressed_bytes": 478292,
+        "flags": 4,
+        "link_flags": 1,
+        "link_previous": 39,
+        "link_next": 0,
+        "member_md5": "ad1d4b0aa4a4859d5d41c22323d2c9ad"
+      }
+    ],
+    "member_identities": {
+      "activities.bin": {
+        "bytes": 1613,
+        "frames": 1,
+        "sha256": "aaf9690c8475d557a6af10715ad36c22f584dc6b3ae118480310e90f54d68876"
+      },
+      "petlifetype.bin": {
+        "bytes": 303,
+        "frames": 1,
+        "sha256": "1439771b03afbaefa06b08d87586b3fca260a37f021bb483909201fd9cc15bad"
+      },
+      "quest.bin": {
+        "bytes": 1091,
+        "frames": 1,
+        "sha256": "1b994ef71caac35adfe47e8476603177d78f171d00950d12dc562afb0a732ee0"
+      },
+      "shopsellitems.bin": {
+        "bytes": 38025,
+        "frames": 2,
+        "sha256": "3f5cd0476188d0a7d9098b31673de218ebf562d8a289690ca6ec792b928368fb"
+      },
+      "sa_85_free.exe": {
+        "bytes": 1060864,
+        "frames": 33,
+        "sha256": "88b7b453b63c310b41f6373a9adacdd2f39fb2125283a203e126e4d79dee539c"
+      },
+      "sa_25_payment.exe": {
+        "bytes": 950272,
+        "frames": 29,
+        "sha256": "14743ece3931bcae6ae5b442ee949d85c7526c36d485a1bee92e6e99ca29f14a"
+      }
+    },
+    "both_original_program_sha256_match": true,
+    "original_program_executed": false,
+    "original_assets_published": false,
+    "successful_retry_stage": {
+      "run_id": 47051044099,
+      "first_attempt_run_id": 47050757455,
+      "first_attempt_result": "CAB_HEADER_RANGE_TIMEOUT"
+    }
+  },
+  "original_client_file_references": {
+    "sa_85_free.exe": {
+      "petlifetype.bin": {
+        "literal_va": [
+          "0x4bf408"
+        ],
+        "references": [
+          {
+            "va": "0x40d965",
+            "following_calls": [
+              [
+                "0x40d96b",
+                "0x4ae7a0"
+              ],
+              [
+                "0x40d97c",
+                "0x40d8d0"
+              ]
+            ]
+          },
+          {
+            "va": "0x40da4e",
+            "following_calls": [
+              [
+                "0x40da54",
+                "0x4ae7a0"
+              ],
+              [
+                "0x40da65",
+                "0x40d8d0"
+              ]
+            ]
+          }
+        ]
+      },
+      "activities.bin": {
+        "literal_va": [],
+        "references": []
+      },
+      "quest.bin": {
+        "literal_va": [],
+        "references": []
+      },
+      "shopsellitems.bin": {
+        "literal_va": [
+          "0x4bf3f4"
+        ],
+        "references": [
+          {
+            "va": "0x40d986",
+            "following_calls": [
+              [
+                "0x40d98c",
+                "0x4ae7a0"
+              ],
+              [
+                "0x40d99d",
+                "0x4242a0"
+              ],
+              [
+                "0x40d9a4",
+                "0x425fc0"
+              ]
+            ]
+          },
+          {
+            "va": "0x40da6f",
+            "following_calls": [
+              [
+                "0x40da75",
+                "0x4ae7a0"
+              ],
+              [
+                "0x40da86",
+                "0x4242a0"
+              ],
+              [
+                "0x40da8d",
+                "0x425fc0"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "sa_25_payment.exe": {
+      "petlifetype.bin": {
+        "literal_va": [
+          "0x4a8358"
+        ],
+        "references": [
+          {
+            "va": "0x40aee5",
+            "following_calls": [
+              [
+                "0x40aeeb",
+                "0x497cc0"
+              ],
+              [
+                "0x40aefc",
+                "0x40ae50"
+              ]
+            ]
+          },
+          {
+            "va": "0x40afce",
+            "following_calls": [
+              [
+                "0x40afd4",
+                "0x497cc0"
+              ],
+              [
+                "0x40afe5",
+                "0x40ae50"
+              ]
+            ]
+          }
+        ]
+      },
+      "activities.bin": {
+        "literal_va": [],
+        "references": []
+      },
+      "quest.bin": {
+        "literal_va": [],
+        "references": []
+      },
+      "shopsellitems.bin": {
+        "literal_va": [
+          "0x4a8344"
+        ],
+        "references": [
+          {
+            "va": "0x40af06",
+            "following_calls": [
+              [
+                "0x40af0c",
+                "0x497cc0"
+              ],
+              [
+                "0x40af1d",
+                "0x41b350"
+              ],
+              [
+                "0x40af24",
+                "0x41d070"
+              ]
+            ]
+          },
+          {
+            "va": "0x40afef",
+            "following_calls": [
+              [
+                "0x40aff5",
+                "0x497cc0"
+              ],
+              [
+                "0x40b006",
+                "0x41b350"
+              ],
+              [
+                "0x40b00d",
+                "0x41d070"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "native_conversion": {
+    "sources_by_executable": [
+      {
+        "program": "sa_85_free.exe",
+        "routine": "0x40d770",
+        "mask_va": "0x4bf3dc",
+        "line_reader": "0x40d9b0",
+        "row_parser": "0x40d8d0"
+      },
+      {
+        "program": "sa_25_payment.exe",
+        "routine": "0x40acf0",
+        "mask_va": "0x4a832c",
+        "line_reader": "0x40af30",
+        "row_parser": "0x40ae50"
+      }
+    ],
+    "method": "Bounded static data-flow from both checked PE files; read 21 copied mask bytes separately from the file-backed image in each build without running either executable. A line starts at mask position zero. The index advances through the 21 bytes and the following zero mask slot, then wraps. Preserve LF, any input equal to its mask, and any input that would XOR to LF. Tab-delimited rows use a numeric identifier and Chinese display label.",
+    "mask_payload": {
+      "bytes": 21,
+      "sha256": "3aa7ffe4612e81d8867164e9cdf62d1431745c31a79921a7cbaff5af83ab469b",
+      "published": false,
+      "native_terminal_zero_slot": true,
+      "mask_cycle_positions": 22
+    },
+    "both_builds_same_mask_hash": true,
+    "native_index_guard": {
+      "compare_offset": "0xaa",
+      "branch_offset": "0xac",
+      "branch": "jle",
+      "zero_reset_offset": "0xae"
+    },
+    "decoded_type_table": {
+      "source_members": 1,
+      "independent_original_executable_builds": 2,
+      "decoded_sha256": "c5ed973f33d1dcacb264b8584336dfc5bd00da7b20083fe15d16057a1dab341d",
+      "qualified_labels": [
+        {
+          "index": 1,
+          "label": "S类"
+        },
+        {
+          "index": 2,
+          "label": "A类"
+        },
+        {
+          "index": 3,
+          "label": "B类"
+        },
+        {
+          "index": 4,
+          "label": "C类"
+        },
+        {
+          "index": 5,
+          "label": "D类"
+        },
+        {
+          "index": 6,
+          "label": "E类"
+        },
+        {
+          "index": 7,
+          "label": "F类"
+        }
+      ]
+    },
+    "calibration": {
+      "run_id": 47052552782,
+      "job_id": 144067815671,
+      "head": "8ec1deed51e05627fb9f7d606959bedf9d12c9b0",
+      "regular_cycle_candidate_label_agreement": true,
+      "full_plaintext_digest_disambiguated_by_original_index_guard": true
+    },
+    "replay": {
+      "run_id": 47053031032,
+      "job_id": 144069443790,
+      "head": "58da08990e3cd72429af12fed95ca15c7d8faffc",
+      "conclusion": "success",
+      "member_inputs": 6,
+      "request_attempts": 5,
+      "body_bytes": 17265538,
+      "requests": [
+        {
+          "start": 448925,
+          "end": 937246,
+          "requested_bytes": 488322,
+          "status": 206,
+          "content_range": "bytes 448925-937246/1351371747",
+          "content_length": "488322",
+          "response_bytes": 488322,
+          "response_sha256": "d29d44ea511a01161574b4e8b497a87912b11189c8d6e012b56070eee2a50842",
+          "result": "EXACT_RANGE"
+        },
+        {
+          "start": 937247,
+          "end": 5131550,
+          "requested_bytes": 4194304,
+          "status": 206,
+          "content_range": "bytes 937247-5131550/1351371747",
+          "content_length": "4194304",
+          "response_bytes": 4194304,
+          "response_sha256": "da1cdc71a658188b4e82258fc571bb79c074cb5d7d18d3b45a12006189af3047",
+          "result": "EXACT_RANGE"
+        },
+        {
+          "start": 1338383362,
+          "end": 1342577665,
+          "requested_bytes": 4194304,
+          "status": 206,
+          "content_range": "bytes 1338383362-1342577665/1351371747",
+          "content_length": "4194304",
+          "response_bytes": 4194304,
+          "response_sha256": "a6ba4fbad2f22f6e86ff0eda1e5f2b9ebca509d2044dae1bbc769d3c09c5a1a9",
+          "result": "EXACT_RANGE"
+        },
+        {
+          "start": 1342577666,
+          "end": 1346771969,
+          "requested_bytes": 4194304,
+          "status": 206,
+          "content_range": "bytes 1342577666-1346771969/1351371747",
+          "content_length": "4194304",
+          "response_bytes": 4194304,
+          "response_sha256": "8016c1f40249a2f2b99955e47e9f0a209b813d59f1c78ddba5e350face6515ff",
+          "result": "EXACT_RANGE"
+        },
+        {
+          "start": 1346771970,
+          "end": 1350966273,
+          "requested_bytes": 4194304,
+          "status": 206,
+          "content_range": "bytes 1346771970-1350966273/1351371747",
+          "content_length": "4194304",
+          "response_bytes": 4194304,
+          "response_sha256": "113518f1fb4741cafcc862fad21d36594513e7cc9f39ccea94493b8f91d63bca",
+          "result": "EXACT_RANGE"
+        }
+      ],
+      "archive_restarts": [
+        {
+          "archive_length_word_offset": 1338401297,
+          "cabinet_offset": 1337604436,
+          "output_bytes": 12622069
+        },
+        {
+          "archive_length_word_offset": 1339450630,
+          "cabinet_offset": 1338653609,
+          "output_bytes": 11572896
+        }
+      ],
+      "source_files": [
+        {
+          "path": "tools/probe_cn85_pet_members.py",
+          "git_blob": "1bf5ccc4de08fd8c818cd64862ec856c27971c0d"
+        },
+        {
+          "path": "tools/probe_cn85_pet_table_reader.py",
+          "git_blob": "609db98faa1248abbbcd6603517d68135c10a79a"
+        },
+        {
+          "path": "tools/trace_cn85_pet_reader.py",
+          "git_blob": "7f368c347e5a92830d946b07e3caa73e50aa1a3f"
+        }
+      ],
+      "decoded_type_table_identical_between_builds": true,
+      "exact_round_trip_for_each_build": true
+    },
+    "local_checks": [
+      "Python compilation",
+      "Mask wrap and line reset fixture",
+      "65,025 non-NUL mask/byte involution pairs",
+      "Observed native branches accepted for both builds"
+    ]
+  },
+  "scope_limits": {
+    "official_field_closures": 0,
+    "pet_to_category_mapping": null,
+    "original_server_sender": null,
+    "historical_player_acquisition": null,
+    "original_assets_published": false,
+    "exact_filename_scan": "Bounded search for NUL-terminated narrow ASCII file name literals and direct push/lea/mov references in the two authenticated main executables. activities.bin and quest.bin did not match in that scan. Their loaders remain open. shopsellitems.bin has two matching main-executable dispatch references per build; row meaning and reward/capture attribution remain open.",
+    "classification_rule": null,
+    "gameplay_growth_formula": null
+  },
+  "next": "Trace the two shop-table downstream readers for product and payload identifiers, then locate the activity and quest loaders in remaining original components or indirect path construction. Bind type categories to individual pets only through original status records or official same-build tables carrying both identifiers."
+}
