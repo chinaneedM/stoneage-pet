@@ -469,6 +469,7 @@ PERIOD_CN2003_GOLD_BLACK = ("CN2003-gold-flight-black-tyranno-candidate.json", "
 PERIOD_TW2006_ULI_KING = ("TW2006-uli-king-quest-candidate.json", "cbb35c66e2e20942e36afd04774143e93c95033d")
 ULI_KING_TRADE_COMPARISON = ("uli-king-reported-birth-comparison.json", "90bd2f49ee0d75eefd35ace025e9fa681f1fa50e")
 ULI_KING_ACQUISITION_COMPARISON = ("uli-king-acquisition-source-comparison.json", "a952c30dabf37e7510e6480582d8366bc088e8c7")
+BLACK_ULI_KING_SAVED_ROUTES = ("black-uli-king-saved-route-comparison.json", "9cd3096fb8f2821940c7c4582120bf8ea462e69b")
 
 
 def period_numeric_rows(read=read_local):
@@ -3303,6 +3304,12 @@ def period_numeric_rows(read=read_local):
     pig_pin = ("TW2019-spring-pig-event-context.json", "a0a4398caa0d23fd4816a22d32c65ebb0189a1d1")
     event = load(PREFIX + pig_pin[0], pig_pin[1], read)
     no_promotion(event)
+    saved_path = PREFIX + BLACK_ULI_KING_SAVED_ROUTES[0]
+    saved_routes = load(saved_path, BLACK_ULI_KING_SAVED_ROUTES[1], read)
+    no_promotion(saved_routes)
+    event_parent = saved_routes["event_parent"]
+    require(event_parent["path"] == PREFIX + pig_pin[0] and event_parent["git_blob"] == pig_pin[1],
+            "Black Uli King saved configuration points to the existing event receipt")
     inputs = event["inputs"]
     require(inputs["master_blob"] == MASTER and inputs["direct_http_status"] == 403, "TW2019 indexed source scope")
     prior = {}
@@ -3334,6 +3341,18 @@ def period_numeric_rows(read=read_local):
                     or printed_name.replace("伊", "依") == ref["name"]
                     and ref["role"] == "EXPLICIT_YI_GRAPH_VARIANT_CANDIDATE", "TW2019 printed name relation")
         add(pig_pin, "rows", i, row, source, "REPORTED_EVENT_CONTEXT", row["name"], [candidate])
+        if event_parent["pointer"] == ["rows", i]:
+            require(row["name"] == "黑烏力王" and candidate["template_id"] == saved_routes["later_template"]["template_id"],
+                    "Black Uli King comparison applies only to the exact event subject")
+            out[-1]["later_configuration_comparison"] = {
+                "receipt": {"path": saved_path, "git_blob": BLACK_ULI_KING_SAVED_ROUTES[1]},
+                "scope": saved_routes["scope"],
+                "instance": saved_routes["later_level1_instance"],
+                "group": saved_routes["shared_group"],
+                "encounter_rows": saved_routes["later_encounter_rows"],
+                "reward_pools": saved_routes["later_reward_pool_configurations"],
+                "event_reward_matches_later_pool_verified": saved_routes["reused_2019_context"]["event_reward_matches_later_pool_verified"],
+            }
     seasonal = load(PREFIX + PERIOD_CN_SEASONAL[0], PERIOD_CN_SEASONAL[1], read)
     no_promotion(seasonal)
     require(seasonal["master_blob"] == MASTER and seasonal["archive"] == {
@@ -4835,6 +4854,19 @@ def verify_period_numeric(rows):
     require(pig["布伊酷"]["reported_enhanced_skill"] == pig["黑烏力"]["reported_enhanced_skill"] == "鐵壁改"
             and pig["黑烏力王"]["player_reported_reward_skill_literal"] == "黑烏利化"
             and pig["黑烏力王"]["advertised_enhanced_skill"] == "黑烏力化改", "TW2019 skill-state boundary")
+    black_uli, = select_period_numeric(rows, name="黑烏力王", kind="REPORTED_EVENT_CONTEXT")
+    saved = black_uli["later_configuration_comparison"]
+    require(saved["instance"]["template_id"] == 1147 and saved["instance"]["enemy_instance_id"] == 2493
+            and saved["group"]["id"] == 1400 and saved["group"]["member_id"] == 2493
+            and [(r["floor"], r["encounter_index"], r["group_id"]) for r in saved["encounter_rows"]] ==
+            [(7025,1116,1400),(147,1186,1400)]
+            and [{c["rectangle_fits_file_dimensions"] for c in r["map_files"]["candidates"]}
+                 for r in saved["encounter_rows"]] == [{True},{False,True}], "Black Uli King shared group and floor geometry")
+    require([(r["required_item"]["item_id"], r["black_instance_position_one_based"],
+              r["accept_operand_readback"]["payload_bytes"]) for r in saved["reward_pools"]] ==
+            [(20041,35,255),(20813,28,175)]
+            and all(r["accept_operand_readback"]["black_instance_present"] for r in saved["reward_pools"])
+            and not saved["event_reward_matches_later_pool_verified"], "Black Uli King later configured pools and event separation")
     require(pig["烏力固力"]["printed_target"] == "布伊布伊"
             and pig["烏力固力"]["target_candidate_reference"]["name"] == "布依布依"
             and not select_period_numeric(rows, name="布依布魯", kind="REPORTED_EVENT_CONTEXT")
