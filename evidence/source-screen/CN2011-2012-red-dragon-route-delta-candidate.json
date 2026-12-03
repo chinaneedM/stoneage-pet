@@ -1,6 +1,6 @@
 {
   "schema": "stoneage.pet.cn2011_2012.red_dragon_route_delta_candidate.r1",
-  "status": "CANDIDATE_PENDING_TRACKED_SOURCE_PREFLIGHT_AND_REVIEW",
+  "status": "SOURCE_SCREENED_CONTEXT_ONLY_PENDING_INTEGRATION_ACCEPTANCE",
   "date": "2026-12-03",
   "pet_base": "f90587ebe87210be7a48f8213c844dad65aa55f1",
   "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
@@ -31,10 +31,10 @@
       "url": "https://games.sina.com.cn/o/n/2011-08-11/1627521559.shtml",
       "lines": [
         43,
-        55
+        56
       ],
       "specific_version": null,
-      "role": "same operator quest account; not independent proof of actual server execution"
+      "role": "same operator quest narrative; explicit five-jade accessory reward and distinction between opponent and pet"
     },
     {
       "id": "SEP19",
@@ -56,7 +56,7 @@
         268
       ],
       "specific_version": null,
-      "role": "ordinary water2 fire8 printed ratio, boss reward and riding certificate"
+      "role": "water2 fire8; uses 龙王 rather than 龙王守护者; riding certificate"
     },
     {
       "id": "MAR28A",
@@ -104,7 +104,18 @@
         "威力上升的蘑菇"
       ],
       "approximate_hp_recovery": 200,
-      "approximate_mp_recovery": 60
+      "approximate_mp_recovery": 60,
+      "purchase_dialogue": "我非常需要胡椒",
+      "recovery_items": [
+        {
+          "kind": "耐久力回复药",
+          "approximate_recovery": 200
+        },
+        {
+          "kind": "气力回复药",
+          "approximate_recovery": 60
+        }
+      ]
     },
     "progress": [
       "meet grandfather at refuge",
@@ -115,7 +126,20 @@
     "reported_reward_name": "巴朵兰恩",
     "reward_instance_id": null,
     "level_at_grant": null,
-    "actual_grant_verified": false
+    "actual_grant_verified": false,
+    "august_supplement": {
+      "source_id": "AUG11",
+      "opponent_role": "红暴巴朵兰恩领队的龙王守护者",
+      "opponent_is_reward_instance": false,
+      "additional_reward": {
+        "required_jades": 5,
+        "reward": "萨姆吉尔首饰",
+        "reported_spirit": "复活光精灵",
+        "location": "萨姆吉尔村内房屋",
+        "exact_npc": null
+      },
+      "jade_exchange_required_for_pet": null
+    }
   },
   "ratio_context": {
     "source_id": "JAN06",
@@ -132,7 +156,9 @@
       "wind"
     ],
     "scale": "10 points normalized to 100",
-    "exact_version": null
+    "exact_version": null,
+    "boss_label_as_printed": "龙王",
+    "boss_label_differs_from_sep_mar": true
   },
   "riding_context": {
     "source_id": "MAR28A",
@@ -145,7 +171,9 @@
       "族长",
       "长老"
     ],
-    "actual_grant_verified": false
+    "actual_grant_verified": false,
+    "mirror_source_id": "MAR28B",
+    "applies_to_riding_only_not_proof_of_both_quest_deployments": true
   },
   "comparison": {
     "archive_variant_pointer": [
@@ -184,7 +212,7 @@
     "source_scope": "Do not transfer the archived saved reward instance to the 2011 official deployment; no new original server data."
   },
   "preflight": {
-    "status": "PENDING",
+    "status": "PASSED_BOTH_PINNED_TRACKED_PATH_SCANS",
     "base_commit": "f90587ebe87210be7a48f8213c844dad65aa55f1",
     "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
     "expected_source_urls": [
@@ -196,13 +224,218 @@
     ],
     "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
     "archive_control": "https://games.sina.com.cn/zhqu/sta/article/2003-06-04/10857.shtml",
-    "rule": "Inspect exact prior pointers and field coverage before integrating or counting any source; the March relays are one publication family."
+    "rule": "Inspect exact prior pointers and field coverage before integrating or counting any source; the March relays are one publication family.",
+    "run_id": 47093028045,
+    "job_id": 144206667434,
+    "candidate_head": "e2e42b034c7de0aee739dc3853fe0ffeed9724a5",
+    "artifact": {
+      "id": 15712187705,
+      "digest": "sha256:28ca9eef680fe47898be4685b995cca54bfb8cea052285899b94ca70d5007f49",
+      "downloaded_and_verified": false
+    },
+    "controls": [
+      {
+        "url": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+        "active_hits": 3,
+        "historical_hits": 0
+      },
+      {
+        "url": "https://games.sina.com.cn/zhqu/sta/article/2003-06-04/10857.shtml",
+        "active_hits": 0,
+        "historical_hits": 3
+      }
+    ],
+    "results": [
+      {
+        "source_id": "AUG11",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "qualification": "NO_MATCH_IN_SCANNED_PATHS_NOT_PROOF_OF_NOVELTY"
+      },
+      {
+        "source_id": "SEP19",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "qualification": "NO_MATCH_IN_SCANNED_PATHS_NOT_PROOF_OF_NOVELTY"
+      },
+      {
+        "source_id": "JAN06",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "qualification": "NO_MATCH_IN_SCANNED_PATHS_NOT_PROOF_OF_NOVELTY"
+      },
+      {
+        "source_id": "MAR28A",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "qualification": "NO_MATCH_IN_SCANNED_PATHS_NOT_PROOF_OF_NOVELTY"
+      },
+      {
+        "source_id": "MAR28B",
+        "active_hits": 0,
+        "historical_hits": 0,
+        "qualification": "NO_MATCH_IN_SCANNED_PATHS_NOT_PROOF_OF_NOVELTY"
+      }
+    ],
+    "active_scope": [
+      "evidence",
+      "research/pets",
+      "docs/pets",
+      "README.md"
+    ],
+    "historical_scope": [
+      "research/pets",
+      "research/recovered",
+      "docs/pets",
+      "docs/continuity",
+      "docs/specs",
+      "README.md"
+    ],
+    "log_read_verified": true
   },
   "summary": {
-    "new_accepted_sources": 0,
+    "distinct_new_url_references": 5,
+    "publication_date_groups": 4,
+    "independent_author_witnesses_claimed": 0,
+    "new_query_contexts": 3,
     "new_independent_panels": 0,
     "official_closures": 0
   },
   "original_assets_published": false,
-  "next": "Run two-repository tracked preflight on candidate PR, inspect results and reuse existing source references. Only integrate missing dated field context; no numeric or actual grant promotion."
+  "next": "Seek fresh numerical or original same-deployment pet payload evidence, using tracked preflight before extraction; do not re-extract the five red-dragon pages or already captured 2003 route absent new source bytes.",
+  "source_limits": [
+    "All pages directly reread; no raw HTML bytes or patch/build authentication.",
+    "No exact URL hit in declared roots, not universal novelty. 2003 route and variant evidence reused.",
+    "August and September narrative overlap; January and March share broad reward/riding claims; do not multiply independent corroboration.",
+    "January labels opponent 龙王, August/September/March 龙王守护者; retain wording difference, no new boss identity.",
+    "No proof of runtime grant, first release, actual level, birth skills or growth.",
+    "No transfer to water5/fire5 special template."
+  ],
+  "rows": [
+    {
+      "name": "巴朵兰恩",
+      "source_id": "SEP19",
+      "qualification": "DATED_OPERATOR_RELAY_QUEST_CONTEXT",
+      "advertised_version": "CN25",
+      "route": {
+        "title_version": "CN25",
+        "source_id": "SEP19",
+        "minimum_character_level": 80,
+        "adult_rite_required": true,
+        "required_carried_item": "不可思议的贝壳",
+        "entry_npc": "黑乌力",
+        "entry_village": "萨姆吉尔村",
+        "destination": "五十年前的波拉岛",
+        "preparation": {
+          "npc": "可怜的特产商人",
+          "required_recipe_ingredients": [
+            "黑胡椒",
+            "香味浓厚的胡椒"
+          ],
+          "cooked_items": [
+            "烤猪排",
+            "味道爽口的肉汤",
+            "威力上升的蘑菇"
+          ],
+          "approximate_hp_recovery": 200,
+          "approximate_mp_recovery": 60,
+          "purchase_dialogue": "我非常需要胡椒",
+          "recovery_items": [
+            {
+              "kind": "耐久力回复药",
+              "approximate_recovery": 200
+            },
+            {
+              "kind": "气力回复药",
+              "approximate_recovery": 60
+            }
+          ]
+        },
+        "progress": [
+          "meet grandfather at refuge",
+          "assist 萨姆吉尔 with prepared items and receive 勾玉",
+          "pass 水坝洞窟 and 波拉山谷",
+          "defeat 龙王守护者 at 波拉山顶"
+        ],
+        "reported_reward_name": "巴朵兰恩",
+        "reward_instance_id": null,
+        "level_at_grant": null,
+        "actual_grant_verified": false,
+        "august_supplement": {
+          "source_id": "AUG11",
+          "opponent_role": "红暴巴朵兰恩领队的龙王守护者",
+          "opponent_is_reward_instance": false,
+          "additional_reward": {
+            "required_jades": 5,
+            "reward": "萨姆吉尔首饰",
+            "reported_spirit": "复活光精灵",
+            "location": "萨姆吉尔村内房屋",
+            "exact_npc": null
+          },
+          "jade_exchange_required_for_pet": null
+        }
+      },
+      "supplement_source_ids": [
+        "AUG11"
+      ],
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "巴朵兰恩",
+      "source_id": "JAN06",
+      "qualification": "DATED_OPERATOR_RELAY_ELEMENT_CONTEXT",
+      "advertised_version": null,
+      "reported_elements": [
+        0,
+        20,
+        80,
+        0
+      ],
+      "ratio_context": {
+        "source_id": "JAN06",
+        "reported_elements": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "element_order": [
+          "earth",
+          "water",
+          "fire",
+          "wind"
+        ],
+        "scale": "10 points normalized to 100",
+        "exact_version": null,
+        "boss_label_as_printed": "龙王",
+        "boss_label_differs_from_sep_mar": true
+      },
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "巴朵兰恩",
+      "source_id": "MAR28A",
+      "qualification": "DATED_OPERATOR_RELAY_RIDING_CONTEXT",
+      "advertised_version": null,
+      "riding_context": {
+        "source_id": "MAR28A",
+        "reported_versions": [
+          "CN25",
+          "CN85"
+        ],
+        "manor": "萨姆吉尔村庄园",
+        "certificate_maker_roles": [
+          "族长",
+          "长老"
+        ],
+        "actual_grant_verified": false,
+        "mirror_source_id": "MAR28B",
+        "applies_to_riding_only_not_proof_of_both_quest_deployments": true
+      },
+      "actual_grant_verified": false,
+      "official_acquisition_verified": false
+    }
+  ]
 }
