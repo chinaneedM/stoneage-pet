@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.tw2006.uli_king_quest_candidate.r1",
   "date": "2026-12-03",
-  "status": "CANDIDATE_PENDING_TRACKED_PREFLIGHT_AND_QUERY_INTEGRATION",
+  "status": "QUALIFIED_DATED_REPUBLICATION_CONTEXT_NOT_OFFICIAL_GRANT",
   "scope": "Accessible dated Taiwan PC player guide republication, historical acquisition and skill evidence; existing indexed guide and saved static encounter projections retained separately.",
   "original_assets_published": false,
   "same_deployment_verified": false,
@@ -13,7 +13,18 @@
     "expected_source_urls": [
       "https://froggfrogg.pixnet.net/blog/posts/48937372",
       "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=15"
-    ]
+    ],
+    "accepted_run": 47143337560,
+    "accepted_job": 144384529341,
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      3
+    ],
+    "no_match_not_proof_of_novelty": true
   },
   "source": {
     "url": "https://froggfrogg.pixnet.net/blog/posts/48937372",
@@ -35,7 +46,15 @@
     "access": "SEARCH_INDEX_ONLY_DIRECT_OPEN_FAILED",
     "date": "2005-02-20",
     "qualification": "PREVIOUSLY_INDEXED_GUIDE_NOT_FULL_BODY_VERIFIED",
-    "independent_from_reprint_verified": false
+    "independent_from_reprint_verified": false,
+    "additional_existing_reference": {
+      "path": "research/recovered/STONEAGE-PET117-YEAR2019-SIX-REGION-PC-INITIAL-PET-SOURCE-REVIEW-R1.json",
+      "git_blob": "d88d6231a4453a60582fae93626d5e4e8c7d8c42",
+      "pointer": [
+        "sources",
+        2
+      ]
+    }
   },
   "pins": {
     "prior_acquisition": {
@@ -96,6 +115,14 @@
           "mixed25_template_routes",
           2
         ]
+      ]
+    },
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-01-uribo.json",
+      "git_blob": "912ac438bd7a8501f83043a4b2d606b34b6a976e",
+      "pointer": [
+        "rows",
+        8
       ]
     }
   },
@@ -332,7 +359,9 @@
         "official_runtime_verified": false
       },
       "official_reward_verified": false,
-      "official_birth_skill_verified": false
+      "official_birth_skill_verified": false,
+      "prior_index_full_body_verified": false,
+      "third_stage_comparison_is_index_context_not_two_verified_primary_texts": true
     }
   ],
   "capture_comparison": {
@@ -371,7 +400,90 @@
           1,
           1
         ],
-        "also_overlapping_area": 64
+        "also_overlapping_area": 64,
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          7
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              0
+            ],
+            "route": [
+              28,
+              0,
+              104,
+              0,
+              140,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              14
+            ],
+            "instance": {
+              "id": 140,
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                1,
+                1
+              ],
+              "source_line": 74,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              0
+            ],
+            "route": [
+              28,
+              1,
+              107,
+              0,
+              143,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              17
+            ],
+            "instance": {
+              "id": 143,
+              "level": [
+                1,
+                1
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                1,
+                1
+              ],
+              "source_line": 77,
+              "template_id": 3
+            }
+          }
+        ]
       },
       {
         "point": [
@@ -400,6 +512,89 @@
         "level": [
           2,
           3
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          41
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              8
+            ],
+            "route": [
+              64,
+              0,
+              105,
+              0,
+              141,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              15
+            ],
+            "instance": {
+              "id": 141,
+              "level": [
+                2,
+                3
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                2,
+                3
+              ],
+              "source_line": 75,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              9
+            ],
+            "route": [
+              64,
+              1,
+              108,
+              0,
+              144,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              18
+            ],
+            "instance": {
+              "id": 144,
+              "level": [
+                2,
+                3
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                2,
+                3
+              ],
+              "source_line": 78,
+              "template_id": 3
+            }
+          }
         ]
       },
       {
@@ -429,6 +624,89 @@
         "level": [
           3,
           5
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          10
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              2
+            ],
+            "route": [
+              31,
+              0,
+              106,
+              0,
+              142,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              16
+            ],
+            "instance": {
+              "id": 142,
+              "level": [
+                3,
+                5
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                3,
+                5
+              ],
+              "source_line": 76,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              3
+            ],
+            "route": [
+              31,
+              1,
+              109,
+              0,
+              145,
+              30,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              19
+            ],
+            "instance": {
+              "id": 145,
+              "level": [
+                3,
+                5
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                3,
+                5
+              ],
+              "source_line": 79,
+              "template_id": 3
+            }
+          }
         ]
       },
       {
@@ -458,6 +736,89 @@
         "level": [
           15,
           20
+        ],
+        "area_pointer": [
+          "projection",
+          "area_metadata",
+          31
+        ],
+        "route_evidence": [
+          {
+            "template_id": 1,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              0,
+              "routes",
+              3
+            ],
+            "route": [
+              54,
+              0,
+              169,
+              0,
+              255,
+              1,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              60
+            ],
+            "instance": {
+              "id": 255,
+              "level": [
+                15,
+                20
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                15,
+                20
+              ],
+              "source_line": 122,
+              "template_id": 1
+            }
+          },
+          {
+            "template_id": 3,
+            "route_pointer": [
+              "projection",
+              "mixed25_template_routes",
+              2,
+              "routes",
+              4
+            ],
+            "route": [
+              54,
+              1,
+              170,
+              0,
+              256,
+              1,
+              1
+            ],
+            "instance_pointer": [
+              "projection",
+              "instance_metadata",
+              61
+            ],
+            "instance": {
+              "id": 256,
+              "level": [
+                15,
+                20
+              ],
+              "pet_flag": 1,
+              "raw_level_fields": [
+                15,
+                20
+              ],
+              "source_line": 123,
+              "template_id": 3
+            }
+          }
         ]
       }
     ],
@@ -504,7 +865,58 @@
     "later_positive_encounter_routes": 0,
     "prior_later_catalogue_reward": "两周年纪念礼盒",
     "different_reward_routes_not_same_deployment": true,
-    "official_same_deployment_verified": false
+    "official_same_deployment_verified": false,
+    "catalogue": {
+      "reported_birth_bounds": [
+        [
+          55,
+          63
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "reported_growth_bounds": [
+        [
+          9.287,
+          11.86
+        ],
+        [
+          2.034,
+          2.5
+        ],
+        [
+          1.565,
+          1.858
+        ],
+        [
+          0.924,
+          1.597
+        ]
+      ],
+      "positions_reused": 23,
+      "eligible_unreborn_level1": 11,
+      "conditional_matches": 10,
+      "conditional_exclusions": 1,
+      "matched_skill_labels": [
+        "攻擊",
+        "防禦",
+        "烏力化"
+      ],
+      "compiled_tw_positions": 4,
+      "compiled_cn_positions": 2,
+      "portrait_alias": 28523,
+      "new_numeric_positions": 0
+    }
   },
   "summary": {
     "candidate_readable_dated_reprint_pages": 1,
@@ -515,7 +927,11 @@
     "comparison_route_pairs": 8,
     "new_original_server_bytes": 0,
     "new_numeric_panel_positions": 0,
-    "official_closures": 0
+    "official_closures": 0,
+    "qualified_dated_reprint_pages": 1,
+    "qualified_reward_context_rows": 1,
+    "new_independent_original_authors": 0,
+    "catalogue_positions_reused": 23
   },
-  "next": "Inspect exact tracked preflight, compare prior indexed source and republication as non-independent. Qualify reward/skill context, verify four coordinate-level comparisons from existing pinned reports; exact original quest scripts and third-stage successful scroll remain open."
+  "next": "Seek distinct original same-build quest grant/skill evidence or another unresolved pet. Reopen scroll discrepancy only when original source text or script is acquired; do not count prior catalogue positions as new."
 }
