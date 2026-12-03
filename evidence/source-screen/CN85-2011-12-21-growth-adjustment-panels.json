@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "pet_base": "647f66ae1dee593de373da1ff942eea7d87348c6",
   "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
-  "scope": "Classic mainland PC 8.5 dated operator promotion relay, direct visual observations from linked status screenshots; separate from original server configuration.",
+  "scope": "Delta on existing DEC21 operator panels: one previously unavailable image link rendered, joint candidate replay, caption mismatch retained, named attribute-revision and acquisition context. No new independent status samples.",
   "pins": {
     "album": {
       "repository": "chinaneedM/stoneage-rebuild",
@@ -28,6 +28,12 @@
       "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
       "path": "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
       "git_blob": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    },
+    "existing_panels": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "ccebcbcca36e445c950dcb61ce09dfbf383b6fed",
+      "path": "evidence/source-screen/CN2011-operator-promo-panels.json",
+      "git_blob": "356b8ad1e8dbac2647604f67208693e50e1de315"
     }
   },
   "panel_order": [
@@ -326,7 +332,12 @@
       "official_growth_verified": false,
       "official_innate_skill_verified": false,
       "official_acquisition_verified": false,
-      "same_deployment_verified": false
+      "same_deployment_verified": false,
+      "existing_panel_pointer": [
+        "rows",
+        0
+      ],
+      "new_independent_panel": false
     },
     {
       "name": "加格",
@@ -468,7 +479,12 @@
       "official_growth_verified": false,
       "official_innate_skill_verified": false,
       "official_acquisition_verified": false,
-      "same_deployment_verified": false
+      "same_deployment_verified": false,
+      "existing_panel_pointer": [
+        "rows",
+        1
+      ],
+      "new_independent_panel": false
     },
     {
       "name": "邦奇诺",
@@ -601,7 +617,8 @@
       "official_growth_verified": false,
       "official_innate_skill_verified": false,
       "official_acquisition_verified": false,
-      "same_deployment_verified": false
+      "same_deployment_verified": false,
+      "existing_panel_pointer": null
     }
   ],
   "verification": {
@@ -609,17 +626,29 @@
     "direct_rendered_images": 3,
     "raw_download_attempt": "Local network DNS resolution failed for all three source hosts; no original bytes hashed or stored.",
     "conditional_replay": "625 offsets × 286 allocation compositions per candidate; f32 HP conversion and prior later-PC arithmetic; JS replay of four name-only candidates; not original RNG probability.",
-    "prior_search": "Article numeric identifier absent from bounded GitHub text search in both repositories; not exhaustive historical dedup."
+    "prior_search": "Bounded GitHub text search missed an existing PET-local receipt. Query integration exposed it; exact prior source URL, two panel values and original image pointers were re-read and matched. Existing source and panel IDs retained, no duplicate samples.",
+    "prior_image_delta": {
+      "previous_timeout_url": "https://i2.sinaimg.cn/gm/2011/1221/U4511P115DT20111221161343.jpg",
+      "now_visible_subject": "加格",
+      "same_visible_panel_as_prior_row": [
+        "rows",
+        1
+      ],
+      "byte_equality_verified": false
+    }
   },
   "summary": {
     "named_revision_subjects": 3,
-    "new_distinct_rendered_level_one_panels": 2,
+    "new_distinct_rendered_level_one_panels": 0,
     "caption_subject_mismatch": 1,
     "compiled_positions": 8,
     "conditional_candidates": 4,
     "matched_observed_candidate_variants": 2,
     "excluded_observed_candidate_variants": 1,
-    "official_closures": 0
+    "official_closures": 0,
+    "reconfirmed_existing_panels": 2,
+    "previously_unavailable_image_link_now_rendered": 1,
+    "new_independent_article_sources": 0
   },
   "limits": [
     "The announced attribute update date and listed subjects do not prove actual rollout, specific adjusted fields, pre/post ranges or historical build identity.",
@@ -627,8 +656,9 @@
     "奥卡洛斯 panel is conditionally feasible under two saved Taiwan variants. 加格 HP58 is outside the saved model HP maximum 52, not proof the announced update caused the difference.",
     "邦奇诺 appears twice in both later original compiled inventories; neither slot is selected by the miscaptioned image.",
     "Reported talent skill and acquisition context are source statements, not original reward payload or proven initial slots.",
-    "Original JPEG bytes remain unhashed; visual equality is not byte equality."
+    "Original JPEG bytes remain unhashed; visual equality is not byte equality.",
+    "Existing source already recorded the date and two panel values; the new results are joint replay, recovery of previously unavailable rendered link, compiled-label variants and structured named context only."
   ],
-  "next": "Obtain original JPEG hashes and distinct 邦奇诺 panel if recoverable; seek same-deployment before/after observations or patch configuration; integrate after preceding field-comparison PR acceptance.",
+  "next": "Obtain original JPEG hashes and distinct 邦奇诺 panel if recoverable; seek same-deployment before/after observations or patch configuration. Do not repeat DEC21 panel extraction absent new evidence.",
   "original_assets_published": false
 }
