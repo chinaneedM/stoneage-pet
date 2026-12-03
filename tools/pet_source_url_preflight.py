@@ -1,0 +1,162 @@
+"""Read-only URL preflight over tracked PET and optional historical Git evidence.
+
+An exact URL hit is a prior reference, not proof that all fields were recovered.
+No hit means only no matching URL in the declared Git paths, never a new species.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ACTIVE = ("evidence", "research/pets", "docs/pets", "README.md")
+HISTORIC = ("research/pets", "research/recovered", "docs/pets", "docs/continuity",
+            "docs/specs", "README.md")
+URL = re.compile(r"""https?://[^\s<>"'\\]+""", re.I)
+SINA = re.compile(r"^/o/n/\d{4}-\d{2}-\d{2}/(\d+)\.shtml$", re.I)
+
+
+def git(repo, *args, allow_empty=False):
+    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    if p.returncode == 1 and allow_empty:
+        return b""
+    if p.returncode:
+        raise RuntimeError(p.stderr.decode("utf-8", "replace").strip()
+                           or "git command failed: " + str(p.returncode))
+    return p.stdout
+
+
+def url_key(raw):
+    p = urlsplit(raw.rstrip(".,;)]}，。；）】"))
+    if p.scheme.lower() not in ("http", "https") or not p.hostname:
+        raise ValueError("HTTP(S) URL required")
+    # Ignore scheme and fragment only. Preserve path case and query semantics.
+    host = p.netloc.lower()
+    match = SINA.fullmatch(p.path) if host == "games.sina.com.cn" else None
+    if match:
+        # Sina's article ID and dated path identify this specific article.
+        # Known article URL variants differ only by scheme/query/fragment.
+        return ("sina-article", host, p.path)
+    return ("url", host, p.path or "/", p.query)
+
+
+def nested_strings(value, pointer=()):
+    if isinstance(value, str):
+        yield pointer, value
+    elif isinstance(value, list):
+        for i, row in enumerate(value):
+            yield from nested_strings(row, (*pointer, i))
+    elif isinstance(value, dict):
+        for key, row in value.items():
+            yield from nested_strings(row, (*pointer, key))
+
+
+def matches(text, key):
+    for m in URL.finditer(text):
+        candidate = m.group().rstrip(".,;)]}，。；）】")
+        try:
+            if url_key(candidate) == key:
+                yield candidate
+        except ValueError:
+            continue
+
+
+def scan(repo, revision, roots, raw_url):
+    repo = Path(repo).resolve()
+    sha = git(repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
+    key = url_key(raw_url)
+    # Search a stable literal (host for root URLs, otherwise the path).
+    # This includes scheme variants and known query-string variants.
+    needle = key[2] if len(key) > 2 and key[2] != "/" else key[1]
+    found = git(repo, "grep", "-I", "-l", "-z", "-F", "-e", needle, sha, "--", *roots,
+                allow_empty=True)
+    paths = sorted({p.decode().split(":", 1)[1] for p in found.split(b"\0") if p})
+    hits = []
+    for path in paths:
+        raw = git(repo, "show", sha + ":" + path)
+        blob = git(repo, "rev-parse", sha + ":" + path).decode().strip()
+        text = raw.decode("utf-8")
+        if path.endswith(".json"):
+            obj = json.loads(text)
+            for pointer, value in nested_strings(obj):
+                for url in sorted(set(matches(value, key))):
+                    hits.append({"path": path, "blob": blob, "pointer": list(pointer),
+                                 "url": url})
+        else:
+            for i, line in enumerate(text.splitlines(), 1):
+                for url in sorted(set(matches(line, key))):
+                    hits.append({"path": path, "blob": blob, "line": i, "url": url})
+    return {"commit": sha, "scope": list(roots), "candidate_files": len(paths),
+            "hits": hits, "status": "PRIOR_REFERENCE_FOUND" if hits else "NO_MATCH_IN_SCANNED_PATHS"}
+
+
+def report(url, active, ref="HEAD", archive=None, archive_ref="HEAD"):
+    result = {"requested_url": url, "normalized_key": list(url_key(url)),
+              "active": scan(active, ref, ACTIVE, url),
+              "historical": None, "automatic_new_source_authorization": False}
+    if archive is not None:
+        result["historical"] = scan(archive, archive_ref, HISTORIC, url)
+    hit = bool(result["active"]["hits"] or (result["historical"] or {}).get("hits"))
+    result["decision"] = ("REUSE_OR_INSPECT_EXISTING_POINTERS" if hit else
+                          "UNRESOLVED_NO_MATCH_NOT_PROOF_OF_NOVELTY")
+    return result
+
+
+def selftest():
+    known = "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml"
+    other = "https://games.sina.com.cn/o/n/2011-12-21/1614564324.shtml"
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        git(repo, "init", "-q")
+        git(repo, "config", "user.email", "fixture@example.invalid")
+        git(repo, "config", "user.name", "Fixture")
+        (repo / "evidence").mkdir()
+        (repo / "research/pets").mkdir(parents=True)
+        (repo / "evidence/receipt.json").write_text(json.dumps({"sources": [
+            {"url": known.replace("https:", "http:") + "?from=wap#top"},
+            {"url": other}]}, ensure_ascii=False), encoding="utf-8")
+        (repo / "research/pets/old.md").write_text("[old](" + known + ")\n", encoding="utf-8")
+        git(repo, "add", ".")
+        git(repo, "commit", "-qm", "fixture")
+        a = report(known, repo, archive=repo)
+        assert a["decision"] == "REUSE_OR_INSPECT_EXISTING_POINTERS"
+        assert len(a["active"]["hits"]) == 2
+        assert a["active"]["hits"][0]["pointer"] == ["sources", 0, "url"]
+        assert len(a["historical"]["hits"]) == 1
+        assert len(report(other, repo)["active"]["hits"]) == 1
+        assert report(known.replace("1614564323", "9999999999"), repo)["decision"] == "UNRESOLVED_NO_MATCH_NOT_PROOF_OF_NOVELTY"
+        assert url_key("https://example.com/p?id=1") != url_key("https://example.com/p?id=2")
+        # Untracked files and a changed worktree must not be mistaken for HEAD.
+        (repo / "evidence/receipt.json").write_text("{}", encoding="utf-8")
+        assert len(report(known, repo)["active"]["hits"]) == 2
+    actual = report(known, ROOT)
+    assert any(x["path"] == "evidence/source-screen/CN2011-operator-promo-panels.json"
+               and x.get("pointer") == ["sources", 0, "url"] for x in actual["active"]["hits"])
+    assert any(x["path"] == "evidence/source-screen/CN85-2011-12-21-growth-adjustment-panels.json"
+               for x in actual["active"]["hits"])
+    print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("urls", nargs="*")
+    p.add_argument("--repo", type=Path, default=ROOT)
+    p.add_argument("--ref", default="HEAD")
+    p.add_argument("--archive", type=Path, help="optional local governance checkout")
+    p.add_argument("--archive-ref", default="HEAD")
+    p.add_argument("--verify", action="store_true")
+    a = p.parse_args()
+    if a.verify:
+        selftest()
+        return
+    if not a.urls:
+        p.error("provide at least one URL or --verify")
+    print(json.dumps([report(url, a.repo, a.ref, a.archive, a.archive_ref)
+                      for url in a.urls], ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
