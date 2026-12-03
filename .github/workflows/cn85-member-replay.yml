@@ -1,10 +1,6 @@
-name: CN85 bounded authenticated installer replay
+name: CN85 authenticated installer member replay
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/cn85-member-prefix-probe.yml'
-      - 'tools/probe_cn85_pet_members.py'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

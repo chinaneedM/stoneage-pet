@@ -1,0 +1,252 @@
+{
+  "schema": "stoneage.pet.cn85.authenticated_installer_member_replay.r1",
+  "date": "2026-12-03",
+  "pet_base": "16dfc4f4b3674024a11c12978c4b4dab15f2537b",
+  "governance_base": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Original mainland CN85 installer capture preserved in 2012. Verify four client member payloads before native field interpretation.",
+  "sources": {
+    "zip_directory": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-117-CN85-ZIP-DIRECTORY-R1.json",
+      "git_blob": "7449e7397e4fe6c1386b8c69008ee1eb46b83c8c"
+    },
+    "cab_pair": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-119-CN85-CAB-HDR-PAIR-R1.json",
+      "git_blob": "1f07c9ad89d4506abf31ca8c8927b747a56c253a"
+    },
+    "full_transfer": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+      "git_blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+    },
+    "type_reader": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "16dfc4f4b3674024a11c12978c4b4dab15f2537b",
+      "path": "evidence/asset-comparison/CN85-petlifetype-static-reader.json",
+      "git_blob": "afef16cc1f0ce30c72423604db91b0b7b4e3dbea"
+    },
+    "status_reader": {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "16dfc4f4b3674024a11c12978c4b4dab15f2537b",
+      "path": "evidence/asset-comparison/CN85-CN25-petlifetype-status-origin.json",
+      "git_blob": "a38e148d0e54ba2710a57db55e06a70fb34c1f42"
+    }
+  },
+  "archive": {
+    "capture_timestamp": "20120508023725",
+    "original_url": "http://download1.cinsgame.com/StoneAge.zip",
+    "cdx_digest": "HPHIMJS3N6XJWPGDS3LNPYHDAHFPDCZB",
+    "zip_size": 1351371747,
+    "prior_full_archive_sha256": "747dfd8d44274d5d128c2784ed32462eb1930861160003445ec6f7cfe827e843",
+    "cab_pair_response_sha256": "d29d44ea511a01161574b4e8b497a87912b11189c8d6e012b56070eee2a50842",
+    "cab_version": 33555632,
+    "cab_descriptors": 771
+  },
+  "runs": {
+    "descriptor_inventory": {
+      "run_id": 47012543908,
+      "job_id": 143933796307,
+      "head": "5b10347b873073e6b1702927da5d170aed9d7775",
+      "result": "AUTHENTICATED_CAB_DIRECTORY"
+    },
+    "outer_restart_replay": {
+      "run_id": 47012921364,
+      "job_id": 143935081038,
+      "head": "0ace388f9d0e45c21269d229297034ce22dc9d64",
+      "result": "MATCHED_COMPRESSED_PAYLOADS_ONLY_UNSHIELD_FILTER_EMITTED_NO_FILES"
+    },
+    "verified_member_replay": {
+      "run_id": 47013476951,
+      "job_id": 143936977621,
+      "head": "c248c78043b476da7d3513590c6786e3f1aef694",
+      "workflow_conclusion": "success",
+      "result": "FOUR_DECODED_CAB_MEMBERS_MATCH_DESCRIPTOR_MD5",
+      "script": {
+        "path": "tools/probe_cn85_pet_members.py",
+        "git_blob": "722a25e7295ee7c5a83b2838b91f4cbb34a702ef"
+      }
+    }
+  },
+  "requests": [
+    {
+      "start": 448925,
+      "end": 937246,
+      "requested_bytes": 488322,
+      "status": 206,
+      "content_range": "bytes 448925-937246/1351371747",
+      "content_length": "488322",
+      "response_bytes": 488322,
+      "response_sha256": "d29d44ea511a01161574b4e8b497a87912b11189c8d6e012b56070eee2a50842",
+      "result": "EXACT_RANGE"
+    },
+    {
+      "start": 937247,
+      "end": 1002782,
+      "requested_bytes": 65536,
+      "status": 206,
+      "content_range": "bytes 937247-1002782/1351371747",
+      "content_length": "65536",
+      "response_bytes": 65536,
+      "response_sha256": "fa0b4c2bee543d8771cb8e62ef3840111af684f7bca6609171f80d147ce0da59",
+      "result": "EXACT_RANGE"
+    },
+    {
+      "start": 1338383362,
+      "end": 1342577665,
+      "requested_bytes": 4194304,
+      "status": 206,
+      "content_range": "bytes 1338383362-1342577665/1351371747",
+      "content_length": "4194304",
+      "response_bytes": 4194304,
+      "response_sha256": "a6ba4fbad2f22f6e86ff0eda1e5f2b9ebca509d2044dae1bbc769d3c09c5a1a9",
+      "result": "EXACT_RANGE"
+    },
+    {
+      "start": 1342577666,
+      "end": 1346771969,
+      "requested_bytes": 4194304,
+      "status": 206,
+      "content_range": "bytes 1342577666-1346771969/1351371747",
+      "content_length": "4194304",
+      "response_bytes": 4194304,
+      "response_sha256": "8016c1f40249a2f2b99955e47e9f0a209b813d59f1c78ddba5e350face6515ff",
+      "result": "EXACT_RANGE"
+    },
+    {
+      "start": 1346771970,
+      "end": 1350966273,
+      "requested_bytes": 4194304,
+      "status": 206,
+      "content_range": "bytes 1346771970-1350966273/1351371747",
+      "content_length": "4194304",
+      "response_bytes": 4194304,
+      "response_sha256": "113518f1fb4741cafcc862fad21d36594513e7cc9f39ccea94493b8f91d63bca",
+      "result": "EXACT_RANGE"
+    }
+  ],
+  "outer_restart": {
+    "payload_offset": 937286,
+    "restart_pairs": [
+      {
+        "archive_length_word_offset": 1338401297,
+        "cabinet_offset": 1337604436,
+        "output_bytes": 12622069
+      },
+      {
+        "archive_length_word_offset": 1339450630,
+        "cabinet_offset": 1338653609,
+        "output_bytes": 11572896
+      }
+    ],
+    "matched_compact_payloads_on_distinct_restarts": 4,
+    "replay_matches_preceding_run": true,
+    "no_full_archive_transfer": true
+  },
+  "members": [
+    {
+      "name": "activities.bin",
+      "descriptor": 308,
+      "offset": 1341401702,
+      "volume": 2,
+      "bytes": 1613,
+      "compressed_bytes": 423,
+      "flags": 4,
+      "link_flags": 0,
+      "member_md5": "bf2eb2bb05d79899a1b5550cb55c1db2",
+      "compressed_member_sha256": "30658e898c0e001ad4af9dcd00d6b8aab15959a514bbb56620d01ca0e0722d89",
+      "decoded_sha256": "aaf9690c8475d557a6af10715ad36c22f584dc6b3ae118480310e90f54d68876",
+      "decoded_md5_verified": true,
+      "length_prefixed_frames": 1,
+      "encoded_payload_structure": {
+        "tabs": 2,
+        "newlines": 25
+      },
+      "previous_full_transfer_sha256_match": null
+    },
+    {
+      "name": "petlifetype.bin",
+      "descriptor": 309,
+      "offset": 1341402125,
+      "volume": 2,
+      "bytes": 303,
+      "compressed_bytes": 304,
+      "flags": 4,
+      "link_flags": 0,
+      "member_md5": "1ea766f89199fb2e571576da855fd27c",
+      "compressed_member_sha256": "955f6c01fc45388d8def61d34ad2950f9691ab17fcdd82cebc8edc44abf14899",
+      "decoded_sha256": "1439771b03afbaefa06b08d87586b3fca260a37f021bb483909201fd9cc15bad",
+      "decoded_md5_verified": true,
+      "length_prefixed_frames": 1,
+      "encoded_payload_structure": {
+        "tabs": 0,
+        "newlines": 15
+      },
+      "previous_full_transfer_sha256_match": true
+    },
+    {
+      "name": "quest.bin",
+      "descriptor": 310,
+      "offset": 1341402429,
+      "volume": 2,
+      "bytes": 1091,
+      "compressed_bytes": 911,
+      "flags": 4,
+      "link_flags": 0,
+      "member_md5": "c176821046b4b5b5fc36ba58213f29c1",
+      "compressed_member_sha256": "c5feb65b60286aae1b6747677986f1c2a11955ed103cf357e24e1e3a049e9888",
+      "decoded_sha256": "1b994ef71caac35adfe47e8476603177d78f171d00950d12dc562afb0a732ee0",
+      "decoded_md5_verified": true,
+      "length_prefixed_frames": 1,
+      "encoded_payload_structure": {
+        "tabs": 0,
+        "newlines": 26
+      },
+      "previous_full_transfer_sha256_match": null
+    },
+    {
+      "name": "shopsellitems.bin",
+      "descriptor": 311,
+      "offset": 1341403340,
+      "volume": 2,
+      "bytes": 38025,
+      "compressed_bytes": 15891,
+      "flags": 4,
+      "link_flags": 0,
+      "member_md5": "595b10881072f04781b3e148aa971015",
+      "compressed_member_sha256": "7506d7761f3b493c21e53c04418b359fd1f7ce257ecb91d495bbc6c650043597",
+      "decoded_sha256": "3f5cd0476188d0a7d9098b31673de218ebf562d8a289690ca6ec792b928368fb",
+      "decoded_md5_verified": true,
+      "length_prefixed_frames": 2,
+      "encoded_payload_structure": {
+        "tabs": 21,
+        "newlines": 551
+      },
+      "previous_full_transfer_sha256_match": null
+    }
+  ],
+  "petlifetype_text": {
+    "plain_gb18030_rows_verified": false,
+    "single_byte_xor_candidates": 0,
+    "native_transform_required": true,
+    "official_per_pet_category_assignment_verified": false
+  },
+  "summary": {
+    "selected_members_verified": 4,
+    "expanded_bytes": 41032,
+    "verified_run_transfer_bytes": 13136770,
+    "confirmed_historical_player_captures": 0,
+    "official_field_closures": 0
+  },
+  "limits": [
+    "Two restarts reproduce the four compressed member spans. The CAB descriptors authenticate every decoded member by MD5 and the prior authenticated full replay independently pins the petlifetype SHA-256.",
+    "The ordinary unshield filename filter in the preceding sparse test returned zero without writing the four files. The verified run reads the exact length-prefixed CAB frames directly and checks each final byte count and digest.",
+    "The recovered payloads are original client input files. No category text list, pet-specific mapping, acquisition rule, birth or growth values have been attributed in this receipt.",
+    "The replay printed only derived metadata. Original byte payloads were transient and were not published or newly retained in Git or an Actions artifact."
+  ],
+  "original_assets_published": false,
+  "next": "Validate the original CN85 and CN25 line conversion against the now reproducible 303-byte member. Then inspect activities, quest and shop readers for named per-pet acquisition fields; require version-matched evidence before attributing server rules."
+}
