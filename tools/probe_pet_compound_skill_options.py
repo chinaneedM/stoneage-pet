@@ -117,11 +117,50 @@ def verify_plan():
     return old,members
 
 
+def verify_receipt(old):
+    path=ROOT/"evidence/asset-comparison/MIXED25-compound-skill-option-projection.json"
+    raw=path.read_bytes()
+    assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()=="9ac5c1bba4ddbe093ebb6bc0e8b44ad3573e1bb4"
+    data=json.loads(raw)
+    assert data["execution"]["head"]=="a8d25852ffc80c9644363eecf9a67435a84eb65e"
+    assert data["status"]=="14_EXACT_COMPOUND_OPTIONS_STRUCTURALLY_PROJECTED"
+    assert data["comparison_source"]==CALLBACK_SOURCE
+    assert len(data["members"])==2 and all(x["dual_decoder_equal"] for x in data["members"])
+    assert len(data["requests"])==2 and sum(x["bytes"] for x in data["requests"])==32768
+    rows={x["skill_id"]:x for x in data["rows"]}
+    assert set(rows)==set(RULES) and len(data["rows"])==14
+    for sid,row in rows.items():
+        prev=old[sid]
+        p=row["projection"]
+        assert row["definition_row_sha256"]==prev["definition_row_sha256"]
+        assert row["configured_positions"]==prev["configured_positions"]
+        assert p["option_sha256"]==prev["option"]["sha256"] and p["bytes"]==prev["option"]["bytes"]
+        assert p["strict_cp950_big5_agree"] and p["comparison_grammar"]==RULES[sid]
+        assert p["official_runtime_verified"] is False
+    assert {sid:r["projection"]["marker_values"] for sid,r in rows.items() if r["projection"]["marker_values"]}=={
+        210:{"attack_pct":-30},541:{"attack_pct":95,"defense_pct":-35,"dodge":30},
+        542:{"defense_pct":-30},600:{"attack_pct":30,"agility_pct":30},
+        636:{"attack_remaining_pct":50,"agility_bonus_pct":30},640:{"attack_pct":30}}
+    assert {sid:r["projection"]["combined"]["candidate_spell_ids"] for sid,r in rows.items() if r["projection"]["combined"] is not None}=={627:[21,139,159,169,179,189],632:[240],637:[61]}
+    assert rows[638]["projection"]["battle_model"]=={"first_two_integer_fields":True,"attack_type":5,"object_count":4,
+        "field6_modifiers":[{"position":1,"attribute":"attack","percent":True,"value":-30}]}
+    assert data["summary"]["configured_positions"]==28 and data["summary"]["structural_only_rows"]==4
+    assert data["official_closures"]==0 and data["raw_options_published"] is False
+    print("PET_COMPOUND_RECEIPT_PASS 14 skill IDs; 28 configured references")
+    return data
+
+
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--read-original",action="store_true")
+    a.add_argument("--verify-receipt",action="store_true")
+    a.add_argument("--template",type=int)
     args=a.parse_args()
     old,members=verify_plan()
+    if args.verify_receipt or args.template is not None:
+        data=verify_receipt(old)
+        if args.template is not None:
+            print(json.dumps([r for r in data["rows"] if any(p["template_id"]==args.template for p in r["configured_positions"])],ensure_ascii=False,indent=2))
     if not args.read_original:
         return
     from tools import stoneage_preserved_pet_skill_r45 as r45
