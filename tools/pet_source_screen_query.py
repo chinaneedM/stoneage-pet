@@ -468,6 +468,7 @@ PERIOD_CN2002_YANGGESI = ("CN2002-yanggesi-capture-candidate.json", "fd685558c5e
 PERIOD_CN2003_GOLD_BLACK = ("CN2003-gold-flight-black-tyranno-candidate.json", "2b136bbeefcea69b37b2a2eae54c0afbaddf6f27")
 PERIOD_TW2006_ULI_KING = ("TW2006-uli-king-quest-candidate.json", "cbb35c66e2e20942e36afd04774143e93c95033d")
 ULI_KING_TRADE_COMPARISON = ("uli-king-reported-birth-comparison.json", "90bd2f49ee0d75eefd35ace025e9fa681f1fa50e")
+ULI_KING_ACQUISITION_COMPARISON = ("uli-king-acquisition-source-comparison.json", "a952c30dabf37e7510e6480582d8366bc088e8c7")
 
 
 def period_numeric_rows(read=read_local):
@@ -3583,6 +3584,20 @@ def period_numeric_rows(read=read_local):
     add(PERIOD_TW2006_ULI_KING, "reward_rows", 0, row, uli["source"], "REPORTED_QUEST_REWARD", row["name"])
     out[-1]["historical_static_comparison"] = {"capture": uli["capture_comparison"],
         "reward": {**uli["reward_comparison"], "trade_panel_comparison": trade_comparison}}
+    acquisition_path = PREFIX + ULI_KING_ACQUISITION_COMPARISON[0]
+    acquisition = load(acquisition_path, ULI_KING_ACQUISITION_COMPARISON[1], read)
+    no_promotion(acquisition)
+    parent = acquisition["pet_parent"]
+    require((parent["path"], parent["git_blob"], parent["pointer"]) ==
+            (out[-1]["source"]["path"], out[-1]["source"]["git_blob"], out[-1]["source"]["pointer"]),
+            "Uli King acquisition comparison applies to its exact reward context")
+    out[-1]["acquisition_source_comparison"] = {
+        "receipt": {"path": acquisition_path, "git_blob": ULI_KING_ACQUISITION_COMPARISON[1]},
+        "qualification": acquisition["qualification"],
+        "bracelet_route": acquisition["bracelet_route"],
+        "pet_talk_comparison": acquisition["pet_talk_comparison"],
+        "anniversary_reward_box_verified": acquisition["anniversary_search"]["official_reward_box_contents_verified"],
+    }
     capture, = uli["input_capture_rows"]
     add(PERIOD_TW2006_ULI_KING, "input_capture_rows", 0, capture, uli["source"],
         "REPORTED_WILD_CAPTURE", capture["name"])
@@ -4336,6 +4351,15 @@ def verify_period_numeric(rows):
             and uc["reward"]["catalogue"]["new_numeric_positions"] == 0
             and not ur["reported_skill"]["official_runtime_verified"],
             "Uli King historical static comparison boundary")
+    acquisition = uli["acquisition_source_comparison"]
+    bracelet = acquisition["bracelet_route"]
+    require(bracelet["actor"]["name"] == ur["prerequisite_location"]["npc"]
+            and bracelet["issued_item"]["name"] == ur["prerequisite_item"]
+            and bracelet["issued_item"]["item_id"] == 2883
+            and not bracelet["official_pet_reward_verified"]
+            and not acquisition["anniversary_reward_box_verified"]
+            and "acquisition_source_comparison" not in input_capture,
+            "Uli King source confirms the prerequisite item configuration only")
     trade, = select_period_numeric(rows, name="烏力王", kind="REPORTED_PANEL")
     trade_replay = trade["conditional_birth_comparison"]["record"]
     require(trade["source"]["git_blob"] == PERIOD_PANELS[1] and trade["source"]["pointer"] == ["rows", 2]

@@ -11,7 +11,7 @@ from struct import pack, unpack
 from pet_source_screen_query import (
     BRUTON_SAVED_JOIN, load, no_promotion, PREFIX, PERIOD_BRUTON_FORUM_DANA, PERIOD_CN_HORSE_HISTORY,
     PERIOD_CN_THUNDER_FROG, PERIOD_CN2003_SPIRIT_KING, PERIOD_CN2003_GOLD_BLACK,
-    PERIOD_TW2006_ULI_KING, ULI_KING_TRADE_COMPARISON,
+    PERIOD_TW2006_ULI_KING, ULI_KING_TRADE_COMPARISON, ULI_KING_ACQUISITION_COMPARISON,
     PERIOD_SHEEP_HONOR,
 )
 from pet_native_evidence import read_local, require
@@ -1300,6 +1300,38 @@ def verify_uli_king_quest_context():
     print("PET_ULI_KING_QUEST_REPLAY_PASS prior_positions=23 eligible=11 matches=10 exclusions=1 trade_panel_compositions=594 coordinate_pairs=8 official_closures=0")
 
 
+def verify_uli_king_acquisition_comparison():
+    pin = ULI_KING_ACQUISITION_COMPARISON
+    data = load(PREFIX + pin[0], pin[1], read_local)
+    no_promotion(data)
+    route = data["bracelet_route"]
+    actor = route["actor"]
+    require((actor["floor_id"], actor["born_corner"], actor["graphic_alias"]) == (31205, [12,12,12,12], 100252)
+            and [(r["event"], r["ending_flag"]) for r in route["event_end_controls"]] == [(25,25),(26,26)]
+            and route["source_block"]["condition_token_groups"] == [["ENDEV=25","ITEM=2414"],["ENDEV=26","ITEM=2414"]]
+            and route["source_block"]["grant_command"] == "GetItem" and route["source_block"]["explicit_quantity"] is None,
+            "Uli King bracelet item source controls")
+    for key, ident in (("required_item", 2414), ("issued_item", 2883)):
+        item = route[key]
+        require(item["item_id"] == ident and sha256(item["name"].encode()).hexdigest() == item["source_name_sha256"],
+                "Uli King exact item identity")
+    require(route["already_held_block"]["literal_header_key"] == "EvebtNo"
+            and not route["already_held_block"]["has_grant_command"]
+            and not route["source_branch_priority_verified"] and not route["condition_parser_execution_verified"],
+            "Uli King retained malformed header and static dispatch boundary")
+    talk = data["pet_talk_comparison"]
+    require(talk["item_id"] == 2848 and [(r["pet_template_id"], r["required_character_bbi_literal"], r["item_id"])
+            for r in talk["template_rules"]] == [(170,100250,2848),(1147,100388,2848)]
+            and not talk["native_cure_effect_verified"], "Distinct pet-talk profiles share the Uli pill item")
+    search = data["anniversary_search"]
+    captures = [row for index in search["indexes"] for row in index["rows"]]
+    require(len(captures) == 4 and len({r["digest"] for r in captures}) == 3
+            and len(search["html_replays"]) == 3 and not any(r["payload_digest_verified"] for r in search["html_replays"])
+            and not search["gift_box_link_to_dated_event_verified"] and not data["summary"]["final_scroll_or_pet_grant_verified"],
+            "Uli King bounded anniversary search and final reward boundary")
+    print("PET_ULI_KING_ACQUISITION_COMPARISON_PASS bracelet_item=2883 tablet_item=2848 verified_anniversary_html=0 official_closures=0")
+
+
 if __name__ == "__main__":
     verify()
     verify_birds()
@@ -1330,3 +1362,4 @@ if __name__ == "__main__":
     verify_spirit_king_acquisition()
     verify_gold_flight_black_tyranno_context()
     verify_uli_king_quest_context()
+    verify_uli_king_acquisition_comparison()
