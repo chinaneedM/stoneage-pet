@@ -1,0 +1,139 @@
+name: Probe Taozhu anniversary news archives
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/probe-taozhu-anniversary-news.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Locate archived pages and verify selected HTML payloads
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          import base64
+          import concurrent.futures
+          import datetime
+          import hashlib
+          from html.parser import HTMLParser
+          import json
+          import re
+          import urllib.parse
+          from pet_taozhu_archive_probe import ARCHIVE, FIELDS, request
+
+          EVENT = datetime.date(2013, 5, 3)
+          HOSTS = {'stoneage.tw', 'stoneage2.com.tw'}
+          TARGETS = [(f'http://www.{host}{path}', kind) for host in sorted(HOSTS)
+                     for path, kind in (('/', 'exact'), ('/index.php', 'exact'), ('/news.php', 'prefix'))]
+          TERMS = re.compile(r'烏力王|乌力王|(?:兩|二|两|2)\s*(?:週年|周年)|紀念禮盒|纪念礼盒|\b2th\b', re.I)
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.text = []
+                  self.links = []
+                  self.anchor = None
+                  self.hidden = None
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in {'script', 'style'}:
+                      self.hidden = tag
+                  if tag == 'a':
+                      self.anchor = (dict(attrs).get('href'), [])
+
+              def handle_data(self, data):
+                  if not self.hidden and (data := ' '.join(data.split())):
+                      self.text.append(data)
+                      if self.anchor:
+                          self.anchor[1].append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == self.hidden:
+                      self.hidden = None
+                  if tag == 'a' and self.anchor:
+                      href, parts = self.anchor
+                      if href:
+                          self.links.append((href, ' '.join(parts)))
+                      self.anchor = None
+
+          def origin(url):
+              parsed = urllib.parse.urlsplit(url)
+              return (parsed.hostname or '').removeprefix('www.'), parsed.path, parsed.query
+
+          def distance(row):
+              d = datetime.datetime.strptime(row['timestamp'][:8], '%Y%m%d').date()
+              return abs((d - EVENT).days), row['timestamp']
+
+          def query(target):
+              url, kind = target
+              params = dict(url=url, matchType=kind, **{'from':'20130418','to':'20130731'},
+                            output='json', fl=','.join(FIELDS), limit='120')
+              request_url = ARCHIVE + '/cdx/search/cdx?' + urllib.parse.urlencode(params)
+              meta, body = request(request_url)
+              result = {'url': url, 'kind': kind, 'request': request_url, 'response': meta, 'rows': []}
+              if meta.get('http') != 200 or meta.get('truncated'):
+                  return result
+              try:
+                  data = json.loads(body) if body.strip() else []
+                  if data and (data[0] != FIELDS or not all(len(row) == len(FIELDS) for row in data[1:])):
+                      raise ValueError('unexpected CDX schema')
+                  result['rows'] = [dict(zip(FIELDS, row)) for row in data[1:]]
+                  result['parsed'] = True
+              except (TypeError, ValueError):
+                  result['parsed'] = False
+              return result
+
+          def replay(row):
+              url = ARCHIVE + '/web/' + row['timestamp'] + 'id_/' + row['original']
+              meta, raw = request(url)
+              result = {'row': row, 'replay': url, 'response': meta, 'digest_matches': False, 'terms': [], 'links': []}
+              if meta.get('http') != 200 or meta.get('truncated') or 'html' not in meta.get('content_type', '').lower():
+                  return result
+              result['digest_matches'] = base64.b32encode(hashlib.sha1(raw).digest()).decode() == row['digest']
+              if not result['digest_matches']:
+                  return result
+              declared = re.search(br'charset\s*=\s*["\']?([A-Za-z0-9-]+)', raw[:4096], re.I)
+              decoders = ('cp950','utf-8') if declared and declared[1].lower() in (b'big5',b'big-5',b'cp950') else ('utf-8','cp950')
+              for codec in decoders:
+                  try:
+                      text = raw.decode(codec)
+                      break
+                  except UnicodeDecodeError:
+                      continue
+              else:
+                  result['decode'] = 'UNRECOGNIZED'
+                  return result
+              result['decode'] = codec
+              parser = Page()
+              parser.feed(text)
+              result['terms'] = sorted({match.group() for match in TERMS.finditer(' '.join(parser.text))})
+              for href, label in parser.links:
+                  full = urllib.parse.urljoin(row['original'], href)
+                  host, path, query_string = origin(full)
+                  if host in HOSTS and path == '/news.php' and query_string:
+                      result['links'].append({'url': full, 'terms': sorted({m.group() for m in TERMS.finditer(label)})})
+              result['links'] = result['links'][:40]
+              return result
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              indexes = list(pool.map(query, TARGETS))
+              rows_by_digest = {}
+              for index in indexes:
+                  eligible = [row for row in index['rows'] if row['statuscode'] == '200'
+                              and row['mimetype'] == 'text/html' and origin(row['original'])[0] in HOSTS
+                              and re.fullmatch(r'\d{14}', row['timestamp']) and re.fullmatch(r'[A-Z2-7]{32}', row['digest'])]
+                  for row in sorted(eligible, key=distance)[:4]:
+                      rows_by_digest.setdefault(row['digest'], row)
+              replays = list(pool.map(replay, list(rows_by_digest.values())))
+          for item in indexes:
+              print('TAOZHU_NEWS_INDEX=' + json.dumps(item, ensure_ascii=False, separators=(',',':')))
+          for item in replays:
+              print('TAOZHU_NEWS_PAGE=' + json.dumps(item, ensure_ascii=False, separators=(',',':')))
+          print('TAOZHU_NEWS_SUMMARY=' + json.dumps({'indexes':len(indexes), 'parsed':sum(i.get('parsed', False) for i in indexes),
+                'replays':len(replays), 'digest_matches':sum(r['digest_matches'] for r in replays)}))
+          PY
