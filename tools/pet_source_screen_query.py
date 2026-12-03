@@ -750,6 +750,23 @@ def period_numeric_rows(read=read_local):
         out[-1]["source_reference_family"] = [red_sources[x] for x in
             ([row["source_id"]] + row.get("supplement_source_ids", [])
              + ([row["riding_context"]["mirror_source_id"]] if "riding_context" in row else []))]
+    rebirth_pin = ("CN2011-gold-dragon-rebirth-white-tiger-candidate.json", "ac61b10fe56e8b3ca67b1b57ca3c235f52801086")
+    rebirth_delta = load(PREFIX + rebirth_pin[0], rebirth_pin[1], read)
+    no_promotion(rebirth_delta)
+    require(rebirth_delta["preflight"]["status"] == "PASSED_BOTH_PINNED_TRACKED_PATH_SCANS"
+            and [r["active_hits"] for r in rebirth_delta["preflight"]["results"]] == [1,0]
+            and rebirth_delta["summary"]["distinct_new_url_references"] == 1,
+            "rebirth delta prior-source accounting")
+    require([r["name"] for r in rebirth_delta["rows"]] == ["斑尼迪克","玛蕾菲雅","佩露夏"],
+            "rebirth delta names")
+    rb_sources = {x["id"]: x for x in rebirth_delta["sources"]}
+    for i, row in enumerate(rebirth_delta["rows"]):
+        c = rebirth_delta["comparisons"][i]
+        require(c["name"] == row["name"] and c["qualification"] == "PRINTED_NAME_COMPARISON_ONLY",
+                "rebirth delta comparison scope")
+        add(rebirth_pin, "rows", i, row, rb_sources[row["source_id"]],
+            "REPORTED_REBIRTH_ENDPOINT" if i == 0 else "OPERATOR_EVENT_CONTEXT", row["name"])
+        out[-1]["source_scoped_comparison"] = c
     field_pin = ("CN2011-seven-pet-field-comparison.json", "69acfb9bfef166b92a5a580ea16c7dd070210c79")
     fields = load(PREFIX + field_pin[0], field_pin[1], read)
     no_promotion(fields)
@@ -4038,11 +4055,11 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":63,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":65,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
-    require(len(gold)==4 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
+    require(len(gold)==5 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
     require(len(select_period_numeric(rows,template=812))==3,"do not join player panel to candidate")
     conflict=select_period_numeric(rows,template=968)
     prior_conflict=[r for r in conflict if r["kind"]!="PLAYER_CATALOGUE_FAMILY_CONTEXT"]
@@ -4633,6 +4650,22 @@ def verify_period_numeric(rows):
             and ride["riding_context"]["reported_versions"] == ["CN25","CN85"]
             and ride["riding_context"]["applies_to_riding_only_not_proof_of_both_quest_deployments"],
             "red-dragon ratio and riding source scope")
+    rb = [r for r in rows if r["source"]["git_blob"] == "ac61b10fe56e8b3ca67b1b57ca3c235f52801086"]
+    require(len(rb) == 3 and all(not r["candidate_references"] for r in rb), "rebirth delta context only")
+    endpoint, mm, tiger = [r["record"] for r in rb]
+    require(endpoint["panel"] == [1967,429,336,285] and endpoint["level"] == 140
+            and endpoint["rebirth_count_as_caption"] == 2 and endpoint["initial_panel"] is None
+            and endpoint["individual_growth"] is None
+            and endpoint["separate_prior_birth_observation"]["same_individual_verified"] is False,
+            "rebirth endpoint is not a trajectory")
+    require(mm["route"]["required_mm_level"] == 79 and mm["route"]["free_inventory_slots"] == 13
+            and mm["route"]["volcano_passage_limit_seconds"] == 60 and mm["route"]["excludes_battle_time"]
+            and mm["existing_context"]["git_blob"] == "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+            "MM prior source and detail scope")
+    require(tiger["limited_time"] and tiger["initial_duration_days"] is None
+            and tiger["extension_conditions"]["extension_days"] == 7
+            and tiger["extension_conditions"]["minimum_pet_level"] == 120,
+            "white tiger limited duration")
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
@@ -4642,7 +4675,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
