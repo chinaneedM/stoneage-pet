@@ -455,6 +455,9 @@ PERIOD_TW_ICE_DRAGON = ("TW-catalogue-54-ice-dragon-full-sample-delta.json", "18
 PERIOD_TW_WHITE_TIGER = ("TW-catalogue-54-white-tiger-full-sample-delta.json", "318c220324f109acbb21d9368aa548860109fdbe")
 
 
+PERIOD_CN_ZOO_CAVE = ("CN2012-zoo-cave-acquisition-candidate.json", "91c6c9d24f3d88c28dc5320eea33e0db4e35b4d6")
+
+
 def period_numeric_rows(read=read_local):
     ranges = load(PREFIX + PERIOD_RANGES[0], PERIOD_RANGES[1], read)
     panels = load(PREFIX + PERIOD_PANELS[0], PERIOD_PANELS[1], read)
@@ -782,6 +785,17 @@ def period_numeric_rows(read=read_local):
         add(rebirth_pin, "rows", i, row, rb_sources[row["source_id"]],
             "REPORTED_REBIRTH_ENDPOINT" if i == 0 else "OPERATOR_EVENT_CONTEXT", row["name"])
         out[-1]["source_scoped_comparison"] = c
+    zoo_cave = load(PREFIX + PERIOD_CN_ZOO_CAVE[0], PERIOD_CN_ZOO_CAVE[1], read)
+    no_promotion(zoo_cave)
+    zoo_cave_sources = {source["id"]: source for source in zoo_cave["sources"]}
+    for i, row in enumerate(zoo_cave["rows"]):
+        source_id = row["source_id"]
+        add(PERIOD_CN_ZOO_CAVE, "rows", i, row, zoo_cave_sources[source_id],
+            "OPERATOR_EVENT_CONTEXT", row["name"])
+        if source_id in zoo_cave["routes"]:
+            out[-1]["acquisition_route"] = zoo_cave["routes"][source_id]
+        if "related_evidence" in row:
+            out[-1]["source_scoped_comparison"] = zoo_cave["comparisons"][row["related_evidence"]]
     field_pin = ("CN2011-seven-pet-field-comparison.json", "69acfb9bfef166b92a5a580ea16c7dd070210c79")
     fields = load(PREFIX + field_pin[0], field_pin[1], read)
     no_promotion(fields)
@@ -4070,7 +4084,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":65,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":2,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":3,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":10,"REPORTED_GROWTH_CONTEXT":6,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":69,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":3,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     gold=select_period_numeric(rows,name="斑尼迪克")
@@ -4681,6 +4695,25 @@ def verify_period_numeric(rows):
             and tiger["extension_conditions"]["extension_days"] == 7
             and tiger["extension_conditions"]["minimum_pet_level"] == 120,
             "white tiger limited duration")
+    zoo_cave = [r for r in rows if r["source"]["git_blob"] == PERIOD_CN_ZOO_CAVE[1]]
+    require([r["name"] for r in zoo_cave] == ["巴洛洛克斯", "飞天蛙", "长毛象", "布鲁顿"]
+            and all(r["record"]["capture_level"] is None and r["record"]["capture_coordinates"] is None
+                    and r["record"]["advertised_version"] is None and not r["candidate_references"]
+                    for r in zoo_cave), "dated names without unsupported build, coordinates or template")
+    require(all(r["acquisition_route"]["entry_seconds_per_ticket"] == 180
+                and r["acquisition_route"]["level_one_pets_advertised_for_venue"]
+                and not r["acquisition_route"]["named_examples_have_level_one_confirmed"]
+                for r in zoo_cave[:3]), "zoo venue-level evidence")
+    require(zoo_cave[0]["source_scoped_comparison"]["exact_article_label_positions"] == []
+            and not select_period_numeric(zoo_cave, name="邦洛洛克斯")
+            and not select_period_numeric(zoo_cave, template=331), "zoo spelling is not an identity binding")
+    bruton = zoo_cave[3]
+    require(bruton["record"]["capture_place"] == "吉鲁岛" and bruton["record"]["exchange"]["pet_is_input"]
+            and bruton["record"]["exchange"]["reward_payload"] is None
+            and [p["ordinal"] for p in bruton["source_scoped_comparison"]["compiled_positions"]]
+                == [144, 470, 144, 470]
+            and bruton["source_scoped_comparison"]["candidate_selector"] is None,
+            "Bruton capture and distinct exchange input; preserve both same-name positions per program")
     skills2004 = {r["name"]: r["reported_skill_context"]["record"] for r in rows
                   if r["source"]["git_blob"] == PERIOD_RANGES[1] and "reported_skill_context" in r}
     require(set(skills2004) == {"佩露夏","凯恩","艾迪希洛"}, "2004 skill overlay scope")

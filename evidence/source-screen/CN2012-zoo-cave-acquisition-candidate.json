@@ -1,0 +1,330 @@
+{
+  "schema": "stoneage.pet.cn2012.zoo_and_cave_acquisition.r1",
+  "date": "2026-12-03",
+  "scope": "Contemporaneous CINS mainland classic PC publicity relayed by Sina. The zoo and cave walkthrough state no exact product build for these routes.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "05f06d43f52e8712e578d5a9092fbb1cf66267c2",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/o/n/2012-11-15/1124669295.shtml",
+      "https://games.sina.com.cn/o/n/2012-11-05/1124666344.shtml",
+      "https://games.sina.com.cn/o/n/2012-11-07/1723667266.shtml"
+    ],
+    "results": [
+      {
+        "url": "https://games.sina.com.cn/o/n/2012-11-15/1124669295.shtml",
+        "active_hits": 0,
+        "historical_hits": 0
+      },
+      {
+        "url": "https://games.sina.com.cn/o/n/2012-11-05/1124666344.shtml",
+        "active_hits": 0,
+        "historical_hits": 0
+      },
+      {
+        "url": "https://games.sina.com.cn/o/n/2012-11-07/1723667266.shtml",
+        "active_hits": 0,
+        "historical_hits": 3
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ZOO",
+      "date": "2012-11-15",
+      "url": "https://games.sina.com.cn/o/n/2012-11-15/1124669295.shtml",
+      "article_lines": [
+        30,
+        38
+      ],
+      "access": "DIRECT_READ",
+      "specific_build_stated_for_route": false
+    },
+    {
+      "id": "CAVE",
+      "date": "2012-11-05",
+      "url": "https://games.sina.com.cn/o/n/2012-11-05/1124666344.shtml",
+      "article_lines": [
+        46,
+        51
+      ],
+      "access": "DIRECT_READ",
+      "specific_build_stated_for_route": false
+    },
+    {
+      "id": "AUCTION",
+      "date": "2012-11-07",
+      "url": "https://games.sina.com.cn/o/n/2012-11-07/1723667266.shtml",
+      "article_lines": [
+        28,
+        45
+      ],
+      "access": "DIRECT_READ_PREVIOUSLY_INDEXED",
+      "advertised_version": "CN85"
+    }
+  ],
+  "routes": {
+    "ZOO": {
+      "location": "动物园",
+      "guide": "副团长巴克",
+      "entry_name": "生态之旅",
+      "ticket_label_as_printed": "参观卷",
+      "entry_seconds_per_ticket": 180,
+      "level_one_pets_advertised_for_venue": true,
+      "named_examples_have_level_one_confirmed": false
+    }
+  },
+  "rows": [
+    {
+      "name": "巴洛洛克斯",
+      "source_id": "ZOO",
+      "role": "NAMED_ZOO_EXAMPLE",
+      "qualification": "DIRECT_DATED_OPERATOR_RELAY_ZOO_EXAMPLE",
+      "advertised_version": null,
+      "capture_level": null,
+      "capture_coordinates": null,
+      "actual_capture_verified": false,
+      "related_evidence": "locks_name_comparison"
+    },
+    {
+      "name": "飞天蛙",
+      "source_id": "ZOO",
+      "role": "GENERIC_ZOO_EXAMPLE",
+      "qualification": "DIRECT_DATED_OPERATOR_RELAY_ZOO_EXAMPLE",
+      "advertised_version": null,
+      "capture_level": null,
+      "capture_coordinates": null,
+      "actual_capture_verified": false
+    },
+    {
+      "name": "长毛象",
+      "source_id": "ZOO",
+      "role": "GENERIC_ZOO_EXAMPLE",
+      "qualification": "DIRECT_DATED_OPERATOR_RELAY_ZOO_EXAMPLE",
+      "advertised_version": null,
+      "capture_level": null,
+      "capture_coordinates": null,
+      "actual_capture_verified": false
+    },
+    {
+      "name": "布鲁顿",
+      "source_id": "CAVE",
+      "role": "REPORTED_CAPTURE_AND_OPTIONAL_EXCHANGE_INPUT",
+      "qualification": "DIRECT_DATED_OPERATOR_RELAY_CAPTURE_AND_QUEST_INPUT",
+      "advertised_version": null,
+      "capture_place": "吉鲁岛",
+      "capture_level": null,
+      "capture_coordinates": null,
+      "actual_capture_verified": false,
+      "exchange": {
+        "place": "玄黄洞窟",
+        "actor_label": "守护者",
+        "input_pet": "布鲁顿",
+        "input_item_source_spelling": "风的手环",
+        "reported_item_pickup_floor": "玄黄6F",
+        "optional_treasure_step": true,
+        "pet_is_input": true,
+        "reward_payload": null,
+        "actual_exchange_verified": false
+      },
+      "related_evidence": "bruton_distinct_sources"
+    }
+  ],
+  "comparisons": {
+    "locks_name_comparison": {
+      "qualification": "EXPLICIT_NAME_COMPARISON_WITH_DIFFERENT_SPELLING",
+      "reference": {
+        "path": "evidence/source-screen/TW-catalogue-28-saved-acquisition-crosscheck.json",
+        "git_blob": "0d210fde8b80ce60c390b56f05cfec51fcb0c98e",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "article_label": "巴洛洛克斯",
+      "compiled_label": "邦洛洛克斯",
+      "compiled_positions": [
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            134
+          ],
+          "program": "sa_85_free.exe",
+          "compiled_label": "邦洛洛克斯",
+          "ordinal": 134,
+          "slot": 216,
+          "face": 28331,
+          "source_record_sha256": "905a6cef5cd2c47c8d5af1c81ac523d6bfb96e288e97a6a195f470d7703cebf1"
+        },
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            134
+          ],
+          "program": "sa_25_payment.exe",
+          "compiled_label": "邦洛洛克斯",
+          "ordinal": 134,
+          "slot": 216,
+          "face": 28331,
+          "source_record_sha256": "905a6cef5cd2c47c8d5af1c81ac523d6bfb96e288e97a6a195f470d7703cebf1"
+        }
+      ],
+      "exact_article_label_positions": [],
+      "prior_mixed25_template_id": 331,
+      "zoo_route_verified_for_template": false
+    },
+    "bruton_distinct_sources": {
+      "qualification": "EXACT_COMPILED_NAME_WITH_UNRESOLVED_NATIVE_SELECTOR",
+      "compiled_positions": [
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            144
+          ],
+          "program": "sa_85_free.exe",
+          "compiled_label": "布鲁顿",
+          "ordinal": 144,
+          "slot": 76,
+          "face": 28095,
+          "source_record_sha256": "a89d380d97a45f0d29d382a541f5f86995f29fcf6d89ef0467610c0afc997999"
+        },
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            470
+          ],
+          "program": "sa_85_free.exe",
+          "compiled_label": "布鲁顿",
+          "ordinal": 470,
+          "slot": 413,
+          "face": 28538,
+          "source_record_sha256": "75e70e3127d1e4230105dee57e8011dc45ffc84ec32d96d930c741fbe233a8f0"
+        },
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            144
+          ],
+          "program": "sa_25_payment.exe",
+          "compiled_label": "布鲁顿",
+          "ordinal": 144,
+          "slot": 76,
+          "face": 28095,
+          "source_record_sha256": "a89d380d97a45f0d29d382a541f5f86995f29fcf6d89ef0467610c0afc997999"
+        },
+        {
+          "pointer": [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            470
+          ],
+          "program": "sa_25_payment.exe",
+          "compiled_label": "布鲁顿",
+          "ordinal": 470,
+          "slot": 413,
+          "face": 28538,
+          "source_record_sha256": "75e70e3127d1e4230105dee57e8011dc45ffc84ec32d96d930c741fbe233a8f0"
+        }
+      ],
+      "candidate_selector": null,
+      "earlier_capture_context": {
+        "path": "docs/pets/PC-2001-CAPTURE-COORDINATES-ADDITIONAL.md",
+        "git_blob": "14fd05e4737d91037c23a80dbea46cee275100c6",
+        "line": 23,
+        "qualification": "OLDER_POINT_AND_SAVED_RECTANGLE_NOT_2012_COORDINATES"
+      },
+      "earlier_saved_exchange_context": {
+        "path": "research/recovered/STONEAGE-INTEGRATION65-GENOU-THREE-SCRIPTS-25-ITEMS-18-TW1-CANDIDATES-R1.json",
+        "git_blob": "6676bc788f897bfa42f6ad67220e700f4d106db5",
+        "qualification": "LATER_PRESERVATION_BUNDLE_ITEM_AND_SCRIPT_NOT_2012_IMPLEMENTATION"
+      },
+      "prior_birth_reference": {
+        "path": "evidence/source-screen/legacy-hubaba-armadillo-human-dragon-joint-birth.json",
+        "git_blob": "ed6264ff42c3f4888388e52198c7ed49e1db1d32",
+        "pointer": [
+          "rows",
+          20
+        ],
+        "qualification": "LEGACY_REPORTED_VALUES_AND_SEPARATE_LEVEL_ONE_REWARD"
+      }
+    },
+    "native_album_source": {
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "git_blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    }
+  },
+  "image_receipts": [
+    {
+      "source_id": "ZOO",
+      "url": "https://i3.sinaimg.cn/gm/2012/1115/U4511P115DT20121115112410.jpg",
+      "bytes": 73973,
+      "size": [
+        550,
+        426
+      ],
+      "sha256": "deb1be45ac8b806249c02013ee1505c77e070447d554ecf2c354e04d26d27d5d",
+      "observed": "Operator-watermarked scene with characters. No named dialogue, coordinate readout or pet status panel is visible."
+    },
+    {
+      "source_id": "ZOO",
+      "url": "https://i2.sinaimg.cn/gm/2012/1115/U4511P115DT20121115112400.jpg",
+      "bytes": 76975,
+      "size": [
+        550,
+        426
+      ],
+      "sha256": "72e18f022a40a33478b6ca2a12cd780ba88f1d6b96ebd535e89965f352036ad8",
+      "observed": "Operator-watermarked scene with mammoth-like and frog-like figures. No pet names, levels or status panels are visible."
+    },
+    {
+      "source_id": "AUCTION",
+      "url": "https://i3.sinaimg.cn/gm/2012/1107/U4511P115DT20121107172306.jpg",
+      "bytes": 78231,
+      "size": [
+        550,
+        426
+      ],
+      "sha256": "652ac136bdbf499f34b07c00ad8445d479089aca963ab29767b985610f73b4bb",
+      "observed": "Recovered previously failed image. Battle scene with unlabeled actors. No named lot, roster mapping, or numeric stat panel is visible."
+    }
+  ],
+  "auction_prior_receipt": {
+    "path": "research/pets/PET-HIGH-FIRST-34-CN2011-2012-PERIOD-FIELD-WITNESSES-R1.json",
+    "git_blob": "46364ecdb9c75791c1b11a4901e5191fbd701868",
+    "failed_image_pointer": [
+      "failed_image_urls",
+      2
+    ],
+    "named_lot_verified": false
+  },
+  "summary": {
+    "new_source_urls": 2,
+    "existing_source_urls": 1,
+    "query_records": 4,
+    "new_numeric_panels": 0,
+    "official_closures": 0
+  },
+  "next": "Seek authenticated encounter and reward payloads for named zoo actors and Bruton, or same-individual growth observations. Reopen the auction only with a named lot or identifier."
+}
