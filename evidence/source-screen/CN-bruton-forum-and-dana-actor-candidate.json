@@ -1,0 +1,621 @@
+{
+  "schema": "stoneage.pet.bruton.sina_forum_and_dana_actor.r1",
+  "date": "2026-12-03",
+  "scope": "Early mainland Sina forum index captions and a separate 2012 CINS operator relay for classic PC StoneAge.",
+  "original_assets_published": false,
+  "same_deployment_verified": false,
+  "preflight": {
+    "base_commit": "44b28e1b2ac62dc2d0364a903143a54558950b52",
+    "archive_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "prior_known_control": "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml",
+    "archive_control": "https://games.sina.com.cn/o/n/2013-03-14/1436694517.shtml",
+    "expected_source_urls": [
+      "https://games.sina.com.cn/zhuanqu/stoneage3/mingdan11.shtml",
+      "https://games.sina.com.cn/o/n/2012-02-16/1419583763.shtml"
+    ],
+    "active_hits": [
+      0,
+      0
+    ],
+    "historical_hits": [
+      0,
+      0
+    ]
+  },
+  "sources": [
+    {
+      "id": "INDEX",
+      "url": "https://games.sina.com.cn/zhuanqu/stoneage3/mingdan11.shtml",
+      "date": null,
+      "heading_month_day": "11-26",
+      "heading_html_line": 5732,
+      "access": "DIRECT_CURRENT_PORTAL_COPY_OF_FORUM_INDEX",
+      "encoding": "GB18030_STRICT",
+      "bytes": 395286,
+      "sha256": "7b934477fa53c383cb595ef184ce539557eff97c52c63baee5d52b92c3b346f9",
+      "source_post_bodies_in_index": false
+    },
+    {
+      "id": "DANA",
+      "url": "https://games.sina.com.cn/o/n/2012-02-16/1419583763.shtml",
+      "date": "2012-02-16",
+      "operator": "CINS",
+      "access": "DIRECT_OPERATOR_RELAY_READ",
+      "encoding": "GB18030_STRICT",
+      "section_html_lines": [
+        1089,
+        1103
+      ],
+      "bytes": 145916,
+      "sha256": "3617df2e7e5263fd43b0a5ded38a11b2ade76621180ed24e626f025d4ee44d34"
+    }
+  ],
+  "recovery": {
+    "direct_first_post_https_status": 503,
+    "archive_availability_checks": [
+      {
+        "original_url": "http://games.sina.com.cn/zhuanqu/stoneage3/mingdan11.shtml",
+        "index_timestamp": "20021218113525",
+        "archive_url": "http://web.archive.org/web/20021218113525/http://games.sina.com.cn:80/zhuanqu/stoneage3/mingdan11.shtml",
+        "historical_body_response_status": 503,
+        "historical_body_verified": false
+      },
+      {
+        "original_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=198010",
+        "index_timestamp": "20030515194802",
+        "archive_url": "http://web.archive.org/web/20030515194802/http://newbbs8.sina.com.cn:80/games/view.cgi?forumid=239&postid=198010",
+        "historical_body_response_status": 503,
+        "historical_body_verified": false
+      },
+      {
+        "original_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197050",
+        "index_timestamp": "20030515201637",
+        "archive_url": "http://web.archive.org/web/20030515201637/http://newbbs8.sina.com.cn:80/games/view.cgi?forumid=239&postid=197050",
+        "historical_body_response_status": 503,
+        "historical_body_verified": false
+      },
+      {
+        "original_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=196966",
+        "index_timestamp": "20030515191604",
+        "archive_url": "http://web.archive.org/web/20030515191604/http://newbbs8.sina.com.cn:80/games/view.cgi?forumid=239&postid=196966",
+        "historical_body_response_status": 503,
+        "historical_body_verified": false
+      }
+    ],
+    "scope": "Availability index reports captures. Selected archive bodies could not be read; exact date, raw screenshots and level remain unverified.",
+    "links_not_replayed": 11
+  },
+  "index_context": [
+    {
+      "name": "布鲁顿",
+      "source_id": "INDEX",
+      "qualification": "DIRECT_PERIOD_FORUM_INDEX_CAPTION_ONLY",
+      "level": null,
+      "rebirth_count": null,
+      "game_build": null,
+      "historical_post_bodies_verified": false,
+      "panels": [
+        {
+          "source_html_line": 5768,
+          "post_id": 198010,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=198010",
+          "displayed_numbers": [
+            47,
+            10,
+            6,
+            6
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 3837,
+            "696": 1
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              97,
+              97
+            ],
+            [
+              115,
+              115
+            ],
+            [
+              125,
+              125
+            ],
+            [
+              130,
+              130
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5774,
+          "post_id": 197902,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197902",
+          "displayed_numbers": [
+            51,
+            11,
+            6,
+            6
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 850,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": []
+        },
+        {
+          "source_html_line": 5778,
+          "post_id": 197545,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197545",
+          "displayed_numbers": [
+            46,
+            11,
+            5,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 1315,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              143,
+              143
+            ],
+            [
+              144,
+              144
+            ],
+            [
+              147,
+              148
+            ],
+            [
+              149,
+              149
+            ],
+            [
+              150,
+              150
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5782,
+          "post_id": 197544,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197544",
+          "displayed_numbers": [
+            45,
+            11,
+            5,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 1128,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              142,
+              142
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5786,
+          "post_id": 197052,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197052",
+          "displayed_numbers": [
+            46,
+            10,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 1920,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              114,
+              114
+            ],
+            [
+              116,
+              116
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5790,
+          "post_id": 197051,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197051",
+          "displayed_numbers": [
+            46,
+            11,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 537,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              152,
+              153
+            ],
+            [
+              173,
+              173
+            ],
+            [
+              178,
+              180
+            ],
+            [
+              181,
+              181
+            ],
+            [
+              182,
+              182
+            ],
+            [
+              183,
+              183
+            ],
+            [
+              184,
+              185
+            ],
+            [
+              186,
+              188
+            ],
+            [
+              192,
+              194
+            ],
+            [
+              195,
+              195
+            ],
+            [
+              197,
+              197
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5794,
+          "post_id": 197050,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197050",
+          "displayed_numbers": [
+            47,
+            11,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 745,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": []
+        },
+        {
+          "source_html_line": 5798,
+          "post_id": 197049,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197049",
+          "displayed_numbers": [
+            48,
+            10,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 2148,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              82,
+              82
+            ],
+            [
+              158,
+              159
+            ],
+            [
+              168,
+              168
+            ],
+            [
+              198,
+              198
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5802,
+          "post_id": 197038,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197038",
+          "displayed_numbers": [
+            50,
+            11,
+            6,
+            6
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 1270,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              207,
+              207
+            ],
+            [
+              208,
+              208
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5806,
+          "post_id": 197036,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197036",
+          "displayed_numbers": [
+            53,
+            11,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 13,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": []
+        },
+        {
+          "source_html_line": 5810,
+          "post_id": 197031,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197031",
+          "displayed_numbers": [
+            48,
+            10,
+            5,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 2518,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": []
+        },
+        {
+          "source_html_line": 5814,
+          "post_id": 197026,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=197026",
+          "displayed_numbers": [
+            48,
+            11,
+            6,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 944,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              171,
+              172
+            ],
+            [
+              174,
+              175
+            ],
+            [
+              233,
+              233
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5818,
+          "post_id": 196967,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=196967",
+          "displayed_numbers": [
+            46,
+            10,
+            5,
+            7
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 2717,
+            "696": 7
+          },
+          "same_numeric_tuple_catalogue_line_groups": [
+            [
+              111,
+              111
+            ],
+            [
+              216,
+              216
+            ]
+          ]
+        },
+        {
+          "source_html_line": 5822,
+          "post_id": 196966,
+          "post_url": "http://newbbs8.sina.com.cn/games/view.cgi?forumid=239&postid=196966",
+          "displayed_numbers": [
+            47,
+            11,
+            5,
+            8
+          ],
+          "actual_level": null,
+          "actual_rebirth_count": null,
+          "conditional_matching_compositions": {
+            "95": 77,
+            "696": 0
+          },
+          "same_numeric_tuple_catalogue_line_groups": []
+        }
+      ],
+      "actual_progression_verified": false
+    }
+  ],
+  "conditional_comparison": {
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+      "git_blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0",
+      "pointer": [
+        "rows",
+        4
+      ]
+    },
+    "saved_comparison": {
+      "path": "evidence/source-screen/bruton-saved-config-visual-join.json",
+      "git_blob": "78996041a7984d5855aa90f57f1b25387247832b"
+    },
+    "assumed_order": [
+      "hp",
+      "attack",
+      "defense",
+      "agility"
+    ],
+    "order_printed_in_index": false,
+    "condition": "If each title represents an unmodified level-one panel in the usual stat order.",
+    "source_positions": 14,
+    "fits_template_95_only": 12,
+    "fits_both": 2,
+    "fits_template_696_only": 0,
+    "fits_neither": 0,
+    "caption_tuples_also_in_catalogue": 9,
+    "known_same_individuals": 0,
+    "official_birth_range_verified": false
+  },
+  "actors": [
+    {
+      "name": "奇诺",
+      "source_id": "DANA",
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_BATTLE_ACTOR",
+      "role": "BATTLE_TARGET_FOR_QUEST_MATERIAL",
+      "reported_material": "奇诺的脚爪",
+      "native_material_id": null,
+      "capture_coordinates": null,
+      "individual_encounter_level": null,
+      "pet_reward_verified": false,
+      "actual_drop_verified": false,
+      "advertised_version": null
+    },
+    {
+      "name": "扬奇洛斯",
+      "source_id": "DANA",
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_BATTLE_ACTOR",
+      "role": "BATTLE_TARGET_FOR_QUEST_MATERIAL",
+      "reported_material": "扬奇洛斯的手爪",
+      "native_material_id": null,
+      "capture_coordinates": null,
+      "individual_encounter_level": null,
+      "pet_reward_verified": false,
+      "actual_drop_verified": false,
+      "advertised_version": null
+    },
+    {
+      "name": "布鲁顿",
+      "source_id": "DANA",
+      "qualification": "DATED_OPERATOR_RELAY_NAMED_BATTLE_ACTOR",
+      "role": "BATTLE_TARGET_FOR_QUEST_MATERIAL",
+      "reported_material": "布鲁顿的牙",
+      "native_material_id": null,
+      "capture_coordinates": null,
+      "individual_encounter_level": null,
+      "pet_reward_verified": false,
+      "actual_drop_verified": false,
+      "advertised_version": null
+    }
+  ],
+  "dana_rite": {
+    "location": "达那村外",
+    "npc": "皮尔",
+    "regional_level_context": [
+      50,
+      60
+    ],
+    "level_context_scope": "ARTICLE_SAYS_MOST_OUTSIDE_HUMAN_DRAGONS_NOT_EACH_NAMED_ACTOR",
+    "article_footer_products": [
+      "CN85",
+      "CN25"
+    ],
+    "task_reward": {
+      "name": "勇士火锅",
+      "reward_kind": "ITEM",
+      "native_item_id": null,
+      "effect_as_described": "解除沉默",
+      "target_as_shown": "全体",
+      "actual_effect_verified": false
+    },
+    "promotion_image": {
+      "url": "https://i0.sinaimg.cn/gm/2012/0216/U7232P115DT20120216141843.jpg",
+      "dimensions": [
+        550,
+        413
+      ],
+      "item_label_seen": true,
+      "silence_recovery_text_seen": true,
+      "battle_or_drop_shown": false,
+      "bytes": 95654,
+      "sha256": "7c0558b811b72e876f8fa193d8a8b36ab4fee49065cabefe032de942f6760456"
+    },
+    "prior_bruton_different_roles": {
+      "path": "evidence/source-screen/CN2012-zoo-cave-acquisition-candidate.json",
+      "git_blob": "91c6c9d24f3d88c28dc5320eea33e0db4e35b4d6",
+      "pointer": [
+        "rows",
+        3
+      ],
+      "prior_role": "REPORTED_GIIRU_WILD_CAPTURE_AND_GENOU_EXCHANGE_INPUT"
+    },
+    "game_build": null
+  },
+  "summary": {
+    "forum_caption_positions": 14,
+    "verified_zero_rebirth_panels_added": 0,
+    "named_dana_roles": 3,
+    "new_trajectories": 0,
+    "official_closures": 0
+  },
+  "next": "Reopen the archived forum posts if their exact bodies become readable. Obtain screenshots with the named individuals and levels, or a same-build CINS encounter/material-drop table before assigning the 2012 roles to template IDs."
+}
