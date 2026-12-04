@@ -240,6 +240,14 @@ def selftest():
             assert not prior["active"]["hits"], ("wolf source prior-reference collision", prior)
         assert any(hit["path"] == wolf_path and hit.get("pointer") == ["sources", index, "url"]
                    for hit in report(source["url"], ROOT)["active"]["hits"])
+    bovine_path = "evidence/source-screen/TW2016-bovine-crocodile-paired-growth-context.json"
+    bovine = json.loads(git(ROOT, "show", "HEAD:" + bovine_path))
+    for url in bovine["preflight"]["required_no_matches_urls"]:
+        prior = report(url, ROOT, ref=bovine["preflight"]["exact_active_base_ref"])
+        assert not prior["active"]["hits"], ("bovine crocodile prior-reference collision", prior)
+    for index, source in enumerate(bovine["sources"]):
+        assert any(hit["path"] == bovine_path and hit.get("pointer") == ["sources", index, "url"]
+                   for hit in report(source["url"], ROOT)["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 

@@ -1,0 +1,223 @@
+{
+  "schema": "stoneage.pet.tw2016.bovine_crocodile_growth_context.r1",
+  "date": "2026-12-04",
+  "pet_base": "f6c6b00de47081afa665124174c09e7d030fd5c2",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC player thread; named initial poster's growth statements are not the later nickname-only endpoint records. No original server or image verification.",
+  "sources": [
+    {
+      "id": "THREAD",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=79939",
+      "date": "2016-05-27",
+      "date_kind": "thread creation; exact date of numeric reply not separately visible in index",
+      "access": "EXTENDED_SEARCH_INDEX_TEXT_DIRECT_OPEN_FAILED",
+      "qualification": "DATED_PLAYER_THREAD",
+      "source_bytes_sha256": null
+    },
+    {
+      "id": "REPLY",
+      "url": "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=292142&subbsn=7",
+      "date": "2016-05-27",
+      "date_kind": "reply timestamp",
+      "access": "EXTENDED_SEARCH_INDEX_TEXT",
+      "qualification": "SAME_THREAD_OTHER_PLAYER_NARRATIVE_WITH_IMAGE_PLACEHOLDERS",
+      "source_bytes_sha256": null,
+      "independent_numeric_source": false,
+      "relationship": "Same thread reply describes wind bovine and water crocodile with image placeholders and no readable numeric panels. Not established as author of later endpoint text."
+    }
+  ],
+  "prior_pins": [
+    {
+      "path": "evidence/source-screen/TW2004-CN2011-bovine-acquisition-skill-context.json",
+      "blob": "8b223259547d6ecd3812f0655fa997654a568f5c",
+      "scope": "Historical bovine family references; not identity proof for later nickname or named creature."
+    }
+  ],
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "rows": [
+    {
+      "name": "水鱷魚",
+      "qualification": "DATED_PLAYER_NICKNAME_PAIRED_ENDPOINT_NO_OFFICIAL_IDENTITY",
+      "source_id": "THREAD",
+      "label_type": "PLAYER_NICKNAME",
+      "rebirth": 2,
+      "initial_level": 1,
+      "end_level": 140,
+      "initial_panel": [
+        116,
+        22,
+        23,
+        16
+      ],
+      "end_panel": [
+        2232,
+        413,
+        430,
+        308
+      ],
+      "delta": [
+        2116,
+        391,
+        407,
+        292
+      ],
+      "intervals": 139,
+      "component_rates": [
+        {
+          "numerator": 2116,
+          "denominator": 139
+        },
+        {
+          "numerator": 391,
+          "denominator": 139
+        },
+        {
+          "numerator": 407,
+          "denominator": 139
+        },
+        {
+          "numerator": 292,
+          "denominator": 139
+        }
+      ],
+      "total_rate": {
+        "numerator": 1090,
+        "denominator": 139
+      },
+      "rounded_total": 7.84,
+      "reported_total": 7.84,
+      "total_matches": true,
+      "template_join": null,
+      "exact_species_name": null,
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    },
+    {
+      "name": "風牛人",
+      "qualification": "DATED_PLAYER_NICKNAME_PAIRED_ENDPOINT_NO_OFFICIAL_IDENTITY",
+      "source_id": "THREAD",
+      "label_type": "PLAYER_NICKNAME",
+      "rebirth": 2,
+      "initial_level": 1,
+      "end_level": 140,
+      "initial_panel": [
+        107,
+        23,
+        20,
+        17
+      ],
+      "end_panel": [
+        2038,
+        444,
+        382,
+        317
+      ],
+      "delta": [
+        1931,
+        421,
+        362,
+        300
+      ],
+      "intervals": 139,
+      "component_rates": [
+        {
+          "numerator": 1931,
+          "denominator": 139
+        },
+        {
+          "numerator": 421,
+          "denominator": 139
+        },
+        {
+          "numerator": 362,
+          "denominator": 139
+        },
+        {
+          "numerator": 300,
+          "denominator": 139
+        }
+      ],
+      "total_rate": {
+        "numerator": 1083,
+        "denominator": 139
+      },
+      "rounded_total": 7.79,
+      "reported_total": 7.79,
+      "total_matches": true,
+      "template_join": null,
+      "exact_species_name": null,
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "same_deployment_verified": false
+    }
+  ],
+  "named_reports": [
+    {
+      "name": "琥珀齊格",
+      "qualification": "DATED_PLAYER_REPORTED_TOTAL_NO_LEVEL_OR_REBIRTH",
+      "source_id": "THREAD",
+      "reported_total": 5.88,
+      "level": null,
+      "rebirth": null,
+      "panel": null,
+      "exact_nickname_join": null,
+      "official_identity_verified": false,
+      "official_growth_verified": false
+    },
+    {
+      "name": "羅特萊恩",
+      "qualification": "DATED_PLAYER_REPORTED_TOTAL_NO_LEVEL_OR_REBIRTH",
+      "source_id": "THREAD",
+      "reported_total": 5.65,
+      "level": null,
+      "rebirth": null,
+      "panel": null,
+      "exact_nickname_join": null,
+      "official_identity_verified": false,
+      "official_growth_verified": false
+    }
+  ],
+  "context": {
+    "same_thread_reply_mentions": [
+      "悍甲",
+      "撕裂1"
+    ],
+    "use_context": "Player says wind bovine used against 雷爾, and reports historical fusion no longer available in their then-current game; water crocodile discussed equipment breaking.",
+    "skill_innate_verified": false,
+    "fusion_deployment_verified": false,
+    "original_image_panels_verified": false
+  },
+  "preflight": {
+    "exact_active_base_ref": "f6c6b00de47081afa665124174c09e7d030fd5c2",
+    "required_no_matches_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=1571&snA=79939",
+      "https://forum.gamer.com.tw/Co.php?bPage=0&bsn=1571&sn=292142&subbsn=7",
+      "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=292142"
+    ],
+    "historical_search_tokens": [
+      "snA=79939",
+      "sn=292142",
+      "琥珀齊格",
+      "羅特萊恩"
+    ],
+    "archive_full_scan": false
+  },
+  "summary": {
+    "thread_count": 1,
+    "paired_endpoint_records": 2,
+    "endpoint_panels": 4,
+    "explicit_named_total_reports": 2,
+    "zero_rebirth_verified_records": 0,
+    "matching_rounded_totals": 2,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "original_assets_published": false,
+  "next": "Find named original deployment or image confirmation only if distinct source appears; advance to other residual pets."
+}
