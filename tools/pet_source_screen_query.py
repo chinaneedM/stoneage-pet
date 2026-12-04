@@ -813,6 +813,34 @@ def period_numeric_rows(read=read_local):
             [not lo <= v <= hi for v,(lo,hi) in zip(capture["reported_capture"]["reported_specimen"],capture["reported_birth_bounds"])],
             "gold tyranno capture level unresolved")
     add(gold_pin, "capture_context", 0, capture, gold["sources"][1], "GOLD_TYRANNO_PERIOD_GROWTH", capture["name"])
+    wolf_pin = ("CN2011-TW2012-2024-double-wolf-capture-context.json", "01922179331508e4d029872220178312b4476556")
+    wolf = load(PREFIX + wolf_pin[0], wolf_pin[1], read)
+    no_promotion(wolf)
+    require(wolf["summary"]["official_closures"] == 0 and
+            wolf["summary"]["actual_capture_runtime_verified"] is False and
+            wolf["summary"]["new_independent_samples"] == 0,
+            "double wolf documentary role boundary")
+    cn,tw,guide,video,later = wolf["sources"]
+    require((cn["minimum_rebirth"],cn["minimum_level"],cn["previously_recorded"]) == (5,140,True)
+            and (tw["minimum_level"],tw["adult_rite_required"],tw["repeatable_reported"],tw["axe_consumption_on_capture_reported"]) == (30,True,True,True)
+            and video["video_frames_verified"] is False,
+            "double wolf regional and access distinctions")
+    require(wolf["shared_item"]["id"] == 2236
+            and wolf["shared_item"]["item_consumption_runtime_verified"] is False
+            and wolf["shared_item"]["label_equivalence_verified"] is False,
+            "double wolf candidate axe not runtime consumption proof")
+    require([(r["template_id"],r["instance_id"],r["group_id"]) for r in wolf["rows"]]
+            == [(145,2455,1297),(146,2456,1298)], "double wolf pinned source references")
+    for i,row in enumerate(wolf["rows"]):
+        t = row["reported_time"].lower()
+        require(row["instance_level"] == [1,1] and row["instance_pet_flag"] == 1
+                and row["group_member_weight"] == 1 and row["positive_area_slots"] == []
+                and row["candidate_required_item_id"] == wolf["shared_item"]["id"]
+                and row["reported_coords_2012"] == tw["reported_coordinates"][t] == guide["reported_coordinates"][t]
+                and row["reported_coords_2024"] == later["reported_coordinates"][t]
+                and row["reported_coords_2024"] != row["reported_coords_2012"],
+                "double wolf no positive area route and separate period coordinates")
+        add(wolf_pin, "rows", i, row, tw, "DOUBLE_WOLF_CAPTURE_CONTEXT", row["name"])
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4506,9 +4534,13 @@ def replay_gold_joint_birth(rows):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5,"ICE_DRAGON_PAIRED_ENDPOINT":3,"GOLD_TYRANNO_PERIOD_GROWTH":13}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5,"ICE_DRAGON_PAIRED_ENDPOINT":3,"GOLD_TYRANNO_PERIOD_GROWTH":13,"DOUBLE_WOLF_CAPTURE_CONTEXT":2}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    wolves = select_period_numeric(rows, kind="DOUBLE_WOLF_CAPTURE_CONTEXT")
+    require([r["name"] for r in wolves] == ["薩德迪比","薩德斯凱"]
+            and all(not r["candidate_references"] and not r["official_identity_verified"] for r in wolves),
+            "double wolf source context without deployment join")
     gold = select_period_numeric(rows, kind="GOLD_TYRANNO_PERIOD_GROWTH")
     require(len(gold) == 13 and len(select_period_numeric(gold, name="斑尼迪克")) == 13
             and all(not r["candidate_references"] and not r["official_identity_verified"] for r in gold),
@@ -5419,7 +5451,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
