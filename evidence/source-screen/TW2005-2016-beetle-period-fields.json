@@ -1,0 +1,445 @@
+{
+  "schema": "stoneage.pet.beetle_period_fields.r1",
+  "date": "2026-12-04",
+  "status": "CONTEXT_AND_PINNED_CANDIDATES_NOT_OFFICIAL_MASTER",
+  "parent": {
+    "pet_commit": "b34fa03d034315c81508d62a621beb084724ff14",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+  },
+  "prior_references": [
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "b34fa03d034315c81508d62a621beb084724ff14",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7",
+      "pointers": [
+        [
+          "indexed_leads",
+          1
+        ],
+        [
+          "indexed_leads",
+          2
+        ]
+      ],
+      "qualification": "Existing two named skills; add fee and effect context only."
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-TW2005-LAIFU-EVENT-SOURCE-R1.json",
+      "blob": "3706c4a261ff4a62637e72376828167d0feae95d",
+      "pointers": [
+        [
+          "historical_sources",
+          0
+        ],
+        [
+          "press_qualified_2005",
+          "separate_product"
+        ]
+      ],
+      "qualification": "2005-04-20 contemporary press reports anniversary product containing a pet serial. It does not name the two beetles, show a redemption, or identify skill-grant rules. Reuse, no extra independent source."
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json",
+      "blob": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+      "pointers": [
+        [
+          "blocked_sources",
+          1
+        ]
+      ],
+      "qualification": "Previously blocked page 3221; new search-index excerpt only, no direct body claimed."
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "docs/continuity/STONEAGE-PET-R124-BROWSER-AND-SOURCE-DELTA-20261129.md",
+      "blob": "555ec6078ace52d3f352ae4ced7f9f1142fe497f",
+      "qualification": "2016 source already indexed for other named pets; add only beetle rows."
+    }
+  ],
+  "source_scope": {
+    "preflight": "Bounded GitHub indexed search for sn=19615, sn=3221, sn=4196, 蟲蟲危機包, 卡沃寇恩; exact receipt pointers inspected.",
+    "exact_tracked_tree_scan_performed": false,
+    "new_independent_source_count": 0,
+    "direct_body_verified": false,
+    "raw_html_hashes": null,
+    "excluded": "Modern private-server skill reprints and contemporary nonofficial catalogue not used as official evidence; late product transcription does not establish grant identity."
+  },
+  "rows": [
+    {
+      "name": "卡沃寇恩",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=19&parent=3415&sn=1338",
+      "date": "2005-04-24",
+      "date_kind": "visible edit date",
+      "qualification": "CONTEMPORARY_PLAYER_COMPILATION_SEARCH_INDEX_ONLY",
+      "skill": "擒拿",
+      "reported_fee_stone_coins": 30000,
+      "reported_effect": "Disarms the opponent's left/right-hand equipment; possible paralysis.",
+      "prior_skill_association_already_indexed": true,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "name": "卡沃裴特",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=19&parent=3415&sn=1338",
+      "date": "2005-04-24",
+      "date_kind": "visible edit date",
+      "qualification": "CONTEMPORARY_PLAYER_COMPILATION_SEARCH_INDEX_ONLY",
+      "skill": "擒拿",
+      "reported_fee_stone_coins": 30000,
+      "reported_effect": "Disarms the opponent's left/right-hand equipment; possible paralysis.",
+      "prior_skill_association_already_indexed": true,
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "name": "甲蟲",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=37&parent=3415&sn=3221",
+      "date": null,
+      "date_kind": "search index suggests 2007; precise visible date not verified",
+      "qualification": "PERIOD_PLAYER_SKILL_LIST_SEARCH_INDEX_ONLY",
+      "skill": "擒拿改",
+      "reported_learning_route": "蟲蟲危機包的集包送活動",
+      "reported_effect": "Removes helmet and armor; possible paralysis.",
+      "qualification_detail": "Family-level claim, not two named reward records or original grant script.",
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "name": "卡沃寇恩",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4196",
+      "date": "2016-06-06",
+      "date_kind": "visible edit date recorded in R124 source review",
+      "qualification": "LATER_PLAYER_SKILL_COMPARISON_SEARCH_INDEX_ONLY",
+      "reported_skills": [
+        {
+          "name": "繳械",
+          "effect": "Removes weapon or shield; player reports possible two-round paralysis and possible paralysis against pets."
+        },
+        {
+          "name": "卸裝",
+          "effect": "Removes armor or helmet; player reports possible two-round paralysis and possible paralysis against pets."
+        }
+      ],
+      "qualification_detail": "Later source mixes deployment contexts. Effect resemblance is not proof of ID equivalence with 擒拿/擒拿改. Do not assign exact probabilities, inheritance or 2005 behavior.",
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    },
+    {
+      "name": "卡沃裴特",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4196",
+      "date": "2016-06-06",
+      "date_kind": "visible edit date recorded in R124 source review",
+      "qualification": "LATER_PLAYER_SKILL_COMPARISON_SEARCH_INDEX_ONLY",
+      "reported_skills": [
+        {
+          "name": "繳械",
+          "effect": "Removes weapon or shield; player reports possible two-round paralysis and possible paralysis against pets."
+        },
+        {
+          "name": "卸裝",
+          "effect": "Removes armor or helmet; player reports possible two-round paralysis and possible paralysis against pets."
+        }
+      ],
+      "qualification_detail": "Later source mixes deployment contexts. Effect resemblance is not proof of ID equivalence with 擒拿/擒拿改. Do not assign exact probabilities, inheritance or 2005 behavior.",
+      "official_birth_skill_verified": false,
+      "official_runtime_verified": false
+    }
+  ],
+  "candidate_master": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "path": "research/pets/PET-HIGH-FIRST-15-CLAIMED-TW75-MASTER-PROBE-R1.json",
+    "blob": "b52b74e2f1ff1ac98f1e0ac5817d76dc7b801dc0",
+    "scope": "Prior community comparison source only; not official TW75 master.",
+    "rows": [
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          7
+        ],
+        "base_vital_str_tgh_dex": [
+          38,
+          60,
+          26,
+          60
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          0,
+          30,
+          70,
+          0
+        ],
+        "graphic": 101910,
+        "initnum": 25,
+        "line": 953,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃寇恩",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 6,
+        "source_name": "卡沃寇恩",
+        "template_id": 1197,
+        "tw85_residual_graphics": [
+          101798
+        ]
+      },
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          8
+        ],
+        "base_vital_str_tgh_dex": [
+          38,
+          60,
+          26,
+          60
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "graphic": 101911,
+        "initnum": 25,
+        "line": 954,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃裴特",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 6,
+        "source_name": "卡沃裴特",
+        "template_id": 1198,
+        "tw85_residual_graphics": []
+      },
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          12
+        ],
+        "base_vital_str_tgh_dex": [
+          38,
+          60,
+          26,
+          60
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          0,
+          30,
+          70,
+          0
+        ],
+        "graphic": 101910,
+        "initnum": 25,
+        "line": 1066,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃寇恩",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 6,
+        "source_name": "卡沃寇恩",
+        "template_id": 1310,
+        "tw85_residual_graphics": [
+          101798
+        ]
+      },
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          13
+        ],
+        "base_vital_str_tgh_dex": [
+          38,
+          60,
+          26,
+          60
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "graphic": 101911,
+        "initnum": 25,
+        "line": 1067,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃裴特",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 6,
+        "source_name": "卡沃裴特",
+        "template_id": 1311,
+        "tw85_residual_graphics": []
+      },
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          19
+        ],
+        "base_vital_str_tgh_dex": [
+          28,
+          48,
+          29,
+          30
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          0,
+          30,
+          70,
+          0
+        ],
+        "graphic": 101910,
+        "initnum": 26,
+        "line": 1566,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃寇恩",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          662,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 5,
+        "source_name": "卡沃寇恩",
+        "template_id": 4000,
+        "tw85_residual_graphics": [
+          101798
+        ]
+      },
+      {
+        "pointer": [
+          "comparison",
+          "selected_rows",
+          20
+        ],
+        "base_vital_str_tgh_dex": [
+          32,
+          45,
+          35,
+          26
+        ],
+        "columns": 56,
+        "elements_earth_water_fire_wind": [
+          70,
+          0,
+          0,
+          30
+        ],
+        "graphic": 101911,
+        "initnum": 26,
+        "line": 1567,
+        "lvup_literal": "4.50",
+        "pet_flag": 1,
+        "query_name": "卡沃裴特",
+        "same_residual_graphic": false,
+        "skill_slots": [
+          1,
+          2,
+          660,
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot": 5,
+        "source_name": "卡沃裴特",
+        "template_id": 4001,
+        "tw85_residual_graphics": []
+      }
+    ]
+  },
+  "compiled_name_reference": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+    "path": "research/pets/PET-CN50-CN85-NATIVE-NAME-CROSSWALK-R1.json",
+    "blob": "74c0c112fed4597ee8135228625b7c3fea81a245",
+    "rows": [
+      {
+        "name": "卡沃寇恩",
+        "face": 28611,
+        "slot": 436,
+        "ordinal": 493
+      },
+      {
+        "name": "卡沃裴特",
+        "face": 28612,
+        "slot": 437,
+        "ordinal": 494
+      }
+    ],
+    "identity_verified": false
+  },
+  "boundaries": {
+    "same_deployment_verified": false,
+    "official_template_id": null,
+    "official_birth_range": null,
+    "official_growth": null,
+    "official_acquisition_verified": false,
+    "official_birth_skill_verified": false,
+    "official_skill_id_verified": false,
+    "actual_reward_verified": false,
+    "original_runtime_executed": false,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "original_assets_published": false,
+  "next": "Reopen on exact original named pet serial/redemption rule, contemporaneous named numeric panel or official master with matching graphic identity; otherwise advance to a distinct R124 residual name. Do not repeat already indexed skill sources."
+}
