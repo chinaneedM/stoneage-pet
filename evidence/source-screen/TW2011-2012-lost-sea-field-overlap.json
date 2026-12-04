@@ -1,0 +1,386 @@
+{
+  "schema": "stoneage.pet.tw2011_2012.lost_sea_field_overlap.r1",
+  "date": "2026-12-04",
+  "pet_base": "1941b0bc298de126695a581d70a5a208c1390b52",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Three previously unsampled catalogue positions and eight already recorded event-acquisition names. New dated context only; no new actual numerical samples.",
+  "pins": {
+    "first": {
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-first.json",
+      "blob": "8c0a6f0f38898615c6b124c0ed236c08b3124596"
+    },
+    "second": {
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-second.json",
+      "blob": "56854d4304f3720b1456a6c72aa18f09f360940b"
+    },
+    "final": {
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-final.json",
+      "blob": "f3000329f928ffb33e839dcb21290a885c80af84"
+    },
+    "cetaceans": {
+      "path": "evidence/source-screen/TW-catalogue-31-cetaceans.json",
+      "blob": "506300a2cdda296554573db825c85c58d3028bde"
+    },
+    "compilation": {
+      "path": "evidence/source-screen/TW2011-growth-compilation-revisions.json",
+      "blob": "26fabc2a77c05222d88f925e6eeef964f191258d"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=3940",
+      "date": "2011-08-27",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT_DIRECT_OPEN_FAILED_PREVIOUSLY",
+      "existing": true
+    },
+    {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=56374",
+      "date": "2011-08-29",
+      "access": "SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "existing": true,
+      "relationship": "Same compilation later revision, not independent"
+    },
+    {
+      "url": "https://welovesa.com/news.php?news_id=87",
+      "date": "2012-06-29",
+      "time": "08:49",
+      "access": "DIRECT_RENDERED_TEXT_LINES_58_64",
+      "existing": null,
+      "author": "房東",
+      "qualification": "Dated community site update, not official operator notice. Describes almost all listed pets/skills as obtainable in event, does not enumerate exact grant conditions.",
+      "raw_html_sha256": null
+    }
+  ],
+  "growth": [
+    {
+      "name": "洛安奇",
+      "web_id": 309,
+      "prior": {
+        "pin": "first",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "elements": [
+        9,
+        0,
+        0,
+        1
+      ],
+      "prior_element_points": [
+        9,
+        0,
+        0,
+        1
+      ],
+      "reported_total_growth_min_max": [
+        4.13,
+        4.63
+      ],
+      "reported_attack_growth_min_max": [
+        1.9,
+        2.12
+      ],
+      "catalogue_attack_growth_min_max": [
+        1.872,
+        2.12
+      ],
+      "catalogue_combat_marginal_sum_bounds": [
+        4.01,
+        4.64
+      ],
+      "catalogue_samples": 0,
+      "source_scope": "PLAYER_COMPILATION_2011_INDEX_NOT_RAW_SAMPLES",
+      "same_upstream_possible": true,
+      "official_range_verified": false,
+      "rebirth_scope": null,
+      "sample_count": null
+    },
+    {
+      "name": "瑪那斯",
+      "web_id": 336,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "elements": [
+        8,
+        0,
+        0,
+        2
+      ],
+      "prior_element_points": [
+        8,
+        0,
+        0,
+        2
+      ],
+      "reported_total_growth_min_max": [
+        4.9,
+        5.26
+      ],
+      "reported_attack_growth_min_max": [
+        1.81,
+        2.03
+      ],
+      "catalogue_attack_growth_min_max": [
+        1.81,
+        2.03
+      ],
+      "catalogue_combat_marginal_sum_bounds": [
+        4.78,
+        5.37
+      ],
+      "catalogue_samples": 0,
+      "source_scope": "PLAYER_COMPILATION_2011_INDEX_NOT_RAW_SAMPLES",
+      "same_upstream_possible": true,
+      "official_range_verified": false,
+      "rebirth_scope": null,
+      "sample_count": null
+    },
+    {
+      "name": "夏普德",
+      "web_id": 339,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          5
+        ]
+      },
+      "elements": [
+        0,
+        0,
+        6,
+        4
+      ],
+      "prior_element_points": [
+        0,
+        0,
+        6,
+        4
+      ],
+      "reported_total_growth_min_max": [
+        4.99,
+        5.15
+      ],
+      "reported_attack_growth_min_max": [
+        1.77,
+        1.93
+      ],
+      "catalogue_attack_growth_min_max": [
+        1.77,
+        1.93
+      ],
+      "catalogue_combat_marginal_sum_bounds": [
+        4.83,
+        5.23
+      ],
+      "catalogue_samples": 0,
+      "source_scope": "PLAYER_COMPILATION_2011_INDEX_NOT_RAW_SAMPLES",
+      "same_upstream_possible": true,
+      "official_range_verified": false,
+      "rebirth_scope": null,
+      "sample_count": null
+    }
+  ],
+  "event": [
+    {
+      "name": "多利可斯",
+      "web_id": 322,
+      "prior": {
+        "pin": "second",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "prior_samples": 1,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "多爾克",
+      "web_id": 323,
+      "prior": {
+        "pin": "second",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "勇者大亂鬥活動取得"
+      },
+      "prior_samples": 1,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "那提拉",
+      "web_id": 327,
+      "prior": {
+        "pin": "second",
+        "pointer": [
+          "rows",
+          5
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "prior_samples": 0,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "柏洛德",
+      "web_id": 330,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "prior_samples": 0,
+      "prior_birth_summary_available": true,
+      "prior_growth_summary_available": true,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "史比特",
+      "web_id": 331,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "2012勇者大亂鬥活動取得"
+      },
+      "prior_samples": 2,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "艾斯坦",
+      "web_id": 332,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "勇者大亂鬥活動取得"
+      },
+      "prior_samples": 2,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "伊古雷",
+      "web_id": 341,
+      "prior": {
+        "pin": "final",
+        "pointer": [
+          "rows",
+          7
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "勇者大亂鬥活動取得"
+      },
+      "prior_samples": 0,
+      "prior_birth_summary_available": false,
+      "prior_growth_summary_available": false,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    },
+    {
+      "name": "貝路卡",
+      "web_id": 371,
+      "prior": {
+        "pin": "cetaceans",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "prior_acquisition": {
+        "kind": "EVENT_REWARD_REPORTED",
+        "literal": "勇者大亂鬥活動取得"
+      },
+      "prior_samples": 11,
+      "prior_birth_summary_available": true,
+      "prior_growth_summary_available": true,
+      "dated_community_update": "2012-06-29",
+      "qualification": "NAMED_CATALOGUE_ADDITION_AND_GROUP_EVENT_ASSOCIATION_NOT_INDIVIDUAL_GRANT",
+      "actual_grant_verified": false,
+      "official_first_release": null
+    }
+  ],
+  "limits": [
+    "The 2011 compilation and later catalogue may share upstream records, so agreement is not independent validation.",
+    "Summed component marginals are an outer bound, not a measured joint range.",
+    "The 2012 site update is not proof of first official issuance or an award to any specific player.",
+    "Modern private-server maps and unofficial current coordinates excluded."
+  ],
+  "summary": {
+    "new_growth_summary_contexts": 3,
+    "exact_attack_interval_agreements": 2,
+    "dated_event_name_contexts": 8,
+    "missing_actual_sample_event_names": 3,
+    "new_actual_numeric_samples": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "next": "Seek original event reward mapping or actual paired panels for 那提拉、柏洛德、伊古雷. No repeat of this compilation without distinct field delta.",
+  "original_assets_published": false
+}
