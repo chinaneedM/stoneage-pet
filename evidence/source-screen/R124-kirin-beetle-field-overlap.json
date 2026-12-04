@@ -1,0 +1,190 @@
+{
+  "schema": "stoneage.pet.field_source_overlap.r1",
+  "date": "2026-12-04",
+  "base": "41be4b11c34ea3d4983f2a3b85866ee7ee23f027",
+  "scope": "Cross-query field overlap, not new observations or official identity joins. Preserve accepted immutable receipts and classify repeated fields before counting or new research.",
+  "pins": {
+    "earlier": {
+      "path": "evidence/source-screen/R124-TW2005-2016-skill-acquisition-context.json",
+      "blob": "7ed8c7b7ffced430f4ae6a14653ba700e8aec337"
+    },
+    "kirin": {
+      "path": "evidence/source-screen/TW2004-CN2011-kirin-acquisition-context.json",
+      "blob": "9f0e5a73c805a7ef9258b2b75753277dbd37e05e"
+    },
+    "beetle": {
+      "path": "evidence/source-screen/TW2005-2016-beetle-period-fields.json",
+      "blob": "c8d868f0146e0e90e1471467115fd140388ae8ed"
+    }
+  },
+  "overlaps": [
+    {
+      "earlier": {
+        "pin": "earlier",
+        "pointer": [
+          "rows",
+          0
+        ],
+        "source_pointer": [
+          "sources",
+          0,
+          "url"
+        ]
+      },
+      "later": {
+        "pin": "kirin",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "shared_fields": [
+        "trainer location and coordinates",
+        "three skill recipes",
+        "synthesis pet and reputation example"
+      ],
+      "retained_delta": [
+        "later receipt notes a reply reports grade 9 also possible; not verified mandatory grade"
+      ],
+      "count_as_independent_source": false
+    },
+    {
+      "earlier": {
+        "pin": "earlier",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "source_pointer": [
+          "sources",
+          1,
+          "url"
+        ]
+      },
+      "later": {
+        "pin": "beetle",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "shared_fields": [
+        "named association with 擒拿"
+      ],
+      "retained_delta": [
+        "reported 30000 fee",
+        "hand-equipment effect detail"
+      ],
+      "earlier_only": [
+        "reported inheritable"
+      ],
+      "count_as_independent_source": false
+    },
+    {
+      "earlier": {
+        "pin": "earlier",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "source_pointer": [
+          "sources",
+          1,
+          "url"
+        ]
+      },
+      "later": {
+        "pin": "beetle",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "shared_fields": [
+        "named association with 擒拿"
+      ],
+      "retained_delta": [
+        "reported 30000 fee",
+        "hand-equipment effect detail"
+      ],
+      "earlier_only": [
+        "reported inheritable"
+      ],
+      "count_as_independent_source": false
+    },
+    {
+      "earlier": {
+        "pin": "earlier",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "source_pointer": [
+          "sources",
+          2,
+          "url"
+        ]
+      },
+      "later": {
+        "pin": "beetle",
+        "pointer": [
+          "rows",
+          3
+        ]
+      },
+      "shared_fields": [
+        "繳械 weapon/shield",
+        "卸裝 armor/helmet",
+        "reported paralysis duration two turns"
+      ],
+      "retained_delta": [
+        "possible paralysis against pets"
+      ],
+      "count_as_independent_source": false
+    },
+    {
+      "earlier": {
+        "pin": "earlier",
+        "pointer": [
+          "rows",
+          1
+        ],
+        "source_pointer": [
+          "sources",
+          2,
+          "url"
+        ]
+      },
+      "later": {
+        "pin": "beetle",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "shared_fields": [
+        "繳械 weapon/shield",
+        "卸裝 armor/helmet",
+        "reported paralysis duration two turns"
+      ],
+      "retained_delta": [
+        "possible paralysis against pets"
+      ],
+      "count_as_independent_source": false
+    }
+  ],
+  "other_boundaries": [
+    "Kirin 2004/2011 acquisition contexts and 2005 separate compilation remain separate claims; this overlap review does not establish novelty across entire archive.",
+    "Beetle family-level 擒拿改 remains separate from individual pet acquisition.",
+    "Six candidate templates are a comparison of previously recorded rows, not six newly recovered templates."
+  ],
+  "summary": {
+    "overlap_links": 5,
+    "earlier_context_rows": 2,
+    "normalized_shared_source_keys": 3,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Run URL preflight on exact tracked commits and inspect existing field rows before new research. A normalized source hit requires field-level delta and source link, not source duplication. Advance to a different residual subject with new evidence after acceptance."
+}
