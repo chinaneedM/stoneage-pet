@@ -386,6 +386,26 @@ PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f3
 PERIOD_CN2011_2012_EVENTS = ("CN2011-2012-event-reward-context.json", "ed920fac2227a918567ccbf9e541f4b35b4424cc")
 PERIOD_CN_TRAINING = ("CN2011-2012-training-reward-context.json", "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2")
 CHICKEN_REWARD_DELTA = ("CN2011-2012-circus-reward-threshold-delta.json", "be8518acea84c46a38e1fa7acafa64413eb64bff")
+
+CHICKEN_SOURCE_READBACK = ("CN2011-2012-circus-chicken-source-readback.json", "121fb663d42190eeb8a4101c1b6681b832f49827")
+
+
+def chicken_source_readback(chicken, read):
+    r = load(PREFIX + CHICKEN_SOURCE_READBACK[0], CHICKEN_SOURCE_READBACK[1], read)
+    require(r["parent"] == {"path": PREFIX + CHICKEN_REWARD_DELTA[0], "blob": CHICKEN_REWARD_DELTA[1]},
+            "chicken readback parent pin")
+    require(r["summary"] == {"direct_existing_source_readbacks":6,"comparison_relay_readbacks":2,
+                             "new_independent_sources":0,"new_threshold_conflicts":0,"new_pet_records":0,"official_closures":0},
+            "readback is not new source intake")
+    no_promotion(r)
+    require([(s["id"],s["url"]) for s in r["sources"]] == [(s["id"],s["url"]) for s in chicken["sources"]],
+            "readback covers all existing source identities")
+    require(all(s["access"] == "DIRECT_RENDERED_TEXT_READ_2026_12_04" and s["raw_html_sha256"] is None
+                and s["actual_grant_verified"] is False for s in r["sources"]), "rendered text only")
+    require(all(x["core_claims_agree"] and not x["independence_verified"] for x in r["comparison_relays"]),
+            "relay not independent evidence")
+    return {"path": PREFIX + CHICKEN_SOURCE_READBACK[0], "git_blob": CHICKEN_SOURCE_READBACK[1], "record": r}
+
 PERIOD_CN_TRAINING_IMAGES = (
     "evidence/asset-comparison/CN2011-2012-training-image-decode-receipt.json",
     "61c9100bbffa4222a1755d8123fdec3609e92298",
@@ -1222,6 +1242,7 @@ def period_numeric_rows(read=read_local):
         {**a, "source": ts[a["source_id"]]} for a in event["announcements"]
     ]
     chicken_delta = load(PREFIX + CHICKEN_REWARD_DELTA[0], CHICKEN_REWARD_DELTA[1], read)
+    source_readback = chicken_source_readback(chicken_delta, read)
     require(chicken_delta["source_reuse"]["prior_training_blob"] == PERIOD_CN_TRAINING[1]
             and chicken_delta["summary"]["new_threshold_conflicts"] == 0
             and chicken_delta["summary"]["official_closures"] == 0, "training relay reuse")
@@ -1248,6 +1269,7 @@ def period_numeric_rows(read=read_local):
         out[-1]["source_reuse_delta"] = {"path": PREFIX + CHICKEN_REWARD_DELTA[0],
                                         "git_blob": CHICKEN_REWARD_DELTA[1],
                                         "record": chicken_delta["source_reuse"]}
+        out[-1]["source_readback"] = source_readback
         training_refs[r["name"]] = refs
     replay = training["conditional_replay"]
     no_promotion(replay)
@@ -4457,6 +4479,7 @@ def recent_period_context(read=read_local):
     add(-1, ["coordinate_report"], coordinates, "REPORTED_WILD_CAPTURE", [coordinates["name"]],
         extra={"early_mainland_capture_context": early_context("capture_context")})
     chicken = load(PREFIX + CHICKEN_REWARD_DELTA[0], CHICKEN_REWARD_DELTA[1], read)
+    source_readback = chicken_source_readback(chicken, read)
     no_promotion(chicken)
     require(chicken["summary"]["new_threshold_conflicts"] == chicken["summary"]["official_closures"] == 0,
             "chicken evidence scope")
@@ -4479,6 +4502,7 @@ def recent_period_context(read=read_local):
         out.append({"kind": "OPERATOR_CHICKEN_REWARD_CONTEXT", "name": labels[0], "exact_source_labels": labels,
                     "source": {"path": PREFIX + CHICKEN_REWARD_DELTA[0], "git_blob": CHICKEN_REWARD_DELTA[1],
                                "pointer": [field]}, "source_context": chicken["sources"],
+                    "source_readback": source_readback,
                     "qualification": QUAL, "candidate_references": [], "official_identity_verified": False, "record": row,
                     "catalogue_reference": {"path": crosswalk["path"], "blob": crosswalk["blob"],
                                              "rows": [c for c in crosswalk["rows"] if c["cn_reported_label"] in labels]}})
