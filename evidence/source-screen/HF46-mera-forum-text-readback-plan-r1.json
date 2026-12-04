@@ -1,0 +1,68 @@
+{
+  "schema": "stoneage.pet.hf46_mera_forum_text_readback_plan.r1",
+  "date": "2026-12-04",
+  "pet_base": "24b0d0d21b1dd8631deda6fdaf345940ec4809ec",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "prior": {
+    "path": "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+    "blob": "aed35534eee9f7715553ed3ebee7b4503d311e60"
+  },
+  "availability_execution": {
+    "pr": 288,
+    "head": "e4cf7584689f354a36ec8e2c959991bf442b38af",
+    "run": 47338370115,
+    "job": 145059481068,
+    "conclusion": "success"
+  },
+  "sources": [
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4630",
+      "source_accepted": false,
+      "status": 200,
+      "resolved": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4630",
+      "bytes": 42110,
+      "sha256": "734b57a716f0787904725399bffb88446eec1efdc7ee8f4305b24daa65c6044e",
+      "visible_term_counts": {
+        "美拉": 4,
+        "夕姬與洛林": 1,
+        "地 10": 1
+      },
+      "forum_id": "4630"
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=4&parent=4208&sn=4352",
+      "source_accepted": false,
+      "status": 200,
+      "resolved": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=4&parent=4208&sn=4352",
+      "bytes": 70058,
+      "sha256": "6307943b28cdca3011803ddab7b7d3bad30460328f98d597537865bce6784769",
+      "visible_term_counts": {
+        "美拉": 1,
+        "夕姬與洛林": 3
+      },
+      "forum_id": "4352"
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=5283&sn=5284",
+      "source_accepted": false,
+      "status": 200,
+      "resolved": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=5283&sn=5284",
+      "bytes": 135630,
+      "sha256": "0bfe2e0c141eb6f415e672c54e65c9de2f80d6774e2bf7fee16b5803d49971c4",
+      "visible_term_counts": {
+        "美拉": 11,
+        "恐龍博士": 9,
+        "10級": 1
+      },
+      "forum_id": "5284"
+    }
+  ],
+  "scope": "Bounded exact-byte readback and relevant visible text anchors of three previously reachable forum pages; scan pinned historical repository and pre-probe active PET commit for prior forum IDs before judging novelty. This is a plan and observed availability receipt, not accepted documentary claims.",
+  "novelty_scan_pet_base": "fe1ef9a4d5eb36d2de6722a0589d499497391fbc",
+  "status": "BODY_PROBE_PENDING",
+  "new_independent_sources": 0,
+  "new_qualified_links": 0,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Inspect actual body anchor results, determine authorship/date and whether source gives explicit same-name element and acquisition context. Keep 1140/1145 separate; no inferred egg output or runtime."
+}
