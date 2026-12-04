@@ -385,7 +385,7 @@ PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f3
 
 PERIOD_CN2011_2012_EVENTS = ("CN2011-2012-event-reward-context.json", "ed920fac2227a918567ccbf9e541f4b35b4424cc")
 PERIOD_CN_TRAINING = ("CN2011-2012-training-reward-context.json", "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2")
-CHICKEN_REWARD_DELTA = ("CN2011-2012-circus-reward-threshold-delta.json", "3a6bf7a28a98f4d7ba15c7133852f4c924ddedee")
+CHICKEN_REWARD_DELTA = ("CN2011-2012-circus-reward-threshold-delta.json", "be8518acea84c46a38e1fa7acafa64413eb64bff")
 PERIOD_CN_TRAINING_IMAGES = (
     "evidence/asset-comparison/CN2011-2012-training-image-decode-receipt.json",
     "61c9100bbffa4222a1755d8123fdec3609e92298",
@@ -4460,6 +4460,18 @@ def recent_period_context(read=read_local):
     no_promotion(chicken)
     require(chicken["summary"]["new_threshold_conflicts"] == chicken["summary"]["official_closures"] == 0,
             "chicken evidence scope")
+    crosswalk = chicken["catalogue_crosswalk"]
+    catalogue = load(crosswalk["path"], crosswalk["blob"], read)
+    require(crosswalk["new_numeric_positions"] == 0
+            and crosswalk["prior_zero_rebirth_level1_positions"] == catalogue["summary"]["zero_rebirth_level1_rows"] == 59
+            and chicken["other_acquisition"]["prior_weekly_context_pointer"]["blob"] == crosswalk["blob"]
+            and catalogue["historical_context"][0]["url"] == next(r["url"] for r in chicken["sources"] if r["id"] == "jan04"), "reuse chicken catalogue, no new sample or weekly reward count")
+    for c in crosswalk["rows"]:
+        original = catalogue["rows"][c["catalogue_pointer"][1]]
+        require(c["catalogue_label"] == original["name"]
+                and c["face"] == original["cn_compiled_positions"][0]["face"]
+                and c["master_exact_label_matches"] == original["master_exact_label_matches"] == 0
+                and c["identity_join_verified"] is False, "chicken name and face evidence only")
     for field, labels in (("other_acquisition", ["波奇肯"]),
                           ("chicken_family_competition", chicken["chicken_family_competition"]["reported_names"])):
         row = chicken[field]
@@ -4467,7 +4479,9 @@ def recent_period_context(read=read_local):
         out.append({"kind": "OPERATOR_CHICKEN_REWARD_CONTEXT", "name": labels[0], "exact_source_labels": labels,
                     "source": {"path": PREFIX + CHICKEN_REWARD_DELTA[0], "git_blob": CHICKEN_REWARD_DELTA[1],
                                "pointer": [field]}, "source_context": chicken["sources"],
-                    "qualification": QUAL, "candidate_references": [], "official_identity_verified": False, "record": row})
+                    "qualification": QUAL, "candidate_references": [], "official_identity_verified": False, "record": row,
+                    "catalogue_reference": {"path": crosswalk["path"], "blob": crosswalk["blob"],
+                                             "rows": [c for c in crosswalk["rows"] if c["cn_reported_label"] in labels]}})
     return out
 
 
