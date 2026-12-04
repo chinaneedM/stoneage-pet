@@ -1,0 +1,359 @@
+{
+  "schema": "stoneage.pet.mare_period_panel_progression.r1",
+  "status": "PERIOD_EVIDENCE_AND_BOUNDED_SOURCE_COMPARISON_VERIFIED",
+  "date": "2026-12-04",
+  "parent": {
+    "repo": "chinaneedM/stoneage-pet",
+    "commit": "7e442763a60cfccc3dec40516bc19bb7a702d4ad",
+    "tree": "6b414d57bc62eb9fd3fa019c5e4f74b4c0f5371f",
+    "evidence_blobs": {
+      "evidence/source-screen/descendant-mare-base-panel-growth.json": "a16a08d124316a2fe5580a17ce8541e10e5124e1",
+      "evidence/source-screen/descendant-mare-level-cap.json": "b6bd407f887526ba1090917d1b06eeddc53f8758",
+      "evidence/source-screen/descendant-mare-cultivation.json": "0833d8769ad4f807f701b377d378d5108bef8dcd"
+    }
+  },
+  "field_order": [
+    "max_hp",
+    "attack",
+    "defence",
+    "agility"
+  ],
+  "contemporary_sources": [
+    {
+      "id": "CN20020217",
+      "url": "https://news.17173.com/z/stoneage/content/2002-2-17/n394_310280.html?_platform=PC",
+      "date": "2002-02-17",
+      "author": "huanghuang",
+      "grade": "PLAYER_LEVEL_SERIES",
+      "claimed_scope": "2.5, 上海网通1 淘金部落",
+      "html": {
+        "bytes": 44904,
+        "sha256": "efcd0dcb314fb9681bed5a6f86f9fef8f7b3e9371633a7ddace4cb7effdd8b1d"
+      },
+      "observation": "Author reports feeding all four types before training, and a forced knockout at level 72. The printed panels end at 78. The initial panel is repeated in early row headers and omitted from the later headers, whose panels remain grouped under the same named pet."
+    },
+    {
+      "id": "CN20030220",
+      "url": "https://news.17173.com/z/stoneage/content/2003-2-20/n55_971565.html?_platform=PC",
+      "date": "2003-02-20",
+      "author": "张琪琦",
+      "grade": "PLAYER_ILLUSTRATIVE_BIRTH_EXAMPLES",
+      "html": {
+        "bytes": 45103,
+        "sha256": "291843771db11a843573047994cca5fd82bc2b10c810c7473349fb102af5e2d6"
+      },
+      "observation": "Two level-one four-stat examples appear in a cultivation argument. They have no attached individual screen or paired endpoint."
+    },
+    {
+      "id": "CN2012_85_SECOND",
+      "url": "https://news.17173.com/content/2012-02-17/20120217104937599.shtml",
+      "date": "2012-02-17",
+      "grade": "PERIOD_PORTAL_REPORT_UNATTRIBUTED",
+      "claimed_scope": "PC mainland 8.5 魔域大冒险",
+      "html": {
+        "bytes": 46059,
+        "sha256": "67ed8a7f5978764d58b6019ae049395f0f10b4c59bf56deeb25551ec69843a10"
+      },
+      "observation": "Explicit second Mare reward context and level 79 for pet second rebirth. The page does not give initial stats, a growth sequence, initial cap or operator identity. The inspected training illustration is a scene without a pet stats window.",
+      "illustration": {
+        "url": "https://images.17173cdn.com/2012/news/2012/02/17/mj0217ay02s.jpg",
+        "bytes": 49528,
+        "sha256": "fcdf2734d5e74d81cf059807326334b81b988496b758769ab9bc3f7131e26123"
+      }
+    },
+    {
+      "id": "TW2011_SECOND_QUEST",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=187249",
+      "date": "2011-06-18",
+      "edited": "2011-06-25",
+      "author": "lulubaby",
+      "grade": "PERIOD_PLAYER_QUEST_ACCOUNT",
+      "html": {
+        "bytes": 105374,
+        "sha256": "8324f0d54b5deac7688ee9a584894f87a092d6c953468af02c1b9fbe6d42ce43"
+      },
+      "observation": "The Taiwanese community account names the second Mare quest, the old scholar and the snow flower from the flying-dragon cave. The reported player approach coordinate 40,6 is preserved independently of the descendant NPC placement 41,6. No individual numerical panel in this article."
+    }
+  ],
+  "level_report": {
+    "reported_level_rows": 78,
+    "unique_levels_excluding_initial": 76,
+    "missing_in_reported_span": [
+      18
+    ],
+    "identical_repeated_levels": {
+      "21": 2,
+      "35": 2
+    },
+    "level_rows_sha256": "a2ba94c5868a4b742d678fd636e5aaab71fab5f357b4cc3c9ff5092793bbb43a",
+    "selected_panels": {
+      "1": [
+        39,
+        7,
+        7,
+        4
+      ],
+      "2": [
+        53,
+        9,
+        9,
+        7
+      ],
+      "10": [
+        164,
+        34,
+        34,
+        27
+      ],
+      "20": [
+        306,
+        64,
+        65,
+        53
+      ],
+      "40": [
+        579,
+        123,
+        123,
+        102
+      ],
+      "60": [
+        846,
+        180,
+        183,
+        151
+      ],
+      "72": [
+        1002,
+        214,
+        218,
+        180
+      ],
+      "73": [
+        1010,
+        216,
+        220,
+        181
+      ],
+      "78": [
+        1052,
+        226,
+        232,
+        190
+      ]
+    },
+    "intervals": [
+      {
+        "levels": [
+          1,
+          10
+        ],
+        "panel_difference": [
+          125,
+          27,
+          27,
+          23
+        ]
+      },
+      {
+        "levels": [
+          10,
+          20
+        ],
+        "panel_difference": [
+          142,
+          30,
+          31,
+          26
+        ]
+      },
+      {
+        "levels": [
+          20,
+          40
+        ],
+        "panel_difference": [
+          273,
+          59,
+          58,
+          49
+        ]
+      },
+      {
+        "levels": [
+          40,
+          60
+        ],
+        "panel_difference": [
+          267,
+          57,
+          60,
+          49
+        ]
+      },
+      {
+        "levels": [
+          60,
+          72
+        ],
+        "panel_difference": [
+          156,
+          34,
+          35,
+          29
+        ]
+      },
+      {
+        "levels": [
+          72,
+          78
+        ],
+        "panel_difference": [
+          50,
+          12,
+          14,
+          10
+        ]
+      }
+    ]
+  },
+  "undated_area_guide_panels": {
+    "url": "https://news.17173.com/z/stoneage/renwu/sa25_03.htm",
+    "grade": "DIRECT_ARCHIVAL_PIXELS_IN_2_5_GUIDE",
+    "html": {
+      "bytes": 31250,
+      "sha256": "47d0dded16f1bffc9f9cc14b9d3d71020167691f7fbe62ba0b6660f87c52bac4"
+    },
+    "date": null,
+    "scope": "Separate illustrations with distinct training descriptions. No same-individual pairing or deployment match assumed.",
+    "images": [
+      {
+        "url": "https://images.17173cdn.com/stoneage/images/mission/pic/sa11.gif",
+        "bytes": 166617,
+        "sha256": "d8afd9ceebd23afdc70a4394f55f9ac4671a22dc0cfdfe29ac11e5a59de8056d",
+        "dimensions": [
+          640,
+          480
+        ],
+        "level": 15,
+        "current_hp": 170,
+        "panel": [
+          172,
+          25,
+          38,
+          24
+        ],
+        "context": "Guide attributes the screenshot to Shanghai 6 and earth-only feeding."
+      },
+      {
+        "url": "https://images.17173cdn.com/stoneage/images/mission/pic/ss02201.jpg",
+        "bytes": 81940,
+        "sha256": "555404bc46164dceecb726746b1e45814873ad1407d6fb71c19d9b2a5bbde89b",
+        "dimensions": [
+          640,
+          480
+        ],
+        "level": 79,
+        "current_hp": 1369,
+        "panel": [
+          1369,
+          240,
+          244,
+          194
+        ],
+        "context": "Separate developed-pet example. The character equipment sidebar is visible and the pet's own modifier state is not proven."
+      },
+      {
+        "url": "https://images.17173cdn.com/stoneage/images/mission/pic/sa19.gif",
+        "bytes": 142424,
+        "sha256": "d99def9a2c0a6720a4959ea6d5362d1a1cc0b3fbf56638a0b5057ded7aef135b",
+        "dimensions": [
+          640,
+          480
+        ],
+        "context": "Chat shows the capped vitality message. The image supplies no numerical packed-base value."
+      }
+    ]
+  },
+  "descendant_comparison": {
+    "level_1_panels": [
+      [
+        39,
+        7,
+        7,
+        4
+      ],
+      [
+        41,
+        8,
+        7,
+        6
+      ],
+      [
+        35,
+        6,
+        5,
+        4
+      ]
+    ],
+    "source_labels": [
+      "CN20020217 initial header",
+      "CN20030220 example 1",
+      "CN20030220 example 2"
+    ],
+    "projection": {
+      "joint_birth_matches": [
+        701,
+        0,
+        0
+      ],
+      "first_birth_distinct_raw_vectors": 71,
+      "level_2_max_hp_ranges": {
+        "untreated": [
+          47,
+          51
+        ],
+        "all_packed_bases_50": [
+          55,
+          59
+        ]
+      },
+      "level_2_reported_max_hp": 53
+    },
+    "intermediate_example": {
+      "birth_packed": [
+        26,
+        26,
+        24,
+        24
+      ],
+      "birth_allocation": [
+        3,
+        2,
+        5,
+        0
+      ],
+      "packed_before_growth": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "coefficient_hundredths": 470,
+      "growth_allocation": [
+        0,
+        0,
+        0,
+        10
+      ]
+    },
+    "qualification": "Pre-modifier model with the existing rank-0 coefficient and rounding. The level-two ranges agree with an independent C enumeration of the endpoint coefficients and every ten-point allocation. The observed first pair matches a hypothetical intermediate state but neither the untreated nor the all-50 case. A game's 'maxed' message does not supply the numeric packed bases, and the example gives no historical value for them.",
+    "death_boundary": "The source reports an incident at 72 and the selected panel intervals establish a post-72 slope change. No isolation of the exact penalty or recovery of a second-generation death rule."
+  },
+  "second_generation_numeric_panel_available": false,
+  "official_closures": 0,
+  "same_official_deployment_verified": false,
+  "original_runtime_executed": false,
+  "original_assets_published": false,
+  "next": "Reopen the Mare numerical comparison on a clearly identified original-PC second-Mare panel with level or a dated same-deployment sample. Preserve the existing time/version boundaries and return to the highest-priority pet field with new qualified evidence if no such sample is available."
+}
