@@ -691,6 +691,19 @@ def period_numeric_rows(read=read_local):
         "experience": observed["experience"], "loyalty": observed["loyalty"], "image": observed["image"],
         "descendant_comparison": second_mare["conditional_birth_comparison"],
     }, second_mare["source"], "MARE_PERIOD_EVIDENCE", observed["name"])
+    kirin_pin = ("TW2004-CN2011-kirin-acquisition-context.json", "4162f1e209503b5dfa1d88a1c67ab41b0fb59b35")
+    kirin = load(PREFIX + kirin_pin[0], kirin_pin[1], read)
+    require(kirin["boundaries"]["official_closures"] == 0
+            and kirin["boundaries"]["same_identity_across_name_variants_verified"] is False
+            and kirin["boundaries"]["actual_reward_verified"] is False, "Kirin context boundary")
+    require([r["name"] for r in kirin["rows"]] == ["麒麟", "摩洛索思", "摩洛索斯", "摩洛索恩", "摩洛索思"]
+            and [r["existing_source"] for r in kirin["rows"]] == [True, True, True, None, None],
+            "Kirin printed names and reused sources")
+    require([r["event"]["label"] for r in kirin["rows"][3:]] == ["预充排行榜", "贺岁排行榜"]
+            and all(r["actual_grant_verified"] is False for r in kirin["rows"] if "event" in r),
+            "Kirin two separate announced events")
+    for i, row in enumerate(kirin["rows"]):
+        add(kirin_pin, "rows", i, row, row, "KIRIN_PERIOD_EVIDENCE", row["name"])
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4348,9 +4361,14 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    kirin = select_period_numeric(rows, kind="KIRIN_PERIOD_EVIDENCE")
+    require(len(kirin) == 5 and len(select_period_numeric(kirin, name="摩洛索思")) == 2
+            and len(select_period_numeric(kirin, name="摩洛索恩")) == 1
+            and all(not r["candidate_references"] and not r["official_identity_verified"] for r in kirin),
+            "Kirin exact names without template promotion")
     mare = select_period_numeric(rows, kind="MARE_PERIOD_EVIDENCE")
     require([row["record"]["level"] for row in mare if "panel" in row["record"]] == [15, 79, 1]
             and len(select_period_numeric(mare, name="瑪蕾菲雅")) == 2
@@ -5230,7 +5248,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
