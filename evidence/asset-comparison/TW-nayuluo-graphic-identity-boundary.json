@@ -1,0 +1,96 @@
+{
+  "schema": "stoneage.pet.nayuluo_graphic_identity_boundary.r1",
+  "date": "2026-12-04",
+  "pet_base": "478fe353f28563c78f4930cb6a5d2fb2fc295f2f",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Existing source-scoped master, capsule promotion and catalogue observations; cross-label conditional compatibility is not identity.",
+  "catalogue": {
+    "path": "evidence/source-screen/TW-catalogue-44-special-fourth.json",
+    "blob": "5dde55e844c2c67e9403aeea56b472edb8c2dedb"
+  },
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2",
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-20-CAPSULE-AND-GALLERY-R1.json": "fdc41b87e5ed59a1b910f954dbd6ce399742fafc",
+    "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+  },
+  "models": [
+    {
+      "template_id": 1186,
+      "base": [
+        31,
+        50,
+        24,
+        22
+      ],
+      "initnum": 27,
+      "graphic": 101881,
+      "other_native_name": "奈宇羅",
+      "distinct_panels": 730
+    },
+    {
+      "template_id": 1187,
+      "base": [
+        25,
+        43,
+        30,
+        26
+      ],
+      "initnum": 27,
+      "graphic": 101882,
+      "other_native_name": "卡芙娜",
+      "distinct_panels": 652
+    }
+  ],
+  "rows": [
+    {
+      "name": "奈坎特",
+      "eligible": 33,
+      "match_1186": 22,
+      "match_1187": 5,
+      "both": 4,
+      "portrait_alias": 28558
+    },
+    {
+      "name": "奈宇羅",
+      "eligible": 21,
+      "match_1186": 6,
+      "match_1187": 14,
+      "both": 5,
+      "portrait_alias": 28559
+    },
+    {
+      "name": "卡芙娜",
+      "eligible": 9,
+      "match_1186": 2,
+      "match_1187": 5,
+      "both": 1,
+      "portrait_alias": 28583
+    },
+    {
+      "name": "卡蘿麗",
+      "eligible": 12,
+      "match_1186": 5,
+      "match_1187": 2,
+      "both": 1,
+      "portrait_alias": 28582
+    }
+  ],
+  "summary": {
+    "eligible": 75,
+    "compositions": 357500,
+    "missing_same_id_template": 1187,
+    "independent_new_sources": 0,
+    "new_observations": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "HF46 only: no same ID in either saved table; not proof of historical absence.",
+    "Promotion and catalogue acquisition claims differ in scope and neither proves a grant.",
+    "Different elements, capacity, skill names and portrait aliases bar automatic cross-label transfer. No identity inferred from numerical overlap."
+  ],
+  "original_assets_published": false,
+  "next": "Seek original same-deployment 1187 master or reward configuration; otherwise rotate to other residual fields."
+}
