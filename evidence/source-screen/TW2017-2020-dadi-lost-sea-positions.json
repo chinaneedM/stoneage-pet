@@ -1,0 +1,417 @@
+{
+  "schema": "stoneage.pet.tw2017_2020.dadi_lost_sea_positions.r1",
+  "date": "2026-12-04",
+  "pet_base": "5f8f55251163ec0a5fafe2ce134792e67c91012e",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Taiwan Taozhu classic PC Dadi realm printed level-one guide and 2020 event. Other realms and the 2012 brawl are independent from Dadi availability.",
+  "pins": {
+    "sea": {
+      "path": "evidence/source-screen/TW2011-2012-lost-sea-field-overlap.json",
+      "blob": "e8ac96cede59b2cfca58d887d760d315d4ef73a7"
+    },
+    "brawl": {
+      "path": "evidence/source-screen/TW2012-brawl-operator-rewards.json",
+      "blob": "6dd0b6618c9ef593463433f7a37c41a968d5989e"
+    },
+    "legacy_catalogue": {
+      "path": "evidence/source-screen/legacy-catalogue-48-50-field-screen.json",
+      "blob": "d418e2c46df23bcd389156d74c2126e88ed837e0"
+    }
+  },
+  "historical_for_reference": {
+    "dadi_realm": {
+      "path": "docs/continuity/STONEAGE-PET111-TW2017-DADI-SAYINAS-PET-REWARD-REALM-BOUNDARY-20261118.md",
+      "blob": "e01d633c31de21de57cfd1fe8922b93c5f8029fa"
+    },
+    "year2020": {
+      "path": "research/recovered/STONEAGE-PET120-YEAR2020-SIX-REGION-CLASSIC-PC-BOUNDED-AUDIT-R1.json",
+      "blob": "6705c9c6ad5cdd8f6074582034a50f928cbdd192"
+    }
+  },
+  "sources": [
+    {
+      "id": "dadi-259-http",
+      "url": "http://www.stoneage.com.tw/news.php?id=259",
+      "kind": "OPERATOR_LEVEL1_LIST",
+      "printed_local": "2017-04-30T21:20:00+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 36409,
+        "sha256": "7a6ff67306de2c16597b61976e7558eb2dee28aac3647382a0df77222a2b0dda",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "dadi-bahamut",
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=295329",
+      "kind": "FORUM_TEXT_VARIANT",
+      "printed_local": "2020-07-01T23:38:49+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 121786,
+        "sha256": "99298d5bc4503cb6ad534ca97fb0ec6d14d4135eda9589595120bc97dbbc1082",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "dadi-new-reply",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81364",
+      "kind": "SAME_FORUM_POST_OTHER_ROUTE",
+      "printed_local": "2020-07-01T23:38:49+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 122707,
+        "sha256": "1e9e8869c221a0db213bee4b071630cc8daabe2a74787c200f6fb1285df85799",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "official-1769",
+      "url": "http://www.stoneage.tw/news.php?id=1769",
+      "kind": "MID_AUTUMN_MAINTENANCE_START",
+      "printed_local": "2020-09-22T18:55:00+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 17627,
+        "sha256": "139818c6db16ad99044f0e73d88886b39779b2fe5a611519202a9383754473c0",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "official-1770",
+      "url": "http://www.stoneage.tw/news.php?id=1770",
+      "kind": "MID_AUTUMN_EVENT_NOTICE",
+      "printed_local": "2020-09-25T00:55:00+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 17673,
+        "sha256": "dd48eb9e27b0fa01d91cede0b5a9ba7ac1c11abf94eaf8f7e83c5c52e927360b",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "official-1771",
+      "url": "http://www.stoneage.tw/news.php?id=1771",
+      "kind": "MID_AUTUMN_MAINTENANCE_END",
+      "printed_local": "2020-10-06T16:46:00+08:00",
+      "readback": {
+        "http_status": 200,
+        "bytes": 17627,
+        "sha256": "9bde69824672271f4efa6c714c25accf6108934a0902ad5863c294cb0ed9f32e",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "prize-dadi-naked",
+      "url": "http://stoneage.com.tw/playerkill.php?ac=prize",
+      "kind": "IDENTICAL_OPERATOR_PRIZE_LIST_MIRROR",
+      "printed_local": null,
+      "readback": {
+        "http_status": 200,
+        "bytes": 8440,
+        "sha256": "83086ed8a8775a5fa36607ef9d7b1cc68049025268d9d60ded9829c870faa8a7",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "community",
+      "url": "https://www.lovesa.cc/thread-14-1-1.html",
+      "kind": "EDITABLE_PLAYER_COMPILATION_WEB_RENDER",
+      "post_created_local_date": "2020-08-29",
+      "relevant_revision_time": null,
+      "rendered_line_numbers": {
+        "first_nadila": 348,
+        "boluode": 351,
+        "second_nadila": 358,
+        "yigulei": 361
+      },
+      "direct_get_qualified_article": false
+    }
+  ],
+  "operator_list_readback": {
+    "operator_body_div_positions": 403,
+    "forum_body_div_positions": 408,
+    "identical_position_pairs": 402,
+    "forum_initial_blank_positions": 1,
+    "forum_prefix_added_sales": [
+      "吉比",
+      "魯比",
+      "蒙奇",
+      "波比"
+    ],
+    "changed_label_route": {
+      "name": "尼加斯",
+      "operator_index": 57,
+      "operator_text_route": "伊甸園區",
+      "forum_index": 62,
+      "forum_text_route": "夢幻洞窟",
+      "actual_route_verified": false
+    },
+    "index_base": 0,
+    "forum_routes_share_post": true,
+    "operator_page_edit_history_known": false
+  },
+  "rows": [
+    {
+      "name": "那提拉",
+      "operator_body_div_index": 246,
+      "forum_body_div_index": 251,
+      "operator_previous_line": "奥特普",
+      "operator_next_line": "布斯迪",
+      "operator_level1_route": null,
+      "operator_release_status": null,
+      "community_status": "MID_AUTUMN_CAPTURE_CANDIDATE",
+      "catalogue_web_id": 327,
+      "catalogue_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          2
+        ]
+      },
+      "legacy_number_context": {
+        "pin": "legacy_catalogue",
+        "pointer": [
+          "rows",
+          20
+        ],
+        "number": 327,
+        "relation": "NAME_AND_NEIGHBOR_CONTEXT_ONLY"
+      },
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "柏洛德",
+      "operator_body_div_index": 249,
+      "forum_body_div_index": 254,
+      "operator_previous_line": "特雷沙",
+      "operator_next_line": "史比特",
+      "operator_level1_route": null,
+      "operator_release_status": null,
+      "community_status": "REPORTED_NOT_OPEN",
+      "catalogue_web_id": 330,
+      "catalogue_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          3
+        ]
+      },
+      "legacy_number_context": {
+        "pin": "legacy_catalogue",
+        "pointer": [
+          "rows",
+          23
+        ],
+        "number": 330,
+        "relation": "NAME_AND_NEIGHBOR_CONTEXT_ONLY"
+      },
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "那提拉",
+      "operator_body_div_index": 256,
+      "forum_body_div_index": 261,
+      "operator_previous_line": "瑪那斯",
+      "operator_next_line": "卡特",
+      "operator_level1_route": null,
+      "operator_release_status": null,
+      "community_status": "REPORTED_NOT_OPEN",
+      "catalogue_web_id": null,
+      "catalogue_reference": null,
+      "legacy_number_context": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "伊古雷",
+      "operator_body_div_index": 261,
+      "forum_body_div_index": 266,
+      "operator_previous_line": "夏斯德",
+      "operator_next_line": "伊克多",
+      "operator_level1_route": null,
+      "operator_release_status": null,
+      "community_status": "REPORTED_NOT_OPEN",
+      "catalogue_web_id": 341,
+      "catalogue_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          6
+        ]
+      },
+      "legacy_number_context": {
+        "pin": "legacy_catalogue",
+        "pointer": [
+          "rows",
+          34
+        ],
+        "number": 341,
+        "relation": "NAME_AND_NEIGHBOR_CONTEXT_ONLY"
+      },
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    }
+  ],
+  "sibling_controls": [
+    {
+      "name": "史卡魯",
+      "reading": "The numbered position method allows an explicit route elsewhere without promoting target name-only rows.",
+      "operator_line": "史卡魯-水蒼的洞窟地下6樓"
+    }
+  ],
+  "event": {
+    "opening_maintenance": {
+      "source": "official-1769",
+      "local_date": "2020-09-25",
+      "window": [
+        "00:01",
+        "02:00"
+      ],
+      "scheduled_to_open_after_maintenance": true
+    },
+    "event_notice": {
+      "source": "official-1770",
+      "location": "競技場",
+      "npc": "佐藤潤",
+      "regular_activity_paused": "飼養叢林挑戰",
+      "named_pet_reward_list": null,
+      "realm_specific_override": null
+    },
+    "closing_maintenance": {
+      "source": "official-1771",
+      "local_date": "2020-10-07",
+      "window": [
+        "08:00",
+        "09:00"
+      ],
+      "scheduled_to_close_after_maintenance": true
+    },
+    "community_first_position_claim": {
+      "source": "community",
+      "name": "那提拉",
+      "operator_body_div_index": 246,
+      "reported_location": "飼養森林",
+      "qualification": "REPORTED_EVENT_CAPTURE_WITH_NO_RUNTIME_OR_OFFICIAL_NAMED_ROSTER"
+    }
+  },
+  "brawl_mirror": {
+    "source": "prize-dadi-naked",
+    "same_raw_bytes_as_prior": true,
+    "reward_position": 6,
+    "label": "格洛德盒子",
+    "points": 10,
+    "mapped_pet": null,
+    "new_independent_evidence": 0
+  },
+  "growth_page_readbacks": [
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=327&pet_type=29",
+      "web_id": 327,
+      "selected_rebirth": 0,
+      "http": 200,
+      "bytes": 16103,
+      "sha256": "b823d01bd4084d72f296ffb964433355b9ebfd5e0ff2b15062cb2f8e332ee031",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=327&pet_type=29&trans=1",
+      "web_id": 327,
+      "selected_rebirth": 1,
+      "http": 200,
+      "bytes": 16103,
+      "sha256": "b823d01bd4084d72f296ffb964433355b9ebfd5e0ff2b15062cb2f8e332ee031",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=327&pet_type=29&trans=2",
+      "web_id": 327,
+      "selected_rebirth": 2,
+      "http": 200,
+      "bytes": 16103,
+      "sha256": "b823d01bd4084d72f296ffb964433355b9ebfd5e0ff2b15062cb2f8e332ee031",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=330&pet_type=29",
+      "web_id": 330,
+      "selected_rebirth": 0,
+      "http": 200,
+      "bytes": 16197,
+      "sha256": "48d21d4b8e2ba90e3663087325bd5074d3961252c1fc76b63e705d39eb0bf7dc",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=330&pet_type=29&trans=1",
+      "web_id": 330,
+      "selected_rebirth": 1,
+      "http": 200,
+      "bytes": 16197,
+      "sha256": "48d21d4b8e2ba90e3663087325bd5074d3961252c1fc76b63e705d39eb0bf7dc",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=330&pet_type=29&trans=2",
+      "web_id": 330,
+      "selected_rebirth": 2,
+      "http": 200,
+      "bytes": 16197,
+      "sha256": "48d21d4b8e2ba90e3663087325bd5074d3961252c1fc76b63e705d39eb0bf7dc",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=341&pet_type=29",
+      "web_id": 341,
+      "selected_rebirth": 0,
+      "http": 200,
+      "bytes": 16117,
+      "sha256": "9c0c7ebb8037faa483056be37f00683295009bfe05c3ec91f9887b9da8d03941",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=341&pet_type=29&trans=1",
+      "web_id": 341,
+      "selected_rebirth": 1,
+      "http": 200,
+      "bytes": 16117,
+      "sha256": "9c0c7ebb8037faa483056be37f00683295009bfe05c3ec91f9887b9da8d03941",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    },
+    {
+      "url": "https://welovesa.com/pet.php?pet_id=341&pet_type=29&trans=2",
+      "web_id": 341,
+      "selected_rebirth": 2,
+      "http": 200,
+      "bytes": 16117,
+      "sha256": "9c0c7ebb8037faa483056be37f00683295009bfe05c3ec91f9887b9da8d03941",
+      "exact_sample_headers": 1,
+      "numeric_sample_positions": 0
+    }
+  ],
+  "limits": [
+    "Positions count direct div entries, including a forum prefix blank; positions and catalogue numbers are never native IDs or an official species count.",
+    "First 那提拉 has neighbors 奥特普 and 布斯迪 and cross-references catalogue 327 by name and sequence. Second is between 瑪那斯 and 卡特, outside that catalogue position; no second species or alias is inferred.",
+    "The original guide names these entries without a route or an explicit status. This does not show that any of the three was actually awarded, capturable or unopened in the Dadi realm.",
+    "The operator announcement names no pet prizes. The edited community report and the operator notice use different location or activity wording; no exact map or encounter binding is promoted.",
+    "The displayed catalogue specimen tables were empty and bytes matched across requested rebirth query variants for each pet. This limits that readback and does not establish game-server sample availability."
+  ],
+  "summary": {
+    "target_printed_positions": 4,
+    "exact_name_catalogue_contexts": 3,
+    "new_growth_samples": 0,
+    "actual_grants_verified": 0,
+    "official_closures": 0
+  },
+  "next": "Seek authentic 2020 reward/encounter rows or period player panels with realm, and original prize-box dispatch for 格洛德/柏洛德. Otherwise advance to another unresolved field group without repeating the same access.",
+  "original_assets_published": false
+}
