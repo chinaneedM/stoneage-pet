@@ -1,0 +1,187 @@
+{
+  "schema": "stoneage.pet.tw2012.event_skill_role_delta.r1",
+  "date": "2026-12-04",
+  "pet_base": "fee7b70a11bf011c601f7f0b318670fe55b461ca",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Existing community 2012 notice linked to separate undated community skill/quest pages. Documentary only, no native skill IDs or official grant proof.",
+  "pins": {
+    "event": {
+      "path": "evidence/source-screen/TW2011-2012-lost-sea-field-overlap.json",
+      "blob": "e8ac96cede59b2cfca58d887d760d315d4ef73a7"
+    },
+    "human": {
+      "path": "evidence/source-screen/TW-catalogue-10-human-dragons.json",
+      "blob": "6b6fa54ab2b7c036b2a3c7afb9fa8b829cfd70e0"
+    },
+    "special": {
+      "path": "evidence/source-screen/TW-catalogue-44-special-fourth.json",
+      "blob": "5dde55e844c2c67e9403aeea56b472edb8c2dedb"
+    }
+  },
+  "sources": [
+    {
+      "id": "notice",
+      "url": "https://welovesa.com/news.php?news_id=87",
+      "date": "2012-06-29",
+      "access": "DIRECT_RENDERED_TEXT",
+      "existing": true
+    },
+    {
+      "id": "rage",
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=126",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT_LINES_57_63"
+    },
+    {
+      "id": "rage_mod",
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=132",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT_LINES_57_63"
+    },
+    {
+      "id": "bewitch",
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=130",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT_LINES_57_63"
+    },
+    {
+      "id": "quest",
+      "url": "https://welovesa.com/mission.php?mission_id=400&mission_type=1",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT"
+    },
+    {
+      "id": "wound",
+      "url": "https://welovesa.com/petskill.php?petskill_id=137",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT_LINES_57_63"
+    }
+  ],
+  "skills": [
+    {
+      "name": "憤怒",
+      "source": "rage",
+      "web_id": 126,
+      "family": "改人系列",
+      "attack_delta_percent": 60,
+      "defense_delta_percent": -90,
+      "agility_delta_percent": 60,
+      "explosion_trigger": "AFTER_KNOCKING_TARGET_AWAY",
+      "explosion_probability": null,
+      "acquisition": "改造人龍任務",
+      "official_skill_id": null
+    },
+    {
+      "name": "憤怒改",
+      "source": "rage_mod",
+      "web_id": 132,
+      "family": "改人系列",
+      "attack_delta_percent": 80,
+      "defense_delta_percent": -70,
+      "agility_delta_percent": 80,
+      "explosion_trigger": "ON_HIT",
+      "explosion_probability": null,
+      "acquisition": "勇者大亂鬥活動",
+      "official_skill_id": null
+    },
+    {
+      "name": "蠱惑",
+      "source": "bewitch",
+      "web_id": 130,
+      "labels": [
+        "卡蘿麗",
+        "卡芙娜"
+      ],
+      "target_loyalty_exclusive_upper_bound": 40,
+      "reported_effect": "ENEMY_PET_ATTACKS_OWN_SIDE",
+      "reported_birth_skill": true,
+      "probability": null,
+      "duration": null,
+      "official_skill_id": null
+    },
+    {
+      "name": "撕裂傷口2",
+      "source": "wound",
+      "web_id": 137,
+      "labels": [
+        "斑尼迪克"
+      ],
+      "reported_damage_delta_percent": 50,
+      "reported_effect": "EXISTING_WOUND",
+      "acquisition": "勇者大亂鬥活動獎勵",
+      "official_skill_id": null
+    }
+  ],
+  "quest_context": {
+    "source": "quest",
+    "npc": "捷克比徒弟",
+    "coordinate": [
+      6,
+      14
+    ],
+    "reported_required_five_brothers_rewards": 5,
+    "reported_exchange": "憤怒",
+    "modified_skill_separate_event_route": true,
+    "official_recipe_verified": false
+  },
+  "pet_contexts": [
+    {
+      "name": "帖伊諾斯",
+      "pin": "human",
+      "pointer": [
+        "rows",
+        8
+      ],
+      "web_id": 410,
+      "dated_notice": true,
+      "prior_acquisition": [
+        "勇者大亂鬥活動",
+        "魔法道館一"
+      ],
+      "reported_event_points": 200,
+      "points_source": "prior catalogue introduction, not dated notice",
+      "actual_grant_verified": false
+    },
+    {
+      "name": "卡蘿麗",
+      "pin": "special",
+      "pointer": [
+        "rows",
+        3
+      ],
+      "web_id": 431,
+      "dated_notice": true,
+      "prior_acquisition": "商城積分兌換(絕版)",
+      "reported_birth_skill": "蠱惑",
+      "event_individual_grant_verified": false
+    },
+    {
+      "name": "卡芙娜",
+      "pin": "special",
+      "pointer": [
+        "rows",
+        2
+      ],
+      "web_id": 430,
+      "dated_notice": false,
+      "reported_birth_skill": "蠱惑",
+      "event_individual_grant_verified": false
+    }
+  ],
+  "limits": [
+    "All skill pages are community reference, dates unknown; no claim all effects applied in June 2012.",
+    "Notice says almost all listed additions associated with event, not individual grant list; カ蘿麗's later points exchange does not contradict this but no exact event grant inferred.",
+    "Web catalogue numbers are not official native IDs.",
+    "Do not conflate 蠱惑 with 妖惑 or 憤怒 with 憤怒衝擊."
+  ],
+  "summary": {
+    "new_skill_definition_contexts": 4,
+    "additional_named_notice_pet_contexts": 2,
+    "existing_birth_skill_crosslinks": 2,
+    "new_actual_growth_samples": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Seek original event mapping or actual named sea-pet endpoints; do not repeat broad event searches without distinct evidence."
+}

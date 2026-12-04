@@ -366,6 +366,30 @@ def selftest():
     assert len(lost["event"]) == lost["summary"]["dated_event_name_contexts"] == 8
     assert sum(r["prior_samples"] == 0 for r in lost["event"]) == 3
     assert lost["summary"]["new_actual_numeric_samples"] == lost["summary"]["new_independent_sources"] == lost["summary"]["official_closures"] == 0
+    event_path = "evidence/source-screen/TW2012-event-skill-role-delta.json"
+    event = json.loads(git(ROOT, "show", "HEAD:" + event_path))
+    event_docs = {}
+    for key, pin in event["pins"].items():
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+        event_docs[key] = json.loads(git(ROOT, "show", "HEAD:" + pin["path"]))
+    for i, source in enumerate(event["sources"]):
+        prior = report(source["url"], ROOT, ref=event["pet_base"])
+        if i == 0:
+            assert any(h["path"] == event["pins"]["event"]["path"] for h in prior["active"]["hits"])
+        assert any(h["path"] == event_path and h.get("pointer") == ["sources", i, "url"] for h in report(source["url"], ROOT)["active"]["hits"])
+    assert len(event["skills"]) == len({r["web_id"] for r in event["skills"]}) == 4
+    assert all(r["official_skill_id"] is None for r in event["skills"])
+    rage, mod, bewitch, wound = event["skills"]
+    assert [rage["attack_delta_percent"], mod["attack_delta_percent"]] == [60, 80]
+    assert rage["explosion_trigger"] != mod["explosion_trigger"] and rage["acquisition"] != mod["acquisition"]
+    assert bewitch["target_loyalty_exclusive_upper_bound"] == 40 and bewitch["reported_birth_skill"] is True
+    assert event["quest_context"]["modified_skill_separate_event_route"] and not event["quest_context"]["official_recipe_verified"]
+    for row in event["pet_contexts"]:
+        prior = event_docs[row["pin"]]["rows"][row["pointer"][1]]
+        assert row["name"] == prior["name"] and row["web_id"] == prior["web_id"]
+        if "reported_birth_skill" in row:
+            assert row["reported_birth_skill"] in prior["reported_initial_skills"]
+    assert event["summary"]["new_actual_growth_samples"] == event["summary"]["new_independent_sources"] == event["summary"]["official_closures"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
