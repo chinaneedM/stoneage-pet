@@ -1,0 +1,76 @@
+{
+  "schema": "stoneage.pet.hf46_dojo_jellyfish_source_probe_plan.r1",
+  "date": "2026-12-04",
+  "pet_base": "01b3dd91df94a938cb8f546a9ed42cd532ceced6",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "prior": {
+    "path": "evidence/asset-comparison/HF46-mera-task-reference-r1.json",
+    "blob": "e293cf1400e730164f51ccdc66ed3b843f861855"
+  },
+  "targets": [
+    {
+      "template_id": 1075,
+      "name": "貝沃特",
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa"
+    },
+    {
+      "template_id": 1076,
+      "name": "貝恩斯",
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46"
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc"
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dojo-81792",
+      "forum_id": "81792",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81792",
+      "terms": [
+        "華雷斯",
+        "克利多斯",
+        "魔法道場",
+        "近期"
+      ],
+      "scope": "Previously unaccepted indexed player comment regarding dojo reward experience; not official."
+    },
+    {
+      "id": "jellyfish-5491",
+      "forum_id": "5491",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=2&parent=5489&sn=5491",
+      "terms": [
+        "貝沃特",
+        "貝恩斯",
+        "禮盒",
+        "端午",
+        "活動"
+      ],
+      "scope": "Indexed event context; original author, scope and reward semantics unverified."
+    },
+    {
+      "id": "jellyfish-2435",
+      "forum_id": "2435",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=2435",
+      "terms": [
+        "貝沃特",
+        "貝恩斯",
+        "偷天換日"
+      ],
+      "scope": "Indexed skill canister context, not itself a grant."
+    }
+  ],
+  "status": "DIRECT_BODY_PROBE_PENDING",
+  "new_qualified_links": 0,
+  "new_independent_sources": 0,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Inspect actual direct-body and bounded prior-ID scan; accept only source-qualified context after review. Do not treat skill-canister compatibility or a player report as an original grant."
+}

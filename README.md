@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Dojo and jellyfish residual source probe](evidence/source-screen/HF46-dojo-jellyfish-source-probe-plan-r1.json): bounded direct-body and prior forum-ID scan for 1099/1103/1075/1076; three indexed leads (one previously known blocked, two event/skill contexts), no source acceptance pending actual output. 81/102 historical index, 21 residual. NEXT inspect exact-head output; distinguish realms, rewards, skill and name-only evidence.
+
 - [HF46 Mera task reference](evidence/asset-comparison/HF46-mera-task-reference-r1.json): pinned body readback of three distinct forum IDs absent from both bounded prior repository trees; 2016 name/earth10/quest catalogue, 2025 player-reported Lv1 reward, cap10, unlock and rename. 2015 mention is context only. One additional documentary link for 1140, 81/102 pending independent CI, 21 residual (7 special, 14 other). 1045/1145 hatch mapping and official identity remain open. NEXT distinct residual source, no repeat of three forum URLs.
 
 - [Mera forum text readback plan](evidence/source-screen/HF46-mera-forum-text-readback-plan-r1.json): PR288 exact-head availability succeeded (3/3 HTTP200, byte hashes pinned). New bounded body anchors and prior forum-ID scan at pre-probe PET and governance commits; no accepted source or index increase until actual body and novelty assessed. NEXT inspect exact-head result; keep 1140/1145 separate, no inferred hatch mapping.
