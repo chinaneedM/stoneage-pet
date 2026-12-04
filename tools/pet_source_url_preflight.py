@@ -224,6 +224,14 @@ def selftest():
     current = report(ice["source"]["url"], ROOT)
     assert any(hit["path"] == ice_path and hit.get("pointer") == ["source", "url"]
                for hit in current["active"]["hits"])
+    gold_path = "evidence/source-screen/CN2003-TW2011-gold-tyranno-growth-witness.json"
+    gold = json.loads(git(ROOT, "show", "HEAD:" + gold_path))
+    for url in gold["preflight"]["required_no_matches_urls"]:
+        prior = report(url, ROOT, ref=gold["preflight"]["exact_active_base_ref"])
+        assert not prior["active"]["hits"], ("gold tyranno prior reference collision", prior)
+    for index, source in enumerate(gold["sources"]):
+        assert any(hit["path"] == gold_path and hit.get("pointer") == ["sources", index, "url"]
+                   for hit in report(source["url"], ROOT)["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
