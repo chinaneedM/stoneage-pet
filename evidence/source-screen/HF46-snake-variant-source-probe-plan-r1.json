@@ -1,0 +1,109 @@
+{
+  "schema": "stoneage.pet.hf46_snake_variant_source_probe_plan.r1",
+  "date": "2026-12-04",
+  "pet_base": "212eec1074445c795314bf1bb9b82d34dc28e8c5",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "prior": {
+    "path": "evidence/asset-comparison/HF46-dojo-jellyfish-source-readback-r1.json",
+    "blob": "b562ec8d83710c72845906a588e0599911eb7275"
+  },
+  "master": {
+    "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+    "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+  },
+  "variants": {
+    "path": "research/pets/PET-HIGH-FIRST-63-VARIANT-PERIOD-WITNESSES-R1.json",
+    "blob": "5affe17f1f280214e5a7fd41f8299912405bda10"
+  },
+  "rows": [
+    {
+      "template_id": 135,
+      "name": "史奈克特",
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "elements": [
+        90,
+        10,
+        0,
+        0
+      ],
+      "graphic": 101722,
+      "skill_slot_capacity": 7
+    },
+    {
+      "template_id": 136,
+      "name": "葛利斯奈",
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "elements": [
+        0,
+        0,
+        90,
+        10
+      ],
+      "graphic": 101721,
+      "skill_slot_capacity": 7
+    },
+    {
+      "template_id": 993,
+      "name": "史奈克特",
+      "row_sha256": "5db4704b9a7966812e0e104fa186044f020304af224e4c472d2c1009a009fd16",
+      "elements": [
+        70,
+        0,
+        0,
+        30
+      ],
+      "graphic": 101448,
+      "skill_slot_capacity": 7
+    },
+    {
+      "template_id": 994,
+      "name": "葛利斯奈",
+      "row_sha256": "199b86919962418e87d046096cb3ef0f0b92dd6d4d6d38599cb8f9b66c7fa57e",
+      "elements": [
+        30,
+        70,
+        0,
+        0
+      ],
+      "graphic": 101449,
+      "skill_slot_capacity": 7
+    }
+  ],
+  "sources": [
+    {
+      "id": "snake-178",
+      "forum_id": "178",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=178",
+      "terms": [
+        "史奈克特",
+        "３８２",
+        "地９水１",
+        "取得方法",
+        "來吉卡",
+        "技能格數",
+        "初始技能"
+      ],
+      "indexed_interpretation": "Indexed historical catalogue 382 names earth9/water1 and two card-gift routes, compatible with 135; direct web open blocked, not yet accepted."
+    },
+    {
+      "id": "snake-4571",
+      "forum_id": "4571",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4571",
+      "terms": [
+        "葛利斯奈",
+        "ＮＯ.257",
+        "地 3 水 7",
+        "寵物取得方法",
+        "2014年",
+        "2015年"
+      ],
+      "indexed_interpretation": "Indexed 2015 catalogue 257 names earth3/water7 and festival tasks; matches 994, not 136. Negative control."
+    }
+  ],
+  "status": "DIRECT_BODY_PROBE_PENDING",
+  "new_qualified_links": 0,
+  "new_independent_sources": 0,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Inspect exact-head body and prior-ID scans. Only 135 compatible candidate; 136 remains residual; do not attach 993/994 sources to 135/136."
+}
