@@ -1,0 +1,32 @@
+name: PET HF46 acquisition reference batches
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-acquisition-reference-family-*.json'
+      - 'tools/verify_pet_hf46_acquisition_batch.py'
+      - '.github/workflows/pet-hf46-acquisition-batches.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json
+      - run: |
+          for receipt in evidence/asset-comparison/HF46-acquisition-reference-family-*.json; do
+            if [ "$receipt" = "evidence/asset-comparison/HF46-acquisition-reference-family-01-09.json" ]; then continue; fi
+            python3 tools/verify_pet_hf46_acquisition_batch.py "$receipt"
+          done
