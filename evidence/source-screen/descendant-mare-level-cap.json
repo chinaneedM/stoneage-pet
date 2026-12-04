@@ -58,6 +58,31 @@
         "blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
       },
       {
+        "path": "gmsv/data/npc/jaruga/event/event.template",
+        "size": 122,
+        "blob": "99ed9d950cd1ee4d59726a07dc6f50d9d78fa423"
+      },
+      {
+        "path": "gmsv/data/npc/sa75/spirit/spirit30019_42_87.arg",
+        "size": 526,
+        "blob": "13788ddb7cd567109345833cd31bbf165c873e03"
+      },
+      {
+        "path": "gmsv/src/npc/npc_npcenemy.c",
+        "size": 32892,
+        "blob": "7f6418dc48e6f5575ed0470c1e5e15b089682cf9"
+      },
+      {
+        "path": "gmsv/src/npc/npc_exchangeman.c",
+        "size": 123196,
+        "blob": "5d74290ed6f27163e0698b4375d5dc5e187c77c4"
+      },
+      {
+        "path": "gmsv/data/npc/doujyou/dou.template",
+        "size": 162,
+        "blob": "21843fcb2f690ae512d8938f97e8c3ca118799e4"
+      },
+      {
         "path": "gmsv/setup.cf",
         "size": 17597,
         "blob": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f"
@@ -140,6 +165,122 @@
     ]
   },
   "anchors": [
+    {
+      "path": "gmsv/data/npc/jaruga/event/event.template",
+      "lines": {
+        "4": [
+          "templatename=changeevent"
+        ],
+        "8": [
+          "functionset=ExChangeMan"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/data/npc/sa75/spirit/spirit30019_42_87.arg",
+      "lines": {
+        "17": [
+          "LV>79&ENDEV=177&ENDEV!=178&ITEM=19292"
+        ],
+        "18": [
+          "WARP:30022,43,7"
+        ],
+        "19": [
+          "Event_Now:178"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/npc/npc_npcenemy.c",
+      "lines": {
+        "660": [
+          "#ifdef _NEW_WARPMAN"
+        ],
+        "694": [
+          "\"NEWEVENT\""
+        ],
+        "744": [
+          "*Party == TRUE"
+        ],
+        "745": [
+          "Action_RunDoEventAction"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/npc/npc_exchangeman.c",
+      "lines": {
+        "360": [
+          "NPC_RequestMain"
+        ],
+        "364": [
+          "NPC_AcceptMain"
+        ],
+        "738": [
+          "NPC_MsgDisp( meindex, talkerindex, 2)"
+        ],
+        "757": [
+          "NPC_MsgDisp( meindex, talkerindex, 81)"
+        ],
+        "777": [
+          "NPC_MsgDisp( meindex, talkerindex, 8)"
+        ],
+        "1360": [
+          "CHAR_getInt(talker,CHAR_LV)"
+        ],
+        "1579": [
+          "NPC_EventAdd"
+        ],
+        "1580": [
+          "NPC_NowEventSetFlg"
+        ],
+        "1942": [
+          "NPC_AcceptDel"
+        ],
+        "1959": [
+          "NPC_EventSetFlg"
+        ],
+        "1995": [
+          "NPC_NowEndEventSetFlgCls"
+        ],
+        "2960": [
+          "NPC_EventFile"
+        ],
+        "3210": [
+          "\"GetPet\""
+        ],
+        "3213": [
+          "NPC_EventAddPet"
+        ],
+        "3256": [
+          "NPC_EventDelItem"
+        ],
+        "3405": [
+          "CHAR_MAXPETHAVE",
+          "return FALSE"
+        ],
+        "3425": [
+          "ENEMY_ID"
+        ],
+        "3432": [
+          "ENEMY_createPetFromEnemyIndex"
+        ],
+        "4025": [
+          "NPC_ExChangeManEventCheck"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/data/npc/doujyou/dou.template",
+      "lines": {
+        "4": [
+          "templatename=sb_dou"
+        ],
+        "8": [
+          "functionset=NPCEnemy"
+        ]
+      }
+    },
     {
       "path": "gmsv/data/npc/pettalk/ptalk01.arg",
       "lines": {
@@ -316,9 +457,37 @@
     {
       "path": "gmsv/data/npc/sa75/spirit/spirit30026_11_14.arg",
       "lines": {
+        "8": [
+          "ENDEV=177",
+          "NOWEV=178",
+          "ENDEV!=178",
+          "ITEM=19292",
+          "ITEM!=3900"
+        ],
+        "13": [
+          "EndSetFlg:178"
+        ],
+        "14": [
+          "CleanFlg:177"
+        ],
+        "15": [
+          "DelItem:19304"
+        ],
+        "35": [
+          "TYPE:ACCEPT"
+        ],
+        "36": [
+          "LV>79&ENDEV!=177&ENDEV=178",
+          "ITEM=19292&ITEM=3900"
+        ],
         "41": [
-          "DelItem:",
-          "19304"
+          "DelItem:19305,19306,19307,19308,19292,3900,19304"
+        ],
+        "42": [
+          "CleanFlg:178"
+        ],
+        "43": [
+          "EndSetFlg:180"
         ],
         "44": [
           "GetPet:2547"
@@ -328,11 +497,17 @@
     {
       "path": "gmsv/src/include/version.h",
       "lines": {
+        "85": [
+          "#define _NEW_WARPMAN"
+        ],
         "86": [
           "#define _PET_TALK"
         ],
         "87": [
           "#define _PET_LIMITLEVEL"
+        ],
+        "99": [
+          "#define _NEWEVENT"
         ],
         "124": [
           "#define _PET_TALKPRO"
@@ -394,6 +569,12 @@
         "350": [
           "\"core_PetTalk\"",
           "PET_Talkfunc"
+        ],
+        "469": [
+          "\"ExChangeManTalked\""
+        ],
+        "470": [
+          "\"ExChangeManWindowTalked\""
         ]
       }
     },
@@ -468,6 +649,15 @@
         ],
         "223": [
           "NPC_ActionAddItem"
+        ],
+        "258": [
+          "\"Event_Now\""
+        ],
+        "259": [
+          "NPC_ActionSetNow"
+        ],
+        "1355": [
+          "NPC_NowEventSetFlg"
         ],
         "1287": [
           "i == CHAR_MAXITEMHAVE"
@@ -974,6 +1164,12 @@
       "level_65_flower": "With an eligible cap state, selected EVENTRUN7 at level 65 on floor 30703 calls AddItem for three entries of item 19688 before the cap write to 70. NPC_ActionAddItem can return false on insufficient space or a failed add. The 老学者 at floor 31201 (41,6) has alternative request 177 branches for item 19688 and 雪蒟花 19293. The preserved 5100 (25,31) script contains two accept branches consuming 2449, awarding 19304 and setting completion flag 177."
     },
     "comparison_401": "The menu routes 401 to ptalk06.arg. It has no level 1–9 cap write. Its conditional level-10 gate uses floor 3000, and its two distinct level-25 floor branches for 25-to-30 use 5578 and 5577, compared with 5542 for 718. The configured 2547→401 reward has initial cap 79 and graphic 100454. The placement at floor 30026 (11,14) references its instance in a GetPet field.",
+    "second_mare_quest_flags": {
+      "dispatch": "The changeevent template binds ExChangeMan. LV is the talking player's level. NPC_EventFile checks the event fields again before applying the action.",
+      "177": "The old scholar's selected flower request calls NPC_RequestMain. On successful request acceptance, NPC_EventAdd runs before NOWEV 177 is set. The miner's alternate ACCEPT branches exchange 2449 for 19304 and mark 177 complete.",
+      "178": "The sa75 sb_dou script has a conditional Event_Now:178 before the later guardian ACCEPT branch requires NOWEV 178 and completed 177. The ACCEPT branch consumes the configured map, completes 178 and clears 177.",
+      "180": "The guardian's final ACCEPT branch requires completed 178, completed 177 absent and the specified items. On its action path, NPC_EventAddPet(2547) is attempted before DelItem and before successful completion sets 180 and clears 178. A false pet-add return exits before those later operations. Static order only; actual reward delivery and transactional behavior were not exercised."
+    },
     "item_scope": "All five LVUPUP or UPUPLV field arguments in the configured itemset6 file target 1140. The field handler rejects a mismatched pet template before any cap mutation. The configured template table names 1140 美拉. The version-header comment labels the generic feature 玄武; the literal item target and the configured template row are retained without adopting that comment as an identity override.",
     "growth_order": "With the checked-in defines, the ordinary positive cap gate clears CHAR_EXP and breaks before the old-level cultivation callback or increment. The battle award code and generic GETEXP item handler complete CHAR_LevelUpCheck before invoking CHAR_PetLevelUp for each counted increment. A multi-level award therefore uses packed bases after the callbacks for that award; do not interleave one growth draw with each old-level mutation. With the cap raised above 20, the old-level-20 callback can run on the 20-to-21 increment if the other guards pass."
   },
@@ -995,5 +1191,5 @@
   "original_runtime_executed": false,
   "original_assets_published": false,
   "official_closures": 0,
-  "next": "Resolve request dispatch and the remaining 178–180 quest flags with matching version evidence before claiming delivery of instance 2547. Seek dated first- and second-Mare panel or progression evidence for the official comparison. Preserve the checked-in cap 79, alternative cap 10, and the player-level predicate as separate facts."
+  "next": "Seek dated first- and second-Mare panel or progression evidence for the official comparison. The descendant quest flag sequence is source-verified only. Require same-deployment evidence and observed award execution before promoting delivery of 2547 or attributing either cap to an official PC release."
 }
