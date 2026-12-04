@@ -24,7 +24,7 @@ MASTER = "fec03646d7c7e4e287f9347c306119cc626d6abf"
 QUAL = "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT"
 BRAWL_REWARDS = ("TW2012-brawl-operator-rewards.json", "6dd0b6618c9ef593463433f7a37c41a968d5989e")
 DADI_LOST_SEA = ("TW2017-2020-dadi-lost-sea-positions.json", "be46ac4591a85944ec560e8ea03c6bbddcf2eab3")
-DADI_LAUNCH = ("TW2017-dadi-launch-pet-routes.json", "50066d93d3a7b35ea80f8b0a437ee9dab3b926da")
+DADI_LAUNCH = ("TW2017-dadi-launch-pet-routes.json", "643b2683cffdcf6ce9391808befcdde431764767")
 
 
 def load(path, expected, read):
@@ -4480,6 +4480,9 @@ def verify_recent_period_context(rows):
     require(tiger["record"]["condition"]["deadline_local_date"] == "2017-05-31"
             and tiger["record"]["other_announced_item"] == "藍虎騎證"
             and tyranno["record"]["required_item_label_context"] == "魔法鑽戒[火LV3-1]"
+            and tyranno["record"]["operator_list_encounter_location"] == "帕拉火之眼"
+            and tyranno["record"]["exact_encounter_coordinates"] is None
+            and not tyranno["record"]["community_capture_context"]["actual_consumption_verified"]
             and tyranno["record"]["dadi_native_item_id"] is None
             and tyranno["record"]["mixed25_comparison"]["item_present_only_in_alternate_table"]
             and all(row["realm"] == "大地女神" and not row["record"]["actual_grant_verified"]

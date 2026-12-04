@@ -73,6 +73,18 @@
       "sha256": "06dc5373f5b2e7881fdc6243c876bf552796547ab6813f61413f27e4667b6cbe",
       "bytes": 19478,
       "byte_identical_gets": 2
+    },
+    {
+      "id": "dadi-level1-list",
+      "url": "http://www.stoneage.com.tw/news.php?id=259",
+      "kind": "OPERATOR_LEVEL1_LIST_PINNED_READBACK",
+      "pin": "dadi_roster"
+    },
+    {
+      "id": "dadi-community",
+      "url": "https://www.lovesa.cc/thread-14-1-1.html",
+      "kind": "EDITABLE_PLAYER_COMPILATION_WEB_RENDER",
+      "pin": "dadi_roster"
     }
   ],
   "realm_settings": {
@@ -137,7 +149,11 @@
       },
       "actual_grant_verified": false,
       "official_identity_verified": false,
-      "first_release_verified": false
+      "first_release_verified": false,
+      "operator_list_position": {
+        "source": "dadi-level1-list",
+        "body_div_index": 128
+      }
     },
     {
       "name": "斑尼迪克",
@@ -152,7 +168,7 @@
           5
         ]
       },
-      "exact_encounter_location": null,
+      "exact_encounter_coordinates": null,
       "equipment_or_carry_semantics": null,
       "consumption": null,
       "dadi_native_item_id": null,
@@ -178,12 +194,24 @@
         "item_id": 20259,
         "item_present_only_in_alternate_table": true,
         "same_deployment_verified": false
+      },
+      "operator_list_position": {
+        "source": "dadi-level1-list",
+        "body_div_index": 201
+      },
+      "operator_list_encounter_location": "帕拉火之眼",
+      "community_capture_context": {
+        "source": "dadi-community",
+        "same_reported_location_as_operator": true,
+        "reported_carry_fire_ring": true,
+        "reported_ring_removed_after_success": true,
+        "actual_consumption_verified": false
       }
     }
   ],
   "limits": [
     "Notice 257 identifies the limited-period login gift. Notice 255 separately names no species for the general newborn pet.",
-    "The capture exception and ring wording do not give the spawn location, game checks, item consumption, or success rate.",
+    "The operator level-one list gives the encounter map and item to prepare, but no coordinates, actual game checks, observed consumption, or success rate. Carry and post-catch removal are community reports.",
     "Matching names in the earlier preserved Mixed25 bridge support a comparison only. The 2017 notice gives no native IDs, no matching build evidence and no warrant to fill the missing item in the selected Mixed25 item table."
   ],
   "summary": {
