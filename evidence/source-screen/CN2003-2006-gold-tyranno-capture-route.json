@@ -1,0 +1,210 @@
+{
+  "schema": "stoneage.pet.cn2003_2006.gold_tyranno_capture_route.r1",
+  "date": "2026-12-04",
+  "pet_base": "69fe413678c4249682c618b96e52cac478b8eef3",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Contemporary mainland PC player accounts; not original server data.",
+  "prior": {
+    "path": "evidence/source-screen/CN2011-2012-gold-tyranno-operator-panels.json",
+    "blob": "00279c7bbf9c666905e2c8fdb0e330b689ebc48f"
+  },
+  "sources": [
+    {
+      "id": "cn2006",
+      "url": "https://news.17173.com/z/stoneage/content/2006-04-12/1144826336.shtml?_platform=PC",
+      "printed_date": "2006-04-12",
+      "author": "蒙古大使",
+      "title": "8.0一级金暴捕捉方法.",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reported_version": "8.0",
+      "reported_realm": "网通2",
+      "original_html_sha256": null
+    },
+    {
+      "id": "cn2003",
+      "url": "https://news.17173.com/z/stoneage/content/2003-11-8/n263_179588.html",
+      "printed_date": "2003-11-08",
+      "title": "石器的经典宠物",
+      "access": "DIRECT_RENDERED_TEXT",
+      "original_html_sha256": null
+    },
+    {
+      "id": "cn2004",
+      "url": "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html?_platform=PC",
+      "printed_date": "2004-01-26",
+      "title": "江湖十大宠论",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reported_realm": "上海3",
+      "original_html_sha256": null
+    }
+  ],
+  "capture_context": {
+    "name": "斑尼迪克",
+    "printed_variant": "班尼迪克",
+    "source": "cn2006",
+    "reported_level": 1,
+    "reported_map": "帕拉火之眼",
+    "reported_points": [
+      [
+        42,
+        49
+      ],
+      [
+        42,
+        54
+      ],
+      [
+        46,
+        18
+      ],
+      [
+        42,
+        53
+      ],
+      [
+        48,
+        16
+      ]
+    ],
+    "prior_2012_repost_points_identical": true,
+    "independent_coordinate_increment": 0,
+    "earlier_original_of_repost_candidate": true,
+    "reported_steps": [
+      {
+        "role": "quest_reward",
+        "quest": "火灵勇士",
+        "item": "火魔法戒指Lv3-1",
+        "reacquirable": true
+      },
+      {
+        "role": "diamond_ore_purchase",
+        "area": "伊甸庄园",
+        "quantity": 18,
+        "per_ore_stone": 2000000,
+        "per_ore_honor": 15,
+        "requires_estate_family_membership": true
+      },
+      {
+        "role": "refining",
+        "place": "塔耳塔地城西南方信道",
+        "xy": [
+          20,
+          16
+        ],
+        "npc": "宝石提炼师",
+        "fee_stone": 150
+      },
+      {
+        "role": "ring_crafting",
+        "place": "弗烈顿火城",
+        "xy": [
+          101,
+          106
+        ],
+        "npc": "火魔法钻戒精工师",
+        "diamonds": 6,
+        "fee_stone": 1500
+      },
+      {
+        "role": "encounter_and_capture",
+        "required_inventory_item": "魔法戒指[火Lv3-1]",
+        "equipment_required": false,
+        "reported_consumed_on_success": true,
+        "possible_multiple_ring_removal": true
+      }
+    ],
+    "reported_dark_cave_20_diamond_drop": "Author had not heard of current drops; not verified absence.",
+    "actual_capture_executed": false,
+    "actual_capture_panel": null,
+    "native_item_id": null,
+    "native_pet_id": null
+  },
+  "skill_context": {
+    "source": "cn2003",
+    "name": "金暴",
+    "reported_skill": "撕裂2",
+    "role": "PLAYER_REPORTED_OPERATOR_ENABLED_SKILL",
+    "innate_skill_verified": false,
+    "native_skill_id": null,
+    "release_date": null
+  },
+  "growth_context": {
+    "source": "cn2004",
+    "name": "斑尼迪克",
+    "reported_elements": {
+      "fire": 1,
+      "wind": 9
+    },
+    "reported_skill_slots": 6,
+    "stat_order": [
+      "HP",
+      "ATK",
+      "DEF",
+      "AGI"
+    ],
+    "reported_level_one_marginals": [
+      [
+        60,
+        72
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "reported_growth_marginals": [
+      [
+        10.2,
+        10.9
+      ],
+      [
+        2.6,
+        2.85
+      ],
+      [
+        1.45,
+        1.65
+      ],
+      [
+        1.4,
+        1.65
+      ]
+    ],
+    "reported_total_growth_lower_claim": 6,
+    "reported_level_140_attack_over": 400,
+    "actual_paired_endpoints": null,
+    "range_independence_verified": false
+  },
+  "deduplication": {
+    "bounded_default_branch_search_fragments": [
+      "1144826336",
+      "n263_179588",
+      "n328_244682"
+    ],
+    "returned_matches": 0,
+    "scope": "Both PET and governance default branch search; not exhaustive archive scan.",
+    "coordinates_already_known": 5,
+    "new_independent_numeric_specimens": 0
+  },
+  "summary": {
+    "direct_rendered_period_pages": 3,
+    "official_closures": 0,
+    "actual_capture_verified_count": 0,
+    "new_paired_growth_samples": 0
+  },
+  "limits": [
+    "2006 guide matches the five 2012 repost points, so do not count them twice; original-to-repost relationship is plausible, not fully proven.",
+    "Reported 8.0 material procurement differs from 2011 promotional dark-cave lead; do not flatten into a single cross-version route.",
+    "Skill enabled does not mean born with skill. Growth marginals are not observed joint ranges. No raw HTML hash, exact server build or original config obtained."
+  ],
+  "original_assets_published": false,
+  "next": "Stop repeating the gold tyranno coordinate search. Seek exact original item consumption or skill binding if available, otherwise move to a distinct unresolved residual pet."
+}
