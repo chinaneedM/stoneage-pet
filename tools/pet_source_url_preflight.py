@@ -263,6 +263,26 @@ def selftest():
     assert human["summary"]["new_independent_sources"] == 0
     assert any(hit["path"] == human_path and hit.get("pointer") == ["source", "url"]
                for hit in report(human["source"]["url"], ROOT)["active"]["hits"])
+    role_path = "evidence/source-screen/TW2005-2012-human-dragon-role-boundary.json"
+    role = json.loads(git(ROOT, "show", "HEAD:" + role_path))
+    for i, source in enumerate(role["sources"]):
+        prior = report(source["url"], ROOT, ref=role["pet_base"])
+        assert not prior["active"]["hits"], ("human-dragon role prior source reference", prior)
+        assert any(hit["path"] == role_path and hit.get("pointer") == ["sources", i, "url"]
+                   for hit in report(source["url"], ROOT)["active"]["hits"])
+    pin = role["pins"]["human_2015"]
+    assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+    human = json.loads(git(ROOT, "show", "HEAD:" + pin["path"]))
+    assert role["existing_2015"]["trajectory_rows_reused"] == len(human["rows"]) == 9
+    assert role["existing_2015"]["outcome_contexts_reused"] == len(human["evolution_outcomes"]) == 2
+    assert [r["slot"] for r in role["roles"]] == ["鉤召","敬愛","調伏","息災","增益"]
+    assert role["reported_constraints"]["material_count"] == 5
+    assert role["comparison"]["egg_fusion_max_materials"] == 3
+    assert role["comparison"]["egg_fusion_implementation_reused_as_human_dragon"] is False
+    assert role["unresolved_claims"]["main_upper_bound_example"]["conflicts_with_claim_never_above_main_upper"] is True
+    assert role["unresolved_claims"]["official_formula_verified"] is False
+    assert role["unresolved_claims"]["algorithm_executable"] is False
+    assert role["summary"]["new_numeric_positions"] == role["summary"]["new_independent_sources"] == role["summary"]["official_closures"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 

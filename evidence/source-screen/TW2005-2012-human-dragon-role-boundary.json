@@ -1,0 +1,164 @@
+{
+  "schema": "stoneage.pet.human_dragon.role_boundary.r1",
+  "date": "2026-12-04",
+  "pet_base": "ff88ff148b834d841c732c69ce082c3645518eb4",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Documentary role semantics and explicit unresolved growth constraints; comparison to existing three-pet egg fusion evidence, not a reconstruction of an official algorithm.",
+  "sources": [
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=2&parent=2338&sn=2515",
+      "date": "2005-07-20",
+      "date_kind": "Displayed edit date; article signature separately says 2005-07-02",
+      "access": "EXTENDED_SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "qualification": "DATED_PLAYER_GUIDE",
+      "source_bytes_sha256": null
+    },
+    {
+      "url": "https://forum.gamer.com.tw/Co.php?bsn=01571&sn=252190",
+      "date": "2012-01-10",
+      "date_kind": "Displayed edit date",
+      "access": "EXTENDED_SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "qualification": "DATED_PLAYER_REPOST_ATTRIBUTED_TO_STONEAGE_SKY",
+      "source_bytes_sha256": null,
+      "independence_verified": false
+    }
+  ],
+  "pins": {
+    "human_2015": {
+      "path": "evidence/source-screen/TW2015-human-dragon-evolution-trajectories.json",
+      "blob": "55232b55b64efd3c65bf2b1498fd1ae6027d8ad3"
+    },
+    "egg_fusion": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-55-LATER-FUSION-HATCHING-R1.json",
+      "blob": "502654e78d3f1d855a665db1ee56ab3d7644a052",
+      "same_deployment_verified": false
+    },
+    "descendant_fusion_npc": {
+      "repository": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/npc/npc_petfusion.c",
+      "blob": "81773cd4ef88b058a0a190c8510cc7be88692a90",
+      "prior_recorded": true,
+      "qualification": "LATER_COMPARISON_NOT_OFFICIAL_DEPLOYMENT"
+    }
+  },
+  "roles": [
+    {
+      "slot": "鉤召",
+      "effect": "appearance and skill count; reported initial-panel and growth-bound influence",
+      "recommended_color": "gray",
+      "pet": "邦浦洛斯",
+      "boss": "雷帝斯洛"
+    },
+    {
+      "slot": "敬愛",
+      "effect": "hp growth",
+      "recommended_color": "blue",
+      "pet": "揚奇洛斯",
+      "boss": "洛奇斯德"
+    },
+    {
+      "slot": "調伏",
+      "effect": "attack growth",
+      "recommended_color": "red",
+      "pet": "邦奇諾",
+      "boss": "翟貝里恩"
+    },
+    {
+      "slot": "息災",
+      "effect": "defense growth",
+      "recommended_color": "green",
+      "pet": "利則諾頓",
+      "boss": "赫拉克勒斯"
+    },
+    {
+      "slot": "增益",
+      "effect": "agility growth",
+      "recommended_color": "yellow",
+      "pet": "布魯頓",
+      "boss": "繆那"
+    }
+  ],
+  "reported_constraints": {
+    "material_count": 5,
+    "eligible_colors": [
+      "red",
+      "yellow",
+      "green",
+      "blue",
+      "gray"
+    ],
+    "repeat_color_allowed": true,
+    "second_rebirth_max": 1,
+    "zero_and_first_rebirth_not_limited": true,
+    "all_consumed": true,
+    "player_level": 110,
+    "player_rebirth": 1,
+    "adult_rite_required": true,
+    "five_brothers_quest_required": true,
+    "entrance_coordinate": [
+      115,
+      136
+    ],
+    "runtime_verified": false
+  },
+  "unresolved_claims": {
+    "main_upper_bound_example": {
+      "stated_main_attack_upper": 3,
+      "stated_other_upper": 3.25,
+      "stated_result_interval": [
+        3,
+        3.25
+      ],
+      "conflicts_with_claim_never_above_main_upper": true,
+      "other_role_printed": "敬愛",
+      "expected_attack_role": "調伏"
+    },
+    "approx_main_attack_upper_multiplier": 1.33,
+    "approx_component_variation_percent": [
+      10,
+      15
+    ],
+    "formula_author_disclaims_exact_formula": true,
+    "official_formula_verified": false,
+    "algorithm_executable": false
+  },
+  "comparison": {
+    "egg_fusion_max_materials": 3,
+    "human_dragon_materials": 5,
+    "egg_state_explicit_in_pinned_descendant_handler": true,
+    "egg_fusion_implementation_reused_as_human_dragon": false,
+    "source_code_reanalysis_scope": "Pinned NPC text read, exact same blob already catalogued; no new original source or runtime."
+  },
+  "existing_2015": {
+    "trajectory_rows_reused": 9,
+    "outcome_contexts_reused": 2,
+    "reported_material_selection": {
+      "main_rebirth": 1,
+      "hp_rebirth": 1,
+      "attack_rebirth": 2,
+      "defense_rebirth": 0,
+      "agility_rebirth": 1
+    },
+    "matches_2005_reported_max_second_rebirth": true,
+    "complete_initial_panels_for_evolved_outputs": false,
+    "exact_growth_formula_comparison_possible": false
+  },
+  "dedup": {
+    "active_base_ref": "ff88ff148b834d841c732c69ce082c3645518eb4",
+    "indexed_search_no_exact_url_match": true,
+    "exact_active_tree_preflight_required": true,
+    "archive_search_exhaustive": false,
+    "new_independent_sources": 0
+  },
+  "summary": {
+    "documentary_roles": 5,
+    "new_numeric_positions": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Seek exact same-deployment five-material handler and complete evolved birth/end pairs. Do not rerun the already catalogued three-pet egg fusion path or turn the contradictory guide into a production formula."
+}
