@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 adjacent 2004 catalogue reference](evidence/asset-comparison/HF46-adjacent-2004-catalogue-reference-r1.json): three HTTP200 direct reads, one new period documentary link (136, fire9/wind1, catalogue 381, card gifts). 83/102 pending CI, 19 residual (7 special, 12 other); two other catalogue pages context only. No official deployment or grant verified. NEXT distinct limited batch or category index, do not revisit 176–179.
+
 - [HF46 adjacent 2004 catalogue probe](evidence/source-screen/HF46-adjacent-2004-catalogue-probe-plan-r1.json): three unverified archive IDs adjacent to accepted catalogue page 178, bounded original-body lookup for six exact residual templates; adjacency is only a search hypothesis. 82/102, 20 residual unchanged. NEXT inspect exact-head results; stop this batch if unrelated. No repeat of 178.
 
 - [HF46 snake variant reference](evidence/asset-comparison/HF46-snake-variant-reference-r1.json): exact-head two HTTP200 sources, bounded prior-ID scans empty. 2004 catalogue 382 earth9/water1, seven skills, card gifts compatible with 135; 2015 catalogue 257 earth3/water7 refers to 994, not 136. One new documentary link, 82/102 pending independent CI, 20 residual (7 special, 13 other). No original official grant or same deployment. NEXT distinct fire9/wind1 source and remaining early templates; no repeat 178/4571.
