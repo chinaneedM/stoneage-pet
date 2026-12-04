@@ -330,6 +330,42 @@ def selftest():
     assert sea["skill_family_delta"]["exact_pet_names_in_qualified_source"] is False
     assert sea["skill_family_delta"]["official_skill_id"] is None
     assert sea["summary"]["new_named_pet_field_bindings"] == sea["summary"]["new_independent_sources"] == sea["summary"]["official_closures"] == 0
+    lost_path = "evidence/source-screen/TW2011-2012-lost-sea-field-overlap.json"
+    lost = json.loads(git(ROOT, "show", "HEAD:" + lost_path))
+    docs = {}
+    for key, pin in lost["pins"].items():
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+        docs[key] = json.loads(git(ROOT, "show", "HEAD:" + pin["path"]))
+    for i, source in enumerate(lost["sources"]):
+        prior = report(source["url"], ROOT, ref=lost["pet_base"])
+        if i < 2:
+            assert any(h["path"] == lost["pins"]["compilation"]["path"] for h in prior["active"]["hits"])
+        else:
+            assert not prior["active"]["hits"], ("inspect prior event notice", prior)
+        assert any(h["path"] == lost_path and h.get("pointer") == ["sources", i, "url"] for h in report(source["url"], ROOT)["active"]["hits"])
+    for row in lost["growth"]:
+        prior = docs[row["prior"]["pin"]]["rows"][row["prior"]["pointer"][1]]
+        assert prior["name"] == row["name"] and prior["web_id"] == row["web_id"]
+        assert prior["reported_element_points"] == row["elements"] == row["prior_element_points"]
+        assert len(prior["samples"]) == row["catalogue_samples"] == 0
+        assert prior["reported_growth_bounds"][1] == row["catalogue_attack_growth_min_max"]
+        outer = [round(sum(v[i] for v in prior["reported_growth_bounds"][1:]),3) for i in range(2)]
+        assert outer == row["catalogue_combat_marginal_sum_bounds"]
+        assert outer[0] <= row["reported_total_growth_min_max"][0] <= row["reported_total_growth_min_max"][1] <= outer[1]
+        assert row["same_upstream_possible"] and row["sample_count"] is None and not row["official_range_verified"]
+    assert sum(r["reported_attack_growth_min_max"] == r["catalogue_attack_growth_min_max"] for r in lost["growth"]) == lost["summary"]["exact_attack_interval_agreements"] == 2
+    assert not ({r["name"] for r in lost["growth"]} & {r["name"] for r in docs["compilation"]["rows"]})
+    for row in lost["event"]:
+        prior = docs[row["prior"]["pin"]]["rows"][row["prior"]["pointer"][1]]
+        assert row["name"] == prior["name"] and row["web_id"] == prior["web_id"]
+        assert row["prior_acquisition"] == prior["reported_acquisition_context"]
+        assert row["prior_samples"] == len(prior["samples"])
+        assert row["prior_birth_summary_available"] == (prior["reported_birth_bounds"] is not None)
+        assert row["prior_growth_summary_available"] == (prior["reported_growth_bounds"] is not None)
+        assert not row["actual_grant_verified"] and row["official_first_release"] is None
+    assert len(lost["event"]) == lost["summary"]["dated_event_name_contexts"] == 8
+    assert sum(r["prior_samples"] == 0 for r in lost["event"]) == 3
+    assert lost["summary"]["new_actual_numeric_samples"] == lost["summary"]["new_independent_sources"] == lost["summary"]["official_closures"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
