@@ -1,0 +1,133 @@
+{
+  "schema": "stoneage.pet.circus_chicken_source_readback.r1",
+  "date": "2026-12-04",
+  "pet_base": "9540dbc9ae1b868df0007fd86d9bb9fd8cea4154",
+  "parent": {
+    "path": "evidence/source-screen/CN2011-2012-circus-reward-threshold-delta.json",
+    "blob": "be8518acea84c46a38e1fa7acafa64413eb64bff"
+  },
+  "scope": "Retrospective verification of the existing source claims, not new source intake. Previous source access claims lacked traceable readback in the available conversation; this turn directly opened all six bodies. No original HTML bytes archived.",
+  "sources": [
+    {
+      "id": "dec28",
+      "url": "https://games.sina.com.cn/o/n/2011-12-28/1414567122.shtml",
+      "printed_date": "2011-12-28",
+      "visible_body_lines": [
+        45,
+        58
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "Three seven-day bound pets; level 120 and designated attributes; CN25 塔斯夫, CN85 怀肯沃.",
+      "role": "EXISTING_THRESHOLD",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    },
+    {
+      "id": "dec31",
+      "url": "https://news.17173.com/content/2011-12-31/20111231145625469.shtml",
+      "printed_date": "2011-12-31",
+      "visible_body_lines": [
+        21,
+        34
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "Level 140 and designated attributes; CN25 塔斯夫, CN85 怀肯沃. Core paragraphs match the Dec31 Sina version at lines 45–62, not independent threshold evidence.",
+      "role": "RELAY_EXISTING_THRESHOLD",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    },
+    {
+      "id": "jan06",
+      "url": "https://news.17173.com/content/2012-01-06/20120106113307050.shtml",
+      "printed_date": "2012-01-06",
+      "visible_body_lines": [
+        21,
+        34
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "Recurring recharge-ranking periods advertised 波奇肯 with earth 8/water 2; no exact rank, cost, period length, or explicit version assignment in this article body. Portal category is 石器时代2; treat body as PC context without assigning CN25/CN85.",
+      "role": "EXISTING_NAMED_RANKING_CONTEXT",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    },
+    {
+      "id": "feb03",
+      "url": "https://news.cntv.cn/20120203/100028.shtml",
+      "printed_date": "2012-02-03",
+      "visible_body_lines": [
+        162,
+        185
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "Same substantive event paragraphs as Feb01 Sina lines 251–268; two version-specific rewards, participation before Feb 9, random exchange-material rewards; no level threshold.",
+      "role": "RELAY_EXISTING_FEBRUARY_CONTEXT",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    },
+    {
+      "id": "jan04",
+      "url": "https://games.sina.com.cn/o/n/2012-01-04/1721569799.shtml",
+      "printed_date": "2012-01-04",
+      "visible_body_lines": [
+        272,
+        284
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "Weekly recharge opportunity for 波奇肯, both PC versions described in product boilerplate but reward version unspecified.",
+      "role": "REUSED_WEEKLY_CONTEXT",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    },
+    {
+      "id": "oct13",
+      "url": "https://game.zol.com.cn/253/2535166.html",
+      "printed_date": "2011-10-13",
+      "visible_body_lines": [
+        28,
+        49
+      ],
+      "access": "DIRECT_RENDERED_TEXT_READ_2026_12_04",
+      "body_summary": "CN8.5 championship prize described as chicken-year pet, four named variants in event promotion; exact choice, individual grant and selection rule unspecified. 波奇肯 earth 8/water 2.",
+      "role": "EXISTING_CHAMPIONSHIP_CONTEXT",
+      "raw_html_sha256": null,
+      "actual_grant_verified": false
+    }
+  ],
+  "comparison_relays": [
+    {
+      "source_id": "dec31",
+      "url": "https://games.sina.com.cn/o/n/2011-12-31/1418568954.shtml",
+      "visible_body_lines": [
+        45,
+        62
+      ],
+      "core_claims_agree": true,
+      "independence_verified": false
+    },
+    {
+      "source_id": "feb03",
+      "url": "https://games.sina.com.cn/o/n/2012-02-01/1203577848.shtml",
+      "visible_body_lines": [
+        251,
+        268
+      ],
+      "core_claims_agree": true,
+      "independence_verified": false
+    }
+  ],
+  "corrections": [
+    "Jan06 portal category labels 石器时代2; article body itself does not assign either PC version. Do not use the broad parent limit to imply Jan06 explicitly names dual versions.",
+    "Dec31 and Feb03 compare substantive event paragraphs, not byte-identical complete HTML or independent publications.",
+    "All six source rows are re-read existing sources; no new event counts."
+  ],
+  "summary": {
+    "direct_existing_source_readbacks": 6,
+    "comparison_relay_readbacks": 2,
+    "new_independent_sources": 0,
+    "new_threshold_conflicts": 0,
+    "new_pet_records": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Keep original source records and evidence limits; no further repeated readback absent changed source or original grant data."
+}
