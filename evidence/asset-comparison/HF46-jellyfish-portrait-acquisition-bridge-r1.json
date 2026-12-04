@@ -1,0 +1,365 @@
+{
+  "schema": "stoneage.pet.hf46_jellyfish_portrait_acquisition_bridge.r1",
+  "date": "2026-12-04",
+  "pet_base": "02d514930a0af7c97a767afd956c30820dc81649",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "prior_acquisition_index": {
+      "path": "evidence/asset-comparison/HF46-adjacent-2004-catalogue-reference-r1.json",
+      "blob": "2ccf027f14e52e0f39b43847b2d9153acd5fede0"
+    },
+    "latest_readback": {
+      "path": "evidence/asset-comparison/HF46-adjacent-2004-catalogue-batch2-readback-r1.json",
+      "blob": "96181bbdda1046d536607f96dbb1dcfc391555fa"
+    },
+    "legacy_catalogue": {
+      "path": "evidence/source-screen/legacy-catalogue-48-50-field-screen.json",
+      "blob": "d418e2c46df23bcd389156d74c2126e88ed837e0"
+    },
+    "claimed_tw75_master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "tw85_compiled_grid": {
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    },
+    "tw85_native_portraits": {
+      "path": "research/pets/PET-HIGH-FIRST-TW85-VISUAL-ACTION-REFERENCES-R1.json",
+      "blob": "3bcfbba98cfb915b14679ba472dbc554db297018"
+    },
+    "tw85_visual_coverage": {
+      "path": "research/pets/PET-HIGH-FIRST-57-RESIDUAL-VISUAL-COVERAGE-R1.json",
+      "blob": "c291a0a597ba1b6270191c561f10401293df161e"
+    },
+    "prior_subscription_source_delta": {
+      "path": "research/pets/PET-R25-RESIDUAL-ACQUISITION-SOURCE-DELTA-R1.json",
+      "blob": "6fe5394925406fd94293de3053be856e2b70d79a"
+    },
+    "custody_index": {
+      "path": "docs/STONEAGE-STORAGE-ARCHITECTURE-R1.md",
+      "blob": "b52dbc0d887b02f6804903f0a2c74f22d79da9bb"
+    }
+  },
+  "catalogue_page": {
+    "url": "https://news.17173.com/z/stoneage/chongwu/petshow48.htm",
+    "http_status": 200,
+    "bytes": 157017,
+    "sha256": "be8eb2d17b0c2e890ada7778ed34b1bb65e2e3da5690aa8a5cfd0a507c81b2cc",
+    "scope": "Previously indexed catalogue and acquisition wording; the new evidence is the portrait match."
+  },
+  "catalogue_portraits": [
+    {
+      "catalogue_number": 345,
+      "url": "https://images.17173cdn.com/stoneage/images/chongwu/images2/b345.gif",
+      "http_status": 200,
+      "format": "GIF89a",
+      "bytes": 5427,
+      "sha256": "04423111594bad79a3510488e39055188a7ca1be8356544ce77f724d203b8739"
+    },
+    {
+      "catalogue_number": 346,
+      "url": "https://images.17173cdn.com/stoneage/images/chongwu/images2/b346.gif?format=gif",
+      "http_status": 200,
+      "format": "GIF89a",
+      "bytes": 5060,
+      "sha256": "029e463bc3f3f62d0d1f8e488debf1c9ac04d3465ef7ecd5a1385c94492e33a3"
+    }
+  ],
+  "transport_control_346": {
+    "url": "https://images.17173.com/stoneage/images/chongwu/images2/b346.gif",
+    "http_status": 200,
+    "byte_identical_to_requested_gif": true,
+    "default_cdn_response_format": "lossy WebP",
+    "default_cdn_response_sha256": "b38363ce728555191efd4291dea43f5e88e6ed95b85bb53e28b7753eeeacd5fd"
+  },
+  "private_reference_archive": {
+    "filename": "StoneAge-PET-R123-WAYI-Events.zip",
+    "bytes": 194908192,
+    "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5"
+  },
+  "portrait_comparison": {
+    "gallery_member": "R67-tw85-gallery.json",
+    "gallery_member_sha256": "184d01f1c62904481d26f8b003a7fc9f890cb5f95147c42087ba2e4ed1f6bfab",
+    "unique_native_preview_members": 384,
+    "eligible_same_size_members": 383,
+    "unique_match_by_catalogue_number": {
+      "345": [
+        {
+          "member": "tw85-r67/e7a268ca590d39e671b837d26677722c43f0b01f5b2b27b49dc4cce7bf5c9f33.png",
+          "member_sha256": "e7a268ca590d39e671b837d26677722c43f0b01f5b2b27b49dc4cce7bf5c9f33",
+          "index_grid_sha256": "a873e1b4e00ea73feba5cf0a77716e913a54ae8eca27257e7344bdc0f22d1384",
+          "positions_equal": 9880,
+          "alias_bitmap_pairs": [
+            [
+              28432,
+              304251
+            ]
+          ]
+        }
+      ],
+      "346": [
+        {
+          "member": "tw85-r67/a4ea21d1bc09605e775ba75f0c8aa214a51940ea3fc82413f4211602ca794e3a.png",
+          "member_sha256": "a4ea21d1bc09605e775ba75f0c8aa214a51940ea3fc82413f4211602ca794e3a",
+          "index_grid_sha256": "2a374be287e6477c7b0157be73b4e6c0120b0d4511a8d82a797fb8f0b87aecb7",
+          "positions_equal": 9880,
+          "alias_bitmap_pairs": [
+            [
+              28433,
+              304252
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "comparison_rule": "Flip the 96 by 104 native preview vertically and remove its first column. Compare all 9,880 raw one-byte index positions with the single indexed 95 by 104 web GIF frame. Search all deduplicated native preview members of the eligible size. Decoded colour, renderer choice and original deployment are outside the comparison.",
+  "catalogue_number_control": {
+    "range_inclusive": [
+      307,
+      346
+    ],
+    "programs": [
+      "sa.exe",
+      "sb.exe",
+      "sc.exe",
+      "sd.exe"
+    ],
+    "exact_index_number_and_normalized_name_matches_per_program": 40,
+    "detail_name_mismatches_per_program": [
+      322
+    ],
+    "detail_322": {
+      "old_detail_name": "克利多斯",
+      "old_index_name": "多利可斯",
+      "compiled_name": "多利可斯"
+    }
+  },
+  "rows": [
+    {
+      "template_id": 1075,
+      "name": "貝沃特",
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa",
+      "saved_elements": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "graphic": 101570,
+      "skill_slot_capacity": 5,
+      "catalogue_number": 345,
+      "catalogue_name": "贝沃特",
+      "catalogue_elements": null,
+      "catalogue_row_anchor_sha256": "9787691979cabf25fb3b4ca359cba5fcb19606c7291f4a7c596f4f227428b79c",
+      "compiled_first_i32": 344,
+      "compiled_slot": 401,
+      "compiled_portrait_alias": 28432,
+      "native_bitmap": 304251,
+      "native_rd_sha256": "1d5980f7c62e7eb1e17242603c01c83ff78d708d8b6ea9c70dbdd73bf078cd3e",
+      "linked_physical_group": 1258,
+      "linked_physical_group_segment_sha256": "c82b61008d2702884213c842fb958a550a090fbf4b1f20a0a327760e12a84eda",
+      "reported_acquisition": {
+        "kind": "SUBSCRIPTION_REWARD",
+        "year": 2003,
+        "period": "年初",
+        "months": 2
+      },
+      "kind": "SUBSCRIPTION_DOCUMENTARY_REFERENCE_WITH_EXACT_NATIVE_PORTRAIT_BRIDGE",
+      "official_acquisition_verified": false,
+      "official_deployment_verified": false,
+      "retain_strict_gap": true
+    },
+    {
+      "template_id": 1076,
+      "name": "貝恩斯",
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46",
+      "saved_elements": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "graphic": 101571,
+      "skill_slot_capacity": 5,
+      "catalogue_number": 346,
+      "catalogue_name": "贝恩斯",
+      "catalogue_elements": null,
+      "catalogue_row_anchor_sha256": "b212aad7498e09db6ec106aec0180da68b00865b59cd1b478bd7a86e36c49c63",
+      "compiled_first_i32": 345,
+      "compiled_slot": 402,
+      "compiled_portrait_alias": 28433,
+      "native_bitmap": 304252,
+      "native_rd_sha256": "02baf1711e83aac1045449bf23c8780846222cdcb92ea93e7dbdddcee5d521c6",
+      "linked_physical_group": 1259,
+      "linked_physical_group_segment_sha256": "5efac7d27b3b701e5fef9026e2d4591ad0db23de9d14801fc6f1cf29684a5791",
+      "reported_acquisition": {
+        "kind": "SUBSCRIPTION_REWARD",
+        "year": 2003,
+        "period": "年初",
+        "months": 2
+      },
+      "kind": "SUBSCRIPTION_DOCUMENTARY_REFERENCE_WITH_EXACT_NATIVE_PORTRAIT_BRIDGE",
+      "official_acquisition_verified": false,
+      "official_deployment_verified": false,
+      "retain_strict_gap": true
+    }
+  ],
+  "residual": [
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 131,
+      "name": "奇肯沃",
+      "row_sha256": "9ed781c238b7698a7aa5801d34f88dfc6009904c80c6222dea92415896633ed4",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 132,
+      "name": "奇肯克奈",
+      "row_sha256": "8f7f5354f99a64cd42cc9182c564756ef3715169c217506e0ae5fea64df90187",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "selected_table_status": "SAME_ID_NONIDENTICAL_ROW",
+      "later_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 854,
+      "name": "動物園養的拉斯基",
+      "row_sha256": "55a80d138a068cdfcad57f34e99d4d64dd0e90a62871bc616cc291d1f3d7b379",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 913,
+      "name": "古瓜",
+      "row_sha256": "f9664e606019d1874649c34bdb6aab676c13cd9c82d27b81818778d94c60c97e",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 914,
+      "name": "古瓜",
+      "row_sha256": "8b6beaa55d514393dbd1681b3883d2aa4e4389e1fb088f718949219f8e85bc99",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 966,
+      "name": "萊比",
+      "row_sha256": "6fdf44c24743488ec9bae9095d59fe2873e38d22ab3c807c348374442ce800d6",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1042,
+      "name": "布洛多多",
+      "row_sha256": "19b7c59d8c8a7ce6bd2cde9e8e82ef8ccd40b0d3d3239ea7b3839a41e83ee201",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1045,
+      "name": "寵物蛋",
+      "row_sha256": "07657ddf2565077f88cbff68b846e158740513895201fac4c69b70ec12b9fe25",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1145,
+      "name": "美拉蛋",
+      "row_sha256": "61f9ab7106764f6bc09d5c11ccda8f4901b8250fdc6522edd092653f9d19a536",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    }
+  ],
+  "summary": {
+    "historical_cohort": 102,
+    "prior_links": 83,
+    "additional_links": 2,
+    "cumulative_links": 85,
+    "residual": 17,
+    "special_role_candidates": 7,
+    "other_residual": 10,
+    "new_independent_primary_sources": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Exact portrait identity supports the historical documentary association; the source rows leave elements and numerical fields blank.",
+    "The previously indexed February 28 deadline is specific to 貝沃特. The evidence retained here does not extend it to 貝恩斯.",
+    "No actual issuance, same-build live operation, first-release date, natural capture or original game runtime was verified."
+  ],
+  "original_assets_published": false,
+  "next": "Keep the 17 residuals and the separate strict acquisition and runtime gates. For the 1099/1103 dojo candidates, catalogue rows 320/321 leave acquisition in testing; seek a dated independent operator route or a trace linking a verified reward to the exact variant. Do not borrow row 322 detail or repeat the adjacent 176–184 archive sweep."
+}
