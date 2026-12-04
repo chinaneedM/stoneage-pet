@@ -1,0 +1,162 @@
+{
+  "schema": "stoneage.pet.tw.monkey_year_reward_role.r1",
+  "date": "2026-12-04",
+  "pet_base": "129ab00322960fbb2ce18103ec27d2c4c7f8e08a",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "PC Taiwan player guide indexed excerpts; existing source identity, no direct page readback or native configuration.",
+  "pins": {
+    "catalogue": {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+      "blob": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a"
+    },
+    "prior": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-36-PC2012-2022-FIELD-REFERENCES-R1.json",
+      "blob": "8c2dc562a5e6e7d6389de7d96c6d1d83cd47f91f"
+    },
+    "gap": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json",
+      "blob": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2"
+    },
+    "selected": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json",
+      "blob": "0005e7d7943907c01024f5dd24132b126e4bb3f3"
+    }
+  },
+  "source": {
+    "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=76398",
+    "date": "2015-02-20",
+    "access": "INDEXED_BODY_EXCERPTS_ONLY",
+    "grade": "PERIOD_PLAYER_GUIDE",
+    "prior_pointer": [
+      "sources",
+      "TW15MAP"
+    ],
+    "alternate_index_urls": [
+      "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=2&parent=116&sn=4474",
+      "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=283596"
+    ],
+    "direct_open_status": "ALL_THREE_INACCESSIBLE",
+    "source_identity_policy": "Same titled guide and matching excerpt; treat as one prior witness, no independent count."
+  },
+  "reported_reward_context": {
+    "quest": "勇闖怪物島II",
+    "condition": "Defeat NPC, exchange for one of listed reward categories",
+    "pet_categories": [
+      "火或地鱷魚人",
+      "劍龍",
+      "猴年獸"
+    ],
+    "other_categories": [
+      "手冊",
+      "手環",
+      "靈鎧",
+      "寵物技能罐頭"
+    ],
+    "random_selection_verified": false,
+    "reward_box_verified": false,
+    "exact_monkey_variant_selection": null,
+    "probability": null,
+    "native_reward_item_id": null,
+    "actual_grant_verified": false
+  },
+  "rows": [
+    {
+      "name": "奇朋菲德",
+      "template_id": 165,
+      "template_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+      "catalogue_pointer": [
+        "rows",
+        0
+      ],
+      "gap_pointer": [
+        "rows",
+        58
+      ],
+      "selected_pointer": [
+        "rows",
+        112
+      ],
+      "reported_quest": "勇闖怪物島II",
+      "saved_positive_route_count": 0,
+      "saved_exact_quest_reward_count": 0,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋亞斯",
+      "template_id": 166,
+      "template_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+      "catalogue_pointer": [
+        "rows",
+        1
+      ],
+      "gap_pointer": [
+        "rows",
+        59
+      ],
+      "selected_pointer": [
+        "rows",
+        113
+      ],
+      "reported_quest": "勇闖怪物島II",
+      "saved_positive_route_count": 0,
+      "saved_exact_quest_reward_count": 0,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋德美",
+      "template_id": 167,
+      "template_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+      "catalogue_pointer": [
+        "rows",
+        2
+      ],
+      "gap_pointer": [
+        "rows",
+        60
+      ],
+      "selected_pointer": [
+        "rows",
+        114
+      ],
+      "reported_quest": "勇闖怪物島II",
+      "saved_positive_route_count": 0,
+      "saved_exact_quest_reward_count": 0,
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋洛依",
+      "template_id": 168,
+      "template_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+      "catalogue_pointer": [
+        "rows",
+        3
+      ],
+      "gap_pointer": [
+        "rows",
+        61
+      ],
+      "selected_pointer": [
+        "rows",
+        115
+      ],
+      "reported_quest": "勇闖怪物島II",
+      "saved_positive_route_count": 0,
+      "saved_exact_quest_reward_count": 0,
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "existing_source_reused": 1,
+    "new_independent_sources": 0,
+    "existing_catalogue_template_links": 4,
+    "saved_positive_route_templates": 0,
+    "saved_exact_reward_templates": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Stop repeat guide/index searches. Reopen only with distinct original reward configuration or actual qualified grant observation."
+}
