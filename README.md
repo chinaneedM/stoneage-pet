@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 task and egg role residual](evidence/asset-comparison/HF46-task-egg-role-residual-r1.json): later configured Mare reward 2547→401 linked by exact fingerprint, original screenshot cannot distinguish 401/718. Historical index 79/102, 23 residual including five temporary-task and three egg/hatch role candidates; 15 other residuals. No original bytes, permanent acquisition promotion or hatch verification. NEXT distinct original handover/hatch evidence when available; prioritize other residuals.
+
 - [HF46 archived reward residual](evidence/asset-comparison/HF46-acquisition-archived-reward-residual-r1.json): four saved trainer-script literal links (161–164, instances 2481–2484), seven existing documentary references (90,96,55,56,993,994,1133). Bounded historical index 78/102 including 67 previously accepted; 24 unlinked residual positions. Distinguish saved configuration, conditional encounter, historical reward documentation and actual deployment. No new original bytes or official grants. NEXT distinct evidence for 24, retain task and egg boundaries.
 
 - [HF46 period residual](evidence/asset-comparison/HF46-acquisition-period-residual-r1.json): 62 accepted historical index links plus five exact fingerprint references (Fat Panda Duo 2012 honor shop advertisement; four sheep-year legacy card collection claims), 67/102 bounded index and 35 explicitly listed residual rows. No new original sources or official grant certification. NEXT distinct legacy/period/configuration evidence for 35, no repeated 68 catalogue files.
