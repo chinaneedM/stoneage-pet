@@ -256,6 +256,13 @@ def selftest():
     assert yaqier["dedup"]["new_independent_sources"] == 0
     assert any(hit["path"] == yaqier_path and hit.get("pointer") == ["source", "url"]
                for hit in report(yaqier["source"]["url"], ROOT)["active"]["hits"])
+    human_path = "evidence/source-screen/TW2015-human-dragon-evolution-trajectories.json"
+    human = json.loads(git(ROOT, "show", "HEAD:" + human_path))
+    human_prior = report(human["source"]["url"], ROOT, ref=human["pet_base"])
+    assert not human_prior["active"]["hits"], ("human dragon prior URL collision; inspect earlier fields", human_prior)
+    assert human["summary"]["new_independent_sources"] == 0
+    assert any(hit["path"] == human_path and hit.get("pointer") == ["source", "url"]
+               for hit in report(human["source"]["url"], ROOT)["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 

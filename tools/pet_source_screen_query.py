@@ -892,6 +892,28 @@ def period_numeric_rows(read=read_local):
             and row["template_join"] is None and row["innate_skill_verified"] is False,
             "yaqier exact unreborn arithmetic without inferred join")
     add(yaqier_pin,"rows",0,row,yaqier["source"],"YAQIER_ZERO_REBIRTH_CONTEXT",row["name"])
+    human_pin = ("TW2015-human-dragon-evolution-trajectories.json", "55232b55b64efd3c65bf2b1498fd1ae6027d8ad3")
+    human = load(PREFIX + human_pin[0], human_pin[1], read)
+    no_promotion(human)
+    require(len(human["rows"]) == 9 and len(human["evolution_outcomes"]) == 2
+            and human["summary"]["official_closures"] == human["summary"]["new_independent_sources"] == 0
+            and human["source"]["original_panel_image_verified"] is False, "human dragon context boundary")
+    for i, row in enumerate(human["rows"]):
+        n = row["end_level"] - row["initial_level"]
+        d = [b-a for a,b in zip(row["initial_panel"], row["end_panel"])]
+        total = sum(d[1:])
+        metric = row["reported_metric"]
+        num = total if metric == "total" else d[{"attack":1,"agility":3}[metric]]
+        require(n == row["intervals"] > 0 and len(d) == 4 and d == row["delta"]
+                and row["component_rates"] == [{"numerator":v,"denominator":n} for v in d]
+                and row["total_rate"] == {"numerator":total,"denominator":n}
+                and num == row["reported_metric_numerator"] and round(num/n,2) == row["reported_rate"]
+                and row["template_join"] is None and (row["rebirth"] > 0 or row["initial_level"] > 1),
+                "human dragon endpoint arithmetic; no birth range or identity join")
+        add(human_pin,"rows",i,row,human["source"],"HUMAN_DRAGON_EVOLUTION_TRAJECTORY",row["name"])
+    require(len({(r["role"],r["rebirth"]) for r in human["rows"]}) == 9
+            and all(r["explicit_level"] is None for r in human["evolution_outcomes"]),
+            "distinct material stages and incomplete evolved outcomes")
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4585,9 +4607,12 @@ def replay_gold_joint_birth(rows):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5,"ICE_DRAGON_PAIRED_ENDPOINT":3,"GOLD_TYRANNO_PERIOD_GROWTH":13,"DOUBLE_WOLF_CAPTURE_CONTEXT":2,"BOVINE_CROCODILE_PERIOD_GROWTH":4,"YAQIER_ZERO_REBIRTH_CONTEXT":1}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5,"ICE_DRAGON_PAIRED_ENDPOINT":3,"GOLD_TYRANNO_PERIOD_GROWTH":13,"DOUBLE_WOLF_CAPTURE_CONTEXT":2,"BOVINE_CROCODILE_PERIOD_GROWTH":4,"YAQIER_ZERO_REBIRTH_CONTEXT":1,"HUMAN_DRAGON_EVOLUTION_TRAJECTORY":9}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    human = select_period_numeric(rows, kind="HUMAN_DRAGON_EVOLUTION_TRAJECTORY")
+    require(len(human) == 9 and all(not r["candidate_references"] and not r["official_identity_verified"] for r in human),
+            "nine material trajectories without official joins")
     yaqier = select_period_numeric(rows, kind="YAQIER_ZERO_REBIRTH_CONTEXT")
     require(len(yaqier) == 1 and yaqier[0]["name"] == "亞奇兒"
             and not yaqier[0]["candidate_references"] and not yaqier[0]["official_identity_verified"],
@@ -5510,7 +5535,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT","BOVINE_CROCODILE_PERIOD_GROWTH","YAQIER_ZERO_REBIRTH_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT","BOVINE_CROCODILE_PERIOD_GROWTH","YAQIER_ZERO_REBIRTH_CONTEXT","HUMAN_DRAGON_EVOLUTION_TRAJECTORY"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
