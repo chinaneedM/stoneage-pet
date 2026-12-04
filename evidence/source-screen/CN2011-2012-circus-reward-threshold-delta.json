@@ -24,6 +24,11 @@
       "repository": "chinaneedM/stoneage-pet",
       "path": "evidence/source-screen/CN2011-2012-training-reward-context.json",
       "blob": "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/source-screen/TW-catalogue-30-chicken-year.json",
+      "blob": "545d86b6c4e208910fb39b3fdfb9e855adabafda"
     }
   ],
   "sources": [
@@ -64,7 +69,7 @@
         272,
         276
       ],
-      "reuse": "Not returned by bounded source URL search."
+      "reuse": "Already accepted in TW-catalogue-30-chicken-year.json historical_context[0]; no new weekly recharge claim."
     },
     {
       "id": "oct13",
@@ -101,7 +106,16 @@
     "native_pet_id": null,
     "additional_source": "jan04",
     "reported_cadence": "WEEKLY",
-    "cadence_qualification": "Weekly recharge event on Jan04; Jan06 says each ranking period. Exact ranking period definition and award thresholds unknown."
+    "cadence_qualification": "Jan04 weekly recharge chance is reused; Jan06 ranking period is not established as weekly.",
+    "prior_weekly_context_pointer": {
+      "path": "evidence/source-screen/TW-catalogue-30-chicken-year.json",
+      "blob": "545d86b6c4e208910fb39b3fdfb9e855adabafda",
+      "pointer": [
+        "historical_context",
+        0
+      ]
+    },
+    "ranking_claim_delta": "Jan06 explicitly describes ranking-period gift, distinct from Jan04 weekly recharge chance; not proof that ranking periods are weekly."
   },
   "summary": {
     "new_threshold_conflicts": 0,
@@ -109,7 +123,8 @@
     "additional_named_acquisition_contexts": 2,
     "original_numeric_pet_panels": 0,
     "official_closures": 0,
-    "independent_source_count": null
+    "independent_source_count": null,
+    "reused_weekly_recharge_contexts": 1
   },
   "limits": [
     "Portal headings may label related products; article explicitly names PC dual versions. No source independence or exact original build proved.",
@@ -140,7 +155,7 @@
     "dec31_sina": "https://games.sina.com.cn/o/n/2011-12-31/1418568954.shtml",
     "feb01_sina": "https://games.sina.com.cn/o/n/2012-02-01/1203577848.shtml",
     "new_threshold_conflicts": 0,
-    "correction": "Earlier candidate counted a preexisting conflict as new because URL-only search missed a same-text portal relay. The prior receipt is authoritative; do not add duplicate query rows."
+    "correction": "Earlier candidate counted a preexisting conflict as new because URL-only search missed a same-text portal relay. The prior receipt is authoritative; do not add duplicate query rows. Direct catalogue receipt review also found the Jan04 weekly recharge claim already accepted; it is a reuse pointer, not a new route."
   },
   "chicken_family_competition": {
     "source": "oct13",
@@ -162,5 +177,206 @@
       0
     ],
     "native_pet_ids": null
+  },
+  "catalogue_crosswalk": {
+    "blob": "545d86b6c4e208910fb39b3fdfb9e855adabafda",
+    "path": "evidence/source-screen/TW-catalogue-30-chicken-year.json",
+    "rows": [
+      {
+        "catalogue_pointer": [
+          "rows",
+          0
+        ],
+        "catalogue_label": "瓦奇肯",
+        "cn_reported_label": "瓦奇肯",
+        "compiled_cn_pointers": [
+          [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            489
+          ],
+          [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            489
+          ]
+        ],
+        "compiled_tw_pointers": [
+          [
+            "programs",
+            "sa.exe",
+            "source_records",
+            432
+          ],
+          [
+            "programs",
+            "sb.exe",
+            "source_records",
+            432
+          ],
+          [
+            "programs",
+            "sd.exe",
+            "source_records",
+            432
+          ]
+        ],
+        "face": 28585,
+        "master_exact_label_matches": 0,
+        "cn_boqiken_element_claim_compatible": null,
+        "identity_join_verified": false
+      },
+      {
+        "catalogue_pointer": [
+          "rows",
+          1
+        ],
+        "catalogue_label": "弗奇肯",
+        "cn_reported_label": "弗奇肯",
+        "compiled_cn_pointers": [
+          [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            490
+          ],
+          [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            490
+          ]
+        ],
+        "compiled_tw_pointers": [
+          [
+            "programs",
+            "sa.exe",
+            "source_records",
+            433
+          ],
+          [
+            "programs",
+            "sb.exe",
+            "source_records",
+            433
+          ],
+          [
+            "programs",
+            "sd.exe",
+            "source_records",
+            433
+          ]
+        ],
+        "face": 28586,
+        "master_exact_label_matches": 0,
+        "cn_boqiken_element_claim_compatible": null,
+        "identity_join_verified": false
+      },
+      {
+        "catalogue_pointer": [
+          "rows",
+          2
+        ],
+        "catalogue_label": "歐奇肯",
+        "cn_reported_label": "欧奇肯",
+        "compiled_cn_pointers": [
+          [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            491
+          ],
+          [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            491
+          ]
+        ],
+        "compiled_tw_pointers": [
+          [
+            "programs",
+            "sa.exe",
+            "source_records",
+            434
+          ],
+          [
+            "programs",
+            "sb.exe",
+            "source_records",
+            434
+          ],
+          [
+            "programs",
+            "sd.exe",
+            "source_records",
+            434
+          ]
+        ],
+        "face": 28587,
+        "master_exact_label_matches": 0,
+        "cn_boqiken_element_claim_compatible": null,
+        "identity_join_verified": false
+      },
+      {
+        "catalogue_pointer": [
+          "rows",
+          3
+        ],
+        "catalogue_label": "波奇肯",
+        "cn_reported_label": "波奇肯",
+        "compiled_cn_pointers": [
+          [
+            "analysis",
+            "programs",
+            0,
+            "entries",
+            492
+          ],
+          [
+            "analysis",
+            "programs",
+            1,
+            "entries",
+            492
+          ]
+        ],
+        "compiled_tw_pointers": [
+          [
+            "programs",
+            "sa.exe",
+            "source_records",
+            435
+          ],
+          [
+            "programs",
+            "sb.exe",
+            "source_records",
+            435
+          ],
+          [
+            "programs",
+            "sd.exe",
+            "source_records",
+            435
+          ]
+        ],
+        "face": 28588,
+        "master_exact_label_matches": 0,
+        "cn_boqiken_element_claim_compatible": true,
+        "identity_join_verified": false
+      }
+    ],
+    "prior_zero_rebirth_level1_positions": 59,
+    "new_numeric_positions": 0,
+    "source_scope": "Name and portrait reference only; Taiwan samples not transferred to CN8.5 or CN2.5."
   }
 }
