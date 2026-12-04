@@ -410,6 +410,27 @@ def selftest():
     assert brawl_pins["sea"][group][index]["name"] == conflict["player_catalogue_name"] == "柏洛德"
     assert conflict["listed_item"] == "格洛德盒子" and conflict["same_pet_verified"] is False
     assert brawl["summary"]["official_closures"] == brawl["summary"]["new_actual_numeric_samples"] == 0
+    dadi_path = "evidence/source-screen/TW2017-2020-dadi-lost-sea-positions.json"
+    dadi = json.loads(git(ROOT, "show", "HEAD:" + dadi_path))
+    dadi_pins = {}
+    for key, pin in dadi["pins"].items():
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+        dadi_pins[key] = json.loads(git(ROOT, "show", "HEAD:" + pin["path"]))
+    for i, source in enumerate(dadi["sources"]):
+        assert any(h["path"] == dadi_path and h.get("pointer") == ["sources", i, "url"]
+                   for h in report(source["url"], ROOT)["active"]["hits"])
+    for row in dadi["rows"]:
+        assert row["forum_body_div_index"] == row["operator_body_div_index"] + 5
+        reference = row["catalogue_reference"]
+        if reference is not None:
+            group, index = reference["pointer"]
+            old = dadi_pins[reference["pin"]][group][index]
+            assert (old["name"], old["web_id"]) == (row["name"], row["catalogue_web_id"])
+    mirror, = [s for s in dadi["sources"] if s["id"] == dadi["brawl_mirror"]["source"]]
+    original, = [s for s in dadi_pins["brawl"]["sources"] if s["id"] == "prizes"]
+    assert mirror["readback"]["sha256"] == original["retrieval"]["sha256"]
+    assert dadi["brawl_mirror"]["label"] == dadi_pins["brawl"]["name_conflict"]["listed_item"]
+    assert dadi["brawl_mirror"]["mapped_pet"] is None
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 

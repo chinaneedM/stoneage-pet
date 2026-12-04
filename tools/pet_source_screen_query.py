@@ -23,6 +23,7 @@ EXTRA = (
 MASTER = "fec03646d7c7e4e287f9347c306119cc626d6abf"
 QUAL = "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT"
 BRAWL_REWARDS = ("TW2012-brawl-operator-rewards.json", "6dd0b6618c9ef593463433f7a37c41a968d5989e")
+DADI_LOST_SEA = ("TW2017-2020-dadi-lost-sea-positions.json", "be46ac4591a85944ec560e8ea03c6bbddcf2eab3")
 
 
 def load(path, expected, read):
@@ -4115,9 +4116,10 @@ def recent_period_context(read=read_local):
         ("TW2016-duanwu-zero-rebirth-growth-delta.json", "53cb2357248af56e22485f994823033d79792e8a"),
         ("TW2004-snake-hunter-and-christmas-context.json", "5d0d430faa5fced4e1e427be21bb4f9401d0968d"),
         BRAWL_REWARDS,
+        DADI_LOST_SEA,
     )
     docs = [load(PREFIX + path, blob, read) for path, blob in pins]
-    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt, brawl = docs
+    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt, brawl, dadi = docs
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
@@ -4404,11 +4406,19 @@ def recent_period_context(read=read_local):
                 for route in brawl["dojo"]["routes"] for item in route["contents"]
                 if name and item["item_label"] == name + "盒子"]
         revision = brawl["event"]["point_revision"]
-        add(-1, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", labels, extra={
+        add(-2, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", labels, extra={
             "listed_route": "BRAWL_POINTS_EXCHANGE",
             "list_dated": brawl["redemption_list"]["list_dated"],
             "point_revision": revision if row["item_label"] == revision["example_item_label"] else None,
             "dojo_box_contents": dojo,
+        })
+    capture = dadi["event"]["community_first_position_claim"]
+    for i, row in enumerate(dadi["rows"]):
+        web_id = row["catalogue_web_id"]
+        add(-1, ["rows", i], row, "OPERATOR_FAMILY_CONTEXT", [row["name"]], extra={
+            "realm": "大地女神",
+            "community_capture_context": capture if row["operator_body_div_index"] == capture["operator_body_div_index"] else None,
+            "catalogue_sample_readback": [r for r in dadi["growth_page_readbacks"] if r["web_id"] == web_id],
         })
     return out
 
@@ -4423,7 +4433,8 @@ def verify_recent_period_context(rows):
         "REPORTED_PERIOD_GROWTH_REFERENCE": 6, "REPORTED_PERIOD_GROWTH_AGGREGATE": 2,
         "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
         "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6,
-        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 10}, "recent context counts")
+        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 10,
+        "OPERATOR_FAMILY_CONTEXT": 4}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     brawl = [row for row in rows if row["source"]["git_blob"] == BRAWL_REWARDS[1]]
@@ -4442,6 +4453,22 @@ def verify_recent_period_context(rows):
             and bull["point_revision"] is None
             and bull["dojo_box_contents"] == [{"box_label": "道場二號箱", "item_label": "布爾摩盒子", "stated_percent": 5}],
             "brawl points and dojo box routes remain separate")
+    dadi = [row for row in rows if row["source"]["git_blob"] == DADI_LOST_SEA[1]]
+    first, second = select_period_numeric(dadi, name="那提拉")
+    require(first["record"]["operator_body_div_index"] == 246
+            and first["record"]["catalogue_web_id"] == 327
+            and first["community_capture_context"]["reported_location"] == "飼養森林"
+            and second["record"]["operator_body_div_index"] == 256
+            and second["record"]["catalogue_web_id"] is None
+            and second["community_capture_context"] is None
+            and second["catalogue_sample_readback"] == [], "two printed 那提拉 positions remain distinct")
+    require(all(row["realm"] == "大地女神" and row["record"]["operator_level1_route"] is None
+                and row["record"]["operator_release_status"] is None
+                and not row["record"]["actual_grant_verified"] and not row["candidate_references"] for row in dadi)
+            and sum(len(row["catalogue_sample_readback"]) for row in dadi) == 9
+            and all(r["numeric_sample_positions"] == 0
+                    for row in dadi for r in row["catalogue_sample_readback"]),
+            "Dadi name-only and empty catalogue tables do not become an acquisition or growth record")
     dog = select_period_numeric(rows, name="拉奇魯哥")
     require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
