@@ -1,0 +1,1419 @@
+{
+  "schema": "stoneage.pet.saved_special_skill_field_crosswalk.r1",
+  "date": "2026-12-04",
+  "pet_base": "bdab9e31bc016db9587e668cdaaa49bd3cbb89d5",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Historical saved configuration only. Exact row fingerprint crosswalk; existing conditional model and prior acquisition matrix pointers. Not an official deployment, actual birth range or verified capture.",
+  "pins": {
+    "skill": {
+      "path": "evidence/asset-comparison/MIXED25-special-skill-option-projection.json",
+      "blob": "b2b0b462d60fb45ec73859b1e341727f9e3790d9",
+      "repository": "chinaneedM/stoneage-pet"
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "repository": "chinaneedM/stoneage-rebuild"
+    },
+    "birth": {
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "repository": "chinaneedM/stoneage-rebuild"
+    },
+    "selected": {
+      "path": "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json",
+      "blob": "0005e7d7943907c01024f5dd24132b126e4bb3f3",
+      "repository": "chinaneedM/stoneage-rebuild"
+    },
+    "gaps": {
+      "path": "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json",
+      "blob": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2",
+      "repository": "chinaneedM/stoneage-rebuild"
+    }
+  },
+  "rows": [
+    {
+      "name": "塔斯夫",
+      "template_id": 810,
+      "position": 294,
+      "template_sha256": "0f8bddc4a72a1ef1db203309d23d08f14788f585255cd30695b7762ccbad7c3f",
+      "skill_id": 210,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        0,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        294
+      ],
+      "conditional_pointer": [
+        "rows",
+        294
+      ],
+      "selected_pointer": [
+        "rows",
+        294
+      ],
+      "gap_pointer": [
+        "rows",
+        178
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "吉比",
+      "template_id": 910,
+      "position": 316,
+      "template_sha256": "89b24706ba421d867767646cc08161b33180e1788f3ab88522654e11ffec4c3c",
+      "skill_id": 210,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        0,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        316
+      ],
+      "conditional_pointer": [
+        "rows",
+        316
+      ],
+      "selected_pointer": [
+        "rows",
+        316
+      ],
+      "gap_pointer": [
+        "rows",
+        200
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "template_id": 1036,
+      "position": 385,
+      "template_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+      "skill_id": 210,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        0,
+        "configured_positions",
+        2
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        385
+      ],
+      "conditional_pointer": [
+        "rows",
+        385
+      ],
+      "selected_pointer": [
+        "rows",
+        385
+      ],
+      "gap_pointer": [
+        "rows",
+        267
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "卡恩格登",
+      "template_id": 957,
+      "position": 323,
+      "template_sha256": "08032f6d4ca13e4ed21e41325aae138c95eb50bbf1e1646be78616f1c6c3a17f",
+      "skill_id": 503,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        1,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        323
+      ],
+      "conditional_pointer": [
+        "rows",
+        323
+      ],
+      "selected_pointer": [
+        "rows",
+        323
+      ],
+      "gap_pointer": [
+        "rows",
+        206
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 1,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "卡恩米茲",
+      "template_id": 958,
+      "position": 324,
+      "template_sha256": "23720a2f84e2ac4a3ba7c8c4312df3188c0419d6790508e6079404f6aef84870",
+      "skill_id": 503,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        1,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        324
+      ],
+      "conditional_pointer": [
+        "rows",
+        324
+      ],
+      "selected_pointer": [
+        "rows",
+        324
+      ],
+      "gap_pointer": [
+        "rows",
+        207
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 1,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "卡恩法爾",
+      "template_id": 959,
+      "position": 325,
+      "template_sha256": "bec61ab148ae7eddcf445c5f6cc9c972747a922486f875c4ec733311d0274e01",
+      "skill_id": 503,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        1,
+        "configured_positions",
+        2
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        325
+      ],
+      "conditional_pointer": [
+        "rows",
+        325
+      ],
+      "selected_pointer": [
+        "rows",
+        325
+      ],
+      "gap_pointer": [
+        "rows",
+        208
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 1,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "卡恩修比",
+      "template_id": 960,
+      "position": 326,
+      "template_sha256": "b02a5831a9089b4dd36f80a9ae0b4cb063eed21ac3af2c919c6c46974f481098",
+      "skill_id": 503,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        1,
+        "configured_positions",
+        3
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        326
+      ],
+      "conditional_pointer": [
+        "rows",
+        326
+      ],
+      "selected_pointer": [
+        "rows",
+        326
+      ],
+      "gap_pointer": [
+        "rows",
+        209
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 1,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "凱恩",
+      "template_id": 918,
+      "position": 320,
+      "template_sha256": "ec99430415c9df622f519608b612b260ac2851b31d2a773928ca13142f4c6c19",
+      "skill_id": 506,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        2,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        320
+      ],
+      "conditional_pointer": [
+        "rows",
+        320
+      ],
+      "selected_pointer": [
+        "rows",
+        320
+      ],
+      "gap_pointer": [
+        "rows",
+        204
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "威伯",
+      "template_id": 1064,
+      "position": 405,
+      "template_sha256": "ea62e2d64453b0608f8f7ec77d8840c4593f057bbd725cf61c37d05e4239f543",
+      "skill_id": 540,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        3,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        405
+      ],
+      "conditional_pointer": [
+        "rows",
+        405
+      ],
+      "selected_pointer": [
+        "rows",
+        405
+      ],
+      "gap_pointer": [
+        "rows",
+        287
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "布爾摩",
+      "template_id": 169,
+      "position": 116,
+      "template_sha256": "cc527ee40d798ece0f98d8f3f5487d0dbb42b0d53295f02418ca32b85752074f",
+      "skill_id": 541,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        4,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        116
+      ],
+      "conditional_pointer": [
+        "rows",
+        116
+      ],
+      "selected_pointer": [
+        "rows",
+        116
+      ],
+      "gap_pointer": [
+        "rows",
+        62
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "魯比",
+      "template_id": 965,
+      "position": 329,
+      "template_sha256": "d237e9666e71e8a4baae0d8dcf7bdc5a8818e9e6cb4704d975da1dc197078c51",
+      "skill_id": 541,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        4,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        329
+      ],
+      "conditional_pointer": [
+        "rows",
+        329
+      ],
+      "selected_pointer": [
+        "rows",
+        329
+      ],
+      "gap_pointer": [
+        "rows",
+        211
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "朵巴奈特",
+      "template_id": 979,
+      "position": 333,
+      "template_sha256": "a1217d217b77d0bd4e25da0e158bc930854b8902a1fce5c45aee8abdf22ba8ef",
+      "skill_id": 541,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        4,
+        "configured_positions",
+        2
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        333
+      ],
+      "conditional_pointer": [
+        "rows",
+        333
+      ],
+      "selected_pointer": [
+        "rows",
+        333
+      ],
+      "gap_pointer": [
+        "rows",
+        215
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "艾迪希洛",
+      "template_id": 968,
+      "position": 331,
+      "template_sha256": "5d3f9c8cd989f2448144c7243edeed5806b8c977d08ec17a3b4a6f933e81c3da",
+      "skill_id": 542,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        5,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        331
+      ],
+      "conditional_pointer": [
+        "rows",
+        331
+      ],
+      "selected_pointer": [
+        "rows",
+        331
+      ],
+      "gap_pointer": [
+        "rows",
+        213
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "戈登爾頓",
+      "template_id": 768,
+      "position": 252,
+      "template_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+      "skill_id": 543,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        6,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        252
+      ],
+      "conditional_pointer": [
+        "rows",
+        252
+      ],
+      "selected_pointer": [
+        "rows",
+        252
+      ],
+      "gap_pointer": [
+        "rows",
+        137
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "蒙奇",
+      "template_id": 969,
+      "position": 332,
+      "template_sha256": "7bd9c862d10b2bde2e86414bfb3c04de59e1ee45aae95c7644040515f0660fcc",
+      "skill_id": 580,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        7,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        332
+      ],
+      "conditional_pointer": [
+        "rows",
+        332
+      ],
+      "selected_pointer": [
+        "rows",
+        332
+      ],
+      "gap_pointer": [
+        "rows",
+        214
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奇朋菲德",
+      "template_id": 165,
+      "position": 112,
+      "template_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+      "skill_id": 583,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        8,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        112
+      ],
+      "conditional_pointer": [
+        "rows",
+        112
+      ],
+      "selected_pointer": [
+        "rows",
+        112
+      ],
+      "gap_pointer": [
+        "rows",
+        58
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奇朋亞斯",
+      "template_id": 166,
+      "position": 113,
+      "template_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+      "skill_id": 583,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        8,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        113
+      ],
+      "conditional_pointer": [
+        "rows",
+        113
+      ],
+      "selected_pointer": [
+        "rows",
+        113
+      ],
+      "gap_pointer": [
+        "rows",
+        59
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奇朋德美",
+      "template_id": 167,
+      "position": 114,
+      "template_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+      "skill_id": 583,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        8,
+        "configured_positions",
+        2
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        114
+      ],
+      "conditional_pointer": [
+        "rows",
+        114
+      ],
+      "selected_pointer": [
+        "rows",
+        114
+      ],
+      "gap_pointer": [
+        "rows",
+        60
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奇朋洛依",
+      "template_id": 168,
+      "position": 115,
+      "template_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+      "skill_id": 583,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        8,
+        "configured_positions",
+        3
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        115
+      ],
+      "conditional_pointer": [
+        "rows",
+        115
+      ],
+      "selected_pointer": [
+        "rows",
+        115
+      ],
+      "gap_pointer": [
+        "rows",
+        61
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "格林巴肯",
+      "template_id": 981,
+      "position": 334,
+      "template_sha256": "181513c2f705399a0ea75e9819b651c49d3eb15f2c259d4994e60efeb7255f67",
+      "skill_id": 600,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        9,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        334
+      ],
+      "conditional_pointer": [
+        "rows",
+        334
+      ],
+      "selected_pointer": [
+        "rows",
+        334
+      ],
+      "gap_pointer": [
+        "rows",
+        216
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "雷恩巴肯",
+      "template_id": 982,
+      "position": 335,
+      "template_sha256": "18cf048ec2c36992a7ad1588a22d84ac727cc0f467d10d166661c3f93cc079e9",
+      "skill_id": 600,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        9,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        335
+      ],
+      "conditional_pointer": [
+        "rows",
+        335
+      ],
+      "selected_pointer": [
+        "rows",
+        335
+      ],
+      "gap_pointer": [
+        "rows",
+        217
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "法亞巴肯",
+      "template_id": 983,
+      "position": 336,
+      "template_sha256": "1f0bdf56261f92db7aef2567774f85d8b3784e4f3428e0b396e3f6383fe6c439",
+      "skill_id": 600,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        9,
+        "configured_positions",
+        2
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        336
+      ],
+      "conditional_pointer": [
+        "rows",
+        336
+      ],
+      "selected_pointer": [
+        "rows",
+        336
+      ],
+      "gap_pointer": [
+        "rows",
+        218
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奇歐巴肯",
+      "template_id": 984,
+      "position": 337,
+      "template_sha256": "1fb1f6cac337d180c399055e1a9fadee9944ad550428066ca8dcc6468dc0415f",
+      "skill_id": 600,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        9,
+        "configured_positions",
+        3
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        337
+      ],
+      "conditional_pointer": [
+        "rows",
+        337
+      ],
+      "selected_pointer": [
+        "rows",
+        337
+      ],
+      "gap_pointer": [
+        "rows",
+        219
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "弗麗雅",
+      "template_id": 148,
+      "position": 104,
+      "template_sha256": "20a33d53c4435355ea3478b80d6491ccba7b3c2dd9c81485ebadf4c7239ea6f6",
+      "skill_id": 625,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        10,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        104
+      ],
+      "conditional_pointer": [
+        "rows",
+        104
+      ],
+      "selected_pointer": [
+        "rows",
+        104
+      ],
+      "gap_pointer": [
+        "rows",
+        50
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "弗麗露",
+      "template_id": 149,
+      "position": 105,
+      "template_sha256": "fe52d340cfdc11a7ba29551195f5dd895c6612b70c5a7dc1524b0f6e66b44357",
+      "skill_id": 625,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        10,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        105
+      ],
+      "conditional_pointer": [
+        "rows",
+        105
+      ],
+      "selected_pointer": [
+        "rows",
+        105
+      ],
+      "gap_pointer": [
+        "rows",
+        51
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "倫迪",
+      "template_id": 160,
+      "position": 107,
+      "template_sha256": "d4690bfee86acbab00f232dc9fe3ada50136c6545a1ea86a702863e923822d27",
+      "skill_id": 627,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        11,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        107
+      ],
+      "conditional_pointer": [
+        "rows",
+        107
+      ],
+      "selected_pointer": [
+        "rows",
+        107
+      ],
+      "gap_pointer": [
+        "rows",
+        53
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "烏力王",
+      "template_id": 170,
+      "position": 117,
+      "template_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+      "skill_id": 631,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        12,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        117
+      ],
+      "conditional_pointer": [
+        "rows",
+        117
+      ],
+      "selected_pointer": [
+        "rows",
+        117
+      ],
+      "gap_pointer": [
+        "rows",
+        63
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "哈沃恩",
+      "template_id": 176,
+      "position": 123,
+      "template_sha256": "3cece217ad44ebee6853d39fa4bd4b40d5ccf56af052f258609841b705a4e610",
+      "skill_id": 632,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        13,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        123
+      ],
+      "conditional_pointer": [
+        "rows",
+        123
+      ],
+      "selected_pointer": [
+        "rows",
+        123
+      ],
+      "gap_pointer": [
+        "rows",
+        66
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "哈沃斯",
+      "template_id": 177,
+      "position": 124,
+      "template_sha256": "7301c5c38db162942a2c25a5a75c83381f85355775b0abd251ca8e0e291b01af",
+      "skill_id": 632,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        13,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        124
+      ],
+      "conditional_pointer": [
+        "rows",
+        124
+      ],
+      "selected_pointer": [
+        "rows",
+        124
+      ],
+      "gap_pointer": [
+        "rows",
+        67
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "黑烏力王",
+      "template_id": 1147,
+      "position": 455,
+      "template_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+      "skill_id": 635,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        14,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        455
+      ],
+      "conditional_pointer": [
+        "rows",
+        455
+      ],
+      "selected_pointer": [
+        "rows",
+        455
+      ],
+      "gap_pointer": [
+        "rows",
+        337
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "萊恩奇夫",
+      "template_id": 178,
+      "position": 125,
+      "template_sha256": "f77f8cb9c3f3228a4d10dd99b2d3734f7c48db9a9e16dcfc02e104a9587e2183",
+      "skill_id": 636,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        15,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        125
+      ],
+      "conditional_pointer": [
+        "rows",
+        125
+      ],
+      "selected_pointer": [
+        "rows",
+        125
+      ],
+      "gap_pointer": [
+        "rows",
+        68
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "萊恩洛克",
+      "template_id": 179,
+      "position": 126,
+      "template_sha256": "b2f5c44344ca8c57c17add435b6350d54bf76e790e86368c86150b3afed85f38",
+      "skill_id": 636,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        15,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        126
+      ],
+      "conditional_pointer": [
+        "rows",
+        126
+      ],
+      "selected_pointer": [
+        "rows",
+        126
+      ],
+      "gap_pointer": [
+        "rows",
+        69
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "巴雅",
+      "template_id": 1180,
+      "position": 460,
+      "template_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+      "skill_id": 637,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        16,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        460
+      ],
+      "conditional_pointer": [
+        "rows",
+        460
+      ],
+      "selected_pointer": [
+        "rows",
+        460
+      ],
+      "gap_pointer": [
+        "rows",
+        342
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "巴特",
+      "template_id": 1181,
+      "position": 461,
+      "template_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+      "skill_id": 637,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        16,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        461
+      ],
+      "conditional_pointer": [
+        "rows",
+        461
+      ],
+      "selected_pointer": [
+        "rows",
+        461
+      ],
+      "gap_pointer": [
+        "rows",
+        343
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "沃克比",
+      "template_id": 1178,
+      "position": 458,
+      "template_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+      "skill_id": 638,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        17,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        458
+      ],
+      "conditional_pointer": [
+        "rows",
+        458
+      ],
+      "selected_pointer": [
+        "rows",
+        458
+      ],
+      "gap_pointer": [
+        "rows",
+        340
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "沃斯姆",
+      "template_id": 1179,
+      "position": 459,
+      "template_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+      "skill_id": 638,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        17,
+        "configured_positions",
+        1
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        459
+      ],
+      "conditional_pointer": [
+        "rows",
+        459
+      ],
+      "selected_pointer": [
+        "rows",
+        459
+      ],
+      "gap_pointer": [
+        "rows",
+        341
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH",
+      "official_same_deployment_verified": false
+    },
+    {
+      "name": "奈坎特",
+      "template_id": 1186,
+      "position": 465,
+      "template_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+      "skill_id": 640,
+      "slot_index": 2,
+      "skill_pointer": [
+        "rows",
+        18,
+        "configured_positions",
+        0
+      ],
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        465
+      ],
+      "conditional_pointer": [
+        "rows",
+        465
+      ],
+      "selected_pointer": [
+        "rows",
+        465
+      ],
+      "gap_pointer": [
+        "rows",
+        347
+      ],
+      "selected_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "selected_positive_routes": 0,
+      "selected_double_flag_routes": 0,
+      "selected_lv1_double_flag_routes": 0,
+      "saved_reward_instance_id": null,
+      "prior_gap_state": "OTHER_SOURCE_REFERENCES_NOT_OFFICIAL_ACQUISITION",
+      "official_same_deployment_verified": false
+    }
+  ],
+  "summary": {
+    "configured_positions": 37,
+    "exact_shared_template_rows": 37,
+    "positive_route_templates": 4,
+    "double_flag_templates": 0,
+    "level1_double_flag_templates": 0,
+    "saved_reward_templates": 0,
+    "prior_other_source_references": 25,
+    "prior_no_qualified_reference": 12,
+    "new_original_bytes": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "The 12 prior no-qualified-reference positions and 25 other-source-only positions are old matrix states, not current strict gap totals. Prioritize fresh distinct acquisition evidence; no repeat extraction of saved members."
+}
