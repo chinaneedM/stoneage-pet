@@ -1,0 +1,29 @@
+name: PET HF46 Dadi route identity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json'
+      - 'tools/verify_pet_hf46_dadi_route_identity.py'
+      - '.github/workflows/pet-hf46-dadi-route-identity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
+            /research/pets/PET-HIGH-FIRST-92-DATED-CATALOGUE-CROSSWALK-R1.json
+      - run: python3 tools/verify_pet_hf46_dadi_route_identity.py --probe
