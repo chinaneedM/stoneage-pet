@@ -1,0 +1,166 @@
+{
+  "schema": "stoneage.pet.cn2011_2012.circus_reward_threshold_delta.r1",
+  "date": "2026-12-04",
+  "pet_base": "a46be95989698dff4f9eef3abedf9418f9871f72",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Dated mainland PC operator-style announcements, no native script or runtime.",
+  "pins": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-CN2011-DUAL-VERSION-CIRCUS-REWARD-WITNESS-R1.json",
+      "blob": "2104a89579614b58b2d4b929893e00d21ae96944"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/recovered/STONEAGE-PET89-YEAR2012-CN-PET-CAPTURE-TW-OFFICIAL-CLIENT-RELAY-REGIONAL-GATES-R1.json",
+      "blob": "6c65b2daf1d92db882ce6a5d99b99abb63368b25"
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-34-CN2011-2012-PERIOD-FIELD-WITNESSES-R1.json",
+      "blob": "46364ecdb9c75791c1b11a4901e5191fbd701868"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dec28",
+      "date": "2011-12-28",
+      "url": "https://games.sina.com.cn/o/n/2011-12-28/1414567122.shtml",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reuse": "existing pinned receipt"
+    },
+    {
+      "id": "dec31",
+      "date": "2011-12-31",
+      "url": "https://news.17173.com/content/2011-12-31/20111231145625469.shtml",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reuse": "not returned by bounded URL search"
+    },
+    {
+      "id": "jan06",
+      "date": "2012-01-06",
+      "url": "https://news.17173.com/content/2012-01-06/20120106113307050.shtml",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reuse": "not returned by bounded URL search"
+    },
+    {
+      "id": "feb03",
+      "date": "2012-02-03",
+      "url": "https://news.cntv.cn/20120203/100028.shtml",
+      "access": "DIRECT_RENDERED_TEXT",
+      "reuse": "existing PET89 source"
+    }
+  ],
+  "activity_variants": [
+    {
+      "source": "dec28",
+      "target_level": 120,
+      "temporary_bound_pet_count": 3,
+      "duration_days": 7,
+      "attribute_gate": true,
+      "exact_attribute_thresholds": null,
+      "npc": "马戏团团长",
+      "location": "玛丽娜斯的村长家",
+      "reward_by_version": {
+        "CN2.5": "塔斯夫",
+        "CN8.5": "怀肯沃"
+      }
+    },
+    {
+      "source": "dec31",
+      "target_level": 140,
+      "temporary_bound_pet_count": null,
+      "duration_days": null,
+      "attribute_gate": true,
+      "exact_attribute_thresholds": null,
+      "npc": "马戏团团长",
+      "location": "玛丽娜丝长老家",
+      "reward_by_version": {
+        "CN2.5": "塔斯夫",
+        "CN8.5": "怀肯沃"
+      }
+    },
+    {
+      "source": "jan06",
+      "target_level": null,
+      "temporary_bound_pet_count": null,
+      "duration_days": null,
+      "attribute_gate": null,
+      "reward_names": [
+        "塔斯夫",
+        "怀肯沃"
+      ],
+      "reward_by_version": null
+    },
+    {
+      "source": "feb03",
+      "target_level": null,
+      "temporary_bound_pet_count": null,
+      "duration_days": null,
+      "attribute_gate": null,
+      "npc": "马戏团团长",
+      "location": "玛丽娜丝渔村",
+      "reported_deadline": "2月9日前",
+      "deadline_time": null,
+      "reward_by_version": {
+        "CN2.5": "塔斯夫",
+        "CN8.5": "怀肯沃"
+      },
+      "additional_random_reward_labels": [
+        "麒麟的牙骨",
+        "貔貅的牙骨"
+      ]
+    }
+  ],
+  "threshold_conflict": {
+    "printed_levels": [
+      120,
+      140
+    ],
+    "publication_dates": [
+      "2011-12-28",
+      "2011-12-31"
+    ],
+    "same_event_config_verified": false,
+    "actual_threshold_change_verified": false,
+    "explanation": null,
+    "qualification": "Keep both reports as distinct dated variants; neither takes precedence as native rule. Do not transfer seven days or three pets to Dec31."
+  },
+  "other_acquisition": {
+    "source": "jan06",
+    "name": "波奇肯",
+    "reported_route": "充值排行榜赠宠",
+    "reported_elements": [
+      8,
+      2,
+      0,
+      0
+    ],
+    "element_order": [
+      "earth",
+      "water",
+      "fire",
+      "wind"
+    ],
+    "exact_rank": null,
+    "exact_cost": null,
+    "version": null,
+    "actual_grant_verified": false,
+    "native_pet_id": null
+  },
+  "summary": {
+    "new_direct_rendered_pages": 2,
+    "reused_pages": 2,
+    "new_named_reward_roles": 1,
+    "new_threshold_conflicts": 1,
+    "new_actual_numeric_pet_panels": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Portal headings may label related products; article explicitly names PC dual versions. No source independence or exact original build proved.",
+    "No native event handler, actual grant, rank threshold or original growth fields.",
+    "No duplicate pet count for the recurring event."
+  ],
+  "original_assets_published": false,
+  "next": "Seek original named reward script and exact level/attribute gates only if a source emerges; otherwise move to distinct residual source field."
+}
