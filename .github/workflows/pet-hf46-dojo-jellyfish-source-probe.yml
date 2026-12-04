@@ -1,0 +1,32 @@
+name: PET HF46 dojo jellyfish source probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/HF46-dojo-jellyfish-source-probe-plan-r1.json'
+      - 'tools/pet_hf46_dojo_jellyfish_source_probe.py'
+      - '.github/workflows/pet-hf46-dojo-jellyfish-source-probe.yml'
+permissions:
+  contents: read
+jobs:
+  verify-and-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+      - run: python3 tools/pet_hf46_dojo_jellyfish_source_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hf46-dojo-jellyfish-source-probe
+          path: hf46-dojo-jellyfish-source-probe.json
+          retention-days: 14
+          if-no-files-found: error
