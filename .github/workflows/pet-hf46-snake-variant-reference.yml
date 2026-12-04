@@ -1,0 +1,19 @@
+name: PET HF46 snake variant reference
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-snake-variant-reference-r1.json'
+      - 'tools/verify_pet_hf46_snake_variant_reference.py'
+      - '.github/workflows/pet-hf46-snake-variant-reference.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_pet_hf46_snake_variant_reference.py
