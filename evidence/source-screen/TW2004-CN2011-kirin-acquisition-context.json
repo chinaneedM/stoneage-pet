@@ -1,0 +1,252 @@
+{
+  "schema": "stoneage.pet.kirin_period_acquisition_context.r1",
+  "date": "2026-12-04",
+  "status": "BOUNDED_PERIOD_CONTEXT_NOT_OFFICIAL_DEPLOYMENT",
+  "parent": {
+    "pet_commit": "996f543d298668069976703c5884aefea801abf7",
+    "governance_commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831"
+  },
+  "prior_references": [
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-14-TW85-PERIOD-CLAIMS-R1.json",
+      "blob": "35e9597e2b01fbc73670932116f3099130b34a84",
+      "pointer": [
+        "observations",
+        1
+      ],
+      "qualification": "Same 2004 article already indexed for ants; extract omitted Kirin context only."
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "commit": "996f543d298668069976703c5884aefea801abf7",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7",
+      "pointer": [
+        "indexed_leads",
+        0
+      ],
+      "qualification": "Three skill names already indexed; reuse the same source, add only recipe and learning context."
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-63-VARIANT-PERIOD-WITNESSES-R1.json",
+      "blob": "5affe17f1f280214e5a7fd41f8299912405bda10",
+      "pointer": [
+        "documentary_sources",
+        "black2005"
+      ],
+      "qualification": "Same skill compilation already indexed for black chicken; add only Kirin effects and inheritance claims."
+    },
+    {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-CN50-CN85-NATIVE-NAME-CROSSWALK-R1.json",
+      "blob": "74c0c112fed4597ee8135228625b7c3fea81a245",
+      "qualification": "Compiled-name observation 摩洛索思 with face 28584, slot 431, ordinal 488; name-only candidate, no event-to-album binding."
+    }
+  ],
+  "preflight": {
+    "method": "Bounded default-branch GitHub indexed search in both repositories for nid=249, sn=1340, 摩洛索思, 摩洛索恩, article IDs 1253469949 and 20110201102941509, 贺岁排行榜, 预充排行榜; existing receipts inspected at exact commits.",
+    "new_article_id_hits": [
+      0,
+      0
+    ],
+    "exact_tracked_tree_scan_performed": false,
+    "qualification": "No indexed hit is not proof of novelty across full history; retain exact URL pointers and avoid claiming independent publishers or species count."
+  },
+  "rows": [
+    {
+      "name": "麒麟",
+      "url": "https://www.games.idv.tw/news.php?nid=249",
+      "date": "2004-12-25",
+      "region": "TW",
+      "qualification": "CONTEMPORARY_PRESS_INDEXED_PLAN_DIRECT_OPEN_FAILED",
+      "existing_source": true,
+      "reported_role": "Fifth sacred beast",
+      "reported_acquisition": "Special limited availability spanning the 2005 New Year, no exact dates stated.",
+      "actual_grant_verified": false,
+      "source_bytes_sha256": null
+    },
+    {
+      "name": "摩洛索思",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=15&parent=3410&sn=2256",
+      "date": "2005-03-25",
+      "edit_date": "2005-03-30",
+      "region": "TW",
+      "qualification": "PERIOD_PLAYER_GUIDE_INDEXED_TEXT",
+      "existing_source": true,
+      "reported_npc": {
+        "place": "北島 SBC本部",
+        "coordinate": [
+          56,
+          50
+        ]
+      },
+      "reported_skill_learning": [
+        {
+          "skill": "祝福",
+          "item": "洛河之泉",
+          "example_materials": [
+            [
+              "回復",
+              10
+            ],
+            [
+              "花",
+              10
+            ],
+            [
+              "水",
+              10
+            ]
+          ]
+        },
+        {
+          "skill": "詛咒",
+          "item": "凱森之泉",
+          "example_materials": [
+            [
+              "復活",
+              10
+            ],
+            [
+              "葉",
+              10
+            ],
+            [
+              "水",
+              10
+            ]
+          ]
+        },
+        {
+          "skill": "力固四方",
+          "item": "四方結晶",
+          "example_materials": [
+            [
+              "地",
+              10
+            ],
+            [
+              "水",
+              10
+            ],
+            [
+              "火",
+              10
+            ],
+            [
+              "風",
+              10
+            ]
+          ]
+        }
+      ],
+      "qualification_detail": "Author describes examples using 凱比 and personal/family reputation above 10000/300000; not established mandatory recipe grades, minimum reputation or success probabilities. Reply reports grade 9 also possible. These are learned skills, not birth skills.",
+      "source_bytes_sha256": null
+    },
+    {
+      "name": "摩洛索斯",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1340",
+      "date": "2005-04-24",
+      "date_kind": "prior recorded visible edit date",
+      "region": "TW",
+      "qualification": "PERIOD_PLAYER_COMPILATION_INDEXED_TEXT",
+      "existing_source": true,
+      "reported_skill_effects": [
+        {
+          "skill": "詛咒",
+          "effect": "reduces one opposing row's resistance; possible fear/immobility",
+          "inheritable": false
+        },
+        {
+          "skill": "祝福",
+          "effect": "raises one allied row's resistance",
+          "inheritable": false
+        },
+        {
+          "skill": "力固四方",
+          "effect": "one turn wait, element conversion with claimed 100% battlefield advantage",
+          "inheritable": false
+        }
+      ],
+      "qualification_detail": "Literal player claims only; no native skill ID, formula, execution or inheritance verification.",
+      "source_bytes_sha256": null
+    },
+    {
+      "name": "摩洛索恩",
+      "url": "https://games.sina.com.cn/o/n/2011-01-19/1253469949.shtml",
+      "date": "2011-01-19",
+      "region": "CN",
+      "operator": "CINS 胜思网络",
+      "qualification": "DIRECT_PERIOD_OPERATOR_PROMOTION_VIA_PRESS",
+      "existing_source": null,
+      "locator": "lines 41–57, 61–67",
+      "event": {
+        "label": "预充排行榜",
+        "start": "2011-01-05",
+        "final_date": "2011-01-19",
+        "phase": 5,
+        "reward": "摩洛索恩",
+        "prior_reward_names": [
+          "凯恩",
+          "美拉",
+          "菲奇亚",
+          "佩露夏"
+        ]
+      },
+      "actual_grant_verified": false,
+      "source_bytes_sha256": null
+    },
+    {
+      "name": "摩洛索思",
+      "url": "https://news.17173.com/content/2011-02-01/20110201102941509.shtml?__stay_on_pc=",
+      "date": "2011-02-01",
+      "region": "CN",
+      "operator": "CINS 胜思网络",
+      "qualification": "DIRECT_PERIOD_OPERATOR_PROMOTION_VIA_PRESS",
+      "existing_source": null,
+      "locator": "lines 19–50; distinguish unrelated game-link footer from article",
+      "event": {
+        "label": "贺岁排行榜",
+        "start": "2011-01-31",
+        "end": "2011-02-09",
+        "phase": 5,
+        "phase_start": "2011-02-08",
+        "phase_end": "2011-02-09",
+        "reward": "摩洛索思",
+        "reported_rule": "Highest prepaid amount in each phase; promised account award after activity ends, collect after public beta."
+      },
+      "actual_grant_verified": false,
+      "source_bytes_sha256": null
+    }
+  ],
+  "boundaries": {
+    "exact_build": null,
+    "official_template_id": null,
+    "official_birth_panel": null,
+    "official_growth": null,
+    "official_birth_skills": null,
+    "same_identity_across_name_variants_verified": false,
+    "actual_reward_verified": false,
+    "original_runtime_executed": false,
+    "original_assets_published": false,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "next": "Seek a distinct original PC reward confirmation, numbered native asset binding or exact official master; do not repeat the three reused articles. Otherwise advance another R124 residual name.",
+  "original_assets_published": false,
+  "validation_history": [
+    {
+      "head": "52c249848f2dc9fd3726b8108676bec200b17d0d",
+      "run_id": 47268245375,
+      "job_id": 144824159673,
+      "result": "failure",
+      "cause": "Existing load() requires original_assets_published=false at receipt top level; previous receipt put it only in boundaries.",
+      "correction": "Add explicit top-level false and update exact blob pin; preserve all five source rows and checks."
+    }
+  ]
+}
