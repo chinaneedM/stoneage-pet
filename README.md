@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 Molasi context residual](evidence/asset-comparison/HF46-molasi-context-residual-r1.json): existing HF49 exact-fingerprint 908 quest-intermediate reference, not permanent possession; seven insufficient context rows remain residual, two inaccessible indexed leads not accepted or preflighted. Bounded historical index 80/102, 22 remaining (eight prior special roles and 14 others). No new original bytes or official grants. NEXT distinct qualified sources for remaining 14, no repeated catalogue batches.
+
 - [HF46 task and egg role residual](evidence/asset-comparison/HF46-task-egg-role-residual-r1.json): later configured Mare reward 2547→401 linked by exact fingerprint, original screenshot cannot distinguish 401/718. Historical index 79/102, 23 residual including five temporary-task and three egg/hatch role candidates; 15 other residuals. No original bytes, permanent acquisition promotion or hatch verification. NEXT distinct original handover/hatch evidence when available; prioritize other residuals.
 
 - [HF46 archived reward residual](evidence/asset-comparison/HF46-acquisition-archived-reward-residual-r1.json): four saved trainer-script literal links (161–164, instances 2481–2484), seven existing documentary references (90,96,55,56,993,994,1133). Bounded historical index 78/102 including 67 previously accepted; 24 unlinked residual positions. Distinguish saved configuration, conditional encounter, historical reward documentation and actual deployment. No new original bytes or official grants. NEXT distinct evidence for 24, retain task and egg boundaries.

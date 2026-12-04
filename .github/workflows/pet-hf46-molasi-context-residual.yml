@@ -1,0 +1,30 @@
+name: PET HF46 Molasi context residual
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-molasi-context-residual-r1.json'
+      - 'tools/verify_pet_hf46_molasi_context_residual.py'
+      - '.github/workflows/pet-hf46-molasi-context-residual.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-49-DATED-PC-ACQUISITION-GAP-R1.json
+            /research/pets/PET-HIGH-FIRST-86-TASK-ACQUISITION-BOUNDARIES-R1.json
+            /research/pets/PET-HIGH-FIRST-83-LATE-PC-ACQUISITION-REFERENCES-R1.json
+      - run: python3 tools/verify_pet_hf46_molasi_context_residual.py
