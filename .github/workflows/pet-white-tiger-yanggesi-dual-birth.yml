@@ -1,0 +1,31 @@
+name: PET white tiger and Yanggesi dual birth
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/TW-white-tiger-yanggesi-dual-birth-model.json'
+      - 'tools/verify_pet_white_tiger_yanggesi_dual_birth.py'
+      - '.github/workflows/pet-white-tiger-yanggesi-dual-birth.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json
+            /tools/stoneage_pet_growth_model.py
+            /tools/stoneage_pet_detail30_base_panel.py
+            /tools/stoneage_player_growth_model.py
+      - run: python3 tools/verify_pet_white_tiger_yanggesi_dual_birth.py
