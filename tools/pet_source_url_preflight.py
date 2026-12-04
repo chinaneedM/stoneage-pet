@@ -215,6 +215,15 @@ def selftest():
         assert {old, later_receipt} <= paths, (source, paths)
         assert hit["decision"] == "REUSE_OR_INSPECT_EXISTING_POINTERS"
     field_overlaps(ROOT)
+    ice_path = "evidence/source-screen/TW2016-aizhuoen-paired-growth-witness.json"
+    ice = json.loads(git(ROOT, "show", "HEAD:" + ice_path))
+    pre = ice["preflight"]
+    for url in pre["required_no_matches_urls"]:
+        prior = report(url, ROOT, ref=pre["exact_active_base_ref"])
+        assert not prior["active"]["hits"], ("ice-dragon prior-reference collision; inspect existing fields", prior)
+    current = report(ice["source"]["url"], ROOT)
+    assert any(hit["path"] == ice_path and hit.get("pointer") == ["source", "url"]
+               for hit in current["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
