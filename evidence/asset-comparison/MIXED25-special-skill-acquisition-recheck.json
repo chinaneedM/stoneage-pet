@@ -1,0 +1,246 @@
+{
+  "schema": "stoneage.pet.saved_special_skill_acquisition_recheck.r1",
+  "date": "2026-12-04",
+  "pet_base": "9f04e301aff0c33c1a49e73350766861c43d3d23",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "parent": {
+    "path": "evidence/asset-comparison/MIXED25-special-skill-field-crosswalk.json",
+    "blob": "bf7ac56148a31a19d2b105a406d4ea79284abfa9"
+  },
+  "scope": "Existing evidence recheck of twelve historical HF46 no-qualified-reference slots. Five exact saved-template fingerprint reference links; operator item name context only. Not an exhaustive repository scan, not official grant/capture or deployment certification.",
+  "rows": [
+    {
+      "name": "凱恩",
+      "template_id": 918,
+      "template_sha256": "ec99430415c9df622f519608b612b260ac2851b31d2a773928ca13142f4c6c19",
+      "parent_pointer": [
+        "rows",
+        7
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-54-summary-conflicts.json",
+        "blob": "b01b8981ccaa46b682e96b4c5d0e228e2f63295c",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "acquisition_field": "reported_acquisition",
+      "reported_acquisition": [
+        "歡慶週年轉轉樂(絕版)",
+        "夏季轉轉樂(絕版)"
+      ],
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "布爾摩",
+      "template_id": 169,
+      "template_sha256": "cc527ee40d798ece0f98d8f3f5487d0dbb42b0d53295f02418ca32b85752074f",
+      "parent_pointer": [
+        "rows",
+        9
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+        "blob": "5d055b4e45e3517e42ef016f9e0db739f96aa2da",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "勇者大亂鬥活動取得、魔法道館二取得",
+        "capture_verified": false
+      },
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false,
+      "operator_reference": {
+        "path": "evidence/source-screen/TW2012-brawl-operator-rewards.json",
+        "blob": "6dd0b6618c9ef593463433f7a37c41a968d5989e",
+        "pointer": [
+          "rows",
+          8
+        ],
+        "listed_item": "布爾摩盒子(特殊技能:狂暴攻擊)",
+        "listed_points": 180,
+        "actual_grant_verified": false,
+        "qualification": "NAME_CONTEXT_AND_ITEM_LISTING_NOT_DEPLOYMENT_IDENTITY"
+      }
+    },
+    {
+      "name": "艾迪希洛",
+      "template_id": 968,
+      "template_sha256": "5d3f9c8cd989f2448144c7243edeed5806b8c977d08ec17a3b4a6f933e81c3da",
+      "parent_pointer": [
+        "rows",
+        12
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-44-special-first.json",
+        "blob": "1db3ec395d6c4c896f80afe21d8ebf229c1062f6",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "POINTS_OR_LOTTERY_REPORTED",
+        "discontinued": [
+          "商城積分兌換",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ]
+      },
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "烏力王",
+      "template_id": 170,
+      "template_sha256": "5cd409377e74fc89f60abea3393ef4ae59a9edd2b0b450fa8ba7bf63480e162b",
+      "parent_pointer": [
+        "rows",
+        26
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-01-uribo.json",
+        "blob": "912ac438bd7a8501f83043a4b2d606b34b6a976e",
+        "pointer": [
+          "rows",
+          8
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "acquisition_field": "reported_level1_acquisition_context",
+      "reported_acquisition": [
+        "兩週年紀念禮盒包"
+      ],
+      "source_qualification": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "萊恩奇夫",
+      "template_id": 178,
+      "template_sha256": "f77f8cb9c3f3228a4d10dd99b2d3734f7c48db9a9e16dcfc02e104a9587e2183",
+      "parent_pointer": [
+        "rows",
+        30
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-45-lions.json",
+        "blob": "4b66a7c9e3bc486a813925c3a3e9130214a60d08",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "MALL_PACK_AND_POINTS_REPORTED",
+        "pack": "獅王怒吼包",
+        "points_exchange_discontinued": true
+      },
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    }
+  ],
+  "remaining": [
+    {
+      "name": "吉比",
+      "template_id": 910,
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "威伯",
+      "template_id": 1064,
+      "parent_pointer": [
+        "rows",
+        8
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "奇朋菲德",
+      "template_id": 165,
+      "parent_pointer": [
+        "rows",
+        15
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "奇朋亞斯",
+      "template_id": 166,
+      "parent_pointer": [
+        "rows",
+        16
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "奇朋德美",
+      "template_id": 167,
+      "parent_pointer": [
+        "rows",
+        17
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "奇朋洛依",
+      "template_id": 168,
+      "parent_pointer": [
+        "rows",
+        18
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    },
+    {
+      "name": "沃斯姆",
+      "template_id": 1179,
+      "parent_pointer": [
+        "rows",
+        35
+      ],
+      "state": "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+    }
+  ],
+  "summary": {
+    "input_old_gap_positions": 12,
+    "existing_catalogue_reference_links": 5,
+    "additional_operator_listing_link": 1,
+    "not_resolved_by_bounded_recheck": 7,
+    "new_independent_sources": 0,
+    "new_original_bytes": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Inspect remaining seven exact names, variants and distinct source fields with committed-tree preflight before new research. Avoid repeated acquisition-source intake for these five."
+}

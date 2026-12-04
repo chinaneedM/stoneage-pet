@@ -508,6 +508,47 @@ def selftest():
     assert mirror["readback"]["sha256"] == original["retrieval"]["sha256"]
     assert dadi["brawl_mirror"]["label"] == dadi_pins["brawl"]["name_conflict"]["listed_item"]
     assert dadi["brawl_mirror"]["mapped_pet"] is None
+    recheck_path = "evidence/asset-comparison/MIXED25-special-skill-acquisition-recheck.json"
+    recheck = json.loads(git(ROOT, "show", "HEAD:" + recheck_path))
+    def pinned_recheck(ref):
+        assert git(ROOT, "rev-parse", "HEAD:" + ref["path"]).decode().strip() == ref["blob"]
+        return json.loads(git(ROOT, "show", "HEAD:" + ref["path"]))
+    def at_pointer(obj, keys):
+        for key in keys:
+            obj = obj[key]
+        return obj
+    parent = pinned_recheck(recheck["parent"])
+    expected = {r["template_id"] for r in parent["rows"]
+                if r["prior_gap_state"] == "NO_QUALIFIED_ACQUISITION_REFERENCE_IN_THIS_BATCH"}
+    seen = set()
+    for row in recheck["rows"]:
+        old = at_pointer(parent, row["parent_pointer"])
+        assert old["template_id"] == row["template_id"] and old["template_sha256"] == row["template_sha256"]
+        original = at_pointer(pinned_recheck(row["source"]), row["source"]["pointer"])
+        candidate = at_pointer(original, row["candidate_pointer"])
+        assert row["name"] == original["name"] == old["name"]
+        assert candidate["template_id"] == row["template_id"] and candidate["row_sha256"] == row["template_sha256"]
+        assert original[row["acquisition_field"]] == row["reported_acquisition"]
+        assert candidate["role"] == row["source_qualification"] and row["official_acquisition_verified"] is False
+        if "operator_reference" in row:
+            op = row["operator_reference"]
+            listed = at_pointer(pinned_recheck(op), op["pointer"])
+            assert listed["pet_name"] == row["name"] and listed["listed_points"] == op["listed_points"] == 180
+            assert listed["item_label"] == op["listed_item"] and listed["actual_grant_verified"] is op["actual_grant_verified"] is False
+        assert row["template_id"] not in seen
+        seen.add(row["template_id"])
+    assert seen == {918, 169, 968, 170, 178}
+    remaining = set()
+    for row in recheck["remaining"]:
+        old = at_pointer(parent, row["parent_pointer"])
+        assert old["template_id"] == row["template_id"] and old["name"] == row["name"]
+        assert row["state"] == "NOT_RESOLVED_BY_BOUNDED_RECHECK"
+        remaining.add(row["template_id"])
+    assert seen.isdisjoint(remaining) and seen | remaining == expected and len(remaining) == 7
+    assert recheck["summary"] == {"input_old_gap_positions": 12, "existing_catalogue_reference_links": 5,
+                                 "additional_operator_listing_link": 1, "not_resolved_by_bounded_recheck": 7,
+                                 "new_independent_sources": 0, "new_original_bytes": 0, "official_closures": 0}
+    assert recheck["original_assets_published"] is False
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
