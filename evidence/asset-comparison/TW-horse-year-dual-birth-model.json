@@ -1,0 +1,144 @@
+{
+  "schema": "stoneage.pet.horse_year_dual_birth_model.r1",
+  "date": "2026-12-04",
+  "pet_base": "043e9a4a979c2dc47f234880c486979e43ad8388",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Reused player catalogue zero-rebirth level-one panels, two saved base vectors under one later-PC conditional projection; not same-deployment identity.",
+  "sources": {
+    "evidence/source-screen/TW-catalogue-30-horse-year-part1.json": "cfc8a9133dc73c91848154a8021856df3d79d1e1",
+    "evidence/source-screen/TW-catalogue-30-horse-year-part2.json": "751fb93bb40dc19f089c79595b36e59ec3a07603"
+  },
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2",
+    "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+  },
+  "prior_growth_receipt": {
+    "path": "candidates/R25-overlay-chain/R25-V2-growth-receipt.json",
+    "blob": "f19a3c51bca65074f7dd2d1e5ca55be97e22810b",
+    "note": "Earlier bounded 29-sample replay; overlap not counted as new observations."
+  },
+  "rows": [
+    {
+      "template_id": 901,
+      "name": "葛雷基歐",
+      "claimed_base": [
+        24,
+        40,
+        27,
+        22
+      ],
+      "saved_base": [
+        26,
+        40,
+        27,
+        22
+      ],
+      "initnum": 39,
+      "claimed_distinct_panels": 2206,
+      "saved_distinct_panels": 2157,
+      "counts": {
+        "both": 27,
+        "claimed_only": 0,
+        "saved_only": 1,
+        "neither": 16
+      }
+    },
+    {
+      "template_id": 902,
+      "name": "葛雷洛比",
+      "claimed_base": [
+        27,
+        40,
+        24,
+        22
+      ],
+      "saved_base": [
+        29,
+        40,
+        24,
+        22
+      ],
+      "initnum": 39,
+      "claimed_distinct_panels": 2258,
+      "saved_distinct_panels": 2231,
+      "counts": {
+        "both": 28,
+        "claimed_only": 1,
+        "saved_only": 2,
+        "neither": 6
+      }
+    },
+    {
+      "template_id": 903,
+      "name": "葛雷吉鲁",
+      "claimed_base": [
+        24,
+        44,
+        24,
+        22
+      ],
+      "saved_base": [
+        26,
+        44,
+        24,
+        22
+      ],
+      "initnum": 39,
+      "claimed_distinct_panels": 2244,
+      "saved_distinct_panels": 2075,
+      "counts": {
+        "both": 30,
+        "claimed_only": 0,
+        "saved_only": 0,
+        "neither": 7
+      }
+    },
+    {
+      "template_id": 904,
+      "name": "葛雷馬恩",
+      "claimed_base": [
+        23,
+        40,
+        22,
+        30
+      ],
+      "saved_base": [
+        25,
+        40,
+        22,
+        30
+      ],
+      "initnum": 39,
+      "claimed_distinct_panels": 2105,
+      "saved_distinct_panels": 2141,
+      "counts": {
+        "both": 27,
+        "claimed_only": 2,
+        "saved_only": 1,
+        "neither": 2
+      }
+    }
+  ],
+  "summary": {
+    "catalogue_positions": 240,
+    "eligible_positions": 150,
+    "parameter_compositions": 1430000,
+    "both": 112,
+    "claimed_only": 3,
+    "saved_only": 4,
+    "neither": 31,
+    "prior_claimed_multiplicity_discrepancies": 0,
+    "new_independent_sources": 0,
+    "new_observations": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "All positions retain source multiplicity; not independent specimens or probabilities.",
+    "Saved comparison transfers only the base-vector difference under the same later-PC model and initnum 39; this is not verified native execution.",
+    "No original deployment or authoritative birth range selected."
+  ],
+  "original_assets_published": false,
+  "next": "Seek distinct same-deployment original birth or grant evidence; otherwise rotate to another unresolved field. Do not repeat these four catalogue tables."
+}
