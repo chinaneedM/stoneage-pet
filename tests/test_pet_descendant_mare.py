@@ -4,6 +4,8 @@ import struct
 import unittest
 from pathlib import Path
 
+from tools.pet_mare_period_growth import compare_panels, replay_intermediate_example
+
 RECEIPT=Path(__file__).resolve().parents[1]/"evidence/source-screen/descendant-mare-cultivation.json"
 
 def f32(x):
@@ -129,6 +131,22 @@ class CultivationTest(unittest.TestCase):
         self.assertFalse(cap["same_official_deployment_verified"])
         self.assertFalse(cap["original_runtime_executed"])
         self.assertEqual(cap["official_closures"], 0)
+
+    def test_period_panels_keep_birth_and_growth_conditions_separate(self):
+        data = json.loads(RECEIPT.with_name("CN2002-2012-mare-panel-progression.json").read_text())
+        baseline = json.loads(RECEIPT.with_name("descendant-mare-base-panel-growth.json").read_text())
+        comparison = data["descendant_comparison"]
+        report = data["level_report"]
+        panels = report["selected_panels"]
+        level_1 = [tuple(row) for row in comparison["level_1_panels"]]
+        self.assertEqual(compare_panels(baseline, level_1, panels["2"]), comparison["projection"])
+        self.assertEqual(replay_intermediate_example(comparison["intermediate_example"], baseline),
+                         (tuple(panels["1"]), tuple(panels["2"])))
+        self.assertEqual(report["identical_repeated_levels"], {"21": 2, "35": 2})
+        self.assertEqual(report["missing_in_reported_span"], [18])
+        self.assertNotIn("79", panels)
+        self.assertFalse(data["second_generation_numeric_panel_available"])
+        self.assertEqual(data["official_closures"], 0)
 
 if __name__=="__main__":
     unittest.main()
