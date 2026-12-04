@@ -19,6 +19,11 @@
       "repository": "chinaneedM/stoneage-rebuild",
       "path": "research/pets/PET-HIGH-FIRST-34-CN2011-2012-PERIOD-FIELD-WITNESSES-R1.json",
       "blob": "46364ecdb9c75791c1b11a4901e5191fbd701868"
+    },
+    {
+      "repository": "chinaneedM/stoneage-pet",
+      "path": "evidence/source-screen/CN2011-2012-training-reward-context.json",
+      "blob": "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2"
     }
   ],
   "sources": [
@@ -34,7 +39,7 @@
       "date": "2011-12-31",
       "url": "https://news.17173.com/content/2011-12-31/20111231145625469.shtml",
       "access": "DIRECT_RENDERED_TEXT",
-      "reuse": "not returned by bounded URL search"
+      "reuse": "Same article wording as accepted DEC31 Sina report; zero new threshold evidence."
     },
     {
       "id": "jan06",
@@ -48,84 +53,31 @@
       "date": "2012-02-03",
       "url": "https://news.cntv.cn/20120203/100028.shtml",
       "access": "DIRECT_RENDERED_TEXT",
-      "reuse": "existing PET89 source"
-    }
-  ],
-  "activity_variants": [
-    {
-      "source": "dec28",
-      "target_level": 120,
-      "temporary_bound_pet_count": 3,
-      "duration_days": 7,
-      "attribute_gate": true,
-      "exact_attribute_thresholds": null,
-      "npc": "马戏团团长",
-      "location": "玛丽娜斯的村长家",
-      "reward_by_version": {
-        "CN2.5": "塔斯夫",
-        "CN8.5": "怀肯沃"
-      }
+      "reuse": "Existing PET89 and accepted FEB01 Sina article with same body."
     },
     {
-      "source": "dec31",
-      "target_level": 140,
-      "temporary_bound_pet_count": null,
-      "duration_days": null,
-      "attribute_gate": true,
-      "exact_attribute_thresholds": null,
-      "npc": "马戏团团长",
-      "location": "玛丽娜丝长老家",
-      "reward_by_version": {
-        "CN2.5": "塔斯夫",
-        "CN8.5": "怀肯沃"
-      }
-    },
-    {
-      "source": "jan06",
-      "target_level": null,
-      "temporary_bound_pet_count": null,
-      "duration_days": null,
-      "attribute_gate": null,
-      "reward_names": [
-        "塔斯夫",
-        "怀肯沃"
+      "id": "jan04",
+      "date": "2012-01-04",
+      "url": "https://games.sina.com.cn/o/n/2012-01-04/1721569799.shtml",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        272,
+        276
       ],
-      "reward_by_version": null
+      "reuse": "Not returned by bounded source URL search."
     },
     {
-      "source": "feb03",
-      "target_level": null,
-      "temporary_bound_pet_count": null,
-      "duration_days": null,
-      "attribute_gate": null,
-      "npc": "马戏团团长",
-      "location": "玛丽娜丝渔村",
-      "reported_deadline": "2月9日前",
-      "deadline_time": null,
-      "reward_by_version": {
-        "CN2.5": "塔斯夫",
-        "CN8.5": "怀肯沃"
-      },
-      "additional_random_reward_labels": [
-        "麒麟的牙骨",
-        "貔貅的牙骨"
-      ]
+      "id": "oct13",
+      "date": "2011-10-13",
+      "url": "https://game.zol.com.cn/253/2535166.html",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        28,
+        49
+      ],
+      "reuse": "Not returned by bounded source URL/title search."
     }
   ],
-  "threshold_conflict": {
-    "printed_levels": [
-      120,
-      140
-    ],
-    "publication_dates": [
-      "2011-12-28",
-      "2011-12-31"
-    ],
-    "same_event_config_verified": false,
-    "actual_threshold_change_verified": false,
-    "explanation": null,
-    "qualification": "Keep both reports as distinct dated variants; neither takes precedence as native rule. Do not transfer seven days or three pets to Dec31."
-  },
   "other_acquisition": {
     "source": "jan06",
     "name": "波奇肯",
@@ -146,15 +98,18 @@
     "exact_cost": null,
     "version": null,
     "actual_grant_verified": false,
-    "native_pet_id": null
+    "native_pet_id": null,
+    "additional_source": "jan04",
+    "reported_cadence": "WEEKLY",
+    "cadence_qualification": "Weekly recharge event on Jan04; Jan06 says each ranking period. Exact ranking period definition and award thresholds unknown."
   },
   "summary": {
-    "new_direct_rendered_pages": 2,
-    "reused_pages": 2,
-    "new_named_reward_roles": 1,
-    "new_threshold_conflicts": 1,
-    "new_actual_numeric_pet_panels": 0,
-    "official_closures": 0
+    "new_threshold_conflicts": 0,
+    "additional_portal_relay_of_existing_threshold": 1,
+    "additional_named_acquisition_contexts": 2,
+    "original_numeric_pet_panels": 0,
+    "official_closures": 0,
+    "independent_source_count": null
   },
   "limits": [
     "Portal headings may label related products; article explicitly names PC dual versions. No source independence or exact original build proved.",
@@ -162,5 +117,50 @@
     "No duplicate pet count for the recurring event."
   ],
   "original_assets_published": false,
-  "next": "Seek original named reward script and exact level/attribute gates only if a source emerges; otherwise move to distinct residual source field."
+  "next": "Distinct unresolved original PC pet field or native source; reopen chicken rewards only on new rank/selection rules or original grant config.",
+  "source_reuse": {
+    "prior_training_blob": "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2",
+    "prior_pointers": [
+      [
+        "event",
+        "announcements",
+        0
+      ],
+      [
+        "event",
+        "announcements",
+        1
+      ],
+      [
+        "event",
+        "announcements",
+        2
+      ]
+    ],
+    "dec31_sina": "https://games.sina.com.cn/o/n/2011-12-31/1418568954.shtml",
+    "feb01_sina": "https://games.sina.com.cn/o/n/2012-02-01/1203577848.shtml",
+    "new_threshold_conflicts": 0,
+    "correction": "Earlier candidate counted a preexisting conflict as new because URL-only search missed a same-text portal relay. The prior receipt is authoritative; do not add duplicate query rows."
+  },
+  "chicken_family_competition": {
+    "source": "oct13",
+    "reported_names": [
+      "瓦奇肯",
+      "波奇肯",
+      "弗奇肯",
+      "欧奇肯"
+    ],
+    "reported_version": "CN8.5",
+    "reported_route": "全服争霸赛冠军奖励鸡年兽",
+    "reward_selection": null,
+    "individual_grant_guaranteed": null,
+    "actual_grant_verified": false,
+    "reported_boqiken_elements": [
+      8,
+      2,
+      0,
+      0
+    ],
+    "native_pet_ids": null
+  }
 }
