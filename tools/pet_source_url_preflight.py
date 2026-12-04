@@ -124,6 +124,38 @@ def report(url, active, ref="HEAD", archive=None, archive_ref="HEAD"):
     return result
 
 
+def field_overlaps(repo=ROOT, ref="HEAD"):
+    sha = git(repo, "rev-parse", "--verify", ref + "^{commit}").decode().strip()
+    ledger_path = "evidence/source-screen/R124-kirin-beetle-field-overlap.json"
+    ledger = json.loads(git(repo, "show", sha + ":" + ledger_path))
+    assert ledger["original_assets_published"] is False
+    docs = {}
+    for label, pin in ledger["pins"].items():
+        assert git(repo, "rev-parse", sha + ":" + pin["path"]).decode().strip() == pin["blob"]
+        docs[label] = json.loads(git(repo, "show", sha + ":" + pin["path"]))
+    def get(obj, pointer):
+        for step in pointer:
+            obj = obj[step]
+        return obj
+    seen, source_keys = set(), set()
+    for overlap in ledger["overlaps"]:
+        e, l = overlap["earlier"], overlap["later"]
+        er, lr = get(docs[e["pin"]], e["pointer"]), get(docs[l["pin"]], l["pointer"])
+        source = get(docs[e["pin"]], e["source_pointer"])
+        assert lr["name"] in er.get("labels", [er.get("label")])
+        assert url_key(source) == url_key(lr["url"])
+        assert overlap["count_as_independent_source"] is False
+        assert overlap["shared_fields"] and overlap["retained_delta"]
+        key = (l["pin"], tuple(l["pointer"]))
+        assert key not in seen
+        seen.add(key)
+        source_keys.add(url_key(source))
+    assert len(seen) == ledger["summary"]["overlap_links"] == 5
+    assert len(source_keys) == ledger["summary"]["normalized_shared_source_keys"] == 3
+    assert ledger["summary"]["new_independent_sources"] == ledger["summary"]["official_closures"] == 0
+    return ledger
+
+
 def selftest():
     known = "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml"
     other = "https://games.sina.com.cn/o/n/2011-12-21/1614564324.shtml"
@@ -182,7 +214,8 @@ def selftest():
         paths = {x["path"] for x in hit["active"]["hits"]}
         assert {old, later_receipt} <= paths, (source, paths)
         assert hit["decision"] == "REUSE_OR_INSPECT_EXISTING_POINTERS"
-    print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks")
+    field_overlaps(ROOT)
+    print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
 def main():
@@ -193,12 +226,16 @@ def main():
     p.add_argument("--archive", type=Path, help="optional local governance checkout")
     p.add_argument("--archive-ref", default="HEAD")
     p.add_argument("--verify", action="store_true")
+    p.add_argument("--overlaps", action="store_true", help="show verified field-level overlap ledger")
     a = p.parse_args()
     if a.verify:
         selftest()
         return
+    if a.overlaps:
+        print(json.dumps(field_overlaps(a.repo, a.ref), ensure_ascii=False, indent=2))
+        return
     if not a.urls:
-        p.error("provide at least one URL or --verify")
+        p.error("provide at least one URL, --overlaps or --verify")
     print(json.dumps([report(url, a.repo, a.ref, a.archive, a.archive_ref)
                       for url in a.urls], ensure_ascii=False, indent=2))
 
