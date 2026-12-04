@@ -385,6 +385,7 @@ PERIOD_CN2012_FAMILY = ("CN2012-family-attribute-acquisition.json", "5ce97d711f3
 
 PERIOD_CN2011_2012_EVENTS = ("CN2011-2012-event-reward-context.json", "ed920fac2227a918567ccbf9e541f4b35b4424cc")
 PERIOD_CN_TRAINING = ("CN2011-2012-training-reward-context.json", "b2a2f3e3dec278ebd7995c97b6d254afc8ef18e2")
+CHICKEN_REWARD_DELTA = ("CN2011-2012-circus-reward-threshold-delta.json", "be8518acea84c46a38e1fa7acafa64413eb64bff")
 PERIOD_CN_TRAINING_IMAGES = (
     "evidence/asset-comparison/CN2011-2012-training-image-decode-receipt.json",
     "61c9100bbffa4222a1755d8123fdec3609e92298",
@@ -1220,6 +1221,10 @@ def period_numeric_rows(read=read_local):
     announcements = [
         {**a, "source": ts[a["source_id"]]} for a in event["announcements"]
     ]
+    chicken_delta = load(PREFIX + CHICKEN_REWARD_DELTA[0], CHICKEN_REWARD_DELTA[1], read)
+    require(chicken_delta["source_reuse"]["prior_training_blob"] == PERIOD_CN_TRAINING[1]
+            and chicken_delta["summary"]["new_threshold_conflicts"] == 0
+            and chicken_delta["summary"]["official_closures"] == 0, "training relay reuse")
     training_refs = {}
     for i, r in enumerate(training["rows"]):
         require(r["panel"] is None and r["acquisition_kind"] == "ANNOUNCED_TRAINING_TASK_REWARD",
@@ -1240,6 +1245,9 @@ def period_numeric_rows(read=read_local):
                     "training prior receipt identity")
         add(PERIOD_CN_TRAINING, "rows", i, r, ts[r["source_id"]], "OPERATOR_EVENT_CONTEXT", r["name"], refs)
         out[-1]["event"] = {**event, "announcements": announcements}
+        out[-1]["source_reuse_delta"] = {"path": PREFIX + CHICKEN_REWARD_DELTA[0],
+                                        "git_blob": CHICKEN_REWARD_DELTA[1],
+                                        "record": chicken_delta["source_reuse"]}
         training_refs[r["name"]] = refs
     replay = training["conditional_replay"]
     no_promotion(replay)
@@ -4448,6 +4456,32 @@ def recent_period_context(read=read_local):
     coordinates = shengsi["coordinate_report"]
     add(-1, ["coordinate_report"], coordinates, "REPORTED_WILD_CAPTURE", [coordinates["name"]],
         extra={"early_mainland_capture_context": early_context("capture_context")})
+    chicken = load(PREFIX + CHICKEN_REWARD_DELTA[0], CHICKEN_REWARD_DELTA[1], read)
+    no_promotion(chicken)
+    require(chicken["summary"]["new_threshold_conflicts"] == chicken["summary"]["official_closures"] == 0,
+            "chicken evidence scope")
+    crosswalk = chicken["catalogue_crosswalk"]
+    catalogue = load(crosswalk["path"], crosswalk["blob"], read)
+    require(crosswalk["new_numeric_positions"] == 0
+            and crosswalk["prior_zero_rebirth_level1_positions"] == catalogue["summary"]["zero_rebirth_level1_rows"] == 59
+            and chicken["other_acquisition"]["prior_weekly_context_pointer"]["blob"] == crosswalk["blob"]
+            and catalogue["historical_context"][0]["url"] == next(r["url"] for r in chicken["sources"] if r["id"] == "jan04"), "reuse chicken catalogue, no new sample or weekly reward count")
+    for c in crosswalk["rows"]:
+        original = catalogue["rows"][c["catalogue_pointer"][1]]
+        require(c["catalogue_label"] == original["name"]
+                and c["face"] == original["cn_compiled_positions"][0]["face"]
+                and c["master_exact_label_matches"] == original["master_exact_label_matches"] == 0
+                and c["identity_join_verified"] is False, "chicken name and face evidence only")
+    for field, labels in (("other_acquisition", ["波奇肯"]),
+                          ("chicken_family_competition", chicken["chicken_family_competition"]["reported_names"])):
+        row = chicken[field]
+        require(row["actual_grant_verified"] is False, "chicken grant boundary")
+        out.append({"kind": "OPERATOR_CHICKEN_REWARD_CONTEXT", "name": labels[0], "exact_source_labels": labels,
+                    "source": {"path": PREFIX + CHICKEN_REWARD_DELTA[0], "git_blob": CHICKEN_REWARD_DELTA[1],
+                               "pointer": [field]}, "source_context": chicken["sources"],
+                    "qualification": QUAL, "candidate_references": [], "official_identity_verified": False, "record": row,
+                    "catalogue_reference": {"path": crosswalk["path"], "blob": crosswalk["blob"],
+                                             "rows": [c for c in crosswalk["rows"] if c["cn_reported_label"] in labels]}})
     return out
 
 
@@ -4462,7 +4496,8 @@ def verify_recent_period_context(rows):
         "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
         "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6,
         "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 13,
-        "OPERATOR_FAMILY_CONTEXT": 4, "OPERATOR_PROMO_PANEL": 2, "REPORTED_WILD_CAPTURE": 1},
+        "OPERATOR_FAMILY_CONTEXT": 4, "OPERATOR_PROMO_PANEL": 2, "REPORTED_WILD_CAPTURE": 1,
+        "OPERATOR_CHICKEN_REWARD_CONTEXT": 2},
         "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
@@ -4537,6 +4572,12 @@ def verify_recent_period_context(rows):
             and route["early_mainland_skill_context"]["record"]["innate_skill_verified"] is False
             and route["early_mainland_growth_context"]["record"]["actual_paired_endpoints"] is None,
             "early mainland context adds no independent coordinate or specimen count")
+    chicken = select_period_numeric(rows, kind="OPERATOR_CHICKEN_REWARD_CONTEXT")
+    require(len(chicken) == 2 and chicken[0]["record"]["reported_cadence"] == "WEEKLY"
+            and chicken[0]["record"]["exact_rank"] is None
+            and chicken[1]["record"]["reported_version"] == "CN8.5"
+            and chicken[1]["record"]["individual_grant_guaranteed"] is None
+            and not any(r["candidate_references"] for r in chicken), "separate chicken reward roles")
     dog = select_period_numeric(rows, name="拉奇魯哥")
     require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
