@@ -1,0 +1,645 @@
+{
+  "schema": "stoneage.pet.tw2012_brawl_operator_rewards.r1",
+  "date": "2026-12-04",
+  "pet_base": "5ef26f2aa7fa010bbc899e8aa12fb6594fd5c406",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Taiwan Taozhu classic PC operator documentary evidence. Listed redemption and stated dojo box odds, independent of grant execution or native item and pet IDs.",
+  "pins": {
+    "sea": {
+      "path": "evidence/source-screen/TW2011-2012-lost-sea-field-overlap.json",
+      "blob": "e8ac96cede59b2cfca58d887d760d315d4ef73a7"
+    },
+    "skills": {
+      "path": "evidence/source-screen/TW2012-event-skill-role-delta.json",
+      "blob": "ac2fb41f1b1619989bc7cf7db5059102cd4d5894"
+    },
+    "bull": {
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "blob": "5d055b4e45e3517e42ef016f9e0db739f96aa2da"
+    }
+  },
+  "archive_overlap": {
+    "path": "docs/continuity/STONEAGE-PET89-YEAR2012-CN-PET-LOCATIONS-TW-TRIKA-ORIGINAL-CLIENT-LEADS-20261118.md",
+    "blob": "6f04aa152fb2a11ebec23d1deb8ec6a1ed349d96",
+    "previous_use": "PET89 already linked notice 1135 and its contemporary PTT repost as operator chronology; this receipt reads the original URL body and adds the exact pet box price revision."
+  },
+  "sources": [
+    {
+      "id": "warmup",
+      "url": "http://www.stoneage.tw/news.php?id=1085",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-06-15T18:55:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 18880,
+        "sha256": "05f7aa2fa771fd0b632cb78ad5c3cb6e3065718a3e05d0bce524f9348de2e9e2",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "warmup_revision",
+      "url": "http://www.stoneage.tw/news.php?id=1086",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-06-18T19:55:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 18931,
+        "sha256": "612f2aa0216c263adbcf5222471face8742b9e62a4efa410daf013475de39ec7",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "launch",
+      "url": "http://www.stoneage.tw/news.php?id=1091",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-06-29T01:54:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 17823,
+        "sha256": "32f2ebe0a40737fccd6039d0254baf04f071e6f07664c1d17884e66ba846b1ce",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "scoring",
+      "url": "http://www.stoneage.tw/news.php?id=1092",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-07-01T02:32:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 18024,
+        "sha256": "a1a4a0fdc7a6cf61264378f285e997f23f5ef228b17f13b91de0c0a1db2c8c35",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "dojo",
+      "url": "http://www.stoneage.tw/news.php?id=1128",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-09-26T14:14:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 18642,
+        "sha256": "4e59eedced559d8d0a3da94807043c95a73ed024881fbf12dbbd098aefff703a",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "point_revision",
+      "url": "http://www.stoneage.tw/news.php?id=1135",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2012-10-18T18:54:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 18928,
+        "sha256": "9d4a9d3679244f23271841b5a76a5d319bb87e0fa607d9ddb107ee04bc25e9ec",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "suspension",
+      "url": "http://www.stoneage.tw/news.php?id=1349",
+      "kind": "DATED_OPERATOR_NOTICE",
+      "publication_local": "2014-08-20T09:31:00+08:00",
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 17571,
+        "sha256": "0bebc72b3261db2d8ff50cfae6e2625262071e6ba8905a1e7ab834a75b3a1497",
+        "byte_identical_gets": 1
+      }
+    },
+    {
+      "id": "activity_index",
+      "url": "http://www.stoneage.tw/playerkill.php",
+      "kind": "OFFICIAL_LINKED_EVENT_PAGE",
+      "publication_local": null,
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 3264,
+        "sha256": "b8c91adc803af07b01e6ef0b94c6ece78566c6e9bf5a8943cbc1796392fc3204",
+        "byte_identical_gets": 2
+      }
+    },
+    {
+      "id": "prizes",
+      "url": "http://www.stoneage.tw/playerkill.php?ac=prize",
+      "kind": "OFFICIAL_LINKED_EVENT_PRIZE_LIST_UNDATED",
+      "publication_local": null,
+      "retrieval": {
+        "http_status": 200,
+        "bytes": 8440,
+        "sha256": "83086ed8a8775a5fa36607ef9d7b1cc68049025268d9d60ded9829c870faa8a7",
+        "byte_identical_gets": 2
+      }
+    }
+  ],
+  "discovery": {
+    "official_index_pages": [
+      "http://www.stoneage.tw/news-list.php?c=5&page=7",
+      "http://www.stoneage.tw/news-list.php?c=0&page=67",
+      "http://www.stoneage.tw/news-list.php?c=0&page=64",
+      "http://www.stoneage.tw/news-list.php?c=0&page=63",
+      "http://www.stoneage.tw/news-list.php?c=0&page=46"
+    ],
+    "link_chain": [
+      "launch",
+      "activity_index",
+      "prizes"
+    ],
+    "prize_archive_index": {
+      "url": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.stoneage.tw%2Fplayerkill.php%3Fac%3Dprize&timestamp=20121019",
+      "response_sha256": "3ca90b4b493bd187f8da27c5d3c64a7d96b8fce129131b4aaf7f5b144c5f997f",
+      "stamp_utc": "20120704003730",
+      "listed_url": "http://web.archive.org/web/20120704003730/http://www.stoneage.tw:80/playerkill.php?ac=prize",
+      "replay_body_verified": false,
+      "replay_attempts_http_503": 4
+    },
+    "cross_checks": [
+      {
+        "url": "https://www.ptt.cc/bbs/StoneAge/M.1350563568.A.EA9.html",
+        "role": "CONTEMPORARY_REPOST_OF_1135_SAME_UPSTREAM",
+        "independent_count": 0
+      },
+      {
+        "url": "https://www.ptt.cc/bbs/StoneAge/M.1405183393.A.011.html",
+        "role": "2014_PLAYER_CONTEXT_ONE_POINT_PER_WIN_AND_200_POINT_MACHINE_HUMAN_GIFT_BOX"
+      }
+    ]
+  },
+  "event": {
+    "warmup": {
+      "source": "warmup",
+      "initial_daily_sessions": 4,
+      "arena_npc_xy": [
+        56,
+        3
+      ],
+      "advance_registration_required": false
+    },
+    "warmup_revision": {
+      "source": "warmup_revision",
+      "daily_sessions": 8
+    },
+    "announcement_vs_registration": {
+      "source": "launch",
+      "first_registration_local": "2012-07-01T00:05:00+08:00"
+    },
+    "scoring": {
+      "source": "scoring",
+      "points_per_win": 1,
+      "daily_matches_for_ranking_refresh": 8,
+      "ranking_rollover_display": "24:00"
+    },
+    "point_revision": {
+      "source": "point_revision",
+      "effective_local": "2012-10-19T00:01:00+08:00",
+      "announced_multiplier": 2,
+      "example_item_label": "帖伊諾斯盒子",
+      "points_before": 100,
+      "points_after": 200
+    },
+    "suspension": {
+      "source": "suspension",
+      "reason": "DAILY_SCORE_STATISTICS_ANOMALY",
+      "temporary": true,
+      "reopening_time": null
+    }
+  },
+  "redemption_list": {
+    "source": "prizes",
+    "list_dated": false,
+    "transaction_executed": false,
+    "observed_points_match_1135_after_for_teyinuosi": true,
+    "rows": [
+      {
+        "position": 1,
+        "label": "寵物項圈Lv4",
+        "points": 10
+      },
+      {
+        "position": 2,
+        "label": "貝路卡盒子",
+        "points": 10
+      },
+      {
+        "position": 3,
+        "label": "伊古雷盒子",
+        "points": 10
+      },
+      {
+        "position": 4,
+        "label": "艾斯坦盒子",
+        "points": 10
+      },
+      {
+        "position": 5,
+        "label": "史比特盒子",
+        "points": 10
+      },
+      {
+        "position": 6,
+        "label": "格洛德盒子",
+        "points": 10
+      },
+      {
+        "position": 7,
+        "label": "那提拉盒子",
+        "points": 10
+      },
+      {
+        "position": 8,
+        "label": "多爾克盒子",
+        "points": 10
+      },
+      {
+        "position": 9,
+        "label": "多利可斯盒子",
+        "points": 10
+      },
+      {
+        "position": 10,
+        "label": "寵技罐頭-旅途夥伴2的罐頭",
+        "points": 20
+      },
+      {
+        "position": 11,
+        "label": "未知的碎片",
+        "points": 40
+      },
+      {
+        "position": 12,
+        "label": "寵技罐頭箱(隨機T技罐頭x1)",
+        "points": 60
+      },
+      {
+        "position": 13,
+        "label": "寵技罐頭-T背水之戰之其３",
+        "points": 80
+      },
+      {
+        "position": 14,
+        "label": "寵技罐頭-T一擊必殺改",
+        "points": 100
+      },
+      {
+        "position": 15,
+        "label": "寵技罐頭-撕裂傷口2(斑尼迪克學習限定)",
+        "points": 120
+      },
+      {
+        "position": 16,
+        "label": "寵技罐頭-憤怒改(攻%+80 防%-70 敏%+80)",
+        "points": 140
+      },
+      {
+        "position": 17,
+        "label": "魔獸盒子(四屬性魔獸隨機一隻)",
+        "points": 160
+      },
+      {
+        "position": 18,
+        "label": "布爾摩盒子(特殊技能:狂暴攻擊)",
+        "points": 180
+      },
+      {
+        "position": 19,
+        "label": "帖伊諾斯盒子",
+        "points": 200
+      }
+    ]
+  },
+  "rows": [
+    {
+      "source": "prizes",
+      "position": 2,
+      "item_label": "貝路卡盒子",
+      "listed_points": 10,
+      "pet_name": "貝路卡",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          7
+        ],
+        "web_id": 371
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 3,
+      "item_label": "伊古雷盒子",
+      "listed_points": 10,
+      "pet_name": "伊古雷",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          6
+        ],
+        "web_id": 341
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 4,
+      "item_label": "艾斯坦盒子",
+      "listed_points": 10,
+      "pet_name": "艾斯坦",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          5
+        ],
+        "web_id": 332
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 5,
+      "item_label": "史比特盒子",
+      "listed_points": 10,
+      "pet_name": "史比特",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          4
+        ],
+        "web_id": 331
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 6,
+      "item_label": "格洛德盒子",
+      "listed_points": 10,
+      "pet_name": null,
+      "catalogue_cross_reference": null,
+      "exact_name_context": false,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 7,
+      "item_label": "那提拉盒子",
+      "listed_points": 10,
+      "pet_name": "那提拉",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          2
+        ],
+        "web_id": 327
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 8,
+      "item_label": "多爾克盒子",
+      "listed_points": 10,
+      "pet_name": "多爾克",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          1
+        ],
+        "web_id": 323
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 9,
+      "item_label": "多利可斯盒子",
+      "listed_points": 10,
+      "pet_name": "多利可斯",
+      "catalogue_cross_reference": {
+        "pin": "sea",
+        "pointer": [
+          "event",
+          0
+        ],
+        "web_id": 322
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 18,
+      "item_label": "布爾摩盒子(特殊技能:狂暴攻擊)",
+      "listed_points": 180,
+      "pet_name": "布爾摩",
+      "catalogue_cross_reference": {
+        "pin": "bull",
+        "pointer": [
+          "rows",
+          0
+        ],
+        "web_id": 249
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "source": "prizes",
+      "position": 19,
+      "item_label": "帖伊諾斯盒子",
+      "listed_points": 200,
+      "pet_name": "帖伊諾斯",
+      "catalogue_cross_reference": {
+        "pin": "skills",
+        "pointer": [
+          "pet_contexts",
+          0
+        ],
+        "web_id": 410
+      },
+      "exact_name_context": true,
+      "native_item_id": null,
+      "official_identity_verified": false,
+      "actual_grant_verified": false
+    }
+  ],
+  "name_conflict": {
+    "listed_item": "格洛德盒子",
+    "listed_points": 10,
+    "player_catalogue_name": "柏洛德",
+    "player_catalogue_reference": {
+      "pin": "sea",
+      "pointer": [
+        "event",
+        3
+      ],
+      "web_id": 330
+    },
+    "same_pet_verified": false
+  },
+  "dojo": {
+    "source": "dojo",
+    "routes": [
+      {
+        "box_label": "道場一號箱",
+        "contents": [
+          {
+            "item_label": "胖達利盒子",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "拉奇魯哥馴獸靴",
+            "stated_percent": 5
+          },
+          {
+            "item_label": "未知的碎片",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "撕裂傷口2罐頭",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "T背水2罐頭",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "T一擊必殺罐頭",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "憤怒改罐頭",
+            "stated_percent": 5
+          },
+          {
+            "item_label": "暗月變身包",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "斑尼迪克箱",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "帖伊諾斯盒子",
+            "stated_percent": 5
+          }
+        ]
+      },
+      {
+        "box_label": "道場二號箱",
+        "contents": [
+          {
+            "item_label": "庫胖達盒子",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "拉奇魯哥馴獸靴",
+            "stated_percent": 5
+          },
+          {
+            "item_label": "未知的碎片",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "撕裂傷口2罐頭",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "T背水2罐頭",
+            "stated_percent": 15
+          },
+          {
+            "item_label": "T一擊必殺罐頭",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "憤怒改罐頭",
+            "stated_percent": 5
+          },
+          {
+            "item_label": "暗月變身包",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "斑尼迪克箱",
+            "stated_percent": 10
+          },
+          {
+            "item_label": "布爾摩盒子",
+            "stated_percent": 5
+          }
+        ]
+      }
+    ],
+    "probabilities_observed_in_runtime": false,
+    "reported_release_marks": {
+      "long_term": {
+        "薩伊那斯": [
+          "柯奧",
+          "霍爾特"
+        ],
+        "加魯卡": [
+          "奇喀喀",
+          "多多"
+        ]
+      },
+      "short_term": {
+        "薩伊那斯": [
+          "玄黃",
+          "水田迷宮"
+        ],
+        "加魯卡": [
+          "琉璃",
+          "碧青"
+        ],
+        "ends_on_maintenance_date": "2012-10-03"
+      }
+    }
+  },
+  "limits": [
+    "The original linked prize table has no publication timestamp; the dated October change independently gives exact old/new cost only for its example. Other July prices are not inferred by dividing today's displayed amounts.",
+    "No login, redemption, box opening, server configuration, pet identity, first release, capture coordinate or actual numerical birth/growth sample verified.",
+    "The operator spells the item 格洛德盒子; the community catalogue spells the pet 柏洛德. No alias or grant link established. Card, box and pet names remain source-scoped.",
+    "Dojo percentages describe contents of 道場一號箱 and 道場二號箱, not rates measured from runtime or percentages of players receiving prizes."
+  ],
+  "summary": {
+    "linked_prize_rows": 19,
+    "exact_sea_box_name_cross_references": 7,
+    "exact_other_pet_box_name_cross_references": 2,
+    "unresolved_box_name_conflicts": 1,
+    "new_actual_numeric_samples": 0,
+    "official_closures": 0
+  },
+  "next": "Seek a dated opening panel or original item-to-pet dispatch for 格洛德盒子 / 柏洛德 and paired growth panels for 那提拉、伊古雷、柏洛德. Use another residual field group if a distinct source is unavailable.",
+  "original_assets_published": false
+}
