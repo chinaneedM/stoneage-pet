@@ -1,0 +1,19 @@
+name: PET Mare reward instance raw-byte probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_mare_reward_instance_probe.py'
+      - 'evidence/source-screen/descendant-mare-reward-instance.json'
+      - '.github/workflows/pet-mare-reward-instance.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tools/pet_mare_reward_instance_probe.py
