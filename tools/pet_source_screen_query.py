@@ -22,6 +22,7 @@ EXTRA = (
 )
 MASTER = "fec03646d7c7e4e287f9347c306119cc626d6abf"
 QUAL = "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT"
+BRAWL_REWARDS = ("TW2012-brawl-operator-rewards.json", "6dd0b6618c9ef593463433f7a37c41a968d5989e")
 
 
 def load(path, expected, read):
@@ -4113,9 +4114,10 @@ def recent_period_context(read=read_local):
         ("CN2001-2002-TW2011-2012-growth-witness-screen.json", "f6cef16c66b2f59238d8567d83a6435ecdcad279"),
         ("TW2016-duanwu-zero-rebirth-growth-delta.json", "53cb2357248af56e22485f994823033d79792e8a"),
         ("TW2004-snake-hunter-and-christmas-context.json", "5d0d430faa5fced4e1e427be21bb4f9401d0968d"),
+        BRAWL_REWARDS,
     )
     docs = [load(PREFIX + path, blob, read) for path, blob in pins]
-    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt = docs
+    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt, brawl = docs
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
@@ -4392,6 +4394,22 @@ def recent_period_context(read=read_local):
         "source": {"path": PREFIX + pins[10][0], "git_blob": pins[10][1], "pointer": ["separate_airway"]},
         "qualification": QUAL, "record": floor_context}
     attach_duanwu_red_comparisons(out, read, "recent")
+    for i, row in enumerate(brawl["rows"]):
+        prize = brawl["redemption_list"]["rows"][row["position"] - 1]
+        require(prize["label"] == row["item_label"] and prize["points"] == row["listed_points"],
+                "brawl prize row matches printed listing")
+        name = row["pet_name"]
+        labels = [name, row["item_label"]] if name else [row["item_label"]]
+        dojo = [{"box_label": route["box_label"], **item}
+                for route in brawl["dojo"]["routes"] for item in route["contents"]
+                if name and item["item_label"] == name + "盒子"]
+        revision = brawl["event"]["point_revision"]
+        add(-1, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", labels, extra={
+            "listed_route": "BRAWL_POINTS_EXCHANGE",
+            "list_dated": brawl["redemption_list"]["list_dated"],
+            "point_revision": revision if row["item_label"] == revision["example_item_label"] else None,
+            "dojo_box_contents": dojo,
+        })
     return out
 
 
@@ -4405,9 +4423,25 @@ def verify_recent_period_context(rows):
         "REPORTED_PERIOD_GROWTH_REFERENCE": 6, "REPORTED_PERIOD_GROWTH_AGGREGATE": 2,
         "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
         "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6,
-        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4}, "recent context counts")
+        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 10}, "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
+    brawl = [row for row in rows if row["source"]["git_blob"] == BRAWL_REWARDS[1]]
+    require([row["record"]["listed_points"] for row in brawl] == [10] * 8 + [180, 200]
+            and all(not row["record"]["actual_grant_verified"] and not row["candidate_references"]
+                    and not row["list_dated"] for row in brawl), "brawl listing and grant boundary")
+    require(not select_period_numeric(brawl, name="柏洛德")
+            and select_period_numeric(brawl, name="格洛德盒子")[0]["record"]["pet_name"] is None,
+            "source item label must not alias to 柏洛德")
+    robot, = select_period_numeric(brawl, name="帖伊諾斯")
+    bull, = select_period_numeric(brawl, name="布爾摩")
+    require(robot["point_revision"]["points_before"] == 100
+            and robot["point_revision"]["points_after"] == robot["record"]["listed_points"] == 200
+            and robot["point_revision"]["effective_local"] == "2012-10-19T00:01:00+08:00"
+            and robot["dojo_box_contents"] == [{"box_label": "道場一號箱", "item_label": "帖伊諾斯盒子", "stated_percent": 5}]
+            and bull["point_revision"] is None
+            and bull["dojo_box_contents"] == [{"box_label": "道場二號箱", "item_label": "布爾摩盒子", "stated_percent": 5}],
+            "brawl points and dojo box routes remain separate")
     dog = select_period_numeric(rows, name="拉奇魯哥")
     require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")

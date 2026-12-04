@@ -390,6 +390,26 @@ def selftest():
         if "reported_birth_skill" in row:
             assert row["reported_birth_skill"] in prior["reported_initial_skills"]
     assert event["summary"]["new_actual_growth_samples"] == event["summary"]["new_independent_sources"] == event["summary"]["official_closures"] == 0
+    brawl_path = "evidence/source-screen/TW2012-brawl-operator-rewards.json"
+    brawl = json.loads(git(ROOT, "show", "HEAD:" + brawl_path))
+    brawl_pins = {}
+    for key, pin in brawl["pins"].items():
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+        brawl_pins[key] = json.loads(git(ROOT, "show", "HEAD:" + pin["path"]))
+    for i, source in enumerate(brawl["sources"]):
+        assert any(h["path"] == brawl_path and h.get("pointer") == ["sources", i, "url"]
+                   for h in report(source["url"], ROOT)["active"]["hits"])
+    for row in brawl["rows"]:
+        reference = row["catalogue_cross_reference"]
+        if reference is not None:
+            group, index = reference["pointer"]
+            prior = brawl_pins[reference["pin"]][group][index]
+            assert (prior["name"], prior["web_id"]) == (row["pet_name"], reference["web_id"])
+    conflict = brawl["name_conflict"]
+    group, index = conflict["player_catalogue_reference"]["pointer"]
+    assert brawl_pins["sea"][group][index]["name"] == conflict["player_catalogue_name"] == "柏洛德"
+    assert conflict["listed_item"] == "格洛德盒子" and conflict["same_pet_verified"] is False
+    assert brawl["summary"]["official_closures"] == brawl["summary"]["new_actual_numeric_samples"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
