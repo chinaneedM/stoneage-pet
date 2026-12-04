@@ -1,0 +1,230 @@
+{
+  "schema": "stoneage.pet.weibo_bee_role_boundaries.r1",
+  "date": "2026-12-04",
+  "pet_base": "529cf4802df966136824104d6b723716466c5ac6",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Reuse exact prior saved configuration, later static comparison, player catalogue and dated promotional evidence. Do not treat comparison server as official or transfer acquisition across regions.",
+  "pins": {
+    "starter": {
+      "path": "research/pets/PET-HIGH-FIRST-18-STARTER-AND-CAPTURE-WITNESSES-R1.json",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "blob": "a69fc90f207d21612f6ebf8dfb4266ac4a027a92"
+    },
+    "variant": {
+      "path": "research/pets/PET-HIGH-FIRST-98-SKILL-VARIANT-INSTANCE-ROLES-R1.json",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "blob": "c2f9cab4bc2d75f3dca89fe118f3578eaacbc839"
+    },
+    "master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "selected": {
+      "path": "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json",
+      "repository": "chinaneedM/stoneage-rebuild",
+      "blob": "0005e7d7943907c01024f5dd24132b126e4bb3f3"
+    },
+    "weibo": {
+      "path": "evidence/source-screen/TW-catalogue-04-wubaby.json",
+      "repository": "chinaneedM/stoneage-pet",
+      "blob": "32c81c316fc1960a28c2ef48ae6cffc3c07e3a60"
+    },
+    "bee": {
+      "path": "evidence/source-screen/TW-catalogue-58-insect-family.json",
+      "repository": "chinaneedM/stoneage-pet",
+      "blob": "9bfcc0b7efce43523ee8f2ffaa12da464b4dd238"
+    },
+    "event": {
+      "path": "evidence/source-screen/CN85-20121025-wokebi-event-panel.json",
+      "repository": "chinaneedM/stoneage-pet",
+      "blob": "bad34d2cb3cc14181c7eee146f53a2eba633e4cd"
+    }
+  },
+  "weibo": {
+    "catalogue_pointer": [
+      "rows",
+      3
+    ],
+    "comparison_branch_pointer": [
+      "starter_branch"
+    ],
+    "rows": [
+      {
+        "role": "COMPARISON_DEFAULT_STARTER",
+        "template_id": 34,
+        "enemy_id": 4,
+        "source_pointer": [
+          "starters",
+          3,
+          "templates",
+          0
+        ],
+        "variant_pointer": [
+          "rows",
+          1,
+          "left"
+        ],
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          18
+        ],
+        "template_sha256": "a9c2ec7a4864bcead0bb9238c5620e0f8d1cb32e69faa091c80a5039a6dc6f39",
+        "configured_skill_ids": [
+          1,
+          2
+        ],
+        "saved_selected_route_counts": [
+          2,
+          2,
+          0
+        ],
+        "official_starter_grant_verified": false
+      },
+      {
+        "role": "COMPARISON_CHOICE_STARTER",
+        "template_id": 1064,
+        "enemy_id": 2079,
+        "source_pointer": [
+          "starters",
+          3,
+          "templates",
+          1
+        ],
+        "variant_pointer": [
+          "rows",
+          1,
+          "right"
+        ],
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          405
+        ],
+        "template_sha256": "ea62e2d64453b0608f8f7ec77d8840c4593f057bbd725cf61c37d05e4239f543",
+        "configured_skill_ids": [
+          1,
+          2,
+          540
+        ],
+        "saved_selected_route_counts": [
+          0,
+          0,
+          0
+        ],
+        "official_starter_grant_verified": false
+      }
+    ],
+    "skill_definition_pointer": [
+      "configured_skill_definitions",
+      22
+    ],
+    "configured_choice_skill": "修復",
+    "historical_elements": [
+      60,
+      40,
+      0,
+      0
+    ],
+    "saved_elements": [
+      60,
+      0,
+      0,
+      40
+    ],
+    "element_conflict_retained": true,
+    "actual_starter_selection_verified": false
+  },
+  "bee": {
+    "rows": [
+      {
+        "name": "沃克比",
+        "template_id": 1178,
+        "template_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+        "source_pointer": [
+          "rows",
+          0
+        ],
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          458
+        ],
+        "saved_capacity": 6,
+        "catalogue_capacity": 7,
+        "saved_skill_id": 638,
+        "catalogue_skill_label": "群蜂亂舞改",
+        "saved_graphic": 101867,
+        "compiled_graphic_names": {
+          "sa.exe": "布里薩爾",
+          "sb.exe": "布里薩爾",
+          "sd.exe": "布里薩爾"
+        },
+        "compiled_face": 28540,
+        "cn_compiled_positions": 2,
+        "tw_compiled_positions": 3,
+        "cn2012_event_pointer": [
+          "rows",
+          0
+        ],
+        "official_same_deployment_verified": false
+      },
+      {
+        "name": "沃斯姆",
+        "template_id": 1179,
+        "template_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+        "source_pointer": [
+          "rows",
+          1
+        ],
+        "master_pointer": [
+          "pet_flag_1_field_projections",
+          459
+        ],
+        "saved_capacity": 6,
+        "catalogue_capacity": 7,
+        "saved_skill_id": 638,
+        "catalogue_skill_label": "群蜂亂舞改",
+        "saved_graphic": 101868,
+        "compiled_graphic_names": {
+          "sa.exe": "沃克比",
+          "sb.exe": "沃克比",
+          "sd.exe": "沃克比"
+        },
+        "compiled_face": 28541,
+        "cn_compiled_positions": 2,
+        "tw_compiled_positions": 3,
+        "cn2012_event_pointer": null,
+        "official_same_deployment_verified": false
+      }
+    ],
+    "skill_definition_pointer": [
+      "configured_skill_definitions",
+      36
+    ],
+    "saved_skill_label": "群蜂亂舞",
+    "catalogue_label": "群蜂亂舞改",
+    "event": {
+      "pointer": [
+        "rows",
+        0
+      ],
+      "name": "沃克比",
+      "source_text_name": "沃比克",
+      "date": "2012-10-25",
+      "version": "CN8.5",
+      "route": "幸运星",
+      "other_bee_reward_verified": false,
+      "actual_reward_verified": false
+    },
+    "official_capacity_verified": false
+  },
+  "summary": {
+    "starter_templates": 2,
+    "bee_templates": 2,
+    "capacity_conflicts": 2,
+    "official_closures": 0,
+    "new_original_bytes": 0,
+    "new_independent_sources": 0
+  },
+  "original_assets_published": false,
+  "next": "No repeated static comparison or catalogue intake for these four templates. Distinct original account creation, same-deployment pet status, actual grant record or operator master needed; continue next independent pet field gap."
+}
