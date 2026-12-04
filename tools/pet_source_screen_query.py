@@ -5709,19 +5709,111 @@ def verify_period_numeric(rows):
     print("PET_PERIOD_NUMERIC_QUERY_PASS",len(rows),"source records; official closures=0")
 
 
+
+def native_client_schema(read=read_local):
+    """Expose accepted client-side contracts without creating per-pet records."""
+    pins = {
+        "labels": ("CN85-petlifetype-native-labels.json", "38b97556cd88d6b4577095dcbe056766fc23a991"),
+        "status": ("CN85-CN25-petlifetype-status-origin.json", "a38e148d0e54ba2710a57db55e06a70fb34c1f42"),
+        "shop": ("CN85-native-shop-and-auxiliary-tables.json", "085d1ccb00f20e2287b796e4d6809a4610e94d04"),
+    }
+    docs = {}
+    for key, (filename, blob) in pins.items():
+        raw = read("evidence/asset-comparison/" + filename)
+        require(git_blob(raw) == blob, "native schema receipt pin: " + key)
+        docs[key] = json.loads(raw)
+        no_promotion(docs[key])
+    def source(key, pointer):
+        filename, blob = pins[key]
+        return {"path": "evidence/asset-comparison/" + filename,
+                "git_blob": blob, "pointer": pointer}
+    labels, status, shop = (docs[k] for k in ("labels", "status", "shop"))
+    types = labels["native_conversion"]["decoded_type_table"]
+    require(labels["scope_limits"]["original_assets_published"] is False
+            and status["original_assets_published"] is False
+            and shop["mapping_limits"]["original_assets_published"] is False,
+            "native client asset boundary")
+    require(labels["sources"]["previous_status_origin"]["git_blob"] == pins["status"][1]
+            and shop["sources"]["prior_original_reader"]["git_blob"] == pins["labels"][1],
+            "native schema receipt relationships")
+    require(types["qualified_labels"] == [{"index": i, "label": label + "类"}
+            for i, label in enumerate("SABCDEF", 1)]
+            and types["source_members"] == 1
+            and types["independent_original_executable_builds"] == 2
+            and labels["native_conversion"]["replay"]["decoded_type_table_identical_between_builds"]
+            and labels["native_conversion"]["replay"]["exact_round_trip_for_each_build"],
+            "original class labels and two-build replay")
+    require(labels["scope_limits"]["pet_to_category_mapping"] is None
+            and status["findings"]["pet_to_category_mapping"] is None
+            and status["findings"]["network_origin_verified"] is False
+            and shop["mapping_limits"]["pet_template_crosswalk"] is None
+            and shop["mapping_limits"]["activity_and_quest_original_dispatch_unresolved"],
+            "no per-pet category or reward inference")
+    layouts = [{"build": b["build"], "record_stride": b["record_stride"],
+                "helper_argument_index": b["helper_argument_index"],
+                "delimiter": b["delimiter"],
+                "source": source("status", ["builds", i])}
+               for i, b in enumerate(status["builds"])]
+    require([(b["build"], b["record_stride"], b["helper_argument_index"], b["delimiter"])
+             for b in layouts] == [("CN85_FREE", 2912, 25, 124), ("CN25_PAYMENT", 132, 24, 124)],
+            "version-specific status layouts")
+    schemas = shop["first_read"]["plaintext_schemas"]
+    require({k: (v["records"], v["column_count_histogram"]) for k, v in schemas.items()}
+            == {"shopsellitems.bin": (551, {"9": 551}), "activities.bin": (15, {"11": 15}),
+                "quest.bin": (2, {"13": 2})}, "verified source table shapes")
+    parser = shop["native_shop_record"]
+    require(parser["numeric_fields"] == [1, 2, 4, 5, 6, 7, 8]
+            and parser["text_fields"] == [3, 9]
+            and parser["field_9_native_split"] == {"delimiter": "|", "token_count_read": 3},
+            "shop reader positions")
+    require(shop["follow_up"]["completed_external_replays"] == 0
+            and shop["follow_up"]["official_named_acquisitions_admitted"] == 0
+            and all(v == 0 for v in (labels["scope_limits"]["official_field_closures"],
+                                     status["official_field_closures"],
+                                     shop["mapping_limits"]["official_field_closures"])),
+            "no new official field closure")
+    return {
+        "scope": "AUTHENTICATED_CLIENT_CONTRACTS_NOT_PER_PET_MASTER",
+        "category_labels": {"source": source("labels", ["native_conversion", "decoded_type_table"]),
+                            "rows": types["qualified_labels"], "pet_to_category_mapping": None},
+        "status_layouts": layouts,
+        "status_origin": {"source": source("status", ["findings"]),
+                          "server_sender_verified": False, "wire_token_numbering_verified": False},
+        "auxiliary_tables": [{"filename": name, "source": source("shop", ["first_read", "plaintext_schemas", name]),
+                              "record_shape": schema,
+                              "official_pet_mapping": None} for name, schema in schemas.items()],
+        "shop_reader": {"source": source("shop", ["native_shop_record"]),
+                        "numeric_fields": parser["numeric_fields"], "text_fields": parser["text_fields"],
+                        "field_9_native_split": parser["field_9_native_split"],
+                        "product_to_pet_mapping": None},
+        "new_pet_records": 0, "official_closures": 0,
+        "original_assets_published": False,
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
     mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--native-client-schema",action="store_true",help="query authenticated CN85/CN25 client class labels and auxiliary table contracts")
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT","BOVINE_CROCODILE_PERIOD_GROWTH","YAQIER_ZERO_REBIRTH_CONTEXT","HUMAN_DRAGON_EVOLUTION_TRAJECTORY"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT","BOVINE_CROCODILE_PERIOD_GROWTH","YAQIER_ZERO_REBIRTH_CONTEXT","HUMAN_DRAGON_EVOLUTION_TRAJECTORY","OPERATOR_CHICKEN_REWARD_CONTEXT"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
     p.add_argument("--skill",type=int)
     args = p.parse_args()
     require(args.kind is None or args.period_numeric, "--kind requires --period-numeric")
+    if args.native_client_schema:
+        require(all(v is None for v in (args.catalogue, args.template, args.name, args.skill, args.kind)),
+                "native client contracts do not accept per-pet filters")
+        result = native_client_schema()
+        if args.verify:
+            print("PET_NATIVE_CLIENT_SCHEMA_PASS 7 labels; 2 layouts; 3 auxiliary tables; official closures=0")
+        else:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
     if args.period_numeric:
         require(args.catalogue is None and args.skill is None, "period evidence does not join catalogue or skill keys")
         rows=period_numeric_rows()
@@ -5750,6 +5842,8 @@ def main():
         verify_noel(noel_rows())
         verify_period_numeric(period_numeric_rows())
         verify_recent_period_context(recent_period_context())
+        native_client_schema()
+        print("PET_NATIVE_CLIENT_SCHEMA_PASS 7 labels; 2 layouts; 3 auxiliary tables; official closures=0")
     else:
         require(any(x is not None for x in (args.catalogue,args.template,args.name,args.skill)),
                 "use a query filter or --verify")
