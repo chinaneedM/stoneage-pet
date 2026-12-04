@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- Saved special-skill query: `python tools/pet_source_screen_query.py --saved-skill-options --name 塔斯夫` (or `--template 810 --skill 210`). Exact fingerprints bind 19 definitions to 37 saved configured slots, with 14 nested compound projections and 3 combined-magic links to 8 definitions. These are saved mixed25 comparison records, **not** official deployment or innate-skill certification. No additional independent specimens or official closures. Full CI checks join and filter boundaries.
+
 - Native client schema query: `python tools/pet_source_screen_query.py --native-client-schema` exposes seven original class labels (S/A/B/C/D/E/F), two separate status layouts, and three authenticated auxiliary table shapes from accepted pinned receipts. It does not create a pet-to-class, shop-product-to-pet or quest-reward binding. `--verify` checks the source pins and contract boundaries. Existing chicken reward context is now also an accepted `--kind OPERATOR_CHICKEN_REWARD_CONTEXT` CLI filter. No original bytes reacquired or new official fields closed.
 
 - **Source preflight before any new receipt:** run `python tools/pet_source_url_preflight.py --ref <accepted-main> <URL>` and `python tools/pet_source_url_preflight.py --ref <accepted-main> --terms <pet-or-event> <distinctive-field>` against committed evidence; include `--archive <governance-checkout> --archive-ref <governance-main>` where available. Inspect existing pointers and compare claims before calling a field new. A remote search or literal no-hit alone is not sufficient; record unavailable checkout or unresolved comparisons explicitly. Reuse existing records, never infer new observations from relay URLs.

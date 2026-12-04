@@ -5791,10 +5791,112 @@ def native_client_schema(read=read_local):
     }
 
 
+
+def saved_skill_options(read=read_local, name=None, template=None, skill=None):
+    """Join only exact saved-specimen fingerprints, never historical deployments."""
+    pins = {
+        "special": ("MIXED25-special-skill-option-projection.json", "b2b0b462d60fb45ec73859b1e341727f9e3790d9"),
+        "compound": ("MIXED25-compound-skill-option-projection.json", "9ac5c1bba4ddbe093ebb6bc0e8b44ad3573e1bb4"),
+        "magic": ("MIXED25-combined-magic-reference-links.json", "db9bf788e1867f4006df95aef810a66977f23ac4"),
+    }
+    docs = {}
+    for key, (file, blob) in pins.items():
+        raw = read("evidence/asset-comparison/" + file)
+        require(git_blob(raw) == blob, "saved skill receipt pin: " + key)
+        docs[key] = json.loads(raw)
+        no_promotion(docs[key])
+    def source(key, pointer):
+        file, blob = pins[key]
+        return {"path": "evidence/asset-comparison/" + file, "git_blob": blob, "pointer": pointer}
+    special, compound, magic = (docs[k] for k in ("special", "compound", "magic"))
+    require(special["original_payload_published"] is False
+            and compound["raw_options_published"] is False
+            and special["same_deployment_verified"] is False
+            and compound["prior_blob"] == pins["special"][1]
+            and magic["compound"]["git_blob"] == pins["compound"][1]
+            and all(d["summary"]["official_closures"] == 0 for d in docs.values()),
+            "saved skill source boundaries")
+    require(special["pins"]["research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json"] == MASTER,
+            "saved skill master reference")
+    require(special["members"] == compound["members"]
+            and special["members"][0]["sha256"] == magic["source_hashes"]["petskill"],
+            "same saved member fingerprints")
+    by_id = {r["skill_id"]: (i, r) for i, r in enumerate(compound["rows"])}
+    links = {r["skill_id"]: (i, r) for i, r in enumerate(magic["links"])}
+    defs = {r["id"]: (i, r) for i, r in enumerate(magic["definitions"])}
+    require(len(special["rows"]) == 19 and len(by_id) == len(compound["rows"]) == 14
+            and set(links) == {627, 632, 637}
+            and len(defs) == len(magic["definitions"]) == 8,
+            "saved skill evidence counts")
+    output = []
+    seen = set()
+    for i, row in enumerate(special["rows"]):
+        sid = row["skill_id"]
+        positions = row["configured_positions"]
+        for pos in positions:
+            k = (pos["position"], pos["slot_index"])
+            require(k not in seen and 0 <= pos["position"] < 467
+                    and re.fullmatch("[0-9a-f]{64}", pos["template_sha256"]), "saved slot fingerprint")
+            seen.add(k)
+        detail = None
+        if sid in by_id:
+            j, extra = by_id[sid]
+            require(extra["definition_row_sha256"] == row["definition_row_sha256"]
+                    and extra["configured_positions"] == positions
+                    and extra["callback"] == row["callback"]
+                    and extra["projection"]["option_sha256"] == row["option"]["sha256"],
+                    "compound exact saved skill join")
+            detail = {"source": source("compound", ["rows", j]), "projection": extra["projection"]}
+        magic_detail = None
+        if sid in links:
+            j, link = links[sid]
+            require(detail is not None and link["configured_positions"] == positions
+                    and link["option_sha256"] == row["option"]["sha256"]
+                    and link["magic_ids"] == detail["projection"]["combined"]["candidate_spell_ids"],
+                    "combined magic exact saved skill join")
+            magic_detail = {"source": source("magic", ["links", j]), "definitions": [
+                {"source": source("magic", ["definitions", defs[mid][0]]), "record": defs[mid][1]}
+                for mid in link["magic_ids"]]}
+        selected = [p for p in positions if (name is None or p["name"] == name)
+                    and (template is None or p["template_id"] == template)]
+        if selected and (skill is None or skill == sid):
+            output.append({"skill_id": sid, "source": source("special", ["rows", i]),
+                           "definition_row_sha256": row["definition_row_sha256"],
+                           "callback": row["callback"], "numeric_fields": row["numeric_fields"],
+                           "option": row["option"], "matching_configured_positions": selected,
+                           "compound": detail, "combined_magic": magic_detail,
+                           "qualification": "SAVED_MIXED25_SPECIMEN_NOT_OFFICIAL_DEPLOYMENT",
+                           "official_birth_skill_verified": False, "official_runtime_verified": False})
+    require(len(seen) == 37 and set(by_id) <= {r["skill_id"] for r in special["rows"]}
+            and sum(len(r["configured_positions"]) for r in compound["rows"]) == 28
+            and sum(len(r["configured_positions"]) for r in magic["links"]) == 5
+            and sum(len(r["conditional_status_matrix"]) for r in magic["definitions"]) == 42,
+            "nested evidence is not additive")
+    return {"scope": "SAVED_CONFIGURATION_ONLY", "official_closures": 0,
+            "new_pet_records": 0, "results": output}
+
+
+def verify_saved_skill_options():
+    all_rows = saved_skill_options()["results"]
+    require(len(all_rows) == 19 and sum(len(r["matching_configured_positions"]) for r in all_rows) == 37,
+            "saved skill result counts")
+    tasufu, = saved_skill_options(name="塔斯夫", template=810, skill=210)["results"]
+    require(tasufu["matching_configured_positions"][0]["template_id"] == 810
+            and tasufu["compound"]["projection"]["marker_values"]["attack_pct"] == -30,
+            "exact named saved configuration")
+    require(not saved_skill_options(name="塔斯夫", template=1036)["results"],
+            "filters must match the same position")
+    lendi, = saved_skill_options(name="倫迪")["results"]
+    require(len(lendi["combined_magic"]["definitions"]) == 6
+            and not saved_skill_options(name="伦迪")["results"], "magic definitions and exact printed name")
+    print("PET_SAVED_SKILL_OPTIONS_PASS 19 skills; 37 configured slots; 14 projections; official closures=0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
     mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--saved-skill-options",action="store_true",help="query preserved mixed25 skill options by exact name, template or skill")
     mode.add_argument("--native-client-schema",action="store_true",help="query authenticated CN85/CN25 client class labels and auxiliary table contracts")
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
@@ -5805,6 +5907,14 @@ def main():
     p.add_argument("--skill",type=int)
     args = p.parse_args()
     require(args.kind is None or args.period_numeric, "--kind requires --period-numeric")
+    if args.saved_skill_options:
+        require(args.catalogue is None and args.kind is None, "saved skill query does not join catalogue keys")
+        if args.verify:
+            verify_saved_skill_options()
+        else:
+            print(json.dumps(saved_skill_options(name=args.name, template=args.template, skill=args.skill),
+                             ensure_ascii=False, indent=2))
+        return
     if args.native_client_schema:
         require(all(v is None for v in (args.catalogue, args.template, args.name, args.skill, args.kind)),
                 "native client contracts do not accept per-pet filters")
@@ -5842,6 +5952,7 @@ def main():
         verify_noel(noel_rows())
         verify_period_numeric(period_numeric_rows())
         verify_recent_period_context(recent_period_context())
+        verify_saved_skill_options()
         native_client_schema()
         print("PET_NATIVE_CLIENT_SCHEMA_PASS 7 labels; 2 layouts; 3 auxiliary tables; official closures=0")
     else:
