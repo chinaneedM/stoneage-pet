@@ -1,0 +1,999 @@
+{
+  "schema": "stoneage.pet.descendant_mare_level_cap.r1",
+  "date": "2026-12-04",
+  "status": "SAME_SOURCE_SETUP_TABLES_AND_DIALOGUE_CAP_WRITERS_VERIFIED",
+  "parent": {
+    "commit": "cfd5265bafacca29784260cd9fb499c2875c0c78",
+    "path": "evidence/source-screen/descendant-mare-base-panel-growth.json",
+    "blob": "a16a08d124316a2fe5580a17ce8541e10e5124e1"
+  },
+  "source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "tree": "33f71a5f804480cec28edee4bd6a6d1851ba2dab",
+    "files": [
+      {
+        "path": "gmsv/data/npc/pettalk/pettalk.menu",
+        "size": 234,
+        "blob": "0b342638c7857f66f76d1d5d641ddbcb0f82731e"
+      },
+      {
+        "path": "gmsv/data/npc/pettalk/ptalk01.arg",
+        "size": 9220,
+        "blob": "b1138b7c4cdb0bfe5a41d290a755a513f63ff488"
+      },
+      {
+        "path": "gmsv/data/npc/pettalk/ptalk06.arg",
+        "size": 9454,
+        "blob": "367fab0f83591ed7abf130f9c0b4571ef3e88cb3"
+      },
+      {
+        "path": "gmsv/data/itemset6.txt",
+        "size": 2777181,
+        "blob": "eac985796b59286c547db2abce7b3d604a5e6226"
+      },
+      {
+        "path": "gmsv/data/npc/sa75/spirit/spirit31201_41_6.arg",
+        "size": 3832,
+        "blob": "97eb51aa52ba68cefda2b8313c782cb678a2784d"
+      },
+      {
+        "path": "gmsv/data/enemy1.txt",
+        "size": 309882,
+        "blob": "bf245a391adeace09915b6e425754b54ab69a8f6"
+      },
+      {
+        "path": "gmsv/data/enemybase1.txt",
+        "size": 262635,
+        "blob": "a19a508975e3a982fada323861b35b2edab79349"
+      },
+      {
+        "path": "gmsv/data/group1.txt",
+        "size": 77339,
+        "blob": "1be75eb3e56ab16d4b433146ec59538ad651c874"
+      },
+      {
+        "path": "gmsv/data/encount.txt",
+        "size": 84810,
+        "blob": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+      },
+      {
+        "path": "gmsv/setup.cf",
+        "size": 17597,
+        "blob": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f"
+      },
+      {
+        "path": "gmsv/src/init.c",
+        "size": 21511,
+        "blob": "9a958ce41751a2e0f8bfaf1985c52d096abdcd83"
+      },
+      {
+        "path": "gmsv/src/char/enemy.c",
+        "size": 81973,
+        "blob": "65e5a2e352253a214407f07425427f539db5e863"
+      },
+      {
+        "path": "gmsv/src/include/enemy.h",
+        "size": 6439,
+        "blob": "e19b5251378c3a3310454ac05b357f63ce9dd38b"
+      },
+      {
+        "path": "gmsv/data/npc/sa75/spirit/spirit.create",
+        "size": 930,
+        "blob": "381d40cc5ecd0c510a6c63d47012c184049fc444"
+      },
+      {
+        "path": "gmsv/data/npc/sa75/spirit/spirit5100_25_31.arg",
+        "size": 2302,
+        "blob": "a27d4c91531de50c289e0bfe73560115048fcf2e"
+      },
+      {
+        "path": "gmsv/data/npc/sa75/spirit/spirit30026_11_14.arg",
+        "size": 1858,
+        "blob": "d8b692729401a54d193ed578f7e2babc5707ba1b"
+      },
+      {
+        "path": "gmsv/src/include/version.h",
+        "size": 37382,
+        "blob": "af6c866fd609a39e2960236275f6bf39e7f47b2c"
+      },
+      {
+        "path": "gmsv/src/configfile.c",
+        "size": 73039,
+        "blob": "7a9892ead091ff2766c44bb4fb8d3605bad3bbb2"
+      },
+      {
+        "path": "gmsv/src/char/pet.c",
+        "size": 21477,
+        "blob": "3bbe4cb566939d7fabb45a50edb7f8060bf77f0f"
+      },
+      {
+        "path": "gmsv/src/function.c",
+        "size": 26428,
+        "blob": "d297fff5e33a96539ccfa951459faddb623f2029"
+      },
+      {
+        "path": "gmsv/src/char/pet_event.c",
+        "size": 28357,
+        "blob": "8dbc8ea1a59b00d5d688d188d64b5481fe59eafa"
+      },
+      {
+        "path": "gmsv/src/npc/npc_eventaction.c",
+        "size": 99056,
+        "blob": "85010d54104dfff9d386b30c2ba33dbe26d1e4e6"
+      },
+      {
+        "path": "gmsv/src/char/char_data.c",
+        "size": 59170,
+        "blob": "924238fa29c5fd06024721493e509c2bae305e59"
+      },
+      {
+        "path": "gmsv/src/battle/battle.c",
+        "size": 281882,
+        "blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c"
+      },
+      {
+        "path": "gmsv/src/item/item_event.c",
+        "size": 155101,
+        "blob": "00e05ebe58ef3988f7e0121f2a3aa5ede78344b5"
+      }
+    ]
+  },
+  "anchors": [
+    {
+      "path": "gmsv/data/npc/pettalk/ptalk01.arg",
+      "lines": {
+        "78": [
+          "TALKRUN17"
+        ],
+        "80": [
+          "PET:LV>0&LV<10"
+        ],
+        "81": [
+          "LimitLevel:79"
+        ],
+        "84": [
+          "TALKRUN18"
+        ],
+        "89": [
+          "TALKRUN19"
+        ],
+        "270": [
+          "EVENTRUN29"
+        ],
+        "277": [
+          "EVENTRUN31"
+        ],
+        "280": [
+          "FLOOR:!1000"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/setup.cf",
+      "lines": {
+        "562": [
+          "itemset6file=data/itemset6.txt"
+        ],
+        "637": [
+          "npcdir=data/npc"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/init.c",
+      "lines": {
+        "440": [
+          "ENCOUNT_initEncount( getEncountfile()"
+        ],
+        "445": [
+          "ENEMYTEMP_initEnemy( getEnemyBasefile()"
+        ],
+        "450": [
+          "ENEMY_initEnemy( getEnemyfile()"
+        ],
+        "455": [
+          "GROUP_initGroup( getGroupfile()"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/char/enemy.c",
+      "lines": {
+        "509": [
+          "#ifdef _BATTLENPC_WARP_PLAYER"
+        ],
+        "510": [
+          "ENEMY_STARTINTNUM",
+          "4"
+        ],
+        "521": [
+          "ENEMY_setInt",
+          "atoi( token)"
+        ],
+        "525": [
+          "E_T_TEMPNO",
+          "ENEMY_TEMPNO"
+        ],
+        "1230": [
+          "#ifdef _FIX_ITEMPROB"
+        ],
+        "1231": [
+          "RAND( 0,999)"
+        ],
+        "1660": [
+          "CHAR_LIMITLEVEL",
+          "E_T_LIMITLEVEL"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/include/enemy.h",
+      "lines": {
+        "81": [
+          "ENEMY_ID"
+        ],
+        "93": [
+          "ENEMY_ITEM1"
+        ],
+        "103": [
+          "ENEMY_ITEMPROB1"
+        ],
+        "122": [
+          "#ifdef _BATTLENPC_WARP_PLAYER"
+        ],
+        "123": [
+          "ENEMY_ACT_CONDITION"
+        ],
+        "133": [
+          "ENEMY_ID1"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/data/npc/sa75/spirit/spirit.create",
+      "lines": {
+        "5": [
+          "floorid=31201"
+        ],
+        "6": [
+          "borncorner=41,6,41,6"
+        ],
+        "13": [
+          "spirit31201_41_6.arg"
+        ],
+        "18": [
+          "floorid=5100"
+        ],
+        "19": [
+          "borncorner=25,31,25,31"
+        ],
+        "26": [
+          "spirit5100_25_31.arg"
+        ],
+        "59": [
+          "floorid=30026"
+        ],
+        "60": [
+          "borncorner=11,14,11,14"
+        ],
+        "67": [
+          "spirit30026_11_14.arg"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/data/npc/sa75/spirit/spirit5100_25_31.arg",
+      "lines": {
+        "15": [
+          "ITEM=2449",
+          "NOWEV=177"
+        ],
+        "18": [
+          "DelItem:2449*1"
+        ],
+        "19": [
+          "GetItem:19304*1"
+        ],
+        "20": [
+          "EndSetFlg:177"
+        ],
+        "34": [
+          "ITEM=2449",
+          "NOWEV=177"
+        ],
+        "39": [
+          "DelItem:2449*1"
+        ],
+        "40": [
+          "GetItem:19304*1"
+        ],
+        "41": [
+          "EndSetFlg:177"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/data/npc/sa75/spirit/spirit30026_11_14.arg",
+      "lines": {
+        "41": [
+          "DelItem:",
+          "19304"
+        ],
+        "44": [
+          "GetPet:2547"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/include/version.h",
+      "lines": {
+        "86": [
+          "#define _PET_TALK"
+        ],
+        "87": [
+          "#define _PET_LIMITLEVEL"
+        ],
+        "124": [
+          "#define _PET_TALKPRO"
+        ],
+        "142": [
+          "#define _BATTLENPC_WARP_PLAYER"
+        ],
+        "159": [
+          "#define _FIX_ITEMPROB"
+        ],
+        "287": [
+          "#define _ITEMSET6_TXT"
+        ],
+        "364": [
+          "#define _ITEM_LVUPUP"
+        ],
+        "447": [
+          "#define _NEWOPEN_MAXEXP"
+        ],
+        "508": [
+          "#define _ITEM_ADDPETEXP"
+        ],
+        "512": [
+          "#define _PET_2LIMITLEVEL"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/configfile.c",
+      "lines": {
+        "531": [
+          "pettalk.menu"
+        ],
+        "556": [
+          "\"END\""
+        ],
+        "564": [
+          "ID = atoi"
+        ],
+        "566": [
+          "%s/pettalk/%s"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/char/pet.c",
+      "lines": {
+        "287": [
+          "\"core_PetTalk\""
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/function.c",
+      "lines": {
+        "188": [
+          "\"ITEM_useRecovery\""
+        ],
+        "350": [
+          "\"core_PetTalk\"",
+          "PET_Talkfunc"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/char/pet_event.c",
+      "lines": {
+        "120": [
+          "\"TALKRUN\",\"EVENTRUN\",\"BOTH\""
+        ],
+        "139": [
+          "NPC_Util_isFaceToFace"
+        ],
+        "140": [
+          "NPC_Util_isFaceToChara"
+        ],
+        "149": [
+          "pettalktext[i].ID == CHAR_getInt(meindex, CHAR_PETID)"
+        ],
+        "166": [
+          "CHAR_LV ) >= CHAR_getInt( meindex, CHAR_LIMITLEVEL"
+        ],
+        "170": [
+          "CHAR_OWNERCDKEY"
+        ],
+        "171": [
+          "CHAR_OWNERCHARANAME"
+        ],
+        "191": [
+          "TalkType[Type]",
+          "TalkType[2]"
+        ],
+        "193": [
+          "PetTalk_CheckMyFloor"
+        ],
+        "196": [
+          "PetTalk_CheckFree( meindex, meindex"
+        ],
+        "198": [
+          "\"FREE\""
+        ],
+        "199": [
+          "NPC_ActionPassCheck"
+        ],
+        "228": [
+          "AllTalk[ RAND"
+        ],
+        "248": [
+          "CHAR_getInt( talker, CHAR_FLOOR)"
+        ],
+        "267": [
+          "Action_RunDoEventAction"
+        ],
+        "277": [
+          "\"LimitLevel\""
+        ],
+        "278": [
+          "atoi"
+        ],
+        "279": [
+          "CHAR_LIMITLEVEL, LimitLevel"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/npc/npc_eventaction.c",
+      "lines": {
+        "190": [
+          "NPC_ActionPassCheck"
+        ],
+        "222": [
+          "\"AddItem\""
+        ],
+        "223": [
+          "NPC_ActionAddItem"
+        ],
+        "1287": [
+          "i == CHAR_MAXITEMHAVE"
+        ],
+        "1290": [
+          "return FALSE"
+        ],
+        "1834": [
+          "CHAR_getInt(talker,CHAR_LV)"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/char/char_data.c",
+      "lines": {
+        "1196": [
+          "level >= CHAR_getInt(charaindex, CHAR_LIMITLEVEL)"
+        ],
+        "1197": [
+          "CHAR_LIMITLEVEL) > 0"
+        ],
+        "1199": [
+          "CHAR_EXP , 0"
+        ],
+        "1223": [
+          "CHAR_CheckPetDoLimitlevel",
+          "level"
+        ],
+        "1232": [
+          "CHAR_LV, level+1"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/battle/battle.c",
+      "lines": {
+        "3412": [
+          "CHAR_LevelUpCheck"
+        ],
+        "3423": [
+          "CHAR_PetLevelUp"
+        ]
+      }
+    },
+    {
+      "path": "gmsv/src/item/item_event.c",
+      "lines": {
+        "718": [
+          "\"LVUPUP\""
+        ],
+        "723": [
+          "pidx != CHAR_getInt( toindex, CHAR_PETID)"
+        ],
+        "740": [
+          "lv%4 != lvup"
+        ],
+        "745": [
+          "CHAR_LIMITLEVEL)+1"
+        ],
+        "748": [
+          "CHAR_LIMITLEVEL, 0"
+        ],
+        "757": [
+          "\"UPUPLV\""
+        ],
+        "762": [
+          "pidx != CHAR_getInt( toindex, CHAR_PETID)"
+        ],
+        "767": [
+          "lv < 125 || lv > 140"
+        ],
+        "771": [
+          "CHAR_LIMITLEVEL, 0"
+        ],
+        "863": [
+          "CHAR_LevelUpCheck"
+        ],
+        "874": [
+          "CHAR_PetLevelUp"
+        ],
+        "1083": [
+          "ITEM_useRecovery_Field"
+        ]
+      }
+    }
+  ],
+  "projection": {
+    "setup": {
+      "files": {
+        "enemyfile": "gmsv/data/enemy1.txt",
+        "enemybasefile": "gmsv/data/enemybase1.txt",
+        "groupfile": "gmsv/data/group1.txt",
+        "encountfile": "gmsv/data/encount.txt"
+      },
+      "instance_id_column_zero_based": 3,
+      "pet_rewards": {
+        "1479": {
+          "instance_line": 1103,
+          "template": 718,
+          "template_line": 509,
+          "level": [
+            1,
+            1
+          ],
+          "name": "玛蕾菲雅",
+          "init": 20,
+          "growth_literal": "5.00",
+          "base": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "graphic": 100451,
+          "initial_cap": 79
+        },
+        "2547": {
+          "instance_line": 2037,
+          "template": 401,
+          "template_line": 307,
+          "level": [
+            1,
+            1
+          ],
+          "name": "玛蕾菲雅",
+          "init": 20,
+          "growth_literal": "5.00",
+          "base": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "graphic": 100454,
+          "initial_cap": 79
+        }
+      },
+      "template_1140_name": "美拉",
+      "snow_flower_encounter": {
+        "entry": 606,
+        "encounter_line": 570,
+        "floor": 30703,
+        "group": 729,
+        "group_line": 606,
+        "instance": 1366,
+        "instance_line": 998,
+        "template": 273,
+        "item_slot": 3,
+        "item": 19293,
+        "item_probability_raw": 40
+      }
+    },
+    "dialogue": {
+      "718": {
+        "file": "ptalk01.arg",
+        "rows": [
+          {
+            "branch": "TALKRUN17",
+            "line": 78,
+            "FREE": "LV>0",
+            "PET": "LV>0&LV<10",
+            "LimitLevel": 79
+          },
+          {
+            "branch": "EVENTRUN2",
+            "line": 94,
+            "FREE": "LV>0",
+            "PET": "LV=79",
+            "LimitLevel": 79
+          },
+          {
+            "branch": "EVENTRUN3",
+            "line": 100,
+            "FREE": "LV>0",
+            "PET": "LV=75",
+            "FLOOR": "40",
+            "LimitLevel": 79
+          },
+          {
+            "branch": "EVENTRUN5",
+            "line": 113,
+            "FREE": "LV>0",
+            "PET": "LV=70",
+            "FLOOR": "31201",
+            "LimitLevel": 75
+          },
+          {
+            "branch": "EVENTRUN7",
+            "line": 126,
+            "FREE": "LV>0",
+            "PET": "LV=65",
+            "FLOOR": "30703",
+            "LimitLevel": 70,
+            "AddItem": "19688,19688,19688"
+          },
+          {
+            "branch": "EVENTRUN9",
+            "line": 140,
+            "FREE": "LV>0",
+            "PET": "LV=60",
+            "FLOOR": "31901",
+            "LimitLevel": 65
+          },
+          {
+            "branch": "EVENTRUN11",
+            "line": 153,
+            "FREE": "LV>0",
+            "PET": "LV=55",
+            "FLOOR": "6000",
+            "LimitLevel": 60
+          },
+          {
+            "branch": "EVENTRUN13",
+            "line": 166,
+            "FREE": "LV>0",
+            "PET": "LV=50",
+            "FLOOR": "20105",
+            "LimitLevel": 55
+          },
+          {
+            "branch": "EVENTRUN15",
+            "line": 179,
+            "FREE": "LV>0",
+            "PET": "LV=45",
+            "FLOOR": "21201",
+            "LimitLevel": 50
+          },
+          {
+            "branch": "EVENTRUN17",
+            "line": 192,
+            "FREE": "LV>0",
+            "PET": "LV=40",
+            "FLOOR": "3300",
+            "LimitLevel": 45
+          },
+          {
+            "branch": "EVENTRUN19",
+            "line": 205,
+            "FREE": "LV>0",
+            "PET": "LV=35",
+            "FLOOR": "20301",
+            "LimitLevel": 40
+          },
+          {
+            "branch": "EVENTRUN21",
+            "line": 218,
+            "FREE": "LV>0",
+            "PET": "LV=30",
+            "FLOOR": "4000",
+            "LimitLevel": 35
+          },
+          {
+            "branch": "EVENTRUN23",
+            "line": 231,
+            "FREE": "LV>0",
+            "PET": "LV=25",
+            "FLOOR": "5542",
+            "LimitLevel": 30
+          },
+          {
+            "branch": "EVENTRUN25",
+            "line": 244,
+            "FREE": "LV>0",
+            "PET": "LV=20",
+            "FLOOR": "1200",
+            "LimitLevel": 25
+          },
+          {
+            "branch": "EVENTRUN27",
+            "line": 257,
+            "FREE": "LV>0",
+            "PET": "LV=15",
+            "FLOOR": "1400",
+            "LimitLevel": 20
+          },
+          {
+            "branch": "EVENTRUN29",
+            "line": 270,
+            "FREE": "LV>0",
+            "PET": "LV=10",
+            "FLOOR": "1000",
+            "LimitLevel": 15
+          }
+        ]
+      },
+      "401": {
+        "file": "ptalk06.arg",
+        "rows": [
+          {
+            "branch": "EVENTRUN2",
+            "line": 93,
+            "FREE": "LV>0",
+            "PET": "LV=79",
+            "LimitLevel": 79
+          },
+          {
+            "branch": "EVENTRUN3",
+            "line": 99,
+            "FREE": "LV>0",
+            "PET": "LV=75",
+            "FLOOR": "40",
+            "LimitLevel": 79
+          },
+          {
+            "branch": "EVENTRUN5",
+            "line": 112,
+            "FREE": "LV>0",
+            "PET": "LV=70",
+            "FLOOR": "31201",
+            "LimitLevel": 75
+          },
+          {
+            "branch": "EVENTRUN7",
+            "line": 125,
+            "FREE": "LV>0",
+            "PET": "LV=65",
+            "FLOOR": "30703",
+            "LimitLevel": 70,
+            "AddItem": "19688,19688,19688"
+          },
+          {
+            "branch": "EVENTRUN9",
+            "line": 139,
+            "FREE": "LV>0",
+            "PET": "LV=60",
+            "FLOOR": "31901",
+            "LimitLevel": 65
+          },
+          {
+            "branch": "EVENTRUN11",
+            "line": 152,
+            "FREE": "LV>0",
+            "PET": "LV=55",
+            "FLOOR": "6000",
+            "LimitLevel": 60
+          },
+          {
+            "branch": "EVENTRUN13",
+            "line": 165,
+            "FREE": "LV>0",
+            "PET": "LV=50",
+            "FLOOR": "20105",
+            "LimitLevel": 55
+          },
+          {
+            "branch": "EVENTRUN15",
+            "line": 178,
+            "FREE": "LV>0",
+            "PET": "LV=45",
+            "FLOOR": "21201",
+            "LimitLevel": 50
+          },
+          {
+            "branch": "EVENTRUN17",
+            "line": 191,
+            "FREE": "LV>0",
+            "PET": "LV=40",
+            "FLOOR": "3300",
+            "LimitLevel": 45
+          },
+          {
+            "branch": "EVENTRUN19",
+            "line": 204,
+            "FREE": "LV>0",
+            "PET": "LV=35",
+            "FLOOR": "20301",
+            "LimitLevel": 40
+          },
+          {
+            "branch": "EVENTRUN21",
+            "line": 217,
+            "FREE": "LV>0",
+            "PET": "LV=30",
+            "FLOOR": "4000",
+            "LimitLevel": 35
+          },
+          {
+            "branch": "EVENTRUN23",
+            "line": 230,
+            "FREE": "LV>0",
+            "PET": "LV=25",
+            "FLOOR": "5578",
+            "LimitLevel": 30
+          },
+          {
+            "branch": "EVENTRUN24",
+            "line": 237,
+            "FREE": "LV>0",
+            "PET": "LV=25",
+            "FLOOR": "5577",
+            "LimitLevel": 30
+          },
+          {
+            "branch": "EVENTRUN26",
+            "line": 250,
+            "FREE": "LV>0",
+            "PET": "LV=20",
+            "FLOOR": "1200",
+            "LimitLevel": 25
+          },
+          {
+            "branch": "EVENTRUN28",
+            "line": 263,
+            "FREE": "LV>0",
+            "PET": "LV=15",
+            "FLOOR": "3400",
+            "LimitLevel": 20
+          },
+          {
+            "branch": "EVENTRUN30",
+            "line": 276,
+            "FREE": "LV>0",
+            "PET": "LV=10",
+            "FLOOR": "3000",
+            "LimitLevel": 15
+          }
+        ]
+      }
+    },
+    "item_table": [
+      {
+        "line": 2361,
+        "id": 2449,
+        "name": "麻痹解药",
+        "argument": "",
+        "handler": ""
+      },
+      {
+        "line": 9094,
+        "id": 19293,
+        "name": "雪蒟花",
+        "argument": "",
+        "handler": ""
+      },
+      {
+        "line": 9103,
+        "id": 19304,
+        "name": "指引地图",
+        "argument": "",
+        "handler": ""
+      },
+      {
+        "line": 9154,
+        "id": 19545,
+        "name": "破魔原力",
+        "argument": "LVUPUP 1140 地",
+        "handler": "ITEM_useRecovery"
+      },
+      {
+        "line": 9155,
+        "id": 19546,
+        "name": "破魔原力",
+        "argument": "LVUPUP 1140 水",
+        "handler": "ITEM_useRecovery"
+      },
+      {
+        "line": 9156,
+        "id": 19547,
+        "name": "破魔原力",
+        "argument": "LVUPUP 1140 火",
+        "handler": "ITEM_useRecovery"
+      },
+      {
+        "line": 9157,
+        "id": 19548,
+        "name": "破魔原力",
+        "argument": "LVUPUP 1140 风",
+        "handler": "ITEM_useRecovery"
+      },
+      {
+        "line": 9174,
+        "id": 19565,
+        "name": "诅咒水晶",
+        "argument": "UPUPLV 1140",
+        "handler": "ITEM_useRecovery"
+      },
+      {
+        "line": 9252,
+        "id": 19688,
+        "name": "玛蕾菲雅喜欢的花",
+        "argument": "",
+        "handler": ""
+      }
+    ],
+    "spirit_flower_followup": {
+      "event": 177,
+      "conditions": "LV>79&ITEM=19688&ENDEV=72&ENDEV!=178",
+      "deletes_item": 19688,
+      "snow_flower_alternative": {
+        "conditions": "LV>79&ITEM=19293&ENDEV=72&ENDEV!=178",
+        "deletes_item": 19293
+      }
+    }
+  },
+  "interpretation": {
+    "template_718": {
+      "alternate_table_initial_cap": 10,
+      "checked_in_setup_initial_cap": 79,
+      "configuration_difference": "Prior receipts projected the unselected enemy.txt/enemybase.txt pair. The pinned setup selects enemy1.txt/enemybase1.txt. Its instance layout has the extra action-condition column selected by _BATTLENPC_WARP_PLAYER. Instance 1479 still projects to 718 at level 1, but template 718 has cap 79, not 10. The previously reported birth arithmetic inputs match across the two 718 rows.",
+      "owner_and_position": "The owner account and name must match, with the facing/distance test in PET_Talkfunc. FLOOR tests the talking player's floor.",
+      "before_first_cap": "At pet levels 1–9 the configured TALKRUN17 can write 79 if selected and its action succeeds. Other eligible dialogue candidates can be selected. The same write preserves the initial 79 under the provided setup.",
+      "at_first_cap": "If the pet is in a level-10, cap-10 state, the routine uses EVENTRUN (and BOTH) candidates. EVENTRUN29 can write 15 when the talking player is on floor 1000. EVENTRUN31 has the opposite floor condition and no cap write.",
+      "staged_route": "The exact-level FLOOR branches describe a conditional staged route from cap 10 to 79. Under the checked-in setup cap 79, the LV10–75 EVENTRUN transitions are ineligible at those levels because dispatch remains TALKRUN (and BOTH). EVENTRUN2 at 79 rewrites 79.",
+      "level_65_flower": "With an eligible cap state, selected EVENTRUN7 at level 65 on floor 30703 calls AddItem for three entries of item 19688 before the cap write to 70. NPC_ActionAddItem can return false on insufficient space or a failed add. The 老学者 at floor 31201 (41,6) has alternative request 177 branches for item 19688 and 雪蒟花 19293. The preserved 5100 (25,31) script contains two accept branches consuming 2449, awarding 19304 and setting completion flag 177."
+    },
+    "comparison_401": "The menu routes 401 to ptalk06.arg. It has no level 1–9 cap write. Its conditional level-10 gate uses floor 3000, and its two distinct level-25 floor branches for 25-to-30 use 5578 and 5577, compared with 5542 for 718. The configured 2547→401 reward has initial cap 79 and graphic 100454. The placement at floor 30026 (11,14) references its instance in a GetPet field.",
+    "item_scope": "All five LVUPUP or UPUPLV field arguments in the configured itemset6 file target 1140. The field handler rejects a mismatched pet template before any cap mutation. The configured template table names 1140 美拉. The version-header comment labels the generic feature 玄武; the literal item target and the configured template row are retained without adopting that comment as an identity override.",
+    "growth_order": "With the checked-in defines, the ordinary positive cap gate clears CHAR_EXP and breaks before the old-level cultivation callback or increment. The battle award code and generic GETEXP item handler complete CHAR_LevelUpCheck before invoking CHAR_PetLevelUp for each counted increment. A multi-level award therefore uses packed bases after the callbacks for that award; do not interleave one growth draw with each old-level mutation. With the cap raised above 20, the old-level-20 callback can run on the 20-to-21 increment if the other guards pass."
+  },
+  "documentary_comparison": [
+    {
+      "url": "https://news.17173.com/z/stoneage/renwu/sa25_02.htm",
+      "kind": "period_area_guide_undated",
+      "observation": "Describes the first Mare visiting places every five levels from level 10 and reaching level 79 for pet rebirth. Previously cited for the spirit-king quest. Its staged account is not proof that the pinned descendant setup used initial cap 10."
+    },
+    {
+      "url": "https://games.sina.com.cn/z/sta/2004-07-06/149478.shtml?from=wap",
+      "date": "2004-07-06",
+      "kind": "contemporary_player_submission",
+      "attribution": "重庆2 莫拉司, claimed mainland version 7.5",
+      "observation": "Describes collecting 雪蒟花 in the cave used for the first Mare's level-65 conversation, returning to the old scholar, helping a miner with an antidote for the map, and second-Mare sightseeing gates including 加加村 at 10 and 奇喀喀村 at 15. These are contextual observations, not a deployment match or a corroboration of the descendant's default cap 79."
+    }
+  ],
+  "same_official_deployment_verified": false,
+  "original_runtime_executed": false,
+  "original_assets_published": false,
+  "official_closures": 0,
+  "next": "Resolve request dispatch and the remaining 178–180 quest flags with matching version evidence before claiming delivery of instance 2547. Seek dated first- and second-Mare panel or progression evidence for the official comparison. Preserve the checked-in cap 79, alternative cap 10, and the player-level predicate as separate facts."
+}
