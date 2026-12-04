@@ -2,7 +2,7 @@
 
 ## Compact continuation
 
-- [Mare baseline panel and growth](evidence/source-screen/descendant-mare-base-panel-growth.json): local independent C enumeration of 178,750 birth inputs gives pre-modifier HP 34–45, attack/defence 5–8, agility 4–7. Untreated rank0 growth 9,116,250 combinations, each raw increment 103–185, sum 457–590; not displayed panel growth. Positive configured cap10 is checked before level increment; compiled/runtime cap mutation not yet verified. NEXT inspect three-file source fingerprint and remote replay, then trace cap-raising item/event path. No official closure.
+- [Mare baseline panel and growth](evidence/source-screen/descendant-mare-base-panel-growth.json): exact three-file source probe and independent C replay run 47254632102/job 144778698889 passed. 178,750 birth inputs give pre-modifier HP 34–45, attack/defence 5–8, agility 4–7. Untreated rank0 growth 9,116,250 combinations, each raw increment 103–185, sum 457–590; not displayed panel growth. Positive configured cap10 is checked before level increment; compiled/runtime cap mutation not yet verified. NEXT trace cap-raising item/event path; no repeated table extraction. No official closure.
 
 - [Mare reward instance 1479](evidence/source-screen/descendant-mare-reward-instance.json): exact five-file probe 47227636037/job 144686047198 passed. Unique instance 1479→template 718 玛蕾菲雅, configured level 1, graphic 100451, init 20, growth literal 5.00 parsed as integer 5, V/S/T/D bases 25 each, earth 100, skill IDs 1/2, seven slots; raw limit field 10 not an observed runtime cap. Same-source GetPet handler resolves ENEMY_ID. No official deployment or delivery claim. NEXT panel conversion and level-up formula; do not re-fetch unchanged event script or tables.
 

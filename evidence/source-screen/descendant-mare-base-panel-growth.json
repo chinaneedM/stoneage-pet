@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.mare_base_panel_growth.r1",
   "date": "2026-12-04",
-  "status": "LOCAL_BOUNDED_REPLAY_PASS_SOURCE_PROBE_PENDING",
+  "status": "EXACT_SOURCE_AND_BOUNDED_BASELINE_REPLAY_VERIFIED",
   "parent": {
     "commit": "edf1ee8cf1d373aea6969b72a39a0e31d8d3f1da",
     "path": "evidence/source-screen/descendant-mare-reward-instance.json",
@@ -153,8 +153,19 @@
     "stdout": "birth=178750 growth=9116250 panel 34:45 5:8 5:8 4:7 raw_increment 103:185 103:185 103:185 103:185 sum 457:590",
     "passed": true
   },
-  "remote_probe": null,
+  "remote_probe": {
+    "candidate_head": "e04f541507923ff4bb8054649575c6f41f6d596d",
+    "run_id": 47254632102,
+    "job_id": 144778698889,
+    "conclusion": "success",
+    "exact_new_source_files": 3,
+    "total_bytes": 404688,
+    "all_git_fingerprints_match": true,
+    "replay_output": "birth=178750 growth=9116250 panel 34:45 5:8 5:8 4:7 raw_increment 103:185 103:185 103:185 103:185 sum 457:590",
+    "source_token_checks": true,
+    "original_runtime_executed": false
+  },
   "official_closures": 0,
   "original_assets_published": false,
-  "next": "Inspect exact-source probe and enumeration CI; then trace the item/event paths that raise CHAR_LIMITLEVEL, and verify the distinction between normal and specially cultivated growth. Avoid re-fetch of verified tables."
+  "next": "Trace the item/event paths that change CHAR_LIMITLEVEL (especially the initial positive cap 10), then distinguish special cultivation and ordinary panel growth. Reuse all verified source fingerprints; no repeated table extraction."
 }
