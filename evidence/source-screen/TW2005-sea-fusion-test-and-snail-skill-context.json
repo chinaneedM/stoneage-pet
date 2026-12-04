@@ -1,0 +1,186 @@
+{
+  "schema": "stoneage.pet.tw2005_sea_fusion_test_context.r1",
+  "date": "2026-12-04",
+  "pet_base": "b60202183aa3b8116040367be02418a145aec7d0",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "PC 8.0 test-player qualitative fusion tendencies and one existing indexed family-skill delta. No individual recipe, confirmed capture, or official probability.",
+  "sources": [
+    {
+      "id": "TW2005-2419",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=2419",
+      "displayed_edit": "2005-06-25 13:25:24",
+      "access": "EXTENDED_SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "qualification": "PLAYER_EXPERIMENT_IN_EXPLICIT_8_0_TEST_REGION",
+      "independence_verified": false,
+      "raw_html_sha256": null
+    },
+    {
+      "id": "TW2007-3221",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=37&parent=3415&sn=3221",
+      "displayed_edit": "2007-03-28 17:48:24",
+      "access": "EXTENDED_SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "qualification": "EXISTING_PERIOD_PLAYER_COMPILATION_NEW_FAMILY_FIELD_ONLY",
+      "independence_verified": false,
+      "raw_html_sha256": null
+    },
+    {
+      "id": "CN8-FEATURES",
+      "url": "https://news.17173.com/z/stoneage/newsa/new.shtml",
+      "date": null,
+      "access": "DIRECT_RENDERED_TEXT_LINES_56_57",
+      "qualification": "EXISTING_HISTORICAL_PORTAL_UNDATED_NOT_ORIGINAL_CONFIG",
+      "independence_verified": false
+    }
+  ],
+  "pins": {
+    "skill": {
+      "path": "evidence/source-screen/HF89-2007-skill-training-index-delta.json",
+      "blob": "e3aff3b40bf6fde6c101656d3d9ad918eb4ae639"
+    },
+    "crosswalk": {
+      "path": "evidence/asset-comparison/R124-action-source-crosswalk.json",
+      "blob": "506688f62f9b48d57c1f70b80a7d492f05aac7c2"
+    },
+    "historical_system": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/recovered/STONEAGE-80-SYSTEMS-CROSS-VERSION-EVIDENCE-R1.json",
+      "blob": "bfcb06e816d63f21ffcb953244ac6521b341e8e7"
+    }
+  },
+  "fusion_contexts": [
+    {
+      "main_labels": [
+        "特殊係"
+      ],
+      "result_family": "獨角鯨",
+      "reported_tendency": "HIGHER_CHANCE",
+      "source_id": "TW2005-2419"
+    },
+    {
+      "main_labels": [
+        "史卡魯",
+        "史卡特"
+      ],
+      "result_family": "扁鯊魚",
+      "reported_tendency": "HIGHER_CHANCE",
+      "source_id": "TW2005-2419"
+    },
+    {
+      "main_labels": [
+        "水母"
+      ],
+      "result_family": "冰海精靈",
+      "reported_tendency": "TENTATIVE_HIGHER_CHANCE",
+      "source_id": "TW2005-2419"
+    },
+    {
+      "main_labels": [
+        "螃蟹",
+        "寄居蟹",
+        "鸚鵡螺"
+      ],
+      "result_family": "鱟",
+      "reported_tendency": "HIGHER_CHANCE",
+      "source_id": "TW2005-2419"
+    }
+  ],
+  "limits": {
+    "sample_counts": null,
+    "actual_probability": null,
+    "secondary_materials": null,
+    "individual_result_labels": null,
+    "official_deployment_verified": false,
+    "production_recipe_verified": false,
+    "first_release_date": null,
+    "uncertain_fifth_family": "大嘴魚",
+    "thread_corrected_label": "海獅 corrected to 獨角鯨 by respondent"
+  },
+  "existing_cn_context": {
+    "source_id": "CN8-FEATURES",
+    "location": "瑞尔亚斯之都",
+    "eligible_material_classes": [
+      "海底宠",
+      "特殊宠物"
+    ],
+    "reported_normal_feed_count": 20,
+    "reported_default_medicine_quality_relative_to_old": 2,
+    "official_algorithm_verified": false,
+    "new_count": 0
+  },
+  "skill_family_delta": {
+    "source_id": "TW2007-3221",
+    "family": "蝸牛",
+    "skill": "黏液攻擊",
+    "reported_training_location": "達那村大廳東",
+    "reported_npc": "奇幻訓練師",
+    "reported_coordinate": [
+      21,
+      13
+    ],
+    "reported_effects": [
+      "敵寵可能無法動彈",
+      "可能降低攻擊次數"
+    ],
+    "probability": null,
+    "duration": null,
+    "official_skill_id": null,
+    "exact_pet_names_in_qualified_source": false,
+    "innate_verified": false,
+    "related_unresolved_groups": [
+      "g20",
+      "g21"
+    ]
+  },
+  "screened_groups": [
+    {
+      "group": "g5",
+      "name": "亚瑟力",
+      "result": "NO_QUALIFIED_NAMED_FIELD_FOUND"
+    },
+    {
+      "group": "g20",
+      "name": "史内尔",
+      "result": "NO_QUALIFIED_EXACT_NAME_SKILL_BINDING"
+    },
+    {
+      "group": "g21",
+      "name": "史内迅",
+      "result": "NO_QUALIFIED_EXACT_NAME_SKILL_BINDING"
+    },
+    {
+      "group": "g42",
+      "name": "曼摩斯",
+      "result": "NO_QUALIFIED_NAMED_FIELD_FOUND"
+    },
+    {
+      "group": "g30",
+      "name": "奥斯卡",
+      "result": "NO_QUALIFIED_IDENTITY_CLOSURE"
+    },
+    {
+      "group": "g51",
+      "name": "艾比斯",
+      "result": "NO_QUALIFIED_IDENTITY_CLOSURE"
+    }
+  ],
+  "excluded": [
+    "Modern private-server recipe and skill reposts, including specific named recipes; not independent period evidence.",
+    "Unqualified modern fan data and unauthenticated numeric IDs.",
+    "Previously accepted launch report and system evidence; no duplication."
+  ],
+  "dedup": {
+    "active_exact_preflight_required": true,
+    "historical_exhaustive": false,
+    "new_independent_sources": 0
+  },
+  "summary": {
+    "new_qualitative_fusion_relations": 4,
+    "new_family_skill_contexts": 1,
+    "new_named_pet_field_bindings": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "next": "Seek original 8.0 material configuration or a genuinely dated named fusion outcome, exact-name skill assignment, or distinct target. Do not rerun these broad searches or admit modern recipe reposts.",
+  "original_assets_published": false
+}
