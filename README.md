@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 period residual](evidence/asset-comparison/HF46-acquisition-period-residual-r1.json): 62 accepted historical index links plus five exact fingerprint references (Fat Panda Duo 2012 honor shop advertisement; four sheep-year legacy card collection claims), 67/102 bounded index and 35 explicitly listed residual rows. No new original sources or official grant certification. NEXT distinct legacy/period/configuration evidence for 35, no repeated 68 catalogue files.
+
 - [HF46 acquisition reference families 25–final](evidence/asset-comparison/HF46-acquisition-reference-family-25-final.json): 44 existing catalogue receipts screened, 30 additional template-fingerprint links (including two conditional encounter references, not capture evidence), 10 already indexed matches, three blank acquisition matches. Cumulative bounded historical cohort 62/102, not current strict gap count. Reuses the batch verifier. NEXT derive 40 remaining cohort rows after exact-head CI, check distinct legacy/period/configuration evidence; no repeat of these 44 files.
 
 - [HF46 acquisition reference families 10–24](evidence/asset-comparison/HF46-acquisition-reference-family-10-24.json): fifteen existing family receipts screened; fourteen additional exact fingerprint acquisition links, three exact candidate matches with blank acquisition left unresolved. Cumulative historical index 32/102 including previous 18; not current strict gap count or official certification. Reusable batch verifier and CI added. NEXT remaining distinct catalogue files; no repeat 01–24.
