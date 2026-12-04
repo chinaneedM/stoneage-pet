@@ -4482,7 +4482,12 @@ def verify_period_numeric(rows):
                  for r in compared] == [[1454,0],[1246,175]]
             and all(not r["candidate_references"] for r in compared), "2002 exact two-row overlay isolation")
     gold=select_period_numeric(rows,name="斑尼迪克")
-    require(len(gold)==5 and {c["template_id"] for r in gold for c in r["candidate_references"]}=={812,1036},"ambiguous gold reference")
+    previous_gold=[r for r in gold if r["kind"]!="GOLD_TYRANNO_PERIOD_GROWTH"]
+    added_gold=[r for r in gold if r["kind"]=="GOLD_TYRANNO_PERIOD_GROWTH"]
+    require(len(gold)==18 and len(previous_gold)==5 and len(added_gold)==13
+            and {c["template_id"] for r in previous_gold for c in r["candidate_references"]}=={812,1036}
+            and all(not r["candidate_references"] for r in added_gold),
+            "ambiguous gold reference and separate historical observations")
     require(len(select_period_numeric(rows,template=812))==3,"do not join player panel to candidate")
     conflict=select_period_numeric(rows,template=968)
     prior_conflict=[r for r in conflict if r["kind"]!="PLAYER_CATALOGUE_FAMILY_CONTEXT"]
