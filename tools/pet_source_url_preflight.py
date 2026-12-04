@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qsl
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVE = ("evidence", "research/pets", "docs/pets", "README.md")
@@ -46,6 +46,19 @@ def url_key(raw):
     # Other query strings, including unknown extra parameters, remain distinct.
     if host == "news.17173.com" and LEGACY_17173.fullmatch(p.path) and p.query in ("", "_platform=PC"):
         return ("17173-legacy-article", host, p.path)
+    # Bahamut essence-area G2 pages: bsn and sn identify the article;
+    # lorder and parent are navigation context, not a separate witness.
+    # Unknown, repeated, empty, or nonnumeric parameters stay distinct.
+    if host == "forum.gamer.com.tw" and p.path == "/G2.php":
+        try:
+            pairs = parse_qsl(p.query, keep_blank_values=True, strict_parsing=True)
+        except ValueError:
+            pairs = []
+        params = dict(pairs)
+        if (len(pairs) == len(params) and {"bsn", "sn"} <= params.keys()
+                and params.keys() <= {"bsn", "sn", "lorder", "parent"}
+                and all(re.fullmatch(r"[0-9]+", v) for v in params.values())):
+            return ("bahamut-g2-article", host, p.path, params["bsn"], params["sn"])
     return ("url", host, p.path or "/", p.query)
 
 
@@ -111,6 +124,38 @@ def report(url, active, ref="HEAD", archive=None, archive_ref="HEAD"):
     return result
 
 
+def field_overlaps(repo=ROOT, ref="HEAD"):
+    sha = git(repo, "rev-parse", "--verify", ref + "^{commit}").decode().strip()
+    ledger_path = "evidence/source-screen/R124-kirin-beetle-field-overlap.json"
+    ledger = json.loads(git(repo, "show", sha + ":" + ledger_path))
+    assert ledger["original_assets_published"] is False
+    docs = {}
+    for label, pin in ledger["pins"].items():
+        assert git(repo, "rev-parse", sha + ":" + pin["path"]).decode().strip() == pin["blob"]
+        docs[label] = json.loads(git(repo, "show", sha + ":" + pin["path"]))
+    def get(obj, pointer):
+        for step in pointer:
+            obj = obj[step]
+        return obj
+    seen, source_keys = set(), set()
+    for overlap in ledger["overlaps"]:
+        e, l = overlap["earlier"], overlap["later"]
+        er, lr = get(docs[e["pin"]], e["pointer"]), get(docs[l["pin"]], l["pointer"])
+        source = get(docs[e["pin"]], e["source_pointer"])
+        assert lr["name"] in er.get("labels", [er.get("label")])
+        assert url_key(source) == url_key(lr["url"])
+        assert overlap["count_as_independent_source"] is False
+        assert overlap["shared_fields"] and overlap["retained_delta"]
+        key = (l["pin"], tuple(l["pointer"]))
+        assert key not in seen
+        seen.add(key)
+        source_keys.add(url_key(source))
+    assert len(seen) == ledger["summary"]["overlap_links"] == 5
+    assert len(source_keys) == ledger["summary"]["normalized_shared_source_keys"] == 3
+    assert ledger["summary"]["new_independent_sources"] == ledger["summary"]["official_closures"] == 0
+    return ledger
+
+
 def selftest():
     known = "https://games.sina.com.cn/o/n/2011-12-21/1614564323.shtml"
     other = "https://games.sina.com.cn/o/n/2011-12-21/1614564324.shtml"
@@ -150,7 +195,27 @@ def selftest():
                and x.get("pointer") == ["sources", 0, "url"] for x in actual["active"]["hits"])
     assert any(x["path"] == "evidence/source-screen/CN85-2011-12-21-growth-adjustment-panels.json"
                for x in actual["active"]["hits"])
-    print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references")
+    kirin = "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=2256"
+    beetle = "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=1338"
+    later = "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4196"
+    assert url_key(kirin) == url_key(kirin + "&lorder=15&parent=3410")
+    assert url_key(kirin) == url_key("http://forum.gamer.com.tw/G2.php?sn=2256&parent=3410&bsn=1571#top")
+    for variant in (kirin + "&other=1", kirin + "&sn=2256", kirin + "&parent=", kirin.replace("2256", "2257"), kirin.replace("1571", "1572")):
+        assert url_key(variant) != url_key(kirin)
+    assert url_key(kirin.replace("G2.php", "C.php")) != url_key(kirin)
+    old = "evidence/source-screen/R124-TW2005-2016-skill-acquisition-context.json"
+    targets = [
+        (kirin, "evidence/source-screen/TW2004-CN2011-kirin-acquisition-context.json"),
+        (beetle, "evidence/source-screen/TW2005-2016-beetle-period-fields.json"),
+        (later, "evidence/source-screen/TW2005-2016-beetle-period-fields.json"),
+    ]
+    for source, later_receipt in targets:
+        hit = report(source, ROOT)
+        paths = {x["path"] for x in hit["active"]["hits"]}
+        assert {old, later_receipt} <= paths, (source, paths)
+        assert hit["decision"] == "REUSE_OR_INSPECT_EXISTING_POINTERS"
+    field_overlaps(ROOT)
+    print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
 def main():
@@ -161,12 +226,16 @@ def main():
     p.add_argument("--archive", type=Path, help="optional local governance checkout")
     p.add_argument("--archive-ref", default="HEAD")
     p.add_argument("--verify", action="store_true")
+    p.add_argument("--overlaps", action="store_true", help="show verified field-level overlap ledger")
     a = p.parse_args()
     if a.verify:
         selftest()
         return
+    if a.overlaps:
+        print(json.dumps(field_overlaps(a.repo, a.ref), ensure_ascii=False, indent=2))
+        return
     if not a.urls:
-        p.error("provide at least one URL or --verify")
+        p.error("provide at least one URL, --overlaps or --verify")
     print(json.dumps([report(url, a.repo, a.ref, a.archive, a.archive_ref)
                       for url in a.urls], ensure_ascii=False, indent=2))
 
