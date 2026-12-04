@@ -1,0 +1,19 @@
+name: PET HF46 Dadi residual operator readback
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json'
+      - 'tools/verify_pet_hf46_dadi_residual_operator_readback.py'
+      - '.github/workflows/pet-hf46-dadi-residual-operator-readback.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_pet_hf46_dadi_residual_operator_readback.py
