@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/verify_pet_saved_skill_field_crosswalk.py'
       - 'tools/verify_pet_weibo_bee_roles.py'
+      - 'tools/verify_pet_monkey_year_reward_role.py'
+      - 'evidence/source-screen/TW2015-monkey-year-reward-role.json'
       - 'evidence/asset-comparison/MIXED25-weibo-bee-role-boundaries.json'
       - 'evidence/asset-comparison/MIXED25-special-skill-field-crosswalk.json'
       - '.github/workflows/pet-saved-skill-field-crosswalk.yml'
@@ -26,6 +28,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-36-PC2012-2022-FIELD-REFERENCES-R1.json
             /research/pets/PET-HIGH-FIRST-18-STARTER-AND-CAPTURE-WITNESSES-R1.json
             /research/pets/PET-HIGH-FIRST-98-SKILL-VARIANT-INSTANCE-ROLES-R1.json
             /research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
@@ -34,3 +37,4 @@ jobs:
             /research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
       - run: python3 tools/verify_pet_saved_skill_field_crosswalk.py
       - run: python3 tools/verify_pet_weibo_bee_roles.py
+      - run: python3 tools/verify_pet_monkey_year_reward_role.py
