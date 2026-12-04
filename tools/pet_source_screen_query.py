@@ -813,7 +813,7 @@ def period_numeric_rows(read=read_local):
             [not lo <= v <= hi for v,(lo,hi) in zip(capture["reported_capture"]["reported_specimen"],capture["reported_birth_bounds"])],
             "gold tyranno capture level unresolved")
     add(gold_pin, "capture_context", 0, capture, gold["sources"][1], "GOLD_TYRANNO_PERIOD_GROWTH", capture["name"])
-    wolf_pin = ("CN2011-TW2012-2024-double-wolf-capture-context.json", "6f0fbf58f5a20a57a4c63281fe728a361d89e3cb")
+    wolf_pin = ("CN2011-TW2012-2024-double-wolf-capture-context.json", "01922179331508e4d029872220178312b4476556")
     wolf = load(PREFIX + wolf_pin[0], wolf_pin[1], read)
     no_promotion(wolf)
     require(wolf["summary"]["official_closures"] == 0 and
