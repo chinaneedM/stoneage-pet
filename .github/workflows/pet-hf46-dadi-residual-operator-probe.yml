@@ -1,0 +1,26 @@
+name: PET HF46 Dadi residual operator probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-dadi-residual-operator-probe-plan-r1.json'
+      - 'tools/pet_hf46_dadi_residual_operator_probe.py'
+      - '.github/workflows/pet-hf46-dadi-residual-operator-probe.yml'
+permissions:
+  contents: read
+jobs:
+  verify-and-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/pet_hf46_dadi_residual_operator_probe.py
+      - run: python3 tools/pet_hf46_dadi_residual_operator_probe.py --probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hf46-dadi-residual-probe
+          path: hf46-dadi-residual-probe.json
+          if-no-files-found: error
+          retention-days: 14

@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 Dadi residual operator probe plan](evidence/asset-comparison/HF46-dadi-residual-operator-probe-plan-r1.json): bounded readback of the previously pinned 2017 operator list for 14 other residual templates plus 美拉. Only exact byte identity and six known body-position controls permit a result; direct URL access previously blocked in web reader. No new acquisition links in proposal. NEXT inspect exact-head probe output, keep residual unchanged if blocked. No raw HTML publication.
+
 - [HF46 Molasi context residual](evidence/asset-comparison/HF46-molasi-context-residual-r1.json): existing HF49 exact-fingerprint 908 quest-intermediate reference, not permanent possession; seven insufficient context rows remain residual, two inaccessible indexed leads not accepted or preflighted. Bounded historical index 80/102, 22 remaining (eight prior special roles and 14 others). No new original bytes or official grants. NEXT distinct qualified sources for remaining 14, no repeated catalogue batches.
 
 - [HF46 task and egg role residual](evidence/asset-comparison/HF46-task-egg-role-residual-r1.json): later configured Mare reward 2547→401 linked by exact fingerprint, original screenshot cannot distinguish 401/718. Historical index 79/102, 23 residual including five temporary-task and three egg/hatch role candidates; 15 other residuals. No original bytes, permanent acquisition promotion or hatch verification. NEXT distinct original handover/hatch evidence when available; prioritize other residuals.
