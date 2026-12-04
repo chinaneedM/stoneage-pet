@@ -1,0 +1,291 @@
+{
+  "schema": "stoneage.pet.hf46_dadi_residual_operator_readback.r1",
+  "date": "2026-12-04",
+  "pet_base": "e778bb87adfb1ad31eba0be6a6b6980cafaa2d3d",
+  "plan": {
+    "path": "evidence/asset-comparison/HF46-dadi-residual-operator-probe-plan-r1.json",
+    "blob": "a78d1372598b7d513c97475fdcd2290599a02110"
+  },
+  "execution": {
+    "repository": "chinaneedM/stoneage-pet",
+    "pr": 286,
+    "head": "7f860146bcf99813d993c5cff7ccddaf3157555d",
+    "run": 47336560024,
+    "job": 145053313599,
+    "conclusion": "success",
+    "artifact": {
+      "id": 15841598656,
+      "name": "hf46-dadi-residual-probe",
+      "bytes": 2052,
+      "digest": "sha256:ea1782593bdd862966cf4c40b4425f18b889e9594feb4860ebddaa0fcd103da0",
+      "zip_download_independently_verified": false
+    },
+    "receipt_source": "Decoded exact-head job log JSON"
+  },
+  "readback": {
+    "url": "http://www.stoneage.com.tw/news.php?id=259",
+    "attempts": [
+      {
+        "requested": "http://www.stoneage.com.tw/news.php?id=259",
+        "resolved": "http://www.stoneage.com.tw/news.php?id=259",
+        "status": 200,
+        "bytes": 36409,
+        "sha256": "7a6ff67306de2c16597b61976e7558eb2dee28aac3647382a0df77222a2b0dda"
+      }
+    ],
+    "status": "PINNED_BYTES_AND_POSITIONS_VERIFIED",
+    "source_sha256": "7a6ff67306de2c16597b61976e7558eb2dee28aac3647382a0df77222a2b0dda",
+    "encoding": "utf-8-sig"
+  },
+  "rows": [
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "name_positions": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "EXACT_NAME_NOT_FOUND_NOT_ABSENCE_PROOF",
+      "retain_residual": true
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "name_positions": [
+        {
+          "position": 274,
+          "literal": "奇路卡",
+          "previous": "貝路卡",
+          "next": "奇肯沃"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 131,
+      "name": "奇肯沃",
+      "row_sha256": "9ed781c238b7698a7aa5801d34f88dfc6009904c80c6222dea92415896633ed4",
+      "name_positions": [
+        {
+          "position": 275,
+          "literal": "奇肯沃",
+          "previous": "奇路卡",
+          "next": "奇肯克奈"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 132,
+      "name": "奇肯克奈",
+      "row_sha256": "8f7f5354f99a64cd42cc9182c564756ef3715169c217506e0ae5fea64df90187",
+      "name_positions": [
+        {
+          "position": 276,
+          "literal": "奇肯克奈",
+          "previous": "奇肯沃",
+          "next": "史克傑"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 135,
+      "name": "史奈克特",
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "name_positions": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "EXACT_NAME_NOT_FOUND_NOT_ABSENCE_PROOF",
+      "retain_residual": true
+    },
+    {
+      "template_id": 136,
+      "name": "葛利斯奈",
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "name_positions": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "EXACT_NAME_NOT_FOUND_NOT_ABSENCE_PROOF",
+      "retain_residual": true
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "name_positions": [],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "EXACT_NAME_NOT_FOUND_NOT_ABSENCE_PROOF",
+      "retain_residual": true
+    },
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "name_positions": [
+        {
+          "position": 170,
+          "literal": "哥斯哥斯-庫塔伊洞窟地下3~4樓",
+          "previous": "嘎吱拉-庫塔伊洞窟地下4樓,需要攜帶魔法鑽戒[地LV3-1]幻影之界神秘老人獎勵",
+          "next": "蒙哥拉斯-庫塔伊洞窟地下3~4樓"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAMED_ROUTE_CONTEXT_NOT_TEMPLATE_IDENTITY",
+      "retain_residual": true
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "name_positions": [
+        {
+          "position": 194,
+          "literal": "瑞里西爾-斯洛克洞窟第六層",
+          "previous": "摩里-伊甸環島EOT-F路線獎品",
+          "next": "塔斯夫-莫那卡(387.420-399.454)"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAMED_ROUTE_CONTEXT_NOT_TEMPLATE_IDENTITY",
+      "retain_residual": true
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "name_positions": [
+        {
+          "position": 225,
+          "literal": "諾克斯-薩伊那斯SOT C路線獎品",
+          "previous": "立杜魯斯",
+          "next": "巴克亞司-伊甸環島EOT-E路線獎品"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAMED_ROUTE_CONTEXT_NOT_TEMPLATE_IDENTITY",
+      "retain_residual": true
+    },
+    {
+      "template_id": 1075,
+      "name": "貝沃特",
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa",
+      "name_positions": [
+        {
+          "position": 265,
+          "literal": "貝沃特",
+          "previous": "多格斯",
+          "next": "貝恩斯"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 1076,
+      "name": "貝恩斯",
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46",
+      "name_positions": [
+        {
+          "position": 266,
+          "literal": "貝恩斯",
+          "previous": "貝沃特",
+          "next": "多芬"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "name_positions": [
+        {
+          "position": 239,
+          "literal": "華雷斯",
+          "previous": "華可洛",
+          "next": "克利多斯"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "name_positions": [
+        {
+          "position": 240,
+          "literal": "克利多斯",
+          "previous": "華雷斯",
+          "next": "多利可斯"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAME_ONLY_NO_ROUTE",
+      "retain_residual": true
+    },
+    {
+      "template_id": 1140,
+      "name": "美拉",
+      "row_sha256": "61f0ad4acaf901a798fef4fcfc97a6c3cf20859dc2da9bd8cf5a846a35c14f1a",
+      "name_positions": [
+        {
+          "position": 228,
+          "literal": "美拉-夕姬與洛林任務",
+          "previous": "雷德力克斯",
+          "next": "洛安奇-夕姬與洛林任務旅行者獎勵"
+        }
+      ],
+      "same_deployment_verified": false,
+      "official_acquisition_verified": false,
+      "qualification": "OPERATOR_NAMED_ROUTE_CONTEXT_NOT_TEMPLATE_IDENTITY",
+      "retain_residual": true
+    }
+  ],
+  "summary": {
+    "targets": 15,
+    "exact_name_positions": 11,
+    "explicit_named_routes": 4,
+    "name_only": 7,
+    "exact_name_not_found": 4,
+    "historical_cohort": 102,
+    "qualified_index_links": 80,
+    "residual": 22,
+    "new_qualified_index_links": 0,
+    "official_closures": 0,
+    "new_independent_sources": 0
+  },
+  "limits": [
+    "The historical page is reused; this is a new bounded projection, not a newly independent historical source.",
+    "The four explicit routes are operator named context at Dadi realm, without elements/native IDs proving the claimed master identity. 瑞里西爾 and 美拉 also have saved-table conflicts.",
+    "No name match does not prove nonrelease; name-only rows do not prove availability.",
+    "No same-deployment grant, capture or hatch is asserted.",
+    "Artifact metadata is pinned; the result was read from the decoded job log, not independently downloaded artifact bytes."
+  ],
+  "original_assets_published": false,
+  "next": "Seek independent same-name element/graphic or native ID evidence for four new route contexts, with particular attention to 瑞里西爾 GM-role conflict and 美拉 egg mapping. Do not repeat the exact pinned operator page."
+}

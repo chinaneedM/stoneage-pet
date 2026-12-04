@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 Dadi residual operator readback](evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json): exact-head run 47336560024 recovered pinned 36,409 bytes and passed six position controls. Fifteen targets: four explicit named routes (797,809,822,1140), seven name-only, four exact names not found. Dadi operator context only, 80/102 qualified historical index unchanged, 22 residuals retained. Log JSON readback and artifact metadata pinned; no independent ZIP readback. NEXT distinct element/graphic or native-ID bridge, no repeat of same page.
+
 - [HF46 Dadi residual operator probe plan](evidence/asset-comparison/HF46-dadi-residual-operator-probe-plan-r1.json): bounded readback of the previously pinned 2017 operator list for 14 other residual templates plus 美拉. Only exact byte identity and six known body-position controls permit a result; direct URL access previously blocked in web reader. No new acquisition links in proposal. NEXT inspect exact-head probe output, keep residual unchanged if blocked. No raw HTML publication.
 
 - [HF46 Molasi context residual](evidence/asset-comparison/HF46-molasi-context-residual-r1.json): existing HF49 exact-fingerprint 908 quest-intermediate reference, not permanent possession; seven insufficient context rows remain residual, two inaccessible indexed leads not accepted or preflighted. Bounded historical index 80/102, 22 remaining (eight prior special roles and 14 others). No new original bytes or official grants. NEXT distinct qualified sources for remaining 14, no repeated catalogue batches.
