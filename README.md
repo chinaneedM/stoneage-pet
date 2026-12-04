@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 dojo/jellyfish source readback](evidence/asset-comparison/HF46-dojo-jellyfish-source-readback-r1.json): exact-head 3/3 HTTP200, all URLs previously registered; 2024 route context insufficient, 2025 gift-box pool names and 2005 learnable skill corroborated without native identity or official grants. 81/102 qualified historical links, 21 residual unchanged (7 special, 14 other). NEXT distinct source, no repeat of these three URLs. Log readback and artifact metadata pinned; independent ZIP verification pending.
+
 - [Dojo and jellyfish residual source probe](evidence/source-screen/HF46-dojo-jellyfish-source-probe-plan-r1.json): bounded direct-body and prior forum-ID scan for 1099/1103/1075/1076; three indexed leads (one previously known blocked, two event/skill contexts), no source acceptance pending actual output. 81/102 historical index, 21 residual. NEXT inspect exact-head output; distinguish realms, rewards, skill and name-only evidence.
 
 - [HF46 Mera task reference](evidence/asset-comparison/HF46-mera-task-reference-r1.json): pinned body readback of three distinct forum IDs absent from both bounded prior repository trees; 2016 name/earth10/quest catalogue, 2025 player-reported Lv1 reward, cap10, unlock and rename. 2015 mention is context only. One additional documentary link for 1140, 81/102 pending independent CI, 21 residual (7 special, 14 other). 1045/1145 hatch mapping and official identity remain open. NEXT distinct residual source, no repeat of three forum URLs.
