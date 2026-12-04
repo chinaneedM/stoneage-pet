@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 acquisition reference families 01–09](evidence/asset-comparison/HF46-acquisition-reference-family-01-09.json): nine previously accepted catalogue families screened against the historical 102 no-qualified-reference rows, exact fingerprint matches eight, of which two are already in special-skill rechecks and six additional index links. No new source or official capture/grant closure. NEXT distinct remaining catalogue families; preserve earlier links and historical denominator; no repeat of this batch.
+
 - [Nayuluo graphic identity boundary](evidence/asset-comparison/TW-nayuluo-graphic-identity-boundary.json): HF46's sole missing same-ID template 1187 remains absent from both saved comparison tables. Four distinct compiled portrait aliases; 75 reused level-one unreborn positions, 357,500 conditional combinations. Cross-label numerical compatibility does not establish identity; 1186 graphic points to Nayuluo and 1187 graphic to Kafuna in TW85. Preserve 2004 promotion and separate catalogue pack/points claims. NEXT distinct original deployment master/reward evidence or another residual field. No new observations or official closures.
 
 - [White tiger and Yanggesi dual birth comparison](evidence/asset-comparison/TW-white-tiger-yanggesi-dual-birth-model.json): 299 prior catalogue positions, 129 eligible zero-rebirth level-one panels, 715,000 conditional compositions; 57 fit both, 13 claimed TW75 only, 2 saved Mixed25 only, 57 neither. Together with the horse-year comparison all six projected base conflicts have bounded dual-model comparisons. No official values, new samples or source promotion. NEXT distinct primary evidence or other unresolved field; do not repeat these tables.
