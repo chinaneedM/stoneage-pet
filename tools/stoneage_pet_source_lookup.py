@@ -670,6 +670,7 @@ def attach_cn85_original(d, entries, add, link):
     visual={x["ordinal"]:(i,x) for i,x in enumerate(full["resource_links"]["rows"])}
     inherited={x["cn50_ordinal"]:(i,x) for i,x in enumerate(d["cn50_cn85_spr_inheritance"]["rows"])}
     names=collections.defaultdict(list)
+    old_rd={}
     for i,x in enumerate(old):
         if x["cn50"]["slot"]>=0:
             names[x["cn50"]["name"]].append(i)
@@ -682,7 +683,10 @@ def attach_cn85_original(d, entries, add, link):
         assert old[o]["cn50"]["name"]==x["compiled_name"]==z["cn50_name"]
         e["detail"]["cn85_compiled_crosswalk"]=old[o]
         e["detail"]["cn85_exact_spr_reference"]=z["groups"]
-        e["detail"]["cn85_same_ordinal_rd_reference"]=dict(same_label=x["compiled_name"]==v["compiled_label"],exact_rd_hash=any(y["rd_sha256"]==x["portrait_lookup_rd_sha256"] for y in v["face_map_number_candidates"]),identity_verified=False)
+        matching=[k for k,y in enumerate(v["face_map_number_candidates"]) if y["rd_sha256"]==x["portrait_lookup_rd_sha256"]]
+        e["detail"]["cn85_same_ordinal_rd_reference"]=dict(same_label=x["compiled_name"]==v["compiled_label"],exact_rd_hash=bool(matching),identity_verified=False)
+        if x["compiled_name"]==v["compiled_label"] and old[o]["exact_same_ordinal"]:
+            old_rd[o]=(e["pointer"], x["portrait_lookup_rd_sha256"], matching)
         e["linked_records"].extend([link("cn50_cn85_crosswalk",["rows",o],"COMPILED_FIELDS_ONLY_NOT_SERVER_IDENTITY"),link("cn50_cn85_spr_inheritance",["rows",j],"EXACT_OLD_SPR_SEGMENTS_NOT_NATIVE_SELECTOR"),link("cn85_original",["analysis","resource_links","rows",i],"SAME_ORDINAL_RD_COMPARISON_NOT_IDENTITY")])
     for o,x in enumerate(a["entries"]):
         if not x["strict_old_parser"] or x["slot"]<0:continue
@@ -697,7 +701,19 @@ def attach_cn85_original(d, entries, add, link):
             links.append(link("cn50_cn85_spr_inheritance",["rows",inherited[o][0]],"EXACT_OLD_SPR_SEGMENTS_AT_OLD_POSITION_NOT_NATIVE_SELECTOR"))
         rd=v["face_map_number_candidates"]
         grade="ORIGINAL_RD_LENGTH_DISCREPANCY" if any(y["rd_size_field"]!=y["size"] for y in rd) else ("ORIGINAL_RD_MULTIPLE_CANDIDATES" if len(rd)>1 else "ORIGINAL_RD_SINGLE_CANDIDATE")
-        add("cn85_original",["analysis","programs",0,"entries",o],[x["compiled_label"]],"AUTHENTICATED_CN2012_COMPILED_NAME_POSITION",["ordinal:"+str(o),"slot:"+str(x["slot"]),"face:"+str(x["face"])],links,dict(physical_ordinal=o,compiled_slot=x["slot"],compiled_face=x["face"],programs=[a["program"],b["program"]],source_record_sha256=x["source_record_sha256"],portrait_candidate_grade=grade,original_rd_candidates=rd,ordinal_spr_candidates=v["ordinal_spr_group_indices"],slot_spr_candidates=v["slot_spr_group_indices"],native_selector_verified=False,original_portrait_verified=False,official_release_verified=False,same_deployment_server_fields_verified=False))
+        exception={}
+        if grade != "ORIGINAL_RD_SINGLE_CANDIDATE" and o in old_rd:
+            pointer, old_hash, matches=old_rd[o]
+            exception["earlier_portrait_byte_reference"]={
+                "source":"cn50", "source_pointer":pointer,
+                "cn85_resource_pointer":["analysis","resource_links","rows",i],
+                "earlier_rd_sha256":old_hash,
+                "exact_candidate_indices":matches,
+                "candidate_count":len(rd),
+                "matched_candidate_indices_have_length_discrepancy":[k for k in matches if rd[k]["rd_size_field"]!=rd[k]["size"]],
+                "qualification":"EXACT_EARLIER_RD_BYTES_NOT_CN85_RUNTIME_SELECTION",
+                "runtime_selected_candidate":None, "original_portrait_verified":False}
+        add("cn85_original",["analysis","programs",0,"entries",o],[x["compiled_label"]],"AUTHENTICATED_CN2012_COMPILED_NAME_POSITION",["ordinal:"+str(o),"slot:"+str(x["slot"]),"face:"+str(x["face"])],links,dict(physical_ordinal=o,compiled_slot=x["slot"],compiled_face=x["face"],programs=[a["program"],b["program"]],source_record_sha256=x["source_record_sha256"],portrait_candidate_grade=grade,original_rd_candidates=rd,ordinal_spr_candidates=v["ordinal_spr_group_indices"],slot_spr_candidates=v["slot_spr_group_indices"],native_selector_verified=False,original_portrait_verified=False,official_release_verified=False,same_deployment_server_fields_verified=False,**exception))
 
 
 def attach_cn50_motion(d, entries):
@@ -1582,6 +1598,16 @@ def verify(m,d,entries):
         assert sum(544 <= e["detail"]["physical_ordinal"] < 593 for e in cn85)==27
         assert collections.Counter(e["detail"]["portrait_candidate_grade"] for e in cn85)=={"ORIGINAL_RD_SINGLE_CANDIDATE":543,"ORIGINAL_RD_MULTIPLE_CANDIDATES":4,"ORIGINAL_RD_LENGTH_DISCREPANCY":1}
         assert sum(len(e["detail"]["original_rd_candidates"]) for e in cn85)==552
+        exceptions={e["detail"]["physical_ordinal"]:e["detail"] for e in cn85 if "earlier_portrait_byte_reference" in e["detail"]}
+        assert set(exceptions)=={108,139,140,141,142}
+        for o, detail in exceptions.items():
+            ref=detail["earlier_portrait_byte_reference"]
+            older=resolve(d,"cn50",ref["source_pointer"])
+            assert older["ordinal"]==o and older["portrait_lookup_rd_sha256"]==ref["earlier_rd_sha256"]
+            assert ref["exact_candidate_indices"]==([0] if o==108 else [1])
+            assert ref["matched_candidate_indices_have_length_discrepancy"]==([0] if o==108 else [])
+            assert all(detail["original_rd_candidates"][i]["rd_sha256"]==ref["earlier_rd_sha256"] for i in ref["exact_candidate_indices"])
+            assert ref["runtime_selected_candidate"] is None and not ref["original_portrait_verified"] and not detail["native_selector_verified"]
         assert sum(e["detail"]["cn85_same_ordinal_rd_reference"]["same_label"] and e["detail"]["cn85_same_ordinal_rd_reference"]["exact_rd_hash"] for e in cn50)==304
         assert sum(len(e["detail"]["cn85_exact_spr_reference"]) for e in cn50)==594
         assert len(list(search(entries,"ordinal:547",exact=True,source="cn85_original")))==1
