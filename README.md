@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 archived reward residual](evidence/asset-comparison/HF46-acquisition-archived-reward-residual-r1.json): four saved trainer-script literal links (161–164, instances 2481–2484), seven existing documentary references (90,96,55,56,993,994,1133). Bounded historical index 78/102 including 67 previously accepted; 24 unlinked residual positions. Distinguish saved configuration, conditional encounter, historical reward documentation and actual deployment. No new original bytes or official grants. NEXT distinct evidence for 24, retain task and egg boundaries.
+
 - [HF46 period residual](evidence/asset-comparison/HF46-acquisition-period-residual-r1.json): 62 accepted historical index links plus five exact fingerprint references (Fat Panda Duo 2012 honor shop advertisement; four sheep-year legacy card collection claims), 67/102 bounded index and 35 explicitly listed residual rows. No new original sources or official grant certification. NEXT distinct legacy/period/configuration evidence for 35, no repeated 68 catalogue files.
 
 - [HF46 acquisition reference families 25–final](evidence/asset-comparison/HF46-acquisition-reference-family-25-final.json): 44 existing catalogue receipts screened, 30 additional template-fingerprint links (including two conditional encounter references, not capture evidence), 10 already indexed matches, three blank acquisition matches. Cumulative bounded historical cohort 62/102, not current strict gap count. Reuses the batch verifier. NEXT derive 40 remaining cohort rows after exact-head CI, check distinct legacy/period/configuration evidence; no repeat of these 44 files.
