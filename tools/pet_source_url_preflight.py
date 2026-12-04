@@ -124,6 +124,69 @@ def report(url, active, ref="HEAD", archive=None, archive_ref="HEAD"):
     return result
 
 
+
+def term_scan(repo, revision, roots, terms):
+    """Find committed files containing every literal term, with bounded pointer excerpts.
+
+    Terms can occur in different fields. This is a candidate discovery aid, not
+    a proof of shared event identity, independent source, or new field coverage.
+    """
+    repo = Path(repo).resolve()
+    sha = git(repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
+    terms = list(dict.fromkeys(terms))
+    if not terms or any(not t.strip() or "\n" in t or "\x00" in t for t in terms):
+        raise ValueError("provide nonempty single-line literal terms")
+    candidates = None
+    for term in terms:
+        raw = git(repo, "grep", "-I", "-l", "-z", "-F", "-e", term, sha, "--", *roots,
+                  allow_empty=True)
+        files = {p.decode().split(":", 1)[1] for p in raw.split(b"\0") if p}
+        candidates = files if candidates is None else candidates & files
+        if not candidates:
+            break
+    hits = []
+    for path in sorted(candidates or ()):
+        raw = git(repo, "show", sha + ":" + path).decode("utf-8")
+        blob = git(repo, "rev-parse", sha + ":" + path).decode().strip()
+        if path.endswith(".json"):
+            # Numeric fields need string conversion, but retain exact JSON pointers.
+            def values(value, pointer=()):
+                if isinstance(value, dict):
+                    for key, item in value.items():
+                        yield from values(item, (*pointer, key))
+                elif isinstance(value, list):
+                    for i, item in enumerate(value):
+                        yield from values(item, (*pointer, i))
+                else:
+                    yield {"pointer": list(pointer)}, str(value)
+            locations = values(json.loads(raw))
+        else:
+            locations = (({"line": i}, line) for i, line in enumerate(raw.splitlines(), 1))
+        matches_by_term = {t: {"count": 0, "locations": []} for t in terms}
+        for locator, value in locations:
+            for term, record in matches_by_term.items():
+                if term in value:
+                    record["count"] += 1
+                    if len(record["locations"]) < 5:
+                        pos = value.index(term)
+                        record["locations"].append({**locator, "excerpt": value[max(0, pos-50):pos+len(term)+80]})
+        # Raw Git hits may occur in JSON keys or formatting, so no automatic
+        # event match is made even when every value match is present.
+        hits.append({"path": path, "blob": blob, "terms": matches_by_term})
+    return {"commit": sha, "scope": list(roots), "terms": terms, "candidate_files": len(hits), "hits": hits}
+
+
+def term_report(terms, active, ref="HEAD", archive=None, archive_ref="HEAD"):
+    result = {"active": term_scan(active, ref, ACTIVE, terms), "historical": None,
+              "automatic_new_source_authorization": False}
+    if archive is not None:
+        result["historical"] = term_scan(archive, archive_ref, HISTORIC, terms)
+    hit = bool(result["active"]["hits"] or (result["historical"] or {}).get("hits"))
+    result["decision"] = ("INSPECT_EXISTING_EVENT_AND_FIELD_POINTERS" if hit else
+                          "NO_LITERAL_CANDIDATE_NOT_PROOF_OF_NOVELTY")
+    return result
+
+
 def field_overlaps(repo=ROOT, ref="HEAD"):
     sha = git(repo, "rev-parse", "--verify", ref + "^{commit}").decode().strip()
     ledger_path = "evidence/source-screen/R124-kirin-beetle-field-overlap.json"
@@ -168,7 +231,7 @@ def selftest():
         (repo / "research/pets").mkdir(parents=True)
         (repo / "evidence/receipt.json").write_text(json.dumps({"sources": [
             {"url": known.replace("https:", "http:") + "?from=wap#top"},
-            {"url": other}]}, ensure_ascii=False), encoding="utf-8")
+            {"url": other}], "event": {"name": "练宠达人", "level": 140}}, ensure_ascii=False), encoding="utf-8")
         (repo / "research/pets/old.md").write_text("[old](" + known + ")\n", encoding="utf-8")
         git(repo, "add", ".")
         git(repo, "commit", "-qm", "fixture")
@@ -183,6 +246,20 @@ def selftest():
         # Untracked files and a changed worktree must not be mistaken for HEAD.
         (repo / "evidence/receipt.json").write_text("{}", encoding="utf-8")
         assert len(report(known, repo)["active"]["hits"]) == 2
+        terms = term_report(["练宠达人", "140"], repo)
+        match, = terms["active"]["hits"]
+        assert match["path"] == "evidence/receipt.json"
+        assert match["terms"]["140"]["locations"][0]["pointer"] == ["event", "level"]
+        assert not terms["automatic_new_source_authorization"]
+        assert not term_report(["练宠达人", "999999"], repo)["active"]["hits"]
+    # Regression: both earlier omissions existed in the accepted base before PR265.
+    old_base = "a46be95989698dff4f9eef3abedf9418f9871f72"
+    training = term_report(["练宠达人", "140", "塔斯夫"], ROOT, ref=old_base)
+    assert any(h["path"] == "evidence/source-screen/CN2011-2012-training-reward-context.json"
+               for h in training["active"]["hits"])
+    weekly = report("https://games.sina.com.cn/o/n/2012-01-04/1721569799.shtml", ROOT, ref=old_base)
+    assert any(h["path"] == "evidence/source-screen/TW-catalogue-30-chicken-year.json"
+               and h.get("pointer") == ["historical_context", 0, "url"] for h in weekly["active"]["hits"])
     legacy = "https://news.17173.com/z/stoneage/content/2004-1-26/n328_244682.html"
     assert url_key(legacy) == url_key(legacy + "?_platform=PC")
     assert url_key(legacy) != url_key(legacy + "?_platform=PC&id=2")
@@ -443,6 +520,7 @@ def main():
     p.add_argument("--archive-ref", default="HEAD")
     p.add_argument("--verify", action="store_true")
     p.add_argument("--overlaps", action="store_true", help="show verified field-level overlap ledger")
+    p.add_argument("--terms", nargs="+", help="literal event/name/field terms; all must occur in a committed file")
     a = p.parse_args()
     if a.verify:
         selftest()
@@ -450,8 +528,13 @@ def main():
     if a.overlaps:
         print(json.dumps(field_overlaps(a.repo, a.ref), ensure_ascii=False, indent=2))
         return
+    if a.terms:
+        if a.urls:
+            p.error("choose URL preflight or --terms")
+        print(json.dumps(term_report(a.terms, a.repo, a.ref, a.archive, a.archive_ref), ensure_ascii=False, indent=2))
+        return
     if not a.urls:
-        p.error("provide at least one URL, --overlaps or --verify")
+        p.error("provide at least one URL, --terms, --overlaps or --verify")
     print(json.dumps([report(url, a.repo, a.ref, a.archive, a.archive_ref)
                       for url in a.urls], ensure_ascii=False, indent=2))
 
