@@ -892,7 +892,7 @@ def period_numeric_rows(read=read_local):
             and row["template_join"] is None and row["innate_skill_verified"] is False,
             "yaqier exact unreborn arithmetic without inferred join")
     add(yaqier_pin,"rows",0,row,yaqier["source"],"YAQIER_ZERO_REBIRTH_CONTEXT",row["name"])
-    human_pin = ("TW2015-human-dragon-evolution-trajectories.json", "f4497b752fd4117a32557ab1429288dfcc7c676f")
+    human_pin = ("TW2015-human-dragon-evolution-trajectories.json", "55232b55b64efd3c65bf2b1498fd1ae6027d8ad3")
     human = load(PREFIX + human_pin[0], human_pin[1], read)
     no_promotion(human)
     require(len(human["rows"]) == 9 and len(human["evolution_outcomes"]) == 2
