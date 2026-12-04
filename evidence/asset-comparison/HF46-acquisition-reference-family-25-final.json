@@ -1,0 +1,592 @@
+{
+  "schema": "stoneage.pet.hf46_acquisition_reference_batch.r1",
+  "date": "2026-12-04",
+  "pet_base": "36dd6ac69306812dea547e33d5fd9b4d2e8d1a2c",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "gap": {
+    "path": "research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json",
+    "blob": "dbbd61460cee2edd4ba2722ab90e8889fe5268e2"
+  },
+  "source_pins": {
+    "evidence/source-screen/TW-catalogue-25-tyranno.json": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011",
+    "evidence/source-screen/TW-catalogue-26-compressed.json": "eb57707b0d7c99b0a4c3eb063fb8af28d3bca29e",
+    "evidence/source-screen/TW-catalogue-27-compressed.json": "5fef701746d4d2bb75c88e81ecb95034458b1b4a",
+    "evidence/source-screen/TW-catalogue-28-locks.json": "e133e455c09ea1f02d057218a88e64ed08a9dcb5",
+    "evidence/source-screen/TW-catalogue-29-lost-sea-first.json": "8c0a6f0f38898615c6b124c0ed236c08b3124596",
+    "evidence/source-screen/TW-catalogue-29-lost-sea-second.json": "56854d4304f3720b1456a6c72aa18f09f360940b",
+    "evidence/source-screen/TW-catalogue-29-lost-sea-final.json": "f3000329f928ffb33e839dcb21290a885c80af84",
+    "evidence/source-screen/TW-catalogue-30-chicken-year.json": "545d86b6c4e208910fb39b3fdfb9e855adabafda",
+    "evidence/source-screen/TW-catalogue-30-dog-year.json": "3adc14146c00610714ae4c9243b9ba748bf74f83",
+    "evidence/source-screen/TW-catalogue-30-dragon-year-and-coverage.json": "3aba358c3631dbbe7472983f951698994dc45e92",
+    "evidence/source-screen/TW-catalogue-30-horse-year-part1.json": "cfc8a9133dc73c91848154a8021856df3d79d1e1",
+    "evidence/source-screen/TW-catalogue-30-horse-year-part2.json": "751fb93bb40dc19f089c79595b36e59ec3a07603",
+    "evidence/source-screen/TW-catalogue-30-monkey-year.json": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a",
+    "evidence/source-screen/TW-catalogue-30-pig-year.json": "1fcd59d60315e6367342ad2ff63c4e1bc554b0ce",
+    "evidence/source-screen/TW-catalogue-30-rat-year.json": "dc3d374a827bd53957e24baf64b5dc12f8496356",
+    "evidence/source-screen/TW-catalogue-31-cetaceans.json": "506300a2cdda296554573db825c85c58d3028bde",
+    "evidence/source-screen/TW-catalogue-32-crowned-dragons.json": "72ca055e27194eae2fc5e4b1ddb0c3967459c337",
+    "evidence/source-screen/TW-catalogue-33-holy-dragons.json": "8ca7ce916fb2a290bab721bcee27470350a876b6",
+    "evidence/source-screen/TW-catalogue-34-scorpions.json": "04704a89f65da17c612d50cee661a403d7067b02",
+    "evidence/source-screen/TW-catalogue-35-final-wolves-and-coverage.json": "8d82fa6eb5f993411d5f9bd982815685e3ff8896",
+    "evidence/source-screen/TW-catalogue-35-sirius-wolves.json": "316cf7fb3fd5fb4006e638f1234b33c9ac4baf73",
+    "evidence/source-screen/TW-catalogue-35-wolf-elemental.json": "5dbbeb11bf4bc364527ae4f0ce417ec01ad385b3",
+    "evidence/source-screen/TW-catalogue-35-wolf-water.json": "dadccab8971b3f33dc1f3d8da76713bcbe8e3a77",
+    "evidence/source-screen/TW-catalogue-38-gp.json": "edca1641e624a2af92711f8189c10b5651eb17c4",
+    "evidence/source-screen/TW-catalogue-39-dragon-lizards.json": "26973c2db139a08d40c9f7425d48ae1713c7fe06",
+    "evidence/source-screen/TW-catalogue-44-special-first.json": "1db3ec395d6c4c896f80afe21d8ebf229c1062f6",
+    "evidence/source-screen/TW-catalogue-44-special-second.json": "5d055b4e45e3517e42ef016f9e0db739f96aa2da",
+    "evidence/source-screen/TW-catalogue-44-special-third.json": "22a8496ef6853f034979f843f1c10da1399e2fb1",
+    "evidence/source-screen/TW-catalogue-44-special-fourth.json": "5dde55e844c2c67e9403aeea56b472edb8c2dedb",
+    "evidence/source-screen/TW-catalogue-44-special-fifth.json": "b51cea2abbdd753474aad0b9979399790573786e",
+    "evidence/source-screen/TW-catalogue-44-special-final.json": "dcdfd179b21e315f92e83f7e4be8b2c74c78f9c3",
+    "evidence/source-screen/TW-catalogue-45-lions.json": "4b66a7c9e3bc486a813925c3a3e9130214a60d08",
+    "evidence/source-screen/TW-catalogue-47-fire-earth.json": "a81e57df604216fe41645310ddf3bc8f802a5880",
+    "evidence/source-screen/TW-catalogue-47-neutral-beast.json": "2bdbce0422d2c981a7c82fac2c033372fba1486f",
+    "evidence/source-screen/TW-catalogue-47-water-wind.json": "0e06195caf7467e69234597542495cafb3d45ec9",
+    "evidence/source-screen/TW-catalogue-51-duanwu-family.json": "deddcedd0dfffac8d170d195b3fb4cbde3bffbe0",
+    "evidence/source-screen/TW-catalogue-54-summary-conflicts.json": "b01b8981ccaa46b682e96b4c5d0e228e2f63295c",
+    "evidence/source-screen/TW-catalogue-55-monaca-family.json": "6b3e8d238b91bd2b638efa7a82a264de219ca763",
+    "evidence/source-screen/TW-catalogue-57-remaining-pages.json": "c80b9102621aa17b66e1720cb9f1b37e5ba93c7a",
+    "evidence/source-screen/TW-catalogue-57-starlight-winged-batch.json": "11dd8ff1c3ab8cf763ef28a8b60c57c7c9b8d556",
+    "evidence/source-screen/TW-catalogue-58-insect-family.json": "9bfcc0b7efce43523ee8f2ffaa12da464b4dd238",
+    "evidence/source-screen/TW-catalogue-halloween-family-batch.json": "78a11d438fd99fb40e81caa094c54f362108a18d",
+    "evidence/source-screen/TW-catalogue-land-bird-family-batch.json": "726a233d99c3ac5e75b9c75fb0270f720fcef1c1",
+    "evidence/source-screen/TW-catalogue-mermaid-family-batch.json": "a59000f7fc621ede6b7670a890c0dd52e44a7f9b"
+  },
+  "prior_pins": {
+    "evidence/asset-comparison/MIXED25-special-skill-acquisition-recheck.json": "e9202cdac5aed5ff7debee380df346c1d96d2ea3",
+    "evidence/asset-comparison/MIXED25-special-skill-acquisition-reference-recheck-r2.json": "0fb879be61d97b29ae48bd318b7d402a2ccaa315",
+    "evidence/asset-comparison/HF46-acquisition-reference-family-01-09.json": "e0dc53d65420cbd4ece26a16b41c04904e248b2e",
+    "evidence/asset-comparison/HF46-acquisition-reference-family-10-24.json": "cf2949364e7ecc57d4191db93a17709c5f0bb8e2"
+  },
+  "scope": "Historical HF46 no-reference cohort; reused catalogue references matched by exact candidate fingerprints. Includes conditional encounter references without capture verification. No official grant, capture or deployment certification.",
+  "rows": [
+    {
+      "template_id": 105,
+      "name": "左迪洛斯",
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "row_index": 1,
+      "reported_acquisition": "猜謎三兄弟任務取得",
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 106,
+      "name": "巴朵蘭恩",
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "row_index": 2,
+      "reported_acquisition": "薩姆吉爾任務獎勵",
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 724,
+      "name": "巴朵蘭恩",
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "row_index": 2,
+      "reported_acquisition": "薩姆吉爾任務獎勵",
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 304,
+      "name": "帖拉所伊朵",
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "row_index": 3,
+      "reported_acquisition": "五轉贈送寵",
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1072,
+      "name": "西考",
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-final.json",
+      "row_index": 3,
+      "reported_acquisition": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1071,
+      "name": "瑪那斯",
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-final.json",
+      "row_index": 4,
+      "reported_acquisition": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1106,
+      "name": "夏斯德",
+      "path": "evidence/source-screen/TW-catalogue-29-lost-sea-final.json",
+      "row_index": 6,
+      "reported_acquisition": {
+        "kind": "PACK_REPORTED",
+        "literal": "迷失之海衝浪包(絕版)"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 901,
+      "name": "葛雷基歐",
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part1.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島I"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 903,
+      "name": "葛雷吉魯",
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part2.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島I"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 904,
+      "name": "葛雷馬恩",
+      "path": "evidence/source-screen/TW-catalogue-30-horse-year-part2.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島I"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 124,
+      "name": "溫多芬",
+      "path": "evidence/source-screen/TW-catalogue-31-cetaceans.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "PACK_OR_LOTTERY_REPORTED",
+        "literal": "元氣海豚包(絕版)"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1164,
+      "name": "哈利恩斯",
+      "path": "evidence/source-screen/TW-catalogue-33-holy-dragons.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "雷爾任務"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 146,
+      "name": "薩德斯凱",
+      "path": "evidence/source-screen/TW-catalogue-35-final-wolves-and-coverage.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "CONDITIONAL_ENCOUNTER_REPORTED",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 145,
+      "name": "薩德迪比",
+      "path": "evidence/source-screen/TW-catalogue-35-final-wolves-and-coverage.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "CONDITIONAL_ENCOUNTER_REPORTED",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 150,
+      "name": "懷沃夫",
+      "path": "evidence/source-screen/TW-catalogue-35-final-wolves-and-coverage.json",
+      "row_index": 2,
+      "reported_acquisition": {
+        "kind": "PACK_AND_LOTTERY_REPORTED",
+        "pack": "座狼騎士禮盒包",
+        "discontinued": [
+          "時來運轉轉轉樂",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂",
+          "天狼星許願包",
+          "天狼星好運包"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1049,
+      "name": "米魯多",
+      "path": "evidence/source-screen/TW-catalogue-44-special-first.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "POINTS_OR_LOTTERY_REPORTED",
+        "discontinued": [
+          "商城積分兌換",
+          "時來運轉轉轉樂",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1050,
+      "name": "多魯多",
+      "path": "evidence/source-screen/TW-catalogue-44-special-first.json",
+      "row_index": 2,
+      "reported_acquisition": {
+        "kind": "POINTS_OR_LOTTERY_REPORTED",
+        "discontinued": [
+          "商城積分兌換",
+          "時來運轉轉轉樂",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1051,
+      "name": "布爾摩",
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "勇者大亂鬥活動取得、魔法道館二取得",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 109,
+      "name": "庫胖達",
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "魔法道場二",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 108,
+      "name": "胖達利",
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "row_index": 2,
+      "reported_acquisition": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "魔法道場一",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 110,
+      "name": "里德爾",
+      "path": "evidence/source-screen/TW-catalogue-44-special-third.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "PACK_POINTS_OR_LOTTERY_REPORTED",
+        "routes": [
+          "群獅獻瑞包"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 986,
+      "name": "翟貝里恩",
+      "path": "evidence/source-screen/TW-catalogue-47-fire-earth.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "DATED_EVENT_AND_LOTTERY_REPORTED",
+        "year": 2012,
+        "event": "端午活動",
+        "lotteries": [
+          "夏季轉轉樂",
+          "時來運轉轉轉樂"
+        ],
+        "discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 985,
+      "name": "赫拉克勒斯",
+      "path": "evidence/source-screen/TW-catalogue-47-fire-earth.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "DATED_EVENT_AND_LOTTERY_REPORTED",
+        "year": 2012,
+        "event": "端午活動",
+        "lotteries": [
+          "夏季轉轉樂",
+          "時來運轉轉轉樂"
+        ],
+        "discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 335,
+      "name": "雷帝斯洛",
+      "path": "evidence/source-screen/TW-catalogue-47-neutral-beast.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "UNDATED_EXCHANGE_AND_LOTTERY_REPORTED",
+        "labels": [
+          "商城積分兌換",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ],
+        "last_discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1060,
+      "name": "雷帝斯洛",
+      "path": "evidence/source-screen/TW-catalogue-47-neutral-beast.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "UNDATED_EXCHANGE_AND_LOTTERY_REPORTED",
+        "labels": [
+          "商城積分兌換",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ],
+        "last_discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1048,
+      "name": "繆那",
+      "path": "evidence/source-screen/TW-catalogue-47-water-wind.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "DATED_EVENT_AND_LOTTERY_REPORTED",
+        "year": 2012,
+        "event": "端午活動",
+        "lotteries": [
+          "夏季轉轉樂",
+          "時來運轉轉轉樂"
+        ],
+        "discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 777,
+      "name": "佩露夏",
+      "path": "evidence/source-screen/TW-catalogue-54-summary-conflicts.json",
+      "row_index": 0,
+      "reported_acquisition": [
+        "六轉獎勵",
+        "商城積分兌換"
+      ],
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 933,
+      "name": "菲奇亞",
+      "path": "evidence/source-screen/TW-catalogue-54-summary-conflicts.json",
+      "row_index": 2,
+      "reported_acquisition": [
+        "夏季轉轉樂(絕版)"
+      ],
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1185,
+      "name": "布林特",
+      "path": "evidence/source-screen/TW-catalogue-58-insect-family.json",
+      "row_index": 4,
+      "reported_acquisition": {
+        "kind": "MALL_BOX_REPORTED",
+        "box": "螞蟻雄兵包"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1184,
+      "name": "菲爾特",
+      "path": "evidence/source-screen/TW-catalogue-58-insect-family.json",
+      "row_index": 5,
+      "reported_acquisition": {
+        "kind": "MALL_BOX_REPORTED",
+        "box": "螞蟻雄兵包"
+      },
+      "official_acquisition_verified": false
+    }
+  ],
+  "previously_linked": [
+    {
+      "template_id": 165,
+      "name": "奇朋菲德",
+      "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 166,
+      "name": "奇朋亞斯",
+      "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 167,
+      "name": "奇朋德美",
+      "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+      "row_index": 2,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 168,
+      "name": "奇朋洛依",
+      "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+      "row_index": 3,
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 910,
+      "name": "吉比",
+      "path": "evidence/source-screen/TW-catalogue-38-gp.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "PACK_REPORTED",
+        "packs": [
+          "老鼠盒子包"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 968,
+      "name": "艾迪希洛",
+      "path": "evidence/source-screen/TW-catalogue-44-special-first.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "POINTS_OR_LOTTERY_REPORTED",
+        "discontinued": [
+          "商城積分兌換",
+          "夏季轉轉樂",
+          "歡慶週年轉轉樂"
+        ]
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 169,
+      "name": "布爾摩",
+      "path": "evidence/source-screen/TW-catalogue-44-special-second.json",
+      "row_index": 0,
+      "reported_acquisition": {
+        "kind": "EVENT_OR_DOJO_REPORTED",
+        "literal": "勇者大亂鬥活動取得、魔法道館二取得",
+        "capture_verified": false
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 178,
+      "name": "萊恩奇夫",
+      "path": "evidence/source-screen/TW-catalogue-45-lions.json",
+      "row_index": 4,
+      "reported_acquisition": {
+        "kind": "MALL_PACK_AND_POINTS_REPORTED",
+        "pack": "獅王怒吼包",
+        "points_exchange_discontinued": true
+      },
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 918,
+      "name": "凱恩",
+      "path": "evidence/source-screen/TW-catalogue-54-summary-conflicts.json",
+      "row_index": 1,
+      "reported_acquisition": [
+        "歡慶週年轉轉樂(絕版)",
+        "夏季轉轉樂(絕版)"
+      ],
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 1179,
+      "name": "沃斯姆",
+      "path": "evidence/source-screen/TW-catalogue-58-insect-family.json",
+      "row_index": 1,
+      "reported_acquisition": {
+        "kind": "MALL_BOX_REPORTED",
+        "box": "神奇蜂蜜罐包"
+      },
+      "official_acquisition_verified": false
+    }
+  ],
+  "blank_acquisition_matches": [
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "path": "evidence/source-screen/TW-catalogue-28-locks.json",
+      "row_index": 5,
+      "reported_acquisition": null,
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 90,
+      "name": "畢可斯",
+      "path": "evidence/source-screen/TW-catalogue-land-bird-family-batch.json",
+      "row_index": 0,
+      "reported_acquisition": null,
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 96,
+      "name": "畢卡斯",
+      "path": "evidence/source-screen/TW-catalogue-land-bird-family-batch.json",
+      "row_index": 1,
+      "reported_acquisition": null,
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "historical_cohort": 102,
+    "source_files_screened": 44,
+    "prior_unique_links": 32,
+    "exact_reference_matches": 40,
+    "additional_reference_links": 30,
+    "previously_linked_matches": 10,
+    "blank_acquisition_matches": 3,
+    "cumulative_unique_links": 62,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "After exact-head CI acceptance, derive remaining 40 historical cohort rows and check distinct accepted period/legacy/source configuration references. No repeat of the 44 pinned catalogue files."
+}
