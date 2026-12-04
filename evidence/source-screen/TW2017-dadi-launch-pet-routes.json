@@ -1,0 +1,224 @@
+{
+  "schema": "stoneage.pet.tw2017.dadi_launch_pet_routes.r1",
+  "date": "2026-12-04",
+  "pet_base": "9d9543e0ee9074047e5811e47eef914e6fdd281a",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Taiwan Taozhu classic PC, Dadi realm at 2017 launch. Documentary operator evidence and source-qualified comparison.",
+  "pins": {
+    "tigers": {
+      "path": "evidence/source-screen/TW-catalogue-16-tigers.json",
+      "blob": "4792578c3a2f7256e390c202fc3ce8444a2a8929"
+    },
+    "tyrannos": {
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "blob": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011"
+    },
+    "dadi_roster": {
+      "path": "evidence/source-screen/TW2017-2020-dadi-lost-sea-positions.json",
+      "blob": "be46ac4591a85944ec560e8ea03c6bbddcf2eab3"
+    }
+  },
+  "governance_pins": {
+    "earlier_realm_review": {
+      "path": "docs/continuity/STONEAGE-PET111-TW2017-DADI-SAYINAS-PET-REWARD-REALM-BOUNDARY-20261118.md",
+      "blob": "e01d633c31de21de57cfd1fe8922b93c5f8029fa"
+    },
+    "mixed25_archive": {
+      "path": "research/recovered/STONEAGE-STAGE-A-WORLD37-R2B-COMPILED-CAPTURE-REQUIRED-ITEMS-R1.json",
+      "blob": "11c79436aa784622771624a6fed1492cf1707d76"
+    }
+  },
+  "sources": [
+    {
+      "id": "official-1613",
+      "url": "http://www.stoneage.tw/news.php?id=1613",
+      "kind": "OPERATOR_CROSS_LINKS_REALM_SETTINGS",
+      "printed_local": "2017-04-26T03:11:00+08:00",
+      "sha256": "b602c388ca4ed7c65640f3744ec8b4b2c3ac657665f8571ec88edc3f6b5286a2",
+      "bytes": 17566,
+      "byte_identical_gets": 1
+    },
+    {
+      "id": "official-1614",
+      "url": "http://www.stoneage.tw/news.php?id=1614",
+      "kind": "OPERATOR_CROSS_LINKS_OPENING_NOTES",
+      "printed_local": "2017-04-30T15:13:00+08:00",
+      "sha256": "028cb79224fe1adb516f96b57d976e564f18280cf93652dc9690fcf77d26026a",
+      "bytes": 17553,
+      "byte_identical_gets": 1
+    },
+    {
+      "id": "dadi-alt-255",
+      "url": "http://www.stoneage.com.tw/news.php?id=255",
+      "kind": "OPERATOR_REALM_SETTINGS",
+      "printed_local": "2017-04-26T00:34:00+08:00",
+      "sha256": "b1edfbbbbc9e6a365703cb6c64d5498c67cf1e739797f82de211f902ddf2c2d1",
+      "bytes": 20518,
+      "byte_identical_gets": 2
+    },
+    {
+      "id": "dadi-alt-257",
+      "url": "http://www.stoneage.com.tw/news.php?id=257",
+      "kind": "OPERATOR_LAUNCH_GIFT",
+      "printed_local": "2017-04-26T02:15:00+08:00",
+      "sha256": "eca9431a0d05dde16c0fc2a98f07738a28f36461f8e2cff3cfe136aa02b214b5",
+      "bytes": 17672,
+      "byte_identical_gets": 2
+    },
+    {
+      "id": "dadi-alt-258",
+      "url": "http://www.stoneage.com.tw/news.php?id=258",
+      "kind": "OPERATOR_OPENING_RULES_WITH_DATED_CLARIFICATION",
+      "printed_local": "2017-04-30T13:58:00+08:00",
+      "sha256": "06dc5373f5b2e7881fdc6243c876bf552796547ab6813f61413f27e4667b6cbe",
+      "bytes": 19478,
+      "byte_identical_gets": 2
+    },
+    {
+      "id": "dadi-level1-list",
+      "url": "http://www.stoneage.com.tw/news.php?id=259",
+      "kind": "OPERATOR_LEVEL1_LIST_PINNED_READBACK",
+      "pin": "dadi_roster"
+    },
+    {
+      "id": "dadi-community",
+      "url": "https://www.lovesa.cc/thread-14-1-1.html",
+      "kind": "EDITABLE_PLAYER_COMPILATION_WEB_RENDER",
+      "pin": "dadi_roster"
+    }
+  ],
+  "realm_settings": {
+    "scope": "大地女神",
+    "old_realm": "薩伊那斯",
+    "scheduled_launch_date": "2017-05-01",
+    "scheduled_launch_variants": [
+      {
+        "local_time": "00:01",
+        "sources": [
+          "dadi-alt-255",
+          "dadi-alt-257"
+        ]
+      },
+      {
+        "local_time": "00:00",
+        "sources": [
+          "dadi-alt-258",
+          "official-1614"
+        ]
+      }
+    ],
+    "actual_launch_instant": null,
+    "level1_routes_announced": [
+      "野外捕捉",
+      "任務",
+      "商店購買"
+    ],
+    "lottery_service_supplies_pets": false,
+    "old_realm_mall_items_importable": false,
+    "cross_realm_migration": false,
+    "initial_new_character_pet_name": null,
+    "ordinary_wild_capture_level": 1,
+    "quest_capture_exception": {
+      "source": "dadi-alt-258",
+      "clarification_date": "2017-05-07",
+      "condition": "Required for the active quest and no level-one route provided",
+      "example_actor_class": "守護獸",
+      "runtime_verified": false
+    }
+  },
+  "rows": [
+    {
+      "name": "普魯夏",
+      "kind": "ANNOUNCED_REALM_LAUNCH_GIFT",
+      "source": "dadi-alt-257",
+      "printed_description": "藍虎",
+      "condition": {
+        "create_character": true,
+        "log_in": true,
+        "deadline_local_date": "2017-05-31",
+        "cutoff": "WEEKLY_MAINTENANCE"
+      },
+      "other_announced_item": "藍虎騎證",
+      "catalogue_web_id": 125,
+      "catalogue_reference": {
+        "pin": "tigers",
+        "pointer": [
+          "rows",
+          4
+        ]
+      },
+      "actual_grant_verified": false,
+      "official_identity_verified": false,
+      "first_release_verified": false,
+      "operator_list_position": {
+        "source": "dadi-level1-list",
+        "body_div_index": 128
+      }
+    },
+    {
+      "name": "斑尼迪克",
+      "kind": "ANNOUNCED_ITEM_USE_FOR_CAPTURE",
+      "source": "dadi-alt-258",
+      "required_item_label_context": "魔法鑽戒[火LV3-1]",
+      "catalogue_web_id": 198,
+      "catalogue_reference": {
+        "pin": "tyrannos",
+        "pointer": [
+          "rows",
+          5
+        ]
+      },
+      "exact_encounter_coordinates": null,
+      "equipment_or_carry_semantics": null,
+      "consumption": null,
+      "dadi_native_item_id": null,
+      "dadi_native_pet_id": null,
+      "actual_grant_verified": false,
+      "official_identity_verified": false,
+      "mixed25_comparison": {
+        "pin": "mixed25_archive",
+        "condition_pointer": [
+          "original_condition_table",
+          "rows",
+          6
+        ],
+        "candidate_name_pointer": [
+          "enemybase_field6_numeric_join_candidates",
+          6
+        ],
+        "item_crosswalk_pointer": [
+          "original_item_id_crosswalk",
+          11
+        ],
+        "character_key_53": 812,
+        "item_id": 20259,
+        "item_present_only_in_alternate_table": true,
+        "same_deployment_verified": false
+      },
+      "operator_list_position": {
+        "source": "dadi-level1-list",
+        "body_div_index": 201
+      },
+      "operator_list_encounter_location": "帕拉火之眼",
+      "community_capture_context": {
+        "source": "dadi-community",
+        "same_reported_location_as_operator": true,
+        "reported_carry_fire_ring": true,
+        "reported_ring_removed_after_success": true,
+        "actual_consumption_verified": false
+      }
+    }
+  ],
+  "limits": [
+    "Notice 257 identifies the limited-period login gift. Notice 255 separately names no species for the general newborn pet.",
+    "The operator level-one list gives the encounter map and item to prepare, but no coordinates, actual game checks, observed consumption, or success rate. Carry and post-catch removal are community reports.",
+    "Matching names in the earlier preserved Mixed25 bridge support a comparison only. The 2017 notice gives no native IDs, no matching build evidence and no warrant to fill the missing item in the selected Mixed25 item table."
+  ],
+  "summary": {
+    "dated_named_pet_contexts": 2,
+    "new_growth_samples": 0,
+    "official_closures": 0
+  },
+  "next": "Seek a Dadi capture or grant record with realm and actual panel, or a newly distinct official pet field. Do not infer cross-realm availability from the 2017 notices.",
+  "original_assets_published": false
+}
