@@ -2,7 +2,9 @@
 
 ## Compact continuation
 
-- [HF46 adjacent 2004 catalogue reference](evidence/asset-comparison/HF46-adjacent-2004-catalogue-reference-r1.json): three HTTP200 direct reads, one new period documentary link (136, fire9/wind1, catalogue 381, card gifts). 83/102 pending CI, 19 residual (7 special, 12 other); two other catalogue pages context only. No official deployment or grant verified. NEXT distinct limited batch or category index, do not revisit 176–179.
+- [HF46 second catalogue batch readback](evidence/asset-comparison/HF46-adjacent-2004-catalogue-batch2-readback-r1.json): five archive bodies checked against the downloaded Actions artifact and job log. Two family indexes and three references compatible with already indexed templates yielded no new links for the five targets. A distinct 2004 Sina URL repeats the existing level-one Tears Sea report for 131/132 without identifying coordinates or deployment. Historical acquisition index 83/102, with 19 residuals. NEXT seek an independent period category listing or same-build name/element/route evidence and leave archive IDs 176–184 closed for this search.
+
+- [HF46 adjacent 2004 catalogue reference](evidence/asset-comparison/HF46-adjacent-2004-catalogue-reference-r1.json): three HTTP200 direct reads, one new period documentary link (136, fire9/wind1, catalogue 381, card gifts). Merged in PR296 after both checks passed. Historical index 83/102, 19 residual (7 special, 12 other). Two other catalogue pages provide context. Official deployment and grant remain unverified.
 
 - [HF46 adjacent 2004 catalogue probe](evidence/source-screen/HF46-adjacent-2004-catalogue-probe-plan-r1.json): three unverified archive IDs adjacent to accepted catalogue page 178, bounded original-body lookup for six exact residual templates; adjacency is only a search hypothesis. 82/102, 20 residual unchanged. NEXT inspect exact-head results; stop this batch if unrelated. No repeat of 178.
 

@@ -1,0 +1,415 @@
+{
+  "schema": "stoneage.pet.hf46_adjacent_2004_catalogue_batch2_readback.r1",
+  "date": "2026-12-04",
+  "pet_base": "b29e1dfdb674541e9a27b08c3af2e628a273f511",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "catalogue_probe_plan": {
+      "path": "evidence/source-screen/HF46-adjacent-2004-catalogue-batch2-probe-plan-r1.json",
+      "blob": "312faf1a8220d8072290bd4a4569f41dc5b20725"
+    },
+    "accepted_hf46_index": {
+      "path": "evidence/asset-comparison/HF46-adjacent-2004-catalogue-reference-r1.json",
+      "blob": "2ccf027f14e52e0f39b43847b2d9153acd5fede0"
+    },
+    "claimed_tw75_master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "prior_archived_rewards": {
+      "path": "evidence/asset-comparison/HF46-acquisition-archived-reward-residual-r1.json",
+      "blob": "c15ce940f4eb8bef10fb5a68f90234e82b0cbda7"
+    },
+    "prior_sea_reference_family": {
+      "path": "evidence/source-screen/CN2003-sea-reference-panel-comparison.json",
+      "blob": "0403b2f6a15246d265bda228d4137e32ad84545a"
+    }
+  },
+  "execution": {
+    "pr": 297,
+    "head": "2c0c842d109056f4ec50e67c6b37433189b3ad25",
+    "run": 47344878431,
+    "job": 145081843544,
+    "integrity_run": 47344878329,
+    "conclusion": "success",
+    "artifact_id": 15846544998,
+    "artifact_bytes": 2234,
+    "artifact_sha256": "06c120bad7aba00753e18a3e4aa691b26657e1da3013f4c4e8b3c56768618fde",
+    "artifact_crc_verified": true,
+    "artifact_log_json_equal": true
+  },
+  "previous_batch_artifact_readback": {
+    "accepted_reference_pr": 296,
+    "probe_pr": 295,
+    "probe_head": "6ed52a98145445b7e5b989d81d7b277d7f5abe2d",
+    "run": 47343839390,
+    "job": 145078257413,
+    "artifact_id": 15844573357,
+    "artifact_bytes": 2053,
+    "artifact_sha256": "49456adcb9839fe98afd98f47c048e2201aab4b2f17b2a5a39098eeee7175e2d",
+    "artifact_crc_verified": true,
+    "artifact_log_json_equal": true,
+    "matched_forum_ids": ["176", "177", "179"],
+    "matched_template_id": 136,
+    "matched_source_page": "179",
+    "matched_fields": ["name", "catalogue_number", "elements", "skill_slot_capacity", "reported_acquisition"]
+  },
+  "targets": [
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "elements": [
+        0,
+        0,
+        50,
+        50
+      ],
+      "graphic": 101714,
+      "skill_slot_capacity": 6
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "elements": [
+        20,
+        80,
+        0,
+        0
+      ],
+      "graphic": 101712,
+      "skill_slot_capacity": 4
+    },
+    {
+      "template_id": 131,
+      "name": "奇肯沃",
+      "row_sha256": "9ed781c238b7698a7aa5801d34f88dfc6009904c80c6222dea92415896633ed4",
+      "elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "graphic": 101717,
+      "skill_slot_capacity": 5
+    },
+    {
+      "template_id": 132,
+      "name": "奇肯克奈",
+      "row_sha256": "8f7f5354f99a64cd42cc9182c564756ef3715169c217506e0ae5fea64df90187",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "graphic": 101718,
+      "skill_slot_capacity": 5
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "graphic": 101748,
+      "skill_slot_capacity": 6
+    }
+  ],
+  "archive_sources": [
+    {
+      "forum_id": "180",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=180",
+      "http_status": 200,
+      "bytes": 35652,
+      "sha256": "0eea9798c64a3e54c927fe3a3de2455666732fd6f571782dfa6e62b944993a05",
+      "anchor_count": 3,
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "display_date": "2004-03-28",
+      "disposition": {
+        "kind": "FAMILY_HEADING",
+        "catalogue_numbers": [
+          381,
+          382
+        ],
+        "family": "三頭蛇"
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "term": "ＮＯ。",
+          "line_sha256": "1608c34ed26fb119385d99f1c9d126c61106d344e9c22dad800428d25ab9edc5"
+        }
+      ]
+    },
+    {
+      "forum_id": "181",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=181",
+      "http_status": 200,
+      "bytes": 35652,
+      "sha256": "4a628c2da5fba066f24d5475ee182a39b3f3cbcc6441ad92901629cf5a6cbd49",
+      "anchor_count": 3,
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "display_date": "2004-03-28",
+      "disposition": {
+        "kind": "FAMILY_HEADING",
+        "catalogue_numbers": [
+          363,
+          364
+        ],
+        "family": "大嘴鳥"
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "term": "ＮＯ。",
+          "line_sha256": "b3a51ab5fd08e46c482cc1b1764bec9d66e3e096bf9f4ab5de9b347c6df3b026"
+        }
+      ]
+    },
+    {
+      "forum_id": "182",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=182",
+      "http_status": 200,
+      "bytes": 37955,
+      "sha256": "352fc25e9434409a583baa05b047aaaaedd36a5e96af6e3fac1400de6e15b5ad",
+      "anchor_count": 8,
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "display_date": "2004-03-28",
+      "disposition": {
+        "kind": "COMPATIBLE_ALREADY_INDEXED_TEMPLATE",
+        "catalogue_number": 364,
+        "reported_route": "CARD_GIFT",
+        "name": "畢卡斯",
+        "elements": [
+          0,
+          0,
+          90,
+          10
+        ],
+        "skill_slot_capacity": 6,
+        "template_id": 96,
+        "row_sha256": "49f0364ec1aea763035496176f0fb2fcf900c214b7bcd046f088c414f822cc97"
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "term": "ＮＯ。",
+          "line_sha256": "cdb49f50e7bba76d9c91565698d788bbf36f8f3bcb8e78bffa698b0397849c91"
+        },
+        {
+          "line": 17,
+          "term": "寵物編號",
+          "line_sha256": "2dd60ede892e39cbc0ca38a045fcb1d759b648c4a7a12353b1a35c95c036aba3"
+        },
+        {
+          "line": 18,
+          "term": "寵物屬性",
+          "line_sha256": "45f3aef43d987ac987411c67beaf5bdf1f2fd3660a8a8aa750742efb72a895f1"
+        },
+        {
+          "line": 20,
+          "term": "技能格數",
+          "line_sha256": "8ad7d425a683f36dd556d42240cfd209390c64e8a295c44ad6571703821f08ba"
+        },
+        {
+          "line": 22,
+          "term": "取得方法",
+          "line_sha256": "052c838d42d750efbb7dc548fcef38071f2d48ebed2934d286d90a784bdccda6"
+        }
+      ]
+    },
+    {
+      "forum_id": "183",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=183",
+      "http_status": 200,
+      "bytes": 37967,
+      "sha256": "8b4f46dff1d16cf73b76a864cdd02a7cd870dd98cb2fa9d2aad69d0d76138f16",
+      "anchor_count": 8,
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "display_date": "2004-03-28",
+      "disposition": {
+        "kind": "COMPATIBLE_ALREADY_INDEXED_TEMPLATE",
+        "catalogue_number": 363,
+        "reported_route": "CARD_GIFT",
+        "name": "畢可斯",
+        "elements": [
+          90,
+          10,
+          0,
+          0
+        ],
+        "skill_slot_capacity": 6,
+        "template_id": 90,
+        "row_sha256": "33c4ec0fcd6f21a045e47662a14f36d1e20d4956e7aaf62449d334c55940af5f"
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "term": "ＮＯ。",
+          "line_sha256": "82dde7897c1a8ca151575d0dfa9cfdd4685950bcac825f04806a677e0b730ece"
+        },
+        {
+          "line": 17,
+          "term": "寵物編號",
+          "line_sha256": "0c98517266d9fb0a2e102eedf7f2075fc20177c3e51acf595a21e1c0b12f0594"
+        },
+        {
+          "line": 18,
+          "term": "寵物屬性",
+          "line_sha256": "2c98e39e693de64d1d940f0ceb76cc1bf32816204f69194cedebdd95a09c934c"
+        },
+        {
+          "line": 20,
+          "term": "技能格數",
+          "line_sha256": "8ad7d425a683f36dd556d42240cfd209390c64e8a295c44ad6571703821f08ba"
+        },
+        {
+          "line": 22,
+          "term": "取得方法",
+          "line_sha256": "052c838d42d750efbb7dc548fcef38071f2d48ebed2934d286d90a784bdccda6"
+        }
+      ]
+    },
+    {
+      "forum_id": "184",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=184",
+      "http_status": 200,
+      "bytes": 37896,
+      "sha256": "77a3916974f6d99b37bf6c40a64e9c2ab281b2c074ff9aa29fe9de5526b1b98c",
+      "anchor_count": 8,
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "display_date": "2004-03-28",
+      "disposition": {
+        "kind": "COMPATIBLE_ALREADY_INDEXED_TEMPLATE",
+        "catalogue_number": 353,
+        "name": "波比",
+        "elements": [
+          0,
+          0,
+          20,
+          80
+        ],
+        "skill_slot_capacity": 6,
+        "template_id": 1133,
+        "reported_route": "MAGAZINE_GIFT_WITH_ADDITIONAL_CARD_REFERENCE_TRUNCATED_IN_ARTIFACT",
+        "row_sha256": "9622c0761c37db94a8ee7680da548de5ba4261c3d2ede56e3e03f4a60446abd2"
+      },
+      "anchors": [
+        {
+          "line": 12,
+          "term": "ＮＯ。",
+          "line_sha256": "846671c9b4d0b6ec8146e57d2b5c9ad4c09848afbe6516000c4afb2351b2be27"
+        },
+        {
+          "line": 17,
+          "term": "寵物編號",
+          "line_sha256": "e2cb83ff1b5f6fe50e9a6c941aa7f4884a70e7bb914bdd01bb4b313a6587601a"
+        },
+        {
+          "line": 18,
+          "term": "寵物屬性",
+          "line_sha256": "0ee7ea1e745e1d6c9f24d5a868bc61cca6ed87052af11409e7ad34fa3f297f0b"
+        },
+        {
+          "line": 20,
+          "term": "技能格數",
+          "line_sha256": "8ad7d425a683f36dd556d42240cfd209390c64e8a295c44ad6571703821f08ba"
+        },
+        {
+          "line": 22,
+          "term": "取得方法",
+          "line_sha256": "abbb44b664db668c6d8054693b67255690711e450c11129eeb2a44613583fc09"
+        }
+      ]
+    }
+  ],
+  "sina_2004_readback": {
+    "url": "https://games.sina.com.cn/z/sta/2004-09-28/177060.shtml",
+    "http_status": 200,
+    "bytes": 46408,
+    "sha256": "84ed0ba474ca10258635461eb40169bf01d2fe7e730ec02f52539948e8614da3",
+    "encoding_used": "gb18030",
+    "displayed_local": "2004-09-28 11:26",
+    "kind": "DOCUMENTARY_FAMILY_VARIANT_CONTEXT_ONLY",
+    "target_template_ids": [
+      131,
+      132
+    ],
+    "reported_level": 1,
+    "reported_map": "淚之海",
+    "reported_coordinates": null,
+    "source_supplies_target_fingerprint_or_deployment": false,
+    "family_controls": [
+      "艾柏瑞 69/13/9/12 and 44.15 match the C/D panel branch.",
+      "Wing-headed and crested dragon entries and both chicken names occur in the same order as the Sina 2003 SACH-MX compilation."
+    ],
+    "source_preflight": "URL basename absent from the prior PET tree and the governance research/pets and docs paths.",
+    "anchors": [
+      {
+        "line": 37,
+        "line_sha256": "4764a51367ff088c0f0479130a76aa6da772d83fd24c28f8a86a60676fcd24c3"
+      },
+      {
+        "line": 81,
+        "line_sha256": "aed3e80f6a5258fc7afddd39f390f335d70f2233f4d51e3a06c24065c1811abe"
+      },
+      {
+        "line": 82,
+        "line_sha256": "2e5ec0de26a4211b3b2352a3a5e8f50be559f216fd6c2feaffd5138097bc6663"
+      },
+      {
+        "line": 83,
+        "line_sha256": "72405d3ba3c158334f04233d2abd73c5bdca8f67ab8bee96b3565074842c0c03"
+      },
+      {
+        "line": 84,
+        "line_sha256": "8daf9c28df8359c08068db4990ec398717889c87bc6749c3645ed13a73674415"
+      },
+      {
+        "line": 87,
+        "line_sha256": "aa74eff54651cf8a3f6a94890110f4bb08a5d4ca0e694d889d1d7a5e06b971cf"
+      },
+      {
+        "line": 90,
+        "line_sha256": "0d5b10b886ffa1bbbc50337431d4766172ede1e67fd0d12606837e24e0cd691d"
+      },
+      {
+        "line": 91,
+        "line_sha256": "0163816b9c0646e2eea4448cbc9afc8691343e9f592354b3e8ac6f329b72c201"
+      },
+      {
+        "line": 92,
+        "line_sha256": "0e651ed557e8d4cff477c1219587bf2475195ebb25b39ce541dc7ac6cd4495a1"
+      },
+      {
+        "line": 93,
+        "line_sha256": "0163816b9c0646e2eea4448cbc9afc8691343e9f592354b3e8ac6f329b72c201"
+      }
+    ]
+  },
+  "summary": {
+    "historical_cohort": 102,
+    "cumulative_links": 83,
+    "residual": 19,
+    "special_role_candidates": 7,
+    "other_residual": 12,
+    "official_closures": 0,
+    "archive_pages_read_back": 5,
+    "distinct_followup_urls_read": 1,
+    "new_qualified_links": 0,
+    "new_independent_primary_sources": 0
+  },
+  "original_assets_published": false,
+  "next": "Close the bounded 176–184 archive-ID search. Seek a distinct period family or operator source with a name plus element, skill capacity or native-ID bridge for the remaining early templates. For 131/132, require independent encounter proof with deployment and geographic detail. Keep all 19 residuals and the official/runtime gaps."
+}
