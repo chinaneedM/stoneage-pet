@@ -283,6 +283,31 @@ def selftest():
     assert role["unresolved_claims"]["official_formula_verified"] is False
     assert role["unresolved_claims"]["algorithm_executable"] is False
     assert role["summary"]["new_numeric_positions"] == role["summary"]["new_independent_sources"] == role["summary"]["official_closures"] == 0
+    delta_path = "evidence/source-screen/TW2015-2016-tapir-archaeopteryx-field-delta.json"
+    delta = json.loads(git(ROOT, "show", "HEAD:" + delta_path))
+    for pin in delta["pins"].values():
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+    for i, source in enumerate(delta["sources"]):
+        prior = report(source["url"], ROOT, ref=delta["pet_base"])
+        if i == 0:
+            assert {delta["pins"]["guide"]["path"], delta["pins"]["ice"]["path"]} <= {h["path"] for h in prior["active"]["hits"]}
+        else:
+            assert not prior["active"]["hits"], ("inspect previous forecast context", prior)
+        assert any(h["path"] == delta_path and h.get("pointer") == ["sources", i, "url"] for h in report(source["url"], ROOT)["active"]["hits"])
+    crosswalk = json.loads(git(ROOT, "show", "HEAD:" + delta["pins"]["crosswalk"]["path"]))
+    assert [len(r["labels"]) for r in delta["skill_rows"]] == [4, 2]
+    assert all(r["official_skill_id"] is None and r["innate_skill_verified"] is False and r["official_effect_verified"] is False for r in delta["skill_rows"])
+    tapir, bird = delta["skill_rows"]
+    assert tapir["stun_probability"] is None and tapir["stun_action_turns"] == 2
+    assert bird["absolute_hit_probability"] is None and bird["conflicts_unresolved"] is True
+    p = delta["predicted_panel"]
+    diffs = [b-a for a,b in zip(p["initial_panel"], p["forecast_panel"])]
+    assert diffs == p["delta"] and p["forecast_level"] - p["initial_level"] == p["intervals"] == 139
+    assert p["forecast_combat_growth"] == {"numerator":sum(diffs[1:]),"denominator":139}
+    assert round(sum(diffs[1:])/139,3) == p["recomputed_rounded"] != p["printed_growth"]
+    assert p["actual_end_panel"] is None and p["printed_growth_reproduced"] is False and p["template_join"] is None
+    assert crosswalk["positions"]["g6"]["cn"]["r124_preview_graphic"] == p["cn_client_context"]["candidate_graphic"]
+    assert delta["summary"]["new_actual_level140_positions"] == delta["summary"]["new_independent_sources"] == delta["summary"]["official_closures"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 

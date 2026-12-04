@@ -1,0 +1,219 @@
+{
+  "schema": "stoneage.pet.tapir_archaeopteryx_field_delta.r1",
+  "date": "2026-12-04",
+  "pet_base": "a199e76d11dfa25bb3d81cb8eed0adb884510beb",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Documentary field delta, not an official skill implementation or verified growth range.",
+  "sources": [
+    {
+      "id": "TW2016-4196",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=3&parent=4195&sn=4196",
+      "date": "2016-06-06",
+      "access": "SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "existing_source": true
+    },
+    {
+      "id": "TW2015-4536",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4536",
+      "date": "2015-07-28",
+      "access": "SEARCH_INDEX_DIRECT_OPEN_FAILED",
+      "existing_source": null,
+      "independence_verified": false
+    }
+  ],
+  "pins": {
+    "guide": {
+      "path": "evidence/source-screen/R124-TW2005-2016-skill-acquisition-context.json",
+      "blob": "7ed8c7b7ffced430f4ae6a14653ba700e8aec337"
+    },
+    "ice": {
+      "path": "evidence/source-screen/R124-ice-region-encounter-alignment.json",
+      "blob": "57d0e4db961d9c1289db20ab6cc247a92886e489"
+    },
+    "yaqier": {
+      "path": "evidence/source-screen/TW2015-yaqier-zero-rebirth-field-delta.json",
+      "blob": "56de5bcdd5aadc1307b238c4013a24edc2653a5d"
+    },
+    "crosswalk": {
+      "path": "evidence/asset-comparison/R124-action-source-crosswalk.json",
+      "blob": "506688f62f9b48d57c1f70b80a7d492f05aac7c2"
+    }
+  },
+  "skill_rows": [
+    {
+      "family": "貘系",
+      "source_id": "TW2016-4196",
+      "labels": [
+        "坎普洛司",
+        "坎奧尼亞",
+        "坎普貝爾",
+        "坎普頓"
+      ],
+      "groups": [
+        "g24",
+        "g23",
+        "g25",
+        "g26"
+      ],
+      "skill": "憤怒衝擊",
+      "reported_attack_delta_percent": 50,
+      "stun_requires_hit": true,
+      "stun_probability": null,
+      "stun_action_turns": 2,
+      "attack_buff_duration": null,
+      "official_skill_id": null,
+      "innate_skill_verified": false,
+      "official_effect_verified": false
+    },
+    {
+      "family": "始祖鳥系",
+      "source_id": "TW2016-4196",
+      "labels": [
+        "亞蒙特",
+        "亞奇兒"
+      ],
+      "groups": [
+        "g6",
+        "g4"
+      ],
+      "skill": "精準",
+      "reported_wait_action_turns": 2,
+      "reported_attack_next_turn": true,
+      "reported_attack_multiplier": 4,
+      "reported_hit_rate_relative_multiplier": 2,
+      "absolute_hit_probability": null,
+      "prior_claims": {
+        "charge_rounds": 3,
+        "attack_multiplier_lower_bound": 3,
+        "claimed_hit_probability": 1
+      },
+      "conflicts_unresolved": true,
+      "official_skill_id": null,
+      "innate_skill_verified": false,
+      "official_effect_verified": false
+    }
+  ],
+  "predicted_panel": {
+    "name": "亞蒙特",
+    "qualification": "PLAYER_REPORTED_LEVEL_ONE_AND_FORECAST_NOT_OBSERVED_LEVEL_140",
+    "source_id": "TW2015-4536",
+    "catalogue_number": 545,
+    "number_namespace": "player catalogue, not client slot",
+    "elements": [
+      20,
+      80,
+      0,
+      0
+    ],
+    "element_order": [
+      "earth",
+      "water",
+      "fire",
+      "wind"
+    ],
+    "rebirth": 0,
+    "initial_level": 1,
+    "initial_panel": [
+      62,
+      13,
+      10,
+      10
+    ],
+    "forecast_level": 140,
+    "forecast_panel": [
+      1521,
+      340,
+      235,
+      251
+    ],
+    "panel_order": [
+      "hp",
+      "attack",
+      "defense",
+      "agility"
+    ],
+    "intervals": 139,
+    "delta": [
+      1459,
+      327,
+      225,
+      241
+    ],
+    "forecast_combat_growth": {
+      "numerator": 793,
+      "denominator": 139
+    },
+    "printed_growth": 5.707,
+    "recomputed_rounded": 5.705,
+    "printed_growth_reproduced": false,
+    "actual_end_panel": null,
+    "reported_pet_acquisition": "化石研究任務",
+    "reported_learnable_skill": "精準",
+    "reported_skill_acquisition": "項鍊的祕密任務",
+    "cn_client_context": {
+      "group": "g6",
+      "key": "CN85:601",
+      "candidate_graphic": 102059,
+      "exact_cross_region_identity_verified": false
+    },
+    "template_join": null,
+    "official_identity_verified": false,
+    "official_birth_range_verified": false,
+    "official_growth_verified": false,
+    "official_acquisition_verified": false
+  },
+  "master_check": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+    "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "checked_rows": 467,
+    "exact_label_hits": 0,
+    "query_terms": [
+      "亞蒙特",
+      "亚蒙特",
+      "亞奇兒",
+      "亚奇儿",
+      "坎普洛司",
+      "坎奧尼亞",
+      "坎普貝爾",
+      "坎普頓"
+    ],
+    "scope": "bounded label check, not all historic masters"
+  },
+  "skill_reference_checks": [
+    [
+      "PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json",
+      "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    ],
+    [
+      "PET-HIGH-FIRST-61-RESIDUAL-SKILL-DEFINITIONS-R1.json",
+      "6ec78a6e303f2e83d616a976e0c71a97330d27df"
+    ],
+    [
+      "PET-HIGH-FIRST-95-LATE-SKILL-QUALIFICATIONS-R1.json",
+      "67ebe7717422e6ececc56e50bce31065bb72e2c0"
+    ],
+    [
+      "PET-HIGH-FIRST-98-SKILL-VARIANT-INSTANCE-ROLES-R1.json",
+      "c2f9cab4bc2d75f3dca89fe118f3578eaacbc839"
+    ]
+  ],
+  "dedup": {
+    "existing_4196_reused": true,
+    "exact_active_tree_preflight_required": true,
+    "historical_search_exhaustive": false,
+    "new_independent_sources": 0,
+    "modern_unqualified_mirrors_excluded": true
+  },
+  "summary": {
+    "new_skill_family_contexts": 2,
+    "named_skill_contexts": 6,
+    "reported_level1_positions": 1,
+    "forecast_positions": 1,
+    "new_actual_level140_positions": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Seek actual paired endpoints or same-deployment native configuration. Do not repeat 4196 or count the forecast as actual growth."
+}
