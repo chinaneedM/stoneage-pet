@@ -308,6 +308,28 @@ def selftest():
     assert p["actual_end_panel"] is None and p["printed_growth_reproduced"] is False and p["template_join"] is None
     assert crosswalk["positions"]["g6"]["cn"]["r124_preview_graphic"] == p["cn_client_context"]["candidate_graphic"]
     assert delta["summary"]["new_actual_level140_positions"] == delta["summary"]["new_independent_sources"] == delta["summary"]["official_closures"] == 0
+    sea_path = "evidence/source-screen/TW2005-sea-fusion-test-and-snail-skill-context.json"
+    sea = json.loads(git(ROOT, "show", "HEAD:" + sea_path))
+    for i, source in enumerate(sea["sources"]):
+        prior = report(source["url"], ROOT, ref=sea["pet_base"])
+        if i == 0:
+            assert not prior["active"]["hits"], ("sea fusion prior URL match", prior)
+        elif i == 1:
+            assert any(h["path"] == sea["pins"]["skill"]["path"] for h in prior["active"]["hits"])
+        assert any(h["path"] == sea_path and h.get("pointer") == ["sources", i, "url"] for h in report(source["url"], ROOT)["active"]["hits"])
+    for k in ("skill", "crosswalk"):
+        pin = sea["pins"][k]
+        assert git(ROOT, "rev-parse", "HEAD:" + pin["path"]).decode().strip() == pin["blob"]
+    cross = json.loads(git(ROOT, "show", "HEAD:" + sea["pins"]["crosswalk"]["path"]))
+    assert all(cross["positions"][r["group"]]["name"] == r["name"] for r in sea["screened_groups"])
+    assert len(sea["fusion_contexts"]) == 4
+    assert len({r["result_family"] for r in sea["fusion_contexts"]}) == 4
+    assert all(r["source_id"] == "TW2005-2419" for r in sea["fusion_contexts"])
+    assert sea["limits"]["actual_probability"] is None and sea["limits"]["production_recipe_verified"] is False
+    assert sea["existing_cn_context"]["new_count"] == 0
+    assert sea["skill_family_delta"]["exact_pet_names_in_qualified_source"] is False
+    assert sea["skill_family_delta"]["official_skill_id"] is None
+    assert sea["summary"]["new_named_pet_field_bindings"] == sea["summary"]["new_independent_sources"] == sea["summary"]["official_closures"] == 0
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
