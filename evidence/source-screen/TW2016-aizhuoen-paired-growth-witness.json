@@ -1,0 +1,234 @@
+{
+  "schema": "stoneage.pet.ice_dragon_paired_growth_witness.r1",
+  "date": "2026-12-04",
+  "pet_base": "b61ef4688e9ef867e1d70a0f76fdedceaea77b18",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC Bahamut board 1571, later player reported numeric endpoints; not same official deployment verification.",
+  "source": {
+    "url": "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=292659",
+    "date": "2016-07-10",
+    "date_kind": "visible edit timestamp",
+    "title": "RE:〖心得〗分享冰龍成長",
+    "access": "SEARCH_INDEX_EXTENDED_RENDERED_TABLE; DIRECT_OPEN_FAILED",
+    "source_bytes_sha256": null,
+    "printed_name": "艾斯卓恩(冰龍)",
+    "server": null,
+    "operator": null,
+    "exact_build": null,
+    "first_person_claim": true,
+    "independent_post_count": 1,
+    "original_parent_image_retrieved": false,
+    "notes": "The reply quotes a different player's parent post with an image placeholder. Only the reply's three textual pairs are transcribed; no unseen image numbers counted."
+  },
+  "preflight": {
+    "method": "GitHub indexed search both repos for 292659 and 冰龍成長 returned no entries; prior ice-dragon catalogue and role receipts inspected by exact blob. Exact tracked PET base URL scan required by CI; historical archive search bounded.",
+    "exact_active_base_ref": "b61ef4688e9ef867e1d70a0f76fdedceaea77b18",
+    "required_no_matches_urls": [
+      "https://forum.gamer.com.tw/Co.php?bsn=1571&sn=292659",
+      "https://forum.gamer.com.tw/Co.php?bsn=01571&sn=292659"
+    ],
+    "archive_full_scan": false
+  },
+  "prior_refs": [
+    {
+      "path": "evidence/source-screen/R124-TW2005-2016-skill-acquisition-context.json",
+      "blob": "7ed8c7b7ffced430f4ae6a14653ba700e8aec337",
+      "pointer": [
+        "rows",
+        2
+      ],
+      "scope": "Earlier catalogue #467, water 10, reported innate and event skills and acquisition only; no new repetition."
+    },
+    {
+      "path": "evidence/source-screen/R124-CINS-2011-2012-boss-context.json",
+      "blob": "06e10269038cedb166ef041c684d77e84d6e83ed",
+      "pointer": [
+        "comparison"
+      ],
+      "scope": "Boss context and compiled ordinal 523/record first i32 466/portrait alias 28615; two unresolved graphics 101948/101973. Does not identify later playable-pet sample."
+    },
+    {
+      "path": "evidence/source-screen/TW-catalogue-54-summary-conflicts.json",
+      "blob": "b01b8981ccaa46b682e96b4c5d0e228e2f63295c",
+      "pointer": [
+        "rows",
+        3
+      ],
+      "scope": "Different printed name 多奇, not same identity even if both called ice dragon."
+    },
+    {
+      "path": "evidence/source-screen/TW-catalogue-54-ice-dragon-full-sample-delta.json",
+      "blob": "18785b15978cf75bb9bfc895354d58879c6ee32a",
+      "scope": "Prior 多奇 samples are not 艾斯卓恩 data."
+    }
+  ],
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "calculation": "Each panel difference divided by 139 level intervals; combat total excludes HP; round to hundredths. No inferred per-level trajectory, mutation, rebirth bonus, theoretical bounds or RNG weights.",
+  "rows": [
+    {
+      "name": "艾斯卓恩",
+      "qualification": "DATED_PLAYER_REPORTED_PAIRED_ENDPOINTS_INDEX_ONLY",
+      "rebirth": 0,
+      "start_level": 1,
+      "end_level": 140,
+      "start_panel": [
+        60,
+        14,
+        11,
+        9
+      ],
+      "end_panel": [
+        1590,
+        367,
+        273,
+        262
+      ],
+      "initial_combat_total": 34,
+      "final_combat_total": 902,
+      "delta": [
+        1530,
+        353,
+        262,
+        253
+      ],
+      "level_intervals": 139,
+      "reported_growth": [
+        11.01,
+        2.54,
+        1.88,
+        1.82
+      ],
+      "reported_total_growth": 6.24,
+      "recomputed_growth": [
+        11.01,
+        2.54,
+        1.88,
+        1.82
+      ],
+      "recomputed_combat_total_growth": 6.24,
+      "total_numerator": 868,
+      "original_screenshot_verified": false,
+      "same_individual_across_rebirths_verified": false,
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "official_birth_range_verified": false,
+      "template_join": null
+    },
+    {
+      "name": "艾斯卓恩",
+      "qualification": "DATED_PLAYER_REPORTED_PAIRED_ENDPOINTS_INDEX_ONLY",
+      "rebirth": 1,
+      "start_level": 1,
+      "end_level": 140,
+      "start_panel": [
+        76,
+        15,
+        13,
+        11
+      ],
+      "end_panel": [
+        1898,
+        398,
+        335,
+        304
+      ],
+      "initial_combat_total": 39,
+      "final_combat_total": 1037,
+      "delta": [
+        1822,
+        383,
+        322,
+        293
+      ],
+      "level_intervals": 139,
+      "reported_growth": [
+        13.11,
+        2.76,
+        2.32,
+        2.11
+      ],
+      "reported_total_growth": 7.18,
+      "recomputed_growth": [
+        13.11,
+        2.76,
+        2.32,
+        2.11
+      ],
+      "recomputed_combat_total_growth": 7.18,
+      "total_numerator": 998,
+      "original_screenshot_verified": false,
+      "same_individual_across_rebirths_verified": false,
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "official_birth_range_verified": false,
+      "template_join": null
+    },
+    {
+      "name": "艾斯卓恩",
+      "qualification": "DATED_PLAYER_REPORTED_PAIRED_ENDPOINTS_INDEX_ONLY",
+      "rebirth": 2,
+      "start_level": 1,
+      "end_level": 140,
+      "start_panel": [
+        88,
+        16,
+        14,
+        13
+      ],
+      "end_panel": [
+        2227,
+        423,
+        387,
+        353
+      ],
+      "initial_combat_total": 43,
+      "final_combat_total": 1163,
+      "delta": [
+        2139,
+        407,
+        373,
+        340
+      ],
+      "level_intervals": 139,
+      "reported_growth": [
+        15.39,
+        2.93,
+        2.68,
+        2.45
+      ],
+      "reported_total_growth": 8.06,
+      "recomputed_growth": [
+        15.39,
+        2.93,
+        2.68,
+        2.45
+      ],
+      "recomputed_combat_total_growth": 8.06,
+      "total_numerator": 1120,
+      "original_screenshot_verified": false,
+      "same_individual_across_rebirths_verified": false,
+      "official_identity_verified": false,
+      "official_growth_verified": false,
+      "official_birth_range_verified": false,
+      "template_join": null
+    }
+  ],
+  "summary": {
+    "reported_pairs": 3,
+    "reported_endpoint_panels": 6,
+    "source_posts": 1,
+    "zero_rebirth_birth_samples": 1,
+    "all_reported_growth_rounding_matches": true,
+    "same_individual_across_rebirths_verified": false,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "excluded": "Mobile board 24218, paid trade listings and modern private-server pages; no image/assets retained.",
+  "original_assets_published": false,
+  "next": "Seek distinct zero-rebirth specimen or original deployment/master binding; no repeat of same post. Continue another unresolved pet otherwise."
+}
