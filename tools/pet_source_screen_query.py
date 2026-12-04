@@ -26,6 +26,7 @@ BRAWL_REWARDS = ("TW2012-brawl-operator-rewards.json", "6dd0b6618c9ef593463433f7
 DADI_LOST_SEA = ("TW2017-2020-dadi-lost-sea-positions.json", "be46ac4591a85944ec560e8ea03c6bbddcf2eab3")
 DADI_LAUNCH = ("TW2017-dadi-launch-pet-routes.json", "643b2683cffdcf6ce9391808befcdde431764767")
 SHENGSI_GOLD = ("CN2011-2012-gold-tyranno-operator-panels.json", "00279c7bbf9c666905e2c8fdb0e330b689ebc48f")
+GOLD_EARLY_ROUTE = ("CN2003-2006-gold-tyranno-capture-route.json", "b84b159a9039c530eff0e578cea28ba1634e7263")
 
 
 def load(path, expected, read):
@@ -4427,13 +4428,26 @@ def recent_period_context(read=read_local):
     for i, row in enumerate(launch["rows"]):
         add(-2, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", [row["name"]],
             extra={"realm": launch["realm_settings"]["scope"]})
+    early_gold = load(PREFIX + GOLD_EARLY_ROUTE[0], GOLD_EARLY_ROUTE[1], read)
+    no_promotion(early_gold)
+    require(early_gold["prior"]["blob"] == SHENGSI_GOLD[1]
+            and early_gold["summary"]["official_closures"] == 0
+            and early_gold["capture_context"]["reported_points"] == shengsi["coordinate_report"]["reported_points"]
+            and early_gold["capture_context"]["independent_coordinate_increment"] == 0,
+            "early capture guide reuses exact later coordinate set")
+    def early_context(field):
+        return {"source": {"path": PREFIX + GOLD_EARLY_ROUTE[0], "git_blob": GOLD_EARLY_ROUTE[1],
+                           "pointer": [field]}, "record": early_gold[field], "source_context": early_gold["sources"]}
     for i, row in enumerate(shengsi["panel_rows"]):
         add(-1, ["panel_rows", i], row, "OPERATOR_PROMO_PANEL", [row["name"]])
     route = shengsi["route"]
     add(-1, ["route"], route, "OPERATOR_EVENT_CONTEXT", [route["name"]],
-        extra={"older_wild_battle_context": shengsi["wild_battle_context"]})
+        extra={"older_wild_battle_context": shengsi["wild_battle_context"],
+               "early_mainland_skill_context": early_context("skill_context"),
+               "early_mainland_growth_context": early_context("growth_context")})
     coordinates = shengsi["coordinate_report"]
-    add(-1, ["coordinate_report"], coordinates, "REPORTED_WILD_CAPTURE", [coordinates["name"]])
+    add(-1, ["coordinate_report"], coordinates, "REPORTED_WILD_CAPTURE", [coordinates["name"]],
+        extra={"early_mainland_capture_context": early_context("capture_context")})
     return out
 
 
@@ -4514,6 +4528,15 @@ def verify_recent_period_context(rows):
             and route["older_wild_battle_context"]["actor_specific_level_range"] is None
             and route["record"]["item_ui"]["item_consumed_on_pet_capture"] is None,
             "map window, reported level-one coordinates and older wild battle stay distinct")
+    early = coordinates["early_mainland_capture_context"]
+    require(early["source"]["git_blob"] == GOLD_EARLY_ROUTE[1]
+            and early["record"]["reported_points"] == coordinates["record"]["reported_points"]
+            and not early["record"]["actual_capture_executed"]
+            and early["record"]["reported_steps"][-1]["equipment_required"] is False
+            and early["record"]["reported_steps"][-1]["reported_consumed_on_success"] is True
+            and route["early_mainland_skill_context"]["record"]["innate_skill_verified"] is False
+            and route["early_mainland_growth_context"]["record"]["actual_paired_endpoints"] is None,
+            "early mainland context adds no independent coordinate or specimen count")
     dog = select_period_numeric(rows, name="拉奇魯哥")
     require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
