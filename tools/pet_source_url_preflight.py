@@ -248,6 +248,14 @@ def selftest():
     for index, source in enumerate(bovine["sources"]):
         assert any(hit["path"] == bovine_path and hit.get("pointer") == ["sources", index, "url"]
                    for hit in report(source["url"], ROOT)["active"]["hits"])
+    yaqier_path = "evidence/source-screen/TW2015-yaqier-zero-rebirth-field-delta.json"
+    yaqier = json.loads(git(ROOT, "show", "HEAD:" + yaqier_path))
+    prior = report(yaqier["source"]["url"], ROOT, ref=yaqier["pet_base"])
+    assert any(hit["path"] == "evidence/source-screen/TW2015-goat-growth-witness.json"
+               for hit in prior["active"]["hits"]), ("yaqier existing parent source", prior)
+    assert yaqier["dedup"]["new_independent_sources"] == 0
+    assert any(hit["path"] == yaqier_path and hit.get("pointer") == ["source", "url"]
+               for hit in report(yaqier["source"]["url"], ROOT)["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
