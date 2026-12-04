@@ -1,0 +1,20 @@
+name: PET Mare baseline panel and growth replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_mare_base_panel_replay.c'
+      - 'tools/pet_mare_base_panel_probe.py'
+      - 'evidence/source-screen/descendant-mare-base-panel-growth.json'
+      - '.github/workflows/pet-mare-base-panel.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tools/pet_mare_base_panel_probe.py

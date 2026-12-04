@@ -1,0 +1,160 @@
+{
+  "schema": "stoneage.pet.mare_base_panel_growth.r1",
+  "date": "2026-12-04",
+  "status": "LOCAL_BOUNDED_REPLAY_PASS_SOURCE_PROBE_PENDING",
+  "parent": {
+    "commit": "edf1ee8cf1d373aea6969b72a39a0e31d8d3f1da",
+    "path": "evidence/source-screen/descendant-mare-reward-instance.json",
+    "blob": "b5f1bf0d28e248c3a2817176a641b6a9eef9b37d"
+  },
+  "source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "files": [
+      {
+        "path": "gmsv/src/char/char.c",
+        "size": 278851,
+        "blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+        "lines": [
+          3729,
+          3897
+        ]
+      },
+      {
+        "path": "gmsv/src/char/char_data.c",
+        "size": 59170,
+        "blob": "924238fa29c5fd06024721493e509c2bae305e59",
+        "lines": [
+          1183,
+          1417
+        ]
+      },
+      {
+        "path": "gmsv/src/item/item.c",
+        "size": 66667,
+        "blob": "ff3d18514367905c8dd72316908508dd60272018",
+        "lines": [
+          1682,
+          1970
+        ]
+      }
+    ],
+    "reused_enemy_c": {
+      "blob": "65e5a2e352253a214407f07425427f539db5e863",
+      "rank_function_line": 880,
+      "creation_function_line": 1581,
+      "qualification": "prior exact-byte verified file, no re-download"
+    }
+  },
+  "birth": {
+    "template": 718,
+    "level": 1,
+    "init_multiplier": 20,
+    "base": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "offsets_each": [
+      -2,
+      2
+    ],
+    "allocation_total": 10,
+    "packed_before_allocation": true,
+    "rank_from_unmodified_template_sum": 100,
+    "rank": 0,
+    "unique_allocation_compositions": 286,
+    "offset_combinations": 625,
+    "enumerated_input_combinations": 178750,
+    "panel_order": [
+      "HP",
+      "ATK",
+      "DEF",
+      "AGI"
+    ],
+    "base_panel_ranges": [
+      [
+        34,
+        45
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "qualification": "pre-equipment, pre-other modifiers, marginal ranges; extrema need not coexist; not observed official UI"
+  },
+  "growth": {
+    "rank_ranges": [
+      [
+        450,
+        500
+      ],
+      [
+        470,
+        520
+      ],
+      [
+        490,
+        540
+      ],
+      [
+        510,
+        560
+      ],
+      [
+        530,
+        580
+      ],
+      [
+        550,
+        600
+      ]
+    ],
+    "rank0_draw_range": [
+      450,
+      500
+    ],
+    "shared_coefficient": true,
+    "additional_allocation_total": 10,
+    "packed_base_unchanged_assumption": true,
+    "raw_increment_each": [
+      103,
+      185
+    ],
+    "raw_increment_sum": [
+      457,
+      590
+    ],
+    "enumerated_input_combinations": 9116250,
+    "qualification": "one ordinary level-up; untreated birth packed bases 23–27 each; raw integer increments in hundredths-scale internal units, not displayed growth rates; float32 operations with contraction disabled"
+  },
+  "limit": {
+    "configured": 10,
+    "static_gate": "CHAR_LevelUpCheck breaks for pet level>=positive CHAR_LIMITLEVEL before ordinary increment",
+    "exp_side_effect_compile_dependent": true,
+    "actual_runtime_verified": false
+  },
+  "special": {
+    "existing_receipt": "evidence/source-screen/descendant-mare-cultivation.json",
+    "qualification": "item, owner mismatch and old-level multiple-of-20 mutations can alter packed bases before subsequent growth; do not apply untreated bounds after mutation; old-level20 penalty not reachable under unchanged cap10 through this check"
+  },
+  "local_replay": {
+    "compiler": "cc -std=c99 -O2 -ffp-contract=off",
+    "stdout": "birth=178750 growth=9116250 panel 34:45 5:8 5:8 4:7 raw_increment 103:185 103:185 103:185 103:185 sum 457:590",
+    "passed": true
+  },
+  "remote_probe": null,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Inspect exact-source probe and enumeration CI; then trace the item/event paths that raise CHAR_LIMITLEVEL, and verify the distinction between normal and specially cultivated growth. Avoid re-fetch of verified tables."
+}
