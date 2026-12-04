@@ -232,6 +232,14 @@ def selftest():
     for index, source in enumerate(gold["sources"]):
         assert any(hit["path"] == gold_path and hit.get("pointer") == ["sources", index, "url"]
                    for hit in report(source["url"], ROOT)["active"]["hits"])
+    wolf_path = "evidence/source-screen/CN2011-TW2012-2024-double-wolf-capture-context.json"
+    wolf = json.loads(git(ROOT, "show", "HEAD:" + wolf_path))
+    for index, source in enumerate(wolf["sources"]):
+        prior = report(source["url"], ROOT, ref=wolf["dedup"]["active_base_ref"])
+        if source["previously_recorded"] is None:
+            assert not prior["active"]["hits"], ("wolf source prior-reference collision", prior)
+        assert any(hit["path"] == wolf_path and hit.get("pointer") == ["sources", index, "url"]
+                   for hit in report(source["url"], ROOT)["active"]["hits"])
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
