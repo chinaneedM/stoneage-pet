@@ -704,6 +704,24 @@ def period_numeric_rows(read=read_local):
             "Kirin two separate announced events")
     for i, row in enumerate(kirin["rows"]):
         add(kirin_pin, "rows", i, row, row, "KIRIN_PERIOD_EVIDENCE", row["name"])
+    beetle_pin = ("TW2005-2016-beetle-period-fields.json", "c8d868f0146e0e90e1471467115fd140388ae8ed")
+    beetle = load(PREFIX + beetle_pin[0], beetle_pin[1], read)
+    require(beetle["boundaries"]["official_closures"] == 0
+            and beetle["boundaries"]["same_deployment_verified"] is False
+            and beetle["boundaries"]["official_acquisition_verified"] is False
+            and beetle["source_scope"]["new_independent_source_count"] == 0,
+            "beetle evidence scope")
+    require([r["name"] for r in beetle["rows"]] == ["卡沃寇恩", "卡沃裴特", "甲蟲", "卡沃寇恩", "卡沃裴特"]
+            and [r["reported_fee_stone_coins"] for r in beetle["rows"][:2]] == [30000, 30000]
+            and beetle["rows"][2]["skill"] == "擒拿改"
+            and [x["name"] for x in beetle["rows"][3]["reported_skills"]] == ["繳械", "卸裝"],
+            "beetle printed scope and period skill distinctions")
+    require([r["template_id"] for r in beetle["candidate_master"]["rows"]] == [1197, 1198, 1310, 1311, 4000, 4001]
+            and all(r["same_residual_graphic"] is False for r in beetle["candidate_master"]["rows"])
+            and [r["skill_slots"][2] for r in beetle["candidate_master"]["rows"]] == [None, None, None, None, 662, 660],
+            "beetle source-scoped candidate variants")
+    for i, row in enumerate(beetle["rows"]):
+        add(beetle_pin, "rows", i, row, row, "BEETLE_PERIOD_EVIDENCE", row["name"])
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4361,9 +4379,15 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
+    beetle = select_period_numeric(rows, kind="BEETLE_PERIOD_EVIDENCE")
+    require(len(beetle) == 5 and len(select_period_numeric(beetle, name="甲蟲")) == 1
+            and len(select_period_numeric(beetle, name="卡沃寇恩")) == 2
+            and len(select_period_numeric(beetle, name="卡沃裴特")) == 2
+            and all(not r["candidate_references"] and not r["official_identity_verified"] for r in beetle),
+            "beetle family claim not an individual identity")
     kirin = select_period_numeric(rows, kind="KIRIN_PERIOD_EVIDENCE")
     require(len(kirin) == 5 and len(select_period_numeric(kirin, name="摩洛索思")) == 2
             and len(select_period_numeric(kirin, name="摩洛索恩")) == 1
@@ -5248,7 +5272,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
-    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE"),help="period-numeric evidence kind")
+    p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE"),help="period-numeric evidence kind")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
