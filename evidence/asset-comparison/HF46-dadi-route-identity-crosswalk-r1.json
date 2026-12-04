@@ -1,0 +1,211 @@
+{
+  "schema": "stoneage.pet.hf46_dadi_route_identity_crosswalk.r1",
+  "date": "2026-12-04",
+  "pet_base": "fe1ef9a4d5eb36d2de6722a0589d499497391fbc",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "prior": {
+    "path": "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json",
+    "blob": "830f627011d434fd41cc69ef2cdc0608526d68cf"
+  },
+  "pet_source_pins": {
+    "evidence/source-screen/TW-catalogue-21-thunder-dragons.json": "e3644d1922a486ef5f6a90d994c0bac9565b865d",
+    "evidence/source-screen/TW-catalogue-24-birds.json": "76c5a6c6b283ced6ccbfafe96e841cdf37e176d1",
+    "evidence/source-screen/TW-catalogue-28-locks.json": "e133e455c09ea1f02d057218a88e64ed08a9dcb5"
+  },
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-92-DATED-CATALOGUE-CROSSWALK-R1.json": "f69ee743f12ae1d8ee5c67d744c96801572b1618"
+  },
+  "rows": [
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "operator_route": {
+        "position": 170,
+        "literal": "哥斯哥斯-庫塔伊洞窟地下3~4樓",
+        "previous": "嘎吱拉-庫塔伊洞窟地下4樓,需要攜帶魔法鑽戒[地LV3-1]幻影之界神秘老人獎勵",
+        "next": "蒙哥拉斯-庫塔伊洞窟地下3~4樓"
+      },
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-21-thunder-dragons.json",
+        "pointer": [
+          "rows",
+          6
+        ],
+        "elements": [
+          80,
+          0,
+          0,
+          20
+        ],
+        "capacity": 4,
+        "acquisition": null,
+        "habitat": [
+          "動物園任務伊甸園裡"
+        ]
+      },
+      "graphic": 100892,
+      "shared_cn_tw_portrait_alias": 28257,
+      "cn_record_sha256": "2e3b1233b7b9326692e4916363e6d3901f1df5f6be422f07438a56d5e70a897d",
+      "tw_record_sha256": "179f4196c1777e91758ae87ed88e3a8476bb3f3cc52745d6f4411642a7eba4a3",
+      "crosswalk_grade": "UNIQUE_NAME_GRAPHIC_ELEMENT_COMPATIBLE",
+      "master_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING",
+      "retain_residual": true,
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "operator_route": {
+        "position": 194,
+        "literal": "瑞里西爾-斯洛克洞窟第六層",
+        "previous": "摩里-伊甸環島EOT-F路線獎品",
+        "next": "塔斯夫-莫那卡(387.420-399.454)"
+      },
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-24-birds.json",
+        "pointer": [
+          "rows",
+          6
+        ],
+        "elements": [
+          60,
+          0,
+          0,
+          40
+        ],
+        "capacity": 6,
+        "acquisition": null,
+        "habitat": null
+      },
+      "graphic": 100904,
+      "shared_cn_tw_portrait_alias": 28297,
+      "cn_record_sha256": "eb9ba9f4bb35ee9662116c83a0cfbf7def6fb31558862471cf30946f10a0c734",
+      "tw_record_sha256": "2737275b90e81d16fb40d3fe5696beb4c5ffd40057883f266f01167909a43515",
+      "crosswalk_grade": "UNIQUE_NAME_GRAPHIC_ELEMENT_COMPATIBLE",
+      "master_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+      "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING",
+      "retain_residual": true,
+      "official_acquisition_verified": false
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "operator_route": {
+        "position": 225,
+        "literal": "諾克斯-薩伊那斯SOT C路線獎品",
+        "previous": "立杜魯斯",
+        "next": "巴克亞司-伊甸環島EOT-E路線獎品"
+      },
+      "catalogue": {
+        "path": "evidence/source-screen/TW-catalogue-28-locks.json",
+        "pointer": [
+          "rows",
+          5
+        ],
+        "elements": [
+          0,
+          50,
+          50,
+          0
+        ],
+        "capacity": 5,
+        "acquisition": null,
+        "habitat": null
+      },
+      "graphic": 100917,
+      "shared_cn_tw_portrait_alias": 28336,
+      "cn_record_sha256": "18ec53ffd62e7949d420073abafb6c72fb275372c0e6c6323bd1237faf13a05f",
+      "tw_record_sha256": "0ca98f8d93bbc25a656755e538bc4f0f7713c5b933d6eaefe2954ffe146fe917",
+      "crosswalk_grade": "UNIQUE_NAME_GRAPHIC_ELEMENT_COMPATIBLE",
+      "master_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING",
+      "retain_residual": true,
+      "official_acquisition_verified": false
+    }
+  ],
+  "mera": {
+    "template_id": 1140,
+    "name": "美拉",
+    "row_sha256": "61f0ad4acaf901a798fef4fcfc97a6c3cf20859dc2da9bd8cf5a846a35c14f1a",
+    "operator_route": {
+      "position": 228,
+      "literal": "美拉-夕姬與洛林任務",
+      "previous": "雷德力克斯",
+      "next": "洛安奇-夕姬與洛林任務旅行者獎勵"
+    },
+    "graphic": 101760,
+    "elements": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "capacity": 7,
+    "tw85_native_graphic_names": {
+      "sa.exe": "美拉",
+      "sb.exe": "美拉",
+      "sc.exe": "美拉",
+      "sd.exe": "美拉"
+    },
+    "master_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+    "qualification": "NATIVE_GRAPHIC_NAME_COMPATIBLE_NOT_OPERATOR_TEMPLATE_BINDING",
+    "retain_residual": true,
+    "official_acquisition_verified": false
+  },
+  "indexed_leads": [
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4630",
+      "terms": [
+        "美拉",
+        "夕姬與洛林",
+        "地 10"
+      ],
+      "scope": "Indexed player catalogue names earth 10 and quest.",
+      "prior_archive_preflight_completed": false,
+      "direct_read_verified": false
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=4&parent=4208&sn=4352",
+      "terms": [
+        "美拉",
+        "夕姬與洛林"
+      ],
+      "scope": "Indexed older player quest guide.",
+      "prior_archive_preflight_completed": false,
+      "direct_read_verified": false
+    },
+    {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=5283&sn=5284",
+      "terms": [
+        "美拉",
+        "恐龍博士",
+        "10級"
+      ],
+      "scope": "Indexed later player walkthrough.",
+      "prior_archive_preflight_completed": false,
+      "direct_read_verified": false
+    }
+  ],
+  "summary": {
+    "ordinary_compatible_crosswalks": 3,
+    "native_graphic_compatible_mera": 1,
+    "qualified_index_links": 80,
+    "residual": 22,
+    "new_qualified_links": 0,
+    "new_independent_sources": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "The 2017 operator list does not expose elements, graphic or internal ID, so the independent catalogue/client matches cannot prove operator template identity.",
+    "Portrait alias is not a sprite model identifier.",
+    "809 and 1140 have conflicting saved-table tails; do not overwrite older versions.",
+    "Forum leads are search-index-only and not preflighted for novelty. Probe records bounded HTTP and term evidence only; it does not authenticate authorship or accept a source."
+  ],
+  "original_assets_published": false,
+  "next": "Inspect exact-head direct-read probe; retain all 22 unless genuinely new qualified evidence. No repetition of the pinned Dadi page or these crosswalks."
+}
