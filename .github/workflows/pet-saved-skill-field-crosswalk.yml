@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/verify_pet_saved_skill_field_crosswalk.py'
+      - 'tools/verify_pet_weibo_bee_roles.py'
+      - 'evidence/asset-comparison/MIXED25-weibo-bee-role-boundaries.json'
       - 'evidence/asset-comparison/MIXED25-special-skill-field-crosswalk.json'
       - '.github/workflows/pet-saved-skill-field-crosswalk.yml'
 permissions:
@@ -24,8 +26,11 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-18-STARTER-AND-CAPTURE-WITNESSES-R1.json
+            /research/pets/PET-HIGH-FIRST-98-SKILL-VARIANT-INSTANCE-ROLES-R1.json
             /research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
             /research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json
             /research/pets/PET-HIGH-FIRST-46-ACQUISITION-GAP-MATRIX-R1.json
             /research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
       - run: python3 tools/verify_pet_saved_skill_field_crosswalk.py
+      - run: python3 tools/verify_pet_weibo_bee_roles.py
