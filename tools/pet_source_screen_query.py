@@ -691,7 +691,7 @@ def period_numeric_rows(read=read_local):
         "experience": observed["experience"], "loyalty": observed["loyalty"], "image": observed["image"],
         "descendant_comparison": second_mare["conditional_birth_comparison"],
     }, second_mare["source"], "MARE_PERIOD_EVIDENCE", observed["name"])
-    kirin_pin = ("TW2004-CN2011-kirin-acquisition-context.json", "4162f1e209503b5dfa1d88a1c67ab41b0fb59b35")
+    kirin_pin = ("TW2004-CN2011-kirin-acquisition-context.json", "9f0e5a73c805a7ef9258b2b75753277dbd37e05e")
     kirin = load(PREFIX + kirin_pin[0], kirin_pin[1], read)
     require(kirin["boundaries"]["official_closures"] == 0
             and kirin["boundaries"]["same_identity_across_name_variants_verified"] is False
