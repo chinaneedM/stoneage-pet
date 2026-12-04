@@ -1,0 +1,30 @@
+name: PET HF46 task egg role residual
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF46-task-egg-role-residual-r1.json'
+      - 'tools/verify_pet_hf46_task_egg_role_residual.py'
+      - '.github/workflows/pet-hf46-task-egg-role-residual.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-87-RESIDUAL-ACQUISITION-RECONCILIATION-R1.json
+            /research/pets/PET-HIGH-FIRST-54-EGG-ROLE-AND-FUNCTION-ACCEPTED-R1.json
+            /research/pets/PET-HIGH-FIRST-55-LATER-FUSION-HATCHING-R1.json
+      - run: python3 tools/verify_pet_hf46_task_egg_role_residual.py
