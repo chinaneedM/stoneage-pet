@@ -237,5 +237,16 @@
     "official_closures": 0,
     "official_species_count": null
   },
-  "next": "Seek a distinct original PC reward confirmation, numbered native asset binding or exact official master; do not repeat the three reused articles. Otherwise advance another R124 residual name."
+  "next": "Seek a distinct original PC reward confirmation, numbered native asset binding or exact official master; do not repeat the three reused articles. Otherwise advance another R124 residual name.",
+  "original_assets_published": false,
+  "validation_history": [
+    {
+      "head": "52c249848f2dc9fd3726b8108676bec200b17d0d",
+      "run_id": 47268245375,
+      "job_id": 144824159673,
+      "result": "failure",
+      "cause": "Existing load() requires original_assets_published=false at receipt top level; previous receipt put it only in boundaries.",
+      "correction": "Add explicit top-level false and update exact blob pin; preserve all five source rows and checks."
+    }
+  ]
 }
