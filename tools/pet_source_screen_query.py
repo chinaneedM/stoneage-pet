@@ -774,6 +774,35 @@ def period_numeric_rows(read=read_local):
             require(row["recomputed_growth"] is None and row["recomputed_total"] is None,
                     "gold tyranno missing endpoint not fabricated")
         add(gold_pin, "rows", i, row, gold["sources"][0], "GOLD_TYRANNO_PERIOD_GROWTH", row["name"])
+    replay_path = PREFIX + "gold-tyranno-joint-birth-replay.json"
+    replay_blob = "b3e24235cc4fd7538f2c2d07fa6dd01a1528682d"
+    replay = load(replay_path, replay_blob, read)
+    no_promotion(replay)
+    require(replay["pins"]["parent"]["blob"] == gold_pin[1]
+            and replay["summary"]["new_independent_samples"] == replay["summary"]["new_sources"] == 0,
+            "gold birth replay is an overlay, not a new observation")
+    catpin = replay["pins"]["catalogue"]
+    catalogue = load(catpin["path"], catpin["blob"], read)
+    candidates = next(r for r in catalogue["rows"] if r["web_id"] == catpin["web_id"])["candidate_comparisons"]
+    require([r["template_id"] for r in replay["rows"]] == [812,1036], "gold joint candidate order")
+    for model in replay["rows"]:
+        original = next(r for r in candidates if r["template_id"] == model["template_id"])
+        require((model["base"],model["initnum"],model["row_sha256"],model["marginals"],model["distinct_panels"]) ==
+                (original["base"],original["initnum"],original["row_sha256"],original["bounds"],original["distinct_panels"]),
+                "gold joint replay source candidate pin")
+    for target in out:
+        if target["source"]["git_blob"] != gold_pin[1] or target["record"].get("rebirth") != 0:
+            continue
+        row = target["record"]
+        checks = []
+        for i, model in enumerate(replay["rows"]):
+            hit = model["hits"][row["group"]-1]
+            require(hit["group"] == row["group"] and hit["panel"] == row["initial_panel"],
+                    "gold joint replay source sample")
+            checks.append({"template_id": model["template_id"], "record": hit,
+                           "source": {"path": replay_path, "git_blob": replay_blob,
+                                      "pointer": ["rows",i,"hits",row["group"]-1]}})
+        target["conditional_joint_birth_replay"] = checks
     for comp in gold["comparison"]:
         require(comp["joint_verified"] is False and comp["inside_all_marginals"] ==
                 [{"group": r["group"], "inside": all(lo <= v <= hi for v,(lo,hi) in zip(r["initial_panel"],comp["marginals"]))}
@@ -4440,6 +4469,42 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
             and (template is None or any(c["template_id"]==template for c in r["candidate_references"]))]
 
 
+def replay_gold_joint_birth(rows):
+    from itertools import product
+    from struct import pack, unpack
+    allocations = [(a,b,c,10-a-b-c) for a in range(11)
+                   for b in range(11-a) for c in range(11-a-b)]
+    for index,(base,scale,distinct,bounds) in enumerate((
+            ((26,48,21,29),30,897,[[59,76],[15,19],[8,12],[8,12]]),
+            ((27,49,22,30),31,1091,[[63,81],[16,21],[9,13],[8,13]]))):
+        panels = Counter()
+        def project(internal):
+            v,s,t,q = internal
+            hp = unpack("<f",pack("<f",(4*v+s+t+q)*0.01))[0]
+            return (int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+                    int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))
+        for offsets in product(range(-2,3), repeat=4):
+            for alloc in allocations:
+                panels[project([(v+o+a)*scale for v,o,a in zip(base,offsets,alloc)])] += 1
+        require(sum(panels.values()) == 178750 and len(panels) == distinct and
+                [[min(p[i] for p in panels),max(p[i] for p in panels)] for i in range(4)] == bounds,
+                "gold complete conditional panel distribution")
+        for row in rows:
+            hit = row["conditional_joint_birth_replay"][index]["record"]
+            panel = tuple(hit["panel"])
+            require(panels[panel] == hit["matching_combinations"], "gold exact joint count")
+            w = hit["witness"]
+            if w is None:
+                require(panels[panel] == 0, "gold absent witness")
+            else:
+                require(len(w["offsets"]) == len(w["allocation"]) == 4
+                        and all(-2 <= o <= 2 for o in w["offsets"])
+                        and min(w["allocation"]) >= 0 and sum(w["allocation"]) == 10
+                        and w["internal"] == [(v+o+a)*scale for v,o,a in zip(base,w["offsets"],w["allocation"])]
+                        and project(w["internal"]) == panel, "gold joint witness reconstruction")
+    print("PET_GOLD_JOINT_BIRTH_PASS 357500 combinations; 6 existing records; official closures=0")
+
+
 def verify_period_numeric(rows):
     require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6,"KIRIN_PERIOD_EVIDENCE":5,"BEETLE_PERIOD_EVIDENCE":5,"ICE_DRAGON_PAIRED_ENDPOINT":3,"GOLD_TYRANNO_PERIOD_GROWTH":13}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
@@ -4448,6 +4513,12 @@ def verify_period_numeric(rows):
     require(len(gold) == 13 and len(select_period_numeric(gold, name="斑尼迪克")) == 13
             and all(not r["candidate_references"] and not r["official_identity_verified"] for r in gold),
             "gold tyranno unjoined documentary context")
+    joint = [r for r in gold if "conditional_joint_birth_replay" in r]
+    require(len(joint) == 6 and
+            [[x["record"]["matching_combinations"] for x in r["conditional_joint_birth_replay"]] for r in joint]
+            == [[909,571],[505,615],[163,913],[909,571],[505,615],[238,0]],
+            "gold exact joint matches; no new observations")
+    replay_gold_joint_birth(joint)
     ice = select_period_numeric(rows, kind="ICE_DRAGON_PAIRED_ENDPOINT")
     require(len(ice) == 3 and len(select_period_numeric(ice, name="艾斯卓恩")) == 3
             and not select_period_numeric(ice, name="多奇")
