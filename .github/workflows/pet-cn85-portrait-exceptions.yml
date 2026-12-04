@@ -1,0 +1,29 @@
+name: PET CN85 portrait exceptions
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_cn85_portrait_exceptions.py'
+      - '.github/workflows/pet-cn85-portrait-exceptions.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-CN50-NATIVE-SPR-ALBUM-R1.json
+            /research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json
+            /research/pets/PET-CN50-CN85-NATIVE-NAME-CROSSWALK-R1.json
+      - run: python3 tools/pet_cn85_portrait_exceptions.py --verify
