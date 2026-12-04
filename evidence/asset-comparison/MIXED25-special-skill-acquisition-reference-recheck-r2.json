@@ -1,0 +1,441 @@
+{
+  "schema": "stoneage.pet.saved_special_skill_acquisition_reference_recheck.r2",
+  "date": "2026-12-04",
+  "pet_base": "572df82a190e5ba3bb0a7635cfa5810a11801bd7",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "parent": {
+    "path": "evidence/asset-comparison/MIXED25-special-skill-field-crosswalk.json",
+    "blob": "bf7ac56148a31a19d2b105a406d4ea79284abfa9"
+  },
+  "prior": {
+    "path": "evidence/asset-comparison/MIXED25-special-skill-acquisition-recheck.json",
+    "blob": "e9202cdac5aed5ff7debee380df346c1d96d2ea3"
+  },
+  "master": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+    "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+  },
+  "scope": "Remaining seven prior historical no-reference positions, exact saved candidate fingerprints and existing player-catalogue references only; no deployment or grant promotion.",
+  "rows": [
+    {
+      "name": "威伯",
+      "template_id": 1064,
+      "template_sha256": "ea62e2d64453b0608f8f7ec77d8840c4593f057bbd725cf61c37d05e4239f543",
+      "parent_pointer": [
+        "rows",
+        8
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-04-wubaby.json",
+        "blob": "32c81c316fc1960a28c2ef48ae6cffc3c07e3a60",
+        "pointer": [
+          "rows",
+          3
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        1
+      ],
+      "candidate_template_ids": [
+        34,
+        1064
+      ],
+      "acquisition_field": "reported_level1_acquisition_context",
+      "reported_acquisition": [
+        "卡魯它那村出生寵物"
+      ],
+      "reported_habitat": [
+        "成人禮處 2X等"
+      ],
+      "reported_capacity": 6,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        6,
+        0,
+        0,
+        4
+      ],
+      "saved_element_points": [
+        6,
+        0,
+        0,
+        4
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        540
+      ],
+      "client_join_status": "TW10_SAME_GRAPHIC_NAME",
+      "source_qualification": "CONDITIONAL_CANDIDATE_NOT_OFFICIAL_IDENTITY",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "吉比",
+      "template_id": 910,
+      "template_sha256": "89b24706ba421d867767646cc08161b33180e1788f3ab88522654e11ffec4c3c",
+      "parent_pointer": [
+        "rows",
+        1
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-38-gp.json",
+        "blob": "edca1641e624a2af92711f8189c10b5651eb17c4",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        910
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "PACK_REPORTED",
+        "packs": [
+          "老鼠盒子包"
+        ]
+      },
+      "reported_habitat": null,
+      "reported_capacity": 7,
+      "saved_capacity": 7,
+      "reported_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "saved_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "落馬術"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        210
+      ],
+      "client_join_status": "NAME_ONLY_IN_TW85_GRID",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋菲德",
+      "template_id": 165,
+      "template_sha256": "759e1aa7b92511b70b5f602bc7f7eb32d31d52438f0b2aa651e5bb4711750638",
+      "parent_pointer": [
+        "rows",
+        15
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+        "blob": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a",
+        "pointer": [
+          "rows",
+          0
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        165
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "reported_habitat": null,
+      "reported_capacity": 6,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "saved_element_points": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        583
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋亞斯",
+      "template_id": 166,
+      "template_sha256": "0f9d03846e09d0ac12efaaca1ba5e95db3e5fb8a776447bf13dc385c335ce181",
+      "parent_pointer": [
+        "rows",
+        16
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+        "blob": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        166
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "reported_habitat": null,
+      "reported_capacity": 6,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "saved_element_points": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        583
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋德美",
+      "template_id": 167,
+      "template_sha256": "64386a77570aa7a25c327de0db770ce6e0ce364edf0bc918b6e2f71e4dddac4d",
+      "parent_pointer": [
+        "rows",
+        17
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+        "blob": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a",
+        "pointer": [
+          "rows",
+          2
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        167
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "reported_habitat": null,
+      "reported_capacity": 6,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "saved_element_points": [
+        0,
+        0,
+        8,
+        2
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        583
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "奇朋洛依",
+      "template_id": 168,
+      "template_sha256": "5061894754fa263d18286e302b81d3b37762109cc281dd419cd29a0fb9e2ffdd",
+      "parent_pointer": [
+        "rows",
+        18
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-30-monkey-year.json",
+        "blob": "8bcf24a27b808b0c66b0953c60a930aaa5203d3a",
+        "pointer": [
+          "rows",
+          3
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        168
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "QUEST_REWARD_REPORTED",
+        "quest": "勇闖怪物島II"
+      },
+      "reported_habitat": null,
+      "reported_capacity": 6,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "saved_element_points": [
+        2,
+        0,
+        0,
+        8
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "破除沉默"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        583
+      ],
+      "client_join_status": "TW85_NATIVE_SAME_GRAPHIC_NAME",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    },
+    {
+      "name": "沃斯姆",
+      "template_id": 1179,
+      "template_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+      "parent_pointer": [
+        "rows",
+        35
+      ],
+      "source": {
+        "path": "evidence/source-screen/TW-catalogue-58-insect-family.json",
+        "blob": "9bfcc0b7efce43523ee8f2ffaa12da464b4dd238",
+        "pointer": [
+          "rows",
+          1
+        ]
+      },
+      "candidate_pointer": [
+        "candidate_comparisons",
+        0
+      ],
+      "candidate_template_ids": [
+        1179
+      ],
+      "acquisition_field": "reported_acquisition_context",
+      "reported_acquisition": {
+        "kind": "MALL_BOX_REPORTED",
+        "box": "神奇蜂蜜罐包"
+      },
+      "reported_habitat": null,
+      "reported_capacity": 7,
+      "saved_capacity": 6,
+      "reported_element_points": [
+        7,
+        3,
+        0,
+        0
+      ],
+      "saved_element_points": [
+        7,
+        3,
+        0,
+        0
+      ],
+      "reported_initial_skills": [
+        "攻擊",
+        "防禦",
+        "群蜂亂舞改"
+      ],
+      "saved_configured_skill_ids": [
+        1,
+        2,
+        638
+      ],
+      "client_join_status": "TW85_NATIVE_GRAPHIC_OTHER_NAME",
+      "source_qualification": "EXACT_NAME_CONDITIONAL_NOT_DEPLOYMENT",
+      "official_acquisition_verified": false
+    }
+  ],
+  "summary": {
+    "remaining_input": 7,
+    "existing_catalogue_links": 7,
+    "cumulative_old_gap_reference_links": 12,
+    "capacity_discrepancies": 1,
+    "multi_candidate_positions": 1,
+    "new_independent_sources": 0,
+    "new_original_bytes": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "A catalogue row may name multiple saved templates; no selector or same-deployment acquisition inferred.",
+    "Reported initial skills and saved configured IDs are distinct evidence namespaces. Element agreement is not sufficient identity proof.",
+    "The twelve historical no-reference positions now have reference links, not official acquisition closure."
+  ],
+  "original_assets_published": false,
+  "next": "Stop repeating catalogue retrieval for the twelve positions. Prioritize original reward/capture evidence or independently dated named actor record, especially ambiguous 威伯 and 沃斯姆. Verify original historical route before any official closure."
+}
