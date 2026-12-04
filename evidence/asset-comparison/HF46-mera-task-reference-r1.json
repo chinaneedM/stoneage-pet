@@ -1,0 +1,554 @@
+{
+  "schema": "stoneage.pet.hf46_mera_task_reference.r1",
+  "date": "2026-12-04",
+  "pet_base": "d00c97efe04d91ef631394cd73802c6dbdc34875",
+  "plan": {
+    "path": "evidence/source-screen/HF46-mera-forum-text-readback-plan-r1.json",
+    "blob": "1a8b2a80541a72dde63cc0aef6edd40abb9b9992"
+  },
+  "prior": {
+    "path": "evidence/asset-comparison/HF46-molasi-context-residual-r1.json",
+    "blob": "85daf50f6e74d7f36ecf57b5bf2825764edd6d3d"
+  },
+  "crosswalk": {
+    "path": "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+    "blob": "aed35534eee9f7715553ed3ebee7b4503d311e60"
+  },
+  "execution": {
+    "pr": 289,
+    "head": "638597837b59c53be9d596ecfb8a3d3ddee2a7d2",
+    "run": 47339155126,
+    "job": 145062196424,
+    "conclusion": "success",
+    "artifact_id": 15842861552,
+    "artifact_bytes": 3510,
+    "artifact_digest": "sha256:08d643b99f42c5cbbe9cdedc69245db71c90eb6806d7e9de28430f152a7d50d0",
+    "artifact_zip_independently_verified": false,
+    "source": "exact-head decoded job log"
+  },
+  "sources": [
+    {
+      "forum_id": "4630",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=4630",
+      "bytes": 42110,
+      "sha256": "734b57a716f0787904725399bffb88446eec1efdc7ee8f4305b24daa65c6044e",
+      "display_date": "2016-03-13",
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "anchors": [
+        {
+          "line": 18,
+          "term": "美拉",
+          "line_sha256": "00e61e6266003b48729fbcc9ba3ce86270642b218929022a34d1b188e028cf5a"
+        },
+        {
+          "line": 20,
+          "term": "地 10",
+          "line_sha256": "7299e60e958cb690fb371e4cfa34654dfc88f5a943415226fa49750e6eab381d"
+        },
+        {
+          "line": 30,
+          "term": "夕姬與洛林",
+          "line_sha256": "9320487fd7c795e379952a3b619c63868b126ace98d1ccbf51564ae62833d6e8"
+        }
+      ],
+      "qualification": "PLAYER_CATALOGUE_NAME_ELEMENT_ROUTE"
+    },
+    {
+      "forum_id": "4352",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=4&parent=4208&sn=4352",
+      "bytes": 70058,
+      "sha256": "6307943b28cdca3011803ddab7b7d3bad30460328f98d597537865bce6784769",
+      "display_date": "2015-02-07",
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "anchors": [
+        {
+          "line": 42,
+          "term": "恐龍博士",
+          "line_sha256": "a4592a322b5818f71f9ecde9bf72dadfff5ec96ce48680c1e4134a6a3171d1b0"
+        },
+        {
+          "line": 68,
+          "term": "美拉",
+          "line_sha256": "1c382cd9c2c8fb6f97d545d16473a802a81b8d3e09bea3af8b6c0c5e7f523b71"
+        }
+      ],
+      "qualification": "PLAYER_GUIDE_CONTEXT_NOT_EXPLICIT_GRANT"
+    },
+    {
+      "forum_id": "5284",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&lorder=1&parent=5283&sn=5284",
+      "bytes": 135630,
+      "sha256": "0bfe2e0c141eb6f415e672c54e65c9de2f80d6774e2bf7fee16b5803d49971c4",
+      "display_date": "2025-05-13",
+      "preflight_pet_paths": [],
+      "preflight_governance_paths": [],
+      "anchors": [
+        {
+          "line": 49,
+          "term": "恐龍博士",
+          "line_sha256": "0a83e7ffb9a9ce71bd1e4b256a886ba1e6a8d25dadab6ad4366759b75152df42"
+        },
+        {
+          "line": 65,
+          "term": "恐龍博士",
+          "line_sha256": "33fa747aa2d69c2bcbc9f33473a1b4a9d8c0e05295f8cd7f1cea6aed4fbbc441"
+        },
+        {
+          "line": 80,
+          "term": "恐龍博士",
+          "line_sha256": "01d2bfd4abb47c5b2460f07ea3a04a146de99a71123b6adbbb51a7eeefd321f3"
+        },
+        {
+          "line": 82,
+          "term": "美拉",
+          "line_sha256": "e101d3d49412df842c66e4b1d731be799b3f18e7247f78591b3d2acd7b593d44"
+        },
+        {
+          "line": 84,
+          "term": "美拉",
+          "line_sha256": "d02afa263efac1c15108e4bc7bb141bb15bf0d1a2b23582fc8a4b6d927cb20bc"
+        },
+        {
+          "line": 87,
+          "term": "美拉",
+          "line_sha256": "aff162f81513f89093fb7f59b25b109ba69dc5c3ef8f022f99c9174ead2525a3"
+        },
+        {
+          "line": 88,
+          "term": "美拉",
+          "line_sha256": "2dea32461ddd075aa35b66f947e09214f6bb2876827039ab719541c7a7c45c93"
+        },
+        {
+          "line": 89,
+          "term": "美拉",
+          "line_sha256": "4713b50ae3c98261de69b95917ba822d9168e8890d6dbc051314663d5fef3611"
+        },
+        {
+          "line": 90,
+          "term": "美拉",
+          "line_sha256": "f4d35cd4c765192d76508afbb684545e936580c7720b4cac3cb074a5ed06b453"
+        },
+        {
+          "line": 91,
+          "term": "美拉",
+          "line_sha256": "339303e2f3c64270e827ec9a75a97ced7ee4a1bb7d4b985fd405898d9d52e4d1"
+        },
+        {
+          "line": 92,
+          "term": "美拉",
+          "line_sha256": "e953f98c1bb9c2bd48e39c1412c2bf0df94bfcf0ccc13755d60329f0a0a1dbae"
+        }
+      ],
+      "qualification": "LATER_PLAYER_REPORTED_QUEST_REWARD_AND_UPGRADE"
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 1140,
+      "name": "美拉",
+      "row_sha256": "61f0ad4acaf901a798fef4fcfc97a6c3cf20859dc2da9bd8cf5a846a35c14f1a",
+      "source_elements": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "kind": "NAME_ELEMENT_COMPATIBLE_DOCUMENTARY_QUEST_REWARD",
+      "operator_route": {
+        "position": 228,
+        "literal": "美拉-夕姬與洛林任務",
+        "previous": "雷德力克斯",
+        "next": "洛安奇-夕姬與洛林任務旅行者獎勵"
+      },
+      "source_ids": [
+        "4630",
+        "5284"
+      ],
+      "reported_reward_level": 1,
+      "official_acquisition_verified": false,
+      "official_deployment_verified": false
+    }
+  ],
+  "reported_stages": [
+    {
+      "forum_id": "5284",
+      "line": 65,
+      "kind": "QUEST_ITEM_HANDOVER",
+      "note": "Unspecified strange egg and gift exchanged for report and letter; no native egg ID or hatch mapping."
+    },
+    {
+      "forum_id": "5284",
+      "line": 82,
+      "kind": "PET_HANDOVER_REWARD",
+      "note": "Two prepared pets handed to doctor; player guide reports level-one 美拉 and five tear stones."
+    },
+    {
+      "forum_id": "5284",
+      "line": 84,
+      "kind": "LEVEL_CAP_REPORTED",
+      "level": 10
+    },
+    {
+      "forum_id": "5284",
+      "lines": [
+        87,
+        88,
+        89
+      ],
+      "kind": "UNLOCK_REPORTED",
+      "item": "時光果實",
+      "earth_skill_after_unlock_reported": false
+    },
+    {
+      "forum_id": "5284",
+      "lines": [
+        90,
+        91,
+        92
+      ],
+      "kind": "RENAME_AND_SKILL_REPORTED",
+      "item": "地靈威能技能罐頭",
+      "result_name": "玄武",
+      "reported_skills": [
+        "鐵壁",
+        "地靈威能"
+      ]
+    }
+  ],
+  "residual": [
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 131,
+      "name": "奇肯沃",
+      "row_sha256": "9ed781c238b7698a7aa5801d34f88dfc6009904c80c6222dea92415896633ed4",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 132,
+      "name": "奇肯克奈",
+      "row_sha256": "8f7f5354f99a64cd42cc9182c564756ef3715169c217506e0ae5fea64df90187",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 135,
+      "name": "史奈克特",
+      "row_sha256": "4b8344f346c27329f8f3af5b741a1925e91d994f48bc266edf83d08908cb4e82",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 136,
+      "name": "葛利斯奈",
+      "row_sha256": "9b5aa4d119b5ee20aff88f539afb1536e256ba38700fe67507783aae507fcdbf",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "selected_table_status": "SAME_ID_NONIDENTICAL_ROW",
+      "later_comparison_status": "SAME_ID_DIFFERENT_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 854,
+      "name": "動物園養的拉斯基",
+      "row_sha256": "55a80d138a068cdfcad57f34e99d4d64dd0e90a62871bc616cc291d1f3d7b379",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 913,
+      "name": "古瓜",
+      "row_sha256": "f9664e606019d1874649c34bdb6aab676c13cd9c82d27b81818778d94c60c97e",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 914,
+      "name": "古瓜",
+      "row_sha256": "8b6beaa55d514393dbd1681b3883d2aa4e4389e1fb088f718949219f8e85bc99",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 966,
+      "name": "萊比",
+      "row_sha256": "6fdf44c24743488ec9bae9095d59fe2873e38d22ab3c807c348374442ce800d6",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1042,
+      "name": "布洛多多",
+      "row_sha256": "19b7c59d8c8a7ce6bd2cde9e8e82ef8ccd40b0d3d3239ea7b3839a41e83ee201",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1045,
+      "name": "寵物蛋",
+      "row_sha256": "07657ddf2565077f88cbff68b846e158740513895201fac4c69b70ec12b9fe25",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1075,
+      "name": "貝沃特",
+      "row_sha256": "6397cdcd0be504b7274cbae338e598d47a628fbb387650e2446be478dac815fa",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1076,
+      "name": "貝恩斯",
+      "row_sha256": "04f7473677754f75cb091a45093a1ee5a9f6c1b4f13fb4a2d57d9eae9889fc46",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    },
+    {
+      "template_id": 1145,
+      "name": "美拉蛋",
+      "row_sha256": "61f9ab7106764f6bc09d5c11ccda8f4901b8250fdc6522edd092653f9d19a536",
+      "selected_table_status": "EXACT_SHARED_ROW",
+      "later_comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "later_positive_reference_count": 0
+    }
+  ],
+  "role_candidates": [
+    {
+      "template_id": 854,
+      "name": "動物園養的拉斯基",
+      "row_sha256": "55a80d138a068cdfcad57f34e99d4d64dd0e90a62871bc616cc291d1f3d7b379",
+      "kind": "TEMPORARY_TASK_ROLE_CANDIDATE",
+      "selected_instances": [
+        {
+          "instance_id": 1733,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_role": "LATER_ZOO_RETURN_OBJECT_CANDIDATE",
+      "egg_grade": null,
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 913,
+      "name": "古瓜",
+      "row_sha256": "f9664e606019d1874649c34bdb6aab676c13cd9c82d27b81818778d94c60c97e",
+      "kind": "TEMPORARY_TASK_ROLE_CANDIDATE",
+      "selected_instances": [
+        {
+          "instance_id": 1816,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_role": "REPORTED_GUGUA_TEMPORARY_LV1_STAGE",
+      "egg_grade": null,
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 914,
+      "name": "古瓜",
+      "row_sha256": "8b6beaa55d514393dbd1681b3883d2aa4e4389e1fb088f718949219f8e85bc99",
+      "kind": "TEMPORARY_TASK_ROLE_CANDIDATE",
+      "selected_instances": [
+        {
+          "instance_id": 1818,
+          "level": [
+            100,
+            100
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_role": "REPORTED_GUGUA_TEMPORARY_LV100_STAGE",
+      "egg_grade": null,
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 966,
+      "name": "萊比",
+      "row_sha256": "6fdf44c24743488ec9bae9095d59fe2873e38d22ab3c807c348374442ce800d6",
+      "kind": "TEMPORARY_TASK_ROLE_CANDIDATE",
+      "selected_instances": [
+        {
+          "instance_id": 1929,
+          "level": [
+            50,
+            50
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_role": "REPORTED_LAIBI_TEMPORARY_TRANSFER_LEVEL_MATCH",
+      "egg_grade": null,
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 1042,
+      "name": "布洛多多",
+      "row_sha256": "19b7c59d8c8a7ce6bd2cde9e8e82ef8ccd40b0d3d3239ea7b3839a41e83ee201",
+      "kind": "TEMPORARY_TASK_ROLE_CANDIDATE",
+      "selected_instances": [
+        {
+          "instance_id": 2048,
+          "level": [
+            20,
+            20
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "prior_role": "REPORTED_BULUODUODUO_TEMPORARY_TRANSFER_LEVEL_MATCH",
+      "egg_grade": null,
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 1045,
+      "name": "寵物蛋",
+      "row_sha256": "07657ddf2565077f88cbff68b846e158740513895201fac4c69b70ec12b9fe25",
+      "kind": "EGG_OR_HATCH_MAPPING_UNRESOLVED",
+      "selected_instances": [
+        {
+          "instance_id": 2055,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_role": null,
+      "egg_grade": "EGG_INTERMEDIATE_OBJECT_CANDIDATE_NOT_DISTINCT_SPECIES",
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    },
+    {
+      "template_id": 1145,
+      "name": "美拉蛋",
+      "row_sha256": "61f9ab7106764f6bc09d5c11ccda8f4901b8250fdc6522edd092653f9d19a536",
+      "kind": "EGG_OR_HATCH_MAPPING_UNRESOLVED",
+      "selected_instances": [
+        {
+          "instance_id": 2479,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "prior_role": "RETAINED_EGG_OBJECT_CANDIDATE",
+      "egg_grade": "EGG_INTERMEDIATE_OBJECT_CANDIDATE_NOT_DISTINCT_SPECIES",
+      "permanent_acquisition_verified": false,
+      "retain_residual": true
+    }
+  ],
+  "summary": {
+    "historical_cohort": 102,
+    "prior_links": 80,
+    "additional_links": 1,
+    "cumulative_links": 81,
+    "residual": 21,
+    "special_role_candidates": 7,
+    "other_residual": 14,
+    "new_distinct_url_receipts": 3,
+    "new_independent_primary_sources": 0,
+    "official_closures": 0
+  },
+  "limits": [
+    "Dates are displayed page dates, not authenticated original publication or release dates.",
+    "Exact forum ID scan is bounded to two pinned repository trees; not proof of independent authorship or absence of differently indexed copies.",
+    "2015 guide only mentions 美拉 in report; not independent actual reward evidence.",
+    "2025 guide is a player report; 2016 catalogue supplies name and elements, 2017 operator list supplies named quest, no exact operator template ID or deployment.",
+    "美拉蛋1145 and generic egg1045 remain unresolved; strange egg item handover does not prove pet egg hatching. Rename does not prove separate native species ID.",
+    "Same-ID different-tail master conflict and original runtime remain unresolved. Artifact metadata pinned, ZIP not independently read."
+  ],
+  "original_assets_published": false,
+  "next": "After independent CI acceptance, rotate to another residual with distinct source; do not repeat these three forum URLs. Preserve 1045/1145 hatch mapping and 1140 official deployment gaps."
+}
