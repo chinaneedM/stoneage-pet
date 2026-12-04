@@ -25,6 +25,7 @@ QUAL = "REFERENCE_ONLY_NOT_OFFICIAL_SAME_DEPLOYMENT"
 BRAWL_REWARDS = ("TW2012-brawl-operator-rewards.json", "6dd0b6618c9ef593463433f7a37c41a968d5989e")
 DADI_LOST_SEA = ("TW2017-2020-dadi-lost-sea-positions.json", "be46ac4591a85944ec560e8ea03c6bbddcf2eab3")
 DADI_LAUNCH = ("TW2017-dadi-launch-pet-routes.json", "643b2683cffdcf6ce9391808befcdde431764767")
+SHENGSI_GOLD = ("CN2011-2012-gold-tyranno-operator-panels.json", "00279c7bbf9c666905e2c8fdb0e330b689ebc48f")
 
 
 def load(path, expected, read):
@@ -4119,9 +4120,10 @@ def recent_period_context(read=read_local):
         BRAWL_REWARDS,
         DADI_LOST_SEA,
         DADI_LAUNCH,
+        SHENGSI_GOLD,
     )
     docs = [load(PREFIX + path, blob, read) for path, blob in pins]
-    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt, brawl, dadi, launch = docs
+    riding, state, hunt, airway, lobite, sea, partial, witness, growth_screen, duanwu, snake_hunt, brawl, dadi, launch, shengsi = docs
     joint_path = "evidence/asset-comparison/TW2004-airway-joint-birth-witness.json"
     joint_blob = "ad274aa61a2b2afa308a2c738aa72824e56cf2de"
     raw = read(joint_path)
@@ -4408,7 +4410,7 @@ def recent_period_context(read=read_local):
                 for route in brawl["dojo"]["routes"] for item in route["contents"]
                 if name and item["item_label"] == name + "盒子"]
         revision = brawl["event"]["point_revision"]
-        add(-3, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", labels, extra={
+        add(-4, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", labels, extra={
             "listed_route": "BRAWL_POINTS_EXCHANGE",
             "list_dated": brawl["redemption_list"]["list_dated"],
             "point_revision": revision if row["item_label"] == revision["example_item_label"] else None,
@@ -4417,14 +4419,21 @@ def recent_period_context(read=read_local):
     capture = dadi["event"]["community_first_position_claim"]
     for i, row in enumerate(dadi["rows"]):
         web_id = row["catalogue_web_id"]
-        add(-2, ["rows", i], row, "OPERATOR_FAMILY_CONTEXT", [row["name"]], extra={
+        add(-3, ["rows", i], row, "OPERATOR_FAMILY_CONTEXT", [row["name"]], extra={
             "realm": "大地女神",
             "community_capture_context": capture if row["operator_body_div_index"] == capture["operator_body_div_index"] else None,
             "catalogue_sample_readback": [r for r in dadi["growth_page_readbacks"] if r["web_id"] == web_id],
         })
     for i, row in enumerate(launch["rows"]):
-        add(-1, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", [row["name"]],
+        add(-2, ["rows", i], row, "OPERATOR_EVENT_CONTEXT", [row["name"]],
             extra={"realm": launch["realm_settings"]["scope"]})
+    for i, row in enumerate(shengsi["panel_rows"]):
+        add(-1, ["panel_rows", i], row, "OPERATOR_PROMO_PANEL", [row["name"]])
+    route = shengsi["route"]
+    add(-1, ["route"], route, "OPERATOR_EVENT_CONTEXT", [route["name"]],
+        extra={"older_wild_battle_context": shengsi["wild_battle_context"]})
+    coordinates = shengsi["coordinate_report"]
+    add(-1, ["coordinate_report"], coordinates, "REPORTED_WILD_CAPTURE", [coordinates["name"]])
     return out
 
 
@@ -4438,8 +4447,9 @@ def verify_recent_period_context(rows):
         "REPORTED_PERIOD_GROWTH_REFERENCE": 6, "REPORTED_PERIOD_GROWTH_AGGREGATE": 2,
         "REPORTED_PERIOD_UNCONTROLLED_CONTEXT": 1, "INDEXED_GROWTH_ENDPOINT_LEAD": 2,
         "INDEXED_ACQUISITION_GROWTH_LEAD": 1, "INDEXED_ZERO_REBIRTH_PANEL": 6,
-        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 12,
-        "OPERATOR_FAMILY_CONTEXT": 4}, "recent context counts")
+        "REPORTED_SNAKE_HUNTER_REWARD_CONTEXT": 4, "OPERATOR_EVENT_CONTEXT": 13,
+        "OPERATOR_FAMILY_CONTEXT": 4, "OPERATOR_PROMO_PANEL": 2, "REPORTED_WILD_CAPTURE": 1},
+        "recent context counts")
     require(len({(r["source"]["git_blob"], tuple(r["source"]["pointer"])) for r in rows}) == len(rows),
             "recent context pointer uniqueness")
     brawl = [row for row in rows if row["source"]["git_blob"] == BRAWL_REWARDS[1]]
@@ -4488,6 +4498,22 @@ def verify_recent_period_context(rows):
             and all(row["realm"] == "大地女神" and not row["record"]["actual_grant_verified"]
                     and not row["candidate_references"] for row in launch),
             "Dadi launch gift and capture item stay realm and source scoped")
+    shengsi = [row for row in rows if row["source"]["git_blob"] == SHENGSI_GOLD[1]]
+    pictures = select_period_numeric(shengsi, kind="OPERATOR_PROMO_PANEL")
+    route, = select_period_numeric(shengsi, kind="OPERATOR_EVENT_CONTEXT")
+    coordinates, = select_period_numeric(shengsi, kind="REPORTED_WILD_CAPTURE")
+    require([row["record"]["panel"] for row in pictures] == [[63, 17, 10, 9], [63, 14, 8, 5]]
+            and all(row["record"]["level"] == 1 and row["record"]["rebirth_count"] is None
+                    and not row["record"]["capture_executed"] and not row["candidate_references"]
+                    for row in pictures), "two distinct pictured level-one vectors")
+    map_window = pictures[1]["record"]["map_window"]
+    require(map_window["xy"] == [47, 52] and map_window["capture_xy"] is None
+            and map_window["xy"] not in coordinates["record"]["reported_points"]
+            and len(coordinates["record"]["reported_points"]) == 5
+            and route["older_wild_battle_context"]["area_enemy_level_range"] == [135, 140]
+            and route["older_wild_battle_context"]["actor_specific_level_range"] is None
+            and route["record"]["item_ui"]["item_consumed_on_pet_capture"] is None,
+            "map window, reported level-one coordinates and older wild battle stay distinct")
     dog = select_period_numeric(rows, name="拉奇魯哥")
     require(len(dog) == 2 and len(select_period_numeric(dog, template=71)) == 1 and
             not dog[1]["candidate_references"], "enhanced sample does not inherit base template")
@@ -4650,7 +4676,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
             and (template is None or any(c["template_id"]==template for c in r["candidate_references"]))]
 
 
-def replay_gold_joint_birth(rows):
+def replay_gold_joint_birth(rows, pictured_panels):
     from itertools import product
     from struct import pack, unpack
     allocations = [(a,b,c,10-a-b-c) for a in range(11)
@@ -4683,7 +4709,17 @@ def replay_gold_joint_birth(rows):
                         and min(w["allocation"]) >= 0 and sum(w["allocation"]) == 10
                         and w["internal"] == [(v+o+a)*scale for v,o,a in zip(base,w["offsets"],w["allocation"])]
                         and project(w["internal"]) == panel, "gold joint witness reconstruction")
-    print("PET_GOLD_JOINT_BIRTH_PASS 357500 combinations; 6 existing records; official closures=0")
+        for row in pictured_panels:
+            comparison = row["conditional_comparisons"][index]
+            expected_template = (812, 1036)[index]
+            stats = ("max_hp", "attack", "defense", "agility")
+            outside = [stat for stat, value, (lo, hi) in zip(stats, row["panel"], bounds)
+                       if not lo <= value <= hi]
+            require(comparison["template_id"] == expected_template
+                    and panels[tuple(row["panel"])] == comparison["matching_combinations"]
+                    and outside == comparison["outside_marginal_stats"],
+                    "Shengsi pictured level-one panel conditional comparison")
+    print("PET_GOLD_JOINT_BIRTH_PASS 357500 combinations; 6 existing records and 2 pictured panels; official closures=0")
 
 
 def verify_period_numeric(rows):
@@ -4714,7 +4750,7 @@ def verify_period_numeric(rows):
             [[x["record"]["matching_combinations"] for x in r["conditional_joint_birth_replay"]] for r in joint]
             == [[909,571],[505,615],[163,913],[909,571],[505,615],[238,0]],
             "gold exact joint matches; no new observations")
-    replay_gold_joint_birth(joint)
+    replay_gold_joint_birth(joint, load(PREFIX + SHENGSI_GOLD[0], SHENGSI_GOLD[1], read_local)["panel_rows"])
     ice = select_period_numeric(rows, kind="ICE_DRAGON_PAIRED_ENDPOINT")
     require(len(ice) == 3 and len(select_period_numeric(ice, name="艾斯卓恩")) == 3
             and not select_period_numeric(ice, name="多奇")
