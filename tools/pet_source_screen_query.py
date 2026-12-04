@@ -655,11 +655,17 @@ def period_numeric_rows(read=read_local):
             require(r["before_growth"] == [None,"6.0X"] and r["rebirth_at_level"] is None
                     and r["delta_agrees"] is None, "approximate growth retained")
         add(rebirth_pin,"rows",i,r,rs[r["source_id"]],"REPORTED_REBIRTH_GROWTH_PAIR",r["name"])
-    mare_pin = ("CN2002-2012-mare-panel-progression.json", "f52e1b670be30a0846c41a4dcc981f0c01f22bf3")
+    mare_pin = ("CN2002-2012-mare-panel-progression.json", "ae0104801f27925cc580bd1f994c4f8d69046ce8")
     mare = load(PREFIX + mare_pin[0], mare_pin[1], read)
     require(mare["official_closures"] == 0 and mare["same_official_deployment_verified"] is False
             and mare["second_generation_numeric_panel_available"] is False, "Mare source boundaries")
     for i, source in enumerate(mare["contemporary_sources"]):
+        if source.get("existing_same_text"):
+            mirror = source["existing_same_text"]
+            require(mirror["independent_witness"] is False
+                    and mirror["blob"] == "763e933c49a20faa7f168ad2a5abc86d9a86f424"
+                    and len(mirror["matched_paragraph_sha256"]) == 4, "duplicate Mare press context")
+            continue
         record = {"qualification": source["grade"], "source_observation": source["observation"]}
         if source["id"] == "CN20020217":
             record["level_report"] = mare["level_report"]
@@ -4330,7 +4336,7 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":5}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     mare = select_period_numeric(rows, kind="MARE_PERIOD_EVIDENCE")

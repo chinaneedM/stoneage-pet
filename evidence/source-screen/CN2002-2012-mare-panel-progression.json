@@ -48,13 +48,34 @@
       "id": "CN2012_85_SECOND",
       "url": "https://news.17173.com/content/2012-02-17/20120217104937599.shtml",
       "date": "2012-02-17",
-      "grade": "PERIOD_PORTAL_REPORT_UNATTRIBUTED",
+      "grade": "SAME_TEXT_PORTAL_CARRIER",
       "claimed_scope": "PC mainland 8.5 魔域大冒险",
       "html": {
         "bytes": 46059,
         "sha256": "67ed8a7f5978764d58b6019ae049395f0f10b4c59bf56deeb25551ec69843a10"
       },
-      "observation": "Explicit second Mare reward context and level 79 for pet second rebirth. The page does not give initial stats, a growth sequence, initial cap or operator identity. The inspected training illustration is a scene without a pet stats window.",
+      "observation": "Explicit second Mare reward context and level 79 for pet second rebirth. The 17173 printing gives no initial stats, growth sequence or initial cap. It has the same four relevant paragraphs as the accepted CINS-associated Sina printing. Its inspected training illustration is a scene without a pet stats window.",
+      "existing_same_text": {
+        "path": "evidence/source-screen/CN85-2011-growth-revision-2012-rebirth-context.json",
+        "blob": "763e933c49a20faa7f168ad2a5abc86d9a86f424",
+        "pointer": [
+          "sources",
+          1
+        ],
+        "url": "https://games.sina.com.cn/o/n/2012-02-17/1019583953.shtml",
+        "sina_html": {
+          "bytes": 146537,
+          "sha256": "4732451e6843856d69e5572f75f300d286431770e8172c635d73497bdcf67c77"
+        },
+        "normalization": "Use the enclosing paragraph for each named marker, decode entities, remove HTML tags and whitespace, and hash the resulting UTF-8 text.",
+        "matched_paragraph_sha256": {
+          "雪蒟花": "4dffde575402f0863486234c7d3514ed13cfaa5456e0abd417bc75211925b0d6",
+          "特效药": "3cdab88a1350169fe60903ec08d0061cea539f9947f48788514b06f0b3e01da5",
+          "领养到二代MM": "783ce7ca76b1133a9cc9c93ea62dd6ac507736115131aba411fece835d5c1d71",
+          "800*600": "cc861e361cbd9ca1503e22e055b5bf4d6e18219e64ef23352ebee3468d4e3482"
+        },
+        "independent_witness": false
+      },
       "illustration": {
         "url": "https://images.17173cdn.com/2012/news/2012/02/17/mj0217ay02s.jpg",
         "bytes": 49528,
