@@ -1,0 +1,657 @@
+{
+  "schema": "stoneage.pet.gold_tyranno_reposted_growth_and_capture.r1",
+  "date": "2026-12-04",
+  "pet_base": "6295180c8f0a2456a0e890437a909fd57c1e6931",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Classic PC dated player repost and player discussion. No exact original build or server master.",
+  "sources": [
+    {
+      "id": "TW2011",
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=3653",
+      "date": "2011-07-18",
+      "date_kind": "visible edit",
+      "title": "符師官服的金暴資料（轉）",
+      "access": "SEARCH_INDEX_EXTENDED_TEXT_DIRECT_OPEN_FAILED",
+      "repost": true,
+      "operator": null,
+      "original_source_retrieved": false,
+      "source_bytes_sha256": null,
+      "notes": "Six numbered pairs; author labels zero/one rebirth, initial-looking four numbers, final level, averages. Only group 02 prints full final panels. Initial level 1 is interpretation for arithmetic, not an explicit printed level."
+    },
+    {
+      "id": "CN2003",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-04-28/3417.shtml?from=wap",
+      "date": "2003-04-28",
+      "access": "DIRECT_RENDERED_TEXT",
+      "source_bytes_sha256": null,
+      "notes": "Multiple player submissions compiled on one page; do not count each repeated historical claim as independently verified grant."
+    }
+  ],
+  "prior_refs": [
+    {
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "blob": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011",
+      "scope": "Later catalogue, source of two conditional marginal comparisons; no new master."
+    },
+    {
+      "path": "evidence/source-screen/CN2011-gold-dragon-rebirth-white-tiger-candidate.json",
+      "blob": "ac61b10fe56e8b3ca67b1b57ca3c235f52801086",
+      "scope": "Separate 2-rebirth endpoint; cannot join to new records."
+    },
+    {
+      "path": "evidence/source-screen/R124-2007-nakuz-panel-reference.json",
+      "blob": "95f77e95de472e3a573346a0c9845492252c5b9c",
+      "scope": "Separate zero-rebirth birth observation 68/17/9/9."
+    },
+    {
+      "path": "evidence/source-screen/CN2003-gold-flight-black-tyranno-candidate.json",
+      "blob": "2b136bbeefcea69b37b2a2eae54c0afbaddf6f27",
+      "scope": "Prior 2003 distinct article contexts; avoid treating same historical claims as new discovery."
+    }
+  ],
+  "preflight": {
+    "exact_active_base_ref": "6295180c8f0a2456a0e890437a909fd57c1e6931",
+    "required_no_matches_urls": [
+      "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=3653",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-28/3417.shtml?from=wap",
+      "https://games.sina.com.cn/zhqu/sta/article/2003-04-28/3417.shtml"
+    ],
+    "historical_index_query_tokens": [
+      "sn=3653",
+      "3417.shtml"
+    ],
+    "archive_full_scan": false
+  },
+  "panel_order": [
+    "hp",
+    "attack",
+    "defense",
+    "agility"
+  ],
+  "rows": [
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 1,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 127,
+      "initial_panel": [
+        70,
+        17,
+        9,
+        9
+      ],
+      "reported_growth": [
+        10.5,
+        2.82,
+        1.67,
+        1.55
+      ],
+      "reported_total": 6.03,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 1,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 1,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 129,
+      "initial_panel": [
+        77,
+        19,
+        13,
+        11
+      ],
+      "reported_growth": [
+        12.22,
+        3.07,
+        2.05,
+        1.82
+      ],
+      "reported_total": 6.94,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 2,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 140,
+      "initial_panel": [
+        72,
+        17,
+        9,
+        9
+      ],
+      "reported_growth": [
+        10.71,
+        2.77,
+        1.63,
+        1.53
+      ],
+      "reported_total": 5.93,
+      "end_panel": [
+        1560,
+        402,
+        235,
+        222
+      ],
+      "delta": [
+        1488,
+        385,
+        226,
+        213
+      ],
+      "recomputed_growth": [
+        10.71,
+        2.77,
+        1.63,
+        1.53
+      ],
+      "recomputed_total": 5.93,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 2,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 140,
+      "initial_panel": [
+        80,
+        18,
+        12,
+        11
+      ],
+      "reported_growth": [
+        12.6,
+        2.99,
+        1.96,
+        1.87
+      ],
+      "reported_total": 6.82,
+      "end_panel": [
+        1832,
+        433,
+        285,
+        271
+      ],
+      "delta": [
+        1752,
+        415,
+        273,
+        260
+      ],
+      "recomputed_growth": [
+        12.6,
+        2.99,
+        1.96,
+        1.87
+      ],
+      "recomputed_total": 6.82,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 3,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 127,
+      "initial_panel": [
+        72,
+        17,
+        10,
+        9
+      ],
+      "reported_growth": [
+        10.96,
+        2.81,
+        1.67,
+        1.55
+      ],
+      "reported_total": 6.02,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 1,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 3,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 126,
+      "initial_panel": [
+        79,
+        18,
+        12,
+        11
+      ],
+      "reported_growth": [
+        12.39,
+        2.94,
+        2.06,
+        1.82
+      ],
+      "reported_total": 6.81,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 1,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 4,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 127,
+      "initial_panel": [
+        70,
+        17,
+        9,
+        9
+      ],
+      "reported_growth": [
+        10.86,
+        2.77,
+        1.52,
+        1.55
+      ],
+      "reported_total": 5.84,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 4,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 128,
+      "initial_panel": [
+        79,
+        18,
+        12,
+        11
+      ],
+      "reported_growth": [
+        12.79,
+        2.85,
+        1.91,
+        1.83
+      ],
+      "reported_total": 6.58,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 1,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 5,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 127,
+      "initial_panel": [
+        72,
+        17,
+        9,
+        9
+      ],
+      "reported_growth": [
+        10.94,
+        2.79,
+        1.63,
+        1.53
+      ],
+      "reported_total": 5.94,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 1,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 5,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 128,
+      "initial_panel": [
+        79,
+        17,
+        12,
+        11
+      ],
+      "reported_growth": [
+        12.46,
+        2.85,
+        1.91,
+        1.89
+      ],
+      "reported_total": 6.65,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 6,
+      "rebirth": 0,
+      "assumed_initial_level": 1,
+      "end_level": 127,
+      "initial_panel": [
+        70,
+        16,
+        8,
+        9
+      ],
+      "reported_growth": [
+        10.44,
+        2.63,
+        1.52,
+        1.48
+      ],
+      "reported_total": 5.63,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    },
+    {
+      "name": "斑尼迪克",
+      "qualification": "DATED_PLAYER_REPOST_REPORTED_GROWTH_NOT_OFFICIAL_MASTER",
+      "group": 6,
+      "rebirth": 1,
+      "assumed_initial_level": 1,
+      "end_level": 129,
+      "initial_panel": [
+        76,
+        17,
+        12,
+        12
+      ],
+      "reported_growth": [
+        12.16,
+        2.83,
+        1.89,
+        1.77
+      ],
+      "reported_total": 6.49,
+      "end_panel": null,
+      "delta": null,
+      "recomputed_growth": null,
+      "recomputed_total": null,
+      "reported_component_total_delta_hundredths": 0,
+      "end_level_is_reported_not_rebirth_level": true,
+      "initial_level_explicitly_printed": false,
+      "same_individual_across_rebirths_verified": false,
+      "template_join": null,
+      "official_growth_verified": false,
+      "official_identity_verified": false
+    }
+  ],
+  "comparison": [
+    {
+      "template_id": 812,
+      "marginals": [
+        [
+          59,
+          76
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "source": "TW-catalogue-25-tyranno.json#web_id=198",
+      "inside_all_marginals": [
+        {
+          "group": 1,
+          "inside": true
+        },
+        {
+          "group": 2,
+          "inside": true
+        },
+        {
+          "group": 3,
+          "inside": true
+        },
+        {
+          "group": 4,
+          "inside": true
+        },
+        {
+          "group": 5,
+          "inside": true
+        },
+        {
+          "group": 6,
+          "inside": true
+        }
+      ],
+      "joint_verified": false
+    },
+    {
+      "template_id": 1036,
+      "marginals": [
+        [
+          63,
+          81
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "source": "TW-catalogue-25-tyranno.json#web_id=198",
+      "inside_all_marginals": [
+        {
+          "group": 1,
+          "inside": true
+        },
+        {
+          "group": 2,
+          "inside": true
+        },
+        {
+          "group": 3,
+          "inside": true
+        },
+        {
+          "group": 4,
+          "inside": true
+        },
+        {
+          "group": 5,
+          "inside": true
+        },
+        {
+          "group": 6,
+          "inside": false
+        }
+      ],
+      "joint_verified": false
+    }
+  ],
+  "capture_context": {
+    "name": "斑尼迪克",
+    "qualification": "CONTEMPORARY_PLAYER_REPORT_NOT_OFFICIAL_CAPTURE_RULE",
+    "source_id": "CN2003",
+    "reported_elements": [
+      0,
+      0,
+      1,
+      9
+    ],
+    "reported_birth_bounds": [
+      [
+        62,
+        70
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "reported_capture": {
+      "claimed_version": "5.0",
+      "claimed_location": "金暴洞",
+      "xy": [
+        46,
+        18
+      ],
+      "required_item_claim": "封印后的火魔法戒指",
+      "reported_specimen": [
+        68,
+        18,
+        13,
+        15
+      ],
+      "reported_specimen_level": null,
+      "reported_growth_at_level_50": "5.9几",
+      "reported_final_level": 125
+    },
+    "historical_claim": "4.0 九大族长获发; 5.0 开放捕捉 (multiple player claims, no official grant log).",
+    "reported_specimen_outside_printed_birth_bounds": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "cannot_assert_specimen_is_level1": true,
+    "official_acquisition_verified": false,
+    "official_birth_range_verified": false,
+    "template_join": null
+  },
+  "summary": {
+    "reported_groups": 6,
+    "reported_growth_rows": 12,
+    "complete_end_panel_rows": 2,
+    "zero_rebirth_initial_reports": 6,
+    "distinct_zero_rebirth_initial_vectors": 4,
+    "source_pages": 2,
+    "official_closures": 0,
+    "official_species_count": null
+  },
+  "original_assets_published": false,
+  "next": "Seek exact source for the repost or independent observed level-one capture panel; avoid repeating these URLs. Move to a distinct residual pet otherwise."
+}
