@@ -679,6 +679,18 @@ def period_numeric_rows(read=read_local):
         if "panel" in frame:
             add(mare_pin, "undated_area_guide_panels.images", i,
                 {"qualification": guide["grade"], **frame}, guide, "MARE_PERIOD_EVIDENCE", "玛蕾菲雅")
+    second_mare_pin = ("TW2011-second-mare-reward-panel.json", "8a6161accc6d533c42650529158b516b2c6f85e8")
+    second_mare = load(PREFIX + second_mare_pin[0], second_mare_pin[1], read)
+    require(second_mare["source"]["independent_numeric_panel_count"] == 1
+            and second_mare["same_official_deployment_verified"] is False
+            and second_mare["official_closures"] == 0, "second Mare screenshot scope")
+    observed = second_mare["panel"]
+    add(second_mare_pin, "panel", 0, {
+        "qualification": observed["qualification"], "generation": observed["generation"], "level": observed["level"],
+        "panel": [observed[k] for k in second_mare["conditional_birth_comparison"]["panel_order"]],
+        "experience": observed["experience"], "loyalty": observed["loyalty"], "image": observed["image"],
+        "descendant_comparison": second_mare["conditional_birth_comparison"],
+    }, second_mare["source"], "MARE_PERIOD_EVIDENCE", observed["name"])
     promo=load(PREFIX+PERIOD_WOKEBI[0],PERIOD_WOKEBI[1],read)
     require(len(promo["rows"])==1 and promo["summary"]["new_independent_sources"]==0,"operator source delta")
     for i,r in enumerate(promo["rows"]):
@@ -4336,12 +4348,12 @@ def select_period_numeric(rows, name=None, template=None, kind=None):
 
 
 def verify_period_numeric(rows):
-    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":5}, "period counts")
+    require(Counter(r["kind"] for r in rows)=={"REPORTED_RANGE":5,"REPORTED_TRAJECTORY":5,"REPORTED_PANEL":13,"REPORTED_BENCHMARK":23,"REPORTED_REBIRTH":4,"REPORTED_PARTIAL_PANEL":4,"REPORTED_RIDING":11,"REPORTED_WILD_CAPTURE":17,"REPORTED_QUEST_REWARD":2,"REPORTED_GROWTH_CONTEXT":8,"OPERATOR_PROMO_PANEL":36,"OPERATOR_FAMILY_CONTEXT":10,"OPERATOR_EVENT_CONTEXT":72,"REPORTED_REBIRTH_ENDPOINT":1,"OPERATOR_PET_SKILL_CONTEXT":1,"OPERATOR_VIP_SHOP_LISTING":8,"REPORTED_REBIRTH_TRAJECTORY":4,"REPORTED_REBIRTH_GROWTH_PAIR":6,"REPORTED_LATE_PET_TRAJECTORY":32,"PLAYER_CATALOGUE_FAMILY_CONTEXT":408,"REPORTED_EVENT_CONTEXT":14,"REPORTED_EVOLUTION_PANEL":12,"REPORTED_PERIOD_UNCONTROLLED_CONTEXT":1,"MARE_PERIOD_EVIDENCE":6}, "period counts")
     require(len({(r["source"]["git_blob"],tuple(r["source"]["pointer"])) for r in rows})==len(rows),"period pointer uniqueness")
     require(len([r for r in rows if r["kind"]=="REPORTED_PANEL" and r["record"]["level"]==1 and r["record"]["rebirth"]==0])==8,"period level-one count")
     mare = select_period_numeric(rows, kind="MARE_PERIOD_EVIDENCE")
-    require([row["record"]["level"] for row in mare if "panel" in row["record"]] == [15, 79]
-            and len(select_period_numeric(mare, name="瑪蕾菲雅")) == 1
+    require([row["record"]["level"] for row in mare if "panel" in row["record"]] == [15, 79, 1]
+            and len(select_period_numeric(mare, name="瑪蕾菲雅")) == 2
             and all(not row["candidate_references"] and not row["official_identity_verified"] for row in mare),
             "Mare source-scoped panels and second-generation context")
     growth_pairs = select_period_numeric(rows, kind="REPORTED_REBIRTH_GROWTH_PAIR")

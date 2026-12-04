@@ -98,23 +98,32 @@ def allocations(total):
                 yield a, b, c, total - a - b - c
 
 
-def compare_panels(baseline, birth_panels, second_panel):
-    birth_rule = baseline["birth"]
+def birth_states(birth_rule):
     low, high = birth_rule["offsets_each"]
     bases = birth_rule["base"]
     multiplier = birth_rule["init_multiplier"]
     draws = list(allocations(birth_rule["allocation_total"]))
-    initial_states = set()
-    matches = Counter()
-    for offsets in product(range(low, high + 1), repeat=4):
+    for offsets in product(range(low, high + 1), repeat=len(bases)):
         packed = tuple(base + offset for base, offset in zip(bases, offsets))
         for draw in draws:
             raw = tuple(multiplier * (base + point) for base, point in zip(packed, draw))
-            displayed = panel(raw)
-            if displayed in birth_panels:
-                matches[displayed] += 1
-                if displayed == birth_panels[0]:
-                    initial_states.add((packed, raw))
+            yield packed, draw, raw, panel(raw)
+
+
+def matching_birth_states(birth_rule, target):
+    return [(packed, allocation, raw)
+            for packed, allocation, raw, displayed in birth_states(birth_rule)
+            if displayed == target]
+
+
+def compare_panels(baseline, birth_panels, second_panel):
+    initial_states = set()
+    matches = Counter()
+    for packed, _, raw, displayed in birth_states(baseline["birth"]):
+        if displayed in birth_panels:
+            matches[displayed] += 1
+            if displayed == birth_panels[0]:
+                initial_states.add((packed, raw))
 
     growth_rule = baseline["growth"]
     lower, upper = growth_rule["rank0_draw_range"]

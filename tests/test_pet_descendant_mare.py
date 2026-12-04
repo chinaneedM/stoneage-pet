@@ -4,7 +4,7 @@ import struct
 import unittest
 from pathlib import Path
 
-from tools.pet_mare_period_growth import compare_panels, replay_intermediate_example
+from tools.pet_mare_period_growth import compare_panels, matching_birth_states, replay_intermediate_example
 
 RECEIPT=Path(__file__).resolve().parents[1]/"evidence/source-screen/descendant-mare-cultivation.json"
 
@@ -147,6 +147,36 @@ class CultivationTest(unittest.TestCase):
         self.assertNotIn("79", panels)
         self.assertFalse(data["second_generation_numeric_panel_available"])
         self.assertEqual(data["official_closures"], 0)
+
+    def test_second_mare_screenshot_compatibility_has_two_candidates(self):
+        witness = json.loads(RECEIPT.with_name("TW2011-second-mare-reward-panel.json").read_text())
+        baseline = json.loads(RECEIPT.with_name("descendant-mare-base-panel-growth.json").read_text())
+        cap = json.loads(RECEIPT.with_name("descendant-mare-level-cap.json").read_text())
+        panel = witness["panel"]
+        comparison = witness["conditional_birth_comparison"]
+        self.assertEqual([panel[key] for key in comparison["panel_order"]], [39, 6, 7, 5])
+        self.assertEqual((panel["generation"], panel["level"], panel["experience"]), (2, 1, 0))
+        self.assertEqual(witness["source"]["independent_numeric_panel_count"], 1)
+        self.assertIsNone(witness["source"]["precise_build"])
+        self.assertIsNone(panel["numerical_element_ratios"])
+        self.assertEqual([row["template"] for row in comparison["rows"]], [401, 718])
+        for row in comparison["rows"]:
+            info = cap["projection"]["setup"]["pet_rewards"][str(row["instance"])]
+            self.assertEqual((info["template"], info["graphic"]), (row["template"], row["graphic"]))
+            rule = baseline["birth"] | {"base": info["base"], "init_multiplier": info["init"]}
+            states = matching_birth_states(rule, tuple(comparison["target"]))
+            self.assertEqual(len(states), row["matching_input_compositions"])
+            self.assertEqual(len({state[2] for state in states}), row["matching_distinct_raw_vectors"])
+            self.assertIn(tuple(tuple(row["witness"][key]) for key in ("packed", "allocation", "raw")), states)
+        routes = witness["progression_comparison"]
+        level25 = [int(row["FLOOR"]) for row in cap["projection"]["dialogue"]["401"]["rows"]
+                   if row["PET"] == "LV=25"]
+        self.assertEqual(routes["descendant_401_floor_branches"]["25"], level25)
+        self.assertEqual({row["floor"] for row in routes["descendant_level_25_map_headers"]}, set(level25))
+        self.assertTrue(all(bytes.fromhex(row["name_hex"]).decode("gb18030") == row["name_gb18030"]
+                            for row in routes["descendant_level_25_map_headers"]))
+        self.assertFalse(witness["same_official_deployment_verified"])
+        self.assertFalse(witness["original_assets_published"])
 
 if __name__=="__main__":
     unittest.main()
