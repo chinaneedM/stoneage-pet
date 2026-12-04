@@ -2,7 +2,7 @@
 
 ## Compact continuation
 
-- [CN2011–2012 circus reward threshold delta](evidence/source-screen/CN2011-2012-circus-reward-threshold-delta.json): Dec 28 prints level 120, three pets and seven days; Dec 31 prints level 140 without an exact pet count or duration. Both name CN2.5 塔斯夫 and CN8.5 怀肯沃. Preserve separate dated gates, not a verified rule change. Jan 6 adds a 波奇肯 recharge-ranking reward claim (earth8/water2), rank and deployment unresolved. Reuse prior Feb 3 deadline and reward context. No official closures. NEXT distinct original script or residual field.
+- [CN2011–2012 chicken reward and training-source reuse](evidence/source-screen/CN2011-2012-circus-reward-threshold-delta.json): correction: 120/140 and February participation deadline already exist in the pinned training receipt; Dec31 17173 is the same text as Sina, not new rule evidence. Jan4/Jan6 report weekly recharge and ranking gifts for 波奇肯 (earth8/water2); Oct13 names four chicken-year beasts in the CN8.5 championship reward context, exact selection unknown. No new threshold conflict, grant or official closure. NEXT distinct residual field.
 
 - [2003–2006 mainland gold tyranno capture route](evidence/source-screen/CN2003-2006-gold-tyranno-capture-route.json): direct-rendered 2006 8.0 guide matches all five later repost coordinates; no new coordinate count. It reports diamond ore purchase, refining, ring crafting, inventory-only gate and ring removal after capture. The 2003 player account reports 撕裂2 enabled, not innate; the 2004 printed growth marginals are not paired observations. Original handler, actual capture panel and official closures remain unknown. NEXT distinct residual pet unless exact original item/skill dispatch emerges.
 
