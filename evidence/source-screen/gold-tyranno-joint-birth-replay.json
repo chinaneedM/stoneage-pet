@@ -1,0 +1,554 @@
+{
+  "schema": "stoneage.pet.gold_tyranno_joint_birth.r1",
+  "date": "2026-12-04",
+  "pet_base": "6fa2c705e0b2e32aab52467370182d4c569b6c1c",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "scope": "Conditional model comparison of the six already recorded zero-rebirth reported initial vectors; level 1 is an interpretation, not explicitly printed. No new source or sample.",
+  "pins": {
+    "parent": {
+      "path": "evidence/source-screen/CN2003-TW2011-gold-tyranno-growth-witness.json",
+      "blob": "0cdbb0a4b0dc0233bc0c158b5f825419bbf2c005"
+    },
+    "catalogue": {
+      "path": "evidence/source-screen/TW-catalogue-25-tyranno.json",
+      "blob": "41c766eb245ca04bd4f05b37c3ab6c9568f8d011",
+      "web_id": 198
+    },
+    "model": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "tools/stoneage_pet_detail30_base_panel.py",
+      "blob": "364005a85983a93a286873bcd2f94b71a14da06b"
+    },
+    "birth_model": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json",
+      "blob": "8cb864a78f1ff2b3c89ae1739ac485968d104c10"
+    }
+  },
+  "algorithm": {
+    "offset_each": [
+      -2,
+      2
+    ],
+    "offset_vectors": 625,
+    "allocations": 286,
+    "allocation_sum": 10,
+    "internal": "initnum*(base+offset+allocation)",
+    "panel": "Pinned descendant unmodified work-panel projection, HP intermediate float32; remaining operations double with C truncation.",
+    "execution": "Independent JavaScript exhaustive replay performed; Python CI replay required.",
+    "counts_are_probabilities": false
+  },
+  "rows": [
+    {
+      "template_id": 812,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        296
+      ],
+      "model_pointer": [
+        "rows",
+        296
+      ],
+      "row_sha256": "c5cb0e0c123207042ad00b2b12313121b2122c7bc52d690387222bea2b24ceea",
+      "base": [
+        26,
+        48,
+        21,
+        29
+      ],
+      "initnum": 30,
+      "compositions": 178750,
+      "distinct_panels": 897,
+      "marginals": [
+        [
+          59,
+          76
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "hits": [
+        {
+          "group": 1,
+          "panel": [
+            70,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 909,
+          "witness": {
+            "offsets": [
+              -2,
+              1,
+              0,
+              2
+            ],
+            "allocation": [
+              9,
+              1,
+              0,
+              0
+            ],
+            "internal": [
+              990,
+              1500,
+              630,
+              930
+            ],
+            "panel": [
+              70,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 2,
+          "panel": [
+            72,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 505,
+          "witness": {
+            "offsets": [
+              -2,
+              2,
+              2,
+              2
+            ],
+            "allocation": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "internal": [
+              1020,
+              1500,
+              690,
+              930
+            ],
+            "panel": [
+              72,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 3,
+          "panel": [
+            72,
+            17,
+            10,
+            9
+          ],
+          "matching_combinations": 163,
+          "witness": {
+            "offsets": [
+              -1,
+              2,
+              2,
+              1
+            ],
+            "allocation": [
+              9,
+              0,
+              1,
+              0
+            ],
+            "internal": [
+              1020,
+              1500,
+              720,
+              900
+            ],
+            "panel": [
+              72,
+              17,
+              10,
+              9
+            ]
+          }
+        },
+        {
+          "group": 4,
+          "panel": [
+            70,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 909,
+          "witness": {
+            "offsets": [
+              -2,
+              1,
+              0,
+              2
+            ],
+            "allocation": [
+              9,
+              1,
+              0,
+              0
+            ],
+            "internal": [
+              990,
+              1500,
+              630,
+              930
+            ],
+            "panel": [
+              70,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 5,
+          "panel": [
+            72,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 505,
+          "witness": {
+            "offsets": [
+              -2,
+              2,
+              2,
+              2
+            ],
+            "allocation": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "internal": [
+              1020,
+              1500,
+              690,
+              930
+            ],
+            "panel": [
+              72,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 6,
+          "panel": [
+            70,
+            16,
+            8,
+            9
+          ],
+          "matching_combinations": 238,
+          "witness": {
+            "offsets": [
+              -2,
+              -1,
+              -1,
+              2
+            ],
+            "allocation": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "internal": [
+              1020,
+              1410,
+              600,
+              930
+            ],
+            "panel": [
+              70,
+              16,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "template_id": 1036,
+      "master_pointer": [
+        "pet_flag_1_field_projections",
+        385
+      ],
+      "model_pointer": [
+        "rows",
+        385
+      ],
+      "row_sha256": "cd2e20ab103f3cbed440eb8c1d9c04e7079b7dfc329093ce0b2a2d584aadfcde",
+      "base": [
+        27,
+        49,
+        22,
+        30
+      ],
+      "initnum": 31,
+      "compositions": 178750,
+      "distinct_panels": 1091,
+      "marginals": [
+        [
+          63,
+          81
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "hits": [
+        {
+          "group": 1,
+          "panel": [
+            70,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 571,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              -2,
+              -1
+            ],
+            "allocation": [
+              7,
+              2,
+              0,
+              1
+            ],
+            "internal": [
+              992,
+              1519,
+              620,
+              930
+            ],
+            "panel": [
+              70,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 2,
+          "panel": [
+            72,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 615,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              -2,
+              0
+            ],
+            "allocation": [
+              9,
+              1,
+              0,
+              0
+            ],
+            "internal": [
+              1054,
+              1488,
+              620,
+              930
+            ],
+            "panel": [
+              72,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 3,
+          "panel": [
+            72,
+            17,
+            10,
+            9
+          ],
+          "matching_combinations": 913,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              0,
+              0
+            ],
+            "allocation": [
+              8,
+              1,
+              1,
+              0
+            ],
+            "internal": [
+              1023,
+              1488,
+              713,
+              930
+            ],
+            "panel": [
+              72,
+              17,
+              10,
+              9
+            ]
+          }
+        },
+        {
+          "group": 4,
+          "panel": [
+            70,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 571,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              -2,
+              -1
+            ],
+            "allocation": [
+              7,
+              2,
+              0,
+              1
+            ],
+            "internal": [
+              992,
+              1519,
+              620,
+              930
+            ],
+            "panel": [
+              70,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 5,
+          "panel": [
+            72,
+            17,
+            9,
+            9
+          ],
+          "matching_combinations": 615,
+          "witness": {
+            "offsets": [
+              -2,
+              -2,
+              -2,
+              0
+            ],
+            "allocation": [
+              9,
+              1,
+              0,
+              0
+            ],
+            "internal": [
+              1054,
+              1488,
+              620,
+              930
+            ],
+            "panel": [
+              72,
+              17,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "group": 6,
+          "panel": [
+            70,
+            16,
+            8,
+            9
+          ],
+          "matching_combinations": 0,
+          "witness": null
+        }
+      ],
+      "official_identity_verified": false
+    }
+  ],
+  "summary": {
+    "previous_samples_reused": 6,
+    "distinct_input_vectors": 4,
+    "new_independent_samples": 0,
+    "new_sources": 0,
+    "enumerated": 357500,
+    "compatible_by_template": {
+      "812": 6,
+      "1036": 5
+    },
+    "joint_only_exclusions": 0,
+    "official_closures": 0
+  },
+  "limitations": [
+    "No assumption that repost accurately identifies six distinct individuals or original server build.",
+    "1036 group 6 fails already on defense marginal; no new joint-only exclusion.",
+    "812 compatibility is not official identity, probability, or proof of birth algorithm."
+  ],
+  "original_assets_published": false,
+  "next": "Distinct original server or independent zero-rebirth evidence needed for gold tyranno. Advance to a different unresolved pet; no repeat of the six records."
+}
