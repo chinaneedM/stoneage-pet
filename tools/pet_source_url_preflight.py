@@ -549,6 +549,35 @@ def selftest():
                                  "additional_operator_listing_link": 1, "not_resolved_by_bounded_recheck": 7,
                                  "new_independent_sources": 0, "new_original_bytes": 0, "official_closures": 0}
     assert recheck["original_assets_published"] is False
+    final_path = "evidence/asset-comparison/MIXED25-special-skill-acquisition-reference-recheck-r2.json"
+    final = json.loads(git(ROOT, "show", "HEAD:" + final_path))
+    assert pinned_recheck(final["prior"]) == recheck
+    assert pinned_recheck(final["parent"]) == parent
+    final_seen = set()
+    for row in final["rows"]:
+        old = at_pointer(parent, row["parent_pointer"])
+        original = at_pointer(pinned_recheck(row["source"]), row["source"]["pointer"])
+        candidate = at_pointer(original, row["candidate_pointer"])
+        assert row["name"] == old["name"] == original["name"]
+        assert row["template_id"] == old["template_id"] == candidate["template_id"]
+        assert row["template_sha256"] == old["template_sha256"] == candidate["row_sha256"]
+        assert row["candidate_template_ids"] == [c["template_id"] for c in original["candidate_comparisons"]]
+        assert original[row["acquisition_field"]] == row["reported_acquisition"]
+        assert original["reported_capacity"] == row["reported_capacity"]
+        assert original["reported_element_points"] == row["reported_element_points"] == row["saved_element_points"]
+        assert original["reported_initial_skills"] == row["reported_initial_skills"]
+        assert original["reported_habitat"] == row["reported_habitat"]
+        assert row["official_acquisition_verified"] is False
+        assert row["template_id"] not in final_seen
+        final_seen.add(row["template_id"])
+    assert final_seen == remaining
+    assert {r["template_id"] for r in final["rows"] if len(r["candidate_template_ids"]) > 1} == {1064}
+    assert {r["template_id"] for r in final["rows"] if r["saved_capacity"] != r["reported_capacity"]} == {1179}
+    assert final["summary"] == {"remaining_input": 7, "existing_catalogue_links": 7,
+                                "cumulative_old_gap_reference_links": 12, "capacity_discrepancies": 1,
+                                "multi_candidate_positions": 1, "new_independent_sources": 0,
+                                "new_original_bytes": 0, "official_closures": 0}
+    assert final["original_assets_published"] is False
     print("PET_SOURCE_URL_PREFLIGHT_PASS", len(actual["active"]["hits"]), "known URL references; 3 Bahamut prior-reference checks; 5 field overlap links")
 
 
