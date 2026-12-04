@@ -92,5 +92,43 @@ class CultivationTest(unittest.TestCase):
         self.assertEqual(j["level_rule"]["new_level_examples"],[21,41,61])
         self.assertEqual(j["death_rule"]["ids"],[718])
         self.assertEqual(j["summary"]["new_official_closures"],0)
+    def test_setup_compatible_caps_and_quest_namespaces(self):
+        cap = json.loads(RECEIPT.with_name("descendant-mare-level-cap.json").read_text())
+        baseline = json.loads(RECEIPT.with_name("descendant-mare-base-panel-growth.json").read_text())
+        projection = cap["projection"]
+        setup = projection["setup"]
+        first = setup["pet_rewards"]["1479"]
+        second = setup["pet_rewards"]["2547"]
+        self.assertEqual(baseline["limit"]["configured"], 10)
+        self.assertEqual(setup["files"]["enemybasefile"], "gmsv/data/enemybase1.txt")
+        self.assertEqual(setup["instance_id_column_zero_based"], 3)
+        self.assertEqual((first["template"], first["initial_cap"]), (718, 79))
+        self.assertEqual((second["template"], second["initial_cap"]), (401, 79))
+        self.assertEqual((first["level"], second["level"]), ([1, 1], [1, 1]))
+        self.assertEqual(first["base"], baseline["birth"]["base"])
+
+        def level_ten_route(template):
+            rows = projection["dialogue"][template]["rows"]
+            return [row["FLOOR"] for row in rows if row["PET"] == "LV=10"]
+
+        self.assertEqual(level_ten_route("718"), ["1000"])
+        self.assertEqual(level_ten_route("401"), ["3000"])
+        early = projection["dialogue"]["718"]["rows"][0]
+        self.assertEqual((early["branch"], early["LimitLevel"]), ("TALKRUN17", 79))
+        self.assertTrue(all(row["branch"] != "TALKRUN17"
+                            for row in projection["dialogue"]["401"]["rows"]))
+
+        cap_items = [row for row in projection["item_table"] if row["argument"]]
+        self.assertEqual(len(cap_items), 5)
+        self.assertTrue(all(row["argument"].split()[1] == "1140" for row in cap_items))
+        snow = setup["snow_flower_encounter"]
+        followup = projection["spirit_flower_followup"]
+        self.assertEqual((snow["floor"], snow["group"], snow["instance"]), (30703, 729, 1366))
+        self.assertEqual(snow["item"], followup["snow_flower_alternative"]["deletes_item"])
+        self.assertNotEqual(snow["item"], followup["deletes_item"])
+        self.assertFalse(cap["same_official_deployment_verified"])
+        self.assertFalse(cap["original_runtime_executed"])
+        self.assertEqual(cap["official_closures"], 0)
+
 if __name__=="__main__":
     unittest.main()
