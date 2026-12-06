@@ -1,0 +1,44 @@
+name: PET R124 four guardian transmigration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/R124-four-guardian-transmigration-r1.json'
+      - 'tools/verify_pet_r124_four_guardian_transmigration.py'
+      - '.github/workflows/pet-r124-four-guardian-transmigration.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gavinlinasd/StoneAge
+          ref: 1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56
+          path: comparison
+          persist-credentials: false
+          sparse-checkout: |
+            gmsv/data/enemy1.txt
+            gmsv/data/group1.txt
+            gmsv/data/encount.txt
+            gmsv/src/npc/npc_transmigration.c
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json
+            research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_r124_four_guardian_transmigration.py

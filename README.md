@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [R124 four guardian transmigration](evidence/asset-comparison/R124-four-guardian-transmigration-r1.json): four Lv50 guardian templates 693–696, 16 configured routes in 漆黑洞窟 B4/B6/B8/B12, unique 60x60 headers and 14400 static selected coordinates. Later code checks exact guardian IDs for first four/fifth character transmigrations and removes matched pets; first-four PETLEVEL check commented. Period 2001 guide B6 and hearsay B11 retained separately; numeric hex map labels align. No original deployment, actual capture/deletion or official closure; 42 reverse gaps remain. NEXT distinct evidence, no repeat.
+
 - [R124 Mary reward instances](evidence/asset-comparison/R124-mary-reward-instances-r1.json): three saved reward-index references 719/720/721 separately matched to later selected enemy1/enemybase1 Lv1 instances 1481/1483/1482 and same-path poru/mary06/04/05 GetPet blocks. Three raw PET/ITEM predicates and event flags retained; two alternate template pet flags differ. No actual grant, original deployment or identity closure; 42 reverse gaps remain. NEXT distinct field or original PC evidence, no repeat.
 
 - [R124 red tiger task condition](evidence/source-screen/R124-katelinu-task-condition-crosswalk-r1.json): two direct dated 2011/2012 reports distinguish capture/rename/return from permanent acquisition. Index-only early guide Lv15/318,913 falls inside saved floor200 rectangle numerically. Exact saved encounter 539 and compiled key524/item2456 condition receipt reused; same graphic templates163/193/524 retain distinct stats. No runtime join, capture or official closure; 42 reverse identity gaps remain. NEXT distinct reverse identity field, no repeat of these URLs without new evidence.
