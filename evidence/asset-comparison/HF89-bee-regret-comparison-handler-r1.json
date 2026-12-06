@@ -1,0 +1,169 @@
+{
+  "schema": "stoneage.pet.hf89_bee_regret_comparison_handler.r1",
+  "date": "2026-12-06",
+  "pet_base": "978ce68dd8d8f03ec00178b0cef79974b1cf37c0",
+  "pet_pins": {
+    "evidence/asset-comparison/MIXED25-compound-skill-option-projection.json": "9ac5c1bba4ddbe093ebb6bc0e8b44ad3573e1bb4",
+    "evidence/asset-comparison/HF89-eight-special-skill-effect-context-r1.json": "7c91ae7c61d5614997d8bd2eb352caccfcc2203d"
+  },
+  "comparison": {
+    "repository": "pimpcapital/longzoro-sa",
+    "commit": "57b14e2bb373ba851c14db28a239273e4a8831bb",
+    "tree": "3c350d533bfc843549a9df686084c783549d7e52",
+    "git_blobs": {
+      "gmsv/src/battle/pet_skill.c": "02e7528f765a04dd33a85ead1aa031b41ffa29e0",
+      "gmsv/src/battle/battle.c": "667c37f447a64159502af57a22d8db27d40068f7",
+      "gmsv/src/battle/battle_event.c": "1a466c2b02f3d9aa65f1a8aeca15a9fb5ff228f8"
+    },
+    "qualification": "LATER_COMPARISON_SOURCE_ONLY",
+    "runtime_executed": false
+  },
+  "rows": [
+    {
+      "skill_id": 638,
+      "definition_sha256": "6c6afa8759e172929e2b7123055050dded871abb75c53588d508cf9da1ffd13d",
+      "configured_templates": [
+        1178,
+        1179
+      ],
+      "saved_option_sha256": "690101963c1d05be1151cc54644e453c5a96c4e03eaf6b8dd6cbfd406d9a50a4",
+      "prior_documentary_grade": "RELATED_MODIFIED_LABEL_NOT_EQUIVALENT",
+      "official_runtime_verified": false
+    },
+    {
+      "skill_id": 640,
+      "definition_sha256": "1b6791a2b129246d718dcddded02df57b28acbeff4206cf07efd820a73f13f83",
+      "configured_templates": [
+        1186
+      ],
+      "saved_option_sha256": "80b8d08b22c64f3c874c6938ae2ac219de90e983a77f68e1adce1f35dd57c31b",
+      "prior_documentary_grade": "SPELLING_VARIANT_WITH_PARTIAL_PET_MATCH",
+      "official_runtime_verified": false
+    }
+  ],
+  "bee": {
+    "saved_type": 5,
+    "saved_object_count": 4,
+    "status_field": {
+      "index": 3,
+      "sha256_utf8": "2461475506683975f5172d51e3c764a2c0a1a6b087d882ba06be252dcd9bd2c5",
+      "matched_label": "麻",
+      "method": "SHA256_OF_SINGLE_CHARACTER_CANDIDATE_FROM_PINNED_STATUS_TABLE",
+      "status_candidate": "PARALYSIS"
+    },
+    "saved_turn_counter": 1,
+    "saved_hit_offset": 30,
+    "saved_attack_modifier_percent": -30,
+    "dispatch_lines": [
+      2320,
+      2378
+    ],
+    "execution_lines": [
+      9781,
+      9921
+    ],
+    "physical_bit": 4,
+    "all_target_bit": 1,
+    "planned_attack_calls_for_positive_initial_target_count": [
+      {
+        "initial_targets": 1,
+        "planned_calls": 4
+      },
+      {
+        "initial_targets": 2,
+        "planned_calls": 4
+      },
+      {
+        "initial_targets": 3,
+        "planned_calls": 4
+      },
+      {
+        "initial_targets": 4,
+        "planned_calls": 4
+      },
+      {
+        "initial_targets": 5,
+        "planned_calls": 5
+      },
+      {
+        "initial_targets": 6,
+        "planned_calls": 6
+      },
+      {
+        "initial_targets": 7,
+        "planned_calls": 7
+      },
+      {
+        "initial_targets": 8,
+        "planned_calls": 8
+      },
+      {
+        "initial_targets": 9,
+        "planned_calls": 9
+      },
+      {
+        "initial_targets": 10,
+        "planned_calls": 10
+      }
+    ],
+    "target_selection": "When object count >= initial targets, first pass then random targets for remaining objects; otherwise type bit1 covers remaining initial list. Dead/invalid checks can skip calls. Zero targets not modeled.",
+    "status_check_lines": [
+      4937,
+      5036
+    ],
+    "status_gate": "Positive damage, surviving recipient, valid status, no pre-existing positive abnormal state",
+    "paralysis_threshold": "20 - target paralysis resistance",
+    "saved_offset_used_in_paralysis": false,
+    "random_predicate": "RAND(1,100) < per",
+    "actual_probability_verified": false,
+    "turn_counter_not_observed_duration": true,
+    "damage_and_status_lines": [
+      9637,
+      9780
+    ],
+    "qualification": "CONDITIONAL_SAVED_OPTION_TO_LATER_HANDLER_JOIN"
+  },
+  "regret": {
+    "saved_attack_modifier_percent": 30,
+    "saved_defense_modifier": null,
+    "dispatch_lines": [
+      2083,
+      2110
+    ],
+    "execution_lines": [
+      8209,
+      8238
+    ],
+    "primary_then_secondary_slot_rule": "For primary slot 5..9 or 15..19, secondary slot = primary - 5, when valid",
+    "defense_formula": "Target fixed toughness replaces computed defense at specified branch; not zero defense",
+    "defense_lines": [
+      1171,
+      1178
+    ],
+    "secondary_damage_multiplier": 0.8,
+    "secondary_damage_lines": [
+      1582,
+      1588
+    ],
+    "status_lines": [
+      6834,
+      6875
+    ],
+    "primary_status_success_initial": 0,
+    "secondary_status_success_initial": null,
+    "potential_defect": "Secondary local Success has no initializer; missing 命% marker or unsuccessful scan can leave indeterminate value. Saved marker presence not established by prior projection.",
+    "status_counter_written": 2,
+    "official_duration_verified": false
+  },
+  "summary": {
+    "skills": 2,
+    "configured_templates": 3,
+    "source_blobs": 3,
+    "newly_traced_source_blobs": 1,
+    "hash_matched_status_labels": 1,
+    "conditional_target_counts": 10,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "No repeat of these handlers absent distinct source. Original battle runtime and actual 638/640 status semantics remain unverified. Advance another substantive pet field."
+}
