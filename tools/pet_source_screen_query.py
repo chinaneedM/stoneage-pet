@@ -5965,22 +5965,89 @@ def verify_native_identity_conflicts():
     print("PET_NATIVE_IDENTITY_CONFLICT_PASS 6 source positions; 0 field transfers; official closures=0")
 
 
+
+REVERSE_TEMPLATE_COVERAGE_RECEIPT = ("evidence/asset-comparison/R124-reverse-template-coverage-r1.json", "2a7deac1cdd523a5da85ae33f2a703c3dab6fd3d")
+
+
+def reverse_template_coverage(name=None, template=None, gaps_only=False):
+    path, expected = REVERSE_TEMPLATE_COVERAGE_RECEIPT
+    raw = read_local(path)
+    require(git_blob(raw) == expected, "reverse coverage receipt fingerprint")
+    obj = json.loads(raw)
+    rows = obj["rows"]
+    require(obj["schema"] == "stoneage.pet.r124_reverse_template_coverage.r1"
+            and obj["original_assets_published"] is False
+            and obj["summary"]["official_identity_closures"] == 0,
+            "reverse coverage boundary")
+    require(len(rows) == len({r["template_id"] for r in rows}) == 467
+            and [r["position"] for r in rows] == list(range(467)),
+            "reverse coverage unique positions")
+    require(all(re.fullmatch(r"[0-9a-f]{64}", r["row_sha256"])
+                and not r["official_identity_verified"] and not r["official_fields_verified"]
+                and (r["tw85_grade"] == "EXACT_NAME_GRAPHIC_UNIQUE_ALIAS") ==
+                    (bool(r["tw85_exact_positions"]) and len(r["tw85_aliases"]) == 1)
+                and r["reverse_gap"] == (r["reference_grade"] == "UNLINKED_IN_R101_BASELINE")
+                for r in rows), "reverse row boundary")
+    require(Counter(r["tw85_grade"] for r in rows) == obj["summary"]["tw85_grade"]
+            and Counter(r["reference_grade"] for r in rows) == obj["summary"]["reference_grade"]
+            and Counter(r["prior_gap_class"] for r in rows if r["reverse_gap"]) ==
+                obj["summary"]["reverse_gap_classes"]
+            and Counter(r["selected_table_grade"] for r in rows) ==
+                obj["summary"]["selected_table_grade"], "reverse coverage counts")
+    bridge = obj["bridge_767"]
+    row, = [r for r in rows if r["template_id"] == 767]
+    require(bridge["template"] == row and not row["reverse_gap"]
+            and row["tw85_grade"] == "NO_EXACT_NAME"
+            and bridge["dated_catalogue"]["refs"][0]["cn50_row_sha256"] ==
+                bridge["cn50"]["exe_row_sha256"]
+            and bridge["cn85_resource_reference"]["face_map_number_candidates"][0]["rd_sha256"] ==
+                bridge["cn50"]["portrait_lookup_rd_sha256"]
+            and not bridge["cn85_resource_reference"]["native_selector_proven"],
+            "cross-source bridge is reference only")
+    selected = [r for r in rows if (name is None or r["name"] == name)
+                and (template is None or r["template_id"] == template)
+                and (not gaps_only or r["reverse_gap"])]
+    return {"scope": obj["scope"], "receipt": {"path": path, "git_blob": expected},
+            "summary": obj["summary"], "results": selected,
+            "bridge_767": bridge if any(r["template_id"] == 767 for r in selected) else None}
+
+
+def verify_reverse_template_coverage():
+    require(len(reverse_template_coverage()["results"]) == 467
+            and len(reverse_template_coverage(gaps_only=True)["results"]) == 42
+            and len(reverse_template_coverage(template=767)["results"]) == 1
+            and not reverse_template_coverage(template=767, gaps_only=True)["results"]
+            and not reverse_template_coverage(name="艾柏瑞", template=767)["results"],
+            "reverse coverage filter")
+    print("PET_REVERSE_COVERAGE_PASS 467 templates; 424 TW85 exact; 1 CN50 compatible; 42 reverse gaps; official closures=0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
     mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--reverse-template-coverage",action="store_true",help="query the replayed 467 template reference coverage")
     mode.add_argument("--native-identity-conflicts",action="store_true",help="query exact source-local name/graphic conflicts")
     mode.add_argument("--saved-skill-options",action="store_true",help="query preserved mixed25 skill options by exact name, template or skill")
     mode.add_argument("--native-client-schema",action="store_true",help="query authenticated CN85/CN25 client class labels and auxiliary table contracts")
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
     mode.add_argument("--period-numeric",action="store_true",help="query separately qualified historic numeric evidence")
     p.add_argument("--kind",choices=("REPORTED_RANGE","REPORTED_TRAJECTORY","REPORTED_PANEL","REPORTED_BENCHMARK","REPORTED_REBIRTH","REPORTED_REBIRTH_ENDPOINT","REPORTED_PARTIAL_PANEL","REPORTED_RIDING","REPORTED_WILD_CAPTURE","REPORTED_GROWTH_CONTEXT","OPERATOR_PROMO_PANEL","OPERATOR_FAMILY_CONTEXT","OPERATOR_EVENT_CONTEXT","OPERATOR_PET_SKILL_CONTEXT","OPERATOR_VIP_SHOP_LISTING","REPORTED_REBIRTH_TRAJECTORY","REPORTED_REBIRTH_GROWTH_PAIR","REPORTED_LATE_PET_TRAJECTORY","PLAYER_CATALOGUE_FAMILY_CONTEXT","REPORTED_EVENT_CONTEXT","REPORTED_EVOLUTION_PANEL","REPORTED_ENHANCEMENT_ROUTE","REPORTED_ENHANCED_TRAJECTORY","REPORTED_HISTORIC_REWARD_ROLE","REPORTED_LEVEL1_ACQUISITION_SAMPLE","REPORTED_SKILL_ROUTE_ROLE","REPORTED_QUEST_REWARD","REPORTED_MARINE_REFERENCE","REPORTED_MARINE_PARTIAL_BIRTH","REPORTED_FIRST_PERSON_GROWTH","REPORTED_PERIOD_GROWTH_REFERENCE","REPORTED_PERIOD_GROWTH_AGGREGATE","REPORTED_PERIOD_UNCONTROLLED_CONTEXT","INDEXED_GROWTH_ENDPOINT_LEAD","INDEXED_ACQUISITION_GROWTH_LEAD","INDEXED_ZERO_REBIRTH_PANEL","MARE_PERIOD_EVIDENCE","KIRIN_PERIOD_EVIDENCE","BEETLE_PERIOD_EVIDENCE","ICE_DRAGON_PAIRED_ENDPOINT","GOLD_TYRANNO_PERIOD_GROWTH","DOUBLE_WOLF_CAPTURE_CONTEXT","BOVINE_CROCODILE_PERIOD_GROWTH","YAQIER_ZERO_REBIRTH_CONTEXT","HUMAN_DRAGON_EVOLUTION_TRAJECTORY","OPERATOR_CHICKEN_REWARD_CONTEXT"),help="period-numeric evidence kind")
+    p.add_argument("--gaps-only",action="store_true",help="only archived reverse gaps in coverage query")
     p.add_argument("--catalogue",type=int)
     p.add_argument("--template",type=int)
     p.add_argument("--name")
     p.add_argument("--skill",type=int)
     args = p.parse_args()
     require(args.kind is None or args.period_numeric, "--kind requires --period-numeric")
+    require(not args.gaps_only or args.reverse_template_coverage, "--gaps-only requires --reverse-template-coverage")
+    if args.reverse_template_coverage:
+        require(args.catalogue is None and args.skill is None and args.kind is None, "reverse coverage accepts name/template only")
+        if args.verify:
+            verify_reverse_template_coverage()
+        else:
+            print(json.dumps(reverse_template_coverage(name=args.name, template=args.template, gaps_only=args.gaps_only), ensure_ascii=False, indent=2))
+        return
     if args.native_identity_conflicts:
         require(args.catalogue is None and args.skill is None and args.kind is None, "native identity query accepts name/template only")
         if args.verify:
@@ -6035,6 +6102,7 @@ def main():
         verify_recent_period_context(recent_period_context())
         verify_saved_skill_options()
         verify_native_identity_conflicts()
+        verify_reverse_template_coverage()
         native_client_schema()
         print("PET_NATIVE_CLIENT_SCHEMA_PASS 7 labels; 2 layouts; 3 auxiliary tables; official closures=0")
     else:
