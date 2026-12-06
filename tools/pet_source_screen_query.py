@@ -5816,6 +5816,97 @@ def native_client_schema(read=read_local):
 
 
 
+HF89_CONTEXT_PINS = {
+    "documentary": ("HF89-eight-special-skill-effect-context-r1.json", "7c91ae7c61d5614997d8bd2eb352caccfcc2203d"),
+    "fox_pig": ("HF89-fox-pig-comparison-handler-r1.json", "138a43c588ef5615901a2d0dde9cd05e3fe63195"),
+    "pig_timer": ("HF89-pig-timer-antidote-comparison-r1.json", "1c900f4953f40796e67ffe4f4e05575dd01fb8ea"),
+    "bee_regret": ("HF89-bee-regret-comparison-handler-r1.json", "e56c9ad2abf66cdbb82e7c56dc0684d0933726de"),
+}
+
+
+def hf89_saved_skill_context(special, read=read_local):
+    """Expose exact-joined research context; never turn comparison into official effects."""
+    docs = {}
+    for key, (file, blob) in HF89_CONTEXT_PINS.items():
+        raw = read("evidence/asset-comparison/" + file)
+        require(git_blob(raw) == blob, "HF89 context receipt pin: " + key)
+        docs[key] = json.loads(raw)
+        no_promotion(docs[key])
+        require(docs[key]["original_assets_published"] is False, "HF89 payload boundary")
+        counts = docs[key]["summary"]
+        require(counts.get("official_closures", counts.get("new_official_closures")) == 0,
+                "HF89 closure boundary")
+    def source(key, pointer):
+        file, blob = HF89_CONTEXT_PINS[key]
+        return {"path": "evidence/asset-comparison/" + file, "git_blob": blob, "pointer": pointer}
+    saved = {r["skill_id"]: r for r in special["rows"]}
+    result = {}
+    doc = docs["documentary"]
+    pages = {p["id"]: (i, p) for i, p in enumerate(doc["pages"])}
+    require(len(pages) == len(doc["pages"]) == 8, "HF89 documentary page count")
+    for i, row in enumerate(doc["rows"]):
+        sid = row["skill_id"]
+        r = saved[sid]
+        require(sid not in result and row["definition_sha256"] == r["definition_row_sha256"]
+                and row["saved_option_sha256"] == r["option"]["sha256"]
+                and row["callback"] == r["callback"]
+                and row["configured_positions"] == [{"template_id": p["template_id"], "name": p["name"]}
+                                                    for p in r["configured_positions"]],
+                "HF89 documentary exact fingerprint join")
+        result[sid] = {
+            "documentary_context": {
+                "source": source("documentary", ["rows", i]),
+                "qualification": "UNDATED_PLAYER_REFERENCE_NOT_OFFICIAL_EFFECT",
+                "record": row,
+                "pages": [{"source": source("documentary", ["pages", pages[p][0]]),
+                           "record": pages[p][1]} for p in row["pages"]],
+            },
+            "comparison_handlers": [],
+        }
+    require(set(result) == {625, 627, 631, 632, 635, 637, 638, 640}, "HF89 documentary skill IDs")
+    sections = {"fox_pig": {625: "fox", 631: "pig", 635: "pig"},
+                "bee_regret": {638: "bee", 640: "regret"}}
+    for key, mapping in sections.items():
+        d = docs[key]
+        require(d["comparison"]["qualification"] == "LATER_COMPARISON_SOURCE_ONLY"
+                and d["comparison"]["runtime_executed"] is False, "HF89 comparison boundary")
+        require(len(d["rows"]) == len(mapping) and {r["skill_id"] for r in d["rows"]} == set(mapping),
+                "HF89 handler skill IDs")
+        for i, row in enumerate(d["rows"]):
+            sid = row["skill_id"]
+            r = saved[sid]
+            require(row["definition_sha256"] == r["definition_row_sha256"]
+                    and row["saved_option_sha256"] == r["option"]["sha256"]
+                    and row["configured_templates"] == [p["template_id"] for p in r["configured_positions"]]
+                    and row["prior_documentary_grade"] == result[sid]["documentary_context"]["record"]["grade"],
+                    "HF89 handler exact fingerprint join")
+            result[sid]["comparison_handlers"].append({
+                "source": source(key, [mapping[sid]]),
+                "join_source": source(key, ["rows", i]),
+                "comparison_source": d["comparison"],
+                "record": d[mapping[sid]],
+            })
+    timer = docs["pig_timer"]
+    require(timer["prior"]["path"] == source("fox_pig", [])["path"]
+            and timer["prior"]["blob"] == HF89_CONTEXT_PINS["fox_pig"][1]
+            and timer["comparison"]["commit"] == docs["fox_pig"]["comparison"]["commit"]
+            and timer["comparison"]["qualification"] == "LATER_COMPARISON_SOURCE_ONLY"
+            and timer["comparison"]["runtime_executed"] is False,
+            "HF89 timer parent and comparison join")
+    for sid in (631, 635):
+        result[sid]["comparison_handlers"].append({
+            "source": source("pig_timer", ["timer"]),
+            "antidote_source": source("pig_timer", ["antidote"]),
+            "comparison_source": timer["comparison"],
+            "record": timer["timer"],
+            "antidote": timer["antidote"],
+        })
+    require(sum(len(saved[sid]["configured_positions"]) for sid in result) == 12
+            and sum(bool(r["comparison_handlers"]) for r in result.values()) == 5,
+            "HF89 non-additive coverage")
+    return result
+
+
 def saved_skill_options(read=read_local, name=None, template=None, skill=None):
     """Join only exact saved-specimen fingerprints, never historical deployments."""
     pins = {
@@ -5833,6 +5924,7 @@ def saved_skill_options(read=read_local, name=None, template=None, skill=None):
         file, blob = pins[key]
         return {"path": "evidence/asset-comparison/" + file, "git_blob": blob, "pointer": pointer}
     special, compound, magic = (docs[k] for k in ("special", "compound", "magic"))
+    research_context = hf89_saved_skill_context(special, read)
     require(special["original_payload_published"] is False
             and compound["raw_options_published"] is False
             and special["same_deployment_verified"] is False
@@ -5889,6 +5981,7 @@ def saved_skill_options(read=read_local, name=None, template=None, skill=None):
                            "callback": row["callback"], "numeric_fields": row["numeric_fields"],
                            "option": row["option"], "matching_configured_positions": selected,
                            "compound": detail, "combined_magic": magic_detail,
+                           "research_context": research_context.get(sid),
                            "qualification": "SAVED_MIXED25_SPECIMEN_NOT_OFFICIAL_DEPLOYMENT",
                            "official_birth_skill_verified": False, "official_runtime_verified": False})
     require(len(seen) == 37 and set(by_id) <= {r["skill_id"] for r in special["rows"]}
@@ -5913,7 +6006,24 @@ def verify_saved_skill_options():
     lendi, = saved_skill_options(name="倫迪")["results"]
     require(len(lendi["combined_magic"]["definitions"]) == 6
             and not saved_skill_options(name="伦迪")["results"], "magic definitions and exact printed name")
-    print("PET_SAVED_SKILL_OPTIONS_PASS 19 skills; 37 configured slots; 14 projections; official closures=0")
+    contexts = [r for r in all_rows if r["research_context"] is not None]
+    require(len(contexts) == 8 and sum(len(r["matching_configured_positions"]) for r in contexts) == 12,
+            "HF89 documentary coverage is non-additive")
+    require(sum(bool(r["research_context"]["comparison_handlers"]) for r in contexts) == 5,
+            "HF89 handler coverage")
+    for sid in (631, 635):
+        pig, = saved_skill_options(skill=sid)["results"]
+        require(len(pig["research_context"]["comparison_handlers"]) == 2
+                and pig["research_context"]["comparison_handlers"][1]["record"]["in_battle_expired_counter"] == 0,
+                "exact pig timer join")
+    bee, = saved_skill_options(template=1178, skill=638)["results"]
+    require(bee["research_context"]["comparison_handlers"][0]["record"]["status_field"]["matched_label"] == "麻"
+            and len(bee["matching_configured_positions"]) == 1
+            and not saved_skill_options(template=1178, skill=640)["results"],
+            "bee filter and handler identity")
+    require(not tasufu["research_context"] and lendi["research_context"]["comparison_handlers"] == [],
+            "do not transfer unrelated handlers")
+    print("PET_SAVED_SKILL_OPTIONS_PASS 19 skills; 37 configured slots; 14 projections; 8 documentary contexts; 5 handler contexts; official closures=0")
 
 
 
