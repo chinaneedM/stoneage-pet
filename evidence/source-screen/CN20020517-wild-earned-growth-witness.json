@@ -1,0 +1,126 @@
+{
+  "schema": "stoneage.pet.period_wild_earned_growth_witness.r1",
+  "date": "2026-12-06",
+  "pet_base": "79af08d666a14851368d7fb27927b7eaa1412d14",
+  "scope": "CN player testimony, wild capture versus earned progression; conditional descendant model only",
+  "source": {
+    "url": "https://news.17173.com/z/stoneage/content/2002-5-17/n721_637474.html?_platform=PC",
+    "date": "2002-05-17",
+    "title": "关于大家对“抓宠新意念”的质疑",
+    "direct_page_lines": [
+      19,
+      20
+    ],
+    "original_2002_html_authenticated": false,
+    "dedup": "Both repositories searched for 637474; only unrelated SHA substring found; bounded code search, not exhaustive."
+  },
+  "observations": {
+    "name": "奇宝",
+    "capture_level": 9,
+    "capture_panel": [
+      88,
+      16,
+      11,
+      18
+    ],
+    "later_level": 124,
+    "later_raw_labels": [
+      "血",
+      "血",
+      "防",
+      "敏"
+    ],
+    "later_raw_values": [
+      1144,
+      228,
+      153,
+      250
+    ],
+    "conditional_panel": [
+      1144,
+      228,
+      153,
+      250
+    ],
+    "conditional_assumption": "Second 血 interpreted as 攻; no silent correction.",
+    "reported_lv15_total_growth": 5.4,
+    "reported_capture_based_growth": 5.09,
+    "reported_assumed_lv1_panel": [
+      34,
+      7,
+      5,
+      8
+    ],
+    "reported_assumed_lv1_growth": 4.96
+  },
+  "arithmetic": {
+    "earned_levels": 115,
+    "conditional_panel_delta": [
+      1056,
+      212,
+      142,
+      232
+    ],
+    "earned_three_stat_delta": 586,
+    "earned_three_stat_rate_fraction": [
+      586,
+      115
+    ],
+    "assumed_lv1_three_stat_rate_fraction": [
+      611,
+      123
+    ],
+    "both_reported_rates_match_truncation_to_hundredths": true
+  },
+  "governance": {
+    "commit": "5e58287a0f16d8fb344c3008c58e5a074b1ea61c",
+    "profile_path": "docs/pets/TW10-124-2016-PC-SOURCE-PET-BIRTH-GROWTH-REFERENCE.md",
+    "profile_blob": "736c417901fb0cd5139c6ed5887900086d22e822",
+    "profile_key": "PET-000097",
+    "model_commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "model_blob": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+  },
+  "conditional_candidates": [
+    {
+      "id": 294,
+      "base": [
+        18,
+        24,
+        11,
+        40
+      ],
+      "init": 20,
+      "rank": 2,
+      "roll_min": 490,
+      "direct_lv9_quick_min_integer4": 19,
+      "direct_lv9_quick_min_literal45": 21,
+      "earned_quick_increment_internal_min": 186,
+      "earned_115_quick_delta_min": 213
+    },
+    {
+      "id": 20020,
+      "base": [
+        28,
+        44,
+        17,
+        49
+      ],
+      "init": 34,
+      "rank": 0,
+      "roll_min": 450,
+      "direct_lv9_quick_min_integer4": 31,
+      "direct_lv9_quick_min_literal45": 32,
+      "earned_quick_increment_internal_min": 211,
+      "earned_115_quick_delta_min": 242
+    }
+  ],
+  "limits": [
+    "Both named 2016 profile candidates exclude the observed capture agility 18 under either tested scale (integer 4 or literal 4.5); this is not an exhaustive search of all lineages or proof of actual original spawn coefficients.",
+    "The second template also excludes the observed earned agility increase 232 under the unmodified base-panel model; first template not excluded by this single necessary bound.",
+    "No actual template assignment, no original server formula, no causal proof for jump leveling or rebirth. The second HP label is ambiguous; agility-only exclusion does not depend on resolving it.",
+    "The hypothetical level-one panel is a player baseline, not observed birth. The article provides a meaningful distinction between actual capture-based and hypothetical birth-based growth estimates."
+  ],
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Reuse this independent witness; prioritize actual original deployment rule/config evidence and runnable capture-versus-earned integration. Do not repeat per-pet name searches or this arithmetic."
+}
