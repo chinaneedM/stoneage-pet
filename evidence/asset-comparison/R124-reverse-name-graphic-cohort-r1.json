@@ -1,0 +1,3826 @@
+{
+  "schema": "stoneage.pet.r124_reverse_name_graphic_cohort.r1",
+  "date": "2026-12-06",
+  "pet_base": "8f70d435937a2c88d39402435af65d2869abf217",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": [
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "8f70d435937a2c88d39402435af65d2869abf217",
+      "path": "evidence/asset-comparison/R124-reverse-template-coverage-r1.json",
+      "blob": "2a7deac1cdd523a5da85ae33f2a703c3dab6fd3d"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json",
+      "blob": "8c69875806d9dff353c60bc3834ec98197d1059d"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json",
+      "blob": "e7cff0d53585964c9d755ef1fbd2bc5531d883d6"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json",
+      "blob": "17a42f4de1d9e508b580c88de70bb012d7e03c9b"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "8f70d435937a2c88d39402435af65d2869abf217",
+      "path": "evidence/asset-comparison/R124-native-identity-conflict-query-r1.json",
+      "blob": "049e9c05323cb8d50cd0afc2343f6d277e8e5d4d"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "8f70d435937a2c88d39402435af65d2869abf217",
+      "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+      "blob": "b769cfda8f230c4ede4e56edd5d2878153cdc028"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "8f70d435937a2c88d39402435af65d2869abf217",
+      "path": "evidence/asset-comparison/TW-nayuluo-graphic-identity-boundary.json",
+      "blob": "f6e3942189d3156d7ed55e399e8c748630a3b3a5"
+    }
+  ],
+  "scope": "Exact source-local name and graphic disagreements; observed local numerical shifts not ID repair rules; CN85 compiled slots are a separate namespace, alias correspondence is not runtime selector or official master proof.",
+  "rows": [
+    {
+      "template_id": 150,
+      "name": "懷沃夫",
+      "graphic": 101875,
+      "row_sha256": "1d1f6800990282aac47dd90c6df692283622e47a166f89541ef200563a75ac6b",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        33,
+        49,
+        21,
+        36
+      ],
+      "elements": [
+        0,
+        90,
+        10,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101876,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        },
+        {
+          "key": "sb.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        },
+        {
+          "key": "sd.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:479",
+          "name": "邦浦洛斯",
+          "graphics": [
+            101118,
+            101681,
+            101784,
+            101832,
+            101875,
+            101896
+          ],
+          "alias": 28547,
+          "row_sha256": "4203820950de09781cf79777febb7a696dd70eb81007f45d657dea6f777d5de5"
+        },
+        {
+          "key": "sb.exe:479",
+          "name": "邦浦洛斯",
+          "graphics": [
+            101118,
+            101681,
+            101784,
+            101832,
+            101875,
+            101896
+          ],
+          "alias": 28547,
+          "row_sha256": "4203820950de09781cf79777febb7a696dd70eb81007f45d657dea6f777d5de5"
+        },
+        {
+          "key": "sd.exe:479",
+          "name": "灰人龍",
+          "graphics": [
+            101118,
+            101681,
+            101784,
+            101832,
+            101875,
+            101896
+          ],
+          "alias": 28547,
+          "row_sha256": "53e5c11bef3d0f73ef900c0598421bbc3e614e4ba8ddb538131f064ec8c6050c"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101876,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1562,
+            "original_spr_segment_sha256": "c0afd8cee1b8c00652c9d2c035ef8025407502d22ccdfe90160318aaae87ba69",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 571,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101875,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1561,
+            "original_spr_segment_sha256": "a2f70ba4820ebef82e195732c1a177fa2fc4662f01a5820498a5b9437c262229",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 479,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "邦浦洛斯",
+            "alias": 28547,
+            "row_sha256": "4203820950de09781cf79777febb7a696dd70eb81007f45d657dea6f777d5de5"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 479,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "邦浦洛斯",
+            "alias": 28547,
+            "row_sha256": "4203820950de09781cf79777febb7a696dd70eb81007f45d657dea6f777d5de5"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 570,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 479,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "灰人龍",
+            "alias": 28547,
+            "row_sha256": "53e5c11bef3d0f73ef900c0598421bbc3e614e4ba8ddb538131f064ec8c6050c"
+          }
+        ]
+      },
+      "cn85_label_conversion": "怀沃夫",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 423,
+          "label": "怀沃夫",
+          "alias": 28548,
+          "row_sha256": "617982175a43de4a91d1ab95e92a4815a78c21e5a5cb80d5d5c9290a2dda33dd",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 423,
+          "label": "怀沃夫",
+          "alias": 28548,
+          "row_sha256": "617982175a43de4a91d1ab95e92a4815a78c21e5a5cb80d5d5c9290a2dda33dd",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 480,
+          "label": "尼修喀",
+          "alias": 28633,
+          "row_sha256": "efd80d8985d576117feba0e98c7d36c6043b1a26f5d416378852e97c7527fe13"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 480,
+          "label": "尼修喀",
+          "alias": 28633,
+          "row_sha256": "efd80d8985d576117feba0e98c7d36c6043b1a26f5d416378852e97c7527fe13"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "template_id": 150
+      },
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 178,
+      "name": "萊恩奇夫",
+      "graphic": 101872,
+      "row_sha256": "f77f8cb9c3f3228a4d10dd99b2d3734f7c48db9a9e16dcfc02e104a9587e2183",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        27,
+        47,
+        22,
+        35
+      ],
+      "elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "skill_slots": [
+        1,
+        2,
+        636,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101873,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        },
+        {
+          "key": "sb.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        },
+        {
+          "key": "sd.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        },
+        {
+          "key": "sb.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        },
+        {
+          "key": "sd.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101873,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1559,
+            "original_spr_segment_sha256": "3dcbe6a80673b2b18b2719aebb3b7848f7cfaf10f9932926ebd9f109d7c85183",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 568,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101872,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1558,
+            "original_spr_segment_sha256": "d1f1876ed6a12e56845683bf819ea8f0e5c7af88f0eb8d8d44fe4a0f1c2083eb",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 567,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          }
+        ]
+      },
+      "cn85_label_conversion": "莱恩奇夫",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 420,
+          "label": "莱恩奇夫",
+          "alias": 28545,
+          "row_sha256": "01cc3128df152ca032f284204eb7444dc19f91ce8afbff6ed6d26d9476e67599",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 420,
+          "label": "莱恩奇夫",
+          "alias": 28545,
+          "row_sha256": "01cc3128df152ca032f284204eb7444dc19f91ce8afbff6ed6d26d9476e67599",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 477,
+          "label": "坎普贝尔",
+          "alias": 28630,
+          "row_sha256": "59e7e991db8803fbba0140e89496f6e4ee5d74da2553e5504a978413fb5aef34"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 477,
+          "label": "坎普贝尔",
+          "alias": 28630,
+          "row_sha256": "59e7e991db8803fbba0140e89496f6e4ee5d74da2553e5504a978413fb5aef34"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "template_id": 178
+      },
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 179,
+      "name": "萊恩洛克",
+      "graphic": 101873,
+      "row_sha256": "b2f5c44344ca8c57c17add435b6350d54bf76e790e86368c86150b3afed85f38",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        30,
+        42,
+        27,
+        32
+      ],
+      "elements": [
+        80,
+        20,
+        0,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        636,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101874,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:478",
+          "name": "萊恩洛克",
+          "graphics": [
+            101117,
+            101680,
+            101783,
+            101831,
+            101874,
+            101895
+          ],
+          "alias": 28546,
+          "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+        },
+        {
+          "key": "sb.exe:478",
+          "name": "萊恩洛克",
+          "graphics": [
+            101117,
+            101680,
+            101783,
+            101831,
+            101874,
+            101895
+          ],
+          "alias": 28546,
+          "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+        },
+        {
+          "key": "sd.exe:478",
+          "name": "萊恩洛克",
+          "graphics": [
+            101117,
+            101680,
+            101783,
+            101831,
+            101874,
+            101895
+          ],
+          "alias": 28546,
+          "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        },
+        {
+          "key": "sb.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        },
+        {
+          "key": "sd.exe:477",
+          "name": "萊恩奇夫",
+          "graphics": [
+            101116,
+            101679,
+            101782,
+            101830,
+            101873,
+            101894
+          ],
+          "alias": 28545,
+          "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101874,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1560,
+            "original_spr_segment_sha256": "82b97c7c640e67208f4c6474100f9588d3e9fc0c7c6558ee42eca3e73dc4ab3e",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 478,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩洛克",
+            "alias": 28546,
+            "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 478,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩洛克",
+            "alias": 28546,
+            "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 569,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 478,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩洛克",
+            "alias": 28546,
+            "row_sha256": "4b86747d394deab719f4d8e5785a89848f2897f7b4a328db5a926dab6fdbc3d7"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101873,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1559,
+            "original_spr_segment_sha256": "3dcbe6a80673b2b18b2719aebb3b7848f7cfaf10f9932926ebd9f109d7c85183",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 568,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 477,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "萊恩奇夫",
+            "alias": 28545,
+            "row_sha256": "7c62f2cfe1d6368e7cc0df4d51895a2e5b9e9d13f9bd8e15380e71153f872fd1"
+          }
+        ]
+      },
+      "cn85_label_conversion": "莱恩洛克",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 421,
+          "label": "莱恩洛克",
+          "alias": 28546,
+          "row_sha256": "47414d48acae8b11cd004c323a864ca4d3453096cd8d91fc6a182a760fed411d",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 421,
+          "label": "莱恩洛克",
+          "alias": 28546,
+          "row_sha256": "47414d48acae8b11cd004c323a864ca4d3453096cd8d91fc6a182a760fed411d",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 478,
+          "label": "坎奥尼亚",
+          "alias": 28631,
+          "row_sha256": "7af584bcd69527b7f4012befd1b4c7481970265068472d426678c7c8e3862273"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 478,
+          "label": "坎奥尼亚",
+          "alias": 28631,
+          "row_sha256": "7af584bcd69527b7f4012befd1b4c7481970265068472d426678c7c8e3862273"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "template_id": 179
+      },
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 335,
+      "name": "雷帝斯洛",
+      "graphic": 101437,
+      "row_sha256": "22dae34a0f8ef4efc321d750c53362684e321226457222a4cff91e78baae5276",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        26,
+        42,
+        24,
+        29
+      ],
+      "elements": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101501,
+      "observed_delta": 64,
+      "classification": "DISTINCT_SAME_NAME_MASTER_AND_OTHER_NAME_GRAPHIC",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:362",
+          "name": "雷帝斯洛",
+          "graphics": [
+            101001,
+            101357,
+            101501,
+            101611
+          ],
+          "alias": 28429,
+          "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+        },
+        {
+          "key": "sb.exe:362",
+          "name": "雷帝斯洛",
+          "graphics": [
+            101001,
+            101357,
+            101501,
+            101611
+          ],
+          "alias": 28429,
+          "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+        },
+        {
+          "key": "sc.exe:362",
+          "name": "雷帝斯洛",
+          "graphics": [
+            101001,
+            101357,
+            101501,
+            101611
+          ],
+          "alias": 28429,
+          "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+        },
+        {
+          "key": "sd.exe:362",
+          "name": "雷帝斯洛",
+          "graphics": [
+            101001,
+            101357,
+            101501,
+            101611
+          ],
+          "alias": 28429,
+          "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:301",
+          "name": "翟貝里恩",
+          "graphics": [
+            101172,
+            101296,
+            101419,
+            101428,
+            101437
+          ],
+          "alias": 28368,
+          "row_sha256": "aa0dedf131ad5c2692804fde37893856705922df74aaf0cc169200223bf59746"
+        },
+        {
+          "key": "sb.exe:301",
+          "name": "翟貝里恩",
+          "graphics": [
+            101172,
+            101296,
+            101419,
+            101428,
+            101437
+          ],
+          "alias": 28368,
+          "row_sha256": "aa0dedf131ad5c2692804fde37893856705922df74aaf0cc169200223bf59746"
+        },
+        {
+          "key": "sc.exe:301",
+          "name": "翟貝里恩",
+          "graphics": [
+            101172,
+            101296,
+            101419,
+            101428,
+            101437
+          ],
+          "alias": 28368,
+          "row_sha256": "aa0dedf131ad5c2692804fde37893856705922df74aaf0cc169200223bf59746"
+        },
+        {
+          "key": "sd.exe:301",
+          "name": "翟貝里恩",
+          "graphics": [
+            101172,
+            101296,
+            101419,
+            101428,
+            101437
+          ],
+          "alias": 28368,
+          "row_sha256": "aa0dedf131ad5c2692804fde37893856705922df74aaf0cc169200223bf59746"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101501,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1185,
+            "original_spr_segment_sha256": "bec9cabbc4555eb49804d7047f07ae8033522d854420586c2eff951a84058956",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 362,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "雷帝斯洛",
+            "alias": 28429,
+            "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 362,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "雷帝斯洛",
+            "alias": 28429,
+            "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 362,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "雷帝斯洛",
+            "alias": 28429,
+            "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+          },
+          {
+            "program": "sd.exe",
+            "slot": 362,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "雷帝斯洛",
+            "alias": 28429,
+            "row_sha256": "345badea451ccb6a9f91c559532a9afe622409089b87daeaa6db1d2bf0d712bf"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": null,
+      "cn85_label_conversion": "雷帝斯洛",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 305,
+          "label": "雷帝斯洛",
+          "alias": 28429,
+          "row_sha256": "94eeacb5cf6239304a72b2121509ac0bc3b71734868abcde5b3f241aa10334b6",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 305,
+          "label": "雷帝斯洛",
+          "alias": 28429,
+          "row_sha256": "94eeacb5cf6239304a72b2121509ac0bc3b71734868abcde5b3f241aa10334b6",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 362,
+          "label": "毕可斯",
+          "alias": 28485,
+          "row_sha256": "8779057aeb7192bffe31a0906dc9da44227600b1fd9517128e4a3d659443ba1a"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 362,
+          "label": "毕可斯",
+          "alias": 28485,
+          "row_sha256": "8779057aeb7192bffe31a0906dc9da44227600b1fd9517128e4a3d659443ba1a"
+        }
+      ],
+      "other_master_candidates": [
+        {
+          "template_id": 986,
+          "name": "翟貝里恩",
+          "graphic": 101437,
+          "row_sha256": "a98522c81716ed77088ba55ffd401407a94c543299da0a052a204fc78c90b822"
+        },
+        {
+          "template_id": 1060,
+          "name": "雷帝斯洛",
+          "graphic": 101501,
+          "row_sha256": "29fa18adda9b58472d0324356a730f152fe1f0eeb0ebb21497f3514ce9a34f05"
+        }
+      ],
+      "prior_documentary_ref": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "template_id": 335
+      },
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1147,
+      "name": "黑烏力王",
+      "graphic": 101871,
+      "row_sha256": "046467613771f6f7b0c15a850385b8ff44acd41d760c316f6aaa2cd4f4360feb",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        26,
+        43,
+        23,
+        35
+      ],
+      "elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "skill_slots": [
+        1,
+        2,
+        635,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101872,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        },
+        {
+          "key": "sb.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        },
+        {
+          "key": "sd.exe:476",
+          "name": "黑烏力王",
+          "graphics": [
+            101115,
+            101678,
+            101781,
+            101829,
+            101872,
+            101893
+          ],
+          "alias": 28544,
+          "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "key": "sb.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "key": "sd.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101872,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1558,
+            "original_spr_segment_sha256": "d1f1876ed6a12e56845683bf819ea8f0e5c7af88f0eb8d8d44fe4a0f1c2083eb",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 567,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 476,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "黑烏力王",
+            "alias": 28544,
+            "row_sha256": "080911263fe899a0c25eef3208f70eeb82679c56dfcad911f5cd51ffc1b3c116"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101871,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1557,
+            "original_spr_segment_sha256": "ce526a0ee571aea93c925ae23591c74161c0b086d1206824ff7bf5f690703855",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 566,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          }
+        ]
+      },
+      "cn85_label_conversion": "黑乌力王",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 419,
+          "label": "黑乌力王",
+          "alias": 28544,
+          "row_sha256": "9e3922e3652828af8d3bacf523a881364e10d1c0c826fd288e988c8f9f40b3e0",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 419,
+          "label": "黑乌力王",
+          "alias": 28544,
+          "row_sha256": "9e3922e3652828af8d3bacf523a881364e10d1c0c826fd288e988c8f9f40b3e0",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 476,
+          "label": "坎普顿",
+          "alias": 28629,
+          "row_sha256": "f083057032f3770f4f3a4800965d9e9f2057aa1f2e175ce7ce29ba782c90abc4"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 476,
+          "label": "坎普顿",
+          "alias": 28629,
+          "row_sha256": "f083057032f3770f4f3a4800965d9e9f2057aa1f2e175ce7ce29ba782c90abc4"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": {
+        "path": "research/pets/PET-ATLAS-R103-LION-WOLF-ROLE-EVIDENCE-R1.json",
+        "template_id": 1147
+      },
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1177,
+      "name": "布里薩爾",
+      "graphic": 101866,
+      "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "selected_table_grade": "SAME_ID_NONIDENTICAL_ROW",
+      "base": [
+        33,
+        40,
+        31,
+        33
+      ],
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101867,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "key": "sb.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "key": "sd.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:513",
+          "name": "奧斯卡",
+          "graphics": [
+            101866,
+            101930,
+            101938
+          ],
+          "alias": 28605,
+          "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+        },
+        {
+          "key": "sb.exe:513",
+          "name": "奧斯卡",
+          "graphics": [
+            101866,
+            101930,
+            101938,
+            101963
+          ],
+          "alias": 28605,
+          "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+        },
+        {
+          "key": "sd.exe:513",
+          "name": "奧斯卡",
+          "graphics": [
+            101866,
+            101930,
+            101938
+          ],
+          "alias": 28605,
+          "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101867,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1553,
+            "original_spr_segment_sha256": "ed42b9a4b45186fda115b1fd3f099a680ab0e40c4709cdcc3a5ee1319990fdea",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 562,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101866,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1550,
+            "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+            "original_animation_header_count": 56
+          },
+          {
+            "source_occurrence_index": 1551,
+            "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+            "original_animation_header_count": 56
+          },
+          {
+            "source_occurrence_index": 1552,
+            "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 513,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奧斯卡",
+            "alias": 28605,
+            "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 513,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奧斯卡",
+            "alias": 28605,
+            "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 561,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 513,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奧斯卡",
+            "alias": 28605,
+            "row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+          }
+        ]
+      },
+      "cn85_label_conversion": "布里萨尔",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 414,
+          "label": "布里萨尔",
+          "alias": 28539,
+          "row_sha256": "a0168c006e2986147ce5996e019c63ed1816d01e43e2a783d17b55928ed82288",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 414,
+          "label": "布里萨尔",
+          "alias": 28539,
+          "row_sha256": "a0168c006e2986147ce5996e019c63ed1816d01e43e2a783d17b55928ed82288",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 471,
+          "label": "德古德贝特",
+          "alias": 28624,
+          "row_sha256": "9676d9b68d2fa47557e06a512165941a487deeb430d3c7aa7cb96e496069cc4e"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 471,
+          "label": "德古德贝特",
+          "alias": 28624,
+          "row_sha256": "9676d9b68d2fa47557e06a512165941a487deeb430d3c7aa7cb96e496069cc4e"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": "evidence/asset-comparison/R124-native-identity-conflict-query-r1.json",
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1178,
+      "name": "沃克比",
+      "graphic": 101867,
+      "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        38,
+        40,
+        15,
+        37
+      ],
+      "elements": [
+        0,
+        0,
+        70,
+        30
+      ],
+      "skill_slots": [
+        1,
+        2,
+        638,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101868,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        },
+        {
+          "key": "sb.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        },
+        {
+          "key": "sd.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "key": "sb.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        },
+        {
+          "key": "sd.exe:471",
+          "name": "布里薩爾",
+          "graphics": [
+            101110,
+            101673,
+            101776,
+            101824,
+            101867
+          ],
+          "alias": 28539,
+          "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101868,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1554,
+            "original_spr_segment_sha256": "29406abd44e08e286e9257cc28b0436063d6d1d610985f7a9210227c1ee08c15",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 563,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101867,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1553,
+            "original_spr_segment_sha256": "ed42b9a4b45186fda115b1fd3f099a680ab0e40c4709cdcc3a5ee1319990fdea",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 562,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 471,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布里薩爾",
+            "alias": 28539,
+            "row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+          }
+        ]
+      },
+      "cn85_label_conversion": "沃克比",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 415,
+          "label": "沃克比",
+          "alias": 28540,
+          "row_sha256": "8b5a2ce255edead31504a89a3ec7efbfb02390f7082e12cdd2d5551e0d8d4813",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 415,
+          "label": "沃克比",
+          "alias": 28540,
+          "row_sha256": "8b5a2ce255edead31504a89a3ec7efbfb02390f7082e12cdd2d5551e0d8d4813",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 472,
+          "label": "奇斯古德",
+          "alias": 28625,
+          "row_sha256": "3ffb309c9ff434bfa8050325c94d2e343aea345412bab11c97cd3441d370529f"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 472,
+          "label": "奇斯古德",
+          "alias": 28625,
+          "row_sha256": "3ffb309c9ff434bfa8050325c94d2e343aea345412bab11c97cd3441d370529f"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": "evidence/asset-comparison/R124-native-identity-conflict-query-r1.json",
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1179,
+      "name": "沃斯姆",
+      "graphic": 101868,
+      "row_sha256": "5ad2237c7f32b1ed1ddaf0e055b1dd55e06085ef60512121ee1d27550f0af955",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        42,
+        35,
+        20,
+        34
+      ],
+      "elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        638,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101869,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        },
+        {
+          "key": "sb.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        },
+        {
+          "key": "sd.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        },
+        {
+          "key": "sb.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        },
+        {
+          "key": "sd.exe:472",
+          "name": "沃克比",
+          "graphics": [
+            101111,
+            101674,
+            101777,
+            101825,
+            101868
+          ],
+          "alias": 28540,
+          "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101869,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1555,
+            "original_spr_segment_sha256": "543b716dbd005956fade6991a2819f7e8c4cf0b483b422abd18b193b525e5fc3",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 564,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101868,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1554,
+            "original_spr_segment_sha256": "29406abd44e08e286e9257cc28b0436063d6d1d610985f7a9210227c1ee08c15",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 563,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 472,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃克比",
+            "alias": 28540,
+            "row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f"
+          }
+        ]
+      },
+      "cn85_label_conversion": "沃斯姆",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 416,
+          "label": "沃斯姆",
+          "alias": 28541,
+          "row_sha256": "db97b51664c25313c0f05c884c8b63ad5153611adc63151efff046930115bc14",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 416,
+          "label": "沃斯姆",
+          "alias": 28541,
+          "row_sha256": "db97b51664c25313c0f05c884c8b63ad5153611adc63151efff046930115bc14",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 473,
+          "label": "塔拉古德",
+          "alias": 28626,
+          "row_sha256": "2c438f2fd15e65cfc464cd9cc63d3551fc865dce6227a0ce0e64de7b5d027ec6"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 473,
+          "label": "塔拉古德",
+          "alias": 28626,
+          "row_sha256": "2c438f2fd15e65cfc464cd9cc63d3551fc865dce6227a0ce0e64de7b5d027ec6"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1180,
+      "name": "巴雅",
+      "graphic": 101869,
+      "row_sha256": "f387f19f4f593957b412df6da689f77d8c282199131e780e385aa6f45aa2f3c5",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        26,
+        36,
+        21,
+        34
+      ],
+      "elements": [
+        0,
+        0,
+        30,
+        70
+      ],
+      "skill_slots": [
+        1,
+        2,
+        637,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101870,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        },
+        {
+          "key": "sb.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        },
+        {
+          "key": "sd.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        },
+        {
+          "key": "sb.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        },
+        {
+          "key": "sd.exe:473",
+          "name": "沃斯姆",
+          "graphics": [
+            101112,
+            101675,
+            101778,
+            101826,
+            101869
+          ],
+          "alias": 28541,
+          "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101870,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1556,
+            "original_spr_segment_sha256": "0cbeb93f09624786b730f0b92b9352376a8b388932bc78cec58478dfcc22694f",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 565,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101869,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1555,
+            "original_spr_segment_sha256": "543b716dbd005956fade6991a2819f7e8c4cf0b483b422abd18b193b525e5fc3",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 564,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 473,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "沃斯姆",
+            "alias": 28541,
+            "row_sha256": "81b60eeadeb60f8c050cb62d4de2e95020095098e2a6af06b22f69e561f43960"
+          }
+        ]
+      },
+      "cn85_label_conversion": "巴雅",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 417,
+          "label": "巴雅",
+          "alias": 28542,
+          "row_sha256": "2aa04fb5148830927427a64b2a4d2b6a259330ebc7b1dbf5bea1336e379a0e75",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 417,
+          "label": "巴雅",
+          "alias": 28542,
+          "row_sha256": "2aa04fb5148830927427a64b2a4d2b6a259330ebc7b1dbf5bea1336e379a0e75",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 474,
+          "label": "赫古德",
+          "alias": 28627,
+          "row_sha256": "942a2b423d352600148731b0d3726936f50531a4095bfb51a7558f78b5fc9935"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 474,
+          "label": "赫古德",
+          "alias": 28627,
+          "row_sha256": "942a2b423d352600148731b0d3726936f50531a4095bfb51a7558f78b5fc9935"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1181,
+      "name": "巴特",
+      "graphic": 101870,
+      "row_sha256": "0862cb2427be374de72151fe283778e8926d598f8ac94ce76257982574af237f",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        29,
+        33,
+        25,
+        29
+      ],
+      "elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        637,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101871,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "key": "sb.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        },
+        {
+          "key": "sd.exe:475",
+          "name": "巴特",
+          "graphics": [
+            101114,
+            101677,
+            101780,
+            101828,
+            101871,
+            101892
+          ],
+          "alias": 28543,
+          "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        },
+        {
+          "key": "sb.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        },
+        {
+          "key": "sd.exe:474",
+          "name": "巴雅",
+          "graphics": [
+            101113,
+            101676,
+            101779,
+            101827,
+            101870
+          ],
+          "alias": 28542,
+          "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101871,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1557,
+            "original_spr_segment_sha256": "ce526a0ee571aea93c925ae23591c74161c0b086d1206824ff7bf5f690703855",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 566,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 475,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴特",
+            "alias": 28543,
+            "row_sha256": "ab31657378a706eccd3043fb00c12fd4ba266851effb00e339136548beb6fece"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101870,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1556,
+            "original_spr_segment_sha256": "0cbeb93f09624786b730f0b92b9352376a8b388932bc78cec58478dfcc22694f",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 565,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 474,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "巴雅",
+            "alias": 28542,
+            "row_sha256": "20c748b808ef79558eda9101262d7ca6b5c1b8d71c313012dd1fea1c33a16974"
+          }
+        ]
+      },
+      "cn85_label_conversion": "巴特",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 418,
+          "label": "巴特",
+          "alias": 28543,
+          "row_sha256": "1f94d6fb695ad1e2fc87e9e8061674945e78cc31acca80a71b80c8355b87f2fe",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 418,
+          "label": "巴特",
+          "alias": 28543,
+          "row_sha256": "1f94d6fb695ad1e2fc87e9e8061674945e78cc31acca80a71b80c8355b87f2fe",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 475,
+          "label": "坎普洛司",
+          "alias": 28628,
+          "row_sha256": "45f38afdd032d88399531cbdf8150acf967639c95ca90241b6e858b682b48593"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 475,
+          "label": "坎普洛司",
+          "alias": 28628,
+          "row_sha256": "45f38afdd032d88399531cbdf8150acf967639c95ca90241b6e858b682b48593"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1182,
+      "name": "布伊酷",
+      "graphic": 101876,
+      "row_sha256": "857ea382bb238722ca669c9902df0fb5cd12f6aa3c6bfe8a0430ceb9b3ecc652",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        34,
+        44,
+        23,
+        34
+      ],
+      "elements": [
+        0,
+        90,
+        10,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101877,
+      "observed_delta": 1,
+      "classification": "LOCAL_PLUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:481",
+          "name": "布伊酷",
+          "graphics": [
+            101120,
+            101683,
+            101786,
+            101834,
+            101877,
+            101898
+          ],
+          "alias": 28549,
+          "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+        },
+        {
+          "key": "sb.exe:481",
+          "name": "布伊酷",
+          "graphics": [
+            101120,
+            101683,
+            101786,
+            101834,
+            101877,
+            101898
+          ],
+          "alias": 28549,
+          "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+        },
+        {
+          "key": "sd.exe:481",
+          "name": "布伊酷",
+          "graphics": [
+            101120,
+            101683,
+            101786,
+            101834,
+            101877,
+            101898
+          ],
+          "alias": 28549,
+          "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        },
+        {
+          "key": "sb.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        },
+        {
+          "key": "sd.exe:480",
+          "name": "懷沃夫",
+          "graphics": [
+            101119,
+            101682,
+            101785,
+            101833,
+            101876,
+            101897
+          ],
+          "alias": 28548,
+          "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101877,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1563,
+            "original_spr_segment_sha256": "39af1aa44dccf4f9a7fb403faa9a9a10cda31ce888c80623f1cd06793d1ce1b6",
+            "original_animation_header_count": 1
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 481,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布伊酷",
+            "alias": 28549,
+            "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 481,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布伊酷",
+            "alias": 28549,
+            "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 572,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 481,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布伊酷",
+            "alias": 28549,
+            "row_sha256": "84c9affa109df86b8899a36463299af643b7451515d750dd94808d0a3949129b"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101876,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1562,
+            "original_spr_segment_sha256": "c0afd8cee1b8c00652c9d2c035ef8025407502d22ccdfe90160318aaae87ba69",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 571,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 480,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "懷沃夫",
+            "alias": 28548,
+            "row_sha256": "e975492f3452ebd22cdad289b297766efad87c75ea53278b257f6fd551e9cb89"
+          }
+        ]
+      },
+      "cn85_label_conversion": "布伊酷",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 424,
+          "label": "布伊酷",
+          "alias": 28549,
+          "row_sha256": "bd972b389e8ba507682e16278e0619879bff5aed17a32117671d044e5a09be27",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 424,
+          "label": "布伊酷",
+          "alias": 28549,
+          "row_sha256": "bd972b389e8ba507682e16278e0619879bff5aed17a32117671d044e5a09be27",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 481,
+          "label": "修坦",
+          "alias": 28634,
+          "row_sha256": "99d560a137286c01f204411c5920bd4f4c77325be3c5b10fba8bf501c4042a03"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 481,
+          "label": "修坦",
+          "alias": 28634,
+          "row_sha256": "99d560a137286c01f204411c5920bd4f4c77325be3c5b10fba8bf501c4042a03"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1184,
+      "name": "菲爾特",
+      "graphic": 101879,
+      "row_sha256": "916145962a8ffc8864efdcc1287793c54c6c2dcf5fdbe9b474c313c84c87ba5d",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        24,
+        48,
+        26,
+        24
+      ],
+      "elements": [
+        0,
+        0,
+        80,
+        20
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101878,
+      "observed_delta": -1,
+      "classification": "LOCAL_MINUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:482",
+          "name": "菲爾特",
+          "graphics": [
+            101121,
+            101684,
+            101787,
+            101835,
+            101878,
+            101899
+          ],
+          "alias": 28556,
+          "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+        },
+        {
+          "key": "sb.exe:482",
+          "name": "菲爾特",
+          "graphics": [
+            101121,
+            101684,
+            101787,
+            101835,
+            101878,
+            101899
+          ],
+          "alias": 28556,
+          "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+        },
+        {
+          "key": "sd.exe:482",
+          "name": "菲爾特",
+          "graphics": [
+            101121,
+            101684,
+            101787,
+            101835,
+            101878,
+            101899
+          ],
+          "alias": 28556,
+          "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sb.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sd.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101878,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1564,
+            "original_spr_segment_sha256": "f7e92a64bb0757a99f0615d87cbf2714c538a10c9e656a50b285085e07fe8be6",
+            "original_animation_header_count": 1
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 482,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "菲爾特",
+            "alias": 28556,
+            "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 482,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "菲爾特",
+            "alias": 28556,
+            "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 573,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 482,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "菲爾特",
+            "alias": 28556,
+            "row_sha256": "67f696a6a8b0915afacd43cf25a7f2dbda9e4351089fff20edede0d26435aec4"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101879,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1565,
+            "original_spr_segment_sha256": "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 574,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          }
+        ]
+      },
+      "cn85_label_conversion": "菲尔特",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 425,
+          "label": "菲尔特",
+          "alias": 28556,
+          "row_sha256": "3a658a22ca7f7362e758043add9a8fdc9a3ac48db6a7c4a60d3a003217f919f2",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 425,
+          "label": "菲尔特",
+          "alias": 28556,
+          "row_sha256": "3a658a22ca7f7362e758043add9a8fdc9a3ac48db6a7c4a60d3a003217f919f2",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 482,
+          "label": "修尼修尼",
+          "alias": 28635,
+          "row_sha256": "05b8867a9bd80b968edeb43c229bbdd2b7c9fd1a9d31d6dcae0a98cdf8a84816"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 482,
+          "label": "修尼修尼",
+          "alias": 28635,
+          "row_sha256": "05b8867a9bd80b968edeb43c229bbdd2b7c9fd1a9d31d6dcae0a98cdf8a84816"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1185,
+      "name": "布林特",
+      "graphic": 101880,
+      "row_sha256": "5e88c29e36dd93340419ac42a2b2c531b15ff3b51ce337290de6e82eb647e0b7",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        31,
+        44,
+        30,
+        21
+      ],
+      "elements": [
+        80,
+        20,
+        0,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101879,
+      "observed_delta": -1,
+      "classification": "LOCAL_MINUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sb.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sd.exe:483",
+          "name": "布林特",
+          "graphics": [
+            101122,
+            101685,
+            101788,
+            101836,
+            101879,
+            101900
+          ],
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "key": "sb.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "key": "sd.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101879,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1565,
+            "original_spr_segment_sha256": "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 574,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 483,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "布林特",
+            "alias": 28557,
+            "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101880,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1566,
+            "original_spr_segment_sha256": "a474a414ee27d38793c3ea790aba016ffd7d90fc333ba36aa8fbaa427acecdc2",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 575,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          }
+        ]
+      },
+      "cn85_label_conversion": "布林特",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 426,
+          "label": "布林特",
+          "alias": 28557,
+          "row_sha256": "504cf8f2d7c1dc52425a3e6656011537ba7f3ef0d111235d04130e9f07383a14",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 426,
+          "label": "布林特",
+          "alias": 28557,
+          "row_sha256": "504cf8f2d7c1dc52425a3e6656011537ba7f3ef0d111235d04130e9f07383a14",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 483,
+          "label": "司卡奇",
+          "alias": 28637,
+          "row_sha256": "6b5bf18f274096e6407f62cadbbdfa0ab550eb823f396f44830b755b958dd7d8"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 483,
+          "label": "司卡奇",
+          "alias": 28637,
+          "row_sha256": "6b5bf18f274096e6407f62cadbbdfa0ab550eb823f396f44830b755b958dd7d8"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": null,
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1186,
+      "name": "奈坎特",
+      "graphic": 101881,
+      "row_sha256": "46644ac9393a83dc817262df543b84b62b13ae03aecef420cbcb182cb7d6ffb5",
+      "selected_table_grade": "EXACT_SHARED_TEMPLATE_ROW",
+      "base": [
+        31,
+        50,
+        24,
+        22
+      ],
+      "elements": [
+        0,
+        40,
+        60,
+        0
+      ],
+      "skill_slots": [
+        1,
+        2,
+        640,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101880,
+      "observed_delta": -1,
+      "classification": "LOCAL_MINUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "key": "sb.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        },
+        {
+          "key": "sd.exe:484",
+          "name": "奈坎特",
+          "graphics": [
+            101123,
+            101686,
+            101789,
+            101837,
+            101880,
+            101901
+          ],
+          "alias": 28558,
+          "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        },
+        {
+          "key": "sb.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        },
+        {
+          "key": "sd.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101880,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1566,
+            "original_spr_segment_sha256": "a474a414ee27d38793c3ea790aba016ffd7d90fc333ba36aa8fbaa427acecdc2",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 575,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 484,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈坎特",
+            "alias": 28558,
+            "row_sha256": "85afa213f53eee4deab6e6deb029e21aef289c50e6f746ce61a2deaa106632e5"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101881,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1567,
+            "original_spr_segment_sha256": "16d6878a36d1eb47af227b2aaede8fbf970d0d4d171520dcf3fc239d6035a185",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 576,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          }
+        ]
+      },
+      "cn85_label_conversion": "奈坎特",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 427,
+          "label": "奈坎特",
+          "alias": 28558,
+          "row_sha256": "2dab4c13d0f080023fd95f21d28e575e52679e06e0c082f30ebeb8702f71636a",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 427,
+          "label": "奈坎特",
+          "alias": 28558,
+          "row_sha256": "2dab4c13d0f080023fd95f21d28e575e52679e06e0c082f30ebeb8702f71636a",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 484,
+          "label": "莫里卡奇",
+          "alias": 28638,
+          "row_sha256": "c5be807ce83ce2d3bdc86941f3ece6bf269b3a74f1f81328515ecedf45895131"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 484,
+          "label": "莫里卡奇",
+          "alias": 28638,
+          "row_sha256": "c5be807ce83ce2d3bdc86941f3ece6bf269b3a74f1f81328515ecedf45895131"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": "evidence/asset-comparison/TW-nayuluo-graphic-identity-boundary.json",
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 1187,
+      "name": "奈宇羅",
+      "graphic": 101882,
+      "row_sha256": "250cb22a52587535d94173e11ce7794d85922803989a4dfca58a929c910ba0df",
+      "selected_table_grade": "NO_SAME_ID_IN_SELECTED_MIXED25_TABLE",
+      "base": [
+        25,
+        43,
+        30,
+        26
+      ],
+      "elements": [
+        80,
+        0,
+        0,
+        20
+      ],
+      "skill_slots": [
+        1,
+        2,
+        640,
+        null,
+        null,
+        null,
+        null
+      ],
+      "positive_route_count": 0,
+      "observed_native_same_name_graphic": 101881,
+      "observed_delta": -1,
+      "classification": "LOCAL_MINUS_ONE_PATTERN",
+      "tw85_same_name": [
+        {
+          "key": "sa.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        },
+        {
+          "key": "sb.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        },
+        {
+          "key": "sd.exe:485",
+          "name": "奈宇羅",
+          "graphics": [
+            101124,
+            101687,
+            101790,
+            101838,
+            101881,
+            101902
+          ],
+          "alias": 28559,
+          "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+        }
+      ],
+      "tw85_other_name_same_graphic": [
+        {
+          "key": "sa.exe:486",
+          "name": "卡芙娜",
+          "graphics": [
+            101125,
+            101688,
+            101791,
+            101839,
+            101882,
+            101885,
+            101903
+          ],
+          "alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        },
+        {
+          "key": "sb.exe:486",
+          "name": "卡芙娜",
+          "graphics": [
+            101125,
+            101688,
+            101791,
+            101839,
+            101882,
+            101885,
+            101903
+          ],
+          "alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        },
+        {
+          "key": "sd.exe:486",
+          "name": "卡芙娜",
+          "graphics": [
+            101125,
+            101688,
+            101791,
+            101839,
+            101882,
+            101885,
+            101903
+          ],
+          "alias": 28583,
+          "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+        }
+      ],
+      "tw85_native_same_name_route": {
+        "graphic": 101881,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1567,
+            "original_spr_segment_sha256": "16d6878a36d1eb47af227b2aaede8fbf970d0d4d171520dcf3fc239d6035a185",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 576,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 485,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "奈宇羅",
+            "alias": 28559,
+            "row_sha256": "6bc15d82386dc0edec2165ce0ba124191b8cfe90b872cddacae7648b7c7dabd9"
+          }
+        ]
+      },
+      "tw85_native_target_graphic_route": {
+        "graphic": 101882,
+        "source_spr_occurrences": [
+          {
+            "source_occurrence_index": 1568,
+            "original_spr_segment_sha256": "dbbae665b316d9591efae8867e045ca70af9b77ea81b15cc863a40347f3d9a22",
+            "original_animation_header_count": 56
+          }
+        ],
+        "programs": [
+          {
+            "program": "sa.exe",
+            "slot": 486,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "卡芙娜",
+            "alias": 28583,
+            "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+          },
+          {
+            "program": "sb.exe",
+            "slot": 486,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "卡芙娜",
+            "alias": 28583,
+            "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+          },
+          {
+            "program": "sc.exe",
+            "slot": 577,
+            "status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+            "name": null,
+            "alias": null,
+            "row_sha256": null
+          },
+          {
+            "program": "sd.exe",
+            "slot": 486,
+            "status": "SOURCE_LOCAL_NAMED_ROUTE",
+            "name": "卡芙娜",
+            "alias": 28583,
+            "row_sha256": "6a4d00cf84db30286418821bd1fd929ff2ee00dc31aa561768411e078109dbc4"
+          }
+        ]
+      },
+      "cn85_label_conversion": "奈宇罗",
+      "cn85_same_label_alias_candidates": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 428,
+          "label": "奈宇罗",
+          "alias": 28559,
+          "row_sha256": "6d1bf4ecdac70dceffa9cc5fe0bbc2ea80c4344bebe4daf60bd24ce24766be23",
+          "native_selector_proven": false
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 428,
+          "label": "奈宇罗",
+          "alias": 28559,
+          "row_sha256": "6d1bf4ecdac70dceffa9cc5fe0bbc2ea80c4344bebe4daf60bd24ce24766be23",
+          "native_selector_proven": false
+        }
+      ],
+      "cn85_same_numeric_tw85_slot_counterexamples": [
+        {
+          "program": "sa_85_free.exe",
+          "slot": 485,
+          "label": "修卡",
+          "alias": 28639,
+          "row_sha256": "4e4a66241f21b9a15fd0fdcaec079cf1924f5ecc6e6771a541b73cddf221f2d6"
+        },
+        {
+          "program": "sa_25_payment.exe",
+          "slot": 485,
+          "label": "修卡",
+          "alias": 28639,
+          "row_sha256": "4e4a66241f21b9a15fd0fdcaec079cf1924f5ecc6e6771a541b73cddf221f2d6"
+        }
+      ],
+      "other_master_candidates": [],
+      "prior_documentary_ref": null,
+      "prior_native_ref": null,
+      "prior_nayuluo_ref": "evidence/asset-comparison/TW-nayuluo-graphic-identity-boundary.json",
+      "reverse_gap": true,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    }
+  ],
+  "summary": {
+    "role_positions": 15,
+    "observed_deltas": {
+      "1": 10,
+      "64": 1,
+      "-1": 4
+    },
+    "tw85_same_name_edges": 46,
+    "tw85_other_name_edges": 46,
+    "cn85_same_label_alias_edges": 30,
+    "cn85_numeric_slot_counterexamples": 30,
+    "reverse_gap_remaining": 42,
+    "cumulative_role_positions": 21,
+    "unclassified_role_positions": 21,
+    "official_identity_closures": 0,
+    "official_acquisition_closures": 0
+  },
+  "original_assets_published": false,
+  "original_runtime_executed": false,
+  "next": "Classify remaining 15 OTHER_NAME_GRAPHIC_ONLY and six NO_CLIENT_NAME_OR_GRAPHIC role positions; do not reassign any IDs or repeat these 15 without same-deployment evidence."
+}
