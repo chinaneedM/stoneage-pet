@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 131/132 period route boundary](evidence/asset-comparison/HF46-131-132-period-route-boundary-r1.json). Both named Lv1 泪之海 reports in Nov/Dec 2003 share yuhuashi textual lineage; 2007 enemy material report and 2020 奇肯沃 summer reward are separate. Six high-level group memberships have zero positive area routes; do not transfer late reward to 132. Historical index 85/102, 17 residuals. NEXT consolidate source-bounded residual worklist, then move to substantive incomplete PET field; no repeated web sweep or NPC transition.
+
 - [HF46 116/130 variant boundary](evidence/asset-comparison/HF46-116-130-variant-boundary-r1.json). Distinct saved panda and whale templates must not inherit adjacent variants' acquisition. 2012 named promotion excludes target 116 from its named pair; 2020 player list says 130 unavailable, not universal nonrelease. No independent qualified original source, no new asset decode. Historical index 85/102, 17 residuals. NEXT 131/132, then consolidate residual worklist and move to another substantive PET field rather than repeat identical searches.
 
 - [HF46 1099/1103 sea pet dojo boundary](evidence/asset-comparison/HF46-1099-1103-sea-dojo-boundary-r1.json). Legacy 17173 testing rows 320/321/322, 2020 blank or unavailable and 2024 player dojo reports are period-separated; duplicate 克利多斯 catalogue IDs remain unresolved. Reuse exact TW85 native names and groups 1229/1230. No new independent exact-name source, no actual grant closure. Historical index 85/102, 17 residuals. NEXT 116 歐胖達 / 130 奇路卡; reopen 1099/1103 only for original reward pool, identifiable receipt or same-build mapping.
