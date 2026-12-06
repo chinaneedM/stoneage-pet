@@ -1,0 +1,661 @@
+{
+  "schema": "stoneage.pet.hf17_duplicate_floor_loader_boundary.r1",
+  "date": "2026-12-06",
+  "scope": "Static later comparison loader selection semantics and impact on previously pinned first-Lv1 geometry. Not runtime or official deployment.",
+  "parent": {
+    "path": "evidence/asset-comparison/HF17-first-level1-route-priority-r1.json",
+    "blob": "7490a8ffcbe92f54705fc482a7999b1fd8462459"
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+    }
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "pins": {
+      "gmsv/src/map/readmap.c": "7fdadcc410cb6c16bc272f8e5465aacc6d5990ba",
+      "gmsv/src/util.c": "c1e0530194839585281288750fd37a566997f812",
+      "gmsv/setup.cf": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f"
+    }
+  },
+  "loader": {
+    "configured_dir": "data/map",
+    "enumeration": "recursive readdir with immediate descent and no explicit sorting in rrd/rgetFileName",
+    "successful_load": "MAP_readMapOne appends by MAP_mapnum_index only on success; header floor ID determines index, invalid tile/object image numbers reject file",
+    "lookup": "MAP_readMapDir iterates successfully appended entries in order and overwrites MAP_idjumptbl[MAP_map[i].id]; last successful registration wins",
+    "limits": "Actual directory order, full loader/image validation and process state unknown; no claim that either candidate actually loads."
+  },
+  "floors": [
+    {
+      "floor": 147,
+      "status": "CONFLICTING_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/147",
+          "blob": "9d79f1f3cbc6f8a048b94a409bbe4e7bb6dd84cd",
+          "width": 30,
+          "height": 30
+        },
+        {
+          "path": "gmsv/data/map/family/147",
+          "blob": "398152fa3fc915dfbb96c40ed231e1b052fa7ca2",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "same_blob": false
+    },
+    {
+      "floor": 200,
+      "status": "CONFLICTING_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "width": 30,
+          "height": 30
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "width": 800,
+          "height": 1200
+        }
+      ],
+      "same_blob": false
+    },
+    {
+      "floor": 5540,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/edenporu/5540",
+          "blob": "1e5ef257106e87343608fbd634bcbe4e91783f78",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "path": "gmsv/data/map/poru/5540",
+          "blob": "ddf6e3eea8cd02d700c166797b944e01c460a8ea",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "same_blob": false
+    },
+    {
+      "floor": 60009,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60009",
+          "blob": "8f74c94d40dbcf3fdb6fc954bc6813992dd87385",
+          "width": 60,
+          "height": 128
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60009",
+          "blob": "4f9e309dc8f73bebd4e322d5a30695bebeac42d9",
+          "width": 60,
+          "height": 128
+        }
+      ],
+      "same_blob": false
+    },
+    {
+      "floor": 60010,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60010",
+          "blob": "bf94f4a5dd95182a4c4968109e053942607cc7c6",
+          "width": 50,
+          "height": 50
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60010",
+          "blob": "9175454855a95537dd59e7ff7c7e6176393e5d1d",
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "same_blob": false
+    },
+    {
+      "floor": 60035,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60035",
+          "blob": "a6e540461beb19fc67b4197995c04b73403ab51d",
+          "width": 50,
+          "height": 100
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60035",
+          "blob": "a6e540461beb19fc67b4197995c04b73403ab51d",
+          "width": 50,
+          "height": 100
+        }
+      ],
+      "same_blob": true
+    },
+    {
+      "floor": 60036,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60036",
+          "blob": "149aaf79ff7397b97c70b3defca18542fb2d972d",
+          "width": 50,
+          "height": 50
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60036",
+          "blob": "149aaf79ff7397b97c70b3defca18542fb2d972d",
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "same_blob": true
+    },
+    {
+      "floor": 60052,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60052",
+          "blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "width": 60,
+          "height": 70
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60052",
+          "blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "width": 60,
+          "height": 70
+        }
+      ],
+      "same_blob": true
+    },
+    {
+      "floor": 60054,
+      "status": "MULTIPLE_FILES_SAME_HEADER_FIELDS",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60054",
+          "blob": "2b949c0ecb5e724e02d7d7dc8234e6c5ba3c4762",
+          "width": 90,
+          "height": 90
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60054",
+          "blob": "90ad6e0248f2250aec5996419eab58de071edcf6",
+          "width": 90,
+          "height": 90
+        }
+      ],
+      "same_blob": false
+    }
+  ],
+  "affected": [
+    {
+      "template_id": 14,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 2982,
+          "selected": 2911
+        }
+      ]
+    },
+    {
+      "template_id": 31,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 12566,
+          "selected": 11642
+        }
+      ]
+    },
+    {
+      "template_id": 32,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 12566,
+          "selected": 11642
+        }
+      ]
+    },
+    {
+      "template_id": 33,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 9840,
+          "selected": 9037
+        }
+      ]
+    },
+    {
+      "template_id": 62,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 7884,
+          "selected": 6175
+        }
+      ]
+    },
+    {
+      "template_id": 101,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 8784,
+          "selected": 8784
+        }
+      ]
+    },
+    {
+      "template_id": 103,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 23674,
+          "selected": 10597
+        }
+      ]
+    },
+    {
+      "template_id": 104,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 8784,
+          "selected": 8784
+        }
+      ]
+    },
+    {
+      "template_id": 181,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 5100,
+          "selected": 5100
+        }
+      ]
+    },
+    {
+      "template_id": 182,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 5100,
+          "selected": 5100
+        }
+      ]
+    },
+    {
+      "template_id": 191,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 1742,
+          "selected": 1742
+        }
+      ]
+    },
+    {
+      "template_id": 192,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 1155,
+          "selected": 1155
+        }
+      ]
+    },
+    {
+      "template_id": 211,
+      "floor": 200,
+      "prior_status": "NO_SELECTED_COORDINATES",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 43734,
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "template_id": 221,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 1539,
+          "selected": 1539
+        }
+      ]
+    },
+    {
+      "template_id": 224,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 7161,
+          "selected": 7071
+        }
+      ]
+    },
+    {
+      "template_id": 243,
+      "floor": 200,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 16688,
+          "selected": 13718
+        }
+      ]
+    },
+    {
+      "template_id": 292,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 10058,
+          "selected": 10058
+        }
+      ]
+    },
+    {
+      "template_id": 743,
+      "floor": 60009,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60009",
+          "blob": "8f74c94d40dbcf3fdb6fc954bc6813992dd87385",
+          "total": 340,
+          "selected": 340
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60009",
+          "blob": "4f9e309dc8f73bebd4e322d5a30695bebeac42d9",
+          "total": 340,
+          "selected": 340
+        }
+      ]
+    },
+    {
+      "template_id": 760,
+      "floor": 200,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/extra/200",
+          "blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total": 0,
+          "selected": 0
+        },
+        {
+          "path": "gmsv/data/map/jyaruga/jalga",
+          "blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total": 4216,
+          "selected": 4216
+        }
+      ]
+    },
+    {
+      "template_id": 796,
+      "floor": 60052,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60052",
+          "blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "total": 132,
+          "selected": 132
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60052",
+          "blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "total": 132,
+          "selected": 132
+        }
+      ]
+    },
+    {
+      "template_id": 812,
+      "floor": 60054,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/60054",
+          "blob": "2b949c0ecb5e724e02d7d7dc8234e6c5ba3c4762",
+          "total": 128,
+          "selected": 128
+        },
+        {
+          "path": "gmsv/data/map/EDEN/eden/dungeon/60054",
+          "blob": "90ad6e0248f2250aec5996419eab58de071edcf6",
+          "total": 128,
+          "selected": 128
+        }
+      ]
+    },
+    {
+      "template_id": 815,
+      "floor": 5540,
+      "prior_status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/edenporu/5540",
+          "blob": "1e5ef257106e87343608fbd634bcbe4e91783f78",
+          "total": 1833,
+          "selected": 1833
+        },
+        {
+          "path": "gmsv/data/map/poru/5540",
+          "blob": "ddf6e3eea8cd02d700c166797b944e01c460a8ea",
+          "total": 1833,
+          "selected": 1833
+        }
+      ]
+    },
+    {
+      "template_id": 817,
+      "floor": 5540,
+      "prior_status": "PARTIALLY_SELECTED",
+      "candidates": [
+        {
+          "path": "gmsv/data/map/EDEN/edenporu/5540",
+          "blob": "1e5ef257106e87343608fbd634bcbe4e91783f78",
+          "total": 1763,
+          "selected": 1685
+        },
+        {
+          "path": "gmsv/data/map/poru/5540",
+          "blob": "ddf6e3eea8cd02d700c166797b944e01c460a8ea",
+          "total": 1763,
+          "selected": 1685
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "duplicate_floor_ids": 9,
+    "dimension_conflict_floors": 2,
+    "same_blob_floors": 3,
+    "distinct_blob_floors": 6,
+    "first_reference_templates": 23,
+    "floor200_templates": 18,
+    "floor200_large_only_selected": 17,
+    "floor200_neither_selected": 1,
+    "official_closures": 0
+  },
+  "limits": [
+    "Header candidates cover the prior HF18 report, not all possible official releases or full original map inventory.",
+    "Equal dimensions are not byte equivalence; identical blob pairs only collapse byte identity, not provenance or runtime validation.",
+    "Counts reuse accepted prior coordinate receipts; no newly executed game, no loaded-map claim, no walkability or official capture proof.",
+    "The two dimension-conflict floors are 147 and 200; floor147 has no affected first references in this bounded parent but remains relevant to alternate routes."
+  ],
+  "next": "Independently verify pins and loader anchors; preserve all candidates, no repeat of geometry. Reopen loaded-map identity only with actual directory/load receipt or original deployment."
+}
