@@ -30,6 +30,18 @@ jobs:
             tools/stoneage_pet_growth_model.py
             tools/stoneage_player_growth_model.py
           sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gavinlinasd/StoneAge
+          ref: 1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56
+          path: comparison
+          persist-credentials: false
+          sparse-checkout: |
+            gmsv/data/enemybase1.txt
+            gmsv/src/char/enemy.c
+            gmsv/src/include/enemy.h
+            gmsv/setup.cf
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
