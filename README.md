@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [CN2003 gorilla period panel crosscheck](evidence/asset-comparison/CN2003-gorilla-period-panel-crosscheck.json): July 2003 mainland 6.0 reported gold 66/16/10/9 and white 62/14/10/7 (Lv1 context inferred for white). Later template 768/766 joint matches 37/36 of 178,750 compositions each; 19/18 distinct internal vectors. January cross-region white HP maximum 61 conflicts with July 62; preserve gold coordinate Y27 vs saved Y37 and white exact rectangle. No verified growth range, capture or same-deployment closure. Independent Python gate required. NEXT distinct original/period numeric field, no repeat.
+
 - [JP 2007 bag targets and player panels](evidence/source-screen/JP2007-bag-panel-witness.json): 2006-12-26 shop renewal documents planned partial/full pool disclosure, but the full lists remain missing. Four existing R96 promotion names match later fan album labels 113/142/148/154. Three actual rendered screenshots show Lv19 HP/ATK/DEF/AGI 197/42/38/39, 252/48/37/31 and 223/57/19/37; 142 has no linked detail. No verified birth, growth, same-build identity or official grant, no raw image SHA. NEXT distinct original PC evidence; no repeat of these screenshots.
 
 - [JP 2005–2006 unnamed acquisition context](evidence/source-screen/JP2005-2006-unnamed-pet-acquisition-context.json): three bounded new period article IDs (September 2005 Lv1 bag campaign, May 2006 capture handover, October 2006 red small dinosaur naming contest with 1+10 announced awards). The November two unnamed bag pets already occur in PET26 and are reused, not counted again. No named species or actual grant closure; rendered text only, no raw source bytes. NEXT distinct named result or original-client binding, otherwise another substantive field.
