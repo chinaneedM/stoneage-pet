@@ -1,0 +1,170 @@
+{
+  "schema": "stoneage.pet.hf17_missing_header_cross_carrier_dimensions.r1",
+  "date": "2026-12-06",
+  "scope": "Cross-carrier dimension evidence for 13 first Lv1 references with no same-carrier header; not an official or same-deployment map join.",
+  "parent": {
+    "path": "evidence/asset-comparison/HF17-first-level1-route-priority-r1.json",
+    "blob": "7490a8ffcbe92f54705fc482a7999b1fd8462459"
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328",
+      "research/recovered/STONEAGE-HISTORICAL-MAPEXE-INVENTORY-R1.txt": "09a596daa9e760ffb972f0910f27019901ea8c85",
+      "research/recovered/STONEAGE-MAP-SCENE-MODULE-04-955-ORIGINAL-DAT-4166-RD-PIXEL-INDEX-R1.json": "1ef8c004179128ea44ffa4fb4259748bc8c83911"
+    }
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "pins": {
+      "gmsv/data/encount.txt": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f"
+    }
+  },
+  "period_archive": {
+    "capture": "20030623234451",
+    "url": "https://web.archive.org/web/20030623234451id_/http://www.wuxitianlong.com:80/sa/map.exe",
+    "archive_sha256": "372426e46765a1cf479041bdafc1d3e58fb019117d00d0b43d6a5f796620776e",
+    "scope": "Previously recovered third-party period archive; reuse derived inventory, no new raw-byte retrieval."
+  },
+  "mixed_client_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "rows": [
+    {
+      "floor": 816,
+      "template_ids": [
+        2,
+        34,
+        102,
+        112
+      ],
+      "source_filename": "816.dat",
+      "source_bytes": 194408,
+      "matching_full_file_sha256": "6dde05364ddc0d4c2c98bf5dc5b9e3b03b72b2f9efdd44b07fd1379757471b80",
+      "dimensions": [
+        180,
+        180
+      ],
+      "target_ordinal": 856,
+      "area_rows": [
+        [
+          856,
+          909,
+          1,
+          [
+            1,
+            1,
+            180,
+            180
+          ]
+        ],
+        [
+          857,
+          910,
+          10,
+          [
+            14,
+            78,
+            109,
+            169
+          ]
+        ],
+        [
+          963,
+          1027,
+          20,
+          [
+            60,
+            79,
+            106,
+            93
+          ]
+        ]
+      ],
+      "conditional_clipped_coordinates": 32041,
+      "conditional_winner_coordinates": {
+        "856": 23209,
+        "857": 8127,
+        "963": 705
+      }
+    },
+    {
+      "floor": 8016,
+      "template_ids": [
+        811,
+        813,
+        814
+      ],
+      "source_filename": "8016.dat",
+      "source_bytes": 21608,
+      "matching_full_file_sha256": "dfa7340f720c8864d9f6343f92ce70a04a4e823ab7b896e9ed2aee81e868b1e4",
+      "dimensions": [
+        60,
+        60
+      ],
+      "target_ordinal": 918,
+      "area_rows": [
+        [
+          918,
+          976,
+          10,
+          [
+            1,
+            1,
+            60,
+            60
+          ]
+        ]
+      ],
+      "conditional_clipped_coordinates": 3481,
+      "conditional_winner_coordinates": {
+        "918": 3481
+      }
+    },
+    {
+      "floor": 9000,
+      "template_ids": [
+        12,
+        171,
+        173,
+        253,
+        274,
+        312
+      ],
+      "source_filename": null,
+      "source_bytes": null,
+      "matching_full_file_sha256": null,
+      "dimensions": null,
+      "target_ordinal": 987,
+      "area_rows": [
+        [
+          987,
+          1057,
+          100,
+          [
+            56,
+            13,
+            76,
+            46
+          ]
+        ]
+      ],
+      "conditional_clipped_coordinates": null,
+      "conditional_winner_coordinates": null
+    }
+  ],
+  "summary": {
+    "same_carrier_header_missing_templates": 13,
+    "distinct_missing_floors": 3,
+    "cross_carrier_exact_hash_matches": 2,
+    "templates_with_conditional_dimension_evidence": 7,
+    "templates_without_dimension_evidence_in_checked_inventories": 6,
+    "official_closures": 0
+  },
+  "limits": [
+    "The historical map.exe and mixed25 derived inventories independently record identical map bytes by SHA256; no new original byte read, no independent distribution lineage claim.",
+    "Same numeric floor and matching dimensions are not a server/client deployment bridge. All 13 original same-carrier header gaps remain unchanged.",
+    "Conditional zero-based rectangle and priority semantics are those of the later comparison code, not independently verified historical client coordinate semantics; no walkability or capture claim.",
+    "9000 absence scoped to the three checked inventories, not universal absence."
+  ],
+  "next": "Seek distinct original PC acquisition or map 9000 evidence; do not repeat two cross-carrier dimension checks or promote conditional map geometry to official capture."
+}
