@@ -1,0 +1,428 @@
+{
+  "schema": "stoneage.pet.hf89_eight_special_skill_effect_context.r1",
+  "date": "2026-12-06",
+  "pet_base": "28b405c020c8747a9ed4ff56334fe0a07464fae2",
+  "governance": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json": "6be7a836aeaa3d9ae8178c749aa487cdb65ffa4b",
+    "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json": "0005e7d7943907c01024f5dd24132b126e4bb3f3"
+  },
+  "pet_pins": {
+    "evidence/asset-comparison/MIXED25-special-skill-option-projection.json": "b2b0b462d60fb45ec73859b1e341727f9e3790d9",
+    "evidence/asset-comparison/MIXED25-compound-skill-option-projection.json": "9ac5c1bba4ddbe093ebb6bc0e8b44ad3573e1bb4",
+    "evidence/asset-comparison/MIXED25-combined-magic-reference-links.json": "db9bf788e1867f4006df95aef810a66977f23ac4"
+  },
+  "scope": "Eight skills lacking witnesses in immutable HF89; direct read of undated player reference pages from one site, not eight independent sources. Later receipts may already include the same pages; no novelty count or change to historical HF89 census.",
+  "pages": [
+    {
+      "id": 64,
+      "label": "妖惑",
+      "pets": [
+        "人魚系"
+      ],
+      "effect": {
+        "kind": "PROBABILISTIC_FRIENDLY_ATTACK",
+        "attack_percent": -30,
+        "defense_percent": -40
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=64",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 70,
+      "label": "難得糊塗",
+      "pets": [
+        "倫迪"
+      ],
+      "effect": {
+        "kind": "RANDOM_STATUS_OR_RECOVERY"
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=70",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 130,
+      "label": "蠱惑",
+      "pets": [
+        "卡蘿麗",
+        "卡芙娜"
+      ],
+      "effect": {
+        "kind": "ENEMY_PET_ATTACK_OWN_SIDE",
+        "loyalty_below": 40
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=130",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 133,
+      "label": "撼甲一擊",
+      "pets": [
+        "奈坎特",
+        "奈宇羅"
+      ],
+      "effect": {
+        "kind": "DEFENSE_BYPASS_FRONT_BACK",
+        "attack_percent": 30,
+        "defense_percent": -50
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=133",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 138,
+      "label": "逆轉",
+      "pets": [
+        "哈沃斯",
+        "哈沃恩"
+      ],
+      "effect": {
+        "kind": "ELEMENT_REVERSAL",
+        "target": "SINGLE"
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=138",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 142,
+      "label": "淨化之舞",
+      "pets": [
+        "巴特",
+        "巴雅"
+      ],
+      "effect": {
+        "kind": "STATUS_RECOVERY",
+        "target": "ONE_SIDE_ALL",
+        "scope": "ALL_STATUS"
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=142",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 145,
+      "label": "群蜂亂舞改",
+      "pets": [
+        "沃斯姆",
+        "沃克"
+      ],
+      "effect": {
+        "kind": "PARALYSIS",
+        "attack_percent": -30,
+        "reported_turns": 2,
+        "target": "ALL"
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=145",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    },
+    {
+      "id": 150,
+      "label": "烏力化",
+      "pets": [
+        "烏力王"
+      ],
+      "effect": {
+        "kind": "TEMPORARY_ULI_TRANSFORMATION",
+        "duration": null
+      },
+      "url": "https://web.welovesa.com/petskill.php?petskill_id=150",
+      "lines": [
+        57,
+        63
+      ],
+      "access": "DIRECT_RENDERED_TEXT",
+      "publication_date": null,
+      "reported_birth_skill": true
+    }
+  ],
+  "rows": [
+    {
+      "skill_id": 625,
+      "name": "媚惑術",
+      "definition_sha256": "1a5735773ec59e81273aef209e2e45ef81e7b0d2de80bab57ebd32ea4f3a1b99",
+      "callback": "PETSKILL_BecomeFox",
+      "configured_positions": [
+        {
+          "template_id": 148,
+          "name": "弗麗雅"
+        },
+        {
+          "template_id": 149,
+          "name": "弗麗露"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "magic_ids": [],
+      "saved_marker_values": null,
+      "saved_battle_model": null,
+      "grade": "NO_EXACT_EFFECT_REFERENCE",
+      "pages": [
+        64,
+        130
+      ],
+      "note": "妖惑 is restricted to mermaids; 蠱惑 names 卡蘿麗/卡芙娜. Neither establishes 媚惑術 or 弗麗雅/弗麗露.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 627,
+      "name": "難得糊塗",
+      "definition_sha256": "8af1f89a1f62b7bfecba2b14091f42aede289557e4b91fdd7cb5beaa90067a6b",
+      "callback": "PETSKILL_Combined",
+      "configured_positions": [
+        {
+          "template_id": 160,
+          "name": "倫迪"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "edc61332cbc425bd8a4796b40a9100f095499a8720bf8f914d4d4726b5326d3c",
+      "magic_ids": [
+        21,
+        139,
+        159,
+        169,
+        179,
+        189
+      ],
+      "saved_marker_values": {},
+      "saved_battle_model": null,
+      "grade": "EXACT_LABEL_AND_PET_CONTEXT",
+      "pages": [
+        70
+      ],
+      "note": "Random abnormal-state application or recovery. Saved Combined list includes HP recovery 100 and five status-change magic IDs; recovery meaning is narrower in the saved projection, no random weights verified.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 631,
+      "name": "烏力化",
+      "definition_sha256": "094304948168806b58e43ebc7b8c4ab0424ade481a6eabb82b44ed5e771c2054",
+      "callback": "PETSKILL_BecomePig",
+      "configured_positions": [
+        {
+          "template_id": 170,
+          "name": "烏力王"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "d85413c542901fa592fc345cbaf6e7c3a0d186eb44ed86ffe12c028a5fdbe04e",
+      "magic_ids": [],
+      "saved_marker_values": {},
+      "saved_battle_model": null,
+      "grade": "EXACT_LABEL_AND_PET_CONTEXT",
+      "pages": [
+        150
+      ],
+      "note": "Temporary Uli transformation; no exact duration, probability or original handler established.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 632,
+      "name": "逆轉",
+      "definition_sha256": "9e3a97082cbe0af0451b68d15cd841d2dd37d440f4467395d0b9f4dd870f8933",
+      "callback": "PETSKILL_Combined",
+      "configured_positions": [
+        {
+          "template_id": 176,
+          "name": "哈沃恩"
+        },
+        {
+          "template_id": 177,
+          "name": "哈沃斯"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "a62d9d9c5ecf463dfbaff7ee5f92ff027c7b014904241b559831cba864a02002",
+      "magic_ids": [
+        240
+      ],
+      "saved_marker_values": {},
+      "saved_battle_model": null,
+      "grade": "EXACT_LABEL_AND_PET_CONTEXT",
+      "pages": [
+        138
+      ],
+      "note": "Single-target element reversal, consistent with saved candidate MAGIC_AttReverse.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 635,
+      "name": "黑烏力化",
+      "definition_sha256": "56c48c875a097cbc9a9bbe9b16067a84415caa6c8027cf6ea63b7430c5d1fdfe",
+      "callback": "PETSKILL_BecomePig",
+      "configured_positions": [
+        {
+          "template_id": 1147,
+          "name": "黑烏力王"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "6f95294f982d8aa64e4b05f1b4a991463fc62c391d8a90ebb8ae02aecaa4814a",
+      "magic_ids": [],
+      "saved_marker_values": {},
+      "saved_battle_model": null,
+      "grade": "NO_EXACT_EFFECT_REFERENCE",
+      "pages": [
+        150
+      ],
+      "note": "Ordinary 烏力化 is not 黑烏力化. Same callback but distinct option hashes and byte lengths.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 637,
+      "name": "淨化之舞",
+      "definition_sha256": "771e3eeb203e52da0a8a3de70343123114fd15b966843c622c196663a2f9d680",
+      "callback": "PETSKILL_Combined",
+      "configured_positions": [
+        {
+          "template_id": 1180,
+          "name": "巴雅"
+        },
+        {
+          "template_id": 1181,
+          "name": "巴特"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "449f3b09480c3de8c57c76cb1226ec0da407f02450004f99cdf01cf9fa6437f5",
+      "magic_ids": [
+        61
+      ],
+      "saved_marker_values": {},
+      "saved_battle_model": null,
+      "grade": "EXACT_LABEL_AND_PET_CONTEXT",
+      "pages": [
+        142
+      ],
+      "note": "One side all targets, all abnormal states; saved magic 61 is status recovery, complete state coverage and side selection not established.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 638,
+      "name": "群蜂亂舞",
+      "definition_sha256": "6c6afa8759e172929e2b7123055050dded871abb75c53588d508cf9da1ffd13d",
+      "callback": "PETSKILL_BattleModel",
+      "configured_positions": [
+        {
+          "template_id": 1178,
+          "name": "沃克比"
+        },
+        {
+          "template_id": 1179,
+          "name": "沃斯姆"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "690101963c1d05be1151cc54644e453c5a96c4e03eaf6b8dd6cbfd406d9a50a4",
+      "magic_ids": [],
+      "saved_marker_values": {},
+      "saved_battle_model": {
+        "first_two_integer_fields": true,
+        "attack_type": 5,
+        "object_count": 4,
+        "field6_modifiers": [
+          {
+            "position": 1,
+            "attribute": "attack",
+            "percent": true,
+            "value": -30
+          }
+        ]
+      },
+      "grade": "RELATED_MODIFIED_LABEL_NOT_EQUIVALENT",
+      "pages": [
+        145
+      ],
+      "note": "群蜂亂舞改 differs from 群蜂亂舞; page lists 沃斯姆 and 沃克, not exact 沃克比. Attack -30 agrees with saved field6 marker only; two-round paralysis not verified.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    },
+    {
+      "skill_id": 640,
+      "name": "憾甲一擊",
+      "definition_sha256": "1b6791a2b129246d718dcddded02df57b28acbeff4206cf07efd820a73f13f83",
+      "callback": "PETSKILL_Regret",
+      "configured_positions": [
+        {
+          "template_id": 1186,
+          "name": "奈坎特"
+        }
+      ],
+      "prior_period_witness_count": 0,
+      "saved_option_sha256": "80b8d08b22c64f3c874c6938ae2ac219de90e983a77f68e1adce1f35dd57c31b",
+      "magic_ids": [],
+      "saved_marker_values": {
+        "attack_pct": 30
+      },
+      "saved_battle_model": null,
+      "grade": "SPELLING_VARIANT_WITH_PARTIAL_PET_MATCH",
+      "pages": [
+        133
+      ],
+      "note": "撼甲一擊 versus 憾甲一擊; 奈坎特 common, 奈宇羅 not in this saved skill cohort. +30 attack marker matches; -50 defense, defense bypass and front/back targeting unverified.",
+      "official_runtime_verified": false,
+      "official_birth_skill_verified": false
+    }
+  ],
+  "summary": {
+    "skills": 8,
+    "configured_positions": 12,
+    "exact_label_and_pet_context": 4,
+    "spelling_variant_partial_pet_match": 1,
+    "related_modified_label": 1,
+    "no_exact_effect_reference": 2,
+    "direct_pages": 8,
+    "new_independent_sources_verified": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Distinct dated original operator/player evidence or matching original skill handler for 625/635 and unresolved variant effects; no repeat of these undated pages or promotion of web IDs to internal IDs."
+}

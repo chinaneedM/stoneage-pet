@@ -1,0 +1,32 @@
+name: PET HF89 skill effect context
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF89-eight-special-skill-effect-context-r1.json'
+      - 'tools/verify_pet_hf89_skill_effect_context.py'
+      - '.github/workflows/pet-hf89-skill-effect-context.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            research/pets/PET-HIGH-FIRST-89-SPECIAL-SKILL-PERIOD-REFERENCES-R1.json
+            research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_hf89_skill_effect_context.py
