@@ -1,0 +1,791 @@
+{
+  "schema": "stoneage.pet.hf46_residual_consolidation.r1",
+  "date": "2026-12-06",
+  "pet_base": "caa024883d26a2b7c436712708d73c3e858400b1",
+  "pet_base_tree": "63c26626967ee5aee9ee68fa2014cfdb74dc3392",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "governance_tree": "0c2a0069248bc2d6b08d1714c01c00594c0cb761",
+  "pins": [
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-87-RESIDUAL-ACQUISITION-RECONCILIATION-R1.json",
+      "blob": "a18c6d69c49069f54e4139f916e64d90d387dbfd"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-116-130-variant-boundary-r1.json",
+      "blob": "2413284b09afaa44bf248607d36ad9e618af3970"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-131-132-period-route-boundary-r1.json",
+      "blob": "076a1bb117d0153ca09f670b0d96eb977cd83e56"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-2025-fox-enhancement-readback-r1.json",
+      "blob": "8027537ddc79613c33044e0b5df78e2cdcda5bc4"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-797-809-period-route-boundary-r1.json",
+      "blob": "ca5bbf77828aa0b8418908beca9644e4323ff66d"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-822-sot-reward-boundary-r1.json",
+      "blob": "9efcee1643165747c22db71e036ae23c4d64fbdf"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-zoo-return-854-context-r1.json",
+      "blob": "df3050cf0db79b8606b0b21a63fe9dec4c98cc25"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-2025-gugua-task-handover-readback-r1.json",
+      "blob": "32f5c0eea7c12e683a7d23cf7279f6cae96a26e0"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-laibi-buluoduoduo-quest-handover-r1.json",
+      "blob": "ac952d84401dbd322f8e166b3d072a6eb2fe5932"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-egg-melra-source-boundary-r1.json",
+      "blob": "abd06c6efe85f4b6977fc060bd5f40710ab6bc68"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-1099-1103-sea-dojo-boundary-r1.json",
+      "blob": "57db7ae7de7c7c3c824c18c0bacc24d2efc7ed1e"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-dojo-reward-evidence-readback-r1.json",
+      "blob": "8032d648a267d3864e4c6387a5eca2e03522ac7c"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+      "blob": "aed35534eee9f7715553ed3ebee7b4503d311e60"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json",
+      "blob": "830f627011d434fd41cc69ef2cdc0608526d68cf"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "research/pets/PET-ATLAS-R101-REVERSE-TEMPLATE-AUDIT-R1.json",
+      "blob": "ce2bea4fb5352738d076e70c4901accbd898b6d9"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "imports/active-atlas-dependencies-r1.json",
+      "blob": "6d259318216034684d22267b94ebf5ee2be53e4b"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "tools/stoneage_pet_gap_queue.py",
+      "blob": "3d6a6881a65edebef412f5b16c3c08fcba7f010a"
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 116,
+      "name": "歐胖達",
+      "graphic": 101714,
+      "row_sha256": "7e0be0c479dcc2cffd1bc456e3be76d137fd1a5406c64f76ec84f81ba620ff24",
+      "selected_instances": [
+        {
+          "instance_id": 2398,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "DISTINCT_VARIANT_NO_QUALIFIED_ROUTE",
+      "context": "2012 reward names adjacent variants, not this template",
+      "reopen_on": "Dated original grant/capture identifying 116 by name and variant",
+      "receipt": "evidence/asset-comparison/HF46-116-130-variant-boundary-r1.json",
+      "receipt_blob": "2413284b09afaa44bf248607d36ad9e618af3970",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 130,
+      "name": "奇路卡",
+      "graphic": 101712,
+      "row_sha256": "1b2d3564b013022bbccb998ac1ad99283af16cdb65ad2ce632c04e0ca9b9866d",
+      "selected_instances": [
+        {
+          "instance_id": 2414,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "DISTINCT_VARIANT_NO_QUALIFIED_ROUTE",
+      "context": "Later player list marks unavailable, not proof of universal nonrelease",
+      "reopen_on": "Original same-build positive capture/grant for this variant",
+      "receipt": "evidence/asset-comparison/HF46-116-130-variant-boundary-r1.json",
+      "receipt_blob": "2413284b09afaa44bf248607d36ad9e618af3970",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 131,
+      "name": "奇肯沃",
+      "graphic": 101717,
+      "row_sha256": "9ed781c238b7698a7aa5801d34f88dfc6009904c80c6222dea92415896633ed4",
+      "selected_instances": [
+        {
+          "instance_id": 2415,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        },
+        {
+          "instance_id": 2429,
+          "level": [
+            150,
+            200
+          ],
+          "pet_flag": 0
+        },
+        {
+          "instance_id": 2431,
+          "level": [
+            131,
+            140
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "NAMED_LV1_APPEARANCE_AND_LATE_EVENT",
+      "context": "2003 one textual lineage, 2020 summer reward report; high-level groups have no positive area",
+      "reopen_on": "Same-build Lv1 area or identifiable original event grant",
+      "receipt": "evidence/asset-comparison/HF46-131-132-period-route-boundary-r1.json",
+      "receipt_blob": "076a1bb117d0153ca09f670b0d96eb977cd83e56",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 132,
+      "name": "奇肯克奈",
+      "graphic": 101718,
+      "row_sha256": "8f7f5354f99a64cd42cc9182c564756ef3715169c217506e0ae5fea64df90187",
+      "selected_instances": [
+        {
+          "instance_id": 2416,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        },
+        {
+          "instance_id": 2430,
+          "level": [
+            150,
+            200
+          ],
+          "pet_flag": 0
+        },
+        {
+          "instance_id": 2432,
+          "level": [
+            131,
+            140
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "NAMED_LV1_APPEARANCE",
+      "context": "2003 one textual lineage; no verified 2020 reward for this variant",
+      "reopen_on": "Same-build Lv1 area or independently identifiable capture",
+      "receipt": "evidence/asset-comparison/HF46-131-132-period-route-boundary-r1.json",
+      "receipt_blob": "076a1bb117d0153ca09f670b0d96eb977cd83e56",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 147,
+      "name": "佛克斯",
+      "graphic": 101748,
+      "row_sha256": "fd3180b3ae38bfdd40fc0138d715b5e0f2e5e27b92ebf2d1896008c5c6d8d07e",
+      "selected_instances": [
+        {
+          "instance_id": 2461,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "VERIFIED_LATE_ENHANCEMENT_CONTEXT_ONLY",
+      "context": "2025 original operator notice and player panel show enhancement of existing pet; base acquisition unknown",
+      "reopen_on": "Original unenhanced acquisition or identifiable base-pet capture",
+      "receipt": "evidence/asset-comparison/HF46-2025-fox-enhancement-readback-r1.json",
+      "receipt_blob": "8027537ddc79613c33044e0b5df78e2cdcda5bc4",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 797,
+      "name": "哥斯哥斯",
+      "graphic": 100892,
+      "row_sha256": "c8328dbeb1d5b77658242a1094b1d643fa3898070362d0240a7ed7cb5d38c134",
+      "selected_instances": [
+        {
+          "instance_id": 1630,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "OPERATOR_NAMED_ROUTE_CONTEXT",
+      "context": "2017 Dadi operator list explicitly names 庫塔伊 B3-4; 2003 encounter/drop not capture; native ID not bound",
+      "reopen_on": "Same-deployment template binding or actual identifiable capture",
+      "receipt": "evidence/asset-comparison/HF46-797-809-period-route-boundary-r1.json",
+      "receipt_blob": "ca5bbf77828aa0b8418908beca9644e4323ff66d",
+      "additional_receipts": [
+        "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+        "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json"
+      ],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 809,
+      "name": "瑞里西爾",
+      "graphic": 100904,
+      "row_sha256": "ce6dafdb18b96d79e8bbf87bd1b2d1515d2a00632a83baedb54b81dd71de6beb",
+      "selected_instances": [
+        {
+          "instance_id": 1642,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        },
+        {
+          "instance_id": 2187,
+          "level": [
+            101,
+            110
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "SAME_ID_DIFFERENT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "OPERATOR_NAMED_ROUTE_WITH_MASTER_CONFLICT",
+      "context": "2017 Dadi list explicitly names 斯洛克 B6; ride certificate separate; saved template tail differs",
+      "reopen_on": "Exact same-deployment master row plus positive area/grant or identifiable capture",
+      "receipt": "evidence/asset-comparison/HF46-797-809-period-route-boundary-r1.json",
+      "receipt_blob": "ca5bbf77828aa0b8418908beca9644e4323ff66d",
+      "additional_receipts": [
+        "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+        "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json"
+      ],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 822,
+      "name": "諾克斯",
+      "graphic": 100917,
+      "row_sha256": "6d117fe7b62d3fb87819af406bb078bdbd810bbe2d1d07ca77f5ac6a07d4280c",
+      "selected_instances": [
+        {
+          "instance_id": 1655,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "OPERATOR_NAMED_SOT_ROUTE_CONTEXT",
+      "context": "2017 Dadi operator list explicitly names SOT C reward; 2001 official named catalogue, 2003/2015 four-pet lists separate",
+      "reopen_on": "Original reward dispatch or identifiable grant with template binding",
+      "receipt": "evidence/asset-comparison/HF46-822-sot-reward-boundary-r1.json",
+      "receipt_blob": "9efcee1643165747c22db71e036ae23c4d64fbdf",
+      "additional_receipts": [
+        "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+        "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json"
+      ],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 854,
+      "name": "動物園養的拉斯基",
+      "graphic": 100853,
+      "row_sha256": "55a80d138a068cdfcad57f34e99d4d64dd0e90a62871bc616cc291d1f3d7b379",
+      "selected_instances": [
+        {
+          "instance_id": 1733,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "TEMPORARY_ZOO_RETURN_CANDIDATE",
+      "context": "2003 named Lv1 panel and later task return guide; distinct ordinary 758",
+      "reopen_on": "Same-build grant/removal or independent permanent acquisition",
+      "receipt": "evidence/asset-comparison/HF46-zoo-return-854-context-r1.json",
+      "receipt_blob": "df3050cf0db79b8606b0b21a63fe9dec4c98cc25",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 913,
+      "name": "古瓜",
+      "graphic": 100015,
+      "row_sha256": "f9664e606019d1874649c34bdb6aab676c13cd9c82d27b81818778d94c60c97e",
+      "selected_instances": [
+        {
+          "instance_id": 1816,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "TEMPORARY_GUGUA_LV1_CANDIDATE",
+      "context": "Illustrated 2025 first handover stage; distinct graphic",
+      "reopen_on": "Same-build handover script or evidence of permanent possession",
+      "receipt": "evidence/asset-comparison/HF46-2025-gugua-task-handover-readback-r1.json",
+      "receipt_blob": "32f5c0eea7c12e683a7d23cf7279f6cae96a26e0",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 914,
+      "name": "古瓜",
+      "graphic": 100018,
+      "row_sha256": "8b6beaa55d514393dbd1681b3883d2aa4e4389e1fb088f718949219f8e85bc99",
+      "selected_instances": [
+        {
+          "instance_id": 1818,
+          "level": [
+            100,
+            100
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "TEMPORARY_GUGUA_LV100_CANDIDATE",
+      "context": "Illustrated 2025 second handover stage; distinct graphic",
+      "reopen_on": "Same-build handover script or evidence of permanent possession",
+      "receipt": "evidence/asset-comparison/HF46-2025-gugua-task-handover-readback-r1.json",
+      "receipt_blob": "32f5c0eea7c12e683a7d23cf7279f6cae96a26e0",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 966,
+      "name": "萊比",
+      "graphic": 100821,
+      "row_sha256": "6fdf44c24743488ec9bae9095d59fe2873e38d22ab3c807c348374442ce800d6",
+      "selected_instances": [
+        {
+          "instance_id": 1929,
+          "level": [
+            50,
+            50
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "TEMPORARY_LAIBI_TRANSFER_CANDIDATE",
+      "context": "Illustrated Lv50 receipt and Lv60 exchange; not independent permanent pet",
+      "reopen_on": "Original grant/removal or identifiable same-build task runtime",
+      "receipt": "evidence/asset-comparison/HF46-laibi-buluoduoduo-quest-handover-r1.json",
+      "receipt_blob": "ac952d84401dbd322f8e166b3d072a6eb2fe5932",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 1042,
+      "name": "布洛多多",
+      "graphic": 100908,
+      "row_sha256": "19b7c59d8c8a7ce6bd2cde9e8e82ef8ccd40b0d3d3239ea7b3839a41e83ee201",
+      "selected_instances": [
+        {
+          "instance_id": 2048,
+          "level": [
+            20,
+            20
+          ],
+          "pet_flag": 0
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "TEMPORARY_BULUODUODUO_TRANSFER_CANDIDATE",
+      "context": "Illustrated Lv20 receipt; historical return threshold 50 versus 80",
+      "reopen_on": "Original grant/removal and threshold mapping",
+      "receipt": "evidence/asset-comparison/HF46-laibi-buluoduoduo-quest-handover-r1.json",
+      "receipt_blob": "ac952d84401dbd322f8e166b3d072a6eb2fe5932",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 1045,
+      "name": "寵物蛋",
+      "graphic": 101489,
+      "row_sha256": "07657ddf2565077f88cbff68b846e158740513895201fac4c69b70ec12b9fe25",
+      "selected_instances": [
+        {
+          "instance_id": 2055,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "EGG_INTERMEDIATE_MAPPING_UNKNOWN",
+      "context": "Original add-egg symbol and later code separate; no exact hatch output",
+      "reopen_on": "Original grant and hatch output mapping or identifiable native hatch observation",
+      "receipt": "evidence/asset-comparison/HF46-egg-melra-source-boundary-r1.json",
+      "receipt_blob": "abd06c6efe85f4b6977fc060bd5f40710ab6bc68",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 1099,
+      "name": "華雷斯",
+      "graphic": 101545,
+      "row_sha256": "a02886f3e266213a70aba64bf596b4d71dc9da24620e578442f1aa6333ae17cc",
+      "selected_instances": [
+        {
+          "instance_id": 2127,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "VERIFIED_PORTRAIT_IDENTITY_NO_GRANT",
+      "context": "320 exact native portrait link; 2024-07-29 named player dojo report, no dispatch",
+      "reopen_on": "Server-specific original reward pool and exact grant mapping or identifiable receipt",
+      "receipt": "evidence/asset-comparison/HF46-1099-1103-sea-dojo-boundary-r1.json",
+      "receipt_blob": "57db7ae7de7c7c3c824c18c0bacc24d2efc7ed1e",
+      "additional_receipts": [
+        "evidence/asset-comparison/HF46-dojo-reward-evidence-readback-r1.json"
+      ],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 1103,
+      "name": "克利多斯",
+      "graphic": 101546,
+      "row_sha256": "a8628f2e007d456277c8b578f0c1947899e43ecb31eb1999c35958a4f30caa4c",
+      "selected_instances": [
+        {
+          "instance_id": 2131,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "OTHER",
+      "evidence_grade": "VERIFIED_PORTRAIT_IDENTITY_NO_GRANT",
+      "context": "321 exact native portrait link; 322 portrait 多利可斯 but detail 克利多斯; 2024-07-29 dojo report",
+      "reopen_on": "Server-specific reward pool and exact grant mapping or identifiable receipt",
+      "receipt": "evidence/asset-comparison/HF46-1099-1103-sea-dojo-boundary-r1.json",
+      "receipt_blob": "57db7ae7de7c7c3c824c18c0bacc24d2efc7ed1e",
+      "additional_receipts": [
+        "evidence/asset-comparison/HF46-dojo-reward-evidence-readback-r1.json"
+      ],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    },
+    {
+      "template_id": 1145,
+      "name": "美拉蛋",
+      "graphic": 101489,
+      "row_sha256": "61f9ab7106764f6bc09d5c11ccda8f4901b8250fdc6522edd092653f9d19a536",
+      "selected_instances": [
+        {
+          "instance_id": 2479,
+          "level": [
+            1,
+            1
+          ],
+          "pet_flag": 1
+        }
+      ],
+      "selected_match": "EXACT_ROW",
+      "selected_positive_routes": 0,
+      "cohort": "SPECIAL_ROLE",
+      "evidence_grade": "EGG_INTERMEDIATE_MAPPING_UNKNOWN",
+      "context": "Shared egg graphic, distinct template; no verified 1145→1140 output",
+      "reopen_on": "Original grant and hatch output mapping or identifiable native hatch observation",
+      "receipt": "evidence/asset-comparison/HF46-egg-melra-source-boundary-r1.json",
+      "receipt_blob": "abd06c6efe85f4b6977fc060bd5f40710ab6bc68",
+      "additional_receipts": [],
+      "retain_strict_gap": true,
+      "official_acquisition_verified": false,
+      "first_release_date": null,
+      "repeat_search": "STOP_UNTIL_DISTINCT_EVIDENCE"
+    }
+  ],
+  "corrections": {
+    "priority": "Previously accepted byte/pixel readbacks outrank later index-only summaries; newer date does not demote stronger source.",
+    "dojo": {
+      "receipt": "evidence/asset-comparison/HF46-dojo-reward-evidence-readback-r1.json",
+      "comment_id": 3638288,
+      "comment_date": "2024-07-29T01:23:50+08:00",
+      "portrait_links": [
+        {
+          "template_id": 1099,
+          "catalogue_number": 320,
+          "alias": 28438
+        },
+        {
+          "template_id": 1103,
+          "catalogue_number": 321,
+          "alias": 28464
+        },
+        {
+          "template_id": 1104,
+          "catalogue_number": 322,
+          "alias": 28465
+        }
+      ],
+      "catalogue_322": {
+        "detail": "克利多斯",
+        "portrait": "多利可斯",
+        "alias": 28465,
+        "bitmap": 304284,
+        "classification": "DETAIL_PORTRAIT_CONFLICT_LOCALIZED_NOT_UNRESOLVED_DUPLICATE_IDENTITY"
+      },
+      "separate_2024_context": "2024-06-27T22:24:55+08:00",
+      "official_grant_verified": false
+    },
+    "dadi": {
+      "receipt": "evidence/asset-comparison/HF46-dadi-route-identity-crosswalk-r1.json",
+      "operator_body_receipt": "evidence/asset-comparison/HF46-dadi-residual-operator-readback-r1.json",
+      "rows": [
+        {
+          "template_id": 797,
+          "operator_route": "哥斯哥斯-庫塔伊洞窟地下3~4樓",
+          "position": 170,
+          "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING"
+        },
+        {
+          "template_id": 809,
+          "operator_route": "瑞里西爾-斯洛克洞窟第六層",
+          "position": 194,
+          "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING"
+        },
+        {
+          "template_id": 822,
+          "operator_route": "諾克斯-薩伊那斯SOT C路線獎品",
+          "position": 225,
+          "qualification": "CROSS_SOURCE_COMPATIBILITY_NOT_OPERATOR_TEMPLATE_BINDING"
+        }
+      ],
+      "official_template_binding": false
+    }
+  },
+  "summary": {
+    "historical_cohort": 102,
+    "cumulative_links": 85,
+    "residual": 17,
+    "special_role_candidates": 7,
+    "other_residual": 10,
+    "temporary_task_candidates": 5,
+    "egg_candidates": 2,
+    "new_qualified_acquisition_links": 0,
+    "official_acquisition_closures": 0,
+    "source_bounded_pass_complete": true,
+    "pet_module_complete": false
+  },
+  "next_field": {
+    "decision": "Stop repeating these acquisition searches; prioritize original compiled/native identity joins and actual offline atlas field availability before further numeric growth/skill promotion.",
+    "prior_r124_snapshot": {
+      "date": "2026-11-29",
+      "source_positions": 215,
+      "normalized_name_groups": 60,
+      "qualified_documentary_union": 224,
+      "conditional_gap": 439,
+      "reverse_gap": 42,
+      "no_graphic_overlap": 209,
+      "conflicting_graphic_overlap": 6,
+      "conflicts": [
+        {
+          "name": "艾比斯",
+          "keys": [
+            "TW85:sa.exe:314",
+            "TW85:sb.exe:314",
+            "TW85:sd.exe:314"
+          ],
+          "graphic": 101450,
+          "template": "TW75-TEMPLATE-995",
+          "template_name": "艾柏瑞"
+        },
+        {
+          "name": "奥斯卡",
+          "keys": [
+            "TW85:sa.exe:513",
+            "TW85:sb.exe:513",
+            "TW85:sd.exe:513"
+          ],
+          "graphic": 101866,
+          "template": "TW75-TEMPLATE-1177",
+          "template_name": "布里薩爾"
+        }
+      ],
+      "official_closures": 0
+    },
+    "prior_reverse_summary": {
+      "templates": 42,
+      "classification": {
+        "OTHER_NAME_GRAPHIC_ONLY": 21,
+        "NAME_AND_GRAPHIC_DISAGREE": 15,
+        "NO_CLIENT_NAME_OR_GRAPHIC": 6
+      },
+      "same_name_candidate_edges": 61,
+      "other_name_same_graphic_edges": 188,
+      "route_templates": 9,
+      "positive_routes": 25,
+      "script_delivery_templates": 4,
+      "historical_name_reference_templates": 18,
+      "temporary_quest_pet_templates": 3,
+      "qualified_reverse_gap": 42,
+      "conditional_client_gap": 439,
+      "source_positions": 3616
+    },
+    "dependency_lock_expected": {
+      "manifest_sources": 98,
+      "tw10_profiles": 124,
+      "pinned_archive_files": 226,
+      "active_code_files": 3,
+      "atlas_source_positions": 5924,
+      "official_species_count": null
+    },
+    "scope": "Archived snapshots only, not current coverage totals; read actual active atlas and latest source/asset receipts before measuring.",
+    "first_action": "Reconcile 6 high-version graphic/name conflict positions for 艾比斯/艾柏瑞 and 奥斯卡/布里薩爾 against actual current native selector/portrait receipts. If already resolved, compute current residual name/graphic join queue and choose a genuinely untested original data join. Use executable deterministic checks and no commercial asset republication.",
+    "acceptance": "Exact source blob/row identity; actual native selection or explicit contradiction; measured delta to field coverage, no official identity inference from names alone.",
+    "pet": "ACTIVE",
+    "npc": "LOCKED"
+  },
+  "original_assets_published": false,
+  "next": "Run current active offline atlas/source dependency replay and inspect the high-version identity/field queue, starting with R124 six conflict positions; no further repeat search on HF46 unless new qualifying source."
+}
