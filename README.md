@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 zoo return template 854 context](evidence/asset-comparison/HF46-zoo-return-854-context-r1.json). Reuses the exact R88 2003 named level-one screenshot (17/2/3/2), contrasts distinct saved templates 854 and 758 and pins existing group 617. One later directly read player guide and three index-only locators support task return rather than permanent reward; no claim of independent authorship or native grant. Historical acquisition index stays 85/102, 17 residuals. NEXT advance another residual; reopen 854 only on new same-build grant/removal or permanent acquisition evidence.
+
 - [HF46 萊比 and 布洛多多 task handovers](evidence/asset-comparison/HF46-laibi-buluoduoduo-quest-handover-r1.json). The wind-city walkthroughs show a level-50 萊比 trained to 60 and exchanged for a level-1 烏力萊德. The 2025 布洛多多 walkthrough marks the rescue done at receipt (level 20) and shows the level-50 return for a horn. A 2002 guide agrees on 50 and a 2003 narrative reports 80. All ten observed status panels and both shared-graphic counterpart rows are pinned. HF46 acquisition index 85/102 with 17 residuals. NEXT advance a distinct residual and keep the exact threshold conflict scoped to the sources.
 
 - [HF46 古瓜 task handovers](evidence/asset-comparison/HF46-2025-gugua-task-handover-readback-r1.json). Four panels from an illustrated classic-PC guide show the level-1 receipt, training handoff, level-100 receipt and final surrender. The name, levels and element bars support the two saved stage candidates 913/914. The two stat panels are individual observations. The HF46 acquisition index stays at 85/102 with 17 residuals. NEXT advance a distinct residual and reopen the 古瓜 templates on same-build handover evidence or evidence of permanent acquisition.
