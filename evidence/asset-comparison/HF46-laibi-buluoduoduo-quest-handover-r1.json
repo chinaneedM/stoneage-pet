@@ -1,0 +1,968 @@
+{
+  "schema": "stoneage.pet.hf46_laibi_buluoduoduo_quest_handover.r1",
+  "date": "2026-12-06",
+  "pet_base": "ed4383fe913db0a4a60f55d3003bd38a768cf85e",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "previous_acquisition_index": {
+      "path": "evidence/asset-comparison/HF46-2025-gugua-task-handover-readback-r1.json",
+      "blob": "32f5c0eea7c12e683a7d23cf7279f6cae96a26e0"
+    },
+    "transfer_residuals": {
+      "path": "evidence/asset-comparison/HF46-task-egg-role-residual-r1.json",
+      "blob": "c8cf95f61c05717e2ff11ef77cf0117812ba66e9"
+    },
+    "tw75_master": {
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    "visual_coverage": {
+      "path": "research/pets/PET-HIGH-FIRST-57-RESIDUAL-VISUAL-COVERAGE-R1.json",
+      "blob": "c291a0a597ba1b6270191c561f10401293df161e"
+    },
+    "prior_role_crosswalk": {
+      "path": "research/pets/PET-HIGH-FIRST-58-NO-EXACT-ALBUM-ROLE-CROSSWALK-R1.json",
+      "blob": "05abda998bd2ee7c7f24101468f14de96a1dbcea"
+    },
+    "prior_buluoduoduo_2002_report": {
+      "path": "research/pets/PET-HIGH-FIRST-86-TASK-ACQUISITION-BOUNDARIES-R1.json",
+      "blob": "19cce2787fc6aa75dd1d6cb6751980dafe192c87"
+    },
+    "residual_instances": {
+      "path": "research/pets/PET-HIGH-FIRST-87-RESIDUAL-ACQUISITION-RECONCILIATION-R1.json",
+      "blob": "a18c6d69c49069f54e4139f916e64d90d387dbfd"
+    }
+  },
+  "sources": {
+    "wind-2025": {
+      "url": "https://forum.gamer.com.tw/G2.php?bsn=1571&sn=5457",
+      "http_status": 200,
+      "bytes": 50314,
+      "sha256": "847f9b4e67a8722c433171b65cef967b61f075479d4d6672df6f5747ff723477",
+      "encoding": "utf-8-sig",
+      "source_kind": "ILLUSTRATED_PC_WALKTHROUGH",
+      "published_or_edited": "2025-05-11T20:36:21+08:00",
+      "visible_lines": 63,
+      "anchors": [
+        {
+          "line_zero_based": 16,
+          "line_sha256": "185b5d3297f23cdb7368ac35caf73cd67184ce52c79637f6ecf9ff7ebb2f3778",
+          "topic": "edit timestamp"
+        },
+        {
+          "line_zero_based": 19,
+          "line_sha256": "6b1297bc80961111d70b336cbd8cf81c2dfc7c3d307919bb6810fe320156b658",
+          "topic": "quest start"
+        },
+        {
+          "line_zero_based": 22,
+          "line_sha256": "85e11700cbf62a27f201bfb0cdfeb8f9f230de5d6d2314da95e31eec8e3cc2a1",
+          "topic": "first pig NPC"
+        },
+        {
+          "line_zero_based": 23,
+          "line_sha256": "c8a9322b50d1ba99c9c8c400d1b861e76a8d720c425714b8684c59d854a1c95b",
+          "topic": "second pig NPC"
+        },
+        {
+          "line_zero_based": 24,
+          "line_sha256": "2646577dd0268bf64d73a3bf9b4db502076e7d5fa21e7650945fece5087fa8d7",
+          "topic": "quest pet receipt"
+        },
+        {
+          "line_zero_based": 25,
+          "line_sha256": "ec470cfd8e2d0b3520391b33f16926622bddd56168cd972e6e3c0ffd916dfa18",
+          "topic": "training to 60"
+        },
+        {
+          "line_zero_based": 27,
+          "line_sha256": "f075ba33d3ffb684bace2a3373a63eb785af7762506b90cacf0cc061d73e6da4",
+          "topic": "return quest pet, receive a distinct named reward"
+        }
+      ],
+      "forum_id": 5457,
+      "prior_exact_forum_id_paths": {
+        "pet": [],
+        "governance": []
+      },
+      "gallery_links": 28
+    },
+    "wind-2015": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=79125",
+      "http_status": 200,
+      "bytes": 99175,
+      "sha256": "b536c12376c2e45422f2fee1176c5898505dc91d02ca37f14957777a279361e4",
+      "encoding": "utf-8-sig",
+      "source_kind": "ILLUSTRATED_PC_WALKTHROUGH",
+      "published_or_edited": "2015-12-13T23:15:53+08:00",
+      "visible_lines": 130,
+      "anchors": [
+        {
+          "line_zero_based": 19,
+          "line_sha256": "5e3c61154a9b48e99ad72ecfa1cf38ada313b49396f2a5477fcaa0b9965345aa",
+          "topic": "edit timestamp"
+        },
+        {
+          "line_zero_based": 39,
+          "line_sha256": "9f7aa0d0c0e9018e913680912774d053e080965eb87e2c8fbbbb8b538cd1a06f",
+          "topic": "receive from the forest NPCs"
+        },
+        {
+          "line_zero_based": 40,
+          "line_sha256": "364e8d46f52eb915ea5c7b71176db426976f150c252923b738c3e2a8bd385be5",
+          "topic": "quest pet"
+        },
+        {
+          "line_zero_based": 41,
+          "line_sha256": "ec728fad12cc75d0a74b733987a65bc9c94e9599a817e4c9b5c185e7634ab03a",
+          "topic": "return at level 60"
+        },
+        {
+          "line_zero_based": 42,
+          "line_sha256": "a79c665e613a811068a0abf789c2cd9d0cce462376d6a476a850eab13862869c",
+          "topic": "level-1 reward"
+        }
+      ],
+      "forum_id": 79125,
+      "prior_exact_forum_id_paths": {
+        "pet": [],
+        "governance": []
+      },
+      "gallery_links": 22
+    },
+    "wind-lv1": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=17672",
+      "http_status": 200,
+      "bytes": 420767,
+      "sha256": "43db31b1a99fcb14a1d5f7a8a3a6f5d4568987ff50a7f59839eed1dd1357d357",
+      "encoding": "utf-8-sig",
+      "source_kind": "ILLUSTRATED_PC_PLAYER_PET_CATALOGUE_REPLY",
+      "published_or_edited": "2011-03-14T15:14:16+08:00",
+      "visible_lines": 939,
+      "anchors": [
+        {
+          "line_zero_based": 560,
+          "line_sha256": "79c0436884b2a2fa76db16269617db916ac156294dc8786ef7ac951dc6a59d4e",
+          "topic": "ninth floor"
+        },
+        {
+          "line_zero_based": 565,
+          "line_sha256": "4ec348877bd4eba9fd081827e794b6fb05f18c749e613b7b6507a2eea9992119",
+          "topic": "reply edit timestamp"
+        },
+        {
+          "line_zero_based": 590,
+          "line_sha256": "33ad68fd9983ddf46d436a26635d3ccc87f19c2cf5b717faaafc3f00c7621154",
+          "topic": "reward caption"
+        },
+        {
+          "line_zero_based": 591,
+          "line_sha256": "9d03c52c7c3ed7d8712a16f76b9aff0254b1b5398c640498bfc1670a846b811a",
+          "topic": "separate quest pet caption"
+        }
+      ],
+      "forum_id": 17672,
+      "prior_exact_forum_id_paths": {
+        "pet": [],
+        "governance": []
+      },
+      "gallery_links": 360
+    },
+    "forest-2025": {
+      "url": "https://forum.gamer.com.tw/C.php?bsn=1571&snA=81931",
+      "http_status": 200,
+      "bytes": 118256,
+      "sha256": "af6b15b6c1a8481d0ea107440edb49e1b4675dfaf85f90d106f5a64ca4f02fb7",
+      "encoding": "utf-8-sig",
+      "source_kind": "ILLUSTRATED_PC_WALKTHROUGH",
+      "published_or_edited": "2025-04-17T17:14:23+08:00",
+      "visible_lines": 155,
+      "anchors": [
+        {
+          "line_zero_based": 20,
+          "line_sha256": "65cd70231e44bac2754024b0c8ba081a467fdbe2080185cdb74907630e20b097",
+          "topic": "edit timestamp"
+        },
+        {
+          "line_zero_based": 50,
+          "line_sha256": "dfc1b8d0ff8dc8ca00a15ff9e084a0cac347b38ac830fbfd6ce4c7e2c4ee0276",
+          "topic": "egg receipt"
+        },
+        {
+          "line_zero_based": 56,
+          "line_sha256": "71509b50a4402119664da00d8ab368a191646c92629eec724d9a459a36036fe7",
+          "topic": "true NPC and level-20 receipt"
+        },
+        {
+          "line_zero_based": 57,
+          "line_sha256": "a5cfc2b3d23621388cd03c8433410e201e728129f57b09171545af1c21a1e8f4",
+          "topic": "rescue quest marked complete"
+        },
+        {
+          "line_zero_based": 58,
+          "line_sha256": "11c418b4bb1db4271c0fae73b408660531f04f745f22648146c9e7df4110f311",
+          "topic": "return stage at level 50"
+        },
+        {
+          "line_zero_based": 59,
+          "line_sha256": "be928d2b60cfea303b092be1fc3951fd534d8b3d84f028712833bf41c9bb1928",
+          "topic": "return and item reward"
+        }
+      ],
+      "forum_id": 81931,
+      "prior_exact_forum_id_paths": {
+        "pet": [],
+        "governance": []
+      },
+      "gallery_links": 64
+    },
+    "wind-old": {
+      "url": "https://news.17173.com/z/stoneage/renwu/sa40_05.htm",
+      "http_status": 200,
+      "bytes": 20758,
+      "sha256": "20324ea722395ae886987c6df7d0b3820f40d9e3a4a1391ea0ffd088bef218f1",
+      "encoding": "utf-8-sig",
+      "source_kind": "REGISTERED_LEGACY_PC_PLAYER_GUIDE",
+      "published_or_edited": null,
+      "visible_lines": 42,
+      "anchors": [
+        {
+          "line_zero_based": 4,
+          "line_sha256": "3b15ce129ae6a6306a33da271e0abeaa4935a8c618c6a99a5e82cea77ad8bc69",
+          "topic": "guide version label"
+        },
+        {
+          "line_zero_based": 25,
+          "line_sha256": "0a995cef71fb7aef9a00e58ea57bf55c325670a7be325de4796379089e802ac5",
+          "topic": "level-50 receipt"
+        },
+        {
+          "line_zero_based": 26,
+          "line_sha256": "f4ef30070824ee56dd08ff931daeec8881edaa3c79ecb284d2efed944f81b5c0",
+          "topic": "train to 60"
+        },
+        {
+          "line_zero_based": 28,
+          "line_sha256": "074036dba8595ad57e4e3099b04f85cf9985a7ce7453e303b3473b88d97026ce",
+          "topic": "named reward"
+        }
+      ]
+    },
+    "forest-2002": {
+      "url": "https://news.17173.com/z/stoneage/content/2002-11-6/n782_698433.html",
+      "http_status": 200,
+      "bytes": 43366,
+      "sha256": "aa1e0a30c1a2366aea142e51c7b2ec1a0dc22c3b2428f6274c1541b63fe99729",
+      "encoding": "utf-8-sig",
+      "source_kind": "REGISTERED_PERIOD_PC_PLAYER_GUIDE",
+      "published_or_edited": "2002-11-06",
+      "visible_lines": 162,
+      "anchors": [
+        {
+          "line_zero_based": 12,
+          "line_sha256": "30c9a7c5391b5766ececfdc2e4d2a42e44d91df6355e11377c6bd713a064f443",
+          "topic": "publication date"
+        },
+        {
+          "line_zero_based": 60,
+          "line_sha256": "6efc84f0c923e8f481eb39bcfb4a7ea47edc7626bd971532aff2b29d4631060f",
+          "topic": "receive at level 20, train to 50"
+        },
+        {
+          "line_zero_based": 78,
+          "line_sha256": "2e094828dec56a8ff748ca81a8e1f1c498713fc8bc9610c36d132ad097a31836",
+          "topic": "return at level 50 and horn reward"
+        }
+      ]
+    },
+    "forest-old": {
+      "url": "https://games.sina.com.cn/zhqu/sta/50renwu4.shtml",
+      "http_status": 200,
+      "bytes": 46047,
+      "sha256": "b0227c613bcbb665f3bcedb6002ca1c9f018a7e02b1b53113fce401fe5ff931e",
+      "encoding": "gb18030",
+      "source_kind": "REGISTERED_PERIOD_PC_QUEST_NARRATIVE",
+      "published_or_edited": "2003-04-03T15:42:00+08:00",
+      "visible_lines": 64,
+      "anchors": [
+        {
+          "line_zero_based": 35,
+          "line_sha256": "9872fa8de40520998d550ae5d245dbf6742ea4b3b759f02a55125f388d0fe546",
+          "topic": "guide section"
+        },
+        {
+          "line_zero_based": 37,
+          "line_sha256": "e10c50ee4e5618ccb886d6e3d3238c5f227ef379b16bf3a7eb099d79fa657611",
+          "topic": "publication timestamp"
+        },
+        {
+          "line_zero_based": 49,
+          "line_sha256": "fcbeabb970dd62799b7ef8f75c110052d062fd3221502849b25c433b131b5695",
+          "topic": "conflicting return level in quest narrative"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "id": "laibi_2011_lv60",
+      "source": "wind-lv1",
+      "gallery_index_zero_based": 337,
+      "url": "https://truth.bahamut.com.tw/s01/201101/c07e890abd7233f1f494f19830a4c86c.JPG",
+      "http_status": 200,
+      "bytes": 98961,
+      "sha256": "5b60b969fda92eaa9a14b4a5c206593f498bfa7926620f509a5b6f9c10f8d90f",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "reward_2011_lv1",
+      "source": "wind-lv1",
+      "gallery_index_zero_based": 336,
+      "url": "https://truth.bahamut.com.tw/s01/201101/5352661ef3f89829a3e44480e1403c69.JPG",
+      "http_status": 200,
+      "bytes": 98842,
+      "sha256": "333492f6f134406c3b50228e2e8b89fa7a104933002c6d55d2e60ef6d8323d5c",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "laibi_2015_lv50",
+      "source": "wind-2015",
+      "gallery_index_zero_based": 19,
+      "url": "https://truth.bahamut.com.tw/s01/201512/c8e9b0a08742e0f519e188ca3a08e8a7.PNG",
+      "http_status": 200,
+      "bytes": 193659,
+      "sha256": "01369adb4fb4370a9217a30b71ac445871173ad9e57dac56a3091910d6a8968d",
+      "dimensions": [
+        631,
+        450
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "laibi_2015_lv60",
+      "source": "wind-2015",
+      "gallery_index_zero_based": 20,
+      "url": "https://truth.bahamut.com.tw/s01/201512/56e01d5f8cdd86b1b875279f7f1a55d5.PNG",
+      "http_status": 200,
+      "bytes": 209486,
+      "sha256": "b54a3490b0114779643032b6233725782fcdaefd6be499f53ecd4ff5c581cc8c",
+      "dimensions": [
+        636,
+        478
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "reward_2015_lv1",
+      "source": "wind-2015",
+      "gallery_index_zero_based": 21,
+      "url": "https://truth.bahamut.com.tw/s01/201512/9bfe74ff169f3708e3c87d0eee92f34a.PNG",
+      "http_status": 200,
+      "bytes": 195930,
+      "sha256": "49519df70ecbf071c4b43cdf7b735faaf72f080385cfd35c6a903ea734ab7505",
+      "dimensions": [
+        635,
+        450
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "laibi_2025_lv50",
+      "source": "wind-2025",
+      "gallery_index_zero_based": 21,
+      "url": "https://truth.bahamut.com.tw/s01/202504/df8b263f51a599442f76b412c5f3e49c.JPG",
+      "http_status": 200,
+      "bytes": 110266,
+      "sha256": "6e18ec42f74bc40bdc6c2ea94f076f7350d2b1ec789eebf667a7ea29b8dca491",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "laibi_2025_lv60",
+      "source": "wind-2025",
+      "gallery_index_zero_based": 22,
+      "url": "https://truth.bahamut.com.tw/s01/202504/ef9879c25ba210f53b2fa4251e37dfec.JPG",
+      "http_status": 200,
+      "bytes": 124099,
+      "sha256": "ee237dcf3e3d1bb3441ce096de7e84877ab5b4a0e062c3278b294f93f7c6f0e3",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "reward_2025_lv1",
+      "source": "wind-2025",
+      "gallery_index_zero_based": 26,
+      "url": "https://truth.bahamut.com.tw/s01/202504/c9a605497cf49547ccd4b4afa14d6e89.JPG",
+      "http_status": 200,
+      "bytes": 124689,
+      "sha256": "bb68646750f89ed537aa2b4d20996512211feeafc22e8f20160a8ca70e16a274",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "buluoduoduo_2025_lv20",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 56,
+      "url": "https://truth.bahamut.com.tw/s01/202504/9fa8e0f619d192cbc2c703665f54714d.JPG",
+      "http_status": 200,
+      "bytes": 144050,
+      "sha256": "4bf9b9c84a8eb84cea3451f14f2c534504e172a40f29af05d15dbef23f137fa8",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "buluoduoduo_2025_lv50",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 58,
+      "url": "https://truth.bahamut.com.tw/s01/202504/2574c0c520f81b156beb239de221d614.JPG",
+      "http_status": 200,
+      "bytes": 121887,
+      "sha256": "42e13b54d77b2941cbc7ffae8259e078f78bdabfd640eb8d59415a2badc6f6d5",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Pet status panel."
+    },
+    {
+      "id": "oudi_recognizes_laibi",
+      "source": "wind-2025",
+      "gallery_index_zero_based": 23,
+      "url": "https://truth.bahamut.com.tw/s01/202504/5f17230fb222c8fe0db74c3b022d406c.JPG",
+      "http_status": 200,
+      "bytes": 116859,
+      "sha256": "3eaadf9bbdbf561d2b9dbef93f4b4866ceab3acc7c3d887c30ca7c6759073287",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "歐弟 recognizes the returned 萊比."
+    },
+    {
+      "id": "oudi_offers_other_pig",
+      "source": "wind-2025",
+      "gallery_index_zero_based": 24,
+      "url": "https://truth.bahamut.com.tw/s01/202504/6dabefc2d740f8d02c1335332e95e0a6.JPG",
+      "http_status": 200,
+      "bytes": 117224,
+      "sha256": "364c57bb133f162cea62726d31d507fce0f15436490de4c047800231e88863aa",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "歐弟 offers a different pig as a reward."
+    },
+    {
+      "id": "true_aguba_releases_buluoduoduo",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 54,
+      "url": "https://truth.bahamut.com.tw/s01/202504/3c5d6193a25638de8123689eed571a0d.JPG",
+      "http_status": 200,
+      "bytes": 141050,
+      "sha256": "15547be4ba0b5438ee5a1d37ada9c5576998b232bb4b61d40f3be860b12ca48d",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "阿谷拔 agrees to release 布洛多多."
+    },
+    {
+      "id": "rescue_journal_complete",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 57,
+      "url": "https://truth.bahamut.com.tw/s01/202504/c069b2254f3f9ea29f0ca2b168327562.JPG",
+      "http_status": 200,
+      "bytes": 150499,
+      "sha256": "61b7ae057f31e7ba883b7358ce53886dac4a64b8937e470fbc3ef470e29b092f",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Quest journal entry 47 is completed at the rescue stage in the walkthrough sequence."
+    },
+    {
+      "id": "kushada_accepts_buluoduoduo",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 61,
+      "url": "https://truth.bahamut.com.tw/s01/202504/ea751a66cef40869c07a771c6f39025e.JPG",
+      "http_status": 200,
+      "bytes": 118073,
+      "sha256": "ef1b6ac6beb250be51c025a4c4ff41a968fcca06fccf28b1f2074ecf6bbd3b28",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "庫沙達 recognizes the trained 布洛多多."
+    },
+    {
+      "id": "horn_reward",
+      "source": "forest-2025",
+      "gallery_index_zero_based": 63,
+      "url": "https://truth.bahamut.com.tw/s01/202504/0cdd1959f6e699c29a2184be899bf612.JPG",
+      "http_status": 200,
+      "bytes": 131981,
+      "sha256": "2321c581c26df552d9dd80c6947e377a221fbae04e77fe7c230f5b840eda9041",
+      "dimensions": [
+        640,
+        480
+      ],
+      "observation": "Acquisition message for the 庫沙達號角."
+    }
+  ],
+  "status_panel_observations": [
+    {
+      "screenshot": "laibi_2011_lv60",
+      "name": "萊比",
+      "level": 60,
+      "max_hp_attack_defense_agility": [
+        561,
+        92,
+        80,
+        77
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        64,
+        17,
+        0
+      ]
+    },
+    {
+      "screenshot": "reward_2011_lv1",
+      "name": "烏力萊德",
+      "level": 1,
+      "max_hp_attack_defense_agility": [
+        45,
+        7,
+        5,
+        6
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        64,
+        17,
+        0
+      ]
+    },
+    {
+      "screenshot": "laibi_2015_lv50",
+      "name": "萊比",
+      "level": 50,
+      "max_hp_attack_defense_agility": [
+        473,
+        80,
+        66,
+        54
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        1,
+        63,
+        15,
+        1
+      ]
+    },
+    {
+      "screenshot": "laibi_2015_lv60",
+      "name": "萊比",
+      "level": 60,
+      "max_hp_attack_defense_agility": [
+        576,
+        97,
+        81,
+        67
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        63,
+        15,
+        1
+      ]
+    },
+    {
+      "screenshot": "reward_2015_lv1",
+      "name": "烏力萊德",
+      "level": 1,
+      "max_hp_attack_defense_agility": [
+        44,
+        7,
+        6,
+        5
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        64,
+        16,
+        0
+      ]
+    },
+    {
+      "screenshot": "laibi_2025_lv50",
+      "name": "萊比",
+      "level": 50,
+      "max_hp_attack_defense_agility": [
+        499,
+        81,
+        67,
+        62
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        65,
+        16,
+        0
+      ]
+    },
+    {
+      "screenshot": "laibi_2025_lv60",
+      "name": "萊比",
+      "level": 60,
+      "max_hp_attack_defense_agility": [
+        605,
+        99,
+        82,
+        76
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        65,
+        17,
+        0
+      ]
+    },
+    {
+      "screenshot": "reward_2025_lv1",
+      "name": "烏力萊德",
+      "level": 1,
+      "max_hp_attack_defense_agility": [
+        48,
+        8,
+        5,
+        5
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "longest_hue_matched_bar_pixels": [
+        0,
+        65,
+        17,
+        0
+      ]
+    },
+    {
+      "screenshot": "buluoduoduo_2025_lv20",
+      "name": "布洛多多",
+      "level": 20,
+      "max_hp_attack_defense_agility": [
+        214,
+        44,
+        38,
+        32
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        4,
+        0,
+        0,
+        6
+      ],
+      "longest_hue_matched_bar_pixels": [
+        33,
+        0,
+        0,
+        48
+      ]
+    },
+    {
+      "screenshot": "buluoduoduo_2025_lv50",
+      "name": "布洛多多",
+      "level": 50,
+      "max_hp_attack_defense_agility": [
+        513,
+        108,
+        93,
+        76
+      ],
+      "element_tenths_earth_water_fire_wind": [
+        4,
+        0,
+        0,
+        6
+      ],
+      "longest_hue_matched_bar_pixels": [
+        33,
+        0,
+        0,
+        47
+      ]
+    }
+  ],
+  "element_bar_measurement": {
+    "x_inclusive": [
+      180,
+      265
+    ],
+    "row_centers": [
+      190,
+      215,
+      240,
+      263
+    ],
+    "y_radius": 7,
+    "method": "Read the longest contiguous hue-matched run by RGB channel predicates in each row band. A tolerance of two pixels accounts for compression and crop offsets. Eight pixels approximate one element tenth.",
+    "earth": "G>150,R<110,B<125",
+    "water": "G>145,B>145,R<115",
+    "fire": "R>160,G<100,B<100",
+    "wind": "R>170,G>140,B<110"
+  },
+  "laibi_timeline": {
+    "quest": "風城小豬",
+    "npc_at_receipt": [
+      "比絲",
+      "萊多"
+    ],
+    "npc_at_return": "歐弟",
+    "receive_level": 50,
+    "shown_return_level": 60,
+    "completion_reward": {
+      "name": "烏力萊德",
+      "level": 1
+    },
+    "historical_context": "An undated 4.0 player guide reports the same level-50 receipt and level-60 submission sequence. Independent forum material has distinct level-one reward and level-60 task panels across three edit years.",
+    "scope": "Three reward captures across different records bound individual observations only. Exact realms and build IDs remain unverified. The reward template 726 is already outside the residual set."
+  },
+  "buluoduoduo_timeline": {
+    "quest": "拯救布洛多多",
+    "npc_at_receipt": "阿谷拔",
+    "receive_level": 20,
+    "journal_completed_after_receipt": {
+      "entry": 47,
+      "evidence": "rescue_journal_complete",
+      "source": "forest-2025"
+    },
+    "npc_at_return": "庫沙達",
+    "completion_reward": "庫沙達號角",
+    "reported_return_levels": [
+      {
+        "level": 50,
+        "source": "forest-2002",
+        "basis": "contemporaneous player walkthrough reports actual handover at 50"
+      },
+      {
+        "level": 80,
+        "source": "forest-old",
+        "basis": "contemporaneous task narrative reports handover at 80"
+      },
+      {
+        "level": 50,
+        "source": "forest-2025",
+        "basis": "walkthrough panel at level 50 followed by return and horn acquisition"
+      }
+    ],
+    "scope": "The later illustrated record supports the level-50 handover and earlier journal flag in the illustrated session. The level-80 narrative remains scoped evidence. Exact minimum across compatible builds and cause of the discrepancy are unresolved. The horn is an item reward; the same-graphic 阿米朵 remains a distinct template."
+  },
+  "saved_role_comparisons": [
+    {
+      "template_id": 966,
+      "name": "萊比",
+      "saved_row_sha256": "6fdf44c24743488ec9bae9095d59fe2873e38d22ab3c807c348374442ce800d6",
+      "saved_instance": {
+        "instance_id": 1929,
+        "level": [
+          50,
+          50
+        ],
+        "pet_flag": 0
+      },
+      "saved_master_pet_flag": 1,
+      "shared_saved_fields": {
+        "graphic": 100821,
+        "elements": [
+          0,
+          80,
+          20,
+          0
+        ],
+        "base": [
+          32,
+          27,
+          20,
+          26
+        ],
+        "initnum": 21,
+        "lvup_literal": "4.50",
+        "skill_slot_capacity": 6
+      },
+      "native_group": {
+        "group_index": 585,
+        "segment_sha256": "747fcb4346864decfb9a5fb5db0e4d48d6d1eddc56b45f91de6f5032777a6e39",
+        "frame_occurrences": 304,
+        "source_scope": "EXACT_CN50_SPR_SEGMENT"
+      },
+      "separate_same_graphic_template": {
+        "template_id": 726,
+        "name": "烏力萊德",
+        "saved_row_sha256": "b5df5d0656e8b2d1c2735f4140175e188b29444a109cdadb5d00032669c43ad3",
+        "different_fields_within_comparison": {}
+      },
+      "matching_observed_stage": "laibi_2025_lv50",
+      "link": "NAME_LEVEL_AND_ELEMENT_COMPATIBLE_TASK_STAGE",
+      "same_deployment_template_id_verified": false,
+      "permanent_acquisition_verified": false
+    },
+    {
+      "template_id": 1042,
+      "name": "布洛多多",
+      "saved_row_sha256": "19b7c59d8c8a7ce6bd2cde9e8e82ef8ccd40b0d3d3239ea7b3839a41e83ee201",
+      "saved_instance": {
+        "instance_id": 2048,
+        "level": [
+          20,
+          20
+        ],
+        "pet_flag": 0
+      },
+      "saved_master_pet_flag": 1,
+      "shared_saved_fields": {
+        "graphic": 100908,
+        "elements": [
+          40,
+          0,
+          0,
+          60
+        ],
+        "base": [
+          26,
+          34,
+          29,
+          26
+        ],
+        "lvup_literal": "4.50",
+        "skill_slot_capacity": 4
+      },
+      "native_group": {
+        "group_index": 672,
+        "segment_sha256": "b00bd6d385ec3b1c043689f4fee4171af526dd8729a50c712b2d0d3c7cbe8f4c",
+        "frame_occurrences": 944,
+        "source_scope": "EXACT_CN50_SPR_SEGMENT"
+      },
+      "separate_same_graphic_template": {
+        "template_id": 813,
+        "name": "阿米朵",
+        "saved_row_sha256": "c835dfb84d43b9d47bbed29a1de357f4d3466ef9cca275ec98a693f46b116055",
+        "different_fields_within_comparison": {
+          "initnum": [
+            26,
+            27
+          ]
+        }
+      },
+      "matching_observed_stage": "buluoduoduo_2025_lv20",
+      "link": "NAME_LEVEL_AND_ELEMENT_COMPATIBLE_TASK_STAGE",
+      "same_deployment_template_id_verified": false,
+      "permanent_acquisition_verified": false
+    }
+  ],
+  "limitations": [
+    "Forum timestamps refer to the displayed edits or dated reply. The exact server builds and dates of the pictured sessions are unverified.",
+    "The element bar lengths, names and observed stage levels support compatibility with the saved rows. Internal template selection and original runtime identity require same-deployment evidence.",
+    "Observed stats are individual pet status values. The records do not establish complete initial ranges, growth formulas, or the task pet's behavior outside the shown route."
+  ],
+  "summary": {
+    "historical_cohort": 102,
+    "cumulative_links": 85,
+    "residual": 17,
+    "special_role_candidates": 7,
+    "other_residual": 10,
+    "new_illustrated_player_sources": 4,
+    "task_role_reconciliations": 2,
+    "photographic_status_samples": 10,
+    "new_qualified_acquisition_links": 0,
+    "official_acquisition_closures": 0
+  },
+  "residual_template_ids": [
+    116,
+    130,
+    131,
+    132,
+    147,
+    797,
+    809,
+    822,
+    854,
+    913,
+    914,
+    966,
+    1042,
+    1045,
+    1099,
+    1103,
+    1145
+  ],
+  "original_assets_published": false,
+  "next": "Advance a distinct residual, with the zoo 拉斯基 return candidate as an available quest lead. Reopen 966/1042 for an original same-deployment grant and removal script, dated identifiable native runtime, or independent permanent acquisition evidence."
+}
