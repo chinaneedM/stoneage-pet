@@ -1,0 +1,200 @@
+{
+  "schema": "stoneage.pet.r124_four_guardian_transmigration.r1",
+  "date": "2026-12-06",
+  "scope": "Four reverse-gap task guardian templates: later comparison exact source encounter configuration and character transmigration check/deletion code, separate period player documentation. Not official deployment/runtime.",
+  "parent": {
+    "path": "evidence/asset-comparison/R124-reverse-remaining-role-cohort-r1.json",
+    "blob": "3ffbba61be5f3f30a998c2f93b25c25413705436"
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328",
+      "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    }
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "pins": {
+      "gmsv/data/enemy1.txt": "bf245a391adeace09915b6e425754b54ab69a8f6",
+      "gmsv/data/group1.txt": "1be75eb3e56ab16d4b433146ec59538ad651c874",
+      "gmsv/data/encount.txt": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",
+      "gmsv/src/npc/npc_transmigration.c": "adf3b3c07053e8ed120cb614203f71de65c0eb8e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2001-6-14/n621_537972.html",
+      "date": "2001-06-14",
+      "grade": "PERIOD_PLAYER_TEXT_DIRECT_RENDERED",
+      "claims": {
+        "guardian_level": 50,
+        "reported_floor": 6,
+        "additional_floor_hearsay": 11,
+        "first_four_required_elements": [
+          "earth",
+          "water",
+          "fire",
+          "wind"
+        ],
+        "map_hex_ids": [
+          "7D04",
+          "7D06",
+          "7D08",
+          "7D0C"
+        ],
+        "fifth_guardian_requirement": null
+      },
+      "boundary": "The B11 report is hearsay, not in the saved four-floor configuration. Date printed on article, no raw byte digest."
+    },
+    {
+      "url": "https://news.17173.com/z/stoneage/content/2001-6-14/n730_646156.html?_platform=PC",
+      "date": "2001-06-14",
+      "grade": "PREVIOUSLY_REGISTERED_PERIOD_PLAYER_TEXT",
+      "claims": {
+        "guardian_capture_required": true,
+        "author_self_reported_rebirths": 4
+      },
+      "boundary": "Known source in governance registry, not a new independent source."
+    }
+  ],
+  "rows": [
+    [
+      693,
+      "大地守護獸",
+      1373,
+      100338,
+      214
+    ],
+    [
+      694,
+      "水的守護獸",
+      1374,
+      100380,
+      322
+    ],
+    [
+      695,
+      "火的守護獸",
+      1375,
+      100290,
+      94
+    ],
+    [
+      696,
+      "風的守護獸",
+      1376,
+      100394,
+      95
+    ]
+  ],
+  "row_columns": [
+    "template_id",
+    "saved_name",
+    "encounter_instance_id",
+    "graphic",
+    "distinct_same_graphic_template"
+  ],
+  "floors": [
+    [
+      32004,
+      576,
+      614,
+      "7D04",
+      "bcc22969b7f8ccb2cdd0a1ff79a6ba66f8c08817"
+    ],
+    [
+      32006,
+      578,
+      616,
+      "7D06",
+      "5dbeaa0e417ff278b2d0b9a710bd8d6764088df5"
+    ],
+    [
+      32008,
+      580,
+      618,
+      "7D08",
+      "ddc40b46db323bfad8cb5d95675b0c13fd01766a"
+    ],
+    [
+      32012,
+      584,
+      622,
+      "7D0C",
+      "b91e63673403ab1beb39d4f84e34b2f5920225a4"
+    ]
+  ],
+  "floor_columns": [
+    "floor",
+    "encounter_ordinal",
+    "encounter_index",
+    "period_printed_hex_id",
+    "header_blob"
+  ],
+  "geometry": {
+    "dimensions": [
+      60,
+      60
+    ],
+    "rectangle": [
+      0,
+      0,
+      59,
+      59
+    ],
+    "zorder": 1,
+    "selected_coordinates_per_floor": 3600,
+    "group_id": 754,
+    "group_weight": 1,
+    "enemy_weight": 1,
+    "configured_level": [
+      50,
+      50
+    ],
+    "instance_petflag": 1
+  },
+  "transmigration": {
+    "character_min_level": 80,
+    "required_event_flags": [
+      39,
+      40,
+      42,
+      46
+    ],
+    "first_four_checks_by_pre_count": [
+      693,
+      694,
+      695,
+      696
+    ],
+    "fifth_requires_all": [
+      693,
+      694,
+      695,
+      696
+    ],
+    "guardian_level_check": "COMMENTED_OUT_IN_FIRST_FOUR_CHECK",
+    "deletion_uses_post_increment_minus_one": true,
+    "delete_helper": "CHAR_setCharPet then CHAR_endCharOneArray",
+    "fifth_precollects_all_slots_before_sequential_removal": true,
+    "rollback_not_established": true,
+    "sixth_branch": "SEPARATE_CONDITIONAL_TRANS_6_NOT_PROMOTED"
+  },
+  "summary": {
+    "templates": 4,
+    "positive_routes": 16,
+    "same_carrier_unique_headers": 4,
+    "total_distinct_floor_coordinates": 14400,
+    "reverse_identity_gaps_remaining": 42,
+    "official_closures": 0
+  },
+  "limits": [
+    "Period article reports floor6 and hearsay floor11; later configuration uses floors4/6/8/12. Keep disagreement, not a correction of historic source.",
+    "No observed capture or walkability. Group and member weights are raw, not probability. Code is later community comparison not original official deployment; build macro state not certified.",
+    "No real player inventory or deletion runtime; early failure after character state mutation does not establish actual rollback behavior. No raw original resource publication.",
+    "Two period source reads, one already registered; bounded source registry/README scan only, no independent source novelty claim."
+  ],
+  "next": "After CI, move to distinct reverse gap or original PC evidence; no repeated four-guardian geometry or deletion trace."
+}
