@@ -1,0 +1,271 @@
+{
+  "schema": "stoneage.pet.hf96_tiger_observed_panel_crosscheck.r1",
+  "date": "2026-12-06",
+  "pet_base": "3982e4d8ab9eeb42461b13ad79df40f9d9542490",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b"
+  },
+  "pet_pins": {
+    "evidence/source-screen/TW-catalogue-16-tigers.json": "4792578c3a2f7256e390c202fc3ce8444a2a8929",
+    "evidence/asset-comparison/HF96-joint-birth-collision-support-r1.json": "caede55fd97c82b659c2298b173ef6a596b5f11d"
+  },
+  "scope": "Previously accepted player catalogue sample positions; exact displayed multiplicity, not independent specimens or official deployment. Zero rebirth, level one, exclude all-zero panel. Cross-check graph-neighbor candidates, not identity transfer.",
+  "models": [
+    {
+      "template_id": 161,
+      "distinct_panels": 235,
+      "row_sha256": "26bf74dbb3eae136c6875fb1704a4c8231abc8e0eb9e7b6fc7c9e506147b874c"
+    },
+    {
+      "template_id": 191,
+      "distinct_panels": 473,
+      "row_sha256": "3ff2c38a75d61a71a5a4c1c955efe41f1664f14c5e79b7cb02fadc00d95c0fba"
+    },
+    {
+      "template_id": 162,
+      "distinct_panels": 237,
+      "row_sha256": "a1c01650eaf1d15f97764f6e54e93bde3bf3df67e71e96e987b591916407eade"
+    },
+    {
+      "template_id": 192,
+      "distinct_panels": 479,
+      "row_sha256": "8436f06f06fdfaec664a49c44f0be3366c91a3239f603f868d2a28fcdcef84fb"
+    },
+    {
+      "template_id": 163,
+      "distinct_panels": 203,
+      "row_sha256": "23eccb993bab5bd8f9179addf5cf9ad6ae1d92049e2b624f39cec600f0046f36"
+    },
+    {
+      "template_id": 193,
+      "distinct_panels": 343,
+      "row_sha256": "eb872db644b4397180f4c0685d85b5169c4409e6f24ea208a99ed731f289b161"
+    },
+    {
+      "template_id": 524,
+      "distinct_panels": 395,
+      "row_sha256": "8f4357d1a7c295b219bbcc45f0530a74de0a42f10d12f685557080ab47becc9e"
+    },
+    {
+      "template_id": 164,
+      "distinct_panels": 185,
+      "row_sha256": "a37db0aabd1a185e4eb637702b6e2a4730a44a2b29014c44b710b24bcde8b1db"
+    },
+    {
+      "template_id": 194,
+      "distinct_panels": 596,
+      "row_sha256": "64d4fe784e0754064b770044bef506aad392f04cbded11d3383244b3e72968d6"
+    }
+  ],
+  "rows": [
+    {
+      "web_id": 121,
+      "name": "貝魯卡",
+      "candidate_ids": [
+        161,
+        191
+      ],
+      "primary": 191,
+      "eligible": 263,
+      "primary_matches": 126,
+      "counts": {
+        "161": 1,
+        "191": 126,
+        "NONE": 136
+      },
+      "examples": {
+        "161": {
+          "lines": [
+            88,
+            88
+          ],
+          "panel": [
+            25,
+            4,
+            3,
+            4
+          ]
+        },
+        "191": {
+          "lines": [
+            75,
+            75
+          ],
+          "panel": [
+            46,
+            8,
+            6,
+            7
+          ]
+        },
+        "NONE": {
+          "lines": [
+            81,
+            82
+          ],
+          "panel": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "excluded_zero": 1
+    },
+    {
+      "web_id": 122,
+      "name": "貝魯伊卡",
+      "candidate_ids": [
+        162,
+        192
+      ],
+      "primary": 192,
+      "eligible": 320,
+      "primary_matches": 75,
+      "counts": {
+        "192": 75,
+        "NONE": 245
+      },
+      "examples": {
+        "192": {
+          "lines": [
+            74,
+            74
+          ],
+          "panel": [
+            39,
+            8,
+            4,
+            6
+          ]
+        },
+        "NONE": {
+          "lines": [
+            79,
+            79
+          ],
+          "panel": [
+            26,
+            5,
+            4,
+            3
+          ]
+        }
+      },
+      "excluded_zero": 0
+    },
+    {
+      "web_id": 123,
+      "name": "格魯西斯",
+      "candidate_ids": [
+        163,
+        193,
+        524
+      ],
+      "primary": 193,
+      "eligible": 85,
+      "primary_matches": 70,
+      "counts": {
+        "193+524": 70,
+        "NONE": 15
+      },
+      "examples": {
+        "193+524": {
+          "lines": [
+            76,
+            76
+          ],
+          "panel": [
+            35,
+            8,
+            4,
+            5
+          ]
+        },
+        "NONE": {
+          "lines": [
+            86,
+            86
+          ],
+          "panel": [
+            30,
+            9,
+            12,
+            11
+          ]
+        }
+      },
+      "excluded_zero": 3
+    },
+    {
+      "web_id": 124,
+      "name": "金格薩貝魯",
+      "candidate_ids": [
+        164,
+        194
+      ],
+      "primary": 194,
+      "eligible": 121,
+      "primary_matches": 91,
+      "counts": {
+        "194": 91,
+        "NONE": 30
+      },
+      "examples": {
+        "194": {
+          "lines": [
+            74,
+            74
+          ],
+          "panel": [
+            40,
+            10,
+            7,
+            8
+          ]
+        },
+        "NONE": {
+          "lines": [
+            75,
+            75
+          ],
+          "panel": [
+            36,
+            7,
+            4,
+            6
+          ]
+        }
+      },
+      "excluded_zero": 0
+    },
+    {
+      "web_id": 1000,
+      "name": "卡特利奴",
+      "candidate_ids": [
+        163,
+        193,
+        524
+      ],
+      "primary": 524,
+      "eligible": 0,
+      "primary_matches": 0,
+      "counts": {},
+      "examples": {},
+      "excluded_zero": 0
+    }
+  ],
+  "summary": {
+    "eligible": 789,
+    "primary_matches": 362,
+    "no_candidate": 426,
+    "starter_compatible": 1,
+    "new_observations": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Reopen tiger distinctions only on qualified same-build observations; advance distinct substantive field, including 135/993 only if actual eligible panel evidence exists."
+}
