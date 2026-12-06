@@ -7,6 +7,8 @@ on:
       - 'tools/verify_pet_hf96_joint_birth_support.py'
       - 'evidence/asset-comparison/HF96-tiger-observed-panel-crosscheck-r1.json'
       - 'tools/verify_pet_hf96_tiger_observed_panels.py'
+      - 'evidence/asset-comparison/HF96-snaky-135-993-reference-panel-crosscheck-r1.json'
+      - 'tools/verify_pet_hf96_snaky_reference_panels.py'
       - '.github/workflows/pet-hf96-joint-birth.yml'
 permissions:
   contents: read
@@ -36,3 +38,4 @@ jobs:
           python-version: '3.12'
       - run: python tools/verify_pet_hf96_joint_birth_support.py
       - run: python tools/verify_pet_hf96_tiger_observed_panels.py
+      - run: python tools/verify_pet_hf96_snaky_reference_panels.py
