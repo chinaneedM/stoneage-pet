@@ -1,0 +1,102 @@
+{
+  "schema": "stoneage.pet.jp_2005_2006_unnamed_acquisition_context.r1",
+  "date": "2026-12-06",
+  "scope": "Japanese classic PC StoneAge, period acquisition and release context; no named species identity, no new official field closure",
+  "parent": {
+    "repo": "chinaneedM/stoneage-pet",
+    "commit": "fb633638c7e6ff734440daeb92b59fa749ee8c79",
+    "path": "research/pets/PET-ATLAS-R96-JP-KR-EVENT-SOURCE-LANE-R1.json",
+    "blob": "15218555f9b85b2b67fdcc48022b495fcc4d1fe1"
+  },
+  "dedup": {
+    "governance_commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "checked_blobs": {
+      "docs/SOURCE-REGISTRY.md": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "docs/HISTORICAL-TIMELINE.md": "839026a4a853e6215a93eb01cd69206e3475ced3",
+      "research/pets/PET-HIGH-FIRST-22-JP-KR-NAMED-INDEX-R1.json": "bc0b4920cc5954c8b847d07f1342b3f5674d5b1c",
+      "research/recovered/STONEAGE-JP-OFFICIAL-PET-CATALOG-R1.json": "85e99d6fd6a7ca27eeaa3987510a6bcc1d701708",
+      "research/recovered/STONEAGE-PET126G-JP-OPERATOR-PLAYER-ALBUM-2003-2010-CROSSWALK-R1.json": "083a0059ba698a18827b3434a4a72cafebf8df80",
+      "research/recovered/STONEAGE-PET126H-JP2005-GAIAX-DIRECT-OPERATOR-PET-PRESS-R1.json": "ca0154f9f1f94464396b3ac36af6dfa3832e5559",
+      "research/recovered/STONEAGE-PET26-JP-TW-CLASSIC-OFFICIAL-RELEASE-R1.json": "15394100aae36f114f52d009b2c3ac4dc685fd50"
+    },
+    "method": "Bounded exact article-ID substring check, not exhaustive source uniqueness."
+  },
+  "events": [
+    {
+      "id": "JP050822",
+      "url": "https://www.4gamer.net/news/history/2005.08/20050822144117detail.html",
+      "published": "2005-08-22",
+      "grade": "PERIOD_EDITORIAL_DIRECT_RENDERED_TEXT",
+      "operator": "GaiaX",
+      "kind": "ANNOUNCED_RANDOM_CAMPAIGN_AWARD",
+      "campaign_start": "2005-09-01",
+      "campaign_end": "2005-09-30",
+      "announced_winners": 30,
+      "pet_level": 1,
+      "bag": "不思議な袋（中）",
+      "eligibility": "Official-site GASH 30/90-day continuation in September; article separately says Hangame 30/90-day ticket purchases in August. Preserve the month discrepancy.",
+      "pet_name": null,
+      "actual_grant_verified": false,
+      "source_raw_sha256": null
+    },
+    {
+      "id": "JP060523",
+      "url": "https://www.4gamer.net/news/history/2006.05/20060523181644detail.html",
+      "published": "2006-05-23",
+      "grade": "PERIOD_EDITORIAL_DIRECT_RENDERED_TEXT",
+      "operator": "GaiaX",
+      "kind": "ANNOUNCED_CAPTURE_AND_HANDOVER_EVENT",
+      "event_start": "2006-05-23",
+      "event_end": "2006-06-06",
+      "village": "カルターナの村",
+      "npc_count": 3,
+      "rank_count": 3,
+      "mechanism": "Specified captured dinosaurs handed to NPCs; points pooled server-wide; different ranks have different points and capture difficulty.",
+      "pet_name": null,
+      "actual_grant_verified": false,
+      "source_raw_sha256": null
+    },
+    {
+      "id": "JP061031",
+      "url": "https://www.4gamer.net/games/013/G001377/20061031185933/",
+      "published": "2006-10-31",
+      "grade": "PERIOD_OPERATOR_RELEASE_EXCERPT_REPUBLISHED_DIRECT_RENDERED_TEXT",
+      "operator": "GaiaX",
+      "kind": "ANNOUNCED_NAMING_CONTEST_AWARD",
+      "entry_start": "2006-10-31 16:00",
+      "entry_end": "2006-11-14 13:00",
+      "planned_result": "2006-12",
+      "announced_selected_winners": 1,
+      "announced_random_winners": 10,
+      "pet_level": 1,
+      "description": "Red small dinosaur; catch location not announced.",
+      "historical_form": "http://stoneage.to/cgi/petname2006_form_g.html",
+      "pet_name": null,
+      "actual_grant_verified": false,
+      "source_raw_sha256": null
+    }
+  ],
+  "reused_context": {
+    "id": "JP061121",
+    "url": "https://www.4gamer.net/news/history/2006.11/20061121175908detail.html",
+    "published": "2006-11-21",
+    "prior_source_id": "JP2006",
+    "prior_blob": "15394100aae36f114f52d009b2c3ac4dc685fd50",
+    "reported_new_unnamed_pets": 2,
+    "bags": [
+      "不思議な袋（大）",
+      "不思議な袋（中）"
+    ],
+    "same_as_naming_contest_verified": false,
+    "new_source_count": 0
+  },
+  "summary": {
+    "new_bounded_source_ids": 3,
+    "reused_source_ids": 1,
+    "new_named_pet_positions": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "official_species_count": null,
+  "next": "Seek a named result or exact official-client binding for JP061031 only on genuinely new evidence. Keep unnamed announcements out of the roster. Advance another substantive field rather than repeat this search."
+}
