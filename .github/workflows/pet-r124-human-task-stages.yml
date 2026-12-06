@@ -1,0 +1,33 @@
+name: PET R124 human task stages
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/R124-lei-zhu-jian-qiao-long-task-stage-context-r1.json'
+      - 'tools/verify_pet_r124_human_task_stages.py'
+      - '.github/workflows/pet-r124-human-task-stages.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
+            research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
+            research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_r124_human_task_stages.py

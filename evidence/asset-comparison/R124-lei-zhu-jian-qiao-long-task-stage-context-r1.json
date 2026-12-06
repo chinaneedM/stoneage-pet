@@ -1,0 +1,416 @@
+{
+  "schema": "stoneage.pet.r124_human_task_stages.r1",
+  "date": "2026-12-06",
+  "pet_base": "7cf29dda11e0a1d2a85bf5a4ec6b8b7080ecc98c",
+  "governance": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+  "governance_pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json": "0005e7d7943907c01024f5dd24132b126e4bb3f3",
+    "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328"
+  },
+  "pet_pins": {
+    "evidence/asset-comparison/R124-reverse-remaining-role-cohort-r1.json": "3ffbba61be5f3f30a998c2f93b25c25413705436",
+    "evidence/asset-comparison/R124-zoo-pig-ammy-task-role-context-r1.json": "4a364bd8fefe93e9fd1b81409321ae2e8cd5ab05"
+  },
+  "scope": "Reuse already registered guides for two new name-scoped stage crosswalks. Saved positive encounters and comparison map headers do not prove original item gating or capture.",
+  "sources": [
+    {
+      "id": "SINA20030603",
+      "url": "https://games.sina.com.cn/zhqu/sta/article/2003-06-03/10619.shtml",
+      "published": "2003-06-03",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        37,
+        44
+      ],
+      "reported_fee": 100000,
+      "lei_zhu": {
+        "reported_place": "吉鲁岛五兄弟洞窟四楼",
+        "entrance": [
+          343,
+          191
+        ],
+        "gate_item": "布依比的牙",
+        "role": "CAPTURE_AND_RETURN",
+        "return_item": "借据"
+      },
+      "jian_qiao_long": {
+        "reported_place": "北吉鲁象区",
+        "first_role": "DEFEAT_NOT_CAPTURABLE",
+        "first_gate": "借据",
+        "first_drop": "信",
+        "second_gate": "收据",
+        "second_role": "CAPTURE_AND_RETURN",
+        "reward": "未来世界的酒"
+      }
+    },
+    {
+      "id": "17173_4_0",
+      "url": "https://news.17173.com/z/stoneage/renwu/sa40_06.htm",
+      "published": null,
+      "version_label": "4.0",
+      "access": "DIRECT_RENDERED_TEXT",
+      "lines": [
+        19,
+        35
+      ],
+      "reported_fee": 20000,
+      "lei_zhu": {
+        "reported_place": "五兄弟的山洞4楼",
+        "entrance": [
+          343,
+          191
+        ],
+        "gate_item": "布伊比的牙齿",
+        "role": "CAPTURE_AND_RETURN",
+        "return_item": "借据"
+      },
+      "jian_qiao_long": {
+        "reported_place": "小象区",
+        "first_role": "DEFEAT",
+        "first_gate": "借据",
+        "first_drop": "信",
+        "second_gate": "收据",
+        "second_role": "CAPTURE_AND_RETURN",
+        "reward": "改点酒"
+      },
+      "reported_prior_multiple_human_pets_allowed": true,
+      "reported_later_multiple_capture_closed": true,
+      "reported_repeatable_quest": true
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 953,
+      "name": "雷誅",
+      "graphic": 101281,
+      "row_sha256": "0a1b6389975b88a15725b4d765149f4b09f6ebf424ca2eece315f9cb40fdd2ab",
+      "elements": [
+        70,
+        30,
+        0,
+        0
+      ],
+      "base": [
+        44,
+        21,
+        16,
+        13
+      ],
+      "initnum": 22,
+      "configured_skills": [
+        {
+          "id": 1,
+          "name": "攻擊"
+        },
+        {
+          "id": 2,
+          "name": "防禦"
+        },
+        {
+          "id": 110,
+          "name": "催眠攻擊"
+        }
+      ],
+      "route_count": 1,
+      "encounter": {
+        "routes": [
+          [
+            341,
+            4,
+            1021,
+            0,
+            1905,
+            20,
+            10
+          ]
+        ],
+        "instances": [
+          {
+            "id": 1905,
+            "level": [
+              79,
+              79
+            ],
+            "pet_flag": 1,
+            "raw_level_fields": [
+              79,
+              79
+            ],
+            "source_line": 1453,
+            "template_id": 953
+          }
+        ],
+        "areas": [
+          {
+            "floor": 31704,
+            "id": 341,
+            "inverted_rectangle": false,
+            "raw_event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "raw_rate_fields": [
+              1,
+              7
+            ],
+            "raw_rectangle": [
+              0,
+              0,
+              49,
+              49
+            ],
+            "source_line": 313
+          }
+        ],
+        "route_columns": [
+          "area_id",
+          "area_group_slot",
+          "group_id",
+          "group_enemy_slot",
+          "enemy_instance_id",
+          "area_group_weight",
+          "group_enemy_weight"
+        ]
+      },
+      "comparison_map_headers": [
+        {
+          "floor": 31704,
+          "status": "UNIQUE_HEADER",
+          "candidates": [
+            {
+              "path": "gmsv/data/map/giiru/dungeon/dun_3-17-04",
+              "blob": "088125e5536712c521255c972670212463b39eb3",
+              "bytes": 10044,
+              "width": 50,
+              "height": 50,
+              "name_raw_sha256": "0379a92d423e159870b60c6dff52b3ed3cad38f7c8e61f84f8b202e32df4f54c",
+              "header_sha256": "be58399a4c8eb3cab091bc7b2496511eeffd919ebe722b83872004532bf6bcc1",
+              "names": {
+                "gb18030": "五兄弟的山寨地下４楼|0",
+                "cp950": "拻倗萊腔刓朘華狟ㄣ瞼|0"
+              }
+            }
+          ]
+        }
+      ],
+      "saved_reward_instance_id": null,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    },
+    {
+      "template_id": 962,
+      "name": "訐譙龍",
+      "graphic": 101279,
+      "row_sha256": "01f3c1cdce4af9624d79b564a52b057ff65af61cd89b22dfcc7309f05fdaac4a",
+      "elements": [
+        50,
+        50,
+        0,
+        0
+      ],
+      "base": [
+        24,
+        30,
+        24,
+        26
+      ],
+      "initnum": 24,
+      "configured_skills": [
+        {
+          "id": 1,
+          "name": "攻擊"
+        },
+        {
+          "id": 2,
+          "name": "防禦"
+        },
+        {
+          "id": 60,
+          "name": "毒攻擊"
+        }
+      ],
+      "route_count": 3,
+      "encounter": {
+        "routes": [
+          [
+            316,
+            5,
+            1020,
+            0,
+            1912,
+            20,
+            10
+          ],
+          [
+            317,
+            4,
+            1020,
+            0,
+            1912,
+            10,
+            10
+          ],
+          [
+            318,
+            4,
+            1020,
+            0,
+            1912,
+            10,
+            10
+          ]
+        ],
+        "instances": [
+          {
+            "id": 1912,
+            "level": [
+              79,
+              79
+            ],
+            "pet_flag": 1,
+            "raw_level_fields": [
+              79,
+              79
+            ],
+            "source_line": 1459,
+            "template_id": 962
+          }
+        ],
+        "areas": [
+          {
+            "floor": 300,
+            "id": 316,
+            "inverted_rectangle": false,
+            "raw_event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "raw_rate_fields": [
+              1,
+              5
+            ],
+            "raw_rectangle": [
+              85,
+              37,
+              233,
+              195
+            ],
+            "source_line": 288
+          },
+          {
+            "floor": 300,
+            "id": 317,
+            "inverted_rectangle": false,
+            "raw_event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "raw_rate_fields": [
+              1,
+              5
+            ],
+            "raw_rectangle": [
+              233,
+              106,
+              276,
+              165
+            ],
+            "source_line": 289
+          },
+          {
+            "floor": 300,
+            "id": 318,
+            "inverted_rectangle": false,
+            "raw_event_fields": [
+              -1,
+              -1,
+              -1
+            ],
+            "raw_rate_fields": [
+              1,
+              5
+            ],
+            "raw_rectangle": [
+              221,
+              85,
+              251,
+              112
+            ],
+            "source_line": 290
+          }
+        ],
+        "route_columns": [
+          "area_id",
+          "area_group_slot",
+          "group_id",
+          "group_enemy_slot",
+          "enemy_instance_id",
+          "area_group_weight",
+          "group_enemy_weight"
+        ]
+      },
+      "comparison_map_headers": [
+        {
+          "floor": 300,
+          "status": "UNIQUE_HEADER",
+          "candidates": [
+            {
+              "path": "gmsv/data/map/giiru/giiru",
+              "blob": "40a290d9434b63de927af16a01e9655181b6f759",
+              "bytes": 1440044,
+              "width": 600,
+              "height": 600,
+              "name_raw_sha256": "c889c04522c17441bb0b3aa66ba09d845c9b3b8600b4f8f3dccb7c004f76a4d8",
+              "header_sha256": "86cd073809d999236d75bca4025e21f716ba5b8b085495f3d8a95bbf14ab7c5e",
+              "names": {
+                "gb18030": "吉鲁岛",
+                "cp950": "憚糧絢"
+              }
+            }
+          ]
+        }
+      ],
+      "saved_reward_instance_id": null,
+      "official_identity_verified": false,
+      "official_acquisition_verified": false,
+      "field_transfer_allowed": false
+    }
+  ],
+  "comparisons": [
+    {
+      "template_id": 953,
+      "role": "DOCUMENTARY_CAPTURE_HANDOVER_CONTEXT",
+      "map_label_compatible": true,
+      "level_79_only_saved_configuration": true
+    },
+    {
+      "template_id": 962,
+      "role": "DOCUMENTARY_DEFEAT_THEN_CAPTURE_HANDOVER_CONTEXT",
+      "map_label_compatible": "ISLAND_ONLY_NOT_EXACT_ELEPHANT_AREA",
+      "level_79_only_saved_configuration": true,
+      "first_and_second_stage_native_mapping_verified": false
+    }
+  ],
+  "conflicts": [
+    "100000 versus 20000 stone currency; keep version-specific reports.",
+    "17173 author reports past retention of multiple human pets and later closure; do not infer universal permanent-pet availability or first release.",
+    "No named level or screenshot in these two passages. Saved positive pet-flag routes do not prove item-gate execution."
+  ],
+  "summary": {
+    "contextual_roles": 2,
+    "reused_source_urls": 2,
+    "new_source_urls": 0,
+    "saved_route_count": 4,
+    "saved_level79_instances": 2,
+    "unique_comparison_map_headers": 2,
+    "official_closures": 0,
+    "reverse_gap_remaining": 42
+  },
+  "original_assets_published": false,
+  "next": "Do not repeat these task guides. Seek actual original item-gated encounter or capture/return execution only if distinct evidence is available; otherwise advance another substantive PET field."
+}
