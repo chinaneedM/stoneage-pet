@@ -1,0 +1,494 @@
+{
+  "schema": "stoneage.pet.r124_cross_carrier_geometry_exceptions.r1",
+  "date": "2026-12-06",
+  "pet_base": "22b8b94660b5b36ff1491f2afd65270c9886f0b4",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": [
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json",
+      "blob": "8c69875806d9dff353c60bc3834ec98197d1059d"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-72-GEOMETRY-RESIDUAL-SUMMARY-R1.json",
+      "blob": "c329ba84c0b7cc50a6284fdcdd7e858d156e3b5e"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "commit": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+      "path": "research/pets/PET-HIGH-FIRST-122-CN85-COMPLETE-TRANSFER-R1.json",
+      "blob": "a6ed895e5b6b18ebaa1c02e809da5a17937dd176"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "22b8b94660b5b36ff1491f2afd65270c9886f0b4",
+      "path": "candidates/R24-CN85-remaining-501/research/R24-integration-receipt.json",
+      "blob": "11212d2819c57a1dbdc3f540b689133539041732"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "commit": "22b8b94660b5b36ff1491f2afd65270c9886f0b4",
+      "path": "candidates/R24-CN85-remaining-501/research/R24-atlas-build-audit.json",
+      "blob": "76c06624ba5d6846730cefabf70ee50b1ddae4ca"
+    }
+  ],
+  "scope": "New comparison of the two named Taiwan8.5 incomplete action groups against independently recovered mainland8.5 original SPR group inventory and re-accessed R24 derived action index. Exact SPR and same frame coordinates/bitmap references, not independently reaccessed mainland raw RD bytes.",
+  "private_index": {
+    "bytes": 6392846,
+    "name": "StoneAge-PET-R24-Integrated-Index.zip",
+    "sha256": "9ebc9b87870a6cc7b17ca2b2153a9ba2df8caafe2c1cea5ceff62ac6ca21bc5d",
+    "members": 504,
+    "crc_verified": true,
+    "archive_reaccessed": true
+  },
+  "private_static_index": {
+    "name": "StoneAge-PET-R24-CN85-Index.zip",
+    "bytes": 4589902,
+    "sha256": "774a8c2d0933be3e0d90fa46f19e03b9f56095321ccc61b89b70a503db86de0a",
+    "members": 9,
+    "crc_verified": true,
+    "archive_reaccessed": true,
+    "used_for_motion_rows": false
+  },
+  "rows": [
+    {
+      "group_id": 1369,
+      "graphic": 101685,
+      "positions": [
+        {
+          "key": "sa.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sb.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sd.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        }
+      ],
+      "tw85": {
+        "spr_sha256": "34caeafa75f4c6131d296472d6bfe1f43a4d48295a4f3f70783d958503f37f2f",
+        "sequence_status": {
+          "INCOMPLETE": 1
+        },
+        "frame_grades": {
+          "SOURCE_READ_UNRESOLVED": 1,
+          "STRICT_PIXEL_RECEIPT": 27
+        },
+        "frame_occurrences": 28,
+        "geometry": {
+          "adrn_sha256": "4f0de70b172edcf3f18f5e0c517d65a236cf2951eb9224200ca4b03e6d34495e",
+          "bitmap": 322863,
+          "earlier_rd_candidates": {
+            "CN50": [],
+            "TW10": []
+          },
+          "frame_references": [
+            {
+              "action": 0,
+              "animation": 0,
+              "direction": 0,
+              "duration": 3000,
+              "frame": 0,
+              "frame_count": 28,
+              "graphic": 101685,
+              "group_index": 1369,
+              "sound_word": 0,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "geometry": "NONPOSITIVE_GEOMETRY",
+          "height": -263,
+          "index": 322863,
+          "named_positions": [
+            {
+              "name": "布林特",
+              "program": "sa.exe",
+              "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77",
+              "slot": 483
+            },
+            {
+              "name": "布林特",
+              "program": "sb.exe",
+              "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77",
+              "slot": 483
+            },
+            {
+              "name": "布林特",
+              "program": "sd.exe",
+              "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77",
+              "slot": 483
+            }
+          ],
+          "offset": 1187851363,
+          "pixel_product": -1052,
+          "pixel_receipt_promoted": false,
+          "rd_flag": 1,
+          "rd_height": -263,
+          "rd_sha256": "23f89ebf7fefb3db6660de7e5ba29d763c34cef9b758ea36bc30dbca9f4b5d99",
+          "rd_size": 16,
+          "rd_status": "HEADER_MATCH",
+          "rd_width": 4,
+          "runtime_use": "UNVERIFIED",
+          "size": 16,
+          "width": 4,
+          "xoff": 94,
+          "yoff": 239
+        }
+      },
+      "cn85_source_spr": {
+        "index": 1369,
+        "graphic": 101685,
+        "segment_sha256": "34caeafa75f4c6131d296472d6bfe1f43a4d48295a4f3f70783d958503f37f2f",
+        "animation_headers": 1
+      },
+      "cn85_private_index": {
+        "id": 1369,
+        "graphic": 101685,
+        "source_spr_sha256": "34caeafa75f4c6131d296472d6bfe1f43a4d48295a4f3f70783d958503f37f2f",
+        "member": "cn85-motion/group-1369.js",
+        "member_bytes": 3668,
+        "member_sha256": "54aef57f2b49a06060ccd371bdd9119d167b78408df0d2e49a3316bf30efae60",
+        "sequences": {
+          "UNRESOLVED": 1
+        },
+        "frame_grades": {
+          "NONPOSITIVE_OR_OVERSIZE_GEOMETRY": 1,
+          "STRICT_PIXEL_RECEIPT": 27
+        },
+        "unresolved": [
+          {
+            "sequence": 0,
+            "frame": 0,
+            "bitmap": 322863,
+            "action": 0,
+            "direction": 0,
+            "duration": 3000,
+            "sequence_frames": 28,
+            "frame_values": [
+              322863,
+              0,
+              0,
+              0
+            ],
+            "grade": "NONPOSITIVE_OR_OVERSIZE_GEOMETRY",
+            "has_path": false,
+            "physical_index": 322863
+          }
+        ]
+      },
+      "disposition": "SAME_FRAME_UNRESOLVED_IN_BOTH_DERIVED_INDEXES",
+      "same_original_rd_bytes_verified": false,
+      "substitute_frame_allowed": false,
+      "original_runtime_verified": false
+    },
+    {
+      "group_id": 1541,
+      "graphic": 101857,
+      "positions": [
+        {
+          "key": "sa.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        },
+        {
+          "key": "sb.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        },
+        {
+          "key": "sd.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        }
+      ],
+      "tw85": {
+        "spr_sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+        "sequence_status": {
+          "INCOMPLETE": 1
+        },
+        "frame_grades": {
+          "SOURCE_READ_UNRESOLVED": 1,
+          "STRICT_PIXEL_RECEIPT": 19
+        },
+        "frame_occurrences": 20,
+        "geometry": {
+          "adrn_sha256": "74767e4249172426ed482481a4f05bc6873f0b0618d1d8388719e275a0be483e",
+          "bitmap": 344133,
+          "earlier_rd_candidates": {
+            "CN50": [],
+            "TW10": []
+          },
+          "frame_references": [
+            {
+              "action": 0,
+              "animation": 0,
+              "direction": 0,
+              "duration": 1900,
+              "frame": 19,
+              "frame_count": 20,
+              "graphic": 101857,
+              "group_index": 1541,
+              "sound_word": 0,
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "geometry": "NONPOSITIVE_GEOMETRY",
+          "height": -307,
+          "index": 344133,
+          "named_positions": [
+            {
+              "name": "艾克夫",
+              "program": "sa.exe",
+              "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8",
+              "slot": 504
+            },
+            {
+              "name": "艾克夫",
+              "program": "sb.exe",
+              "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8",
+              "slot": 504
+            },
+            {
+              "name": "艾克夫",
+              "program": "sd.exe",
+              "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8",
+              "slot": 504
+            }
+          ],
+          "offset": 1294790215,
+          "pixel_product": -1228,
+          "pixel_receipt_promoted": false,
+          "rd_flag": 1,
+          "rd_height": -307,
+          "rd_sha256": "de00d534b0d64e6f42ae5e8df27ba98c586df13e23f6b9d73abaff76c0171593",
+          "rd_size": 16,
+          "rd_status": "HEADER_MATCH",
+          "rd_width": 4,
+          "runtime_use": "UNVERIFIED",
+          "size": 16,
+          "width": 4,
+          "xoff": 16,
+          "yoff": 239
+        }
+      },
+      "cn85_source_spr": {
+        "index": 1541,
+        "graphic": 101857,
+        "segment_sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+        "animation_headers": 1
+      },
+      "cn85_private_index": {
+        "id": 1541,
+        "graphic": 101857,
+        "source_spr_sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+        "member": "cn85-motion/group-1541.js",
+        "member_bytes": 2718,
+        "member_sha256": "95a51473bff69f8af30a3a263a1f5b5e8bd4d5409f3ce53016191c1f97784c7d",
+        "sequences": {
+          "UNRESOLVED": 1
+        },
+        "frame_grades": {
+          "STRICT_PIXEL_RECEIPT": 19,
+          "NONPOSITIVE_OR_OVERSIZE_GEOMETRY": 1
+        },
+        "unresolved": [
+          {
+            "sequence": 0,
+            "frame": 19,
+            "bitmap": 344133,
+            "action": 0,
+            "direction": 0,
+            "duration": 1900,
+            "sequence_frames": 20,
+            "frame_values": [
+              344133,
+              0,
+              0,
+              0
+            ],
+            "grade": "NONPOSITIVE_OR_OVERSIZE_GEOMETRY",
+            "has_path": false,
+            "physical_index": 344133
+          }
+        ]
+      },
+      "disposition": "SAME_FRAME_UNRESOLVED_IN_BOTH_DERIVED_INDEXES",
+      "same_original_rd_bytes_verified": false,
+      "substitute_frame_allowed": false,
+      "original_runtime_verified": false
+    },
+    {
+      "group_id": 1565,
+      "graphic": 101879,
+      "positions": [
+        {
+          "key": "sa.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sb.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        },
+        {
+          "key": "sd.exe:483",
+          "name": "布林特",
+          "slot": 483,
+          "alias": 28557,
+          "row_sha256": "c654c4ace44eb6849a32d69eef38107184773b62e024067ea5321c392d3bfe77"
+        }
+      ],
+      "tw85": {
+        "spr_sha256": "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360",
+        "sequence_status": {
+          "BOUNDED_COMPLETE": 2,
+          "STRICT_COMPLETE": 54
+        },
+        "frame_grades": {
+          "BOUNDED_CANVAS_RECEIPT": 2,
+          "STRICT_PIXEL_RECEIPT": 614
+        },
+        "frame_occurrences": 616,
+        "geometry": null
+      },
+      "cn85_source_spr": {
+        "index": 1565,
+        "graphic": 101879,
+        "segment_sha256": "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360",
+        "animation_headers": 56
+      },
+      "cn85_private_index": {
+        "id": 1565,
+        "graphic": 101879,
+        "source_spr_sha256": "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360",
+        "member": "cn85-motion/group-1565.js",
+        "member_bytes": 66520,
+        "member_sha256": "952ecf2f585921952ff73fe2dd8c9d1197846681b968ec6f62d4f54d8f261823",
+        "sequences": {
+          "STRICT_COMPLETE": 54,
+          "BOUNDED_COMPLETE": 2
+        },
+        "frame_grades": {
+          "STRICT_PIXEL_RECEIPT": 614,
+          "BOUNDED_CANVAS_RECEIPT": 2
+        },
+        "unresolved": []
+      },
+      "disposition": "SEPARATE_COMPLETE_COMPATIBLE_ACTION_GROUP",
+      "same_original_rd_bytes_verified": false,
+      "substitute_frame_allowed": false,
+      "original_runtime_verified": false
+    },
+    {
+      "group_id": 1607,
+      "graphic": 101921,
+      "positions": [
+        {
+          "key": "sa.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        },
+        {
+          "key": "sb.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        },
+        {
+          "key": "sd.exe:504",
+          "name": "艾克夫",
+          "slot": 504,
+          "alias": 28596,
+          "row_sha256": "b2485e754f4a71c35dda58deae37863866beb741a77465dca8100d40be809be8"
+        }
+      ],
+      "tw85": {
+        "spr_sha256": "7d27510b177f9f48b11a856b57e71de12484b0a829defe4a8ce1c7356f8bf87d",
+        "sequence_status": {
+          "STRICT_COMPLETE": 56
+        },
+        "frame_grades": {
+          "STRICT_PIXEL_RECEIPT": 496
+        },
+        "frame_occurrences": 496,
+        "geometry": null
+      },
+      "cn85_source_spr": {
+        "index": 1607,
+        "graphic": 101921,
+        "segment_sha256": "7d27510b177f9f48b11a856b57e71de12484b0a829defe4a8ce1c7356f8bf87d",
+        "animation_headers": 56
+      },
+      "cn85_private_index": {
+        "id": 1607,
+        "graphic": 101921,
+        "source_spr_sha256": "7d27510b177f9f48b11a856b57e71de12484b0a829defe4a8ce1c7356f8bf87d",
+        "member": "cn85-motion/group-1607.js",
+        "member_bytes": 57114,
+        "member_sha256": "5c839154059619696e3efe6b091afcc6064056185f86a35ab1cbded5cebc168e",
+        "sequences": {
+          "STRICT_COMPLETE": 56
+        },
+        "frame_grades": {
+          "STRICT_PIXEL_RECEIPT": 496
+        },
+        "unresolved": []
+      },
+      "disposition": "SEPARATE_COMPLETE_COMPATIBLE_ACTION_GROUP",
+      "same_original_rd_bytes_verified": false,
+      "substitute_frame_allowed": false,
+      "original_runtime_verified": false
+    }
+  ],
+  "summary": {
+    "affected_names": 2,
+    "affected_tw85_program_positions": 6,
+    "exact_spr_groups": 4,
+    "shared_unresolved_frame_positions": 2,
+    "cn85_unresolved_group_frames": 48,
+    "cn85_unresolved_group_strict_frames": 46,
+    "separate_complete_action_groups": 2,
+    "new_pixels_recovered": 0,
+    "official_identity_closures": 0,
+    "original_runtime_verified": false
+  },
+  "limits": [
+    "CN85 R24 integrated index is a derived candidate; no raw CN85 RD extent/header reaccess in this turn, no claim its geometry dimensions or SHA equal TW85.",
+    "CN85 audit's two rejected bounded records 8614/8619 are not these two motion bitmap IDs.",
+    "Complete separate action groups do not replace the missing effect/sequence or establish its role.",
+    "No original program execution, actual playback or public asset publication."
+  ],
+  "next": "Reopen the two unresolved frames only with exact CN85 RD source or native loader/renderer semantics, or a distinct original source that changes the evidence. Advance another material PET field; no identical index rechecks.",
+  "original_assets_published": false
+}
