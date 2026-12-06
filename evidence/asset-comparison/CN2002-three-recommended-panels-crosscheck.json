@@ -1,0 +1,274 @@
+{
+  "schema": "stoneage.pet.cn2002_three_recommended_panels_crosscheck.r1",
+  "date": "2026-12-06",
+  "scope": "Three previously accepted author-recommended favorable Lv1 panels, not actual observations. Exact traditional/simplified name candidates only. Conditional descendant model, no historical identity or release inference.",
+  "parent": {
+    "commit": "4a902e5a51462a244aafd4cdde51b66ae1dc6d58",
+    "path": "evidence/source-screen/CN2002-2003-growth-reference.json",
+    "blob": "de7001316ba34c963bfee3e6acc951d37ef7746b"
+  },
+  "governance_commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+  "pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+  },
+  "groups": [
+    {
+      "name": "威威",
+      "traditional": "威威",
+      "source_row_index": 12,
+      "source_row": {
+        "source_id": "CN20020401",
+        "line": 30,
+        "name": "威威",
+        "reported_growth_interval": [
+          4.8,
+          5.04
+        ],
+        "growth_metric": "AUTHOR_REPORTED_GROWTH_NOT_EXPLICITLY_DEFINED",
+        "suggested_level1_panel": [
+          24,
+          4,
+          2,
+          5
+        ],
+        "panel_semantics": "AUTHOR_RECOMMENDED_FAVORABLE_PANEL_NOT_INDIVIDUAL_OBSERVATION",
+        "sample_count_claim": "AUTHOR_CLAIMS_AT_LEAST_100_CAPTURED_NOT_RAW_SAMPLE_COUNT",
+        "template_join": null,
+        "official_range_verified": false,
+        "official_release_verified": false
+      },
+      "candidates": [
+        {
+          "id": 32,
+          "source_row_sha256": "a8699a4b3b23d10b45d1c40d0ccbf09f68406f5d7b64493523500235218dd30b",
+          "base": [
+            18,
+            21,
+            7,
+            33
+          ],
+          "init": 15,
+          "conditional_marginals": [
+            [
+              19,
+              28
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "matching_compositions": 7953,
+          "distinct_internal_vectors": 452
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "name": "奇宝",
+      "traditional": "奇寶",
+      "source_row_index": 13,
+      "source_row": {
+        "source_id": "CN20020401",
+        "line": 31,
+        "name": "奇宝",
+        "reported_growth_interval": [
+          4.7,
+          5.05
+        ],
+        "growth_metric": "AUTHOR_REPORTED_GROWTH_NOT_EXPLICITLY_DEFINED",
+        "suggested_level1_panel": [
+          34,
+          7,
+          3,
+          7
+        ],
+        "panel_semantics": "AUTHOR_RECOMMENDED_FAVORABLE_PANEL_NOT_INDIVIDUAL_OBSERVATION",
+        "sample_count_claim": "AUTHOR_CLAIMS_AT_LEAST_100_CAPTURED_NOT_RAW_SAMPLE_COUNT",
+        "template_join": null,
+        "official_range_verified": false,
+        "official_release_verified": false
+      },
+      "candidates": [
+        {
+          "id": 294,
+          "source_row_sha256": "2e803d6d13040ab65a9331345fcd224483ab8ac13996660b8f0474790c87c720",
+          "base": [
+            17,
+            23,
+            11,
+            33
+          ],
+          "init": 20,
+          "conditional_marginals": [
+            [
+              26,
+              37
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "matching_compositions": 6,
+          "distinct_internal_vectors": 6
+        }
+      ],
+      "official_identity_verified": false
+    },
+    {
+      "name": "克克洛斯",
+      "traditional": "克克洛斯",
+      "source_row_index": 14,
+      "source_row": {
+        "source_id": "CN20020401",
+        "line": 32,
+        "name": "克克洛斯",
+        "reported_growth_interval": [
+          4.72,
+          5.07
+        ],
+        "growth_metric": "AUTHOR_REPORTED_GROWTH_NOT_EXPLICITLY_DEFINED",
+        "suggested_level1_panel": [
+          32,
+          5,
+          3,
+          8
+        ],
+        "panel_semantics": "AUTHOR_RECOMMENDED_FAVORABLE_PANEL_NOT_INDIVIDUAL_OBSERVATION",
+        "sample_count_claim": "AUTHOR_CLAIMS_AT_LEAST_100_CAPTURED_NOT_RAW_SAMPLE_COUNT",
+        "template_join": null,
+        "official_range_verified": false,
+        "official_release_verified": false
+      },
+      "candidates": [
+        {
+          "id": 292,
+          "source_row_sha256": "2178fdefb72c5f66d19393f328f66133d98125a107d03bdc9bab06f572ced3e7",
+          "base": [
+            18,
+            22,
+            10,
+            35
+          ],
+          "init": 20,
+          "conditional_marginals": [
+            [
+              27,
+              38
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "matching_compositions": 2932,
+          "distinct_internal_vectors": 156
+        },
+        {
+          "id": 558,
+          "source_row_sha256": "42446c37e93f7a1658e9ae2cecf2f9b7fbb00db2a87e945d8d93e7000c64c0ff",
+          "base": [
+            18,
+            22,
+            10,
+            35
+          ],
+          "init": 20,
+          "conditional_marginals": [
+            [
+              27,
+              38
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "matching_compositions": 2932,
+          "distinct_internal_vectors": 156
+        },
+        {
+          "id": 590,
+          "source_row_sha256": "4fba53e43502511070c9e4fea9d392c55c9f584a2d282a54d1f23588eef33445",
+          "base": [
+            18,
+            22,
+            10,
+            35
+          ],
+          "init": 20,
+          "conditional_marginals": [
+            [
+              27,
+              38
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "matching_compositions": 2932,
+          "distinct_internal_vectors": 156
+        }
+      ],
+      "official_identity_verified": false
+    }
+  ],
+  "summary": {
+    "reused_recommendations": 3,
+    "new_observed_panels": 0,
+    "candidate_rows": 5,
+    "distinct_parameter_models": 3,
+    "enumerated_compositions_per_model": 178750,
+    "enumerated_compositions": 536250,
+    "compatible_candidate_rows": 5,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Do not count recommendations as samples or composition counts as probabilities. No repeat of these three; seek independent original or observed evidence."
+}
