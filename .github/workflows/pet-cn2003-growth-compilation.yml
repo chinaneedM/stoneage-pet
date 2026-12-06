@@ -1,0 +1,29 @@
+name: PET CN2003 growth compilation overlap
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/CN2003-growth-compilation-overlap.json'
+      - 'tools/verify_pet_cn2003_growth_compilation.py'
+      - '.github/workflows/pet-cn2003-growth-compilation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee
+          path: governance
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_cn2003_growth_compilation.py
