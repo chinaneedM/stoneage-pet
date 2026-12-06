@@ -1,0 +1,202 @@
+{
+  "schema": "stoneage.pet.r124_mary_reward_instances.r1",
+  "date": "2026-12-06",
+  "scope": "Three R124 reverse-gap reward rows: saved mixed25 reward script index compared with later PC selected tables and same-name script paths. No official identity or runtime claim.",
+  "parent": {
+    "path": "evidence/asset-comparison/R124-reverse-remaining-role-cohort-r1.json",
+    "blob": "3ffbba61be5f3f30a998c2f93b25c25413705436"
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+      "research/pets/PET-HIGH-FIRST-42-REWARD-INSTANCE-INDEX-R1.json": "449eaf2d74fda469a05a46781da1824096c2926c"
+    }
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "pins": {
+      "gmsv/setup.cf": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f",
+      "gmsv/data/enemy.txt": "83f9a5c1920727121aa26cb452f945f91060e447",
+      "gmsv/data/enemybase.txt": "9add6f6f9f3c26ee63e0e147ab964c244566aebf",
+      "gmsv/data/enemy1.txt": "bf245a391adeace09915b6e425754b54ab69a8f6",
+      "gmsv/data/enemybase1.txt": "a19a508975e3a982fada323861b35b2edab79349",
+      "gmsv/data/npc/poru/mary04": "30dc17210046c8df6d673388c310aedfd006bf85",
+      "gmsv/data/npc/poru/mary05": "fd8b1ddc1ed024acdfbfced8d209f8dd24f565b6",
+      "gmsv/data/npc/poru/mary06": "e96567953de9dc5be8a9fa442c9e9e4c61e1fc20"
+    },
+    "selected": [
+      "./data/enemy1.txt",
+      "./data/enemybase1.txt"
+    ]
+  },
+  "rows": [
+    {
+      "id": 719,
+      "name": "迪歐",
+      "instance": 1481,
+      "instance_line": 1104,
+      "selected_template_line": 510,
+      "alternate_template_line": 312,
+      "level": [
+        1,
+        1
+      ],
+      "selected_instance_petflag": 1,
+      "selected_template_petflag": 1,
+      "alternate_template_petflag": 0,
+      "graphic": 100401,
+      "init": 20,
+      "growth": "5.00",
+      "base": [
+        35,
+        35,
+        20,
+        10
+      ],
+      "elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "capacity": 7,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_limit_field": 30,
+      "script": "poru/mary06",
+      "floor_saved": 5538,
+      "saved_script_sha256": "1fb426d776a18595cb539c28a496d97b77ed08ec19a8993d3d2ed31bbcd5923c",
+      "condition_line": 19,
+      "condition": "NOWEV=56&PET=30-719&ITEM=2478",
+      "accept_event": 56,
+      "accept_condition": "NOWEV=67",
+      "getpet_line": 37,
+      "end_flag": 67
+    },
+    {
+      "id": 720,
+      "name": "魯烏",
+      "instance": 1483,
+      "instance_line": 1106,
+      "selected_template_line": 511,
+      "alternate_template_line": 313,
+      "level": [
+        1,
+        1
+      ],
+      "selected_instance_petflag": 1,
+      "selected_template_petflag": 1,
+      "alternate_template_petflag": 0,
+      "graphic": 100432,
+      "init": 20,
+      "growth": "5.00",
+      "base": [
+        35,
+        35,
+        20,
+        10
+      ],
+      "elements": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "capacity": 7,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_limit_field": 30,
+      "script": "poru/mary04",
+      "floor_saved": 5532,
+      "saved_script_sha256": "7d92e123a9983f8f043b1619be60238948ffc9185dee7b52403fa807f137c156",
+      "condition_line": 20,
+      "condition": "NOWEV=55&PET=30-720&ITEM=2474",
+      "accept_event": 55,
+      "accept_condition": "NOWEV=66",
+      "getpet_line": 39,
+      "end_flag": 66
+    },
+    {
+      "id": 721,
+      "name": "愛麗兒隊的加美",
+      "instance": 1482,
+      "instance_line": 1105,
+      "selected_template_line": 512,
+      "alternate_template_line": 314,
+      "level": [
+        1,
+        1
+      ],
+      "selected_instance_petflag": 1,
+      "selected_template_petflag": 1,
+      "alternate_template_petflag": 1,
+      "graphic": 100259,
+      "init": 22,
+      "growth": "4.50",
+      "base": [
+        22,
+        23,
+        19,
+        23
+      ],
+      "elements": [
+        0,
+        0,
+        60,
+        40
+      ],
+      "capacity": 5,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_limit_field": 33,
+      "script": "poru/mary05",
+      "floor_saved": 5533,
+      "saved_script_sha256": "4350eda28fb3f5c10aea4cabfca0c286a291bb23b8f25298cc5273d9b32229a9",
+      "condition_line": 21,
+      "condition": "NOWEV=57&PET=33-721&ITEM=2432",
+      "accept_event": 57,
+      "accept_condition": "NOWEV=68",
+      "getpet_line": 42,
+      "end_flag": 68
+    }
+  ],
+  "summary": {
+    "templates": 3,
+    "selected_lv1_reward_instances": 3,
+    "selected_vs_alternate_template_petflag_differences": 2,
+    "positive_encounter_references": 0,
+    "reverse_identity_gaps_remaining": 42,
+    "official_closures": 0
+  },
+  "limits": [
+    "Saved HF42 instance level/flag remain unknown in its own carrier; these Lv1 projections refer only to later selected tables.",
+    "Raw PET/ITEM predicates and accept blocks recorded without inferring exact parser, consumption, cap, event lifecycle, award success or historical deployment.",
+    "Saved script floor belongs to HF42, not verified later NPC placement. No same-byte script identity or original asset publication.",
+    "Ordinary template 21 and task template 721 share projected fields but differ in ID and raw limit field; no identity or field transfer."
+  ],
+  "next": "Independently verify the three selected reward instances, then move to distinct unresolved field or original PC evidence; no repeat of the same script projection."
+}
