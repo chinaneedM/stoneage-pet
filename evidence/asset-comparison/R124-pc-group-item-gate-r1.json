@@ -1,0 +1,155 @@
+{
+  "schema": "stoneage.pet.r124_pc_group_item_gate.r1",
+  "date": "2026-12-06",
+  "scope": "Later PC comparison group776 item gate and two exact Lv1 templates; not original official capture or runtime.",
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-18-COMPARISON-MAP-HEADERS-R1.json": "3b2bbe6d374a875baa8934d3ed8b7eca45e7b328",
+      "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json": "63af501ab483770c5c58cb2d62152ab8923dcc2b"
+    }
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "pins": {
+      "gmsv/data/enemy1.txt": "bf245a391adeace09915b6e425754b54ab69a8f6",
+      "gmsv/data/group1.txt": "1be75eb3e56ab16d4b433146ec59538ad651c874",
+      "gmsv/data/encount.txt": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",
+      "gmsv/data/itemset6.txt": "eac985796b59286c547db2abce7b3d604a5e6226",
+      "gmsv/setup.cf": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f",
+      "gmsv/src/char/enemy.c": "65e5a2e352253a214407f07425427f539db5e863"
+    }
+  },
+  "item": {
+    "id": 12636,
+    "physical_line": 4151,
+    "column": 16,
+    "width": 94,
+    "name_gbk": "香喷喷面包",
+    "name_hex": "cfe3c5e7c5e7c3e6b0fc",
+    "table": "gmsv/data/itemset6.txt"
+  },
+  "group": {
+    "id": 776,
+    "appear_item": 12636,
+    "not_appear_item": -1,
+    "members": [
+      [
+        1477,
+        717,
+        3
+      ],
+      [
+        1476,
+        716,
+        3
+      ],
+      [
+        11,
+        3,
+        5
+      ],
+      [
+        9,
+        1,
+        5
+      ]
+    ],
+    "level": [
+      1,
+      1
+    ],
+    "pet_flag": 1
+  },
+  "floors": [
+    {
+      "floor": 11304,
+      "ordinal": 599,
+      "index": 637,
+      "rect": [
+        0,
+        0,
+        49,
+        49
+      ],
+      "header_blob": "1debab1d0861a0e9b33a81dfb81f5f6032e19465",
+      "dimensions": [
+        59,
+        50
+      ],
+      "eligible_coordinates": 2500,
+      "groups": [
+        [
+          776,
+          4
+        ],
+        [
+          759,
+          10
+        ],
+        [
+          757,
+          10
+        ],
+        [
+          758,
+          10
+        ],
+        [
+          756,
+          10
+        ]
+      ]
+    },
+    {
+      "floor": 11305,
+      "ordinal": 615,
+      "index": 655,
+      "rect": [
+        1,
+        1,
+        59,
+        50
+      ],
+      "header_blob": "501e09a4d40d1ae871f206be52bafecdb2b00b2f",
+      "dimensions": [
+        59,
+        50
+      ],
+      "eligible_coordinates": 2842,
+      "groups": [
+        [
+          776,
+          7
+        ],
+        [
+          757,
+          10
+        ],
+        [
+          758,
+          10
+        ],
+        [
+          756,
+          10
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "templates": 2,
+    "positive_references": 4,
+    "distinct_floors": 2,
+    "official_closures": 0,
+    "reverse_identity_gaps_remaining": 42
+  },
+  "limits": [
+    "Appearance item requirement operates at encounter group candidate filtering; does not establish item consumption, capture eligibility, or actual encounters.",
+    "Item table configuration entry and unique numeric field match only; no acquisition route for item inferred.",
+    "Coordinate counts are static clipped geometry, not walkability or observed spawn rates.",
+    "Later comparison code and data, no original official deployment or native runtime. Existing 42 identity gaps remain."
+  ],
+  "next": "After independent CI, investigate a distinct missing original field; do not repeat group776 item gate trace."
+}
