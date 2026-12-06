@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [R124 zoo pig and Ammy task-role context](evidence/asset-comparison/R124-zoo-pig-ammy-task-role-context-r1.json). Five rendered guides and one index-only repost; three zoo URLs reused from 854. 2003 period guides distinguish 雷爾胖 capture/return from 布依胖 reward (same graphic, distinct init 20/27); 2002 name/bait conflict retained. 艾蜜 has three defeat-only stages then capture/hand-over; Lv79 is index-only 2005 report. No same-build identity, actual grant, permanent pet or official closure. 42 identity gaps remain. Independent pin/role gate required. NEXT distinct substantive field; 401/718 already separately researched.
+
 - [HF96 史奈克特 reference panel crosscheck](evidence/asset-comparison/HF96-snaky-135-993-reference-panel-crosscheck-r1.json). Previously registered 2004 catalogue 382 indexed five Lv1 reference panels; direct open unavailable this turn. All five fit conditional template 135 (earth9/water1), none fit 993 (earth7/wind3); displayed five-row means do not reproduce the printed average. No verified observed specimen, new independent source or official closure. Independent Python gate required; NEXT distinct substantive field, no repeated source-index lookup.
 
 - [HF96 tiger observed-panel crosscheck](evidence/asset-comparison/HF96-tiger-observed-panel-crosscheck-r1.json). Five accepted tiger catalogue pages, 789 reused eligible displayed positions; 362 primary matches, 426 no compared candidate; 1 starter-model compatible. All 70 compatible 格魯西斯 panels also fit 524 卡特利奴, and its own page has no eligible unreborn Lv1 panel. No new source observations or official closure. Independent Python gate required. NEXT distinct qualified field evidence; no identity transfer or repeat of same tables.
