@@ -5916,10 +5916,60 @@ def verify_saved_skill_options():
     print("PET_SAVED_SKILL_OPTIONS_PASS 19 skills; 37 configured slots; 14 projections; official closures=0")
 
 
+
+NATIVE_IDENTITY_CONFLICT_RECEIPT = ("evidence/asset-comparison/R124-native-identity-conflict-query-r1.json", "049e9c05323cb8d50cd0afc2343f6d277e8e5d4d")
+
+
+def native_identity_conflicts(name=None, template=None):
+    path, expected = NATIVE_IDENTITY_CONFLICT_RECEIPT
+    raw = read_local(path)
+    require(git_blob(raw) == expected, "native conflict receipt fingerprint")
+    obj = json.loads(raw)
+    require(obj["schema"] == "stoneage.pet.r124_native_identity_conflict_query.r1"
+            and obj["original_assets_published"] is False
+            and obj["summary"]["official_closures"] == 0, "native conflict boundary")
+    positions = {(r["program"], r["slot"]): r for r in obj["compiled_positions"]}
+    masters = {r["template_id"]: r for r in obj["master_candidates"]}
+    rows = obj["conflict_positions"]
+    require(len(positions) == 14 and len(masters) == 4 and len(rows) == 6
+            and len({r["key"] for r in rows}) == 6, "native conflict counts")
+    for r in rows:
+        c = positions[(r["program"], r["slot"])]
+        m = masters[r["conflicting_template_id"]]
+        require(r["compiled_row_sha256"] == c["original_row_sha256"]
+                and r["compiled_name"] == c["original_name_cp950"]
+                and r["portrait_alias"] == c["source_portrait_alias"]
+                and r["conflicting_template_sha256"] == m["row_sha256"]
+                and r["conflicting_template_name"] == m["name"]
+                and r["graphic"] == m["graphic"]
+                and r["compiled_name"] != m["name"]
+                and r["transfer_template_fields"] is False
+                and r["official_identity_verified"] is False, "native conflict join")
+    selected = [r for r in rows if (name is None or name in
+                (r["compiled_name"], r["conflicting_template_name"]))
+                and (template is None or template == r["conflicting_template_id"])]
+    return {"scope": "SOURCE_LOCAL_CONFLICTS_NOT_OFFICIAL_IDENTITIES",
+            "receipt": {"path": path, "git_blob": expected},
+            "official_closures": 0, "field_transfers": 0,
+            "results": selected,
+            "candidate_fields": [masters[i] for i in sorted({r["conflicting_template_id"] for r in selected})]}
+
+
+def verify_native_identity_conflicts():
+    require(len(native_identity_conflicts()["results"]) == 6
+            and len(native_identity_conflicts(name="艾比斯", template=995)["results"]) == 3
+            and len(native_identity_conflicts(name="奧斯卡", template=1177)["results"]) == 3
+            and not native_identity_conflicts(name="艾比斯", template=1177)["results"]
+            and not native_identity_conflicts(template=121)["results"],
+            "native conflict query scope")
+    print("PET_NATIVE_IDENTITY_CONFLICT_PASS 6 source positions; 0 field transfers; official closures=0")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",action="store_true")
     mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--native-identity-conflicts",action="store_true",help="query exact source-local name/graphic conflicts")
     mode.add_argument("--saved-skill-options",action="store_true",help="query preserved mixed25 skill options by exact name, template or skill")
     mode.add_argument("--native-client-schema",action="store_true",help="query authenticated CN85/CN25 client class labels and auxiliary table contracts")
     mode.add_argument("--kr-noel",action="store_true",help="query separate Korean calculator references")
@@ -5931,6 +5981,13 @@ def main():
     p.add_argument("--skill",type=int)
     args = p.parse_args()
     require(args.kind is None or args.period_numeric, "--kind requires --period-numeric")
+    if args.native_identity_conflicts:
+        require(args.catalogue is None and args.skill is None and args.kind is None, "native identity query accepts name/template only")
+        if args.verify:
+            verify_native_identity_conflicts()
+        else:
+            print(json.dumps(native_identity_conflicts(name=args.name, template=args.template), ensure_ascii=False, indent=2))
+        return
     if args.saved_skill_options:
         require(args.catalogue is None and args.kind is None, "saved skill query does not join catalogue keys")
         if args.verify:
@@ -5977,6 +6034,7 @@ def main():
         verify_period_numeric(period_numeric_rows())
         verify_recent_period_context(recent_period_context())
         verify_saved_skill_options()
+        verify_native_identity_conflicts()
         native_client_schema()
         print("PET_NATIVE_CLIENT_SCHEMA_PASS 7 labels; 2 layouts; 3 auxiliary tables; official closures=0")
     else:
