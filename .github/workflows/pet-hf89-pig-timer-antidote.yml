@@ -1,0 +1,35 @@
+name: PET HF89 pig timer antidote
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF89-pig-timer-antidote-comparison-r1.json'
+      - 'tools/verify_pet_hf89_pig_timer_antidote.py'
+      - '.github/workflows/pet-hf89-pig-timer-antidote.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: pimpcapital/longzoro-sa
+          ref: 57b14e2bb373ba851c14db28a239273e4a8831bb
+          path: comparison
+          persist-credentials: false
+          sparse-checkout: |
+            gmsv/src/net.c
+            gmsv/src/item/item_event.c
+            gmsv/src/battle/battle_item.c
+            gmsv/src/battle/battle_magic.c
+            gmsv/src/battle/battle.c
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_hf89_pig_timer_antidote.py
