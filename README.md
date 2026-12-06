@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [JP 2007 bag targets and player panels](evidence/source-screen/JP2007-bag-panel-witness.json): 2006-12-26 shop renewal documents planned partial/full pool disclosure, but the full lists remain missing. Four existing R96 promotion names match later fan album labels 113/142/148/154. Three actual rendered screenshots show Lv19 HP/ATK/DEF/AGI 197/42/38/39, 252/48/37/31 and 223/57/19/37; 142 has no linked detail. No verified birth, growth, same-build identity or official grant, no raw image SHA. NEXT distinct original PC evidence; no repeat of these screenshots.
+
 - [JP 2005–2006 unnamed acquisition context](evidence/source-screen/JP2005-2006-unnamed-pet-acquisition-context.json): three bounded new period article IDs (September 2005 Lv1 bag campaign, May 2006 capture handover, October 2006 red small dinosaur naming contest with 1+10 announced awards). The November two unnamed bag pets already occur in PET26 and are reused, not counted again. No named species or actual grant closure; rendered text only, no raw source bytes. NEXT distinct named result or original-client binding, otherwise another substantive field.
 
 - **HF17 same-source coefficient crosscheck**: all 187 existing nonlevel1 rows uniquely match configured later `enemybase1.txt` template ID, init, literal 4.50 and four base fields, with exact source line positions. Four pinned comparison files establish six text fields, integer-field `atoi`, setup table and direct-creation scale; coefficient 4 supported in this later source, not verified original official deployment or actual capture. Existing envelopes and level-one references unchanged. Independent raw-blob/anchor replay required. NEXT distinct original source evidence; no repeat of these rows.

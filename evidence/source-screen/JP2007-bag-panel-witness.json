@@ -1,0 +1,173 @@
+{
+  "schema": "stoneage.pet.jp2007_bag_panel_witness.r1",
+  "date": "2026-12-06",
+  "scope": "Classic Japanese PC period press and later player album visual observations, not original client bytes, verified individual identity or birth/growth ranges.",
+  "parent": {
+    "repo": "chinaneedM/stoneage-pet",
+    "commit": "ddd6a8335b2798fcbd59323acc417abe425b0346",
+    "path": "research/pets/PET-ATLAS-R96-JP-KR-EVENT-SOURCE-LANE-R1.json",
+    "blob": "15218555f9b85b2b67fdcc48022b495fcc4d1fe1",
+    "event_id": "JP070206"
+  },
+  "commercial_context": {
+    "source": {
+      "url": "https://www.4gamer.net/games/013/G001377/20061226135825/",
+      "date": "2006-12-26",
+      "grade": "PERIOD_EDITORIAL_DIRECT_RENDERED_TEXT",
+      "raw_sha256": null
+    },
+    "prior_bags": [
+      "不思議な袋（中）",
+      "不思議な袋（大）"
+    ],
+    "new_bags": [
+      {
+        "name": "恐竜の袋",
+        "announced_pool_disclosure": "PARTIAL"
+      },
+      {
+        "name": "恐竜王の袋",
+        "announced_pool_disclosure": "FULL"
+      }
+    ],
+    "old_shop": "便利商店",
+    "new_shop": "マンモストア",
+    "actual_deployment_verified": false,
+    "complete_pool_recovered": false,
+    "followup": {
+      "url": "https://www.4gamer.net/games/013/G001377/20070206172008/",
+      "date": "2007-02-06",
+      "prior_event_id": "JP070206",
+      "relative_multiplier": 2,
+      "absolute_rates": null,
+      "scope": "Four named promotion targets only; not a full pool, no independent grant."
+    }
+  },
+  "dedup": {
+    "governance_commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "checked_blobs": {
+      "research/recovered/STONEAGE-JP-OFFICIAL-PET-CATALOG-R1.json": "85e99d6fd6a7ca27eeaa3987510a6bcc1d701708",
+      "research/recovered/STONEAGE-PET126G-JP-OPERATOR-PLAYER-ALBUM-2003-2010-CROSSWALK-R1.json": "083a0059ba698a18827b3434a4a72cafebf8df80",
+      "research/pets/PET-HIGH-FIRST-22-JP-KR-NAMED-INDEX-R1.json": "bc0b4920cc5954c8b847d07f1342b3f5674d5b1c",
+      "docs/SOURCE-REGISTRY.md": "674b15ee41e5e20230934d39ed8c6c2a3cf928f0",
+      "docs/HISTORICAL-TIMELINE.md": "839026a4a853e6215a93eb01cd69206e3475ced3"
+    },
+    "method": "Bounded exact filename/article-ID substring checks plus existing R96 row check; no exhaustive novelty claim."
+  },
+  "rows": [
+    {
+      "name": "カイホーン",
+      "album_no": 113,
+      "detail_url": "https://kbpetzukan.iinaa.net/petg11/al113.html",
+      "image_url": "https://kbpetzukan.iinaa.net/petg11/113no1.jpg",
+      "level": 19,
+      "exp": 13275,
+      "next_exp": 16000,
+      "hp": [
+        197,
+        197
+      ],
+      "attack": 42,
+      "defense": 38,
+      "agility": 39,
+      "loyalty": 100,
+      "prior_event_row": "r96-event:JP:カイホーン",
+      "fan_index_url": "https://kbpetzukan.iinaa.net/101kara150.html",
+      "raw_image_sha256": null,
+      "observed_panel_verified_as_display_only": true,
+      "original_build_verified": false,
+      "birth_stats_verified": false,
+      "growth_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "ギルガス",
+      "album_no": 142,
+      "detail_url": null,
+      "image_url": null,
+      "level": null,
+      "exp": null,
+      "next_exp": null,
+      "hp": null,
+      "attack": null,
+      "defense": null,
+      "agility": null,
+      "loyalty": null,
+      "prior_event_row": "r96-event:JP:ギルガス",
+      "fan_index_url": "https://kbpetzukan.iinaa.net/101kara150.html",
+      "raw_image_sha256": null,
+      "observed_panel_verified_as_display_only": false,
+      "original_build_verified": false,
+      "birth_stats_verified": false,
+      "growth_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "ファングル",
+      "album_no": 148,
+      "detail_url": "https://kbpetzukan.iinaa.net/petg14/al148.html",
+      "image_url": "https://kbpetzukan.iinaa.net/petg14/148no1.jpg",
+      "level": 19,
+      "exp": 13538,
+      "next_exp": 16000,
+      "hp": [
+        252,
+        252
+      ],
+      "attack": 48,
+      "defense": 37,
+      "agility": 31,
+      "loyalty": 100,
+      "prior_event_row": "r96-event:JP:ファングル",
+      "fan_index_url": "https://kbpetzukan.iinaa.net/101kara150.html",
+      "raw_image_sha256": null,
+      "observed_panel_verified_as_display_only": true,
+      "original_build_verified": false,
+      "birth_stats_verified": false,
+      "growth_verified": false,
+      "actual_grant_verified": false
+    },
+    {
+      "name": "ドルーザス",
+      "album_no": 154,
+      "detail_url": "https://kbpetzukan.iinaa.net/petg15/al154.html",
+      "image_url": "https://kbpetzukan.iinaa.net/petg15/154no1.jpg",
+      "level": 19,
+      "exp": 14226,
+      "next_exp": 16000,
+      "hp": [
+        223,
+        223
+      ],
+      "attack": 57,
+      "defense": 19,
+      "agility": 37,
+      "loyalty": 100,
+      "prior_event_row": "r96-event:JP:ドルーザス",
+      "fan_index_url": "https://kbpetzukan.iinaa.net/151kara200.html",
+      "raw_image_sha256": null,
+      "observed_panel_verified_as_display_only": true,
+      "original_build_verified": false,
+      "birth_stats_verified": false,
+      "growth_verified": false,
+      "actual_grant_verified": false
+    }
+  ],
+  "summary": {
+    "known_named_targets": 4,
+    "exact_fan_album_labels": 4,
+    "rendered_level19_panels": 3,
+    "fan_index_without_detail": 1,
+    "new_species": 0,
+    "official_closures": 0
+  },
+  "limitations": [
+    "Fan page titles associate images with names; visible numeric nicknames are not authenticated birth values.",
+    "Album 142 has no linked detail on the read index. No guessed URL.",
+    "The images were visually inspected from direct rendered web responses; no raw-byte hash or original client runtime.",
+    "No growth extrapolation or attribute bar quantification."
+  ],
+  "original_assets_published": false,
+  "official_species_count": null,
+  "next": "Do not repeat these screenshots. Seek distinct original PC field evidence; reopen bag roster only with actual table or named acquisition evidence."
+}
