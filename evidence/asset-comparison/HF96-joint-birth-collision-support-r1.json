@@ -1,0 +1,748 @@
+{
+  "schema": "stoneage.pet.hf96_joint_birth_collision_support.r1",
+  "date": "2026-12-06",
+  "pet_base": "7ba55ddb80fac5311eb1b86946a661e5fe699490",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "research/pets/PET-HIGH-FIRST-96-TEMPLATE-COLLISION-MATRIX-R1.json": "79e4acc5e52d1f383942e2d3cc51576fc4271dc8",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853"
+  },
+  "scope": "All 55 prior HF96 pairs; distinct conditional unmodified level-one panels, not probabilities or live official values.",
+  "panel_order": [
+    "max_hp",
+    "attack",
+    "defense",
+    "quick"
+  ],
+  "effective_vectors": 14270,
+  "unique_models": 65,
+  "source_positions": 89,
+  "compositions_per_model": 178750,
+  "rows": [
+    {
+      "left": 1,
+      "right": 97,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 58,
+      "right_distinct": 58,
+      "intersection": 58,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 1,
+      "right": 716,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 58,
+      "right_distinct": 60,
+      "intersection": 42,
+      "left_only": 16,
+      "right_only": 18,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 2,
+      "right": 1061,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 210,
+      "right_distinct": 210,
+      "intersection": 210,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 3,
+      "right": 6,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 114,
+      "right_distinct": 519,
+      "intersection": 0,
+      "left_only": 114,
+      "right_only": 519,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 3,
+      "right": 586,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 114,
+      "right_distinct": 114,
+      "intersection": 114,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 3,
+      "right": 717,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 114,
+      "right_distinct": 114,
+      "intersection": 114,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 6,
+      "right": 586,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 519,
+      "right_distinct": 114,
+      "intersection": 0,
+      "left_only": 519,
+      "right_only": 114,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 6,
+      "right": 717,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 519,
+      "right_distinct": 114,
+      "intersection": 0,
+      "left_only": 519,
+      "right_only": 114,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 11,
+      "right": 587,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 142,
+      "right_distinct": 142,
+      "intersection": 142,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 21,
+      "right": 721,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 353,
+      "right_distinct": 353,
+      "intersection": 353,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 34,
+      "right": 1064,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 291,
+      "right_distinct": 291,
+      "intersection": 291,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 51,
+      "right": 560,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 98,
+      "right_distinct": 98,
+      "intersection": 98,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 53,
+      "right": 588,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 76,
+      "right_distinct": 76,
+      "intersection": 76,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 71,
+      "right": 99,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 473,
+      "right_distinct": 473,
+      "intersection": 473,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 94,
+      "right": 695,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 753,
+      "right_distinct": 600,
+      "intersection": 133,
+      "left_only": 620,
+      "right_only": 467,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 95,
+      "right": 696,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 611,
+      "right_distinct": 638,
+      "intersection": 169,
+      "left_only": 442,
+      "right_only": 469,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 97,
+      "right": 716,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 58,
+      "right_distinct": 60,
+      "intersection": 42,
+      "left_only": 16,
+      "right_only": 18,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 100,
+      "right": 301,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 543,
+      "right_distinct": 543,
+      "intersection": 543,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 102,
+      "right": 1063,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 255,
+      "right_distinct": 255,
+      "intersection": 255,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 104,
+      "right": 589,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 200,
+      "right_distinct": 200,
+      "intersection": 200,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 105,
+      "right": 302,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 474,
+      "right_distinct": 474,
+      "intersection": 474,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 106,
+      "right": 303,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 540,
+      "right_distinct": 540,
+      "intersection": 540,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 106,
+      "right": 724,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 540,
+      "right_distinct": 1720,
+      "intersection": 0,
+      "left_only": 540,
+      "right_only": 1720,
+      "disjoint_fields": [
+        0,
+        1
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 112,
+      "right": 1062,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 253,
+      "right_distinct": 253,
+      "intersection": 253,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 121,
+      "right": 995,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 781,
+      "right_distinct": 788,
+      "intersection": 0,
+      "left_only": 781,
+      "right_only": 788,
+      "disjoint_fields": [
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 135,
+      "right": 993,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 939,
+      "right_distinct": 724,
+      "intersection": 0,
+      "left_only": 939,
+      "right_only": 724,
+      "disjoint_fields": [],
+      "grade": "JOINT_ONLY_DISJOINT"
+    },
+    {
+      "left": 136,
+      "right": 994,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 886,
+      "right_distinct": 843,
+      "intersection": 0,
+      "left_only": 886,
+      "right_only": 843,
+      "disjoint_fields": [
+        1
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 161,
+      "right": 191,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 235,
+      "right_distinct": 473,
+      "intersection": 0,
+      "left_only": 235,
+      "right_only": 473,
+      "disjoint_fields": [
+        0,
+        1
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 162,
+      "right": 192,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 237,
+      "right_distinct": 479,
+      "intersection": 0,
+      "left_only": 237,
+      "right_only": 479,
+      "disjoint_fields": [
+        0,
+        1
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 163,
+      "right": 193,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 203,
+      "right_distinct": 343,
+      "intersection": 0,
+      "left_only": 203,
+      "right_only": 343,
+      "disjoint_fields": [],
+      "grade": "JOINT_ONLY_DISJOINT"
+    },
+    {
+      "left": 163,
+      "right": 524,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 203,
+      "right_distinct": 395,
+      "intersection": 0,
+      "left_only": 203,
+      "right_only": 395,
+      "disjoint_fields": [],
+      "grade": "JOINT_ONLY_DISJOINT"
+    },
+    {
+      "left": 164,
+      "right": 194,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 185,
+      "right_distinct": 596,
+      "intersection": 0,
+      "left_only": 185,
+      "right_only": 596,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 169,
+      "right": 1051,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 675,
+      "right_distinct": 675,
+      "intersection": 675,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 193,
+      "right": 524,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 343,
+      "right_distinct": 395,
+      "intersection": 301,
+      "left_only": 42,
+      "right_only": 94,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 211,
+      "right": 559,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 55,
+      "right_distinct": 55,
+      "intersection": 55,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 214,
+      "right": 693,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 136,
+      "right_distinct": 138,
+      "intersection": 32,
+      "left_only": 104,
+      "right_only": 106,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 292,
+      "right": 558,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 317,
+      "right_distinct": 317,
+      "intersection": 317,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 292,
+      "right": 590,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 317,
+      "right_distinct": 317,
+      "intersection": 317,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 303,
+      "right": 724,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 540,
+      "right_distinct": 1720,
+      "intersection": 0,
+      "left_only": 540,
+      "right_only": 1720,
+      "disjoint_fields": [
+        0,
+        1
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 322,
+      "right": 694,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 312,
+      "right_distinct": 291,
+      "intersection": 86,
+      "left_only": 226,
+      "right_only": 205,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 335,
+      "right": 986,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 1963,
+      "right_distinct": 1899,
+      "intersection": 1035,
+      "left_only": 928,
+      "right_only": 864,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 335,
+      "right": 1060,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 1963,
+      "right_distinct": 1963,
+      "intersection": 1963,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 401,
+      "right": 718,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 316,
+      "right_distinct": 316,
+      "intersection": 316,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 558,
+      "right": 590,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 317,
+      "right_distinct": 317,
+      "intersection": 317,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 586,
+      "right": 717,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 114,
+      "right_distinct": 114,
+      "intersection": 114,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 726,
+      "right": 966,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 296,
+      "right_distinct": 296,
+      "intersection": 296,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 730,
+      "right": 905,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 667,
+      "right_distinct": 263,
+      "intersection": 0,
+      "left_only": 667,
+      "right_only": 263,
+      "disjoint_fields": [
+        0
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 758,
+      "right": 854,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 253,
+      "right_distinct": 54,
+      "intersection": 0,
+      "left_only": 253,
+      "right_only": 54,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 788,
+      "right": 917,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 377,
+      "right_distinct": 563,
+      "intersection": 0,
+      "left_only": 377,
+      "right_only": 563,
+      "disjoint_fields": [
+        2
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 793,
+      "right": 908,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 326,
+      "right_distinct": 635,
+      "intersection": 0,
+      "left_only": 326,
+      "right_only": 635,
+      "disjoint_fields": [
+        0
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    },
+    {
+      "left": 811,
+      "right": 979,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 607,
+      "right_distinct": 607,
+      "intersection": 607,
+      "left_only": 0,
+      "right_only": 0,
+      "disjoint_fields": [],
+      "grade": "IDENTICAL_PANEL_SUPPORT"
+    },
+    {
+      "left": 812,
+      "right": 1036,
+      "relation": "SAME_NAME_GRAPHIC",
+      "left_distinct": 897,
+      "right_distinct": 1091,
+      "intersection": 382,
+      "left_only": 515,
+      "right_only": 709,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 813,
+      "right": 1042,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 679,
+      "right_distinct": 468,
+      "intersection": 385,
+      "left_only": 294,
+      "right_only": 83,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 913,
+      "right": 914,
+      "relation": "SAME_NAME_DIFFERENT_GRAPHIC",
+      "left_distinct": 266,
+      "right_distinct": 355,
+      "intersection": 1,
+      "left_only": 265,
+      "right_only": 354,
+      "disjoint_fields": [],
+      "grade": "PARTIAL_OVERLAP"
+    },
+    {
+      "left": 1045,
+      "right": 1145,
+      "relation": "SAME_GRAPHIC_DIFFERENT_NAME",
+      "left_distinct": 48,
+      "right_distinct": 1415,
+      "intersection": 0,
+      "left_only": 48,
+      "right_only": 1415,
+      "disjoint_fields": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "grade": "MARGINAL_DISJOINT"
+    }
+  ],
+  "summary": {
+    "IDENTICAL_PANEL_SUPPORT": 26,
+    "PARTIAL_OVERLAP": 11,
+    "MARGINAL_DISJOINT": 15,
+    "JOINT_ONLY_DISJOINT": 3
+  },
+  "official_closures": 0,
+  "new_observations": 0,
+  "original_assets_published": false,
+  "next": "Use the three joint-only exclusions to assess qualified observed unreborn level-one panels when new evidence is available. Do not merge any identity or repeat this census without changed inputs."
+}
