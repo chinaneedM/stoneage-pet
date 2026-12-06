@@ -1,0 +1,152 @@
+{
+  "schema": "stoneage.pet.r124_katelinu_task_condition_crosswalk.r1",
+  "date": "2026-12-06",
+  "scope": "Single reverse identity gap 524: documentary capture/return role versus saved mixed25 encounter and compiled condition table; no same-deployment or runtime proof.",
+  "parent": {
+    "path": "evidence/asset-comparison/R124-reverse-remaining-role-cohort-r1.json",
+    "blob": "3ffbba61be5f3f30a998c2f93b25c25413705436"
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/recovered/STONEAGE-STAGE-A-WORLD37-R2B-COMPILED-CAPTURE-REQUIRED-ITEMS-R1.json": "11c79436aa784622771624a6fed1492cf1707d76",
+      "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://news.17173.com/content/2011-03-05/20110305112708410.shtml",
+      "date": "2011-03-05",
+      "access": "DIRECT_RENDERED_TEXT",
+      "claims": {
+        "task_tiger": "卡特利奴",
+        "return_name": "加特力奴",
+        "bait": "加特力奴喜爱的食物",
+        "npc": "马伦",
+        "location": "奇喀喀村附近花田",
+        "role": "CAPTURE_RENAME_RETURN",
+        "wrong_name_reward": "马伦的毒蘑菇",
+        "correct_name_reward": "马伦的葡萄",
+        "reward_color_count": 4
+      },
+      "boundary": "Portal currently labels section 石器时代2; text names 石器时代. Exact commercial build and independence from other reports not verified."
+    },
+    {
+      "url": "https://games.sina.com.cn/o/n/2012-02-13/1619582348.shtml",
+      "date": "2012-02-13",
+      "access": "DIRECT_RENDERED_TEXT",
+      "claims": {
+        "task_tiger": "卡特利奴",
+        "return_name": "加特力奴",
+        "bait": "加特力奴喜爱的食物",
+        "npc": "马伦",
+        "location": "奇喀喀村北方花田",
+        "role": "CAPTURE_RENAME_RETURN",
+        "correct_name_reward": "马伦的葡萄"
+      },
+      "boundary": "PC online game report; actual grant and operator provenance not independently authenticated."
+    },
+    {
+      "url": "https://www.moon-soft.com/program/bbs/readelite108358.htm",
+      "date": null,
+      "access": "SEARCH_INDEX_ONLY_DIRECT_OPEN_FAILED",
+      "claims": {
+        "task_tiger": "卡特利奴",
+        "reported_level": 15,
+        "approximate_coordinate": [
+          318,
+          913
+        ],
+        "role": "CAPTURE_RETURN"
+      },
+      "boundary": "No verified publication date or directly retrieved text; not independent direct witness."
+    }
+  ],
+  "template": {
+    "id": 524,
+    "name": "卡特利奴",
+    "graphic": 100329,
+    "base": [
+      19,
+      29,
+      12,
+      30
+    ],
+    "initnum": 21,
+    "elements": [
+      0,
+      0,
+      80,
+      20
+    ],
+    "row_sha256": "8f4357d1a7c295b219bbcc45f0530a74de0a42f10d12f685557080ab47becc9e",
+    "encounter": {
+      "instance": 539,
+      "level": [
+        15,
+        15
+      ],
+      "floor": 200,
+      "area": 143,
+      "rectangle": [
+        238,
+        859,
+        340,
+        982
+      ],
+      "group": 394
+    },
+    "condition": {
+      "char_key_53": 524,
+      "item_id": 2456,
+      "item_name": "加特利奴喜愛的食物",
+      "source_record_index": 0,
+      "record_sha256": "eddd236d470214846e1caf05d9ef51b5e04116a76413f5934b2f9f31834bb25f",
+      "selected_item_row_sha256": "77a6d740a665e46efcef498d5e55676adb44de15defc1bf1f6a05c528c3022d6",
+      "qualification": "FOUR_PE_SECTIONS_REVERIFIED_NOT_FULL_EXE"
+    }
+  },
+  "same_graphic_distinct": [
+    {
+      "id": 163,
+      "name": "新手格魯西斯",
+      "graphic": 100329,
+      "base": [
+        19,
+        20,
+        10,
+        22
+      ],
+      "initnum": 17,
+      "row_sha256": "23eccb993bab5bd8f9179addf5cf9ad6ae1d92049e2b624f39cec600f0046f36"
+    },
+    {
+      "id": 193,
+      "name": "格魯西斯",
+      "graphic": 100329,
+      "base": [
+        20,
+        30,
+        13,
+        28
+      ],
+      "initnum": 21,
+      "row_sha256": "eb872db644b4397180f4c0685d85b5169c4409e6f24ea208a99ed731f289b161"
+    }
+  ],
+  "summary": {
+    "direct_documents": 2,
+    "index_only": 1,
+    "template_roles_crosschecked": 1,
+    "same_graphic_distinct_templates": 3,
+    "reverse_identity_gaps_remaining": 42,
+    "official_closures": 0
+  },
+  "limits": [
+    "Source URLs absent from bounded README/SOURCE-REGISTRY literal scan and connector search; no exhaustive dedup or independent source count claim.",
+    "Compiled numeric key is candidate identity, not runtime join; no actual capture, item consumption, reward execution, permanent ownership or official deployment proof.",
+    "No raw webpage hashes, original asset extraction, or original bytes published.",
+    "Index-only coordinate falls inside saved rectangle arithmetically but floor attribution and walkability are not verified."
+  ],
+  "next": "Continue distinct reverse-identity fields; no repeat of these three red-tiger URLs or compiled condition check without new original evidence."
+}
