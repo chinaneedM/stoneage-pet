@@ -1,10 +1,28 @@
 """Verify conditional first-route direct-spawn envelopes, not retail capture."""
-import hashlib,json,sys
+import argparse,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 GOV=ROOT/"governance"
+def load():
+    return json.loads((ROOT/"evidence/asset-comparison/HF17-nonlevel1-direct-spawn-conditional-panels-r1.json").read_bytes())
+def query(o,template=None,name=None,level1="any"):
+    rows=[r for r in o["rows"] if (template is None or r["template_id"]==template)
+          and (name is None or r["name"]==name)
+          and (level1=="any" or bool(r["separate_first_level1_route"])==(level1=="present"))]
+    return {"scope":o["scope"],"level1_route_crosscheck":o["level1_route_crosscheck"],"results":rows}
 def main():
-    o=json.loads((ROOT/"evidence/asset-comparison/HF17-nonlevel1-direct-spawn-conditional-panels-r1.json").read_bytes())
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--query",action="store_true",help="Read saved conditional evidence without running source replay")
+    p.add_argument("--template",type=int)
+    p.add_argument("--name")
+    p.add_argument("--level1",choices=("any","present","absent"),default="any")
+    a=p.parse_args()
+    o=load()
+    if a.query:
+        print(json.dumps(query(o,a.template,a.name,a.level1),ensure_ascii=False,indent=2))
+        return
+    if a.template is not None or a.name is not None or a.level1!="any":
+        p.error("filters require --query")
     for path,sha in o["governance_pins"].items():
         raw=(GOV/path).read_bytes()
         assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==sha,path
@@ -39,8 +57,23 @@ def main():
         assert a==r["level1_baseline"]==birth[x["template_id"]]["level1_unmodified_work_panel_marginal_ranges"]
         assert b==r["lower_level_bounds"] and c==r["upper_level_bounds"]
         assert r["route_level_interval_envelope"]==[[u[0],v[1]] for u,v in zip(b,c)]
+        assert r["separate_level1_reference_count"]==q["lv1_positive_reference_count"]
+        assert r["separate_first_level1_route"]==q["first_lv1_route"]
+        assert bool(q["first_lv1_route"])==(q["lv1_positive_reference_count"]>0)
+        if q["first_lv1_route"]:
+            assert q["first_lv1_route"]["level"][0]==1
         assert not r["official_capture_verified"] and not r["official_birth_stats_verified"]
     assert o["summary"]==dict(template_positions=187,fixed_level_routes=sum(r["level"][0]==r["level"][1] for r in o["rows"]),variable_level_routes=sum(r["level"][0]!=r["level"][1] for r in o["rows"]),min_level=2,max_level=120,level1_prior_marginal_replays=187,allocations_per_offset_extreme=286,official_closures=0)
+    present=query(o,level1="present")["results"]
+    absent=query(o,level1="absent")["results"]
+    assert len(present)==135 and len(absent)==52
+    assert len({r["template_id"] for r in present+absent})==187
+    assert sum(r["separate_first_level1_route"]["level"][1]==1 for r in present)==125
+    assert o["level1_route_crosscheck"]==dict(source_blob=o["governance_pins"]["research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json"],scope="Saved comparison first level-one positive reference, separate from first positive reference. Null means no level-one positive reference in selected report only, not impossibility or verified actual capture.",with_level1_reference=135,without_level1_reference=52,first_level1_fixed=125,first_level1_variable=10,official_capture_verified=False)
+    assert query(o,template=2)["results"][0]["separate_first_level1_route"]["level"]==[1,3]
+    assert not query(o,template=2,level1="absent")["results"]
+    assert not query(o,template=2,name="wrong")["results"]
+    assert not query(o,template=-1)["results"]
     assert not o["original_assets_published"]
     print("PET_HF17_NONLEVEL1_SPAWN_PASS 187 conditional route envelopes; no official closure")
 if __name__=="__main__":main()
