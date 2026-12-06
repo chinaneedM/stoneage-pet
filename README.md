@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF17 item-gated Lv1 cohort](evidence/asset-comparison/HF17-item-gated-lv1-cohort-r1.json): remaining seven of nine first-Lv1 item-gated templates, all 26 positive Lv1-including references (10 gated/16 ungated), seven itemset6 exact rows. Three mixed-gate templates, four all-gated within comparison. Important carrier conflict: item20259 is 会员捕宠结晶石 in later itemset6 versus 魔法鑽戒[火LV3-1] in older alternate mixed25 table; appearance vs capture gates distinct. Zero official closure. NEXT distinct evidence, no repeated bounded cohort scan.
+
 - [R124 PC group item gate](evidence/asset-comparison/R124-pc-group-item-gate-r1.json): 716/717 Lv1 group776 requires possession of item12636 (香喷喷面包 in configured itemset6 entry), exact code filters missing item before weighted group selection. Two PC headquarters B3 floor headers, clipped 2500/2842 coordinates; four group members including ordinary variants. No item consumption, actual capture, original deployment or identity closure. NEXT distinct evidence, no repeat.
 
 - [R124 four guardian transmigration](evidence/asset-comparison/R124-four-guardian-transmigration-r1.json): four Lv50 guardian templates 693–696, 16 configured routes in 漆黑洞窟 B4/B6/B8/B12, unique 60x60 headers and 14400 static selected coordinates. Later code checks exact guardian IDs for first four/fifth character transmigrations and removes matched pets; first-four PETLEVEL check commented. Period 2001 guide B6 and hearsay B11 retained separately; numeric hex map labels align. No original deployment, actual capture/deletion or official closure; 42 reverse gaps remain. NEXT distinct evidence, no repeat.
