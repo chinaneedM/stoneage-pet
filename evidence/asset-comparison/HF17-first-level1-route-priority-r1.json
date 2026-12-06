@@ -1,0 +1,5387 @@
+{
+  "schema": "stoneage.pet.hf17_first_level1_route_priority.r1",
+  "date": "2026-12-06",
+  "parent": {
+    "commit": "e22b7eb7aa6097db06d811d88b8a5998969b4e96",
+    "path": "evidence/asset-comparison/HF17-first-level1-route-geometry-r1.json",
+    "blob": "d9eb5389806639f388c39d0db97692901423513a"
+  },
+  "comparison": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "source_pins": {
+      "gmsv/data/encount.txt": "89da97a15ea866a36f26ec3bb7ab5490f3eccc5f",
+      "gmsv/src/char/encount.c": "97cc5c61fdad8146b653c8c48ec928c3692a308e",
+      "gmsv/src/util.c": "c1e0530194839585281288750fd37a566997f812",
+      "gmsv/src/include/encount.h": "a55736219edf25daa6d4244cc4c3a5f66fd1c764",
+      "gmsv/setup.cf": "bd834cd1a7dfa3af6e14210d0cdf15b217b0e72f"
+    }
+  },
+  "scope": "Conditional static selection over complete saved encount.txt rows and candidate map-header intersections for 230 first positive Lv1-including references only. Not other route instances, actual loaded map, walkability, actual battle or capture.",
+  "method": "Normalize inclusive rectangles; positive zorder descending, ties earliest row ordinal. Validate leading numeric fields with one explicitly retained empty rate token, fixed 33 columns, max enemy 1–10, non-sentinel group uniqueness. Use coordinate boundary partition for disjoint winner counts. Independent Python rectangle subtraction replay; no actual native loader execution.",
+  "loader_exceptions": [
+    {
+      "row_ordinal": 228,
+      "index": 254,
+      "floor": 10408,
+      "field": "encountprob_max",
+      "literal": "",
+      "atoi_value": 0,
+      "group_slots_nonempty": 0
+    }
+  ],
+  "rows": [
+    {
+      "template_id": 1,
+      "encounter_row_ordinal": 8,
+      "encounter_index": 28,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 20445,
+          "selected_coordinates": 20445,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 2,
+      "encounter_row_ordinal": 856,
+      "encounter_index": 909,
+      "zorder": 1,
+      "floor": 816,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 3,
+      "encounter_row_ordinal": 8,
+      "encounter_index": 28,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 20445,
+          "selected_coordinates": 20445,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 11,
+      "encounter_row_ordinal": 17,
+      "encounter_index": 38,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 19431,
+          "selected_coordinates": 19431,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 12,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 13,
+      "encounter_row_ordinal": 17,
+      "encounter_index": 38,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 19431,
+          "selected_coordinates": 19431,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 14,
+      "encounter_row_ordinal": 142,
+      "encounter_index": 168,
+      "zorder": 3,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 2982,
+          "selected_coordinates": 2911,
+          "winning_blockers": [
+            {
+              "row_ordinal": 141,
+              "index": 167,
+              "zorder": 3,
+              "coordinates": 71
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 21,
+      "encounter_row_ordinal": 184,
+      "encounter_index": 210,
+      "zorder": 10,
+      "floor": 20301,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-03-01",
+          "map_blob": "a557c346c9d37289116413a92184d3e40b2229a1",
+          "total_valid_coordinates": 9301,
+          "selected_coordinates": 9301,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 22,
+      "encounter_row_ordinal": 184,
+      "encounter_index": 210,
+      "zorder": 10,
+      "floor": 20301,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-03-01",
+          "map_blob": "a557c346c9d37289116413a92184d3e40b2229a1",
+          "total_valid_coordinates": 9301,
+          "selected_coordinates": 9301,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 23,
+      "encounter_row_ordinal": 467,
+      "encounter_index": 501,
+      "zorder": 1,
+      "floor": 20307,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-03-07",
+          "map_blob": "7dccf1d5c56dd43007a31086512a82df06cb237f",
+          "total_valid_coordinates": 10000,
+          "selected_coordinates": 10000,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 24,
+      "encounter_row_ordinal": 468,
+      "encounter_index": 502,
+      "zorder": 1,
+      "floor": 20308,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-03-08",
+          "map_blob": "08c67f5520de31ef6897644c497bfe43b13a3418",
+          "total_valid_coordinates": 10000,
+          "selected_coordinates": 10000,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 31,
+      "encounter_row_ordinal": 61,
+      "encounter_index": 87,
+      "zorder": 1,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 12566,
+          "selected_coordinates": 11642,
+          "winning_blockers": [
+            {
+              "row_ordinal": 166,
+              "index": 192,
+              "zorder": 100,
+              "coordinates": 64
+            },
+            {
+              "row_ordinal": 169,
+              "index": 195,
+              "zorder": 100,
+              "coordinates": 567
+            },
+            {
+              "row_ordinal": 170,
+              "index": 196,
+              "zorder": 100,
+              "coordinates": 68
+            },
+            {
+              "row_ordinal": 171,
+              "index": 197,
+              "zorder": 100,
+              "coordinates": 100
+            },
+            {
+              "row_ordinal": 172,
+              "index": 198,
+              "zorder": 100,
+              "coordinates": 125
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 32,
+      "encounter_row_ordinal": 61,
+      "encounter_index": 87,
+      "zorder": 1,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 12566,
+          "selected_coordinates": 11642,
+          "winning_blockers": [
+            {
+              "row_ordinal": 166,
+              "index": 192,
+              "zorder": 100,
+              "coordinates": 64
+            },
+            {
+              "row_ordinal": 169,
+              "index": 195,
+              "zorder": 100,
+              "coordinates": 567
+            },
+            {
+              "row_ordinal": 170,
+              "index": 196,
+              "zorder": 100,
+              "coordinates": 68
+            },
+            {
+              "row_ordinal": 171,
+              "index": 197,
+              "zorder": 100,
+              "coordinates": 100
+            },
+            {
+              "row_ordinal": 172,
+              "index": 198,
+              "zorder": 100,
+              "coordinates": 125
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 33,
+      "encounter_row_ordinal": 89,
+      "encounter_index": 115,
+      "zorder": 5,
+      "floor": 200,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 9840,
+          "selected_coordinates": 9037,
+          "winning_blockers": [
+            {
+              "row_ordinal": 71,
+              "index": 97,
+              "zorder": 5,
+              "coordinates": 98
+            },
+            {
+              "row_ordinal": 77,
+              "index": 103,
+              "zorder": 5,
+              "coordinates": 63
+            },
+            {
+              "row_ordinal": 87,
+              "index": 113,
+              "zorder": 5,
+              "coordinates": 120
+            },
+            {
+              "row_ordinal": 88,
+              "index": 114,
+              "zorder": 5,
+              "coordinates": 60
+            },
+            {
+              "row_ordinal": 939,
+              "index": 998,
+              "zorder": 10,
+              "coordinates": 462
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 34,
+      "encounter_row_ordinal": 856,
+      "encounter_index": 909,
+      "zorder": 1,
+      "floor": 816,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 41,
+      "encounter_row_ordinal": 55,
+      "encounter_index": 79,
+      "zorder": 1,
+      "floor": 10101,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-01-01",
+          "map_blob": "f95243cd82e8d78907ca7d8332c0347e7cc3433b",
+          "total_valid_coordinates": 2401,
+          "selected_coordinates": 2401,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 42,
+      "encounter_row_ordinal": 55,
+      "encounter_index": 79,
+      "zorder": 1,
+      "floor": 10101,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-01-01",
+          "map_blob": "f95243cd82e8d78907ca7d8332c0347e7cc3433b",
+          "total_valid_coordinates": 2401,
+          "selected_coordinates": 2401,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 43,
+      "encounter_row_ordinal": 246,
+      "encounter_index": 274,
+      "zorder": 1,
+      "floor": 20507,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-05-07",
+          "map_blob": "affb98928533029a60d132fa3b9ba8abd537d4cc",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 44,
+      "encounter_row_ordinal": 226,
+      "encounter_index": 252,
+      "zorder": 1,
+      "floor": 10406,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/10406",
+          "map_blob": "cff22221531790086f0d1a587723f419b2a1812b",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 51,
+      "encounter_row_ordinal": 4,
+      "encounter_index": 24,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 9360,
+          "selected_coordinates": 6445,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1,
+              "index": 21,
+              "zorder": 40,
+              "coordinates": 1716
+            },
+            {
+              "row_ordinal": 3,
+              "index": 23,
+              "zorder": 30,
+              "coordinates": 123
+            },
+            {
+              "row_ordinal": 5,
+              "index": 25,
+              "zorder": 30,
+              "coordinates": 177
+            },
+            {
+              "row_ordinal": 32,
+              "index": 54,
+              "zorder": 50,
+              "coordinates": 703
+            },
+            {
+              "row_ordinal": 43,
+              "index": 65,
+              "zorder": 30,
+              "coordinates": 196
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 52,
+      "encounter_row_ordinal": 4,
+      "encounter_index": 24,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 9360,
+          "selected_coordinates": 6445,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1,
+              "index": 21,
+              "zorder": 40,
+              "coordinates": 1716
+            },
+            {
+              "row_ordinal": 3,
+              "index": 23,
+              "zorder": 30,
+              "coordinates": 123
+            },
+            {
+              "row_ordinal": 5,
+              "index": 25,
+              "zorder": 30,
+              "coordinates": 177
+            },
+            {
+              "row_ordinal": 32,
+              "index": 54,
+              "zorder": 50,
+              "coordinates": 703
+            },
+            {
+              "row_ordinal": 43,
+              "index": 65,
+              "zorder": 30,
+              "coordinates": 196
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 53,
+      "encounter_row_ordinal": 208,
+      "encounter_index": 234,
+      "zorder": 1,
+      "floor": 11003,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-10-03",
+          "map_blob": "f9b8d4ddef77c023571f822a8d98128e0e104b58",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 61,
+      "encounter_row_ordinal": 455,
+      "encounter_index": 489,
+      "zorder": 1,
+      "floor": 30010,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-00-10",
+          "map_blob": "f05136cc86cea794f6379f046144bedf75be7f56",
+          "total_valid_coordinates": 1500,
+          "selected_coordinates": 1500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 62,
+      "encounter_row_ordinal": 88,
+      "encounter_index": 114,
+      "zorder": 5,
+      "floor": 200,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 7884,
+          "selected_coordinates": 6175,
+          "winning_blockers": [
+            {
+              "row_ordinal": 70,
+              "index": 96,
+              "zorder": 5,
+              "coordinates": 54
+            },
+            {
+              "row_ordinal": 71,
+              "index": 97,
+              "zorder": 5,
+              "coordinates": 4
+            },
+            {
+              "row_ordinal": 73,
+              "index": 99,
+              "zorder": 5,
+              "coordinates": 557
+            },
+            {
+              "row_ordinal": 87,
+              "index": 113,
+              "zorder": 5,
+              "coordinates": 65
+            },
+            {
+              "row_ordinal": 939,
+              "index": 998,
+              "zorder": 10,
+              "coordinates": 1029
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 63,
+      "encounter_row_ordinal": 28,
+      "encounter_index": 49,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 11016,
+          "selected_coordinates": 10121,
+          "winning_blockers": [
+            {
+              "row_ordinal": 27,
+              "index": 48,
+              "zorder": 100,
+              "coordinates": 136
+            },
+            {
+              "row_ordinal": 922,
+              "index": 980,
+              "zorder": 200,
+              "coordinates": 759
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 64,
+      "encounter_row_ordinal": 28,
+      "encounter_index": 49,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 11016,
+          "selected_coordinates": 10121,
+          "winning_blockers": [
+            {
+              "row_ordinal": 27,
+              "index": 48,
+              "zorder": 100,
+              "coordinates": 136
+            },
+            {
+              "row_ordinal": 922,
+              "index": 980,
+              "zorder": 200,
+              "coordinates": 759
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 65,
+      "encounter_row_ordinal": 375,
+      "encounter_index": 408,
+      "zorder": 1,
+      "floor": 41,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/seimu/dungeon/dun_4_01_01",
+          "map_blob": "62a337845c4b5e463b1ef7f1ed0d57911909c577",
+          "total_valid_coordinates": 390,
+          "selected_coordinates": 195,
+          "winning_blockers": [
+            {
+              "row_ordinal": 376,
+              "index": 409,
+              "zorder": 10,
+              "coordinates": 195
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 71,
+      "encounter_row_ordinal": 302,
+      "encounter_index": 330,
+      "zorder": 50,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 270,
+          "selected_coordinates": 270,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 72,
+      "encounter_row_ordinal": 26,
+      "encounter_index": 47,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 7068,
+          "selected_coordinates": 6893,
+          "winning_blockers": [
+            {
+              "row_ordinal": 17,
+              "index": 38,
+              "zorder": 100,
+              "coordinates": 62
+            },
+            {
+              "row_ordinal": 25,
+              "index": 46,
+              "zorder": 100,
+              "coordinates": 113
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 73,
+      "encounter_row_ordinal": 303,
+      "encounter_index": 331,
+      "zorder": 50,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 196,
+          "selected_coordinates": 196,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 74,
+      "encounter_row_ordinal": 26,
+      "encounter_index": 47,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 7068,
+          "selected_coordinates": 6893,
+          "winning_blockers": [
+            {
+              "row_ordinal": 17,
+              "index": 38,
+              "zorder": 100,
+              "coordinates": 62
+            },
+            {
+              "row_ordinal": 25,
+              "index": 46,
+              "zorder": 100,
+              "coordinates": 113
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 80,
+      "encounter_row_ordinal": 953,
+      "encounter_index": 1017,
+      "zorder": 50,
+      "floor": 30008,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-00-08",
+          "map_blob": "be1f12881317292fa2203352b18e32a96191eb20",
+          "total_valid_coordinates": 72,
+          "selected_coordinates": 72,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 81,
+      "encounter_row_ordinal": 211,
+      "encounter_index": 237,
+      "zorder": 1,
+      "floor": 10601,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-06-01",
+          "map_blob": "7cc7cece0764b3abb0f6ce4c6846d06465de39ff",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 82,
+      "encounter_row_ordinal": 212,
+      "encounter_index": 238,
+      "zorder": 1,
+      "floor": 10602,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-06-02",
+          "map_blob": "ed2100f6336572997326716f78c162aca1132280",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 83,
+      "encounter_row_ordinal": 219,
+      "encounter_index": 245,
+      "zorder": 1,
+      "floor": 10704,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/10704",
+          "map_blob": "c23af4f016729a9bbb199e4a34f7b082f968835d",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 84,
+      "encounter_row_ordinal": 413,
+      "encounter_index": 447,
+      "zorder": 1,
+      "floor": 21013,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/ruri/dan_2_10_13",
+          "map_blob": "5363641076f0e9792876237273059d5854ad2b19",
+          "total_valid_coordinates": 1600,
+          "selected_coordinates": 1600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 85,
+      "encounter_row_ordinal": 655,
+      "encounter_index": 695,
+      "zorder": 1,
+      "floor": 30692,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/king/30692",
+          "map_blob": "80f01f7dab7c8d4dc9c4cebfd326ce3cd5775864",
+          "total_valid_coordinates": 6241,
+          "selected_coordinates": 6241,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 86,
+      "encounter_row_ordinal": 581,
+      "encounter_index": 619,
+      "zorder": 1,
+      "floor": 32009,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/sikkoku/dan_3-20-09",
+          "map_blob": "10347a191cfe97604dec3b71586b56ff54d60463",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 87,
+      "encounter_row_ordinal": 583,
+      "encounter_index": 621,
+      "zorder": 1,
+      "floor": 32011,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/sikkoku/dan_3-20-11",
+          "map_blob": "65560244934d7ffbaa76b2ffc79461909c1b44a5",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 88,
+      "encounter_row_ordinal": 577,
+      "encounter_index": 615,
+      "zorder": 1,
+      "floor": 32005,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/sikkoku/dan_3-20-05",
+          "map_blob": "bfcd0f8daef97e93e45ac791d1143ce6df3215fb",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 89,
+      "encounter_row_ordinal": 952,
+      "encounter_index": 1016,
+      "zorder": 50,
+      "floor": 21007,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/ruri/dan_2_10_07",
+          "map_blob": "97b50dc7b6bc5816d7b6f06782b5e0e7adcd6c87",
+          "total_valid_coordinates": 60,
+          "selected_coordinates": 60,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 91,
+      "encounter_row_ordinal": 413,
+      "encounter_index": 447,
+      "zorder": 1,
+      "floor": 21013,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/ruri/dan_2_10_13",
+          "map_blob": "5363641076f0e9792876237273059d5854ad2b19",
+          "total_valid_coordinates": 1600,
+          "selected_coordinates": 1600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 92,
+      "encounter_row_ordinal": 286,
+      "encounter_index": 314,
+      "zorder": 50,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 1240,
+          "selected_coordinates": 1240,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 93,
+      "encounter_row_ordinal": 304,
+      "encounter_index": 332,
+      "zorder": 20,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 196,
+          "selected_coordinates": 0,
+          "winning_blockers": [
+            {
+              "row_ordinal": 283,
+              "index": 311,
+              "zorder": 20,
+              "coordinates": 196
+            }
+          ]
+        }
+      ],
+      "status": "NO_SELECTED_COORDINATES",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 94,
+      "encounter_row_ordinal": 287,
+      "encounter_index": 315,
+      "zorder": 50,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 891,
+          "selected_coordinates": 891,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 95,
+      "encounter_row_ordinal": 305,
+      "encounter_index": 333,
+      "zorder": 20,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 288,
+          "selected_coordinates": 0,
+          "winning_blockers": [
+            {
+              "row_ordinal": 283,
+              "index": 311,
+              "zorder": 20,
+              "coordinates": 288
+            }
+          ]
+        }
+      ],
+      "status": "NO_SELECTED_COORDINATES",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 97,
+      "encounter_row_ordinal": 944,
+      "encounter_index": 1004,
+      "zorder": 10,
+      "floor": 8220,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/union/8220",
+          "map_blob": "1f64d63bd2eb986e7dcf37b8367dbcd33689643d",
+          "total_valid_coordinates": 2800,
+          "selected_coordinates": 2800,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 101,
+      "encounter_row_ordinal": 69,
+      "encounter_index": 95,
+      "zorder": 5,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 8784,
+          "selected_coordinates": 8784,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 102,
+      "encounter_row_ordinal": 856,
+      "encounter_index": 909,
+      "zorder": 1,
+      "floor": 816,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 103,
+      "encounter_row_ordinal": 65,
+      "encounter_index": 91,
+      "zorder": 1,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 23674,
+          "selected_coordinates": 10597,
+          "winning_blockers": [
+            {
+              "row_ordinal": 62,
+              "index": 88,
+              "zorder": 1,
+              "coordinates": 171
+            },
+            {
+              "row_ordinal": 63,
+              "index": 89,
+              "zorder": 1,
+              "coordinates": 57
+            },
+            {
+              "row_ordinal": 68,
+              "index": 94,
+              "zorder": 2,
+              "coordinates": 1818
+            },
+            {
+              "row_ordinal": 80,
+              "index": 106,
+              "zorder": 5,
+              "coordinates": 245
+            },
+            {
+              "row_ordinal": 81,
+              "index": 107,
+              "zorder": 5,
+              "coordinates": 104
+            },
+            {
+              "row_ordinal": 82,
+              "index": 108,
+              "zorder": 5,
+              "coordinates": 258
+            },
+            {
+              "row_ordinal": 83,
+              "index": 109,
+              "zorder": 5,
+              "coordinates": 9
+            },
+            {
+              "row_ordinal": 84,
+              "index": 110,
+              "zorder": 5,
+              "coordinates": 88
+            },
+            {
+              "row_ordinal": 85,
+              "index": 111,
+              "zorder": 5,
+              "coordinates": 97
+            },
+            {
+              "row_ordinal": 86,
+              "index": 112,
+              "zorder": 5,
+              "coordinates": 618
+            },
+            {
+              "row_ordinal": 87,
+              "index": 113,
+              "zorder": 5,
+              "coordinates": 2046
+            },
+            {
+              "row_ordinal": 100,
+              "index": 126,
+              "zorder": 50,
+              "coordinates": 196
+            },
+            {
+              "row_ordinal": 101,
+              "index": 127,
+              "zorder": 50,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 141,
+              "index": 167,
+              "zorder": 3,
+              "coordinates": 3114
+            },
+            {
+              "row_ordinal": 145,
+              "index": 171,
+              "zorder": 3,
+              "coordinates": 1700
+            },
+            {
+              "row_ordinal": 146,
+              "index": 172,
+              "zorder": 3,
+              "coordinates": 182
+            },
+            {
+              "row_ordinal": 147,
+              "index": 173,
+              "zorder": 3,
+              "coordinates": 70
+            },
+            {
+              "row_ordinal": 148,
+              "index": 174,
+              "zorder": 3,
+              "coordinates": 190
+            },
+            {
+              "row_ordinal": 149,
+              "index": 175,
+              "zorder": 3,
+              "coordinates": 133
+            },
+            {
+              "row_ordinal": 150,
+              "index": 176,
+              "zorder": 3,
+              "coordinates": 12
+            },
+            {
+              "row_ordinal": 368,
+              "index": 398,
+              "zorder": 10,
+              "coordinates": 1927
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 104,
+      "encounter_row_ordinal": 69,
+      "encounter_index": 95,
+      "zorder": 5,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 8784,
+          "selected_coordinates": 8784,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 111,
+      "encounter_row_ordinal": 36,
+      "encounter_index": 58,
+      "zorder": 50,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 6885,
+          "selected_coordinates": 6804,
+          "winning_blockers": [
+            {
+              "row_ordinal": 30,
+              "index": 51,
+              "zorder": 100,
+              "coordinates": 81
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 112,
+      "encounter_row_ordinal": 856,
+      "encounter_index": 909,
+      "zorder": 1,
+      "floor": 816,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 113,
+      "encounter_row_ordinal": 1,
+      "encounter_index": 21,
+      "zorder": 40,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 32724,
+          "selected_coordinates": 32254,
+          "winning_blockers": [
+            {
+              "row_ordinal": 33,
+              "index": 55,
+              "zorder": 50,
+              "coordinates": 40
+            },
+            {
+              "row_ordinal": 34,
+              "index": 56,
+              "zorder": 50,
+              "coordinates": 345
+            },
+            {
+              "row_ordinal": 35,
+              "index": 57,
+              "zorder": 50,
+              "coordinates": 85
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 114,
+      "encounter_row_ordinal": 1,
+      "encounter_index": 21,
+      "zorder": 40,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 32724,
+          "selected_coordinates": 32254,
+          "winning_blockers": [
+            {
+              "row_ordinal": 33,
+              "index": 55,
+              "zorder": 50,
+              "coordinates": 40
+            },
+            {
+              "row_ordinal": 34,
+              "index": 56,
+              "zorder": 50,
+              "coordinates": 345
+            },
+            {
+              "row_ordinal": 35,
+              "index": 57,
+              "zorder": 50,
+              "coordinates": 85
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 117,
+      "encounter_row_ordinal": 1035,
+      "encounter_index": 1118,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 36,
+          "selected_coordinates": 36,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 118,
+      "encounter_row_ordinal": 1036,
+      "encounter_index": 1119,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 119,
+      "encounter_row_ordinal": 1037,
+      "encounter_index": 1120,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 120,
+      "encounter_row_ordinal": 1038,
+      "encounter_index": 1121,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 121,
+      "encounter_row_ordinal": 972,
+      "encounter_index": 1036,
+      "zorder": 20,
+      "floor": 8000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8000",
+          "map_blob": "6f5e40f7adb54b0e5afb8ca5918bf83173d4f538",
+          "total_valid_coordinates": 25,
+          "selected_coordinates": 25,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 122,
+      "encounter_row_ordinal": 974,
+      "encounter_index": 1038,
+      "zorder": 20,
+      "floor": 8009,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8009",
+          "map_blob": "32efe00232892cebefbe52fb1962a3a13dcfab1c",
+          "total_valid_coordinates": 24,
+          "selected_coordinates": 24,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 125,
+      "encounter_row_ordinal": 966,
+      "encounter_index": 1030,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 40,
+          "selected_coordinates": 40,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 126,
+      "encounter_row_ordinal": 964,
+      "encounter_index": 1028,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 55,
+          "selected_coordinates": 55,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 127,
+      "encounter_row_ordinal": 969,
+      "encounter_index": 1033,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 91,
+          "selected_coordinates": 91,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 128,
+      "encounter_row_ordinal": 965,
+      "encounter_index": 1029,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 100,
+          "selected_coordinates": 100,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 129,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 133,
+      "encounter_row_ordinal": 962,
+      "encounter_index": 1026,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 45,
+          "selected_coordinates": 45,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 134,
+      "encounter_row_ordinal": 961,
+      "encounter_index": 1025,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 77,
+          "selected_coordinates": 77,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 141,
+      "encounter_row_ordinal": 281,
+      "encounter_index": 309,
+      "zorder": 5,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 961,
+          "selected_coordinates": 961,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 142,
+      "encounter_row_ordinal": 300,
+      "encounter_index": 328,
+      "zorder": 1,
+      "floor": 31204,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-12-04",
+          "map_blob": "94ee66369a35a3338b7d4a0dafad1e067c22ecfc",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 143,
+      "encounter_row_ordinal": 439,
+      "encounter_index": 473,
+      "zorder": 50,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 805,
+          "selected_coordinates": 529,
+          "winning_blockers": [
+            {
+              "row_ordinal": 288,
+              "index": 316,
+              "zorder": 70,
+              "coordinates": 138
+            },
+            {
+              "row_ordinal": 438,
+              "index": 472,
+              "zorder": 50,
+              "coordinates": 138
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 144,
+      "encounter_row_ordinal": 300,
+      "encounter_index": 328,
+      "zorder": 1,
+      "floor": 31204,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-12-04",
+          "map_blob": "94ee66369a35a3338b7d4a0dafad1e067c22ecfc",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 148,
+      "encounter_row_ordinal": 1021,
+      "encounter_index": 1104,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 972,
+          "selected_coordinates": 972,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 149,
+      "encounter_row_ordinal": 1014,
+      "encounter_index": 1096,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1206,
+          "selected_coordinates": 1206,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 160,
+      "encounter_row_ordinal": 1030,
+      "encounter_index": 1113,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 48,
+          "selected_coordinates": 48,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 171,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 172,
+      "encounter_row_ordinal": 193,
+      "encounter_index": 219,
+      "zorder": 1,
+      "floor": 20404,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-04-04",
+          "map_blob": "943c14cccf91cc51eee7e06fa65ef729da467d9d",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 173,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 174,
+      "encounter_row_ordinal": 227,
+      "encounter_index": 253,
+      "zorder": 1,
+      "floor": 10407,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/10407",
+          "map_blob": "a106758088a4b59b8c34a8f7d3d3d1b8e4b1a997",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 175,
+      "encounter_row_ordinal": 397,
+      "encounter_index": 431,
+      "zorder": 1,
+      "floor": 119,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/119",
+          "map_blob": "082f09470829e5056ae6b406ce262e729bb252e9",
+          "total_valid_coordinates": 40000,
+          "selected_coordinates": 40000,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 176,
+      "encounter_row_ordinal": 1019,
+      "encounter_index": 1101,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1062,
+          "selected_coordinates": 1014,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1037,
+              "index": 1120,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1040,
+              "index": 1123,
+              "zorder": 60,
+              "coordinates": 6
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 177,
+      "encounter_row_ordinal": 1025,
+      "encounter_index": 1108,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1071,
+          "selected_coordinates": 21,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1024,
+              "index": 1107,
+              "zorder": 50,
+              "coordinates": 972
+            },
+            {
+              "row_ordinal": 1030,
+              "index": 1113,
+              "zorder": 60,
+              "coordinates": 36
+            },
+            {
+              "row_ordinal": 1031,
+              "index": 1114,
+              "zorder": 60,
+              "coordinates": 42
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 179,
+      "encounter_row_ordinal": 1024,
+      "encounter_index": 1107,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1050,
+          "selected_coordinates": 972,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1030,
+              "index": 1113,
+              "zorder": 60,
+              "coordinates": 36
+            },
+            {
+              "row_ordinal": 1031,
+              "index": 1114,
+              "zorder": 60,
+              "coordinates": 42
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 181,
+      "encounter_row_ordinal": 120,
+      "encounter_index": 146,
+      "zorder": 50,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 5100,
+          "selected_coordinates": 5100,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 182,
+      "encounter_row_ordinal": 120,
+      "encounter_index": 146,
+      "zorder": 50,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 5100,
+          "selected_coordinates": 5100,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 183,
+      "encounter_row_ordinal": 186,
+      "encounter_index": 212,
+      "zorder": 1,
+      "floor": 20102,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-01-02",
+          "map_blob": "fa2e6bb06e7cf1db64e6b5863cb035d06107555b",
+          "total_valid_coordinates": 2800,
+          "selected_coordinates": 2800,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 184,
+      "encounter_row_ordinal": 188,
+      "encounter_index": 214,
+      "zorder": 1,
+      "floor": 20104,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-01-04",
+          "map_blob": "a1a521a04423c195d1ad6c3bd72ce4df3773000f",
+          "total_valid_coordinates": 1600,
+          "selected_coordinates": 1600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 191,
+      "encounter_row_ordinal": 124,
+      "encounter_index": 150,
+      "zorder": 200,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 1742,
+          "selected_coordinates": 1742,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 192,
+      "encounter_row_ordinal": 121,
+      "encounter_index": 147,
+      "zorder": 200,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 1155,
+          "selected_coordinates": 1155,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 193,
+      "encounter_row_ordinal": 280,
+      "encounter_index": 308,
+      "zorder": 5,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 648,
+          "selected_coordinates": 648,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 211,
+      "encounter_row_ordinal": 64,
+      "encounter_index": 90,
+      "zorder": 1,
+      "floor": 200,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 43734,
+          "selected_coordinates": 0,
+          "winning_blockers": [
+            {
+              "row_ordinal": 62,
+              "index": 88,
+              "zorder": 1,
+              "coordinates": 90
+            },
+            {
+              "row_ordinal": 63,
+              "index": 89,
+              "zorder": 1,
+              "coordinates": 35085
+            },
+            {
+              "row_ordinal": 67,
+              "index": 93,
+              "zorder": 2,
+              "coordinates": 1680
+            },
+            {
+              "row_ordinal": 68,
+              "index": 94,
+              "zorder": 2,
+              "coordinates": 3705
+            },
+            {
+              "row_ordinal": 141,
+              "index": 167,
+              "zorder": 3,
+              "coordinates": 558
+            },
+            {
+              "row_ordinal": 142,
+              "index": 168,
+              "zorder": 3,
+              "coordinates": 1107
+            },
+            {
+              "row_ordinal": 143,
+              "index": 169,
+              "zorder": 3,
+              "coordinates": 228
+            },
+            {
+              "row_ordinal": 144,
+              "index": 170,
+              "zorder": 3,
+              "coordinates": 64
+            },
+            {
+              "row_ordinal": 148,
+              "index": 174,
+              "zorder": 3,
+              "coordinates": 130
+            },
+            {
+              "row_ordinal": 149,
+              "index": 175,
+              "zorder": 3,
+              "coordinates": 21
+            },
+            {
+              "row_ordinal": 368,
+              "index": 398,
+              "zorder": 10,
+              "coordinates": 1066
+            }
+          ]
+        }
+      ],
+      "status": "NO_SELECTED_COORDINATES",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 212,
+      "encounter_row_ordinal": 8,
+      "encounter_index": 28,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 20445,
+          "selected_coordinates": 20445,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 213,
+      "encounter_row_ordinal": 8,
+      "encounter_index": 28,
+      "zorder": 20,
+      "floor": 100,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 20445,
+          "selected_coordinates": 20445,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 214,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 221,
+      "encounter_row_ordinal": 91,
+      "encounter_index": 117,
+      "zorder": 15,
+      "floor": 200,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 1539,
+          "selected_coordinates": 1539,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 222,
+      "encounter_row_ordinal": 181,
+      "encounter_index": 207,
+      "zorder": 10,
+      "floor": 10201,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-02-01",
+          "map_blob": "43676b86662b9fc1f7a6cf371457ccbfbb061472",
+          "total_valid_coordinates": 210,
+          "selected_coordinates": 210,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 223,
+      "encounter_row_ordinal": 180,
+      "encounter_index": 206,
+      "zorder": 10,
+      "floor": 10203,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/dan_1-02-03",
+          "map_blob": "fc2e5fa88a28d2cef662780a650a504afb6dd827",
+          "total_valid_coordinates": 130,
+          "selected_coordinates": 130,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 224,
+      "encounter_row_ordinal": 139,
+      "encounter_index": 165,
+      "zorder": 100,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 7161,
+          "selected_coordinates": 7071,
+          "winning_blockers": [
+            {
+              "row_ordinal": 127,
+              "index": 153,
+              "zorder": 200,
+              "coordinates": 90
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 233,
+      "encounter_row_ordinal": 334,
+      "encounter_index": 362,
+      "zorder": 10,
+      "floor": 31806,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-18-06",
+          "map_blob": "3e7e7c7191d0c998e5d15d5771713e4537e7f8ce",
+          "total_valid_coordinates": 25,
+          "selected_coordinates": 25,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 234,
+      "encounter_row_ordinal": 633,
+      "encounter_index": 673,
+      "zorder": 1,
+      "floor": 30601,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/king/dun_3-06-01",
+          "map_blob": "f4d30eb853f8b6a099718ed3ab032eb8144a5146",
+          "total_valid_coordinates": 10000,
+          "selected_coordinates": 10000,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 241,
+      "encounter_row_ordinal": 557,
+      "encounter_index": 595,
+      "zorder": 1,
+      "floor": 21308,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/suisou/dan_2-13-08",
+          "map_blob": "229e52d5cb3b6c391f08c9124154fef5394c0c4d",
+          "total_valid_coordinates": 1600,
+          "selected_coordinates": 1600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 242,
+      "encounter_row_ordinal": 309,
+      "encounter_index": 337,
+      "zorder": 10,
+      "floor": 31401,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-14-01",
+          "map_blob": "a9fe3dd770609c8af47df8750655adee2620f449",
+          "total_valid_coordinates": 72,
+          "selected_coordinates": 72,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 243,
+      "encounter_row_ordinal": 138,
+      "encounter_index": 164,
+      "zorder": 100,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 16688,
+          "selected_coordinates": 13718,
+          "winning_blockers": [
+            {
+              "row_ordinal": 140,
+              "index": 166,
+              "zorder": 150,
+              "coordinates": 2970
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 251,
+      "encounter_row_ordinal": 618,
+      "encounter_index": 658,
+      "zorder": 2,
+      "floor": 5507,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/poru/5507",
+          "map_blob": "5a49c005a4891c010812f6864d0b8b522d2428ac",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 252,
+      "encounter_row_ordinal": 590,
+      "encounter_index": 628,
+      "zorder": 1,
+      "floor": 32018,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/sikkoku/dan_3-20-18",
+          "map_blob": "289f9181d0ff0c768e9702fe958114e6cc9f15ef",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 253,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 255,
+      "encounter_row_ordinal": 613,
+      "encounter_index": 652,
+      "zorder": 10,
+      "floor": 500,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/poru/boraisland",
+          "map_blob": "43f0a0b58a3d7d8b34fac6dd796b9a438d8688d8",
+          "total_valid_coordinates": 28542,
+          "selected_coordinates": 28542,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 261,
+      "encounter_row_ordinal": 353,
+      "encounter_index": 381,
+      "zorder": 10,
+      "floor": 31904,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-19-04",
+          "map_blob": "4e0e060f2380d23e155d7b48b793ab0b903aa4f8",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 262,
+      "encounter_row_ordinal": 352,
+      "encounter_index": 380,
+      "zorder": 10,
+      "floor": 31906,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-19-06",
+          "map_blob": "99ce7684b5bb48b17a6b85b3b62290b00f032826",
+          "total_valid_coordinates": 81,
+          "selected_coordinates": 81,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 263,
+      "encounter_row_ordinal": 350,
+      "encounter_index": 378,
+      "zorder": 100,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 1938,
+          "selected_coordinates": 1938,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 264,
+      "encounter_row_ordinal": 351,
+      "encounter_index": 379,
+      "zorder": 100,
+      "floor": 300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/giiru",
+          "map_blob": "40a290d9434b63de927af16a01e9655181b6f759",
+          "total_valid_coordinates": 925,
+          "selected_coordinates": 925,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 273,
+      "encounter_row_ordinal": 567,
+      "encounter_index": 605,
+      "zorder": 1,
+      "floor": 30702,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-07-02",
+          "map_blob": "57832e42667b00e68bb3bc976dff3458a562578c",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 274,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 291,
+      "encounter_row_ordinal": 17,
+      "encounter_index": 38,
+      "zorder": 100,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 19431,
+          "selected_coordinates": 19431,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 292,
+      "encounter_row_ordinal": 112,
+      "encounter_index": 138,
+      "zorder": 70,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 10058,
+          "selected_coordinates": 10058,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 301,
+      "encounter_row_ordinal": 335,
+      "encounter_index": 363,
+      "zorder": 10,
+      "floor": 31806,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-18-06",
+          "map_blob": "3e7e7c7191d0c998e5d15d5771713e4537e7f8ce",
+          "total_valid_coordinates": 16,
+          "selected_coordinates": 16,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 312,
+      "encounter_row_ordinal": 987,
+      "encounter_index": 1057,
+      "zorder": 100,
+      "floor": 9000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 322,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 325,
+      "encounter_row_ordinal": 591,
+      "encounter_index": 629,
+      "zorder": 1,
+      "floor": 32019,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/sikkoku/dan_3-20-19",
+          "map_blob": "245663957542613991daa7e0babc297b40d41d27",
+          "total_valid_coordinates": 3600,
+          "selected_coordinates": 3600,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 331,
+      "encounter_row_ordinal": 16,
+      "encounter_index": 37,
+      "zorder": 60,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 2444,
+          "selected_coordinates": 2444,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 332,
+      "encounter_row_ordinal": 217,
+      "encounter_index": 243,
+      "zorder": 1,
+      "floor": 10702,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/10702",
+          "map_blob": "a9eeee0db48ea38507cf93ffdf0b1f18bbddb076",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 333,
+      "encounter_row_ordinal": 194,
+      "encounter_index": 220,
+      "zorder": 1,
+      "floor": 20405,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/jyaruga/dungeon/dan_2-04-05",
+          "map_blob": "05ce36e6c89d3c003250e672337b90af7d8e9daf",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 716,
+      "encounter_row_ordinal": 599,
+      "encounter_index": 637,
+      "zorder": 1,
+      "floor": 11304,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/11304",
+          "map_blob": "1debab1d0861a0e9b33a81dfb81f5f6032e19465",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 717,
+      "encounter_row_ordinal": 599,
+      "encounter_index": 637,
+      "zorder": 1,
+      "floor": 11304,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/11304",
+          "map_blob": "1debab1d0861a0e9b33a81dfb81f5f6032e19465",
+          "total_valid_coordinates": 2500,
+          "selected_coordinates": 2500,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 728,
+      "encounter_row_ordinal": 19,
+      "encounter_index": 40,
+      "zorder": 500,
+      "floor": 100,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/sainasu",
+          "map_blob": "d79f865265b54f698db03a5a7dc73fd3e33f9768",
+          "total_valid_coordinates": 3822,
+          "selected_coordinates": 3822,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 731,
+      "encounter_row_ordinal": 702,
+      "encounter_index": 742,
+      "zorder": 15,
+      "floor": 703,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/703",
+          "map_blob": "17d74f913512431292f302ce845225843524080f",
+          "total_valid_coordinates": 144,
+          "selected_coordinates": 144,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 732,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 733,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 734,
+      "encounter_row_ordinal": 701,
+      "encounter_index": 741,
+      "zorder": 15,
+      "floor": 703,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/703",
+          "map_blob": "17d74f913512431292f302ce845225843524080f",
+          "total_valid_coordinates": 30,
+          "selected_coordinates": 30,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 735,
+      "encounter_row_ordinal": 728,
+      "encounter_index": 768,
+      "zorder": 10,
+      "floor": 707,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/707",
+          "map_blob": "b3c3ae8d21f6d21daa483dc8e75f1bdd5f758a90",
+          "total_valid_coordinates": 35,
+          "selected_coordinates": 35,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 736,
+      "encounter_row_ordinal": 699,
+      "encounter_index": 739,
+      "zorder": 20,
+      "floor": 703,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/703",
+          "map_blob": "17d74f913512431292f302ce845225843524080f",
+          "total_valid_coordinates": 54,
+          "selected_coordinates": 54,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 737,
+      "encounter_row_ordinal": 698,
+      "encounter_index": 738,
+      "zorder": 20,
+      "floor": 703,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/703",
+          "map_blob": "17d74f913512431292f302ce845225843524080f",
+          "total_valid_coordinates": 168,
+          "selected_coordinates": 168,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 739,
+      "encounter_row_ordinal": 806,
+      "encounter_index": 847,
+      "zorder": 10,
+      "floor": 60300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/fire/dungeon/60300",
+          "map_blob": "cb864466bff6cc09ad588a3db62fb83e8858a51f",
+          "total_valid_coordinates": 2301,
+          "selected_coordinates": 2301,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 741,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 742,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 743,
+      "encounter_row_ordinal": 835,
+      "encounter_index": 888,
+      "zorder": 10,
+      "floor": 60009,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/60009",
+          "map_blob": "8f74c94d40dbcf3fdb6fc954bc6813992dd87385",
+          "total_valid_coordinates": 340,
+          "selected_coordinates": 340,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/dungeon/60009",
+          "map_blob": "4f9e309dc8f73bebd4e322d5a30695bebeac42d9",
+          "total_valid_coordinates": 340,
+          "selected_coordinates": 340,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 745,
+      "encounter_row_ordinal": 806,
+      "encounter_index": 847,
+      "zorder": 10,
+      "floor": 60300,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/fire/dungeon/60300",
+          "map_blob": "cb864466bff6cc09ad588a3db62fb83e8858a51f",
+          "total_valid_coordinates": 2301,
+          "selected_coordinates": 2301,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 747,
+      "encounter_row_ordinal": 667,
+      "encounter_index": 707,
+      "zorder": 5,
+      "floor": 700,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/700",
+          "map_blob": "23d357c7ca0ea4746079988ab9f8c5cb0c7e2d2b",
+          "total_valid_coordinates": 18,
+          "selected_coordinates": 18,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 749,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 751,
+      "encounter_row_ordinal": 668,
+      "encounter_index": 708,
+      "zorder": 6,
+      "floor": 700,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/700",
+          "map_blob": "23d357c7ca0ea4746079988ab9f8c5cb0c7e2d2b",
+          "total_valid_coordinates": 126,
+          "selected_coordinates": 126,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 752,
+      "encounter_row_ordinal": 732,
+      "encounter_index": 772,
+      "zorder": 15,
+      "floor": 708,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/708",
+          "map_blob": "dd4991870528ae17a69bf1a95eee97133f623050",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 758,
+      "encounter_row_ordinal": 726,
+      "encounter_index": 766,
+      "zorder": 10,
+      "floor": 706,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/706",
+          "map_blob": "eec0e9b23ff088944cdfba35ad5b143c6842f92a",
+          "total_valid_coordinates": 25,
+          "selected_coordinates": 25,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 760,
+      "encounter_row_ordinal": 161,
+      "encounter_index": 187,
+      "zorder": 500,
+      "floor": 200,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/200",
+          "map_blob": "d08e8fea4dffd127c26f764d51231ec75ec73f98",
+          "total_valid_coordinates": 0,
+          "selected_coordinates": 0,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/jyaruga/jalga",
+          "map_blob": "dcbb20f0212192fc852e1489a29a0d6d8d4c95ce",
+          "total_valid_coordinates": 4216,
+          "selected_coordinates": 4216,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 762,
+      "encounter_row_ordinal": 733,
+      "encounter_index": 773,
+      "zorder": 15,
+      "floor": 708,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/708",
+          "map_blob": "dd4991870528ae17a69bf1a95eee97133f623050",
+          "total_valid_coordinates": 40,
+          "selected_coordinates": 40,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 764,
+      "encounter_row_ordinal": 734,
+      "encounter_index": 774,
+      "zorder": 15,
+      "floor": 708,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/708",
+          "map_blob": "dd4991870528ae17a69bf1a95eee97133f623050",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 765,
+      "encounter_row_ordinal": 815,
+      "encounter_index": 858,
+      "zorder": 10,
+      "floor": 7352,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/fire/7352",
+          "map_blob": "357ee04a632ff946c67a2cb2fb14cbd0b108352e",
+          "total_valid_coordinates": 24,
+          "selected_coordinates": 24,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 766,
+      "encounter_row_ordinal": 858,
+      "encounter_index": 913,
+      "zorder": 100,
+      "floor": 31203,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dan_3-12-03",
+          "map_blob": "f78f87bafbe424461ba25c571f23966cfbf2baed",
+          "total_valid_coordinates": 60,
+          "selected_coordinates": 60,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 767,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 768,
+      "encounter_row_ordinal": 859,
+      "encounter_index": 914,
+      "zorder": 100,
+      "floor": 11210,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/sainasu/dungeon/genou/dan_1_12_10",
+          "map_blob": "456c408d0f6804af456ba4255df38bed1047514f",
+          "total_valid_coordinates": 88,
+          "selected_coordinates": 88,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 770,
+      "encounter_row_ordinal": 727,
+      "encounter_index": 767,
+      "zorder": 10,
+      "floor": 707,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/707",
+          "map_blob": "b3c3ae8d21f6d21daa483dc8e75f1bdd5f758a90",
+          "total_valid_coordinates": 70,
+          "selected_coordinates": 70,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 772,
+      "encounter_row_ordinal": 724,
+      "encounter_index": 764,
+      "zorder": 10,
+      "floor": 706,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/706",
+          "map_blob": "eec0e9b23ff088944cdfba35ad5b143c6842f92a",
+          "total_valid_coordinates": 24,
+          "selected_coordinates": 24,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 773,
+      "encounter_row_ordinal": 672,
+      "encounter_index": 712,
+      "zorder": 2,
+      "floor": 701,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/701",
+          "map_blob": "d75cbbfe1eccab3ac317c15680215b2d8d4b6710",
+          "total_valid_coordinates": 1152,
+          "selected_coordinates": 816,
+          "winning_blockers": [
+            {
+              "row_ordinal": 673,
+              "index": 713,
+              "zorder": 3,
+              "coordinates": 336
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 774,
+      "encounter_row_ordinal": 725,
+      "encounter_index": 765,
+      "zorder": 10,
+      "floor": 706,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/706",
+          "map_blob": "eec0e9b23ff088944cdfba35ad5b143c6842f92a",
+          "total_valid_coordinates": 15,
+          "selected_coordinates": 15,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 775,
+      "encounter_row_ordinal": 673,
+      "encounter_index": 713,
+      "zorder": 3,
+      "floor": 701,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/701",
+          "map_blob": "d75cbbfe1eccab3ac317c15680215b2d8d4b6710",
+          "total_valid_coordinates": 1476,
+          "selected_coordinates": 1476,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 779,
+      "encounter_row_ordinal": 816,
+      "encounter_index": 859,
+      "zorder": 10,
+      "floor": 7402,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/wind/7402",
+          "map_blob": "65b396b52855e453f645aa1507ce832842ec7760",
+          "total_valid_coordinates": 12,
+          "selected_coordinates": 12,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 783,
+      "encounter_row_ordinal": 735,
+      "encounter_index": 775,
+      "zorder": 15,
+      "floor": 708,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/708",
+          "map_blob": "dd4991870528ae17a69bf1a95eee97133f623050",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 785,
+      "encounter_row_ordinal": 805,
+      "encounter_index": 846,
+      "zorder": 10,
+      "floor": 60301,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/fire/dungeon/60301",
+          "map_blob": "ecbc84a5dbcb7450890ed288df532f3d367e6ecc",
+          "total_valid_coordinates": 3861,
+          "selected_coordinates": 3861,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 786,
+      "encounter_row_ordinal": 740,
+      "encounter_index": 780,
+      "zorder": 1,
+      "floor": 7000,
+      "level_kind": "VARIABLE_INCLUDES_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/edenpark/7000",
+          "map_blob": "c7fd55dd0bcd53252540ce2e379ef9c90ed833bd",
+          "total_valid_coordinates": 322,
+          "selected_coordinates": 322,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 787,
+      "encounter_row_ordinal": 854,
+      "encounter_index": 907,
+      "zorder": 10,
+      "floor": 31301,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-13-01",
+          "map_blob": "b6c96d4773519d12717a9234b82e05a07863a832",
+          "total_valid_coordinates": 200,
+          "selected_coordinates": 200,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 789,
+      "encounter_row_ordinal": 688,
+      "encounter_index": 728,
+      "zorder": 5,
+      "floor": 701,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/701",
+          "map_blob": "d75cbbfe1eccab3ac317c15680215b2d8d4b6710",
+          "total_valid_coordinates": 936,
+          "selected_coordinates": 819,
+          "winning_blockers": [
+            {
+              "row_ordinal": 687,
+              "index": 727,
+              "zorder": 5,
+              "coordinates": 117
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 790,
+      "encounter_row_ordinal": 689,
+      "encounter_index": 729,
+      "zorder": 6,
+      "floor": 701,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/701",
+          "map_blob": "d75cbbfe1eccab3ac317c15680215b2d8d4b6710",
+          "total_valid_coordinates": 49,
+          "selected_coordinates": 49,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 791,
+      "encounter_row_ordinal": 656,
+      "encounter_index": 696,
+      "zorder": 1,
+      "floor": 30693,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/king/30693",
+          "map_blob": "26ec735a0e5dae82e5a7250d2a20e688e36a4691",
+          "total_valid_coordinates": 6241,
+          "selected_coordinates": 6241,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 794,
+      "encounter_row_ordinal": 694,
+      "encounter_index": 734,
+      "zorder": 10,
+      "floor": 702,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/702",
+          "map_blob": "fb976cd1fde85b3e2ce6c28df6606fdbaeab2940",
+          "total_valid_coordinates": 36,
+          "selected_coordinates": 36,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 795,
+      "encounter_row_ordinal": 1013,
+      "encounter_index": 1095,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1580,
+          "selected_coordinates": 1434,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1032,
+              "index": 1115,
+              "zorder": 60,
+              "coordinates": 24
+            },
+            {
+              "row_ordinal": 1033,
+              "index": 1116,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1038,
+              "index": 1121,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1039,
+              "index": 1122,
+              "zorder": 60,
+              "coordinates": 14
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 24
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 796,
+      "encounter_row_ordinal": 832,
+      "encounter_index": 882,
+      "zorder": 10,
+      "floor": 60052,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/60052",
+          "map_blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "total_valid_coordinates": 132,
+          "selected_coordinates": 132,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/dungeon/60052",
+          "map_blob": "43c57be16b8c9a2a18bec9adb2fb91a62f20e0c7",
+          "total_valid_coordinates": 132,
+          "selected_coordinates": 132,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 798,
+      "encounter_row_ordinal": 813,
+      "encounter_index": 856,
+      "zorder": 10,
+      "floor": 7402,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/wind/7402",
+          "map_blob": "65b396b52855e453f645aa1507ce832842ec7760",
+          "total_valid_coordinates": 9,
+          "selected_coordinates": 9,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 801,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 802,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 804,
+      "encounter_row_ordinal": 855,
+      "encounter_index": 908,
+      "zorder": 10,
+      "floor": 60065,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/dungeon/60065",
+          "map_blob": "0586701ba153f9bbff14244115e5935221abf9ac",
+          "total_valid_coordinates": 84,
+          "selected_coordinates": 84,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 806,
+      "encounter_row_ordinal": 851,
+      "encounter_index": 904,
+      "zorder": 10,
+      "floor": 30701,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/giiru/dungeon/dun_3-07-01",
+          "map_blob": "9d5986d986dec2b37e0d6401dd5f00cbb8c39922",
+          "total_valid_coordinates": 306,
+          "selected_coordinates": 306,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 807,
+      "encounter_row_ordinal": 719,
+      "encounter_index": 759,
+      "zorder": 10,
+      "floor": 705,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/705",
+          "map_blob": "bca72181a0d661a25c0447d89c40d930283e2b5d",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 810,
+      "encounter_row_ordinal": 669,
+      "encounter_index": 709,
+      "zorder": 7,
+      "floor": 700,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/700",
+          "map_blob": "23d357c7ca0ea4746079988ab9f8c5cb0c7e2d2b",
+          "total_valid_coordinates": 16,
+          "selected_coordinates": 16,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 811,
+      "encounter_row_ordinal": 918,
+      "encounter_index": 976,
+      "zorder": 10,
+      "floor": 8016,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 812,
+      "encounter_row_ordinal": 826,
+      "encounter_index": 876,
+      "zorder": 10,
+      "floor": 60054,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/60054",
+          "map_blob": "2b949c0ecb5e724e02d7d7dc8234e6c5ba3c4762",
+          "total_valid_coordinates": 128,
+          "selected_coordinates": 128,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/dungeon/60054",
+          "map_blob": "90ad6e0248f2250aec5996419eab58de071edcf6",
+          "total_valid_coordinates": 128,
+          "selected_coordinates": 128,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 813,
+      "encounter_row_ordinal": 918,
+      "encounter_index": 976,
+      "zorder": 10,
+      "floor": 8016,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 814,
+      "encounter_row_ordinal": 918,
+      "encounter_index": 976,
+      "zorder": 10,
+      "floor": 8016,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [],
+      "status": "NO_HEADER",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 815,
+      "encounter_row_ordinal": 853,
+      "encounter_index": 906,
+      "zorder": 10,
+      "floor": 5540,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/edenporu/5540",
+          "map_blob": "1e5ef257106e87343608fbd634bcbe4e91783f78",
+          "total_valid_coordinates": 1833,
+          "selected_coordinates": 1833,
+          "winning_blockers": []
+        },
+        {
+          "map_path": "gmsv/data/map/poru/5540",
+          "map_blob": "ddf6e3eea8cd02d700c166797b944e01c460a8ea",
+          "total_valid_coordinates": 1833,
+          "selected_coordinates": 1833,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 817,
+      "encounter_row_ordinal": 852,
+      "encounter_index": 905,
+      "zorder": 20,
+      "floor": 5540,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/edenporu/5540",
+          "map_blob": "1e5ef257106e87343608fbd634bcbe4e91783f78",
+          "total_valid_coordinates": 1763,
+          "selected_coordinates": 1685,
+          "winning_blockers": [
+            {
+              "row_ordinal": 625,
+              "index": 665,
+              "zorder": 60,
+              "coordinates": 78
+            }
+          ]
+        },
+        {
+          "map_path": "gmsv/data/map/poru/5540",
+          "map_blob": "ddf6e3eea8cd02d700c166797b944e01c460a8ea",
+          "total_valid_coordinates": 1763,
+          "selected_coordinates": 1685,
+          "winning_blockers": [
+            {
+              "row_ordinal": 625,
+              "index": 665,
+              "zorder": 60,
+              "coordinates": 78
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 818,
+      "encounter_row_ordinal": 693,
+      "encounter_index": 733,
+      "zorder": 10,
+      "floor": 702,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/702",
+          "map_blob": "fb976cd1fde85b3e2ce6c28df6606fdbaeab2940",
+          "total_valid_coordinates": 20,
+          "selected_coordinates": 20,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 819,
+      "encounter_row_ordinal": 717,
+      "encounter_index": 757,
+      "zorder": 10,
+      "floor": 704,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/704",
+          "map_blob": "fa64c4f67ebb7f66872356b5f14d89a8d1859a9b",
+          "total_valid_coordinates": 36,
+          "selected_coordinates": 36,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 820,
+      "encounter_row_ordinal": 860,
+      "encounter_index": 915,
+      "zorder": 100,
+      "floor": 500,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/poru/boraisland",
+          "map_blob": "43f0a0b58a3d7d8b34fac6dd796b9a438d8688d8",
+          "total_valid_coordinates": 72,
+          "selected_coordinates": 72,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 821,
+      "encounter_row_ordinal": 704,
+      "encounter_index": 744,
+      "zorder": 1,
+      "floor": 704,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/eden/704",
+          "map_blob": "fa64c4f67ebb7f66872356b5f14d89a8d1859a9b",
+          "total_valid_coordinates": 30,
+          "selected_coordinates": 0,
+          "winning_blockers": [
+            {
+              "row_ordinal": 703,
+              "index": 743,
+              "zorder": 1,
+              "coordinates": 30
+            }
+          ]
+        }
+      ],
+      "status": "NO_SELECTED_COORDINATES",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 824,
+      "encounter_row_ordinal": 814,
+      "encounter_index": 857,
+      "zorder": 10,
+      "floor": 7352,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/fire/7352",
+          "map_blob": "357ee04a632ff946c67a2cb2fb14cbd0b108352e",
+          "total_valid_coordinates": 112,
+          "selected_coordinates": 112,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 905,
+      "encounter_row_ordinal": 737,
+      "encounter_index": 777,
+      "zorder": 1,
+      "floor": 7000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/EDEN/edenpark/7000",
+          "map_blob": "c7fd55dd0bcd53252540ce2e379ef9c90ed833bd",
+          "total_valid_coordinates": 364,
+          "selected_coordinates": 364,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 957,
+      "encounter_row_ordinal": 1039,
+      "encounter_index": 1122,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 958,
+      "encounter_row_ordinal": 1040,
+      "encounter_index": 1123,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 36,
+          "selected_coordinates": 36,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 959,
+      "encounter_row_ordinal": 1041,
+      "encounter_index": 1124,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 36,
+          "selected_coordinates": 36,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 960,
+      "encounter_row_ordinal": 1042,
+      "encounter_index": 1125,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 30,
+          "selected_coordinates": 30,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 969,
+      "encounter_row_ordinal": 1029,
+      "encounter_index": 1112,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 49,
+          "selected_coordinates": 49,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 979,
+      "encounter_row_ordinal": 1018,
+      "encounter_index": 1100,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1620,
+          "selected_coordinates": 1592,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1029,
+              "index": 1112,
+              "zorder": 60,
+              "coordinates": 28
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1052,
+      "encounter_row_ordinal": 1029,
+      "encounter_index": 1112,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 49,
+          "selected_coordinates": 49,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1053,
+      "encounter_row_ordinal": 1030,
+      "encounter_index": 1113,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 48,
+          "selected_coordinates": 48,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1054,
+      "encounter_row_ordinal": 1031,
+      "encounter_index": 1114,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1055,
+      "encounter_row_ordinal": 1032,
+      "encounter_index": 1115,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1065,
+      "encounter_row_ordinal": 898,
+      "encounter_index": 956,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 14,
+          "selected_coordinates": 14,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1066,
+      "encounter_row_ordinal": 971,
+      "encounter_index": 1035,
+      "zorder": 20,
+      "floor": 8000,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8000",
+          "map_blob": "6f5e40f7adb54b0e5afb8ca5918bf83173d4f538",
+          "total_valid_coordinates": 30,
+          "selected_coordinates": 30,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1067,
+      "encounter_row_ordinal": 906,
+      "encounter_index": 964,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 81,
+          "selected_coordinates": 81,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1068,
+      "encounter_row_ordinal": 973,
+      "encounter_index": 1037,
+      "zorder": 20,
+      "floor": 8009,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8009",
+          "map_blob": "32efe00232892cebefbe52fb1962a3a13dcfab1c",
+          "total_valid_coordinates": 40,
+          "selected_coordinates": 40,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1070,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1073,
+      "encounter_row_ordinal": 978,
+      "encounter_index": 1042,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 44,
+          "selected_coordinates": 44,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1074,
+      "encounter_row_ordinal": 903,
+      "encounter_index": 961,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 30,
+          "selected_coordinates": 30,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1079,
+      "encounter_row_ordinal": 899,
+      "encounter_index": 957,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 40,
+          "selected_coordinates": 40,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1080,
+      "encounter_row_ordinal": 979,
+      "encounter_index": 1043,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 144,
+          "selected_coordinates": 144,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1081,
+      "encounter_row_ordinal": 902,
+      "encounter_index": 960,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 54,
+          "selected_coordinates": 54,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1082,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1083,
+      "encounter_row_ordinal": 933,
+      "encounter_index": 991,
+      "zorder": 20,
+      "floor": 8014,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8014",
+          "map_blob": "beb627a9353aed8c290906312642362e0ce41801",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1084,
+      "encounter_row_ordinal": 900,
+      "encounter_index": 958,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 64,
+          "selected_coordinates": 0,
+          "winning_blockers": [
+            {
+              "row_ordinal": 940,
+              "index": 999,
+              "zorder": 70,
+              "coordinates": 64
+            }
+          ]
+        }
+      ],
+      "status": "NO_SELECTED_COORDINATES",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1085,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1086,
+      "encounter_row_ordinal": 905,
+      "encounter_index": 963,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 78,
+          "selected_coordinates": 78,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1087,
+      "encounter_row_ordinal": 907,
+      "encounter_index": 965,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 154,
+          "selected_coordinates": 154,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1088,
+      "encounter_row_ordinal": 1013,
+      "encounter_index": 1095,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1580,
+          "selected_coordinates": 1434,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1032,
+              "index": 1115,
+              "zorder": 60,
+              "coordinates": 24
+            },
+            {
+              "row_ordinal": 1033,
+              "index": 1116,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1038,
+              "index": 1121,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1039,
+              "index": 1122,
+              "zorder": 60,
+              "coordinates": 14
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 24
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1089,
+      "encounter_row_ordinal": 1013,
+      "encounter_index": 1095,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1580,
+          "selected_coordinates": 1434,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1032,
+              "index": 1115,
+              "zorder": 60,
+              "coordinates": 24
+            },
+            {
+              "row_ordinal": 1033,
+              "index": 1116,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1038,
+              "index": 1121,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1039,
+              "index": 1122,
+              "zorder": 60,
+              "coordinates": 14
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 24
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1090,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1091,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1092,
+      "encounter_row_ordinal": 904,
+      "encounter_index": 962,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 144,
+          "selected_coordinates": 99,
+          "winning_blockers": [
+            {
+              "row_ordinal": 962,
+              "index": 1026,
+              "zorder": 50,
+              "coordinates": 45
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1096,
+      "encounter_row_ordinal": 981,
+      "encounter_index": 1045,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 128,
+          "selected_coordinates": 128,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1097,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1098,
+      "encounter_row_ordinal": 901,
+      "encounter_index": 959,
+      "zorder": 20,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 65,
+          "selected_coordinates": 65,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1100,
+      "encounter_row_ordinal": 1010,
+      "encounter_index": 1092,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1440,
+          "selected_coordinates": 1440,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1104,
+      "encounter_row_ordinal": 1013,
+      "encounter_index": 1095,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1580,
+          "selected_coordinates": 1434,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1032,
+              "index": 1115,
+              "zorder": 60,
+              "coordinates": 24
+            },
+            {
+              "row_ordinal": 1033,
+              "index": 1116,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1038,
+              "index": 1121,
+              "zorder": 60,
+              "coordinates": 42
+            },
+            {
+              "row_ordinal": 1039,
+              "index": 1122,
+              "zorder": 60,
+              "coordinates": 14
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 24
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1105,
+      "encounter_row_ordinal": 938,
+      "encounter_index": 996,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 156,
+          "selected_coordinates": 156,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1109,
+      "encounter_row_ordinal": 968,
+      "encounter_index": 1032,
+      "zorder": 50,
+      "floor": 817,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/80map/817",
+          "map_blob": "0063e5d5eeffeb33740105701139d74a486bbfa7",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1111,
+      "encounter_row_ordinal": 934,
+      "encounter_index": 992,
+      "zorder": 20,
+      "floor": 8003,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/namidanoumi/hole/8003",
+          "map_blob": "4fd4654ae325e42cd9bace84025084884640793d",
+          "total_valid_coordinates": 315,
+          "selected_coordinates": 315,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1112,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1113,
+      "encounter_row_ordinal": 1012,
+      "encounter_index": 1094,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1400,
+          "selected_coordinates": 1352,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1034,
+              "index": 1117,
+              "zorder": 60,
+              "coordinates": 48
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1114,
+      "encounter_row_ordinal": 1011,
+      "encounter_index": 1093,
+      "zorder": 50,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 1242,
+          "selected_coordinates": 1150,
+          "winning_blockers": [
+            {
+              "row_ordinal": 1027,
+              "index": 1110,
+              "zorder": 60,
+              "coordinates": 80
+            },
+            {
+              "row_ordinal": 1041,
+              "index": 1124,
+              "zorder": 60,
+              "coordinates": 12
+            }
+          ]
+        }
+      ],
+      "status": "PARTIALLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1116,
+      "encounter_row_ordinal": 1031,
+      "encounter_index": 1114,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1117,
+      "encounter_row_ordinal": 1032,
+      "encounter_index": 1115,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 42,
+          "selected_coordinates": 42,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1118,
+      "encounter_row_ordinal": 1033,
+      "encounter_index": 1116,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 56,
+          "selected_coordinates": 56,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    },
+    {
+      "template_id": 1119,
+      "encounter_row_ordinal": 1034,
+      "encounter_index": 1117,
+      "zorder": 60,
+      "floor": 7025,
+      "level_kind": "FIXED_LEVEL_ONE",
+      "candidates": [
+        {
+          "map_path": "gmsv/data/map/extra/7025",
+          "map_blob": "95579c5b602f391cd24eaf2e814f1cb84abf88b1",
+          "total_valid_coordinates": 48,
+          "selected_coordinates": 48,
+          "winning_blockers": []
+        }
+      ],
+      "status": "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED",
+      "official_capture_verified": false
+    }
+  ],
+  "summary": {
+    "config_rows": 1197,
+    "template_rows": 230,
+    "counts": {
+      "ALL_NONEMPTY_INTERSECTIONS_FULLY_SELECTED": 167,
+      "PARTIALLY_SELECTED": 45,
+      "NO_SELECTED_COORDINATES": 5,
+      "NO_HEADER": 13
+    },
+    "empty_intersection_candidates": 18,
+    "map_candidate_positions": 240,
+    "no_selected_template_ids": [
+      93,
+      95,
+      211,
+      821,
+      1084
+    ],
+    "official_closures": 0
+  },
+  "limits": [
+    "Empty rate token at row 228 preserved; delimiter extractor returns empty field, atoi converts to zero. Not a claim of encounter probability or native loader execution.",
+    "Empty alternate candidate intersections retained; full status applies to all nonempty candidate intersections.",
+    "Blocker counts identify winning area rows, not necessarily loss of the target species in another group.",
+    "No runtime map selection, gate, walkability, encounter probability or capture verified. No original official deployment claim."
+  ],
+  "original_assets_published": false,
+  "next": "Inspect alternate positive Lv1 references and same-template group membership for five completely shadowed first references before classifying any availability. Avoid repeating this first-reference replay."
+}
