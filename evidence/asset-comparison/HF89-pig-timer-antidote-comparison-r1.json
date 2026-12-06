@@ -1,0 +1,154 @@
+{
+  "schema": "stoneage.pet.hf89_pig_timer_antidote_comparison.r1",
+  "date": "2026-12-06",
+  "pet_base": "e3bd30b833d10184549e04461ebc5c6847eecb60",
+  "prior": {
+    "path": "evidence/asset-comparison/HF89-fox-pig-comparison-handler-r1.json",
+    "blob": "138a43c588ef5615901a2d0dde9cd05e3fe63195"
+  },
+  "comparison": {
+    "repository": "pimpcapital/longzoro-sa",
+    "commit": "57b14e2bb373ba851c14db28a239273e4a8831bb",
+    "tree": "3c350d533bfc843549a9df686084c783549d7e52",
+    "git_blobs": {
+      "gmsv/src/net.c": "5c8e2c83a0fb0e5aff3eb4a7bf9fb241ddb7b4d6",
+      "gmsv/src/item/item_event.c": "f3e31c311d9d9b416d1cee686652c7484ec3f3d5",
+      "gmsv/src/battle/battle_item.c": "960d40c221b9acf5fdee9492a6b51f232b22566e",
+      "gmsv/src/battle/battle_magic.c": "4aeaba579477693656f0d30f1be61dbd8ff13fbf",
+      "gmsv/src/battle/battle.c": "667c37f447a64159502af57a22d8db27d40068f7"
+    },
+    "qualification": "LATER_COMPARISON_SOURCE_ONLY",
+    "runtime_executed": false
+  },
+  "timer": {
+    "function": "CONNECT_SysEvent_Loop",
+    "clock_lines": [
+      1725,
+      1734
+    ],
+    "active_lines": [
+      1968,
+      2000
+    ],
+    "commented_ten_second_branch_lines": [
+      1907,
+      1929
+    ],
+    "clock_predicate": "checkT2 != NowTimes && checkT2 <= NowTimes",
+    "decrement_per_eligible_invocation": 1,
+    "catch_up_for_skipped_seconds": false,
+    "connection_guards": [
+      "use",
+      "not_acfd",
+      "valid_character_index"
+    ],
+    "active_counter_predicate": "> -1",
+    "expiry": "counter-1 <= 0",
+    "in_battle_expired_counter": 0,
+    "out_of_battle_expired_counter": -1,
+    "cleanup_calls": [
+      "CHAR_complianceParameter",
+      "CHAR_sendCToArroundCharacter",
+      "CHAR_send_P_StatusString",
+      "CHAR_talkToCli"
+    ],
+    "conditional_cases": [
+      {
+        "before": -1,
+        "in_battle": false,
+        "after": -1
+      },
+      {
+        "before": -1,
+        "in_battle": true,
+        "after": -1
+      },
+      {
+        "before": 0,
+        "in_battle": false,
+        "after": -1
+      },
+      {
+        "before": 0,
+        "in_battle": true,
+        "after": 0
+      },
+      {
+        "before": 1,
+        "in_battle": false,
+        "after": -1
+      },
+      {
+        "before": 1,
+        "in_battle": true,
+        "after": 0
+      },
+      {
+        "before": 2,
+        "in_battle": false,
+        "after": 1
+      },
+      {
+        "before": 2,
+        "in_battle": true,
+        "after": 1
+      },
+      {
+        "before": 60,
+        "in_battle": false,
+        "after": 59
+      },
+      {
+        "before": 60,
+        "in_battle": true,
+        "after": 59
+      }
+    ],
+    "limits": "Clock predicate gates invocations, not guaranteed elapsed-time accuracy. Disconnected clients not visited; reconnect persistence not tested. No inference of exact original server timing."
+  },
+  "antidote": {
+    "argument_marker": "解猪",
+    "field": {
+      "lines": [
+        685,
+        706
+      ],
+      "active_target_required": true,
+      "sets_counter": -1,
+      "explicit_graphic_reset": false,
+      "recompute_and_notify": true,
+      "delete_item_only_when_active": true
+    },
+    "battle": {
+      "dispatch_lines": [
+        236,
+        304
+      ],
+      "recovery_lines": [
+        319,
+        331
+      ],
+      "delete_lines": [
+        304,
+        323
+      ],
+      "effect_graphic": 100608,
+      "kind": "BD_KIND_UNBECOMEPIG",
+      "active_target_required_for_reset": true,
+      "sets_counter": -1,
+      "explicit_graphic_reset": true,
+      "delete_after_recovery_call_even_if_no_active_target": true,
+      "qualification": "After dispatch/index guards; not a general guarantee about all command validation or all inventory failures."
+    }
+  },
+  "summary": {
+    "skills": 2,
+    "source_blobs": 5,
+    "newly_traced_source_blobs": 4,
+    "conditional_cases": 10,
+    "new_original_bytes": 0,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Timer/antidote static trace complete within comparison scope. Original 631/635 option semantics, original official execution and exact inventory behavior remain unresolved. Advance a distinct skill handler or original source; no repeat of same timer scan."
+}
