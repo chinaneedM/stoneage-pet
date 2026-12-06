@@ -1,0 +1,269 @@
+{
+  "schema": "stoneage.pet.cn2003_gorilla_period_panel_crosscheck.r1",
+  "date": "2026-12-06",
+  "scope": "Classic PC player reports, 2003 July mainland 6.0 and earlier January cross-region discussion; later claimed TW75 conditional model and comparison routes. Not same-deployment verification.",
+  "source": [
+    {
+      "date": "2003-07-07",
+      "url": "https://news.17173.com/z/stoneage/content/2003-7-7/n373_289726.html",
+      "kind": "PERIOD_PLAYER_DIRECT_RENDERED_TEXT",
+      "author": "都市苍狼",
+      "scope": "Mainland 6.0; 电信1 named for gold sample; white level context inferred. Possible gold growth adjustment is author speculation only.",
+      "raw_sha256": null
+    },
+    {
+      "date": "2003-01-27",
+      "url": "https://news.17173.com/z/stoneage/content/2003-1-27/n741_657936.html",
+      "kind": "PERIOD_PLAYER_DIRECT_RENDERED_TEXT",
+      "scope": "Earlier cross-region discussion; region masked in parts, do not treat as verified mainland same-version ranges.",
+      "raw_sha256": null
+    }
+  ],
+  "governance_commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+  "pins": {
+    "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+    "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+    "research/pets/PET-HIGH-FIRST-17-COMPARISON-SKILL-ENCOUNTER-R1.json": "63af501ab483770c5c58cb2d62152ab8923dcc2b",
+    "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b",
+    "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+    "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+  },
+  "dedup": "July article ID absent from bounded governance source registry, timeline and active README; exhaustive novelty not asserted. January source used as earlier contextual witness, not counted as new independent source.",
+  "rows": [
+    {
+      "id": 768,
+      "reported_name": "戈登尔顿",
+      "source_role": "EXPLICIT_LEVEL1_SELECTION_SAMPLE",
+      "panel": [
+        66,
+        16,
+        10,
+        9
+      ],
+      "reported_hp_growth": 11.2,
+      "reported_total_growth": 6.2,
+      "reported_location": "玄黄洞10楼",
+      "early_range": [
+        [
+          58,
+          69
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "early_coordinates": [
+        [
+          38,
+          27
+        ],
+        [
+          45,
+          27
+        ]
+      ],
+      "level1_context_inferred": false,
+      "matching_compositions": 37,
+      "distinct_internal_vectors": 19,
+      "template_name": "戈登爾頓",
+      "source_row_sha256": "c6c88a9de28a98d8f146219fb2c2c2ffe4206413d3713a02058d53cecae4f75c",
+      "base": [
+        26,
+        46,
+        24,
+        29
+      ],
+      "init": 28,
+      "conditional_marginals": [
+        [
+          55,
+          71
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "saved_first_level1_route": {
+        "floor": 11210,
+        "rect": [
+          38,
+          27,
+          45,
+          37
+        ],
+        "encounter_index": 914,
+        "encounter_row_ordinal": 859,
+        "group_id": 1133,
+        "enemy_id": 1601,
+        "level": [
+          1,
+          1
+        ],
+        "group_item_gates": [
+          -1,
+          -1
+        ],
+        "event_fields": [
+          -1,
+          -1,
+          -1
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "encounter_rate_fields": [
+          1,
+          5
+        ]
+      },
+      "early_range_violated_fields": [],
+      "official_capture_verified": false,
+      "official_birth_growth_verified": false
+    },
+    {
+      "id": 766,
+      "reported_name": "白猩猩",
+      "source_role": "CAPTURE_SAMPLE_LEVEL1_INFERRED_FROM_CONTEXT",
+      "panel": [
+        62,
+        14,
+        10,
+        7
+      ],
+      "reported_hp_growth": 10.8,
+      "reported_total_growth": 5.8,
+      "reported_component_growth": [
+        2.6,
+        2,
+        1.2
+      ],
+      "reported_location": "没落矿坑3楼",
+      "early_range": [
+        [
+          53,
+          61
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "early_coordinates": [
+        [
+          4,
+          34
+        ],
+        [
+          9,
+          43
+        ]
+      ],
+      "level1_context_inferred": true,
+      "matching_compositions": 36,
+      "distinct_internal_vectors": 18,
+      "template_name": "格爾希洛",
+      "source_row_sha256": "451987dcd4dac4af8faceeda218844a03e74e44adf775728ffe142a8e91acd41",
+      "base": [
+        26,
+        42,
+        28,
+        21
+      ],
+      "init": 27,
+      "conditional_marginals": [
+        [
+          51,
+          67
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "comparison_status": "EXACT_NONNAME_50_FIELD_TAIL",
+      "saved_first_level1_route": {
+        "floor": 31203,
+        "rect": [
+          4,
+          34,
+          9,
+          43
+        ],
+        "encounter_index": 913,
+        "encounter_row_ordinal": 858,
+        "group_id": 1132,
+        "enemy_id": 1599,
+        "level": [
+          1,
+          1
+        ],
+        "group_item_gates": [
+          -1,
+          -1
+        ],
+        "event_fields": [
+          -1,
+          -1,
+          -1
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "encounter_rate_fields": [
+          1,
+          3
+        ]
+      },
+      "early_range_violated_fields": [
+        0
+      ],
+      "official_capture_verified": false,
+      "official_birth_growth_verified": false
+    }
+  ],
+  "summary": {
+    "reported_panels": 2,
+    "conditional_joint_matches": 2,
+    "enumerated_compositions": 357500,
+    "official_closures": 0
+  },
+  "original_assets_published": false,
+  "next": "Distinct early numeric or original-client evidence. Do not repeat these two reports; preserve white HP62 outside January range, distinct gold route Y endpoint and all reported versus modeled differences."
+}
