@@ -1,0 +1,957 @@
+{
+  "schema": "stoneage.pet.r124_native_identity_conflict_query.r1",
+  "date": "2026-12-06",
+  "pet_base": "704a243a407493a59a2da7d367b8c875c6f0a1c2",
+  "governance": "cc37d5b0c672d005197c28f764bf54c8cdfcc831",
+  "pins": [
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json",
+      "blob": "fec03646d7c7e4e287f9347c306119cc626d6abf"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json",
+      "blob": "7fb8eceba23dea6dc90ebb18e404d6e837210eaf"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json",
+      "blob": "e7cff0d53585964c9d755ef1fbd2bc5531d883d6"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-CN50-NATIVE-SPR-ALBUM-R1.json",
+      "blob": "98fea71c051dfa887b91154a8a72d17c67b57744"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-CN50-CN85-NATIVE-NAME-CROSSWALK-R1.json",
+      "blob": "74c0c112fed4597ee8135228625b7c3fea81a245"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-CN50-TW85-ART-RETENTION-R1.json",
+      "blob": "afb666ecb451aa1cd43fb8a903403419f6b31cff"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-WHOLE-REVIEW-TW75-TW85-PORTRAIT-REFERENCE-R1.json",
+      "blob": "b1259033e3e966bae556afde00801eac8372c7d9"
+    },
+    {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "path": "research/pets/PET-HIGH-FIRST-TW85-VISUAL-ACTION-REFERENCES-R1.json",
+      "blob": "3bcfbba98cfb915b14679ba472dbc554db297018"
+    },
+    {
+      "repo": "chinaneedM/stoneage-pet",
+      "path": "research/pets/PET-ATLAS-R124-RESIDUAL-FIELDS-R1.json",
+      "blob": "0f8a8af52c1099b67ba54ada8b0a0f61b62c3bd7"
+    }
+  ],
+  "conflict_positions": [
+    {
+      "key": "TW85:sa.exe:314",
+      "program": "sa.exe",
+      "slot": 314,
+      "compiled_name": "艾比斯",
+      "compiled_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535",
+      "portrait_alias": 28381,
+      "graphic": 101450,
+      "conflicting_template_id": 995,
+      "conflicting_template_name": "艾柏瑞",
+      "conflicting_template_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "qualification": "CROSS_PROGRAM_NAME_VARIATION_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    },
+    {
+      "key": "TW85:sb.exe:314",
+      "program": "sb.exe",
+      "slot": 314,
+      "compiled_name": "艾比斯",
+      "compiled_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535",
+      "portrait_alias": 28381,
+      "graphic": 101450,
+      "conflicting_template_id": 995,
+      "conflicting_template_name": "艾柏瑞",
+      "conflicting_template_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "qualification": "CROSS_PROGRAM_NAME_VARIATION_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    },
+    {
+      "key": "TW85:sd.exe:314",
+      "program": "sd.exe",
+      "slot": 314,
+      "compiled_name": "艾比斯",
+      "compiled_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535",
+      "portrait_alias": 28381,
+      "graphic": 101450,
+      "conflicting_template_id": 995,
+      "conflicting_template_name": "艾柏瑞",
+      "conflicting_template_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "qualification": "CROSS_PROGRAM_NAME_VARIATION_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    },
+    {
+      "key": "TW85:sa.exe:513",
+      "program": "sa.exe",
+      "slot": 513,
+      "compiled_name": "奧斯卡",
+      "compiled_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+      "portrait_alias": 28605,
+      "graphic": 101866,
+      "conflicting_template_id": 1177,
+      "conflicting_template_name": "布里薩爾",
+      "conflicting_template_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "qualification": "NATIVE_GRAPHIC_OTHER_NAME_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    },
+    {
+      "key": "TW85:sb.exe:513",
+      "program": "sb.exe",
+      "slot": 513,
+      "compiled_name": "奧斯卡",
+      "compiled_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+      "portrait_alias": 28605,
+      "graphic": 101866,
+      "conflicting_template_id": 1177,
+      "conflicting_template_name": "布里薩爾",
+      "conflicting_template_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "qualification": "NATIVE_GRAPHIC_OTHER_NAME_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    },
+    {
+      "key": "TW85:sd.exe:513",
+      "program": "sd.exe",
+      "slot": 513,
+      "compiled_name": "奧斯卡",
+      "compiled_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+      "portrait_alias": 28605,
+      "graphic": 101866,
+      "conflicting_template_id": 1177,
+      "conflicting_template_name": "布里薩爾",
+      "conflicting_template_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "qualification": "NATIVE_GRAPHIC_OTHER_NAME_RETAIN_DISTINCT",
+      "transfer_template_fields": false,
+      "official_identity_verified": false
+    }
+  ],
+  "compiled_positions": [
+    {
+      "program": "sa.exe",
+      "slot": 314,
+      "original_first_i32": 257,
+      "original_name_cp950": "艾比斯",
+      "source_portrait_alias": 28381,
+      "unpacked_file_offset": 805064,
+      "original_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+    },
+    {
+      "program": "sb.exe",
+      "slot": 314,
+      "original_first_i32": 257,
+      "original_name_cp950": "艾比斯",
+      "source_portrait_alias": 28381,
+      "unpacked_file_offset": 716360,
+      "original_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+    },
+    {
+      "program": "sc.exe",
+      "slot": 314,
+      "original_first_i32": 257,
+      "original_name_cp950": "艾柏瑞",
+      "source_portrait_alias": 28381,
+      "unpacked_file_offset": 686984,
+      "original_row_sha256": "343d07555cefedcdc46ce46f2cedc737564d030c0e2eedeb93b23e851fbe6b58"
+    },
+    {
+      "program": "sd.exe",
+      "slot": 314,
+      "original_first_i32": 257,
+      "original_name_cp950": "艾比斯",
+      "source_portrait_alias": 28381,
+      "unpacked_file_offset": 796600,
+      "original_row_sha256": "bcae70de2e7b441926455f8020561c2404dd4b2fe95f434d8cedd83399a93535"
+    },
+    {
+      "program": "sa.exe",
+      "slot": 439,
+      "original_first_i32": 382,
+      "original_name_cp950": "艾柏瑞",
+      "source_portrait_alias": 28507,
+      "unpacked_file_offset": 808564,
+      "original_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+    },
+    {
+      "program": "sb.exe",
+      "slot": 439,
+      "original_first_i32": 382,
+      "original_name_cp950": "艾柏瑞",
+      "source_portrait_alias": 28507,
+      "unpacked_file_offset": 719860,
+      "original_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+    },
+    {
+      "program": "sc.exe",
+      "slot": 439,
+      "original_first_i32": 382,
+      "original_name_cp950": "艾柏瑞",
+      "source_portrait_alias": 28507,
+      "unpacked_file_offset": 690484,
+      "original_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+    },
+    {
+      "program": "sd.exe",
+      "slot": 439,
+      "original_first_i32": 382,
+      "original_name_cp950": "艾柏瑞",
+      "source_portrait_alias": 28507,
+      "unpacked_file_offset": 800100,
+      "original_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb"
+    },
+    {
+      "program": "sa.exe",
+      "slot": 471,
+      "original_first_i32": 414,
+      "original_name_cp950": "布里薩爾",
+      "source_portrait_alias": 28539,
+      "unpacked_file_offset": 809460,
+      "original_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+    },
+    {
+      "program": "sb.exe",
+      "slot": 471,
+      "original_first_i32": 414,
+      "original_name_cp950": "布里薩爾",
+      "source_portrait_alias": 28539,
+      "unpacked_file_offset": 720756,
+      "original_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+    },
+    {
+      "program": "sd.exe",
+      "slot": 471,
+      "original_first_i32": 414,
+      "original_name_cp950": "布里薩爾",
+      "source_portrait_alias": 28539,
+      "unpacked_file_offset": 800996,
+      "original_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50"
+    },
+    {
+      "program": "sa.exe",
+      "slot": 513,
+      "original_first_i32": 456,
+      "original_name_cp950": "奧斯卡",
+      "source_portrait_alias": 28605,
+      "unpacked_file_offset": 810636,
+      "original_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+    },
+    {
+      "program": "sb.exe",
+      "slot": 513,
+      "original_first_i32": 456,
+      "original_name_cp950": "奧斯卡",
+      "source_portrait_alias": 28605,
+      "unpacked_file_offset": 721932,
+      "original_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+    },
+    {
+      "program": "sd.exe",
+      "slot": 513,
+      "original_first_i32": 456,
+      "original_name_cp950": "奧斯卡",
+      "source_portrait_alias": 28605,
+      "unpacked_file_offset": 802172,
+      "original_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c"
+    }
+  ],
+  "master_candidates": [
+    {
+      "template_id": 121,
+      "name": "艾柏瑞",
+      "graphic": 101723,
+      "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+      "base": [
+        27,
+        35,
+        21,
+        36
+      ],
+      "initnum": 30,
+      "lvup_literal": "4.50",
+      "elements": [
+        0,
+        0,
+        20,
+        80
+      ],
+      "skill_slot_capacity": 5,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "source_scope": "CLAIMED_SAVED_MASTER_NOT_OFFICIAL"
+    },
+    {
+      "template_id": 995,
+      "name": "艾柏瑞",
+      "graphic": 101450,
+      "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "base": [
+        28,
+        39,
+        23,
+        23
+      ],
+      "initnum": 27,
+      "lvup_literal": "4.50",
+      "elements": [
+        0,
+        30,
+        70,
+        0
+      ],
+      "skill_slot_capacity": 7,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "source_scope": "CLAIMED_SAVED_MASTER_NOT_OFFICIAL"
+    },
+    {
+      "template_id": 1177,
+      "name": "布里薩爾",
+      "graphic": 101866,
+      "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "base": [
+        33,
+        40,
+        31,
+        33
+      ],
+      "initnum": 27,
+      "lvup_literal": "4.50",
+      "elements": [
+        0,
+        100,
+        0,
+        0
+      ],
+      "skill_slot_capacity": 6,
+      "skill_slots": [
+        1,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "source_scope": "CLAIMED_SAVED_MASTER_NOT_OFFICIAL"
+    },
+    {
+      "template_id": 1178,
+      "name": "沃克比",
+      "graphic": 101867,
+      "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+      "base": [
+        38,
+        40,
+        15,
+        37
+      ],
+      "initnum": 26,
+      "lvup_literal": "4.50",
+      "elements": [
+        0,
+        0,
+        70,
+        30
+      ],
+      "skill_slot_capacity": 6,
+      "skill_slots": [
+        1,
+        2,
+        638,
+        null,
+        null,
+        null,
+        null
+      ],
+      "source_scope": "CLAIMED_SAVED_MASTER_NOT_OFFICIAL"
+    }
+  ],
+  "prior_portrait_reference": [
+    {
+      "index": 81,
+      "template_id": 121,
+      "row_sha256": "7af1898b18be54a2636be5472b3ed057448f48fbd830817bfa15d28a4fce4cde",
+      "name": "艾柏瑞",
+      "graphic": 101723,
+      "grade": "EXACT_NAME_GRAPHIC_UNIQUE_ALIAS",
+      "exact_positions": [
+        "sa.exe:439",
+        "sb.exe:439",
+        "sc.exe:439",
+        "sd.exe:439"
+      ],
+      "name_only_positions": [
+        "sc.exe:314"
+      ],
+      "portrait_aliases": [
+        28507
+      ],
+      "portrait_rows": [
+        323111
+      ]
+    },
+    {
+      "index": 346,
+      "template_id": 995,
+      "row_sha256": "8dcc751680799320423f2ace519c37b3c72eea5c9ca5792b11d5dd388b57fbd1",
+      "name": "艾柏瑞",
+      "graphic": 101450,
+      "grade": "EXACT_NAME_GRAPHIC_UNIQUE_ALIAS",
+      "exact_positions": [
+        "sc.exe:314"
+      ],
+      "name_only_positions": [
+        "sa.exe:439",
+        "sb.exe:439",
+        "sc.exe:439",
+        "sd.exe:439"
+      ],
+      "portrait_aliases": [
+        28381
+      ],
+      "portrait_rows": [
+        300820
+      ]
+    },
+    {
+      "index": 457,
+      "template_id": 1177,
+      "row_sha256": "caf5b5d91a5300bb292199603f99524fcee10906a103ee5046a15c2215de372e",
+      "name": "布里薩爾",
+      "graphic": 101866,
+      "grade": "NAME_ONLY",
+      "exact_positions": [],
+      "name_only_positions": [
+        "sa.exe:471",
+        "sb.exe:471",
+        "sd.exe:471"
+      ],
+      "portrait_aliases": [],
+      "portrait_rows": []
+    },
+    {
+      "index": 458,
+      "template_id": 1178,
+      "row_sha256": "e7c6e2b4715dbf135bc6dd7caea9d22a78899c794cda8c93dd88708ab6b42b11",
+      "name": "沃克比",
+      "graphic": 101867,
+      "grade": "NAME_ONLY",
+      "exact_positions": [],
+      "name_only_positions": [
+        "sa.exe:472",
+        "sb.exe:472",
+        "sd.exe:472"
+      ],
+      "portrait_aliases": [],
+      "portrait_rows": []
+    }
+  ],
+  "native_routes": [
+    {
+      "tw85_original_spr_number": 101641,
+      "source_spr_occurrences": [
+        {
+          "source_occurrence_index": 1325,
+          "original_spr_segment_sha256": "6c594e87f11679a9a0668da171cddf78550156d4180cdf139caaaca39838043d",
+          "original_animation_header_count": 1
+        }
+      ],
+      "same_spr_number_in_cn50": false,
+      "graphic_has_conflicting_names_across_installer_programs": false,
+      "program_routes": {
+        "sa.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sa.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sb.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sb.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sc.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sc.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sd.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sd.exe",
+          "historical_official_live_pet_release_confirmed": false
+        }
+      },
+      "historical_earliest_official_release_date": null,
+      "original_server_pet_id": null,
+      "official_in_game_release_confirmed": false
+    },
+    {
+      "tw85_original_spr_number": 101723,
+      "source_spr_occurrences": [
+        {
+          "source_occurrence_index": 1412,
+          "original_spr_segment_sha256": "5f4414d2d8ab11eba700ad4502d652d52843bf6c00e947b3a1c4605a0b3653a3",
+          "original_animation_header_count": 56
+        }
+      ],
+      "same_spr_number_in_cn50": false,
+      "graphic_has_conflicting_names_across_installer_programs": false,
+      "program_routes": {
+        "sa.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sa.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sb.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sb.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sc.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sc.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sd.exe": {
+          "local_album_slot": 439,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 382,
+          "original_name_cp950": "艾柏瑞",
+          "original_portrait_alias_u32": 28507,
+          "original_album_row_sha256": "2bfb58b47b2869cd5570eeff19b341c1b6ec408098c530dce8fc38dce1231dbb",
+          "source_exe_name": "sd.exe",
+          "historical_official_live_pet_release_confirmed": false
+        }
+      },
+      "historical_earliest_official_release_date": null,
+      "original_server_pet_id": null,
+      "official_in_game_release_confirmed": false
+    },
+    {
+      "tw85_original_spr_number": 101866,
+      "source_spr_occurrences": [
+        {
+          "source_occurrence_index": 1550,
+          "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+          "original_animation_header_count": 56
+        },
+        {
+          "source_occurrence_index": 1551,
+          "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+          "original_animation_header_count": 56
+        },
+        {
+          "source_occurrence_index": 1552,
+          "original_spr_segment_sha256": "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d",
+          "original_animation_header_count": 56
+        }
+      ],
+      "same_spr_number_in_cn50": false,
+      "graphic_has_conflicting_names_across_installer_programs": false,
+      "program_routes": {
+        "sa.exe": {
+          "local_album_slot": 513,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 456,
+          "original_name_cp950": "奧斯卡",
+          "original_portrait_alias_u32": 28605,
+          "original_album_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+          "source_exe_name": "sa.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sb.exe": {
+          "local_album_slot": 513,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 456,
+          "original_name_cp950": "奧斯卡",
+          "original_portrait_alias_u32": 28605,
+          "original_album_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+          "source_exe_name": "sb.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sc.exe": {
+          "local_album_slot": 561,
+          "record_source_status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+          "original_first_i32": null,
+          "original_name_cp950": null,
+          "original_portrait_alias_u32": null,
+          "original_album_row_sha256": null,
+          "source_exe_name": "sc.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sd.exe": {
+          "local_album_slot": 513,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 456,
+          "original_name_cp950": "奧斯卡",
+          "original_portrait_alias_u32": 28605,
+          "original_album_row_sha256": "efeebcc0a8b28e70e0d2fa41cbe5eb16bad6500077391bda062b5278c3a2515c",
+          "source_exe_name": "sd.exe",
+          "historical_official_live_pet_release_confirmed": false
+        }
+      },
+      "historical_earliest_official_release_date": null,
+      "original_server_pet_id": null,
+      "official_in_game_release_confirmed": false
+    },
+    {
+      "tw85_original_spr_number": 101867,
+      "source_spr_occurrences": [
+        {
+          "source_occurrence_index": 1553,
+          "original_spr_segment_sha256": "ed42b9a4b45186fda115b1fd3f099a680ab0e40c4709cdcc3a5ee1319990fdea",
+          "original_animation_header_count": 56
+        }
+      ],
+      "same_spr_number_in_cn50": false,
+      "graphic_has_conflicting_names_across_installer_programs": false,
+      "program_routes": {
+        "sa.exe": {
+          "local_album_slot": 471,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 414,
+          "original_name_cp950": "布里薩爾",
+          "original_portrait_alias_u32": 28539,
+          "original_album_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50",
+          "source_exe_name": "sa.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sb.exe": {
+          "local_album_slot": 471,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 414,
+          "original_name_cp950": "布里薩爾",
+          "original_portrait_alias_u32": 28539,
+          "original_album_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50",
+          "source_exe_name": "sb.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sc.exe": {
+          "local_album_slot": 562,
+          "record_source_status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+          "original_first_i32": null,
+          "original_name_cp950": null,
+          "original_portrait_alias_u32": null,
+          "original_album_row_sha256": null,
+          "source_exe_name": "sc.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sd.exe": {
+          "local_album_slot": 471,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 414,
+          "original_name_cp950": "布里薩爾",
+          "original_portrait_alias_u32": 28539,
+          "original_album_row_sha256": "5a7b47a7e6d6bb6208e8490013be6646c1c32ed693ed2ff8124a90475bd64a50",
+          "source_exe_name": "sd.exe",
+          "historical_official_live_pet_release_confirmed": false
+        }
+      },
+      "historical_earliest_official_release_date": null,
+      "original_server_pet_id": null,
+      "official_in_game_release_confirmed": false
+    },
+    {
+      "tw85_original_spr_number": 101868,
+      "source_spr_occurrences": [
+        {
+          "source_occurrence_index": 1554,
+          "original_spr_segment_sha256": "29406abd44e08e286e9257cc28b0436063d6d1d610985f7a9210227c1ee08c15",
+          "original_animation_header_count": 56
+        }
+      ],
+      "same_spr_number_in_cn50": false,
+      "graphic_has_conflicting_names_across_installer_programs": false,
+      "program_routes": {
+        "sa.exe": {
+          "local_album_slot": 472,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 415,
+          "original_name_cp950": "沃克比",
+          "original_portrait_alias_u32": 28540,
+          "original_album_row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f",
+          "source_exe_name": "sa.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sb.exe": {
+          "local_album_slot": 472,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 415,
+          "original_name_cp950": "沃克比",
+          "original_portrait_alias_u32": 28540,
+          "original_album_row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f",
+          "source_exe_name": "sb.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sc.exe": {
+          "local_album_slot": 563,
+          "record_source_status": "OUTSIDE_QUALIFIED_LOCAL_GRID",
+          "original_first_i32": null,
+          "original_name_cp950": null,
+          "original_portrait_alias_u32": null,
+          "original_album_row_sha256": null,
+          "source_exe_name": "sc.exe",
+          "historical_official_live_pet_release_confirmed": false
+        },
+        "sd.exe": {
+          "local_album_slot": 472,
+          "record_source_status": "SOURCE_LOCAL_NAMED_ROUTE",
+          "original_first_i32": 415,
+          "original_name_cp950": "沃克比",
+          "original_portrait_alias_u32": 28540,
+          "original_album_row_sha256": "de5438dc2ee85a5e841f02026aedbb0d10ba2e56c0e27881a1943dbed334255f",
+          "source_exe_name": "sd.exe",
+          "historical_official_live_pet_release_confirmed": false
+        }
+      },
+      "historical_earliest_official_release_date": null,
+      "original_server_pet_id": null,
+      "official_in_game_release_confirmed": false
+    }
+  ],
+  "cn50_record": {
+    "compiled_name": "艾柏瑞",
+    "earlier_tw10_relation": "EARLY_TW10_NOT_LINKED",
+    "exe_row_sha256": "5f330337e50d791d4016ef81015e85ac21f0af64f061662f76972ccc9d319bbf",
+    "formula_100250_plus_ordinal_agrees": false,
+    "ordinal": 314,
+    "portrait_alias": 28381,
+    "portrait_bitmap_numbers_in_file_order": [
+      300820
+    ],
+    "portrait_lookup_after_ordered_load": 300820,
+    "portrait_lookup_rd_sha256": "078d3946b12f1f5dcae14933fb83ad5c845b7c7bba37bf4bef03a827898d6a57",
+    "source_record_id": "OBS-CN50-SLOT-0314",
+    "spr_groups": [
+      {
+        "animation_header_count": 104,
+        "frame_record_count": 400,
+        "held_pet_path_also_maps_to_slot": true,
+        "sha256": "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a",
+        "spr_group": 101309
+      },
+      {
+        "animation_header_count": 56,
+        "frame_record_count": 320,
+        "held_pet_path_also_maps_to_slot": true,
+        "sha256": "9c18739de80b0274910d186dc0c8afa0df801810fb3de6c35423cd9e99fe4fd1",
+        "spr_group": 101450
+      }
+    ]
+  },
+  "cn85_crosswalk": {
+    "cn50": {
+      "ordinal": 314,
+      "slot": 257,
+      "face": 28381,
+      "name": "艾柏瑞"
+    },
+    "cn85_same_ordinal": {
+      "face": 28381,
+      "name": "艾比斯",
+      "slot": 257,
+      "ordinal": 314
+    },
+    "exact_same_ordinal": false,
+    "cn85_same_name_candidates": [
+      {
+        "face": 28507,
+        "name": "艾柏瑞",
+        "slot": 382,
+        "ordinal": 439
+      }
+    ],
+    "same_deployment_verified": false
+  },
+  "cn50_tw85_exact_art_retention": {
+    "cn50_album_ordinal": 314,
+    "cn50_compiled_name": "艾柏瑞",
+    "also_in_2003_fusion_catalogues": true,
+    "cn50_portrait_alias": 28381,
+    "cn50_selected_physical_bitmap": 300820,
+    "tw85_same_physical_portrait_rd_sha256": "078d3946b12f1f5dcae14933fb83ad5c845b7c7bba37bf4bef03a827898d6a57",
+    "official_patch_alias_matches": [
+      {
+        "patch_row": 300820,
+        "tw85_adrn_row": 300820,
+        "physical_bitmap": 300820,
+        "original_patch_full_adrn_record_sha256": "78757c257b170fabd4aeb7b943a9c9f548da0a8e4acdbbe530ab40aabd84ba52",
+        "rd_sha256": "078d3946b12f1f5dcae14933fb83ad5c845b7c7bba37bf4bef03a827898d6a57",
+        "same_cn50_selected_rd": true,
+        "qualification": "EXACT_NATIVE_RECORD_AND_RD_STRUCTURE"
+      }
+    ],
+    "routes": [
+      {
+        "sprite_group": 101309,
+        "cn50_index": 993,
+        "tw85_index": 993,
+        "same_original_spr_sha256": "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a",
+        "frames": 400,
+        "sentinels": 0
+      },
+      {
+        "sprite_group": 101450,
+        "cn50_index": 1134,
+        "tw85_index": 1134,
+        "same_original_spr_sha256": "9c18739de80b0274910d186dc0c8afa0df801810fb3de6c35423cd9e99fe4fd1",
+        "frames": 320,
+        "sentinels": 0
+      }
+    ]
+  },
+  "additional_portrait_candidates": {
+    "28507": [
+      {
+        "full_patch_adrn_record_sha256": "e60230abc1bd34e8188961ba682a761cef9c8a02431c0e128b6ec9e0818f8e3b",
+        "native_exact_candidates": [
+          {
+            "bitmapno": 323111,
+            "height": 104,
+            "original_adrn_record_sha256": "e60230abc1bd34e8188961ba682a761cef9c8a02431c0e128b6ec9e0818f8e3b",
+            "original_native_index": 323111,
+            "rd_sha256": "38a61b38e0a24badebbefad21e98186caf43dd7fa63a4ceb7f87063bb1582934",
+            "rd_status": "HEADER_MATCH",
+            "width": 96
+          }
+        ],
+        "patch_index": 323111,
+        "patch_to_native_qualification": "EXACT_NATIVE_RECORD_AND_RD_STRUCTURE",
+        "physical_bitmapno": 323111,
+        "renderer_default_choice_proven": false,
+        "saved_tw85_real_rd_sha256": "38a61b38e0a24badebbefad21e98186caf43dd7fa63a4ceb7f87063bb1582934"
+      }
+    ],
+    "28539": [
+      {
+        "full_patch_adrn_record_sha256": "4a943b7daa98b5226e59984695ef81ab5e198eb154d42011f09e36967114d551",
+        "native_exact_candidates": [
+          {
+            "bitmapno": 344884,
+            "height": 104,
+            "original_adrn_record_sha256": "4a943b7daa98b5226e59984695ef81ab5e198eb154d42011f09e36967114d551",
+            "original_native_index": 344884,
+            "rd_sha256": "2e73e6ddf77410aa808704d90c0776d62dda450485d1a275831ba9e2723725fc",
+            "rd_status": "HEADER_MATCH",
+            "width": 96
+          }
+        ],
+        "patch_index": 344884,
+        "patch_to_native_qualification": "EXACT_NATIVE_RECORD_AND_RD_STRUCTURE",
+        "physical_bitmapno": 344884,
+        "renderer_default_choice_proven": false,
+        "saved_tw85_real_rd_sha256": "2e73e6ddf77410aa808704d90c0776d62dda450485d1a275831ba9e2723725fc"
+      }
+    ],
+    "28605": [
+      {
+        "full_patch_adrn_record_sha256": "f16b1d2679a806f2ad09a85580126e731f71e077998259f821ad099c3a9aef0a",
+        "native_exact_candidates": [
+          {
+            "bitmapno": 368733,
+            "height": 104,
+            "original_adrn_record_sha256": "f16b1d2679a806f2ad09a85580126e731f71e077998259f821ad099c3a9aef0a",
+            "original_native_index": 368733,
+            "rd_sha256": "122857ff41029f3b45fde69f59301da5f7e4d97d3dce46c0e7377539de16abeb",
+            "rd_status": "HEADER_MATCH",
+            "width": 96
+          }
+        ],
+        "patch_index": 368733,
+        "patch_to_native_qualification": "EXACT_NATIVE_RECORD_AND_RD_STRUCTURE",
+        "physical_bitmapno": 368733,
+        "renderer_default_choice_proven": false,
+        "saved_tw85_real_rd_sha256": "122857ff41029f3b45fde69f59301da5f7e4d97d3dce46c0e7377539de16abeb"
+      }
+    ]
+  },
+  "boundaries": {
+    "six_positions_are_not_species": true,
+    "source_local_conflict_classified": 6,
+    "official_identity_closed": 0,
+    "field_transfer_count": 0,
+    "new_binary_bytes": 0,
+    "original_runtime_selector_executed": false,
+    "source_101450_tw85_extra_scope": "NOT_IN_EXTRA_ONLY_BRIDGE; earlier CN50 art retention and whole-review sc.exe exact link retained",
+    "source_101866_sc": "OUTSIDE_QUALIFIED_LOCAL_GRID_NOT_ABSENCE",
+    "first_release": null,
+    "prior_R124_counts_not_remeasured": true
+  },
+  "summary": {
+    "conflict_positions": 6,
+    "compiled_positions": 14,
+    "master_candidates": 4,
+    "prior_hf46_links": 85,
+    "prior_hf46_residual": 17,
+    "official_closures": 0,
+    "official_species_count": null,
+    "pet": "ACTIVE",
+    "npc": "LOCKED"
+  },
+  "original_assets_published": false,
+  "next": "Extend deterministic offline native identity/field query to the remaining reverse-template conflicts using exact source positions; first recompute current join coverage rather than using R124 snapshot as current counts. No new official identity or field transfer."
+}
