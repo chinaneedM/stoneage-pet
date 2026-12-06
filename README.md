@@ -2,7 +2,7 @@
 
 ## Compact continuation
 
-- [CN2003 growth compilation overlap](evidence/source-screen/CN2003-growth-compilation-overlap.json): direct dated 2003-09-24 player compilation, 25 reported unreborn HP/total growth pairs across all 15 earlier 2002 recommendation labels; 13 numerically above, 12 within, 0 below earlier intervals (metric comparability unverified). No endpoint panels, official growth closures or new master joins. Verify exact URL dedup and independent decimal/parent pin gate; no repeat of these selected lines.
+- [CN2003 growth compilation overlap](evidence/source-screen/CN2003-growth-compilation-overlap.json): direct dated 2003-09-24 player compilation, 25 reported unreborn HP/total growth pairs across all 15 earlier 2002 recommendation labels; 13 numerically above, 12 within, 0 below earlier intervals (metric comparability unverified). No endpoint panels, official growth closures or new master joins. Known prior historical source (seven pinned references), zero new independent sources; exact two-tree URL preflight and independent decimal/parent pin gate required. No repeat of these selected lines.
 
 - [CN2002 three recommended panels](evidence/asset-comparison/CN2002-three-recommended-panels-crosscheck.json): reuse three earlier author recommendations, not observed samples. 威威 32 matches 7953 compositions, 奇寶 294 only 6, 克克洛斯 292/558/590 identical numerical models 2932 each. Three distinct models / 536250 enumerated compositions, five candidate positions; no new source, specimen or official closure. Independent Python replay required. NEXT distinct original or observed field, no repeat.
 

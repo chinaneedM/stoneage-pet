@@ -6,7 +6,11 @@
     "published": "2003-09-24",
     "access": "DIRECT_RENDERED_TEXT",
     "raw_sha256": null,
-    "scope": "Player-submitted compilation; section headed 未转宠, selection biased toward high growth. Lines 37–136 selected by exact overlap with 15 earlier names, excludes separately labeled elemental variant."
+    "scope": "Player-submitted compilation; section headed 未转宠, selection biased toward high growth. Lines 37–136 selected by exact overlap with 15 earlier names, excludes separately labeled elemental variant.",
+    "prior_reference_status": "KNOWN_HISTORIC_SOURCE_FIELD_EXTRACTION_NOT_NEW_SOURCE",
+    "prior_current_response_sha256": "98e903cd4cfc16e7595f5ab5120ac21a6ac0e89da2fd47569f4bbe905a6f48cf",
+    "prior_current_response_bytes": 53636,
+    "prior_hash_scope": "Historical receipt only; not reauthenticated current raw response."
   },
   "prior": {
     "commit": "f5462106941c2ebaddf6078ab11626e76161e284",
@@ -434,5 +438,21 @@
     "Name-only overlap is not a numeric master join; repeated reports may not be independent specimens.",
     "Selected overlap only, not a complete transcription of the 2003 compilation."
   ],
-  "next": "Check exact URL preflight; if already registered, distinguish prior reference from new extraction. Do not treat reported high values as absolute growth maxima."
+  "next": "Known historical source; retain selected field extraction and exact URL preflight. Do not claim new independent source, actual specimens or official limits. Advance distinct source or field.",
+  "prior_source_refs": {
+    "docs/pets/TW10-G100353.md": "c9ae9966754f81b81eccb2c77c3867679e3aa2ca",
+    "docs/pets/TW10-G100351.md": "0db7371396c003464af8c4b9900f84e033866d5d",
+    "docs/continuity/STONEAGE-PET-HIGH-FIRST-39-FIVE-PC-FIELD-CASES-20261124.md": "6d4a4df9be767eb6fc65eca06411d0cbe70dfb90",
+    "docs/continuity/STONEAGE-PET-DETAIL27-THUNDER-NAME-AND-GROWTH-SAMPLES-20261122.md": "0df033767a35c62c9a0b7ddcb1df92b9b8fdf571",
+    "research/pets/PET-HIGH-FIRST-11-2003-SHEEP-YEAR-PC-SOURCES-R1.json": "a1b87d528ef529377bffa66ccfbca5f5ad22ebd4",
+    "research/pets/PET-HIGH-FIRST-39-PC-FIVE-FIELD-CASES-R1.json": "177bb226ad17310a6f135d75ef2658cc7c2874ba",
+    "research/pets/PET-DETAIL-EVIDENCE27-2001-2003-THUNDER-DUAL-NAMES-PLAYER-GROWTH-R1.json": "9267ec57b90449cccbccddfa9e47bcba679fe7b8"
+  },
+  "source_dedup": {
+    "active_base": "f5462106941c2ebaddf6078ab11626e76161e284",
+    "historical_base": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "method": "Exact tracked-tree URL preflight on both bases; prior URL references not proof of field duplication.",
+    "new_independent_source_count": 0,
+    "prior_field_overlap_scope": "Seven directly inspected prior references contain none of eight selected rate literals; full exact field dedup not claimed."
+  }
 }
