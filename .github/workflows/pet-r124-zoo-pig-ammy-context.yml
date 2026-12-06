@@ -1,0 +1,32 @@
+name: PET R124 task role context
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/R124-zoo-pig-ammy-task-role-context-r1.json'
+      - 'tools/verify_pet_r124_zoo_pig_ammy_context.py'
+      - '.github/workflows/pet-r124-zoo-pig-ammy-context.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
+            research/pets/PET-HIGH-FIRST-76-SELECTED-MASTER-FIELDS-R1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_r124_zoo_pig_ammy_context.py
