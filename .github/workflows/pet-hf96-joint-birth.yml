@@ -1,0 +1,35 @@
+name: PET HF96 joint birth support
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/HF96-joint-birth-collision-support-r1.json'
+      - 'tools/verify_pet_hf96_joint_birth_support.py'
+      - '.github/workflows/pet-hf96-joint-birth.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc37d5b0c672d005197c28f764bf54c8cdfcc831
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json
+            research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json
+            research/pets/PET-HIGH-FIRST-96-TEMPLATE-COLLISION-MATRIX-R1.json
+            tools/stoneage_pet_detail30_base_panel.py
+            tools/stoneage_pet_growth_model.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_hf96_joint_birth_support.py
