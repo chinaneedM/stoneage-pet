@@ -5,6 +5,8 @@ on:
     paths:
       - 'evidence/asset-comparison/HF96-joint-birth-collision-support-r1.json'
       - 'tools/verify_pet_hf96_joint_birth_support.py'
+      - 'evidence/asset-comparison/HF96-tiger-observed-panel-crosscheck-r1.json'
+      - 'tools/verify_pet_hf96_tiger_observed_panels.py'
       - '.github/workflows/pet-hf96-joint-birth.yml'
 permissions:
   contents: read
@@ -33,3 +35,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/verify_pet_hf96_joint_birth_support.py
+      - run: python tools/verify_pet_hf96_tiger_observed_panels.py
