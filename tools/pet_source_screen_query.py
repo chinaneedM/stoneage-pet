@@ -6035,6 +6035,68 @@ def reverse_role_cohort(reverse_rows):
     return roles, obj["correction"]
 
 
+REVERSE_NAME_GRAPHIC_COHORT_RECEIPT = ("evidence/asset-comparison/R124-reverse-name-graphic-cohort-r1.json", "ae5db494f11083f07aa90402b3bf067ad6c17e76")
+
+
+def reverse_name_graphic_cohort(reverse_rows):
+    path, expected = REVERSE_NAME_GRAPHIC_COHORT_RECEIPT
+    raw = read_local(path)
+    require(git_blob(raw) == expected, "reverse name graphic cohort fingerprint")
+    obj = json.loads(raw)
+    rows = obj["rows"]
+    require(obj["schema"] == "stoneage.pet.r124_reverse_name_graphic_cohort.r1"
+            and not obj["original_assets_published"] and not obj["original_runtime_executed"]
+            and obj["summary"]["official_identity_closures"] == 0
+            and obj["summary"]["official_acquisition_closures"] == 0
+            and obj["summary"]["reverse_gap_remaining"] == 42, "name graphic boundary")
+    by_id = {r["template_id"]: r for r in reverse_rows}
+    require(len(rows) == 15 and {r["template_id"] for r in rows} ==
+            {r["template_id"] for r in reverse_rows if r["prior_gap_class"] == "NAME_AND_GRAPHIC_DISAGREE"}, "exact conflict cohort")
+    require(Counter(r["observed_delta"] for r in rows) == {1: 10, -1: 4, 64: 1}, "local deltas only")
+    for r in rows:
+        b = by_id[r["template_id"]]
+        require(b["reverse_gap"] and r["reverse_gap"] and not r["official_identity_verified"]
+                and not r["official_acquisition_verified"] and not r["field_transfer_allowed"]
+                and r["row_sha256"] == b["row_sha256"] and r["graphic"] == b["graphic"]
+                and r["name"] == b["name"] and r["selected_table_grade"] == b["selected_table_grade"]
+                and r["observed_native_same_name_graphic"] - r["graphic"] == r["observed_delta"], "no field transfer")
+        same, other = r["tw85_same_name"], r["tw85_other_name_same_graphic"]
+        require(same and other and all(x["name"] == r["name"] and r["graphic"] not in x["graphics"]
+                    and r["observed_native_same_name_graphic"] in x["graphics"] for x in same)
+                and all(x["name"] != r["name"] and r["graphic"] in x["graphics"] for x in other), "distinct TW85 references")
+        native = r["tw85_native_same_name_route"]
+        require(native["graphic"] == r["observed_native_same_name_graphic"], "native route scope")
+        for x in same:
+            program, slot = x["key"].split(":")
+            n, = [z for z in native["programs"] if z["program"] == program]
+            require(n["status"] == "SOURCE_LOCAL_NAMED_ROUTE" and n["slot"] == int(slot)
+                    and n["name"] == x["name"] and n["alias"] == x["alias"]
+                    and n["row_sha256"] == x["row_sha256"], "native named row")
+        target_native = r["tw85_native_target_graphic_route"]
+        if target_native is None:
+            require(r["template_id"] == 335, "explicit native route absence")
+        else:
+            require(target_native["graphic"] == r["graphic"], "other native graphic")
+            for x in other:
+                program, slot = x["key"].split(":")
+                n, = [z for z in target_native["programs"] if z["program"] == program]
+                require(n["slot"] == int(slot) and n["name"] == x["name"]
+                        and n["alias"] == x["alias"] and n["row_sha256"] == x["row_sha256"], "other named route")
+        cn, wrong = r["cn85_same_label_alias_candidates"], r["cn85_same_numeric_tw85_slot_counterexamples"]
+        slot = int(same[0]["key"].split(":")[1])
+        require(len(cn) == len(wrong) == 2 and all(x["slot"] == slot - 57
+                    and x["label"] == r["cn85_label_conversion"] and x["alias"] == same[0]["alias"]
+                    and not x["native_selector_proven"] for x in cn)
+                and all(x["slot"] == slot and x["label"] != r["cn85_label_conversion"]
+                    and x["alias"] != same[0]["alias"] for x in wrong), "CN85 separate slot namespace")
+    require(sum(len(r["tw85_same_name"]) for r in rows) == 46
+            and sum(len(r["tw85_other_name_same_graphic"]) for r in rows) == 46
+            and {x["template_id"] for x in rows if x["observed_delta"] == 64} == {335}
+            and {x["template_id"] for x in rows if x["observed_delta"] == -1} == {1184, 1185, 1186, 1187},
+            "conflict cohort totals")
+    return rows
+
+
 def reverse_template_coverage(name=None, template=None, gaps_only=False):
     path, expected = REVERSE_TEMPLATE_COVERAGE_RECEIPT
     raw = read_local(path)
@@ -6075,10 +6137,12 @@ def reverse_template_coverage(name=None, template=None, gaps_only=False):
                 and (not gaps_only or r["reverse_gap"])]
     roles, correction = reverse_role_cohort(rows)
     selected_ids = {r["template_id"] for r in selected}
+    conflicts = reverse_name_graphic_cohort(rows)
     return {"scope": obj["scope"], "receipt": {"path": path, "git_blob": expected},
             "summary": obj["summary"], "results": selected,
             "role_evidence": [r for r in roles if r["target"]["template_id"] in selected_ids],
             "role_correction": correction if 163 in selected_ids else None,
+            "name_graphic_evidence": [r for r in conflicts if r["template_id"] in selected_ids],
             "bridge_767": bridge if any(r["template_id"] == 767 for r in selected) else None}
 
 
@@ -6093,6 +6157,11 @@ def verify_reverse_template_coverage():
             and reverse_template_coverage(template=163)["role_evidence"][0]["hp_overlap"] == [30, 30]
             and not reverse_template_coverage(template=191)["role_evidence"]
             and not reverse_template_coverage(template=163, name="格魯西斯")["role_evidence"], "role query filters")
+    require(len(reverse_template_coverage(gaps_only=True)["name_graphic_evidence"]) == 15
+            and reverse_template_coverage(template=335)["name_graphic_evidence"][0]["observed_delta"] == 64
+            and reverse_template_coverage(template=1187)["name_graphic_evidence"][0]["observed_delta"] == -1
+            and not reverse_template_coverage(template=1060)["name_graphic_evidence"]
+            and not reverse_template_coverage(template=1182, name="懷沃夫")["name_graphic_evidence"], "name graphic query filters")
     print("PET_REVERSE_COVERAGE_PASS 467 templates; 424 TW85 exact; 1 CN50 compatible; 42 reverse gaps; official closures=0")
 
 
