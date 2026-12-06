@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [CN2003 growth compilation overlap](evidence/source-screen/CN2003-growth-compilation-overlap.json): direct dated 2003-09-24 player compilation, 25 reported unreborn HP/total growth pairs across all 15 earlier 2002 recommendation labels; 13 numerically above, 12 within, 0 below earlier intervals (metric comparability unverified). No endpoint panels, official growth closures or new master joins. Verify exact URL dedup and independent decimal/parent pin gate; no repeat of these selected lines.
+
 - [CN2002 three recommended panels](evidence/asset-comparison/CN2002-three-recommended-panels-crosscheck.json): reuse three earlier author recommendations, not observed samples. 威威 32 matches 7953 compositions, 奇寶 294 only 6, 克克洛斯 292/558/590 identical numerical models 2932 each. Three distinct models / 536250 enumerated compositions, five candidate positions; no new source, specimen or official closure. Independent Python replay required. NEXT distinct original or observed field, no repeat.
 
 - [CN2003 gorilla period panel crosscheck](evidence/asset-comparison/CN2003-gorilla-period-panel-crosscheck.json): July 2003 mainland 6.0 reported gold 66/16/10/9 and white 62/14/10/7 (Lv1 context inferred for white). Later template 768/766 joint matches 37/36 of 178,750 compositions each; 19/18 distinct internal vectors. January cross-region white HP maximum 61 conflicts with July 62; preserve gold coordinate Y27 vs saved Y37 and white exact rectangle. No verified growth range, capture or same-deployment closure. Independent Python gate required. NEXT distinct original/period numeric field, no repeat.

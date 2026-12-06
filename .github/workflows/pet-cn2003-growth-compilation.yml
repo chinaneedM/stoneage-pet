@@ -1,0 +1,22 @@
+name: PET CN2003 growth compilation overlap
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/CN2003-growth-compilation-overlap.json'
+      - 'tools/verify_pet_cn2003_growth_compilation.py'
+      - '.github/workflows/pet-cn2003-growth-compilation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_cn2003_growth_compilation.py
