@@ -1,0 +1,79 @@
+{
+  "schema": "stoneage.pet.conditional_trajectory_exclusion.r1",
+  "date": "2026-12-06",
+  "scope": "2002 mainland player report versus later conditional descendant PC work-panel model; not original deployment",
+  "source": {
+    "path": "evidence/source-screen/CN20020829-blue-dragon-30-level-growth-witness.json",
+    "blob": "83036f33a6fddcbd19a184ccae639be0c29af2c1",
+    "direct_url": "https://news.17173.com/z/stoneage/content/2002-8-29/n201_118080.html?_platform=PC",
+    "direct_page_panel_lines": [
+      19,
+      48
+    ],
+    "verified_panel_count": 30,
+    "original_2002_html_authenticated": false
+  },
+  "governance": {
+    "commit": "0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee",
+    "pins": {
+      "research/pets/PET-HIGH-FIRST-15-TW75-MASTER-FIELD-CATALOG-R1.json": "fec03646d7c7e4e287f9347c306119cc626d6abf",
+      "research/pets/PET-HIGH-FIRST-16-TW75-CONDITIONAL-BIRTH-GROWTH-R1.json": "8cb864a78f1ff2b3c89ae1739ac485968d104c10",
+      "tools/stoneage_pet_growth_model.py": "29910ff8b5e59fcd1a7ee306dd624ac467769853",
+      "tools/stoneage_pet_detail30_base_panel.py": "364005a85983a93a286873bcd2f94b71a14da06b"
+    }
+  },
+  "template_id": 92,
+  "source_row_sha256": "26ecf5bb853189372d5b48b8536a56d0c5a2e2c867060531d2dae62907f99d71",
+  "method": "Enumerate all 625 offset tuples and 286 weak allocations for birth; keep offsets persistent. For agility upper bound permit any legal offset and all ten upgrade allocations to dexterity at maximum rank roll. Ceiling bounds floor-panel differences independent of unknown fractional phase; therefore a violation is a necessary-condition exclusion, not an exhaustive trajectory search.",
+  "birth": {
+    "offset_tuples": 625,
+    "allocation_compositions": 286,
+    "cases": 178750,
+    "matching_cases": 552,
+    "matching_offset_tuples": 180,
+    "witness": {
+      "offsets": [
+        -2,
+        -1,
+        -1,
+        2
+      ],
+      "allocation": [
+        5,
+        5,
+        0,
+        0
+      ],
+      "internal": [
+        870,
+        1160,
+        435,
+        638
+      ]
+    }
+  },
+  "growth": {
+    "max_internal_dexterity_increment": 166,
+    "max_displayed_agility_step": 2,
+    "excluded_arrival_levels": [
+      4,
+      6,
+      9,
+      11,
+      13,
+      15,
+      17,
+      30
+    ],
+    "level30_agility_outer_upper": 55,
+    "reported_level30_agility": 71,
+    "full_trajectory_compatible": false
+  },
+  "limits": [
+    "The reported level-1 panel is jointly attainable under this candidate model; this does not identify the pet.",
+    "The reported trajectory cannot be generated under the specified unmodified later model even when giving every upgrade the most favorable agility allocation. No need to search remaining levels.",
+    "Rebirth, equipment, identity, version, source reliability and the actual historic server rule are unresolved. No conclusion that low loyalty causes growth. No official closure."
+  ],
+  "official_closures": 0,
+  "next": "Retain this distinct negative witness; seek another independent period record or original master, no repeated trajectory search."
+}
