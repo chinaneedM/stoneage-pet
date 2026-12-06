@@ -19,25 +19,25 @@ def verify_same_source(o):
     files={}
     for path,sha in x["source_pins"].items():
         raw=(src/path).read_bytes()
-        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()==sha,path
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==sha,path
         files[path]=raw
     c=files["gmsv/src/char/enemy.c"]
     header=files["gmsv/src/include/enemy.h"]
     setup=files["gmsv/setup.cf"]
-    assert re.search(rb"(?m)^enemybasefile=\\./data/enemybase1\\.txt\\s*$",setup)
-    assert re.search(rb"enum\\s*\\{\\s*E_T_NAME,\\s*E_T_ATOMFIXNAME1,\\s*E_T_ATOMFIXNAME2,\\s*E_T_ATOMFIXNAME3,\\s*E_T_ATOMFIXNAME4,\\s*E_T_ATOMFIXNAME5,\\s*E_T_DATACHARNUM,",header)
-    assert re.search(rb"enum\\s*\\{\\s*E_T_TEMPNO,\\s*E_T_INITNUM,\\s*E_T_LVUPPOINT,\\s*E_T_BASEVITAL,\\s*E_T_BASESTR,\\s*E_T_BASETGH,\\s*E_T_BASEDEX,",header)
-    assert re.search(rb"ENEMYTEMP_STARTINTNUM\\s+\\(E_T_DATACHARNUM\\+1\\)",c)
-    assert re.search(rb"ENEMYTEMP_setInt\\(\\s*enemytemp_readlen,\\s*i - ENEMYTEMP_STARTINTNUM,\\s*atoi\\( token\\)\\)",c)
-    assert re.search(rb"ENEMYTEMP_initEnemy\\( getEnemyBasefile\\(\\)\\)",c)
-    assert re.search(rb"\\( level -1\\)\\*ET_PAR\\( E_T_LVUPPOINT\\)\\+ ET_PAR\\(E_T_INITNUM\\)",c)
+    assert re.search(rb"(?m)^enemybasefile=\./data/enemybase1\.txt\s*$",setup)
+    assert re.search(rb"enum\s*\{\s*E_T_NAME,\s*E_T_ATOMFIXNAME1,\s*E_T_ATOMFIXNAME2,\s*E_T_ATOMFIXNAME3,\s*E_T_ATOMFIXNAME4,\s*E_T_ATOMFIXNAME5,\s*E_T_DATACHARNUM,",header)
+    assert re.search(rb"enum\s*\{\s*E_T_TEMPNO,\s*E_T_INITNUM,\s*E_T_LVUPPOINT,\s*E_T_BASEVITAL,\s*E_T_BASESTR,\s*E_T_BASETGH,\s*E_T_BASEDEX,",header)
+    assert re.search(rb"ENEMYTEMP_STARTINTNUM\s+\(E_T_DATACHARNUM\+1\)",c)
+    assert re.search(rb"ENEMYTEMP_setInt\(\s*enemytemp_readlen,\s*i - ENEMYTEMP_STARTINTNUM,\s*atoi\( token\)\)",c)
+    assert re.search(rb"ENEMYTEMP_initEnemy\( getEnemyBasefile\(\)\)",c)
+    assert re.search(rb"\( level -1\)\*ET_PAR\( E_T_LVUPPOINT\)\+ ET_PAR\(E_T_INITNUM\)",c)
     for field in (b"VITAL",b"STR",b"TGH",b"DEX"):
-        assert re.search(rb"tp\\[E_T_BASE"+field+rb"\\] \\+= RAND\\( 0, 4 \\) - 2;",c)
+        assert re.search(rb"tp\[E_T_BASE"+field+rb"\] \+= RAND\( 0, 4 \) - 2;",c)
     assert b"for( i = 0; i < 10; i ++ )" in c
     assert x["field_ordinals_one_based"]==dict(template_id=7,initnum=8,lvup_literal=9,base=[10,11,12,13])
     byid={}
-    for i,line in enumerate(files["gmsv/data/enemybase1.txt"].split(b"\\n"),1):
-        t=line.rstrip(b"\\r").split(b",")
+    for i,line in enumerate(files["gmsv/data/enemybase1.txt"].split(b"\n"),1):
+        t=line.rstrip(b"\r").split(b",")
         if len(t)>=13 and t[6].isdigit():
             byid.setdefault(int(t[6]),[]).append((i,t))
     actual=[]
@@ -46,7 +46,7 @@ def verify_same_source(o):
         actual.append(i)
         assert int(t[7])==row["initnum"] and t[8]==row["lvup_literal"].encode("ascii")==b"4.50"
         assert list(map(int,t[9:13]))==row["base"]
-        assert int(re.match(rb"[+-]?\\d+",t[8]).group())==row["assumed_integer_lvup_point"]==4
+        assert int(re.match(rb"[+-]?\d+",t[8]).group())==row["assumed_integer_lvup_point"]==4
     assert actual==x["source_line_positions"] and len(set(actual))==x["matched_rows"]==187
     assert x["literal"]=="4.50" and x["integer_coefficient"]==4 and x["parser"]=="atoi"
     assert x["official_closures"]==0
