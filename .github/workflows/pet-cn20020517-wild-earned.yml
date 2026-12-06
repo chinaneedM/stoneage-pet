@@ -1,0 +1,32 @@
+name: PET CN2002 wild earned growth witness
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/CN20020517-wild-earned-growth-witness.json'
+      - 'tools/verify_pet_cn20020517_wild_earned.py'
+      - '.github/workflows/pet-cn20020517-wild-earned.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 0ef9b7c69ceb5cd468e0f1a1517ca98cfc8e93ee
+          path: governance
+          persist-credentials: false
+          sparse-checkout: |
+            docs/pets/TW10-124-2016-PC-SOURCE-PET-BIRTH-GROWTH-REFERENCE.md
+            tools
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/verify_pet_cn20020517_wild_earned.py
