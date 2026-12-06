@@ -6097,6 +6097,65 @@ def reverse_name_graphic_cohort(reverse_rows):
     return rows
 
 
+REVERSE_REMAINING_ROLE_RECEIPT = ("evidence/asset-comparison/R124-reverse-remaining-role-cohort-r1.json", "3ffbba61be5f3f30a998c2f93b25c25413705436")
+
+
+def reverse_remaining_role_cohort(reverse_rows, prior_roles, prior_conflicts):
+    path, expected = REVERSE_REMAINING_ROLE_RECEIPT
+    raw = read_local(path)
+    require(git_blob(raw) == expected, "remaining reverse role fingerprint")
+    obj = json.loads(raw)
+    rows = obj["rows"]
+    require(obj["schema"] == "stoneage.pet.r124_reverse_remaining_role_cohort.r1"
+            and not obj["original_assets_published"] and not obj["original_runtime_executed"]
+            and obj["summary"]["official_identity_closures"] == 0
+            and obj["summary"]["official_acquisition_closures"] == 0
+            and obj["summary"]["reverse_gap_remaining"] == 42, "remaining role boundary")
+    by_id = {r["template_id"]: r for r in reverse_rows}
+    prior = {r["target"]["template_id"] for r in prior_roles} | {r["template_id"] for r in prior_conflicts}
+    ids = {r["template_id"] for r in rows}
+    require(len(rows) == len(ids) == 21 and len(prior) == 21 and not ids & prior
+            and ids | prior == {r["template_id"] for r in reverse_rows if r["reverse_gap"]}, "exhaustive disjoint role partition")
+    require(Counter(r["prior_gap_class"] for r in rows) == {"OTHER_NAME_GRAPHIC_ONLY": 15, "NO_CLIENT_NAME_OR_GRAPHIC": 6}
+            and Counter(r["role"] for r in rows) == obj["summary"]["role_counts"], "remaining role counts")
+    for r in rows:
+        b = by_id[r["template_id"]]
+        require(r["reverse_gap"] and b["reverse_gap"] and not r["official_identity_verified"]
+                and not r["official_acquisition_verified"] and not r["permanent_pet_status_verified"]
+                and not r["field_transfer_allowed"]
+                and all(r[k] == b[k] for k in ("name", "graphic", "row_sha256", "selected_table_grade", "prior_gap_class")),
+                "source-local template boundary")
+        vis = r["tw85_other_name_same_graphic"]
+        require(len(vis) == (4 if r["prior_gap_class"] == "OTHER_NAME_GRAPHIC_ONLY" else 0)
+                and all(x["name"] != r["name"] and r["graphic"] in x["graphics"] for x in vis), "other-name graphic only")
+        e = r["encounter"]
+        require(len(e["routes"]) == b["positive_route_count"]
+                and all(x[5] > 0 and x[6] > 0 and any(i["id"] == x[4] and i["template_id"] == r["template_id"] for i in e["instances"])
+                        and any(a["id"] == x[0] for a in e["areas"]) for x in e["routes"]), "positive saved encounter join")
+        reward = r["reward"]
+        require((reward is None and b["saved_reward_instance_id"] is None)
+                or (reward is not None and reward["award_instance_id"] == b["saved_reward_instance_id"]
+                    and reward["template_row_fields_sha256"] == r["row_sha256"] and reward["script_refs"]
+                    and reward["instance_level"] is None and reward["instance_pet_flag"] is None
+                    and not reward["actual_awards_verified"]), "saved reward reference not runtime")
+        if r["role"] in ("TEMPORARY_TASK_CANDIDATE", "EGG_INTERMEDIATE_CANDIDATE"):
+            require(r["documentary_reference"] and r["documentary_reference"]["reopen_on"]
+                    and not e["routes"] and reward is None, "temporary or egg scope only")
+    guardians = [r for r in rows if r["role"] == "SAVED_GUARDIAN_ENCOUNTER"]
+    require({r["template_id"] for r in guardians} == {693, 694, 695, 696}
+            and all(len(r["encounter"]["routes"]) == 4
+                    and {a["floor"] for a in r["encounter"]["areas"]} == {32004, 32006, 32008, 32012}
+                    and all(i["level"] == [50, 50] for i in r["encounter"]["instances"]) for r in guardians),
+            "guardian configured encounters only")
+    require(sum(len(r["encounter"]["routes"]) for r in rows) == 23
+            and sum(bool(r["encounter"]["routes"]) for r in rows) == 8
+            and {r["reward"]["award_instance_id"] for r in rows if r["reward"]} == {1479, 1481, 1482, 1483}
+            and sum(len(r["tw85_other_name_same_graphic"]) for r in rows) == 60
+            and {r["template_id"] for r in rows if r["name"] == "古瓜"} == {913, 914},
+            "remaining role totals and distinct same-name templates")
+    return rows
+
+
 def reverse_template_coverage(name=None, template=None, gaps_only=False):
     path, expected = REVERSE_TEMPLATE_COVERAGE_RECEIPT
     raw = read_local(path)
@@ -6138,11 +6197,13 @@ def reverse_template_coverage(name=None, template=None, gaps_only=False):
     roles, correction = reverse_role_cohort(rows)
     selected_ids = {r["template_id"] for r in selected}
     conflicts = reverse_name_graphic_cohort(rows)
+    remaining_roles = reverse_remaining_role_cohort(rows, roles, conflicts)
     return {"scope": obj["scope"], "receipt": {"path": path, "git_blob": expected},
             "summary": obj["summary"], "results": selected,
             "role_evidence": [r for r in roles if r["target"]["template_id"] in selected_ids],
             "role_correction": correction if 163 in selected_ids else None,
             "name_graphic_evidence": [r for r in conflicts if r["template_id"] in selected_ids],
+            "remaining_role_evidence": [r for r in remaining_roles if r["template_id"] in selected_ids],
             "bridge_767": bridge if any(r["template_id"] == 767 for r in selected) else None}
 
 
@@ -6162,6 +6223,11 @@ def verify_reverse_template_coverage():
             and reverse_template_coverage(template=1187)["name_graphic_evidence"][0]["observed_delta"] == -1
             and not reverse_template_coverage(template=1060)["name_graphic_evidence"]
             and not reverse_template_coverage(template=1182, name="懷沃夫")["name_graphic_evidence"], "name graphic query filters")
+    require(len(reverse_template_coverage(gaps_only=True)["remaining_role_evidence"]) == 21
+            and len(reverse_template_coverage(name="古瓜")["remaining_role_evidence"]) == 2
+            and reverse_template_coverage(template=718)["remaining_role_evidence"][0]["reward"]["award_instance_id"] == 1479
+            and not reverse_template_coverage(template=693, name="多洛布斯")["remaining_role_evidence"]
+            and not reverse_template_coverage(template=193)["remaining_role_evidence"], "remaining role query filters")
     print("PET_REVERSE_COVERAGE_PASS 467 templates; 424 TW85 exact; 1 CN50 compatible; 42 reverse gaps; official closures=0")
 
 
