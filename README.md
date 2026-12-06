@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [HF46 116/130 variant boundary](evidence/asset-comparison/HF46-116-130-variant-boundary-r1.json). Distinct saved panda and whale templates must not inherit adjacent variants' acquisition. 2012 named promotion excludes target 116 from its named pair; 2020 player list says 130 unavailable, not universal nonrelease. No independent qualified original source, no new asset decode. Historical index 85/102, 17 residuals. NEXT 131/132, then consolidate residual worklist and move to another substantive PET field rather than repeat identical searches.
+
 - [HF46 1099/1103 sea pet dojo boundary](evidence/asset-comparison/HF46-1099-1103-sea-dojo-boundary-r1.json). Legacy 17173 testing rows 320/321/322, 2020 blank or unavailable and 2024 player dojo reports are period-separated; duplicate 克利多斯 catalogue IDs remain unresolved. Reuse exact TW85 native names and groups 1229/1230. No new independent exact-name source, no actual grant closure. Historical index 85/102, 17 residuals. NEXT 116 歐胖達 / 130 奇路卡; reopen 1099/1103 only for original reward pool, identifiable receipt or same-build mapping.
 
 - [HF46 822 SOT reward boundary](evidence/asset-comparison/HF46-822-sot-reward-boundary-r1.json). 諾克斯 appears in the 2001-10-23 archived WAEI 2.0 named web catalogue, not a verified release. Reused 2003/2015 four-pet SOT C guide lists omit the target; 2020 player lists report the target as a C reward. New target cross-period route comparison, zero new independent sources or verified grants; do not backfill later rewards. Reuse group 681 and prior marginal panel. Historical index 85/102, 17 residuals. NEXT 1099 華雷斯 / 1103 克利多斯; reopen 822 only for original reward pool, identifiable grant or same-build mapping.
