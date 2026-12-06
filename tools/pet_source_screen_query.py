@@ -5969,6 +5969,72 @@ def verify_native_identity_conflicts():
 REVERSE_TEMPLATE_COVERAGE_RECEIPT = ("evidence/asset-comparison/R124-reverse-template-coverage-r1.json", "2a7deac1cdd523a5da85ae33f2a703c3dab6fd3d")
 
 
+REVERSE_ROLE_COHORT_RECEIPT = ("evidence/asset-comparison/R124-reverse-role-cohort-r1.json", "bd3913fdcf65fa775a0970bb142ddd5d06d51f29")
+
+
+def reverse_role_cohort(reverse_rows):
+    path, expected = REVERSE_ROLE_COHORT_RECEIPT
+    raw = read_local(path)
+    require(git_blob(raw) == expected, "reverse role cohort fingerprint")
+    obj = json.loads(raw)
+    roles = obj["rows"]
+    require(obj["schema"] == "stoneage.pet.r124_reverse_role_cohort.r1"
+            and not obj["original_assets_published"] and not obj["original_runtime_executed"]
+            and obj["summary"]["official_identity_closures"] == 0
+            and obj["summary"]["official_acquisition_closures"] == 0
+            and obj["summary"]["reverse_gap_remaining"] == 42, "role evidence boundary")
+    by_id = {r["template_id"]: r for r in reverse_rows}
+    require([r["target"]["template_id"] for r in roles] == [97, 716, 161, 162, 163, 164], "role ids")
+    visual_keys = set()
+    deliveries = []
+    for role in roles:
+        t, o = role["target"], role["ordinary"]
+        baseline = by_id[t["template_id"]]
+        require(baseline["reverse_gap"] and role["reverse_gap"]
+                and not role["official_identity_verified"] and not role["official_acquisition_verified"]
+                and not role["field_transfer_allowed"]
+                and t["row_sha256"] == baseline["row_sha256"]
+                and t["graphic"] == o["graphic"] == baseline["graphic"]
+                and t["name"] != o["name"] and t["row_sha256"] != o["row_sha256"]
+                and t["positive_route_count"] == baseline["positive_route_count"], "distinct role")
+        require(len(role["visual"]) == 4 and all(x["name"] == o["name"] and t["graphic"] in x["graphics"] for x in role["visual"]), "other-name reference only")
+        visual_keys.update(x["key"] for x in role["visual"])
+        if "delivery" in role:
+            d = role["delivery"]
+            require(role["role"] == "SAVED_SCRIPT_DELIVERY_VARIANT"
+                    and o["template_id"] == t["template_id"] + 30
+                    and d["instance"]["instance_id"] == t["template_id"] + 2320
+                    and d["instance"]["level"] == [1, 1] and d["instance"]["pet_flag"] == 1
+                    and len(d["lines"]) == 3 and len({x["line"] for x in d["lines"]}) == 3
+                    and not d["runtime_executed"] and d["alternate_base_match"] == "ABSENT"
+                    and all(x["positive_routes"] == 0 for x in d["group_variants"])
+                    and t["positive_route_count"] == 0, "saved delivery only")
+            a, b = t["conditional_panel"][0], o["conditional_panel"][0]
+            lo, hi = max(a[0], b[0]), min(a[1], b[1])
+            require(role["hp_overlap"] == ([lo, hi] if lo <= hi else None), "inclusive HP overlap")
+            deliveries.append(role)
+        else:
+            e = role["encounter"]
+            require(len(e["routes"]) == t["positive_route_count"], "route count")
+            if t["template_id"] == 716:
+                require(role["role"] == "SAVED_LEVEL1_ENCOUNTER_VARIANT"
+                        and len(e["instances"]) == 1 and e["instances"][0]["id"] == 1476
+                        and e["instances"][0]["level"] == [1, 1]
+                        and len(e["routes"]) == 2
+                        and all(x[4] == 1476 and x[5] > 0 and x[6] > 0 for x in e["routes"])
+                        and {x["floor"] for x in e["areas"]} == {11304, 11305}, "saved encounter only")
+            else:
+                require(role["role"] == "SAME_GRAPHIC_DISTINCT_NAMED_TEMPLATE_NO_POSITIVE_ROUTE"
+                        and not e["routes"] and not e["instances"], "no positive route in pinned scope")
+    require(len(deliveries) == 4 and len(visual_keys) == 20
+            and sum(len(r["visual"]) for r in roles) == 24
+            and sum(r["hp_overlap"] is None for r in deliveries) == 3
+            and [r["target"]["template_id"] for r in deliveries if r["hp_overlap"] == [30, 30]] == [163]
+            and obj["correction"]["corrected_starter_hp_disjoint"] == 3
+            and obj["correction"]["prior_starter_hp_disjoint"] == 4, "cohort correction")
+    return roles, obj["correction"]
+
+
 def reverse_template_coverage(name=None, template=None, gaps_only=False):
     path, expected = REVERSE_TEMPLATE_COVERAGE_RECEIPT
     raw = read_local(path)
@@ -6007,8 +6073,12 @@ def reverse_template_coverage(name=None, template=None, gaps_only=False):
     selected = [r for r in rows if (name is None or r["name"] == name)
                 and (template is None or r["template_id"] == template)
                 and (not gaps_only or r["reverse_gap"])]
+    roles, correction = reverse_role_cohort(rows)
+    selected_ids = {r["template_id"] for r in selected}
     return {"scope": obj["scope"], "receipt": {"path": path, "git_blob": expected},
             "summary": obj["summary"], "results": selected,
+            "role_evidence": [r for r in roles if r["target"]["template_id"] in selected_ids],
+            "role_correction": correction if 163 in selected_ids else None,
             "bridge_767": bridge if any(r["template_id"] == 767 for r in selected) else None}
 
 
@@ -6019,6 +6089,10 @@ def verify_reverse_template_coverage():
             and not reverse_template_coverage(template=767, gaps_only=True)["results"]
             and not reverse_template_coverage(name="艾柏瑞", template=767)["results"],
             "reverse coverage filter")
+    require(len(reverse_template_coverage(gaps_only=True)["role_evidence"]) == 6
+            and reverse_template_coverage(template=163)["role_evidence"][0]["hp_overlap"] == [30, 30]
+            and not reverse_template_coverage(template=191)["role_evidence"]
+            and not reverse_template_coverage(template=163, name="格魯西斯")["role_evidence"], "role query filters")
     print("PET_REVERSE_COVERAGE_PASS 467 templates; 424 TW85 exact; 1 CN50 compatible; 42 reverse gaps; official closures=0")
 
 
