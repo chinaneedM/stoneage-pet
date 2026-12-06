@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [R124 Mary reward instances](evidence/asset-comparison/R124-mary-reward-instances-r1.json): three saved reward-index references 719/720/721 separately matched to later selected enemy1/enemybase1 Lv1 instances 1481/1483/1482 and same-path poru/mary06/04/05 GetPet blocks. Three raw PET/ITEM predicates and event flags retained; two alternate template pet flags differ. No actual grant, original deployment or identity closure; 42 reverse gaps remain. NEXT distinct field or original PC evidence, no repeat.
+
 - [R124 red tiger task condition](evidence/source-screen/R124-katelinu-task-condition-crosswalk-r1.json): two direct dated 2011/2012 reports distinguish capture/rename/return from permanent acquisition. Index-only early guide Lv15/318,913 falls inside saved floor200 rectangle numerically. Exact saved encounter 539 and compiled key524/item2456 condition receipt reused; same graphic templates163/193/524 retain distinct stats. No runtime join, capture or official closure; 42 reverse identity gaps remain. NEXT distinct reverse identity field, no repeat of these URLs without new evidence.
 
 - [HF17 floor9000 reward and alternate evidence](evidence/asset-comparison/HF17-floor9000-reward-and-alternate-r1.json): floor9000 header remains missing; 5 positive groups/17 Lv1 members, five of six residual templates join saved HF42 quest award references by exact master fingerprint, not execution; template253 has another Lv1 reference on same-carrier floor400 with 10800 selected coordinates. No official acquisition closure or new original bytes. NEXT distinct original PC evidence or another unresolved field; no repeat floor9000 static replay.
