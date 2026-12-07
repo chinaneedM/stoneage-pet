@@ -17,7 +17,7 @@ from tools.pet_recovered25_capture_rebirth_factory import (
     CAPTURE_LOYALTY, resolve_capture_round_with_loyalty,
 )
 from tools.pet_recovered25_rebirth_shared_session import (
-    META, EVENT_71, read_pet_loyalty, read_owned_pet_loyalty,
+    META, EVENT_71, read_pet_loyalty, read_owned_pet_loyalty, resolve_owner_transmigration,
 )
 from tools.pet_recovered25_rebirth_base_projection import apply_rebirth_with_base_projection
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
@@ -47,6 +47,17 @@ ROLLS = (0,1,2,3,0,1,2,3,0,1)
 
 
 class TestBoundedLifecycle(unittest.TestCase):
+    def test_owner_count_missing_and_conflicting_sources(self):
+        for bad in (-1, True, "1", 2**31, None):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError,"invalid persisted"):
+                resolve_owner_transmigration(PlayerState({"transmigrations":bad}))
+        self.assertEqual(resolve_owner_transmigration(PlayerState({"transmigrations":0})),0)
+        self.assertEqual(resolve_owner_transmigration(PlayerState({}),2),2)
+        with self.assertRaisesRegex(ValueError,"explicit owner transmigration"):
+            resolve_owner_transmigration(PlayerState({}))
+        with self.assertRaisesRegex(ValueError,"source mismatch"):
+            resolve_owner_transmigration(PlayerState({"transmigrations":1}),2)
+
     def test_capture_progression_rebirth_and_progression_again(self):
         profile = load_runtime_bootstrap_file(
             ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -108,7 +119,7 @@ class TestBoundedLifecycle(unittest.TestCase):
                        "quick":target.quick,"name":f"fixture-pet-{template}"}),(),growth)
             context,result = resolve_capture_round_with_loyalty(
                 coordinator, context, owner=OWNER, effective_charm=1,
-                owner_transmigration=1, commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
+                commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
                                   eid:BattleCommand(BATTLE_COM_WAIT)},
                 initiative_random_subtracts={"player":0,eid:0},
                 profiles=combat_profiles(eid),attack_rolls={},
@@ -155,7 +166,7 @@ class TestBoundedLifecycle(unittest.TestCase):
             coordinator = LocalRuntimeSessionCoordinator(
                 stack=stack,persistence=LocalFilesystemPersistenceStore(Path(tmp)))
             ps = _battle_player_state()
-            ps.character = PlayerState(MappingProxyType({**ps.character.fields,"level":130}))
+            ps.character = PlayerState(MappingProxyType({**ps.character.fields,"level":130,"transmigrations":1}))
             original = LocalRuntimeSessionState(profile.contract_id,
                 profile.runtime_world_profile,1,MapPosition(1,0,0),ps)
             loyalty = dict(slot=PetSlot(0), owner_level=130, effective_charm=1,
@@ -163,7 +174,7 @@ class TestBoundedLifecycle(unittest.TestCase):
             def current(session, **changes):
                 return read_owned_pet_loyalty(session, **({
                     "slot":PetSlot(0), "owner":OWNER, "effective_charm":1,
-                    "owner_transmigration":1, "enemybase_runtime":stack.enemybase_runtime,
+                    "enemybase_runtime":stack.enemybase_runtime,
                 } | changes))
 
             captured = capture(original,88,129)
@@ -203,7 +214,12 @@ class TestBoundedLifecycle(unittest.TestCase):
             self.assertEqual(grown.player_state.pets[PetSlot(0)].state[CAPTURE_LOYALTY],initial)
             # 110 * 100 / 200 = 55 base; battle VARIABLEAI +5, owner adjustment +5.
             self.assertEqual(current(grown,effective_charm=100),65)
-            self.assertEqual(current(grown,owner_transmigration=0),5)
+            with self.assertRaisesRegex(ValueError,"owner transmigration source mismatch"):
+                current(grown,owner_transmigration=0)
+            untransmigrated_player = replace(grown.player_state, character=PlayerState(
+                MappingProxyType({**grown.player_state.character.fields,"transmigrations":0})))
+            self.assertEqual(current(replace(grown,player_state=untransmigrated_player)),5)
+            self.assertEqual(resolve_owner_transmigration(grown.player_state.character),1)
             altered_player = replace(grown.player_state, character=PlayerState(
                 MappingProxyType({**grown.player_state.character.fields,"level":120})))
             altered = replace(grown,player_state=altered_player)

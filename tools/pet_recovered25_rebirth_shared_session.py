@@ -37,13 +37,35 @@ def read_pet_loyalty(session, *, slot, owner_level, effective_charm,
     )
 
 
+def resolve_owner_transmigration(character, supplied=None):
+    """Read the local persistent player count, not a pet's rebirth count.
+
+    Native recovered25 loyalty reads player int field 79. The existing
+    descendant-supported player transition names its output 'transmigrations'.
+    This local schema key is explicit; absence is not zero or a migration.
+    An external value remains supported for old fixtures, but cannot conflict
+    with an available local count. No historical save parsing is claimed.
+    """
+    fields = {} if character is None else character.fields
+    if "transmigrations" in fields:
+        count = fields["transmigrations"]
+        if type(count) is not int or not 0 <= count < 2**31:
+            raise ValueError("invalid persisted owner transmigrations")
+        if supplied is not None and (type(supplied) is not int or supplied != count):
+            raise ValueError("owner transmigration source mismatch")
+        return count
+    if type(supplied) is not int or not 0 <= supplied < 2**31:
+        raise ValueError("explicit owner transmigration source required")
+    return supplied
+
+
 def read_owned_pet_loyalty(session, *, slot, owner, effective_charm,
-                           owner_transmigration, enemybase_runtime):
+                           enemybase_runtime, owner_transmigration=None):
     """Read current loyalty, never the historical capture-time observation.
 
     The current character level, pet level, individual VARIABLEAI and exact
     versioned template MODAI are consumed on every call. Effective charm and
-    owner transmigration remain caller-supplied source inputs. This local
+    owner transmigration is read from explicit persistent state when available. This local
     owned-pet path rejects unbound or conflicting identities rather than
     assuming native server ownership of a legacy save.
     """
@@ -74,7 +96,8 @@ def read_owned_pet_loyalty(session, *, slot, owner, effective_charm,
         raise ValueError("missing exact recovered25 target template")
     return read_pet_loyalty(
         session, slot=slot, owner_level=character.fields["level"],
-        effective_charm=effective_charm, owner_transmigration=owner_transmigration,
+        effective_charm=effective_charm,
+        owner_transmigration=resolve_owner_transmigration(character, owner_transmigration),
         owner_valid=True, modai=template.ai)
 
 
