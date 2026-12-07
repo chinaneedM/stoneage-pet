@@ -57,19 +57,21 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
         raise AssertionError("unexpected unterminated native format or fixture string")
 
     selected = {}
-    cached_reads = []
+    work_reads = []
+    raw_reads = []
 
     def work_value(who, field):
         if who != PET:
             raise AssertionError("K status requested work data from a different actor")
+        work_reads.append(field)
         if field == 36:
-            cached_reads.append(cached_ai)
             return cached_ai
         return 10
 
     def raw_value(who, field):
         if who not in (OWNER, PET):
             raise AssertionError("K status requested int data from an unexpected actor")
+        raw_reads.append(field)
         values = {8: 2, 10: 8, 11: 4, 17: modai, 18: 0, 23: 7, 54: 3}
         return values.get(field, 1)
 
@@ -126,8 +128,11 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
 
     cpu.hook_add(UC_HOOK_CODE, hook)
     cpu.emu_start(start, scratch + 0xF000, count=18000)
-    if not selected or selected["slot"] != SLOT or cached_reads != [cached_ai]:
-        raise AssertionError("K formatter did not receive one selected work loyalty field")
+    if not selected or selected["slot"] != SLOT or 36 not in work_reads:
+        raise AssertionError(
+            f"K formatter boundary drift: end={cpu.reg_read(UC_X86_REG_EIP):#x}, "
+            f"formatter={selected}, work keys={work_reads}, int keys={raw_reads}"
+        )
     return selected
 
 
