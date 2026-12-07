@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_wild_birth_preflight.py'
+      - 'tools/pet_recovered25_wild_birth_replay.py'
       - '.github/workflows/pet-native-wild-birth.yml'
       - 'evidence/source-screen/recovered25-wild-birth-preflight*.json'
 permissions:
@@ -93,7 +94,7 @@ jobs:
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
           python3 -m venv "$RUNNER_TEMP/pet-birth"
-          "$RUNNER_TEMP/pet-birth/bin/pip" install capstone==5.0.3
+          "$RUNNER_TEMP/pet-birth/bin/pip" install capstone==5.0.3 unicorn==2.1.4
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_birth_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" > /tmp/derived/pet-wild-birth-preflight.json
           if test -f evidence/source-screen/recovered25-wild-birth-preflight.json; then cmp /tmp/derived/pet-wild-birth-preflight.json evidence/source-screen/recovered25-wild-birth-preflight.json; fi
           python3 - <<'PY'
@@ -102,8 +103,17 @@ jobs:
           d=json.loads(Path('/tmp/derived/pet-wild-birth-preflight.json').read_bytes())
           print(json.dumps(d,sort_keys=True))
           PY
+      - name: Execute original preallocation birth calculation
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_birth_replay --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-wild-birth-replay.json
+          if test -f evidence/source-screen/recovered25-wild-birth-replay.json; then cmp /tmp/derived/pet-wild-birth-replay.json evidence/source-screen/recovered25-wild-birth-replay.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pet-wild-birth-preflight
-          path: /tmp/derived/pet-wild-birth-preflight.json
+          path: |
+            /tmp/derived/pet-wild-birth-preflight.json
+            /tmp/derived/pet-wild-birth-replay.json
           if-no-files-found: error
