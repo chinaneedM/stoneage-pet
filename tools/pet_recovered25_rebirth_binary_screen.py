@@ -260,6 +260,65 @@ def trace_creation(text):
             "official_closures":0}
 
 
+def trace_caller_transition(text):
+    """Pin both caller bodies, preserving branch joins and side-effect order.
+
+    A direct-call list alone cannot establish execution order: the helper
+    removal call may be on a backward branch before GetNewPet. Keep each
+    caller independently and explicitly identify unresolved external calls.
+    """
+    functions=parse_disassembly(text)
+    results={}
+    expected_calls={
+        "NPC_PetTransManStatus": {
+            0x4c1d48:"NPC_PetTransManGetAns",0x4c1ef9:"GetNewPet",
+            0x4c24b5:"NPC_TransmigrationDelPetDel",0x4c263f:"CHAR_DelItem",
+            0x4c2680:"NPC_NowEventSetFlg"},
+        "PETTRANS_PetTransManStatus": {0x44b4bb:"GetNewPet"},
+    }
+    for name,pins in expected_calls.items():
+        address,count,digest=TRACE_PINS[name]
+        matches=[f for f in functions if normalized(f["symbol"])==name]
+        if len(matches)!=1:
+            raise ValueError("transition caller missing or ambiguous: "+name)
+        f=matches[0]
+        ins=f["instructions"]
+        actual=hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest()
+        if (f["va"],len(ins),actual)!=(address,count,digest) or count>800:
+            raise ValueError("transition caller fingerprint drift: "+name)
+        by_va=dict(ins)
+        if len(by_va)!=len(ins):
+            raise ValueError("duplicate transition instruction addresses")
+        for va,target in pins.items():
+            m=CALL.match(by_va.get(va,""))
+            if not m or normalized(m[2])!=target:
+                raise ValueError("transition call site drift: "+target)
+        branches=[]
+        calls=[]
+        for i,(va,t) in enumerate(ins):
+            m=CALL.match(t)
+            if m:
+                calls.append({"call_va":va,"target_va":int(m[1],16),"target_symbol":m[2]})
+            jump=re.match(r"^(j[a-z]+)\s+(?:0x)?([0-9a-fA-F]+)(?:\s|$)",t)
+            if jump:
+                target=int(jump[2],16)
+                branches.append({"va":va,"mnemonic":jump[1],"target_va":target,
+                    "target_inside_function":target in by_va,
+                    "backward":target<va,
+                    "fallthrough_va":ins[i+1][0] if i+1<len(ins) and jump[1]!="jmp" else None})
+        results[name]={"entry_va":address,"instruction_count":count,
+                       "decoded_instruction_sha256":actual,"instructions":ins,
+                       "branches":branches,"direct_calls":calls,
+                       "pinned_side_effect_sites":{hex(k):v for k,v in pins.items()}}
+    return {"schema":"stoneage.pet.recovered25.rebirth_caller_transition_trace.r1",
+            "callers":results,"static_control_flow_not_execution":True,
+            "native_caller_eligibility_verified":False,
+            "native_helper_removal_verified":False,
+            "native_item_consumption_verified":False,
+            "native_full_rebirth_execution_verified":False,
+            "official_closures":0}
+
+
 def screen(data, text):
     if hashlib.sha256(data).hexdigest()!=EXE_SHA:
         raise ValueError("preserved executable fingerprint mismatch")
@@ -267,6 +326,7 @@ def screen(data, text):
     report["calculation_trace"] = trace_calculation(text)
     report["distribution_trace"] = trace_distribution(text)
     report["creation_trace"] = trace_creation(text)
+    report["caller_transition_trace"] = trace_caller_transition(text)
     return report
 
 

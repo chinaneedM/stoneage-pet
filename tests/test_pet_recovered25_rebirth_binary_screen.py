@@ -1,5 +1,5 @@
 import unittest
-from tools.pet_recovered25_rebirth_binary_screen import screen,screen_disassembly,trace_calculation,trace_distribution,trace_creation
+from tools.pet_recovered25_rebirth_binary_screen import screen,screen_disassembly,trace_calculation,trace_distribution,trace_creation,trace_caller_transition
 
 
 class TestPetRebirthBinaryScreen(unittest.TestCase):
@@ -48,3 +48,9 @@ class TestPetRebirthBinaryScreen(unittest.TestCase):
             trace_creation("")
         with self.assertRaisesRegex(ValueError,"creation function identity drift"):
             trace_creation("0046e190 <_GetNewPet>:\n 46e190: ret")
+
+    def test_transition_caller_identity_is_required(self):
+        with self.assertRaisesRegex(ValueError,"transition caller missing"):
+            trace_caller_transition("")
+        with self.assertRaisesRegex(ValueError,"transition caller fingerprint drift"):
+            trace_caller_transition("004c1a60 <_NPC_PetTransManStatus>:\n 4c1a60: ret")
