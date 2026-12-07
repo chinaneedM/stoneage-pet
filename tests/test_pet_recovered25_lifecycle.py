@@ -201,7 +201,8 @@ class TestBoundedLifecycle(unittest.TestCase):
             self.assertEqual(read_pet_loyalty(grown, **loyalty), 10)
             self.assertEqual(current(grown),10)
             self.assertEqual(grown.player_state.pets[PetSlot(0)].state[CAPTURE_LOYALTY],initial)
-            self.assertEqual(current(grown,effective_charm=100),100)
+            # 110 * 100 / 200 = 55 base; battle VARIABLEAI +5, owner adjustment +5.
+            self.assertEqual(current(grown,effective_charm=100),65)
             self.assertEqual(current(grown,owner_transmigration=0),5)
             altered_player = replace(grown.player_state, character=PlayerState(
                 MappingProxyType({**grown.player_state.character.fields,"level":120})))
