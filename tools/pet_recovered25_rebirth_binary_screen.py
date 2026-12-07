@@ -150,11 +150,75 @@ def trace_calculation(text):
             "native_execution_verified": False}
 
 
+def trace_distribution(text):
+    """Extract bounded regions for the two distinct allocation paths.
+
+    Use exact previous function identity pins and observed direct call
+    boundaries, not a guessed instruction address. Keep all intervening
+    branches (including their possible rejection paths) for review.
+    """
+    funcs = parse_disassembly(text)
+    selected = {}
+    for name in ("NPC_PetTransManStatus", "PETTRANS_PetTransManStatus", "GetNewPet"):
+        address,count,digest = TRACE_PINS[name]
+        matches = [f for f in funcs if normalized(f["symbol"]) == name]
+        if len(matches) != 1:
+            raise ValueError("distribution function identity missing: " + name)
+        f = matches[0]
+        ins = f["instructions"]
+        if (f["va"],len(ins),hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest()) != (address,count,digest):
+            raise ValueError("distribution function identity drift: " + name)
+        selected[name]=ins
+    def between(name,start,end,before=0,after=0):
+        ins=selected[name]
+        by_va={va:i for i,(va,_) in enumerate(ins)}
+        if len(by_va)!=len(ins) or start not in by_va or end not in by_va:
+            raise ValueError("allocation instruction boundary drift")
+        a,b=by_va[start],by_va[end]
+        if a>b:
+            raise ValueError("reversed allocation interval")
+        out=ins[max(0,a-before):min(len(ins),b+after+1)]
+        if len(out)>320:
+            raise ValueError("allocation trace exceeds review bound")
+        return out
+    def record(name,ins):
+        return {"function":name,"first_va":ins[0][0],"last_va":ins[-1][0],
+                "instruction_count":len(ins),
+                "trace_sha256":hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest(),
+                "integer_division_vas":[va for va,t in ins if t.split()[0] in {"idiv","div"}],
+                "instructions":ins}
+    npc=between("NPC_PetTransManStatus",0x4c1d48,0x4c1ef9,before=40,after=12)
+    alt=between("PETTRANS_PetTransManStatus",0x44b4bb,0x44b4bb,before=180,after=12)
+    new=selected["GetNewPet"]
+    # Keep bounded windows around each distinct direct call in the creation
+    # function and record its non-call arithmetic candidates separately.
+    calls=[]
+    for i,(va,t) in enumerate(new):
+        m=CALL.match(t)
+        if m:
+            calls.append({"call_va":va,"target_va":int(m[1],16),"target_symbol":m[2],
+                          "window":new[max(0,i-6):i+5]})
+    arithmetic=[(va,t) for va,t in new if t.split()[0] in {
+        "imul","mul","idiv","div","shl","shr","sar","and","or","add","sub","cmp",
+        "fild","fld","fmul","fistp","fadd","fsub","fdiv"}]
+    if len(calls)>128 or len(arithmetic)>256:
+        raise ValueError("creation trace exceeds review scope")
+    return {"schema":"stoneage.pet.recovered25.rebirth_distribution_trace.r1",
+            "npc_weighted_distribution":record("NPC_PetTransManStatus",npc),
+            "alternate_distribution":record("PETTRANS_PetTransManStatus",alt),
+            "creation_call_count":len(calls),"creation_calls":calls,
+            "creation_arithmetic_candidates":arithmetic,
+            "native_distribution_execution_verified":False,
+            "native_creation_execution_verified":False,
+            "official_closures":0}
+
+
 def screen(data, text):
     if hashlib.sha256(data).hexdigest()!=EXE_SHA:
         raise ValueError("preserved executable fingerprint mismatch")
     report = screen_disassembly(text)
     report["calculation_trace"] = trace_calculation(text)
+    report["distribution_trace"] = trace_distribution(text)
     return report
 
 

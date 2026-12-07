@@ -94,6 +94,22 @@ def replay(data):
     scratch=0x20000000
     cpu.mem_map(scratch,0x4000)
     sp,sentinel=scratch+0x3000,scratch+0x3800
+    # Replay only the original startup prefix, stopping before the external
+    # Cygwin handoff. Test that precision and rounding are explicitly reset,
+    # without assuming the pre-entry CW or later process state.
+    startup_cases=[]
+    for initial_cw in (0x037f,0x027f,0x007f,0x0f7f,0x0a7f,0x0060):
+        cpu.reg_write(UC_X86_REG_ESP,sp)
+        cpu.reg_write(UC_X86_REG_EBP,0)
+        cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        cpu.reg_write(UC_X86_REG_FPCW,initial_cw)
+        cpu.emu_start(0x401000,0x40103a,count=100)
+        actual_cw=cpu.reg_read(UC_X86_REG_FPCW)
+        expected_cw=(initial_cw & 0xf0c0)|0x033f
+        if (cpu.reg_read(UC_X86_REG_EIP)!=0x40103a
+                or (actual_cw&0x1fff)!=(expected_cw&0x1fff)):
+            raise AssertionError(f"startup control word mismatch: {initial_cw:#x} -> {actual_cw:#x}")
+        startup_cases.append({"initial":hex(initial_cw),"handoff":hex(actual_cw)})
     calls=[]
     def hook(cpu,address,size,_):
         if 0x44b170<=address<0x44b280:
@@ -143,6 +159,8 @@ def replay(data):
                         "disagreement_examples":examples})
     return {"schema":"stoneage.pet.recovered25.rebirth_total_replay.r1",
             "exe_sha256":EXE_SHA,"compiled_constants":constants,
+            "startup_prefix_replay_cases":startup_cases,
+            "startup_pre_external_handoff_precision_bits":64,
             "precision_results":results,"logging_callbacks_stubbed":True,
             "historical_process_control_word_verified":False,
             "native_full_rebirth_execution_verified":False,
