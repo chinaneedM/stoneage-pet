@@ -97,7 +97,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Verify native owner bonus constant and clamp order
+      - name: Replay native loyalty arithmetic and state flow
         run: |
           set -euo pipefail
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -m unittest discover -s tests -p test_pet_recovered25_loyalty_model.py -v
@@ -111,6 +111,7 @@ jobs:
           cmp /tmp/derived/pet-native-loyalty-owner-order.json evidence/source-screen/recovered25-native-loyalty-owner-order.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_loyalty_input_replay \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loyalty-input-replay.json
+          cmp /tmp/derived/pet-loyalty-input-replay.json evidence/source-screen/recovered25-loyalty-input-replay.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
