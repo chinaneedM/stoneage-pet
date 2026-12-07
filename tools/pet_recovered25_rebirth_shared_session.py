@@ -9,6 +9,7 @@ types are imported from the existing governance repository.
 from dataclasses import replace
 from types import MappingProxyType
 
+from tools.pet_recovered25_loyalty_model import visible_loyalty
 from tools.pet_recovered25_rebirth_offline_transition import ordinary_rebirth
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_singleplayer_domain import PetGrowthState, PetSlot
@@ -16,6 +17,24 @@ from tools.stoneage_singleplayer_domain import PetGrowthState, PetSlot
 META = "recovered25_rebirth"
 EVENT_71 = "recovered25:event:71"
 PROJECTION_FIELDS = {"max_hp", "attack", "defense", "quick", "exp", "max_exp"}
+
+
+def read_pet_loyalty(session, *, slot, owner_level, effective_charm,
+                     owner_transmigration, owner_valid, modai):
+    """Project loyalty using the current owned pet and explicit owner inputs."""
+    if (not isinstance(session, LocalRuntimeSessionState)
+            or session.world_profile != "recovered25"):
+        raise ValueError("recovered25 session required")
+    pet = session.player_state.pets.get(slot)
+    if pet is None or pet.slot != slot or pet.growth is None:
+        raise ValueError("owned pet with persistent growth required")
+
+    return visible_loyalty(
+        owner_level=owner_level, effective_charm=effective_charm,
+        pet_level=pet.state.get("level"), modai=modai,
+        variable_ai=pet.growth.variable_ai, owner_valid=owner_valid,
+        owner_transmigration=owner_transmigration,
+    )
 
 
 def _validate_projection(projection):

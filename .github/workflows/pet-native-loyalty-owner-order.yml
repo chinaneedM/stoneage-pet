@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_native_loyalty_owner_order.py'
       - 'tools/pet_recovered25_loyalty_model.py'
       - 'tests/test_pet_recovered25_loyalty_model.py'
+      - 'evidence/source-screen/recovered25-native-loyalty-owner-order*.json'
       - '.github/workflows/pet-native-loyalty-owner-order.yml'
 permissions:
   contents: read
@@ -103,6 +104,7 @@ jobs:
           "$RUNNER_TEMP/pet-exp/bin/pip" install unicorn==2.1.4
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_native_loyalty_owner_order \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-loyalty-owner-order.json
+          cmp /tmp/derived/pet-native-loyalty-owner-order.json evidence/source-screen/recovered25-native-loyalty-owner-order.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
