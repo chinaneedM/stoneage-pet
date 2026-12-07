@@ -125,6 +125,7 @@ jobs:
           cmp /tmp/derived/pet-loyalty-status-sender.json evidence/source-screen/recovered25-loyalty-status-sender.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_capture_refresh_boundary \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-capture-refresh-boundary.json
+          cmp /tmp/derived/pet-capture-refresh-boundary.json evidence/source-screen/recovered25-capture-refresh-boundary.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
