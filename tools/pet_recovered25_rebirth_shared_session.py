@@ -1,0 +1,111 @@
+"""Connect the bounded recovered25 rebirth transition to existing local sessions.
+
+This is a version-scoped adapter, not the original dialogue, compliance setter,
+EXP setter, RNG or commercial save. Explicit local owner and projection inputs
+are mandatory; legacy saves missing rebirth metadata are not silently migrated.
+The numbered-field transition stays owned by PET. Shared session and storage
+types are imported from the existing governance repository.
+"""
+from dataclasses import replace
+from types import MappingProxyType
+
+from tools.pet_recovered25_rebirth_offline_transition import ordinary_rebirth
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
+from tools.stoneage_singleplayer_domain import PetGrowthState, PetSlot
+
+META = "recovered25_rebirth"
+EVENT_71 = "recovered25:event:71"
+PROJECTION_FIELDS = {"max_hp", "attack", "defense", "quick", "exp", "max_exp"}
+
+
+def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
+                  offsets, destinations, reject_delete_slot=None,
+                  reject_creation_index=False):
+    """Return a new existing session, result, and controlled effect trace.
+
+    The current joined native fixture domain is slot 0, level 130/rank 0 and
+    prior count 0 or 1. Synthetic trace indexes are not runtime object IDs.
+    The caller supplies external compliance/EXP projection results, not a
+    purported recovered implementation of those callbacks.
+    """
+    if (not isinstance(session, LocalRuntimeSessionState)
+            or session.world_profile != "recovered25"):
+        raise ValueError("recovered25 session required")
+    if (set(owner) != {"index", "key", "name"}
+            or type(owner["index"]) is not int or owner["index"] < 0
+            or any(not isinstance(owner[k], str) or not owner[k] for k in ("key", "name"))):
+        raise ValueError("explicit local owner required")
+    if (set(projection) != PROJECTION_FIELDS
+            or any(type(v) is not int or v < 0 for v in projection.values())
+            or projection["max_hp"] <= 0 or projection["max_exp"] <= 0
+            or projection["exp"] > projection["max_exp"]):
+        raise ValueError("explicit bounded external combat/EXP projection required")
+
+    old = session.player_state
+    raw = {"owner": dict(owner), "pets": {}, "inventory": {}, "event_calls": []}
+    for slot, pet in old.pets.items():
+        if pet.slot != slot or pet.growth is None:
+            raise ValueError("missing or inconsistent persistent pet growth")
+        meta = pet.state.get(META)
+        if (not isinstance(meta, dict)
+                or type(meta.get("count")) is not int or meta["count"] < 0
+                or any(not isinstance(meta.get(k), str)
+                       for k in ("owner_key", "owner_name"))):
+            raise ValueError("missing explicit persisted rebirth identity")
+        raw["pets"][str(slot.value)] = {
+            "index": 11 + slot.value,
+            "ints": {"53": pet.template_id.value, "61": pet.growth.alloc_point,
+                     "65": pet.growth.pet_rank, "8": pet.state["level"],
+                     "79": meta["count"]},
+            "chars": {"3": meta["owner_key"], "4": meta["owner_name"]},
+            "work": {},
+        }
+    for slot, item in old.inventory.items():
+        if item.slot != slot:
+            raise ValueError("inconsistent inventory slot")
+        raw["inventory"][str(slot.value)] = item.template_id.value
+
+    after, result, trace = ordinary_rebirth(
+        raw, template_pet_id=template_pet_id, initnum=initnum,
+        max_hp=projection["max_hp"], offsets=offsets, destinations=destinations,
+        reject_delete_slot=reject_delete_slot,
+        reject_creation_index=reject_creation_index)
+    pets = {slot: pet for slot, pet in old.pets.items()
+            if str(slot.value) in after["pets"]}
+    inventory = {slot: item for slot, item in old.inventory.items()
+                 if str(slot.value) in after["inventory"]}
+    flags = session.world_flags
+    if result:
+        slot = PetSlot(0)
+        pet = pets[slot]
+        written = after["pets"]["0"]
+        fields = written["ints"]
+        state = dict(pet.state)
+        state.update(projection)
+        state.update({"level": fields["8"], "hp": fields["10"],
+                      "max_skill_slots": fields["23"]})
+        # Nested state is already JSON-compatible in persistence r4. The
+        # numbered fields 54/90 are kept raw rather than guessed into S:K.
+        state[META] = {**state[META], "count": fields["79"],
+                       "owner_key": written["chars"]["3"],
+                       "owner_name": written["chars"]["4"],
+                       "owner_index": written["work"]["83"],
+                       "field_54": fields["54"], "field_90": fields["90"]}
+        pets[slot] = replace(
+            pet, state=MappingProxyType(state),
+            growth=PetGrowthState(
+                pet_rank=fields["65"], alloc_point=fields["61"],
+                internal_vital=fields["13"], internal_strength=fields["14"],
+                internal_toughness=fields["15"], internal_dexterity=fields["16"],
+                variable_ai=pet.growth.variable_ai))
+        if after["event_calls"] != [71]:
+            raise AssertionError("unexpected recovered25 rebirth event")
+        flags = flags | {EVENT_71}
+    # Local persistence requires the default pet to reference an owned slot.
+    # Clearing a deleted selection is an explicit modern adapter invariant,
+    # not a recovered original CHAR setter behavior.
+    default = old.default_pet_slot
+    if default not in pets:
+        default = None
+    updated = replace(old, pets=pets, inventory=inventory, default_pet_slot=default)
+    return replace(session, player_state=updated, world_flags=flags), result, trace
