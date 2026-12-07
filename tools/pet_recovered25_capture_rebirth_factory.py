@@ -8,6 +8,7 @@ from dataclasses import replace
 from types import MappingProxyType
 
 from tools.pet_recovered25_rebirth_shared_session import META
+from tools.pet_recovered25_loyalty_model import visible_loyalty
 from tools.stoneage_singleplayer_domain import PetActor, PetSlot
 
 
@@ -43,6 +44,52 @@ def wrap_ordinary_capture_factory(factory, *, world_profile, owner):
             raise ValueError("capture factory returned different source identity")
         state = dict(pet.state)
         state[META] = dict(identity)
+        return replace(pet, state=MappingProxyType(state))
+
+    return captured
+
+
+CAPTURE_LOYALTY = "recovered25_capture_loyalty"
+
+
+def wrap_ordinary_capture_with_loyalty(factory, *, world_profile, owner,
+                                        owner_level, effective_charm,
+                                        owner_transmigration, modai_by_template):
+    """Project the first post-notice owned-pet refresh on successful capture.
+
+    The shared coordinator invokes this factory only after a successful roll.
+    Owner and template inputs are explicit source responsibilities. Persist
+    a capture-time observation, not a permanently current loyalty value.
+    The actual native network notices are not executed by this offline port.
+    """
+    attached = wrap_ordinary_capture_factory(
+        factory, world_profile=world_profile, owner=owner)
+    owner_inputs = {
+        "owner_level": owner_level, "effective_charm": effective_charm,
+        "owner_transmigration": owner_transmigration,
+    }
+    visible_loyalty(**owner_inputs, pet_level=1, modai=100,
+                    variable_ai=0, owner_valid=True)
+    modifiers = dict(modai_by_template)
+    if any(type(key) is not int or type(value) is not int
+           for key, value in modifiers.items()):
+        raise TypeError("explicit integer template MODAI required")
+
+    def captured(target, slot):
+        pet = attached(target, slot)
+        if CAPTURE_LOYALTY in pet.state:
+            raise ValueError("capture factory returned existing loyalty observation")
+        if pet.growth.variable_ai != 0:
+            raise ValueError("captured pet variable_ai must be zero at capture")
+        template = pet.template_id.value
+        if template not in modifiers:
+            raise ValueError("capture template lacks explicit MODAI source")
+        inputs = {**owner_inputs, "pet_level": pet.state.get("level"),
+                  "modai": modifiers[template], "variable_ai": pet.growth.variable_ai,
+                  "owner_valid": True}
+        fixed_ai = visible_loyalty(**inputs)
+        state = dict(pet.state)
+        state[CAPTURE_LOYALTY] = {**inputs, "fixed_ai": fixed_ai}
         return replace(pet, state=MappingProxyType(state))
 
     return captured
