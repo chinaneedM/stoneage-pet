@@ -1,5 +1,6 @@
 """Observe the initial pet K-status field at the compiled formatter boundary."""
 import argparse
+from collections import deque
 import json
 from pathlib import Path
 import re
@@ -36,6 +37,25 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     for _, rva, length, offset, _ in rows:
         if length:
             cpu.mem_write(base + rva, raw[offset:offset + length])
+    cpu.mem_map(capture.CHAR_TABLE, 0x1E000)
+
+    def integers(address, *values):
+        cpu.mem_write(address, struct.pack(f"<{len(values)}i", *values))
+
+    table_page = 0x6C6000
+    if table_page >= base + ((size + 4095) & ~4095):
+        cpu.mem_map(table_page, 0x1000)
+    integers(0x6C63F0, capture.CHAR_TABLE)
+    integers(0x5AB500, PET + 1)
+    owner_record = capture.CHAR_TABLE + OWNER * capture.CHAR_STRIDE
+    pet_record = capture.CHAR_TABLE + PET * capture.CHAR_STRIDE
+    integers(owner_record, 1)
+    integers(pet_record, 1)
+    integers(owner_record + 4 + 54 * 4, 1)
+    integers(pet_record + 4 + 54 * 4, 3)
+    integers(owner_record + capture.ROSTER_OFFSET, -1, -1, PET, -1, -1)
+    integers(pet_record + capture.WORK_OFFSET + 83 * 4, OWNER)
+    integers(pet_record + capture.WORK_OFFSET + 36 * 4, cached_ai)
     scratch = 0x20000000
     cpu.mem_map(scratch, 0x10000)
     category, name, sp = scratch + 0x100, scratch + 0x200, scratch + 0x8000
@@ -59,6 +79,7 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     selected = {}
     work_reads = []
     raw_reads = []
+    recent = deque(maxlen=12)
 
     def work_value(who, field):
         if who != PET:
@@ -81,6 +102,7 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
         return PET
 
     def hook(machine, address, size, _context):
+        recent.append(f"{address:#x}")
         if start <= address and address + size <= stop:
             return
         esp = machine.reg_read(UC_X86_REG_ESP)
@@ -131,7 +153,8 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     if not selected or selected["slot"] != SLOT or 36 not in work_reads:
         raise AssertionError(
             f"K formatter boundary drift: end={cpu.reg_read(UC_X86_REG_EIP):#x}, "
-            f"formatter={selected}, work keys={work_reads}, int keys={raw_reads}"
+            f"formatter={selected}, work keys={work_reads}, int keys={raw_reads}, "
+            f"last instructions={list(recent)}"
         )
     return selected
 
