@@ -25,7 +25,7 @@ def text_symbols(path):
             yield name, int(address, 16)
 
 
-def replay(raw, symbols, start, stop, cached_ai, modai):
+def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K"):
     from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -60,7 +60,7 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     scratch = 0x20000000
     cpu.mem_map(scratch, 0x10000)
     category, name, sp = scratch + 0x100, scratch + 0x200, scratch + 0x8000
-    cpu.mem_write(category, b"K2\0")
+    cpu.mem_write(category, category_letter + b"2\0")
     cpu.mem_write(name, b"Fixture\0")
     cpu.mem_write(sp, struct.pack("<III", scratch + 0xF000, OWNER, category))
     cpu.reg_write(UC_X86_REG_ESP, sp)
@@ -81,6 +81,7 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     work_reads = []
     raw_reads = []
     recent = deque(maxlen=12)
+    entry_trace = []
 
     def work_value(who, field):
         if who != PET:
@@ -104,6 +105,8 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
 
     def hook(machine, address, size, _context):
         recent.append(f"{address:#x}")
+        if len(entry_trace) < 18:
+            entry_trace.append(f"{address:#x}")
         if start <= address and address + size <= stop:
             return
         esp = machine.reg_read(UC_X86_REG_ESP)
@@ -155,7 +158,7 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
         raise AssertionError(
             f"K formatter boundary drift: end={cpu.reg_read(UC_X86_REG_EIP):#x}, "
             f"formatter={selected}, work keys={work_reads}, int keys={raw_reads}, "
-            f"last instructions={list(recent)}"
+            f"entry trace={entry_trace}, last instructions={list(recent)}"
         )
     return selected
 
@@ -174,7 +177,19 @@ def derive(archive, exe):
     source_cases = ((captured["fixed_ai"], captured["modai"]),
                     (reborn["fixed_ai"], captured["modai"]),
                     (captured["fixed_ai"], 150))
-    before, updated, raw_changed = [replay(raw, names, start, stop, *args) for args in source_cases]
+    accepted_category = b"K"
+    try:
+        before = replay(raw, names, start, stop, *source_cases[0])
+    except AssertionError as upper_error:
+        accepted_category = b"k"
+        try:
+            before = replay(raw, names, start, stop, *source_cases[0], category_letter=accepted_category)
+        except AssertionError as lower_error:
+            raise AssertionError(f"uppercase: {upper_error}\nlowercase: {lower_error}") from lower_error
+    updated, raw_changed = [
+        replay(raw, names, start, stop, *args, category_letter=accepted_category)
+        for args in source_cases[1:]
+    ]
     old, new = before["values"], updated["values"]
     if raw_changed != before or len(old) != len(new):
         raise AssertionError("raw template modifier affected K status")
@@ -186,6 +201,7 @@ def derive(archive, exe):
         "source_exe_sha256": capture.EXE_SHA,
         "archive_sha256": capture.ARCHIVE_SHA,
         "k_status_builder_va": start,
+        "input_status_category": accepted_category.decode("ascii") + str(SLOT),
         "formatter_va": before["formatter_va"],
         "zero_based_formatter_value_index": changed[0],
         "cached_work_key": 36,
