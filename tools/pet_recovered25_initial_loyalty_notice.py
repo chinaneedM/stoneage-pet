@@ -37,7 +37,8 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     for _, rva, length, offset, _ in rows:
         if length:
             cpu.mem_write(base + rva, raw[offset:offset + length])
-    cpu.mem_map(capture.CHAR_TABLE, 0x1E000)
+    char_table = 0x21000000
+    cpu.mem_map(char_table, 0x1E000)
 
     def integers(address, *values):
         cpu.mem_write(address, struct.pack(f"<{len(values)}i", *values))
@@ -45,10 +46,10 @@ def replay(raw, symbols, start, stop, cached_ai, modai):
     table_page = 0x6C6000
     if table_page >= base + ((size + 4095) & ~4095):
         cpu.mem_map(table_page, 0x1000)
-    integers(0x6C63F0, capture.CHAR_TABLE)
+    integers(0x6C63F0, char_table)
     integers(0x5AB500, PET + 1)
-    owner_record = capture.CHAR_TABLE + OWNER * capture.CHAR_STRIDE
-    pet_record = capture.CHAR_TABLE + PET * capture.CHAR_STRIDE
+    owner_record = char_table + OWNER * capture.CHAR_STRIDE
+    pet_record = char_table + PET * capture.CHAR_STRIDE
     integers(owner_record, 1)
     integers(pet_record, 1)
     integers(owner_record + 4 + 54 * 4, 1)
