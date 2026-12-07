@@ -9,6 +9,7 @@ on:
       - 'tools/pet_recovered25_rebirth_distribution_replay.py'
       - 'tests/test_pet_recovered25_rebirth_distribution_replay.py'
       - 'tools/pet_recovered25_rebirth_creation_replay.py'
+      - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
       - 'tools/pet_recovered25_rebirth_binary_screen.py'
       - 'tests/test_pet_recovered25_rebirth_binary_screen.py'
       - '.github/workflows/pet-recovered25-rebirth-binary.yml'
@@ -132,6 +133,13 @@ jobs:
           test "${#files[@]}" = 1
           "$RUNNER_TEMP/pet-rebirth/bin/python" -m tools.pet_recovered25_rebirth_creation_replay \
             --exe "${files[0]}" | tee /tmp/derived/pet-rebirth-creation-replay.json
+      - name: Execute ordinary NPC rebirth caller and native total with controlled callbacks
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          "$RUNNER_TEMP/pet-rebirth/bin/python" -m tools.pet_recovered25_rebirth_npc_caller_replay \
+            --exe "${files[0]}" | tee /tmp/derived/pet-rebirth-npc-caller-replay.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-rebirth-binary-screen
@@ -141,4 +149,5 @@ jobs:
             /tmp/derived/pet-x87-control-screen.json
             /tmp/derived/pet-rebirth-distribution-replay.json
             /tmp/derived/pet-rebirth-creation-replay.json
+            /tmp/derived/pet-rebirth-npc-caller-replay.json
           if-no-files-found: error
