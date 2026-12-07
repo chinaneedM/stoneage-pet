@@ -11,6 +11,7 @@ on:
       - 'tests/test_pet_recovered25_loyalty_model.py'
       - 'evidence/source-screen/recovered25-native-loyalty-owner-order*.json'
       - 'evidence/source-screen/recovered25-loyalty-input-replay*.json'
+      - 'evidence/source-screen/recovered25-initial-loyalty-notice*.json'
       - '.github/workflows/pet-native-loyalty-owner-order.yml'
 permissions:
   contents: read
@@ -115,6 +116,7 @@ jobs:
           cmp /tmp/derived/pet-loyalty-input-replay.json evidence/source-screen/recovered25-loyalty-input-replay.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_initial_loyalty_notice \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-initial-loyalty-notice.json
+          cmp /tmp/derived/pet-initial-loyalty-notice.json evidence/source-screen/recovered25-initial-loyalty-notice.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
