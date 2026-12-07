@@ -13,8 +13,12 @@ import unittest
 from test_stoneage_local_runtime_session_coordinator import (
     _FakeStack, _battle_player_state,
 )
-from tools.pet_recovered25_capture_rebirth_factory import wrap_ordinary_capture_factory
-from tools.pet_recovered25_rebirth_shared_session import META, EVENT_71, read_pet_loyalty
+from tools.pet_recovered25_capture_rebirth_factory import (
+    CAPTURE_LOYALTY, resolve_capture_round_with_loyalty,
+)
+from tools.pet_recovered25_rebirth_shared_session import (
+    META, EVENT_71, read_pet_loyalty, read_owned_pet_loyalty,
+)
 from tools.pet_recovered25_rebirth_base_projection import apply_rebirth_with_base_projection
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_battle_round_model import (
@@ -56,9 +60,9 @@ class TestBoundedLifecycle(unittest.TestCase):
         stack.exp_runtime = Recovered25ExpRuntime(tuple(values), "synthetic-lifecycle")
         templates = {
             88: replace(base_template, base_vital=11, base_strength=23,
-                        base_toughness=37, base_dexterity=41, init_num=20),
+                        base_toughness=37, base_dexterity=41, init_num=20, ai=200),
             718: replace(base_template, tempno=718, base_vital=43, base_strength=7,
-                         base_toughness=19, base_dexterity=3),
+                         base_toughness=19, base_dexterity=3, ai=100),
         }
         stack.enemybase_runtime = Recovered25EnemybaseRuntime(templates)
         base_variant = stack.encounter_runtime.enemies[700]
@@ -102,16 +106,16 @@ class TestBoundedLifecycle(unittest.TestCase):
                        "mp":0,"max_mp":0,"rename_flag":0,"free_name":"",
                        "attack":target.attack,"defense":target.defense,
                        "quick":target.quick,"name":f"fixture-pet-{template}"}),(),growth)
-            context,result = coordinator.resolve_persistent_capture_round(
-                context,commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
+            context,result = resolve_capture_round_with_loyalty(
+                coordinator, context, owner=OWNER, effective_charm=1,
+                owner_transmigration=1, commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
                                   eid:BattleCommand(BATTLE_COM_WAIT)},
                 initiative_random_subtracts={"player":0,eid:0},
                 profiles=combat_profiles(eid),attack_rolls={},
                 capture_context=OrdinaryCaptureContext(attacker_charm=100,
                     occupied_pet_slots=tuple(s.value for s in session.player_state.pets)),
                 capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),
-                captured_pet_factory=wrap_ordinary_capture_factory(
-                    factory,world_profile=session.world_profile,owner=OWNER),
+                captured_pet_factory=factory,
                 defense_profile="newpower_70pct")
             self.assertEqual(result.after.result,"victory")
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(context)
@@ -156,6 +160,12 @@ class TestBoundedLifecycle(unittest.TestCase):
                 profile.runtime_world_profile,1,MapPosition(1,0,0),ps)
             loyalty = dict(slot=PetSlot(0), owner_level=130, effective_charm=1,
                            owner_transmigration=1, owner_valid=True, modai=200)
+            def current(session, **changes):
+                return read_owned_pet_loyalty(session, **({
+                    "slot":PetSlot(0), "owner":OWNER, "effective_charm":1,
+                    "owner_transmigration":1, "enemybase_runtime":stack.enemybase_runtime,
+                } | changes))
+
             captured = capture(original,88,129)
             captured = capture(captured,718,79)
             target = captured.player_state.pets[PetSlot(0)]
@@ -165,9 +175,20 @@ class TestBoundedLifecycle(unittest.TestCase):
             self.assertEqual(helper.growth.alloc_point,pack_growth_base(*HELPER_BASE))
             self.assertEqual(target.state[META],IDENTITY)
             self.assertEqual(helper.state[META],IDENTITY)
+            initial = target.state[CAPTURE_LOYALTY]
+            self.assertEqual(initial["fixed_ai"],5)
+            self.assertEqual(initial["modai"],200)
+            self.assertEqual(initial["owner_level"],130)
+            self.assertEqual(helper.state[CAPTURE_LOYALTY]["modai"],100)
+            self.assertEqual(current(captured),5)
+            with self.assertRaisesRegex(ValueError,"owner identity mismatch"):
+                current(captured,owner={**OWNER,"key":"Other"})
+            with self.assertRaisesRegex(ValueError,"missing exact recovered25 target template"):
+                current(captured,enemybase_runtime=Recovered25EnemybaseRuntime({718:templates[718]}))
             coordinator.save_game("captured",captured)
             captured = coordinator.continue_game("captured")
             self.assertEqual(read_pet_loyalty(captured, **loyalty), 5)
+            self.assertEqual(current(captured),5)
             grown = grow(captured,0)
             pet = grown.player_state.pets[PetSlot(0)]
             self.assertEqual((pet.state["level"],pet.state["exp"],pet.state["max_exp"]),(130,10,1000))
@@ -178,6 +199,17 @@ class TestBoundedLifecycle(unittest.TestCase):
             coordinator.save_game("grown",grown)
             grown = coordinator.continue_game("grown")
             self.assertEqual(read_pet_loyalty(grown, **loyalty), 10)
+            self.assertEqual(current(grown),10)
+            self.assertEqual(grown.player_state.pets[PetSlot(0)].state[CAPTURE_LOYALTY],initial)
+            self.assertEqual(current(grown,effective_charm=100),100)
+            self.assertEqual(current(grown,owner_transmigration=0),5)
+            altered_player = replace(grown.player_state, character=PlayerState(
+                MappingProxyType({**grown.player_state.character.fields,"level":120})))
+            altered = replace(grown,player_state=altered_player)
+            self.assertEqual(current(altered), read_pet_loyalty(
+                altered, **(loyalty | {"owner_level":120})))
+            self.assertNotEqual(current(altered), current(grown))
+            self.assertEqual(current(grown),10)
             reborn,result,trace = apply_rebirth_with_base_projection(grown,
                 owner=OWNER,enemybase_runtime=stack.enemybase_runtime,
                 exp_runtime=stack.exp_runtime,offsets=(-2,2,-1,1),
@@ -193,6 +225,7 @@ class TestBoundedLifecycle(unittest.TestCase):
             coordinator.save_game("reborn",reborn)
             reborn = coordinator.continue_game("reborn")
             self.assertEqual(read_pet_loyalty(reborn, **loyalty), 81)
+            self.assertEqual(current(reborn),81)
             self.assertEqual(read_pet_loyalty(
                 reborn, **(loyalty | {"owner_transmigration": 0}),
             ), 76)
@@ -207,6 +240,7 @@ class TestBoundedLifecycle(unittest.TestCase):
             restored = coordinator.continue_game("final")
             self.assertEqual(restored.player_state.pets[PetSlot(0)],final)
             self.assertEqual(read_pet_loyalty(restored, **loyalty), 50)
+            self.assertEqual(current(restored),50)
             self.assertEqual(read_pet_loyalty(
                 restored, **(loyalty | {"owner_transmigration": 0}),
             ), 45)

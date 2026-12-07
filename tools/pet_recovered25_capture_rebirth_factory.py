@@ -93,3 +93,38 @@ def wrap_ordinary_capture_with_loyalty(factory, *, world_profile, owner,
         return replace(pet, state=MappingProxyType(state))
 
     return captured
+
+
+def resolve_capture_round_with_loyalty(coordinator, context, *, owner,
+                                         effective_charm, owner_transmigration,
+                                         captured_pet_factory, **round_options):
+    """Bind the existing capture application service to its loaded master.
+
+    Charm is the explicit effective WORKFIXCHARM input, not the raw character
+    charm or a guessed synonym for the capture-roll charm. The owner level
+    comes from the active battle player and MODAI from the version-bound
+    enemybase. No mutation or new capture RNG is introduced.
+    """
+    from tools.stoneage_local_runtime_session_coordinator import (
+        LocalRuntimeSessionCoordinator, LocalRuntimeBattleContext,
+    )
+    from tools.stoneage_recovered25_enemybase_runtime import Recovered25EnemybaseRuntime
+    if (not isinstance(coordinator, LocalRuntimeSessionCoordinator)
+            or not isinstance(context, LocalRuntimeBattleContext)
+            or context.world_profile != "recovered25"
+            or context.contract_id != coordinator.profile.contract_id
+            or coordinator.profile.runtime_world_profile != "recovered25"
+            or context.persistent_battle_state is None):
+        raise ValueError("active recovered25 capture battle required")
+    master = getattr(coordinator.stack, "enemybase_runtime", None)
+    if not isinstance(master, Recovered25EnemybaseRuntime):
+        raise ValueError("recovered25 enemybase runtime required")
+    if "captured_pets_by_target_id" in round_options:
+        raise ValueError("capture loyalty requires the success-only factory")
+    wrapped = wrap_ordinary_capture_with_loyalty(
+        captured_pet_factory, world_profile=context.world_profile, owner=owner,
+        owner_level=context.persistent_battle_state.session.player.level,
+        effective_charm=effective_charm, owner_transmigration=owner_transmigration,
+        modai_by_template={key: template.ai for key, template in master.templates.items()})
+    return coordinator.resolve_persistent_capture_round(
+        context, captured_pet_factory=wrapped, **round_options)
