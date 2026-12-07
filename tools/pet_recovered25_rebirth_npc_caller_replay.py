@@ -89,7 +89,9 @@ def expected(f):
     return 1,events,allocation
 
 
-def replay(data, *, native_creation=False):
+def replay(data, *, native_creation=False, observe_compliance=None):
+    if observe_compliance is not None and not native_creation:
+        raise ValueError("a compliance observer requires native creation")
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EBP,UC_X86_REG_ESP,
         UC_X86_REG_EIP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW,UC_X86_REG_FPSW)
@@ -193,6 +195,8 @@ def replay(data, *, native_creation=False):
             elif address==0x438840:
                 assert arg(0)==TARGET
                 creation_events.append(("compliance",TARGET))
+                if observe_compliance is not None:
+                    observe_compliance(f["name"], target_fields.copy(), (arg(1), arg(2)))
             elif address==0x42ddc0:
                 assert (arg(2),arg(3))==(TARGET,13)
                 ret=321
