@@ -120,7 +120,9 @@ class TestBoundedLifecycle(unittest.TestCase):
 
         def grow(session, slot):
             # Actual ride-pet EXP attribution and version-bound settlement.
-            configure(88,3)
+            # Reward decays by the recipient's own level gap. Match the
+            # fixture opponent level to the pet, not a level-3 opponent.
+            configure(88,session.player_state.pets[PetSlot(slot)].state['level'])
             context = context_for(session,ride=slot)
             enemy = replace(context.battle.enemies[0],hp=1,max_hp=1,defense=0,quick=10)
             context = replace(context,battle=replace(context.battle,enemies=(enemy,)))
