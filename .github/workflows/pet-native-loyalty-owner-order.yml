@@ -7,12 +7,14 @@ on:
       - 'tools/pet_recovered25_loyalty_model.py'
       - 'tools/pet_recovered25_loyalty_input_replay.py'
       - 'tools/pet_recovered25_initial_loyalty_notice.py'
+      - 'tools/pet_recovered25_capture_refresh_boundary.py'
       - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
       - 'tests/test_pet_recovered25_loyalty_model.py'
       - 'evidence/source-screen/recovered25-native-loyalty-owner-order*.json'
       - 'evidence/source-screen/recovered25-loyalty-input-replay*.json'
       - 'evidence/source-screen/recovered25-initial-loyalty-notice*.json'
       - 'evidence/source-screen/recovered25-loyalty-status-sender*.json'
+      - 'evidence/source-screen/recovered25-capture-refresh-boundary*.json'
       - '.github/workflows/pet-native-loyalty-owner-order.yml'
 permissions:
   contents: read
@@ -120,6 +122,9 @@ jobs:
           cmp /tmp/derived/pet-initial-loyalty-notice.json evidence/source-screen/recovered25-initial-loyalty-notice.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_initial_loyalty_notice --sender \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loyalty-status-sender.json
+          cmp /tmp/derived/pet-loyalty-status-sender.json evidence/source-screen/recovered25-loyalty-status-sender.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_capture_refresh_boundary \
+            --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-capture-refresh-boundary.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
@@ -139,4 +144,9 @@ jobs:
         with:
           name: pet-loyalty-status-sender
           path: /tmp/derived/pet-loyalty-status-sender.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-capture-refresh-boundary
+          path: /tmp/derived/pet-capture-refresh-boundary.json
           if-no-files-found: error

@@ -1,0 +1,200 @@
+{
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "controlled_sender_cases": {
+    "K2:cache=0": {
+      "builder_inputs": [
+        "K2"
+      ],
+      "builder_return": "empty",
+      "formatter_loyalty": null,
+      "network_payload_size": 0,
+      "sender_returned": false,
+      "work_loyalty_read": false
+    },
+    "K2:cache=74": {
+      "builder_inputs": [
+        "K2"
+      ],
+      "builder_return": "empty",
+      "formatter_loyalty": null,
+      "network_payload_size": 0,
+      "sender_returned": false,
+      "work_loyalty_read": false
+    },
+    "k2:cache=0": {
+      "builder_inputs": [
+        "k2"
+      ],
+      "builder_return": null,
+      "formatter_loyalty": 0,
+      "network_payload_size": null,
+      "sender_returned": false,
+      "work_loyalty_read": true
+    },
+    "k2:cache=74": {
+      "builder_inputs": [
+        "k2"
+      ],
+      "builder_return": null,
+      "formatter_loyalty": 74,
+      "network_payload_size": null,
+      "sender_returned": false,
+      "work_loyalty_read": true
+    }
+  },
+  "first_post_capture_refresh_verified": false,
+  "full_original_process_started": false,
+  "network_delivery_verified": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "refresh_static_candidates": {
+    "_AutoPk_AddPet": [
+      5175742
+    ],
+    "_BATTLE_Capture": [
+      5473795
+    ],
+    "_BATTLE_CaptureItemDelAll": [
+      5472438
+    ],
+    "_BATTLE_CreateVsEnemy": [
+      5357118
+    ],
+    "_BATTLE_GetExp": [
+      5368477
+    ],
+    "_BATTLE_GetExpGold": [
+      5371531,
+      5372597,
+      5373559
+    ],
+    "_BATTLE_ItemCrush": [
+      5442400
+    ],
+    "_BATTLE_MultiRecovery": [
+      5543191
+    ],
+    "_BATTLE_PreCommandSeq": [
+      5365715
+    ],
+    "_BATTLE_S_FallGround": [
+      5496426
+    ],
+    "_BATTLE_S_ToothCrushe": [
+      5502887
+    ],
+    "_CHAR_AutoPickupMailPet": [
+      4698593
+    ],
+    "_CHAR_CHAT_DEBUG_dropmypet": [
+      4532094,
+      4532286
+    ],
+    "_CHAR_CHAT_DEBUG_petlevelup": [
+      4574953,
+      4575266,
+      4575670,
+      4576354
+    ],
+    "_CHAR_CHAT_DEBUG_petmake": [
+      4549886,
+      4550551
+    ],
+    "_CHAR_CHAT_DEBUG_petmakeabi": [
+      4597492
+    ],
+    "_CHAR_CHAT_DEBUG_petmakecf": [
+      4594403,
+      4596435
+    ],
+    "_CHAR_DetainSamePet": [
+      4401351
+    ],
+    "_CHAR_PetTakeLevelUp": [
+      4501531
+    ],
+    "_CHECK_PETBBI": [
+      5105373
+    ],
+    "_CHECK_ReplacePET": [
+      5107233
+    ],
+    "_ENEMY_TEST_createPetIndex": [
+      4645169
+    ],
+    "_ENEMY_createPetFromEnemyIndex": [
+      4643417
+    ],
+    "_FAMILY_RidePet": [
+      4751278,
+      4751855
+    ],
+    "_GetNewPet": [
+      4646461
+    ],
+    "_NPC_ActionAddPet": [
+      5143860
+    ],
+    "_NPC_ActionNewDelPet": [
+      5142864
+    ],
+    "_NPC_EventAddPet": [
+      4898152
+    ],
+    "_NPC_EventDelPet": [
+      4895946
+    ],
+    "_NPC_TransmigrationAddPet": [
+      4979415
+    ],
+    "_NPC_TransmigrationMain": [
+      4983950
+    ],
+    "_NPC_reCheckMyPetUnusual": [
+      5106330
+    ],
+    "_PETSKILL_Fixitem": [
+      5593504
+    ],
+    "_PETSKILL_Inslay": [
+      5591041
+    ],
+    "_PET_BEATITUDE": [
+      5296542
+    ],
+    "_PET_createPetFromCharaIndex": [
+      4624983
+    ],
+    "__BATTLE_Exit": [
+      5345282,
+      5345706,
+      5346329
+    ]
+  },
+  "schema": "stoneage.pet.recovered25.loyalty_status_sender.r1",
+  "sender_direct_calls": [
+    {
+      "call_va": 4425707,
+      "target_symbol": "_CHAR_getInt",
+      "target_va": 4381584
+    },
+    {
+      "call_va": 4425739,
+      "target_symbol": "_CHAR_makeStatusString",
+      "target_va": 4417008
+    },
+    {
+      "call_va": 4425756,
+      "target_symbol": "_getfdFromCharaIndex",
+      "target_va": 4237840
+    },
+    {
+      "call_va": 4425773,
+      "target_symbol": "_lssproto_S_send",
+      "target_va": 4354672
+    }
+  ],
+  "source_exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "status_builder_va": 4417008,
+  "status_sender_va": 4425680
+}
