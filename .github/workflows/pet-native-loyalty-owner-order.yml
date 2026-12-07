@@ -6,10 +6,12 @@ on:
       - 'tools/pet_recovered25_native_loyalty_owner_order.py'
       - 'tools/pet_recovered25_loyalty_model.py'
       - 'tools/pet_recovered25_loyalty_input_replay.py'
+      - 'tools/pet_recovered25_initial_loyalty_notice.py'
       - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
       - 'tests/test_pet_recovered25_loyalty_model.py'
       - 'evidence/source-screen/recovered25-native-loyalty-owner-order*.json'
       - 'evidence/source-screen/recovered25-loyalty-input-replay*.json'
+      - 'evidence/source-screen/recovered25-initial-loyalty-notice*.json'
       - '.github/workflows/pet-native-loyalty-owner-order.yml'
 permissions:
   contents: read
@@ -112,6 +114,9 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_loyalty_input_replay \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loyalty-input-replay.json
           cmp /tmp/derived/pet-loyalty-input-replay.json evidence/source-screen/recovered25-loyalty-input-replay.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_initial_loyalty_notice \
+            --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-initial-loyalty-notice.json
+          cmp /tmp/derived/pet-initial-loyalty-notice.json evidence/source-screen/recovered25-initial-loyalty-notice.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
@@ -121,4 +126,9 @@ jobs:
         with:
           name: pet-loyalty-input-replay
           path: /tmp/derived/pet-loyalty-input-replay.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-initial-loyalty-notice
+          path: /tmp/derived/pet-initial-loyalty-notice.json
           if-no-files-found: error
