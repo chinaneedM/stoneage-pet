@@ -37,6 +37,47 @@ def read_pet_loyalty(session, *, slot, owner_level, effective_charm,
     )
 
 
+def read_owned_pet_loyalty(session, *, slot, owner, effective_charm,
+                           owner_transmigration, enemybase_runtime):
+    """Read current loyalty, never the historical capture-time observation.
+
+    The current character level, pet level, individual VARIABLEAI and exact
+    versioned template MODAI are consumed on every call. Effective charm and
+    owner transmigration remain caller-supplied source inputs. This local
+    owned-pet path rejects unbound or conflicting identities rather than
+    assuming native server ownership of a legacy save.
+    """
+    from tools.stoneage_recovered25_enemybase_runtime import Recovered25EnemybaseRuntime
+    if not isinstance(session, LocalRuntimeSessionState) or session.world_profile != "recovered25":
+        raise ValueError("recovered25 session required")
+    if not isinstance(enemybase_runtime, Recovered25EnemybaseRuntime):
+        raise ValueError("recovered25 enemybase runtime required")
+    if (set(owner) != {"index", "key", "name"}
+            or type(owner["index"]) is not int or owner["index"] < 0
+            or any(not isinstance(owner[k], str) or not owner[k] for k in ("key", "name"))):
+        raise ValueError("explicit local owner required")
+    if not isinstance(slot, PetSlot):
+        raise TypeError("explicit PetSlot required")
+    pet = session.player_state.pets.get(slot)
+    if pet is None or pet.slot != slot or pet.growth is None:
+        raise ValueError("owned pet with persistent growth required")
+    meta = pet.state.get(META)
+    if not isinstance(meta, dict) or any(
+            meta.get(field) != owner[key] for field, key in (
+                ("owner_key", "key"), ("owner_name", "name"), ("owner_index", "index"))):
+        raise ValueError("persisted pet owner identity mismatch")
+    character = session.player_state.character
+    if character is None or "level" not in character.fields:
+        raise ValueError("current owner level required")
+    template = enemybase_runtime.templates.get(pet.template_id.value)
+    if template is None or template.tempno != pet.template_id.value:
+        raise ValueError("missing exact recovered25 target template")
+    return read_pet_loyalty(
+        session, slot=slot, owner_level=character.fields["level"],
+        effective_charm=effective_charm, owner_transmigration=owner_transmigration,
+        owner_valid=True, modai=template.ai)
+
+
 def _validate_projection(projection):
     if (set(projection) != PROJECTION_FIELDS
             or any(type(v) is not int or v < 0 for v in projection.values())
