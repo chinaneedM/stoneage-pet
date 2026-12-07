@@ -31,6 +31,8 @@ OTHER_START,OTHER_END=12,16
 
 
 class Creation:
+    stop_at_hp = True
+
     def __init__(self,take,occupied):
         self.take=take
         self.occupied=tuple(occupied)
@@ -123,8 +125,9 @@ class Creation:
                        "work":self.after["work"],"hp":hp,"fixed_ai":self.after["fixed_ai"],
                        "changed_records":changed}
             self.events.append("hp_initialized")
-            machine.emu_stop()
-            return True
+            if self.stop_at_hp:
+                machine.emu_stop()
+                return True
         # Only approved helper boundaries may be adapted. The parent handles
         # direct creator memset, raw RNG, and name-copy calls.
         if address not in (0x55af60,0x55b150,0x4177f0,0x4062a0,0x55af70):
