@@ -103,7 +103,7 @@ def map_image(cpu, raw):
             cpu.mem_write(base+rva,raw[offset:offset+size])
 
 
-def replay(raw, globals_, case):
+def replay(raw, globals_, case, *, continuation=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UcError
     from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_ESP,
         UC_X86_REG_EIP, UC_X86_REG_EFLAGS, UC_X86_REG_FPCW)
@@ -131,15 +131,22 @@ def replay(raw, globals_, case):
     consumed=[]
     calls=Counter()
     snapshot={}
+    if continuation is not None:
+        continuation.initialize(cpu,scratch,case,get,put)
     def hook(machine,address,size,_):
         esp=machine.reg_read(UC_X86_REG_ESP)
+        if continuation is not None and continuation.observe(machine,address,size,esp,get,put):
+            return
         if address==ALLOCATOR:
             ret,record=get(esp,2)
             if ret!=ALLOCATOR_CALL+5 or not scratch<=record<=scratch+0x40000-0x2000:
                 raise ValueError("allocator argument outside fixture")
             snapshot.update({name:get(record+4+4*key)[0] for name,key in FIELDS.items()})
             snapshot["allocpoint"] &= 0xffffffff
-            machine.emu_stop()
+            if continuation is None:
+                machine.emu_stop()
+            else:
+                continuation.preallocation(record,snapshot)
             return
         if address in (DEFAULT,MEMSET,RAND,STRCOPY):
             calls[address]+=1
@@ -156,6 +163,10 @@ def replay(raw, globals_, case):
                 record,ident=get(esp+4,2)
                 if ident!=31010 or not scratch<=record<scratch+0x40000:
                     raise ValueError("unexpected default-record request")
+                if continuation is not None:
+                    # The extended lane executes the authenticated default
+                    # record routine, unlike the accepted bounded prior lane.
+                    return
                 # Already zeroed by the caller. Unresolved default values stay
                 # outside this numeric write witness, not a native default claim.
                 value=1
@@ -174,6 +185,8 @@ def replay(raw, globals_, case):
             machine.reg_write(UC_X86_REG_EAX,value)
             machine.reg_write(UC_X86_REG_ESP,esp+4)
             machine.reg_write(UC_X86_REG_EIP,ret)
+            return
+        if continuation is not None and continuation.allowed(address,size):
             return
         if not (CREATOR<=address<END or STACK_HELPER[0]<=address<STACK_HELPER[1]):
             raise ValueError(f"original creator escaped authorized code at {address:#x}")
@@ -197,7 +210,10 @@ def replay(raw, globals_, case):
               **dict(zip(("vital","strength","toughness","dexterity"),model.internal_stats))}
     if snapshot!=expected:
         raise AssertionError(f"original birth/model mismatch {case}: native={snapshot}, expected={expected}")
-    return {"inputs":case,"offsets":offsets,"allocation":allocation,"native":snapshot}
+    result={"inputs":case,"offsets":offsets,"allocation":allocation,"native":snapshot}
+    if continuation is not None:
+        result["creation"]=continuation.result()
+    return result
 
 
 def derive(archive,exe):
