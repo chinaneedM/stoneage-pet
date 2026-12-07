@@ -148,6 +148,13 @@ jobs:
           test "${#files[@]}" = 1
           "$RUNNER_TEMP/pet-rebirth/bin/python" -m tools.pet_recovered25_rebirth_alternate_caller_replay \
             --exe "${files[0]}" | tee /tmp/derived/pet-rebirth-alternate-caller-replay.json
+      - name: Execute joined ordinary NPC, native total and native creation
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          "$RUNNER_TEMP/pet-rebirth/bin/python" -m tools.pet_recovered25_rebirth_npc_caller_replay \
+            --exe "${files[0]}" --native-creation | tee /tmp/derived/pet-rebirth-native-chain-replay.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-rebirth-binary-screen
@@ -159,4 +166,5 @@ jobs:
             /tmp/derived/pet-rebirth-creation-replay.json
             /tmp/derived/pet-rebirth-npc-caller-replay.json
             /tmp/derived/pet-rebirth-alternate-caller-replay.json
+            /tmp/derived/pet-rebirth-native-chain-replay.json
           if-no-files-found: error
