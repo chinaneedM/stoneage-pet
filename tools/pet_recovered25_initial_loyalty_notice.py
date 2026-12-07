@@ -111,7 +111,9 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K",
         if who not in (OWNER, PET):
             raise AssertionError("K status requested int data from an unexpected actor")
         raw_reads.append(field)
-        values = {8: 2, 10: 8, 11: 4, 17: modai, 18: 0, 23: 7, 54: 3}
+        if field == 54:
+            return 1 if who == OWNER else 3
+        values = {8: 2, 10: 8, 11: 4, 17: modai, 18: 0, 23: 7}
         return values.get(field, 1)
 
     def roster_pet(who, slot):
@@ -169,7 +171,8 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K",
         elif address == 0x42D960 or key == "char_checkindex":
             result = 1
         elif through_sender and key in {"char_getfd", "connect_getfd", "connect_checkfd",
-                                        "char_getconnectfd", "char_getfdfromcharaindex"}:
+                                        "char_getconnectfd", "char_getfdfromcharaindex",
+                                        "getfdfromcharaindex"}:
             result = FIXTURE_FD
         elif through_sender and key in {"lssproto_s_send", "gmsvserver_s_send"}:
             if arg(0) != FIXTURE_FD:
@@ -263,7 +266,10 @@ def derive_sender(archive, exe):
             )
     for name, row in cases.items():
         if len(row["builder_inputs"]) != 1:
-            raise AssertionError(f"native {name} sender did not reach the known status builder: {row}")
+            raise AssertionError(
+                f"native {name} sender did not reach the known status builder: {cases}; "
+                f"direct sender calls: {sender_calls}"
+            )
         if row["formatter_values"] is not None:
             values = row.pop("formatter_values")
             row["formatter_loyalty"] = values[12]
