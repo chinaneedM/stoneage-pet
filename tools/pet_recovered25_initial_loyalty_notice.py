@@ -1,5 +1,6 @@
 """Observe the initial pet K-status field at the compiled formatter boundary."""
 import argparse
+from bisect import bisect_right
 from collections import deque
 import json
 from pathlib import Path
@@ -13,6 +14,9 @@ from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_REPLAY = ROOT / "evidence/source-screen/recovered25-loyalty-input-replay.json"
 OWNER, PET, SLOT = 1, 5, 2
+STATUS_SENDER = 0x4387D0
+COMPLIANCE = 0x438840
+FIXTURE_FD = 7
 
 
 def text_symbols(path):
@@ -25,7 +29,8 @@ def text_symbols(path):
             yield name, int(address, 16)
 
 
-def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K"):
+def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K",
+           through_sender=False):
     from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -57,12 +62,19 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
     integers(owner_record + capture.ROSTER_OFFSET, -1, -1, PET, -1, -1)
     integers(pet_record + capture.WORK_OFFSET + 83 * 4, OWNER)
     integers(pet_record + capture.WORK_OFFSET + 36 * 4, cached_ai)
+    if through_sender:
+        for fd_key in (82, 84):
+            integers(owner_record + capture.WORK_OFFSET + fd_key * 4, FIXTURE_FD)
     scratch = 0x20000000
     cpu.mem_map(scratch, 0x10000)
     category, name, sp = scratch + 0x100, scratch + 0x200, scratch + 0x8000
     cpu.mem_write(category, category_letter + b"2\0")
     cpu.mem_write(name, b"Fixture\0")
-    cpu.mem_write(sp, struct.pack("<III", scratch + 0xF000, OWNER, category))
+    sentinel = scratch + 0xF000
+    stack = (sentinel, OWNER, category)
+    if through_sender:
+        stack += (name, 1)
+    cpu.mem_write(sp, struct.pack(f"<{len(stack)}I", *stack))
     cpu.reg_write(UC_X86_REG_ESP, sp)
 
     def u32(address):
@@ -82,8 +94,12 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
     raw_reads = []
     recent = deque(maxlen=12)
     entry_trace = []
+    sender_trace = {"builder_inputs": [], "builder_return": None, "network_payload_size": None}
+    builder_return = None
 
     def work_value(who, field):
+        if through_sender and who == OWNER and field in (82, 84):
+            return FIXTURE_FD
         if who != PET:
             raise AssertionError("K status requested work data from a different actor")
         work_reads.append(field)
@@ -95,7 +111,9 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
         if who not in (OWNER, PET):
             raise AssertionError("K status requested int data from an unexpected actor")
         raw_reads.append(field)
-        values = {8: 2, 10: 8, 11: 4, 17: modai, 18: 0, 23: 7, 54: 3}
+        if field == 54:
+            return 1 if who == OWNER else 3
+        values = {8: 2, 10: 8, 11: 4, 17: modai, 18: 0, 23: 7}
         return values.get(field, 1)
 
     def roster_pet(who, slot):
@@ -104,15 +122,30 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
         return PET
 
     def hook(machine, address, size, _context):
+        nonlocal builder_return
         recent.append(f"{address:#x}")
         if len(entry_trace) < 18:
             entry_trace.append(f"{address:#x}")
-        if start <= address and address + size <= stop:
-            return
         esp = machine.reg_read(UC_X86_REG_ESP)
 
         def arg(index):
             return u32(esp + 4 + 4 * index)
+
+        if through_sender:
+            if address == start:
+                if arg(0) != OWNER or sender_trace["builder_inputs"]:
+                    raise AssertionError("K sender selected an unexpected builder call")
+                sender_trace["builder_inputs"].append(cstring(arg(1)).decode("ascii"))
+                builder_return = u32(esp)
+            elif address == builder_return:
+                pointer = machine.reg_read(UC_X86_REG_EAX)
+                sender_trace["builder_return"] = (
+                    "null" if not pointer else "empty" if not cstring(pointer) else "nonempty"
+                )
+            if STATUS_SENDER <= address and address + size <= COMPLIANCE:
+                return
+        if start <= address and address + size <= stop:
+            return
 
         key = symbols.get(address, "").strip("_").lower()
         if address in (0x55AE20, 0x55B000) or key in {"snprintf", "sprintf"}:
@@ -137,6 +170,16 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
             result = name
         elif address == 0x42D960 or key == "char_checkindex":
             result = 1
+        elif through_sender and key in {"char_getfd", "connect_getfd", "connect_checkfd",
+                                        "char_getconnectfd", "char_getfdfromcharaindex",
+                                        "getfdfromcharaindex"}:
+            result = FIXTURE_FD
+        elif through_sender and key in {"lssproto_s_send", "gmsvserver_s_send"}:
+            if arg(0) != FIXTURE_FD:
+                raise AssertionError("K sender selected an unexpected connection")
+            sender_trace["network_payload_size"] = len(cstring(arg(1)))
+            machine.emu_stop()
+            return
         elif key in {"char_getlevelexp", "char_getmaxexpfromlevel"}:
             result = 100
         elif key in {"tolower", "tolower_l"}:
@@ -153,7 +196,19 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
         machine.reg_write(UC_X86_REG_ESP, esp + 4)
 
     cpu.hook_add(UC_HOOK_CODE, hook)
-    cpu.emu_start(start, scratch + 0xF000, count=18000)
+    cpu.emu_start(STATUS_SENDER if through_sender else start, sentinel, count=18000)
+    if through_sender:
+        returned = cpu.reg_read(UC_X86_REG_EIP) == sentinel
+        if selected and (selected["slot"] != SLOT or 36 not in work_reads):
+            raise AssertionError("K sender reached a formatter with unexpected fields")
+        if not (returned or selected or sender_trace["network_payload_size"] is not None):
+            raise AssertionError(f"K sender stopped before a recognized boundary: {list(recent)}")
+        return {
+            **sender_trace,
+            "formatter_values": selected.get("values"),
+            "work_loyalty_read": 36 in work_reads,
+            "sender_returned": returned,
+        }
     if not selected or selected["slot"] != SLOT or 36 not in work_reads:
         raise AssertionError(
             f"K formatter boundary drift: end={cpu.reg_read(UC_X86_REG_EIP):#x}, "
@@ -161,6 +216,85 @@ def replay(raw, symbols, start, stop, cached_ai, modai, *, category_letter=b"K")
             f"entry trace={entry_trace}, last instructions={list(recent)}"
         )
     return selected
+
+
+def static_callers(exe, symbols):
+    symbol_names = {va: name for name, va in reversed(symbols) if name.startswith("_")}
+    addresses = sorted(symbol_names)
+    refresh_calls = {}
+    sender_calls = []
+    lines = subprocess.check_output(
+        ["objdump", "-d", "--no-show-raw-insn", str(exe)], text=True,
+    ).splitlines()
+    pattern = re.compile(r"^\s*([0-9a-f]+):\s+call[l]?\s+(?:0x)?([0-9a-f]+)(?:\s|$)", re.I)
+    for line in lines:
+        match = pattern.match(line)
+        if not match:
+            continue
+        address, target = (int(value, 16) for value in match.groups())
+        if STATUS_SENDER <= address < COMPLIANCE:
+            sender_calls.append({"call_va": address, "target_va": target,
+                                 "target_symbol": symbol_names.get(target)})
+        if target == COMPLIANCE:
+            previous = bisect_right(addresses, address)
+            if not previous:
+                continue
+            function = symbol_names[addresses[previous - 1]]
+            if re.search(r"battle|pet|transmig|levelup", function, re.I):
+                refresh_calls.setdefault(function, []).append(address)
+    return sender_calls, refresh_calls
+
+
+def derive_sender(archive, exe):
+    raw = exe.read_bytes()
+    capture.original_image(raw, capture.SYMBOLS | {"__CHAR_sendStatusString": STATUS_SENDER})
+    capture.verify_archive(archive, json.loads(capture.REPORT.read_bytes())["source_member"], raw)
+    symbols = list(text_symbols(exe))
+    start, = [va for name, va in symbols if name == "_CHAR_makeStatusString"]
+    stop = min(va for _, va in symbols if va > start)
+    names = {va: name for name, va in reversed(symbols)}
+    sender_calls, refresh = static_callers(exe, symbols)
+    if not any(row["target_va"] == start for row in sender_calls):
+        raise AssertionError("native sender lacks a direct builder call")
+    snapshot = json.loads(INPUT_REPLAY.read_bytes())["cases"]["first_401"]["capture"]["after_attachment"]
+    cases = {}
+    for letter in (b"K", b"k"):
+        for value in (snapshot["fixed_ai"], 74):
+            cases[f"{letter.decode('ascii')}{SLOT}:cache={value}"] = replay(
+                raw, names, start, stop, value, snapshot["modai"],
+                category_letter=letter, through_sender=True,
+            )
+    for name, row in cases.items():
+        if len(row["builder_inputs"]) != 1:
+            raise AssertionError(
+                f"native {name} sender did not reach the known status builder: {cases}; "
+                f"direct sender calls: {sender_calls}"
+            )
+        if row["formatter_values"] is not None:
+            values = row.pop("formatter_values")
+            row["formatter_loyalty"] = values[12]
+            if row["formatter_loyalty"] != int(name.split("=")[1]):
+                raise AssertionError("native formatter got unexpected cached loyalty")
+        else:
+            row.pop("formatter_values")
+            row["formatter_loyalty"] = None
+    if not any(row["formatter_loyalty"] == 74 for row in cases.values()):
+        raise AssertionError("no native sender fixture reached the positive formatter control")
+    return {
+        "schema": "stoneage.pet.recovered25.loyalty_status_sender.r1",
+        "archive_sha256": capture.ARCHIVE_SHA,
+        "source_exe_sha256": capture.EXE_SHA,
+        "status_sender_va": STATUS_SENDER,
+        "status_builder_va": start,
+        "sender_direct_calls": sender_calls,
+        "refresh_static_candidates": refresh,
+        "controlled_sender_cases": cases,
+        "first_post_capture_refresh_verified": False,
+        "full_original_process_started": False,
+        "network_delivery_verified": False,
+        "official_closures": 0,
+        "original_assets_published": False,
+    }
 
 
 def derive(archive, exe):
@@ -218,8 +352,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--sender", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(derive(args.archive, args.exe), indent=2, sort_keys=True))
+    operation = derive_sender if args.sender else derive
+    print(json.dumps(operation(args.archive, args.exe), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

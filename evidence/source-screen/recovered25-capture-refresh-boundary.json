@@ -1,0 +1,355 @@
+{
+  "accepted_capture_receipt_sha256": "f17cf49f725544a431ef42aefefc6bef5fd69f55966d83051a80550715858b3e",
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "complete_capture_cases": {
+    "entry_exhausted_pet_partition": {
+      "capture_result": 0,
+      "captured_record_at_return": null,
+      "events": []
+    },
+    "entry_full_roster": {
+      "capture_result": 0,
+      "captured_record_at_return": null,
+      "events": []
+    },
+    "entry_missing_required_items": {
+      "capture_result": 0,
+      "captured_record_at_return": null,
+      "events": []
+    },
+    "entry_no_compiled_requirement": {
+      "capture_result": 1,
+      "captured_record_at_return": {
+        "character": 5,
+        "fixed_ai": 20,
+        "owner": 1
+      },
+      "events": [
+        {
+          "call_va": 4624983,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "category": "K2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "category": "W2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "call_va": 5473795,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 20,
+          "owner": 1
+        }
+      ]
+    },
+    "entry_owner_work_146_bypasses_level_guard": {
+      "capture_result": 1,
+      "captured_record_at_return": {
+        "character": 5,
+        "fixed_ai": 10,
+        "owner": 1
+      },
+      "events": [
+        {
+          "call_va": 4624983,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "category": "K2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "category": "W2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5473795,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 10,
+          "owner": 1
+        }
+      ]
+    },
+    "entry_target_above_owner_level_plus_five": {
+      "capture_result": 0,
+      "captured_record_at_return": null,
+      "events": []
+    },
+    "entry_target_at_owner_level_plus_five": {
+      "capture_result": 1,
+      "captured_record_at_return": {
+        "character": 5,
+        "fixed_ai": 10,
+        "owner": 1
+      },
+      "events": [
+        {
+          "call_va": 4624983,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "category": "K2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "category": "W2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5473795,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 10,
+          "owner": 1
+        }
+      ]
+    },
+    "entry_target_work_83_zero": {
+      "capture_result": 0,
+      "captured_record_at_return": null,
+      "events": []
+    },
+    "entry_three_required_items": {
+      "capture_result": 1,
+      "captured_record_at_return": {
+        "character": 5,
+        "fixed_ai": 10,
+        "owner": 1
+      },
+      "events": [
+        {
+          "call_va": 4624983,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "category": "K2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "category": "W2",
+          "character": 5,
+          "event": "status_request",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5472438,
+          "character": 1,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "character": 1,
+          "event": "compliance_return",
+          "fixed_ai": 0,
+          "owner": 0
+        },
+        {
+          "call_va": 5473795,
+          "character": 5,
+          "event": "compliance_call",
+          "fixed_ai": 0,
+          "owner": 1
+        },
+        {
+          "character": 5,
+          "event": "compliance_return",
+          "fixed_ai": 10,
+          "owner": 1
+        }
+      ]
+    }
+  },
+  "first_refresh_after_return_verified": false,
+  "full_original_process_started": false,
+  "network_notice_senders_stubbed": true,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "schema": "stoneage.pet.recovered25.capture_refresh_boundary.r1",
+  "source_exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+}
