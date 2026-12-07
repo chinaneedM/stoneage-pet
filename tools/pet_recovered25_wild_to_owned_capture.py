@@ -6,6 +6,7 @@ HP. Native capture starts at function entry; roster/owner/battle state is a
 controlled fixture. Never emit the raw character record or original assets.
 """
 import argparse
+from collections import deque
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ from tools.pet_recovered25_wild_birth_replay import (
     CREATOR, END, FIELDS, replay, symbols,
 )
 from tools.pet_recovered25_wild_creation_return import CompleteCreation
+from tools.pet_recovered25_wild_birth_preflight import code_symbols
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"evidence/source-screen/recovered25-wild-creation-return.json"
@@ -45,6 +47,7 @@ class Transfer(full.Tail):
         self.injured_hp=injured_hp
         self.transfer_record=None
         self.entry_work=None
+        self.recent_pc=deque(maxlen=24)
 
     def initialize(self,cpu):
         super().initialize(cpu)
@@ -72,9 +75,68 @@ class Transfer(full.Tail):
         self.before=self.snapshot()
         if self.writes:
             raise AssertionError("guest write trace contaminated during initialization")
+        from unicorn import UC_HOOK_CODE
+        cpu.hook_add(UC_HOOK_CODE,lambda machine,address,size,data: self.recent_pc.append((address,size)))
 
     def result(self):
         return super().result()
+
+
+def failure_witness(raw,take,observer):
+    """Return bounded symbol/call metadata for newly reached original code.
+
+    This is diagnostic only, never an admission of another code window.
+    Original bytes and full record contents are not emitted.
+    """
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM
+    from unicorn.x86_const import UC_X86_REG_EIP,UC_X86_REG_ESP
+    syms=code_symbols(raw)
+    names={}
+    for name,va,typ,storage,sec in syms:
+        if name.startswith("_") and (typ&0x20 or storage in (2,3)):
+            names.setdefault(va,set()).add(name)
+    pc=observer.cpu.reg_read(UC_X86_REG_EIP)
+    esp=observer.cpu.reg_read(UC_X86_REG_ESP)
+    cs=Cs(CS_ARCH_X86,CS_MODE_32)
+    cs.detail=True
+    def info(address):
+        starts=[va for va in names if va<=address]
+        if not starts:
+            return None
+        start=max(starts)
+        end=min((va for va in names if va>start),default=start)
+        return {"start":hex(start),"symbols":sorted(names[start]),
+                "next_symbol_candidate":hex(end)}
+    function=info(pc)
+    calls=[]
+    if function:
+        start=int(function["start"],16)
+        end=int(function["next_symbol_candidate"],16)
+        if 0<end-start<=16384:
+            for ins in cs.disasm(take(start,end-start),start):
+                if ins.mnemonic=="call" and len(ins.operands)==1 and ins.operands[0].type==X86_OP_IMM:
+                    target=ins.operands[0].imm
+                    calls.append({"call_va":hex(ins.address),"target":hex(target),
+                                  "symbols":sorted(names.get(target,()))})
+            function["sha256"]=sha(take(start,end-start))
+    preceding=[]
+    for address,size in observer.recent_pc:
+        ins=next(cs.disasm(take(address,size),address),None)
+        if ins is None:
+            continue
+        row={"va":hex(address),"mnemonic":ins.mnemonic}
+        if ins.mnemonic=="call" and len(ins.operands)==1 and ins.operands[0].type==X86_OP_IMM:
+            row["target"]=hex(ins.operands[0].imm)
+            row["symbols"]=sorted(names.get(ins.operands[0].imm,()))
+        preceding.append(row)
+    stack_return=None
+    try:
+        stack_return=hex(observer.get(esp)[0]&0xffffffff)
+    except Exception:
+        pass
+    return {"fault_pc":hex(pc),"fault_function":function,"direct_call_candidates":calls,
+            "stack_return_candidate":stack_return,"recent_native_steps":preceding}
 
 
 def derive(archive,exe):
@@ -109,8 +171,13 @@ def derive(archive,exe):
         if fields(source_record)!=expected["native"]:
             raise AssertionError("actual source record does not match accepted birth fields")
         observer=Transfer(source_record,1)
-        trace=cap.replay(take,slots,pool,level=expected["native"]["level"],
-                         hp_mp=(expected["creation"]["hp"],0),tail=observer)
+        try:
+            trace=cap.replay(take,slots,pool,level=expected["native"]["level"],
+                             hp_mp=(expected["creation"]["hp"],0),tail=observer)
+        except ValueError as error:
+            if hasattr(observer,"cpu"):
+                print(json.dumps({"case":name,"native_boundary_diagnostic":failure_witness(raw,take,observer)},sort_keys=True))
+            raise
         if observer.requirement_return!=1:
             raise AssertionError("synthetic ordinary target unexpectedly has required items")
         if bool(trace["result_flag"])!=expected_success:
