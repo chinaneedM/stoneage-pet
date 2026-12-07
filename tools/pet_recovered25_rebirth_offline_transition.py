@@ -38,7 +38,8 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
     No guessed outer eligibility checks or actual RNG implementation.
     """
     if (type(initnum) is not int or not 1 <= initnum <= 100000
-            or type(max_hp) is not int or not 0 <= max_hp <= 0x7fffffff
+            or (not callable(max_hp) and
+                (type(max_hp) is not int or not 0 <= max_hp <= 0x7fffffff))
             or len(offsets) != 4
             or any(type(x) is not int or not -2 <= x <= 2 for x in offsets)
             or len(destinations) != 10
@@ -90,9 +91,15 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
     trace.append(["create", target["index"], 0, list(allocation)])
     if reject_creation_index:
         return s, 0, trace
+    internal = tuple(v * initnum for v in allocated)
+    # Resolve the external HP projection once, from the newly created stats.
+    # The constant path preserves all existing controlled native fixtures.
+    hp = max_hp(internal) if callable(max_hp) else max_hp
+    if type(hp) is not int or not 0 <= hp <= 0x7fffffff:
+        raise ValueError("invalid resolved max HP")
     ti.update({"61": packed, "65": rank, "8": 1, "23": 7,
-               "10": max_hp, "54": 3, "79": prior + 1, "90": -1,
-               **{str(13+i): v * initnum for i, v in enumerate(allocated)}})
+               "10": hp, "54": 3, "79": prior + 1, "90": -1,
+               **{str(13+i): v for i, v in enumerate(internal)}})
     target["work"]["83"] = owner["index"]
     target["chars"].update({"3": owner["key"], "4": owner["name"]})
     trace.append(["set_int", target["index"], 90, -1])

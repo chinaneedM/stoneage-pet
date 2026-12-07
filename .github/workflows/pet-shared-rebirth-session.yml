@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_rebirth_shared_session.py'
+      - 'tools/pet_recovered25_rebirth_base_projection.py'
+      - 'tests/test_pet_recovered25_rebirth_base_projection.py'
       - 'tests/test_pet_recovered25_rebirth_shared_session.py'
       - 'tools/pet_recovered25_rebirth_offline_transition.py'
       - 'tools/pet_recovered25_rebirth_total_replay.py'
@@ -37,4 +39,8 @@ jobs:
           test "$(git -C .shared-governance hash-object tools/stoneage_local_runtime_save.py)" = "78b55a66b30cd4cb3f16d603a86e19dc5f5da2e3"
           test "$(git -C .shared-governance hash-object tools/stoneage_local_filesystem_persistence.py)" = "881139257f042f87c574c27572ba116434acfdee"
           test "$(git hash-object evidence/source-screen/recovered25-rebirth-native-chain-replay.json)" = "fc59bcff215319f21f0cfcb44146d596f312dd8d"
+          test "$(git -C .shared-governance hash-object tools/stoneage_player_growth_model.py)" = "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+          test "$(git -C .shared-governance hash-object tools/stoneage_recovered25_exp_runtime.py)" = "f6b88be8c1e45763d517037978bc81f479c326ba"
+          test "$(git -C .shared-governance hash-object tools/stoneage_recovered25_enemybase_runtime.py)" = "9c1b4cbbbd2b0a9e78a0fa95e4a6e8a60787536d"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p test_pet_recovered25_rebirth_shared_session.py -v
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p test_pet_recovered25_rebirth_base_projection.py -v

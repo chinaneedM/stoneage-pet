@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.recovered25.rebirth_base_projection_scope.r1",
+  "date": "2026-12-07",
+  "status": "PRE_EQUIPMENT_REFERENCE_CANDIDATE",
+  "source_qualification": "Preserved recovered25 native creation calls the EXP and compliance functions but callbacks were controlled; descendant source is comparison evidence, not same-build proof.",
+  "native_creation_receipt": "evidence/source-screen/recovered25-rebirth-native-chain-receipt.json",
+  "native_report_blob": "fc59bcff215319f21f0cfcb44146d596f312dd8d",
+  "descendant": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "exp_setter": {
+      "path": "gmsv/src/char/char_base.c",
+      "blob": "783b8803333bf3a63320b4379519a69b377e9037",
+      "lines": [
+        2961,
+        2966
+      ],
+      "meaning": "Writes current CHAR_EXP, not a next-level threshold."
+    },
+    "base_stats": {
+      "path": "gmsv/src/char/char.c",
+      "blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+      "lines": [
+        3729,
+        3867
+      ],
+      "meaning": "Base work stats before equipment; compliance also applies equipment, other modifiers, HP/MP clamps and AI-related behavior."
+    }
+  },
+  "governance": {
+    "commit": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+    "base_projection_blob": "7cc480687c5f096155eacc44fb2b73b9fda412bc",
+    "exp_runtime_blob": "f6b88be8c1e45763d517037978bc81f479c326ba",
+    "enemybase_runtime_blob": "9c1b4cbbbd2b0a9e78a0fa95e4a6e8a60787536d"
+  },
+  "implementation_scope": [
+    "Reuse target exact template INITNUM from recovered25 enemybase runtime",
+    "Use shared pre-equipment base derived stats after actual allocation, not caller-provided HP/attack/defense/quick",
+    "Reset current EXP to zero in descendant-supported local reference; next threshold from level-one row of supplied recovered25 runtime",
+    "Existing shared session persistence remains unchanged"
+  ],
+  "tests_scope": "Synthetic master and EXP values with actual shared runtime types and filesystem persistence; not source table acquisition or native callback proof.",
+  "open": [
+    "Original executable setter and complete compliance callback execution",
+    "Equipment, AI, MP and image modifier recomputation",
+    "Original dialogue eligibility and genuine RNG",
+    "Initial rebirth count/owner state for fresh capture or legacy saves",
+    "Full coordinator playable integration"
+  ],
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Verify actual native EXP setter and base-work callback or existing precise source evidence before claiming original behavior; bind source-supported initial ownership/rebirth metadata at genuine creation/capture. Reuse shared core and avoid per-pet research."
+}

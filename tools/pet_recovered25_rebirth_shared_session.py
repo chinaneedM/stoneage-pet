@@ -18,6 +18,15 @@ EVENT_71 = "recovered25:event:71"
 PROJECTION_FIELDS = {"max_hp", "attack", "defense", "quick", "exp", "max_exp"}
 
 
+def _validate_projection(projection):
+    if (set(projection) != PROJECTION_FIELDS
+            or any(type(v) is not int or v < 0 for v in projection.values())
+            or projection["max_hp"] <= 0 or projection["max_exp"] <= 0
+            or projection["exp"] > projection["max_exp"]):
+        raise ValueError("explicit bounded external combat/EXP projection required")
+    return dict(projection)
+
+
 def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
                   offsets, destinations, reject_delete_slot=None,
                   reject_creation_index=False):
@@ -35,11 +44,12 @@ def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
             or type(owner["index"]) is not int or owner["index"] < 0
             or any(not isinstance(owner[k], str) or not owner[k] for k in ("key", "name"))):
         raise ValueError("explicit local owner required")
-    if (set(projection) != PROJECTION_FIELDS
-            or any(type(v) is not int or v < 0 for v in projection.values())
-            or projection["max_hp"] <= 0 or projection["max_exp"] <= 0
-            or projection["exp"] > projection["max_exp"]):
-        raise ValueError("explicit bounded external combat/EXP projection required")
+    resolved = None if callable(projection) else _validate_projection(projection)
+
+    def resolve_hp(internal):
+        nonlocal resolved
+        resolved = _validate_projection(projection(internal))
+        return resolved["max_hp"]
 
     old = session.player_state
     raw = {"owner": dict(owner), "pets": {}, "inventory": {}, "event_calls": []}
@@ -67,7 +77,8 @@ def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
 
     after, result, trace = ordinary_rebirth(
         raw, template_pet_id=template_pet_id, initnum=initnum,
-        max_hp=projection["max_hp"], offsets=offsets, destinations=destinations,
+        max_hp=resolve_hp if callable(projection) else resolved["max_hp"],
+        offsets=offsets, destinations=destinations,
         reject_delete_slot=reject_delete_slot,
         reject_creation_index=reject_creation_index)
     pets = {slot: pet for slot, pet in old.pets.items()
@@ -81,7 +92,9 @@ def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
         written = after["pets"]["0"]
         fields = written["ints"]
         state = dict(pet.state)
-        state.update(projection)
+        if resolved is None:
+            raise AssertionError("successful creation lacks a resolved projection")
+        state.update(resolved)
         state.update({"level": fields["8"], "hp": fields["10"],
                       "max_skill_slots": fields["23"]})
         # Nested state is already JSON-compatible in persistence r4. The
