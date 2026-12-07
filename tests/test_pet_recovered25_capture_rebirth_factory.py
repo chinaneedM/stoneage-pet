@@ -14,7 +14,9 @@ import unittest
 from test_stoneage_local_runtime_session_coordinator import (
     _FakeStack, _battle_player_state,
 )
-from tools.pet_recovered25_capture_rebirth_factory import wrap_ordinary_capture_factory
+from tools.pet_recovered25_capture_rebirth_factory import (
+    CAPTURE_LOYALTY, wrap_ordinary_capture_factory, wrap_ordinary_capture_with_loyalty,
+)
 from tools.pet_recovered25_rebirth_shared_session import META
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_battle_round_model import (
@@ -89,8 +91,10 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                 originals.append(pet)
                 return pet
 
-            wrapped = wrap_ordinary_capture_factory(factory,
-                world_profile=session.world_profile, owner=OWNER)
+            wrapped = wrap_ordinary_capture_with_loyalty(factory,
+                world_profile=session.world_profile, owner=OWNER,
+                owner_level=5, effective_charm=5, owner_transmigration=0,
+                modai_by_template={88:4})
             profiles = {key: BattleCombatProfile(fixed_dex=dex, fixed_luck=luck,
                 earth=0,water=0,fire=0,wind=0)
                 for key,dex,luck in (("player",100,7),(enemy_id,20,0))}
@@ -112,6 +116,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             self.assertEqual(result.after.result,"victory")
             self.assertEqual(len(originals),1)
             self.assertNotIn(META, originals[0].state)
+            self.assertNotIn(CAPTURE_LOYALTY, originals[0].state)
             self.assertEqual(session.player_state.pets,{})
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(
                 captured_context)
@@ -120,10 +125,61 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             self.assertEqual(pet.state[META],{"count":0,"owner_key":"OwnerAccount",
                 "owner_name":"OwnerName","owner_index":1})
             self.assertEqual(pet.state["hp"],10)
+            self.assertEqual(pet.state[CAPTURE_LOYALTY], {
+                "owner_level":5, "effective_charm":5, "owner_transmigration":0,
+                "pet_level":pet.state["level"], "modai":4, "variable_ai":0,
+                "owner_valid":True, "fixed_ai":100,
+            })
             coordinator.save_game("capture",settled)
             restored = coordinator.continue_game("capture")
             self.assertEqual(restored.player_state.pets[PetSlot(0)],pet)
             self.assertEqual(restored.world_flags,settled.world_flags)
+
+    def test_native_refresh_boundary_and_explicit_inputs(self):
+        evidence = ROOT / "evidence/source-screen"
+        raw = (evidence / "recovered25-capture-refresh-boundary.json").read_bytes()
+        receipt = json.loads((evidence /
+            "recovered25-capture-refresh-boundary-receipt.json").read_bytes())
+        self.assertEqual(len(raw), receipt["raw_bytes"])
+        self.assertEqual(sha256(raw).hexdigest(), receipt["raw_sha256"])
+        report = json.loads(raw)
+        cases = report["complete_capture_cases"]
+        self.assertEqual(len(cases), 9)
+        success = [case for case in cases.values() if case["capture_result"] == 1]
+        self.assertEqual(len(success), 4)
+        for case in cases.values():
+            if case["capture_result"] == 0:
+                self.assertEqual(case["events"], [])
+                self.assertIsNone(case["captured_record_at_return"])
+                continue
+            events = case["events"]
+            notices = [i for i, event in enumerate(events)
+                       if event["event"] == "status_request"]
+            refresh = [i for i, event in enumerate(events)
+                       if event["event"] == "compliance_call"
+                       and event.get("call_va") == 0x538603]
+            self.assertEqual(len(notices), 2)
+            self.assertEqual(len(refresh), 1)
+            self.assertLess(max(notices), refresh[0])
+            self.assertIn(case["captured_record_at_return"]["fixed_ai"], (10,20))
+
+        target = SimpleNamespace(source_variant_id=1, source_template_id=2)
+        pet = PetActor(PetSlot(0), EnemyVariantId(1), PetTemplateId(2), None,
+            {"level":40}, (), PetGrowthState(1,1,1,1,1,1))
+        opts = dict(world_profile="recovered25", owner=OWNER,
+                    owner_level=20, effective_charm=30, owner_transmigration=0)
+        def wrap(candidate, modifiers):
+            return wrap_ordinary_capture_with_loyalty(
+                lambda *_:candidate, **opts, modai_by_template=modifiers)
+        projected = wrap(pet, {2:50})(target,0)
+        self.assertEqual(projected.state[CAPTURE_LOYALTY]["fixed_ai"],33)
+        self.assertNotIn(CAPTURE_LOYALTY, pet.state)
+        with self.assertRaisesRegex(ValueError,"lacks explicit MODAI"):
+            wrap(pet, {})(target,0)
+        with self.assertRaisesRegex(ValueError,"variable_ai must be zero"):
+            wrap(replace(pet,growth=replace(pet.growth,variable_ai=1)),{2:50})(target,0)
+        with self.assertRaisesRegex(ValueError,"existing loyalty observation"):
+            wrap(replace(pet,state={"level":40,CAPTURE_LOYALTY:{}}),{2:50})(target,0)
 
     def test_refuse_wrong_profile_and_reused_identity(self):
         def unused(*args):
