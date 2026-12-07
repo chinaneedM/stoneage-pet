@@ -15,7 +15,13 @@ import struct
 from tools import stoneage_capture_roster_source as capture
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 from tools.stoneage_pet_growth_model import project_pet_birth
-from tools.pet_recovered25_wild_birth_preflight import FIELDS
+from tools.pet_recovered25_wild_birth_preflight import FIELDS as STATIC_FIELD_CANDIDATES
+
+# Independently admitted numbered internal stats from the native rebirth
+# write set and existing shared session adapter. Keep the earlier static
+# receipt intact: its four candidate labels were shifted by one.
+FIELDS = {**STATIC_FIELD_CANDIDATES, "vital":13, "strength":14,
+          "toughness":15, "dexterity":16}
 
 CREATOR = 0x46beb0
 ALLOCATOR = 0x42f630
@@ -27,7 +33,38 @@ RAND = 0x55b030
 STRCOPY = 0x4062a0
 STACK_HELPER = (0x55ad60, 0x55ad8d)
 GLOBALS = ("ENEMY_enemy", "ENEMY_enemynum", "ENEMYTEMP_enemy", "ENEMYTEMP_enemynum")
-RAW_ROLLS = (0, 8192, 16384, 24576, 32767)
+RAW_RAND_SCALE = 1 << 31
+RAW_ROLLS = (0, 1 << 29, 1 << 30, 3 << 29, RAW_RAND_SCALE - 1)
+
+
+def random_scale_witness(take):
+    """Inspect floating constants used by the exact compiled creator.
+
+    Report only matched constants and their instruction locations; do not
+    treat any unrelated constant as proof of RNG behavior. The differential
+    cases exercise the mapping against the independent model.
+    """
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from capstone.x86_const import X86_OP_MEM
+    cs = Cs(CS_ARCH_X86, CS_MODE_32)
+    cs.detail = True
+    matches = []
+    for insn in cs.disasm(take(CREATOR, END-CREATOR), CREATOR):
+        if not 0x46bfc9 <= insn.address <= 0x46c200 or not insn.mnemonic.startswith(("fdiv","fmul","fld")):
+            continue
+        for operand in insn.operands:
+            if operand.type != X86_OP_MEM or operand.mem.base or operand.mem.index or operand.size not in (4,8):
+                continue
+            address = operand.mem.disp & 0xffffffff
+            raw = take(address, operand.size)
+            value = struct.unpack("<f" if operand.size==4 else "<d",raw)[0]
+            if value in (float(RAW_RAND_SCALE), 1.0/RAW_RAND_SCALE):
+                matches.append({"va":insn.address,"mnemonic":insn.mnemonic,
+                                "constant_va":address,"constant":value,
+                                "constant_sha256":hashlib.sha256(raw).hexdigest()})
+    # A compiler may encode the factor differently. Do not invent an
+    # address/constant or discard the differential evidence in that case.
+    return matches
 
 
 def symbols(raw):
@@ -150,9 +187,9 @@ def replay(raw, globals_, case):
     if consumed!=case["raw_rand"] or any(calls[x]!=1 for x in (DEFAULT,MEMSET,STRCOPY)):
         raise AssertionError(f"native adapter/RNG boundary drift: {dict(calls)} {consumed}")
     raw_rng=iter(consumed)
-    level=case["baselevel"] or case["level_min"]+next(raw_rng)*(case["level_max"]-case["level_min"]+1)//32768
-    offsets=tuple(next(raw_rng)*5//32768-2 for _ in range(4))
-    allocation=tuple(next(raw_rng)*4//32768 for _ in range(10))
+    level=case["baselevel"] or case["level_min"]+next(raw_rng)*(case["level_max"]-case["level_min"]+1)//RAW_RAND_SCALE
+    offsets=tuple(next(raw_rng)*5//RAW_RAND_SCALE-2 for _ in range(4))
+    allocation=tuple(next(raw_rng)*4//RAW_RAND_SCALE for _ in range(10))
     model=project_pet_birth(template_base=case["base"],init_num=case["init_num"],
           lvup_point=case["lvup_point"],level=level,offsets=offsets,birth_rolls=allocation)
     expected={"level":level,"template":88,"modai":case["modai"],"variable_ai":0,
@@ -170,6 +207,7 @@ def derive(archive,exe):
     if hashlib.sha256(take(CREATOR,END-CREATOR)).hexdigest()!="272ea96beb6b4209879d853a08d75d1331726c501dff585b2d858c1e7579dc0b":
         raise ValueError("original creator bytes drift")
     globals_=symbols(raw)
+    constant_witnesses=random_scale_witness(take)
     rows=[]
     # Distinct bases around all six rank thresholds, fixed and randomly
     # chosen levels, zero/negative and positive MODAI, varied raw RNG lanes.
@@ -179,9 +217,21 @@ def derive(archive,exe):
             rolls=[RAW_ROLLS[(i+index)%5] for i in range(14)]
             case={"base":rankbase,"baselevel":level,"level_min":1,"level_max":5,
                   "init_num":20,"lvup_point":4,"modai":(-7,0,100,200)[index],
-                  "raw_rand":([32767] if level==0 else [])+rolls}
+                  "raw_rand":([RAW_RAND_SCALE-1] if level==0 else [])+rolls}
             rows.append(replay(raw,globals_,case))
+    # Boundary-focused cases deliberately exercise every offset bin and
+    # allocation destination, including immediately adjacent raw values.
+    for raw_roll in (0, (RAW_RAND_SCALE+4)//5-1, (RAW_RAND_SCALE+4)//5,
+                     RAW_RAND_SCALE//4-1, RAW_RAND_SCALE//4,
+                     RAW_RAND_SCALE//2-1, RAW_RAND_SCALE//2,
+                     3*RAW_RAND_SCALE//4-1, 3*RAW_RAND_SCALE//4,
+                     RAW_RAND_SCALE-1):
+        rows.append(replay(raw,globals_,{"base":(21,23,25,27),
+            "baselevel":1,"level_min":1,"level_max":5,"init_num":20,
+            "lvup_point":4,"modai":100,"raw_rand":[raw_roll]*14}))
     return {"schema":"stoneage.pet.recovered25.wild_birth_preallocation.r1",
+        "field_numbers":FIELDS,"raw_rand_scale_candidate":RAW_RAND_SCALE,
+        "raw_rand_constant_witnesses":constant_witnesses,
         "exe_sha256":capture.EXE_SHA,"archive_sha256":capture.ARCHIVE_SHA,
         "globals":globals_,"cases":rows,"case_count":len(rows),
         "native_preallocation_execution":True,"native_allocation_executed":False,
