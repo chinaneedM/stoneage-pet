@@ -37,7 +37,7 @@ class TestPetRebirthBinaryScreen(unittest.TestCase):
 
     def test_trace_rejects_unpinned_symbol_set(self):
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
-            trace_calculation('00401000 <_Unrelated>:\\n 401000: ret')
+            trace_calculation('00401000 <_Unrelated>:\n 401000: ret')
 
     def test_distribution_rejects_missing_function_identity(self):
         with self.assertRaisesRegex(ValueError,"distribution function identity missing"):
@@ -47,4 +47,4 @@ class TestPetRebirthBinaryScreen(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"creation function missing"):
             trace_creation("")
         with self.assertRaisesRegex(ValueError,"creation function identity drift"):
-            trace_creation("0046e190 <_GetNewPet>:\\n 46e190: ret")
+            trace_creation("0046e190 <_GetNewPet>:\n 46e190: ret")
