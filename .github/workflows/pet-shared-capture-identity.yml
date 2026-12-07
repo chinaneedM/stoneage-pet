@@ -1,0 +1,38 @@
+name: PET shared capture identity factory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_capture_rebirth_factory.py'
+      - 'tests/test_pet_recovered25_capture_rebirth_factory.py'
+      - 'evidence/source-screen/recovered25-capture-rebirth-identity*.json'
+      - 'tools/pet_recovered25_rebirth_shared_session.py'
+      - '.github/workflows/pet-shared-capture-identity.yml'
+permissions:
+  contents: read
+jobs:
+  capture-factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 46eb236dc5722b808f5d3f8a8ecba273fc924e3f
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+          persist-credentials: false
+      - name: Verify native receipt and run existing coordinator capture/save
+        run: |
+          test "$(git hash-object evidence/source-screen/recovered25-capture-rebirth-identity.json)" = "ac7042094749e2bd7e6e69f0afd2ce3e3e2a0943"
+          test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+          test "$(git -C .shared-governance hash-object tools/stoneage_local_runtime_session_coordinator.py)" = "68f2cb97fa17613d0aafd021185324d1640d9746"
+          test "$(git -C .shared-governance hash-object tests/test_stoneage_local_runtime_session_coordinator.py)" = "17769260be8cbbe00d069568a4eac32045f5131a"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m unittest discover -s tests -p test_pet_recovered25_capture_rebirth_factory.py -v
