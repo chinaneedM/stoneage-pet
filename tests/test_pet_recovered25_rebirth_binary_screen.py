@@ -1,5 +1,5 @@
 import unittest
-from tools.pet_recovered25_rebirth_binary_screen import screen,screen_disassembly
+from tools.pet_recovered25_rebirth_binary_screen import screen,screen_disassembly,trace_calculation
 
 
 class TestPetRebirthBinaryScreen(unittest.TestCase):
@@ -34,3 +34,7 @@ class TestPetRebirthBinaryScreen(unittest.TestCase):
     def test_wrong_executable_rejected(self):
         with self.assertRaisesRegex(ValueError,"fingerprint"):
             screen(b"wrong source","")
+
+    def test_trace_rejects_unpinned_symbol_set(self):
+        with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+            trace_calculation('00401000 <_Unrelated>:\\n 401000: ret')

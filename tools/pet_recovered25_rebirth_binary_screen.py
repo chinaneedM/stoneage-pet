@@ -1,7 +1,7 @@
 """Read-only PET rebirth symbol and call-edge screen of a pinned preserved PE.
 
 The retained community descendant model is a comparison, not historical proof.
-Do not publish executable bytes, raw proprietary strings, or full disassembly.
+Do not publish executable bytes, raw proprietary strings, or full executable disassembly. Bounded arithmetic traces only.
 An absent exact symbol does not exclude an unnamed or differently named path.
 """
 from __future__ import annotations
@@ -95,10 +95,67 @@ def screen_disassembly(text):
     }
 
 
+# Exact identities from accepted PR351 artifact 16062618442.
+TRACE_PINS = {
+    "NPC_PetTransManGetAns": (0x44b170, 89, "ae4a345d95db6abcfc36bc4ef67bed8acbb51bc92b3cfe9823e1d1550114ac8d"),
+    "PETTRANS_getPetBase": (0x44b030, 102, "baba96c63df4f916856bf23473e8ea0d9c5a0a1f948ea1c55f4a806d467b8ded"),
+    "NPC_PetTransManStatus": (0x4c1a60, 726, "618192417fbe30103cf8d7f306d656d56e0f4d3c46d9077b3194d4d5a920b50d"),
+    "PETTRANS_PetTransManStatus": (0x44b280, 338, "15d107ceab163bcb129396dcfc65c624f33182f342dc957b681e6569d002957b"),
+    "GetNewPet": (0x46e190, 383, "17a65599367e420d14e1a98eaa1f5661e92ee575ae9671bd8d2ce3542a8d2007"),
+}
+CALL_PINS = (
+    ("NPC_PetTransManStatus", 0x4c1d48, "NPC_PetTransManGetAns"),
+    ("NPC_PetTransManStatus", 0x4c1ef9, "GetNewPet"),
+    ("PETTRANS_PetTransManStatus", 0x44b4bb, "GetNewPet"),
+)
+
+
+def trace_calculation(text):
+    """Preserve small arithmetic traces and three bounded argument windows.
+
+    A matching function fingerprint is not a formula proof. The report
+    contains decoded instruction metadata, never original executable bytes
+    or entire merchant/NPC functions.
+    """
+    functions = parse_disassembly(text)
+    selected = {}
+    for name, (address, count, digest) in TRACE_PINS.items():
+        candidates = [f for f in functions if normalized(f["symbol"]) == name]
+        if len(candidates) != 1:
+            raise ValueError("missing or ambiguous pinned function: " + name)
+        f = candidates[0]
+        ins = f["instructions"]
+        actual = hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest()
+        if (f["va"],len(ins),actual) != (address,count,digest):
+            raise ValueError("pinned instruction identity drift: " + name)
+        selected[name] = ins
+    windows = []
+    for caller, call_va, target in CALL_PINS:
+        ins = selected[caller]
+        hits = [i for i,(va,_) in enumerate(ins) if va == call_va]
+        if len(hits) != 1:
+            raise ValueError("missing or ambiguous call site")
+        i = hits[0]
+        m = CALL.match(ins[i][1])
+        if not m or int(m[1],16)!=TRACE_PINS[target][0] or normalized(m[2])!=target:
+            raise ValueError("call target identity drift")
+        windows.append({"caller":caller,"call_va":call_va,"target":target,
+                        "instructions":ins[max(0,i-40):i+12]})
+    return {"calculation": selected["NPC_PetTransManGetAns"],
+            "base_calculation": selected["PETTRANS_getPetBase"],
+            "caller_windows": windows,
+            "prior_artifact_id": 16062618442,
+            "prior_report_sha256":"e6b39103185a46a9741b7cc483a834ed3e5370a95f0f14e4f6197d6806c1502e",
+            "native_formula_verified": False,
+            "native_execution_verified": False}
+
+
 def screen(data, text):
     if hashlib.sha256(data).hexdigest()!=EXE_SHA:
         raise ValueError("preserved executable fingerprint mismatch")
-    return screen_disassembly(text)
+    report = screen_disassembly(text)
+    report["calculation_trace"] = trace_calculation(text)
+    return report
 
 
 def main():
