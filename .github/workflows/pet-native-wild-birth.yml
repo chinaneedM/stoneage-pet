@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/pet_recovered25_wild_birth_preflight.py'
       - 'tools/pet_recovered25_wild_birth_replay.py'
+      - 'tools/pet_recovered25_wild_creation_replay.py'
+      - 'evidence/source-screen/recovered25-wild-creation*.json'
       - '.github/workflows/pet-native-wild-birth.yml'
       - 'evidence/source-screen/recovered25-wild-birth-preflight*.json'
       - 'evidence/source-screen/recovered25-wild-birth-replay*.json'
@@ -111,10 +113,18 @@ jobs:
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_birth_replay --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-wild-birth-replay.json
           if test -f evidence/source-screen/recovered25-wild-birth-replay.json; then cmp /tmp/derived/pet-wild-birth-replay.json evidence/source-screen/recovered25-wild-birth-replay.json; fi
+      - name: Execute native default, allocation, compliance and initial HP
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_creation_replay --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-wild-creation.json
+          if test -f evidence/source-screen/recovered25-wild-creation.json; then cmp /tmp/derived/pet-wild-creation.json evidence/source-screen/recovered25-wild-creation.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pet-wild-birth-preflight
           path: |
             /tmp/derived/pet-wild-birth-preflight.json
             /tmp/derived/pet-wild-birth-replay.json
+            /tmp/derived/pet-wild-creation.json
           if-no-files-found: error
