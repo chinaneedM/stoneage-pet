@@ -1,0 +1,963 @@
+{
+  "accepted_creation_report_sha256": "cb6b373fd630c10c281a8e35d2d3ca989d67dba127c89e2d4ff6d5613d0524f5",
+  "actual_master_loader_executed": false,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "case_count": 6,
+  "cases": [
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 12,
+        "birth_fields_after": {
+          "allocpoint": 387455258,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 0,
+          "strength": 520,
+          "template": 88,
+          "toughness": 540,
+          "variable_ai": 0,
+          "vital": 500
+        },
+        "changed_records": [
+          12
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            12
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 12,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": 0,
+              "value": 0
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 0,
+              "value": 0
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 0,
+              "value": 0
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": 0,
+            "pet_flag": 0,
+            "tactics": 0
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 36,
+        "occupied_other_slots": [],
+        "work": {
+          "attack_power": 6,
+          "defence_power": 6,
+          "fix_dex": 6,
+          "fix_str": 6,
+          "fix_tough": 6,
+          "fix_vital": 5,
+          "max_hp": 36,
+          "quick": 6
+        }
+      },
+      "inputs": {
+        "base": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 387455258,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 0,
+        "strength": 520,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 500
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 0
+    },
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 13,
+        "birth_fields_after": {
+          "allocpoint": 303569178,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 1,
+          "strength": 520,
+          "template": 88,
+          "toughness": 540,
+          "variable_ai": 0,
+          "vital": 400
+        },
+        "changed_records": [
+          13
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            13
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 13,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": 17,
+              "value": 17
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 1,
+              "value": 1
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 2,
+              "value": 2
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": 17,
+            "pet_flag": 1,
+            "tactics": 2
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 32,
+        "occupied_other_slots": [
+          12
+        ],
+        "work": {
+          "attack_power": 6,
+          "defence_power": 6,
+          "fix_dex": 6,
+          "fix_str": 6,
+          "fix_tough": 6,
+          "fix_vital": 4,
+          "max_hp": 32,
+          "quick": 6
+        }
+      },
+      "inputs": {
+        "base": [
+          20,
+          25,
+          25,
+          25
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 303569178,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 1,
+        "strength": 520,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 4
+    },
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 14,
+        "birth_fields_after": {
+          "allocpoint": 303241498,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 2,
+          "strength": 420,
+          "template": 88,
+          "toughness": 540,
+          "variable_ai": 0,
+          "vital": 400
+        },
+        "changed_records": [
+          14
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            14
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 14,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": 100,
+              "value": 100
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 0,
+              "value": 0
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 7,
+              "value": 7
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": 100,
+            "pet_flag": 0,
+            "tactics": 7
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 31,
+        "occupied_other_slots": [
+          12,
+          13
+        ],
+        "work": {
+          "attack_power": 5,
+          "defence_power": 6,
+          "fix_dex": 6,
+          "fix_str": 5,
+          "fix_tough": 6,
+          "fix_vital": 4,
+          "max_hp": 31,
+          "quick": 6
+        }
+      },
+      "inputs": {
+        "base": [
+          20,
+          20,
+          25,
+          25
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 303241498,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 2,
+        "strength": 420,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 8
+    },
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 12,
+        "birth_fields_after": {
+          "allocpoint": 303240218,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 3,
+          "strength": 420,
+          "template": 88,
+          "toughness": 440,
+          "variable_ai": 0,
+          "vital": 400
+        },
+        "changed_records": [
+          12
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            12
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 12,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": -1,
+              "value": -1
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 1,
+              "value": 1
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 1,
+              "value": 1
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": -1,
+            "pet_flag": 1,
+            "tactics": 1
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 30,
+        "occupied_other_slots": [],
+        "work": {
+          "attack_power": 5,
+          "defence_power": 5,
+          "fix_dex": 6,
+          "fix_str": 5,
+          "fix_tough": 5,
+          "fix_vital": 4,
+          "max_hp": 30,
+          "quick": 6
+        }
+      },
+      "inputs": {
+        "base": [
+          20,
+          20,
+          20,
+          25
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 303240218,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 3,
+        "strength": 420,
+        "template": 88,
+        "toughness": 440,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 12
+    },
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 13,
+        "birth_fields_after": {
+          "allocpoint": 303240213,
+          "dexterity": 500,
+          "level": 1,
+          "modai": -7,
+          "petrank": 4,
+          "strength": 420,
+          "template": 88,
+          "toughness": 440,
+          "variable_ai": 0,
+          "vital": 400
+        },
+        "changed_records": [
+          13
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            13
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 13,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": 55,
+              "value": 55
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 1,
+              "value": 1
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 3,
+              "value": 3
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": 55,
+            "pet_flag": 1,
+            "tactics": 3
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 29,
+        "occupied_other_slots": [
+          12
+        ],
+        "work": {
+          "attack_power": 5,
+          "defence_power": 5,
+          "fix_dex": 5,
+          "fix_str": 5,
+          "fix_tough": 5,
+          "fix_vital": 4,
+          "max_hp": 29,
+          "quick": 5
+        }
+      },
+      "inputs": {
+        "base": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 303240213,
+        "dexterity": 500,
+        "level": 1,
+        "modai": -7,
+        "petrank": 4,
+        "strength": 420,
+        "template": 88,
+        "toughness": 440,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 16
+    },
+    {
+      "allocation": [
+        3,
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "creation": {
+        "allocated_index": 14,
+        "birth_fields_after": {
+          "allocpoint": 152049428,
+          "dexterity": 480,
+          "level": 1,
+          "modai": -7,
+          "petrank": 5,
+          "strength": 360,
+          "template": 88,
+          "toughness": 500,
+          "variable_ai": 0,
+          "vital": 220
+        },
+        "changed_records": [
+          14
+        ],
+        "events": [
+          "allocated",
+          "compliance_entry",
+          "compliance_return",
+          "hp_initialized"
+        ],
+        "fixed_ai": 0,
+        "full_return": {
+          "actual_return": true,
+          "changed_records": [
+            14
+          ],
+          "char_writes": {
+            "act_condition": {
+              "call_va": 4638311,
+              "key": 2,
+              "source_empty": true
+            },
+            "tactics_option": {
+              "call_va": 4638260,
+              "key": 1,
+              "source_empty": true
+            }
+          },
+          "index": 14,
+          "int_writes": {
+            "capture_default": {
+              "call_va": 4638404,
+              "key": 78,
+              "stored": 1,
+              "value": 1
+            },
+            "pet_flag": {
+              "call_va": 4638368,
+              "key": 83,
+              "stored": 0,
+              "value": 0
+            },
+            "tactics": {
+              "call_va": 4638198,
+              "key": 84,
+              "stored": 5,
+              "value": 5
+            },
+            "tail_int": {
+              "call_va": 4638581,
+              "key": 192,
+              "stored": -1,
+              "value": -1
+            }
+          },
+          "master_inputs": {
+            "capture_default": 1,
+            "pet_flag": 0,
+            "tactics": 5
+          }
+        },
+        "helper_adapters": {
+          "bounded_string_copy": 2,
+          "callback_resolution_from_original_registry": 20,
+          "memcpy": 1,
+          "memset": 82
+        },
+        "hp": 22,
+        "occupied_other_slots": [
+          12,
+          13
+        ],
+        "work": {
+          "attack_power": 4,
+          "defence_power": 5,
+          "fix_dex": 4,
+          "fix_str": 4,
+          "fix_tough": 5,
+          "fix_vital": 2,
+          "max_hp": 22,
+          "quick": 4
+        }
+      },
+      "inputs": {
+        "base": [
+          11,
+          17,
+          23,
+          19
+        ],
+        "baselevel": 1,
+        "init_num": 20,
+        "level_max": 5,
+        "level_min": 1,
+        "lvup_point": 4,
+        "modai": -7,
+        "raw_rand": [
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736,
+          2147483647,
+          0,
+          536870912,
+          1073741824,
+          1610612736
+        ]
+      },
+      "native": {
+        "allocpoint": 152049428,
+        "dexterity": 480,
+        "level": 1,
+        "modai": -7,
+        "petrank": 5,
+        "strength": 360,
+        "template": 88,
+        "toughness": 500,
+        "variable_ai": 0,
+        "vital": 220
+      },
+      "offsets": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "prior_case": 20
+    }
+  ],
+  "complete_ordinary_creator_return_executed": true,
+  "empty_variant_string_inputs": true,
+  "equipment_or_drop_cases_verified": false,
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "historical_official_deployment_verified": false,
+  "native_rng_generator_executed": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "schema": "stoneage.pet.recovered25.wild_creation_return.r1"
+}
