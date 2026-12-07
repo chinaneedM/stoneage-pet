@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_rebirth_total_replay.py'
+      - 'tools/pet_recovered25_x87_control_screen.py'
+      - 'tests/test_pet_recovered25_x87_control_screen.py'
       - 'tools/pet_recovered25_rebirth_binary_screen.py'
       - 'tests/test_pet_recovered25_rebirth_binary_screen.py'
       - '.github/workflows/pet-recovered25-rebirth-binary.yml'
@@ -20,6 +22,7 @@ jobs:
       - name: Verify bounded parser and descendant baseline
         run: |
           python3 -m unittest discover -s tests -p test_pet_recovered25_rebirth_binary_screen.py -v
+          python3 -m unittest discover -s tests -p test_pet_recovered25_x87_control_screen.py -v
           python3 -m unittest discover -s tests -p test_pet_descendant_rebirth.py -v
           test "$(git hash-object evidence/source-screen/descendant-rebirth-static-core.json)" = "bc28f430238772778a3be3bdb6e8d528960d2273"
       - name: Install archive extractor
@@ -104,10 +107,18 @@ jobs:
           "$RUNNER_TEMP/pet-rebirth/bin/pip" install unicorn==2.1.4
           "$RUNNER_TEMP/pet-rebirth/bin/python" -m tools.pet_recovered25_rebirth_total_replay \
             --exe "${files[0]}" | tee /tmp/derived/pet-rebirth-total-replay.json
+      - name: Locate startup x87 control word writers and call paths
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          python3 -m tools.pet_recovered25_x87_control_screen --exe "${files[0]}" \
+            > /tmp/derived/pet-x87-control-screen.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-rebirth-binary-screen
           path: |
             /tmp/derived/pet-rebirth-binary-screen.json
             /tmp/derived/pet-rebirth-total-replay.json
+            /tmp/derived/pet-x87-control-screen.json
           if-no-files-found: error
