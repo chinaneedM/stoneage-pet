@@ -1,0 +1,734 @@
+{
+  "cases": 15,
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "external_state_callbacks_stubbed": true,
+  "full_native_rebirth_execution_verified": false,
+  "native_creation_body_executed_in_this_replay": true,
+  "native_total_executed": true,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "outer_dialogue_eligibility_verified": false,
+  "reports": [
+    {
+      "fixture": "first_718",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 14,
+      "native_total_calls": 1,
+      "owner_field_writes": {
+        "3": "owner-key",
+        "4": "owner-name",
+        "owner_index": 7
+      },
+      "prior_count_after": 1,
+      "remaining_helper_slots": [],
+      "remaining_item_ids": [
+        19624,
+        19633,
+        19671,
+        19688
+      ],
+      "result": 1,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ],
+        [
+          "set_int",
+          11,
+          90,
+          -1
+        ],
+        [
+          "delete_item",
+          1
+        ],
+        [
+          "delete_item",
+          2
+        ],
+        [
+          "delete_item",
+          3
+        ],
+        [
+          "delete_item",
+          4
+        ],
+        [
+          "delete_item",
+          7
+        ],
+        [
+          "delete_item",
+          8
+        ],
+        [
+          "event",
+          71
+        ]
+      ],
+      "target_field_writes": {
+        "10": 321,
+        "13": 400,
+        "14": 520,
+        "15": 740,
+        "16": 780,
+        "23": 7,
+        "54": 3,
+        "61": 286728997,
+        "65": 1,
+        "79": 1,
+        "8": 1,
+        "90": -1
+      }
+    },
+    {
+      "fixture": "first_401",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 14,
+      "native_total_calls": 1,
+      "owner_field_writes": {
+        "3": "owner-key",
+        "4": "owner-name",
+        "owner_index": 7
+      },
+      "prior_count_after": 1,
+      "remaining_helper_slots": [],
+      "remaining_item_ids": [
+        19624,
+        19633,
+        19671,
+        19688
+      ],
+      "result": 1,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ],
+        [
+          "set_int",
+          11,
+          90,
+          -1
+        ],
+        [
+          "delete_item",
+          1
+        ],
+        [
+          "delete_item",
+          2
+        ],
+        [
+          "delete_item",
+          3
+        ],
+        [
+          "delete_item",
+          4
+        ],
+        [
+          "delete_item",
+          7
+        ],
+        [
+          "delete_item",
+          8
+        ],
+        [
+          "event",
+          71
+        ]
+      ],
+      "target_field_writes": {
+        "10": 321,
+        "13": 400,
+        "14": 520,
+        "15": 740,
+        "16": 780,
+        "23": 7,
+        "54": 3,
+        "61": 286728997,
+        "65": 1,
+        "79": 1,
+        "8": 1,
+        "90": -1
+      }
+    },
+    {
+      "fixture": "second_401",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 14,
+      "native_total_calls": 1,
+      "owner_field_writes": {
+        "3": "owner-key",
+        "4": "owner-name",
+        "owner_index": 7
+      },
+      "prior_count_after": 2,
+      "remaining_helper_slots": [],
+      "remaining_item_ids": [
+        19624,
+        19633,
+        19671,
+        19688
+      ],
+      "result": 1,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ],
+        [
+          "set_int",
+          11,
+          90,
+          -1
+        ],
+        [
+          "delete_item",
+          1
+        ],
+        [
+          "delete_item",
+          2
+        ],
+        [
+          "delete_item",
+          3
+        ],
+        [
+          "delete_item",
+          4
+        ],
+        [
+          "delete_item",
+          7
+        ],
+        [
+          "delete_item",
+          8
+        ],
+        [
+          "event",
+          71
+        ]
+      ],
+      "target_field_writes": {
+        "10": 321,
+        "13": 400,
+        "14": 520,
+        "15": 740,
+        "16": 780,
+        "23": 7,
+        "54": 3,
+        "61": 286728997,
+        "65": 1,
+        "79": 2,
+        "8": 1,
+        "90": -1
+      }
+    },
+    {
+      "fixture": "second_reject_718",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 0,
+      "owner_field_writes": {},
+      "prior_count_after": 1,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "no_helper",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 0,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "wrong_level",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 0,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1,
+        2
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "wrong_owner_key",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 0,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "wrong_owner_name",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 0,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "scan_later_valid",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 14,
+      "native_total_calls": 1,
+      "owner_field_writes": {
+        "3": "owner-key",
+        "4": "owner-name",
+        "owner_index": 7
+      },
+      "prior_count_after": 1,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19633,
+        19671,
+        19688
+      ],
+      "result": 1,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          3
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ],
+        [
+          "set_int",
+          11,
+          90,
+          -1
+        ],
+        [
+          "delete_item",
+          1
+        ],
+        [
+          "delete_item",
+          2
+        ],
+        [
+          "delete_item",
+          3
+        ],
+        [
+          "delete_item",
+          4
+        ],
+        [
+          "delete_item",
+          7
+        ],
+        [
+          "delete_item",
+          8
+        ],
+        [
+          "event",
+          71
+        ]
+      ],
+      "target_field_writes": {
+        "10": 321,
+        "13": 400,
+        "14": 520,
+        "15": 740,
+        "16": 780,
+        "23": 7,
+        "54": 3,
+        "61": 286728997,
+        "65": 1,
+        "79": 1,
+        "8": 1,
+        "90": -1
+      }
+    },
+    {
+      "fixture": "no_target_slot",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 1,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "no_template",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 1,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "delete_rejected",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 1,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        1
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ]
+      ],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "creation_rejected_after_delete",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 1,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ]
+      ],
+      "target_field_writes": {}
+    },
+    {
+      "fixture": "same_id_multiple_slots",
+      "native_creation_calls": 1,
+      "native_creation_random_calls": 14,
+      "native_total_calls": 1,
+      "owner_field_writes": {
+        "3": "owner-key",
+        "4": "owner-name",
+        "owner_index": 7
+      },
+      "prior_count_after": 1,
+      "remaining_helper_slots": [
+        3
+      ],
+      "remaining_item_ids": [
+        19624,
+        19633,
+        19671,
+        19688
+      ],
+      "result": 1,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "delete_helper",
+          2
+        ],
+        [
+          "create",
+          11,
+          0,
+          [
+            19,
+            21,
+            36,
+            36
+          ]
+        ],
+        [
+          "set_int",
+          11,
+          90,
+          -1
+        ],
+        [
+          "delete_item",
+          1
+        ],
+        [
+          "delete_item",
+          2
+        ],
+        [
+          "delete_item",
+          3
+        ],
+        [
+          "delete_item",
+          4
+        ],
+        [
+          "delete_item",
+          7
+        ],
+        [
+          "delete_item",
+          8
+        ],
+        [
+          "event",
+          71
+        ]
+      ],
+      "target_field_writes": {
+        "10": 321,
+        "13": 400,
+        "14": 520,
+        "15": 740,
+        "16": 780,
+        "23": 7,
+        "54": 3,
+        "61": 286728997,
+        "65": 1,
+        "79": 1,
+        "8": 1,
+        "90": -1
+      }
+    },
+    {
+      "fixture": "later_same_id_delete_failure",
+      "native_creation_calls": 0,
+      "native_creation_random_calls": 0,
+      "native_total_calls": 1,
+      "owner_field_writes": {},
+      "prior_count_after": 0,
+      "remaining_helper_slots": [
+        2
+      ],
+      "remaining_item_ids": [
+        19624,
+        19625,
+        19628,
+        19629,
+        19632,
+        19633,
+        19671,
+        19672,
+        19687,
+        19688
+      ],
+      "result": 0,
+      "side_effect_calls": [
+        [
+          "delete_helper",
+          1
+        ],
+        [
+          "delete_helper",
+          2
+        ]
+      ],
+      "target_field_writes": {}
+    }
+  ],
+  "schema": "stoneage.pet.recovered25.rebirth_native_chain_replay.r1"
+}
