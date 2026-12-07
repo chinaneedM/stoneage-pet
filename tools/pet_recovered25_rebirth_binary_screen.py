@@ -213,12 +213,60 @@ def trace_distribution(text):
             "official_closures":0}
 
 
+def trace_creation(text):
+    """Preserve the exact GetNewPet function's bounded decoded trace.
+
+    The previous report omitted moves, branch joins and setter arguments.
+    Retain those instructions to recover actual initialization semantics,
+    including calls that may overwrite or preserve saved pet fields.
+    The trace is not a state-transition proof.
+    """
+    name="GetNewPet"
+    address,count,digest=TRACE_PINS[name]
+    matches=[f for f in parse_disassembly(text) if normalized(f["symbol"])==name]
+    if len(matches)!=1:
+        raise ValueError("creation function missing or ambiguous")
+    f=matches[0]
+    ins=f["instructions"]
+    actual=hashlib.sha256(json.dumps(ins,separators=(",",":")).encode()).hexdigest()
+    if (f["va"],len(ins),actual)!=(address,count,digest):
+        raise ValueError("creation function identity drift")
+    if not ins or len(ins)>512 or ins[0][0]!=address:
+        raise ValueError("creation instruction scope drift")
+    by_va=dict(ins)
+    if len(by_va)!=len(ins):
+        raise ValueError("duplicate creation instruction address")
+    branches=[]
+    calls=[]
+    for i,(va,t) in enumerate(ins):
+        m=CALL.match(t)
+        if m:
+            calls.append({"call_va":va,"target_va":int(m[1],16),
+                          "target_symbol":m[2]})
+        jump=re.match(r"^(j[a-z]+)\s+(?:0x)?([0-9a-fA-F]+)(?:\s|$)",t)
+        if jump:
+            target=int(jump[2],16)
+            branches.append({"va":va,"mnemonic":jump[1],"target_va":target,
+                             "target_inside_function":target in by_va,
+                             "fallthrough_va":ins[i+1][0] if i+1<len(ins) else None})
+    return {"schema":"stoneage.pet.recovered25.rebirth_creation_trace.r1",
+            "entry_va":address,"instruction_count":count,
+            "decoded_instruction_sha256":actual,
+            "instructions":ins,"direct_calls":calls,"branches":branches,
+            "native_random_offsets_verified":False,
+            "native_rank_selection_verified":False,
+            "native_state_setters_verified":False,
+            "full_native_rebirth_execution_verified":False,
+            "official_closures":0}
+
+
 def screen(data, text):
     if hashlib.sha256(data).hexdigest()!=EXE_SHA:
         raise ValueError("preserved executable fingerprint mismatch")
     report = screen_disassembly(text)
     report["calculation_trace"] = trace_calculation(text)
     report["distribution_trace"] = trace_distribution(text)
+    report["creation_trace"] = trace_creation(text)
     return report
 
 
