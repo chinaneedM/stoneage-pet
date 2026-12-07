@@ -101,7 +101,7 @@ class TestBoundedLifecycle(unittest.TestCase):
                     MappingProxyType({"level":target.level,"hp":10,"max_hp":100,
                        "mp":0,"max_mp":0,"rename_flag":0,"free_name":"",
                        "attack":target.attack,"defense":target.defense,
-                       "quick":target.quick,"name":target.name}),(),growth)
+                       "quick":target.quick,"name":f"fixture-pet-{template}"}),(),growth)
             context,result = coordinator.resolve_persistent_capture_round(
                 context,commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
                                   eid:BattleCommand(BATTLE_COM_WAIT)},
