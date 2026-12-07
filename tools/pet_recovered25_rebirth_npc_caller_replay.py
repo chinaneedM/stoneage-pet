@@ -2,7 +2,8 @@
 
 Controlled external callbacks model character/pet/item reads, removal and
 creation outcomes. The actual GetNewPet body is separately replayed by the
-existing creation test; here its boundary is checked, not executed again.
+existing creation test; optional --native-creation also executes the real body
+in the same CPU context, asserting the external state callback sequence.
 Outer NPC dialogue eligibility, real setters, RNG and persistence remain open.
 """
 import argparse
@@ -88,7 +89,7 @@ def expected(f):
     return 1,events,allocation
 
 
-def replay(data):
+def replay(data, *, native_creation=False):
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EBP,UC_X86_REG_ESP,
         UC_X86_REG_EIP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW,UC_X86_REG_FPSW)
@@ -119,6 +120,28 @@ def replay(data):
                 return bytes(s)
             s.append(c)
         raise AssertionError("unterminated synthetic string")
+    # The joined mode uses the same native template table accesses and RNG
+    # scaling verified in the standalone creation replay. Only external
+    # character/inventory/RNG functions remain controlled callbacks.
+    enemy,template=scratch+0x2000,scratch+0x4000
+    def write_i(addr,val):
+        cpu.mem_write(addr,struct.pack("<I",val&0xffffffff))
+    if native_creation:
+        for addr,val in ((0x5d37c8,1),(0x5d37b8,enemy),
+                         (0x5d37e8,1),(0x5d37d8,template),(template+4,20)):
+            write_i(addr,val)
+    thresholds=(130,100,95,85,80,0)
+    # Exact dyadic midpoint of each verified bucket: floor(5*r/2**31)-2
+    # for offsets, floor(4*r/2**31) for allocation destinations.
+    offset_pattern=(-2,2,-1,1)
+    destination_pattern=(0,1,2,3,0,1,2,3,0,1)
+    random_values=[((2*(v+2)+1)*(2**31))//10 for v in offset_pattern]
+    random_values += [((2*v+1)*(2**31))//8 for v in destination_pattern]
+    creation_events=[]
+    creation_calls=[]
+    draws=[]
+    target_fields={}
+    owner_fields={}
     events=[]
     total_calls=[]
     f={}
@@ -135,10 +158,68 @@ def replay(data):
             assert actual==(min(sum(HELPER_COMPONENTS),150),sum(TARGET_COMPONENTS),130,0,f["prior"])
             total_calls.append(actual)
             return
-        if 0x4c1a60<=address<0x4c26b0 or 0x44b170<address<0x44b280:
+        if native_creation and address==0x46e190:
+            assert (arg(0),arg(1),arg(2))==(OWNER,TARGET,0)
+            vals=tuple(read_i(arg(3)+4*i) for i in range(4))
+            events.append(("create",TARGET,0,vals))
+            creation_calls.append(vals)
+            # Inject a template-index rejection at the creation boundary,
+            # not a claim that normal gameplay can corrupt this table.
+            write_i(enemy+0x13c,-1 if f["creation_failure"] else 0)
+            if not f["creation_failure"]:
+                draws.extend(random_values)
+            return
+        if (0x4c1a60<=address<0x4c26b0 or 0x44b170<address<0x44b280
+                or native_creation and 0x46e190<address<0x46e7e0):
             return
         ret=0
-        if address==0x42db90:
+        return_va,=struct.unpack("<I",cpu.mem_read(esp,4))
+        from_creation=native_creation and 0x46e190<=return_va<0x46e7e0
+        if from_creation:
+            if address==0x55b030:
+                if not draws:
+                    raise AssertionError("unexpected joined RNG call")
+                ret=draws.pop(0)
+                creation_events.append(("rand",ret))
+            elif address==0x42dcf0:
+                assert arg(2)==TARGET
+                key,val=arg(3),arg(4)
+                target_fields[key]=val
+                if key==79:
+                    state["prior"]=val
+                creation_events.append(("set_int",key,val))
+            elif address==0x4337d0:
+                creation_events.append(("max_exp",arg(0),arg(1)))
+            elif address==0x438840:
+                assert arg(0)==TARGET
+                creation_events.append(("compliance",TARGET))
+            elif address==0x42ddc0:
+                assert (arg(2),arg(3))==(TARGET,13)
+                ret=321
+                creation_events.append(("get_work",13))
+            elif address==0x42d960:
+                assert arg(2)==OWNER
+                ret=1
+                creation_events.append(("owner_check",OWNER))
+            elif address==0x42de30:
+                assert (arg(2),arg(3),arg(4))==(TARGET,83,OWNER)
+                owner_fields["owner_index"]=OWNER
+                creation_events.append(("set_work",83,OWNER))
+            elif address==0x42dc30:
+                assert arg(2)==OWNER and arg(3) in (0,2)
+                ret=owner_key if arg(3)==2 else owner_name
+                creation_events.append(("get_char",arg(3)))
+            elif address==0x42df10:
+                assert arg(2)==TARGET
+                owner_fields[str(arg(3))]=cstr(arg(4)).decode("ascii")
+                creation_events.append(("set_char",arg(3),arg(4)))
+            elif address==0x42db90:
+                assert (arg(0),arg(1))==(TARGET,79)
+                ret=state["prior"]
+                creation_events.append(("get_int",79))
+            else:
+                raise AssertionError(f"unexpected joined creation callback {address:#x}")
+        elif address==0x42db90:
             who,key=arg(0),arg(1)
             if who==TARGET:
                 ret={53:TARGET_ID,61:pack(TARGET_COMPONENTS),65:0,8:130,79:state["prior"]}[key]
@@ -190,6 +271,8 @@ def replay(data):
         elif address==0x42dcf0:
             assert (arg(2),arg(3),arg(4))==(TARGET,90,-1)
             events.append(("set_int",TARGET,90,-1))
+            if native_creation:
+                target_fields[90]=-1
         elif address==0x42e2e0:
             assert arg(2)==OWNER and 0<=arg(3)<20
             ret=inventory.get(arg(3),-1)
@@ -228,6 +311,11 @@ def replay(data):
     reports=[]
     for f in fixtures():
         events.clear()
+        creation_events.clear()
+        creation_calls.clear()
+        draws.clear()
+        target_fields.clear()
+        owner_fields.clear()
         total_calls.clear()
         slots.clear()
         pets.clear()
@@ -251,13 +339,47 @@ def replay(data):
                 or cpu.reg_read(UC_X86_REG_EAX)!=result or events!=expected_events
                 or cpu.reg_read(UC_X86_REG_FPCW)!=0x037f):
             raise AssertionError(f"{f['name']}: actual {events}, expected {expected_events}, result={cpu.reg_read(UC_X86_REG_EAX)}")
-        reports.append({"fixture":f["name"],"result":result,
+        joined_details={}
+        if native_creation:
+            expected_creation=[]
+            expected_fields={}
+            expected_owner={}
+            invoked=any(event[0]=="create" for event in expected_events)
+            if invoked and result:
+                post=tuple(v+d for v,d in zip(allocation,offset_pattern))
+                rank=next(i for i,v in enumerate(thresholds) if sum(post)>=v)
+                allocated=tuple(v+destination_pattern.count(i) for i,v in enumerate(post))
+                expected_creation=[("rand",v) for v in random_values[:4]]
+                expected_creation.extend([("set_int",61,pack(post)),("set_int",65,rank)])
+                expected_creation.extend(("rand",v) for v in random_values[4:])
+                expected_creation.extend(("set_int",13+i,v*20) for i,v in enumerate(allocated))
+                expected_creation.extend([("max_exp",TARGET,0),("set_int",8,1),
+                    ("set_int",23,7),("compliance",TARGET),("get_work",13),
+                    ("set_int",10,321),("owner_check",OWNER),("set_work",83,OWNER),
+                    ("get_char",2),("set_char",3,owner_key),("get_char",0),
+                    ("set_char",4,owner_name),("set_int",54,3),
+                    ("get_int",79),("set_int",79,f["prior"]+1)])
+                expected_fields={event[1]:event[2] for event in expected_creation if event[0]=="set_int"}
+                expected_fields[90]=-1
+                expected_owner={"owner_index":OWNER,"3":"owner-key","4":"owner-name"}
+            if (creation_calls!=([allocation] if invoked else [])
+                    or creation_events!=expected_creation or draws
+                    or target_fields!=expected_fields or owner_fields!=expected_owner
+                    or state["prior"]!=f["prior"]+int(bool(result))):
+                raise AssertionError(f"joined creation mismatch {f['name']}: {creation_events}, fields={target_fields}")
+            joined_details={"native_creation_calls":len(creation_calls),
+                "native_creation_random_calls":sum(e[0]=="rand" for e in creation_events),
+                "target_field_writes":{str(k):v for k,v in target_fields.items()},
+                "owner_field_writes":owner_fields.copy(),
+                "prior_count_after":state["prior"]}
+        reports.append({"fixture":f["name"],"result":result,**joined_details,
             "native_total_calls":len(total_calls),"side_effect_calls":list(events),
             "remaining_helper_slots":sorted(i for i in slots if i!=0),
             "remaining_item_ids":[ITEM_IDS[i] for i in sorted(inventory)]})
-    return {"schema":"stoneage.pet.recovered25.rebirth_npc_caller_replay.r1",
+    return {"schema":("stoneage.pet.recovered25.rebirth_native_chain_replay.r1" if native_creation else
+                      "stoneage.pet.recovered25.rebirth_npc_caller_replay.r1"),
         "exe_sha256":EXE_SHA,"cases":len(reports),"reports":reports,
-        "native_total_executed":True,"native_creation_body_executed_in_this_replay":False,
+        "native_total_executed":True,"native_creation_body_executed_in_this_replay":native_creation,
         "external_state_callbacks_stubbed":True,"outer_dialogue_eligibility_verified":False,
         "full_native_rebirth_execution_verified":False,"official_closures":0,
         "original_assets_published":False}
@@ -266,8 +388,9 @@ def replay(data):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--exe",type=Path,required=True)
+    ap.add_argument("--native-creation",action="store_true")
     args=ap.parse_args()
-    print(json.dumps(replay(args.exe.read_bytes()),indent=2,sort_keys=True))
+    print(json.dumps(replay(args.exe.read_bytes(),native_creation=args.native_creation),indent=2,sort_keys=True))
 
 
 if __name__=="__main__":
