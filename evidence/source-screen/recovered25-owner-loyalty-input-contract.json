@@ -1,0 +1,47 @@
+{
+  "schema": "stoneage.pet.recovered25.owner_loyalty_input_contract.r1",
+  "scope": "bounded native consumption and convergent descendant initialization; no new native run",
+  "governance_head": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "pet_base": "7cba7741e702bc5f7666e9fdb08313f8886d8b82",
+  "native": {
+    "owner_count_int_field": 79,
+    "effective_charm_work_field": 34,
+    "owner_count_receipt_blob": "4a96fbf079574deacf84fa82891c4cf49d1cb96e",
+    "owner_order_blob": "c28fbcf172eae5b1d8b7168f082346463318b2d6",
+    "qualification": "Owner count and effective charm were externally injected in controlled native probes; no natural owner creation/loaded save proof."
+  },
+  "descendant_sources": [
+    {
+      "repo": "BismarckDD/stoneage",
+      "commit": "999ffdf1d220ec6666eb65339180689c9caf1876",
+      "path": "server/gmsv/char/char.c",
+      "blob": "3e35bf55c66a9155f6af47ce383341ef061ac8aa",
+      "init_line": 3822,
+      "serialized_transmigration_blob": "5f646eba671b39f5e90f53e3a95cbcc70ff56975"
+    },
+    {
+      "repo": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/char.c",
+      "blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+      "init_line": 3741,
+      "serialized_transmigration_blob": "783b8803333bf3a63320b4379519a69b377e9037"
+    },
+    {
+      "repo": "iriselia/StoneAge",
+      "commit": "9e6c8ce2cd8ed532a7157773acd1c61582c178b5",
+      "path": "Source/gmsv/char/char.c",
+      "blob": "8006ca9b06bead422335273537278cb058fd2e91",
+      "init_line": 3637,
+      "serialized_transmigration_blob": "bc35f7313b6a4b65caec286105807e4dc7d21187"
+    }
+  ],
+  "local_binding": {
+    "owner_transmigration": "explicit PlayerState.fields.transmigrations, aligned with existing player transition output; missing never defaults to zero",
+    "player_transition_blob": "06d7a1b12fbd106d9a3476f404018e241bf27772",
+    "effective_charm": "explicit current WORKFIXCHARM only; raw CHAR_CHARM initialization supported by descendants but complete native equipment/compliance derivation not proven"
+  },
+  "official_closures": 0,
+  "original_assets_published": false,
+  "next": "Stop this bounded source audit. Reopen effective charm only with actual original compliance/equipment evidence or needed runnable integration. Review next material PET gap."
+}
