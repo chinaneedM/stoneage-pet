@@ -1,0 +1,494 @@
+{
+  "all_matching_work_keys": [],
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "candidate_formula_verified": false,
+  "candidate_keys": {
+    "candidate_work_fix_ai": 36,
+    "candidate_work_fix_charm": 34,
+    "level": 8,
+    "modai": 17,
+    "transmigration": 79,
+    "variable_ai": 18,
+    "work_owner": 83
+  },
+  "candidate_match_count": 14,
+  "capture_initial_ai_order_verified": false,
+  "case_count": 16,
+  "cases": [
+    {
+      "candidate_ai": 33,
+      "case": "baseline",
+      "created_index": 5,
+      "descendant_reference": 33,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 33,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 66,
+      "case": "owner_level",
+      "created_index": 5,
+      "descendant_reference": 66,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 40,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 66,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 66,
+      "case": "owner_charm",
+      "created_index": 5,
+      "descendant_reference": 66,
+      "inputs": {
+        "effective_charm": 60,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 66,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 66,
+      "case": "pet_level",
+      "created_index": 5,
+      "descendant_reference": 66,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 20,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 66,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 16,
+      "case": "modai",
+      "created_index": 5,
+      "descendant_reference": 16,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 100,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 100,
+        "35": 1,
+        "36": 16,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 38,
+      "case": "hidden_positive",
+      "created_index": 5,
+      "descendant_reference": 38,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 500
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 5,
+        "36": 38,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 27,
+      "case": "hidden_negative",
+      "created_index": 5,
+      "descendant_reference": 28,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": -500
+      },
+      "matches_candidate": false,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 27,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 34,
+      "case": "hidden_fraction_positive",
+      "created_index": 5,
+      "descendant_reference": 34,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 199
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 5,
+        "36": 34,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 31,
+      "case": "hidden_fraction_negative",
+      "created_index": 5,
+      "descendant_reference": 31,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": -199
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 1,
+        "36": 31,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 16,
+      "case": "zero_modai",
+      "created_index": 5,
+      "descendant_reference": 16,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 0,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 0,
+        "35": 1,
+        "36": 16,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 16,
+      "case": "negative_modai",
+      "created_index": 5,
+      "descendant_reference": 16,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": -1,
+        "owner_level": 20,
+        "owner_valid": true,
+        "pet_level": 40,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 0,
+        "35": 1,
+        "36": 16,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 100,
+      "case": "clamp_upper",
+      "created_index": 5,
+      "descendant_reference": 100,
+      "inputs": {
+        "effective_charm": 100,
+        "modai": 1,
+        "owner_level": 100,
+        "owner_valid": true,
+        "pet_level": 1,
+        "variable_ai": 10000
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 1,
+        "35": 5,
+        "36": 100,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 89,
+      "case": "cap_before_penalty",
+      "created_index": 5,
+      "descendant_reference": 90,
+      "inputs": {
+        "effective_charm": 100,
+        "modai": 1,
+        "owner_level": 100,
+        "owner_valid": true,
+        "pet_level": 1,
+        "variable_ai": -1000
+      },
+      "matches_candidate": false,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 1,
+        "35": 1,
+        "36": 89,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 0,
+      "case": "clamp_lower",
+      "created_index": 5,
+      "descendant_reference": 0,
+      "inputs": {
+        "effective_charm": 1,
+        "modai": 100,
+        "owner_level": 1,
+        "owner_valid": true,
+        "pet_level": 100,
+        "variable_ai": -10000
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 100,
+        "35": 1,
+        "36": 0,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 0,
+      "case": "no_owner",
+      "created_index": 5,
+      "descendant_reference": 0,
+      "inputs": {
+        "effective_charm": 30,
+        "modai": 50,
+        "owner_level": 20,
+        "owner_valid": false,
+        "pet_level": 40,
+        "variable_ai": 500
+      },
+      "matches_candidate": true,
+      "owner_index": -1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 50,
+        "35": 5,
+        "36": 0,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "candidate_ai": 55,
+      "case": "fraction_base",
+      "created_index": 5,
+      "descendant_reference": 55,
+      "inputs": {
+        "effective_charm": 17,
+        "modai": 23,
+        "owner_level": 13,
+        "owner_valid": true,
+        "pet_level": 19,
+        "variable_ai": 0
+      },
+      "matches_candidate": true,
+      "owner_index": 1,
+      "work_30_to_40": {
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 23,
+        "35": 1,
+        "36": 55,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0
+      }
+    }
+  ],
+  "descendant_char_c_blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+  "full_original_process_started": false,
+  "historical_official_deployment_verified": false,
+  "native_entry": 4425792,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "owner_state_injected_at_compliance_entry": true,
+  "owner_transmigration_bonus_tested": false,
+  "schema": "stoneage.pet.recovered25.native_loyalty_probe.r1",
+  "source_exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "world36_replay_blob": "1c490aea7548f7506e44473623aecd9e17799b19"
+}
