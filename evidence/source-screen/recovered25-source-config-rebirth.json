@@ -1,0 +1,60 @@
+{
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "cases": [
+    {
+      "case": "first_718",
+      "count": 1,
+      "level": 1,
+      "next_exp": 2,
+      "result": 1,
+      "save_roundtrip": true,
+      "status": "PASS"
+    },
+    {
+      "case": "first_401",
+      "count": 1,
+      "level": 1,
+      "next_exp": 2,
+      "result": 1,
+      "save_roundtrip": true,
+      "status": "PASS"
+    },
+    {
+      "case": "second_401",
+      "count": 2,
+      "level": 1,
+      "next_exp": 2,
+      "result": 1,
+      "save_roundtrip": true,
+      "status": "PASS"
+    },
+    {
+      "case": "second_reject_718",
+      "result": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "no_helper",
+      "result": 0,
+      "status": "PASS"
+    }
+  ],
+  "controlled_roster_and_rolls": true,
+  "enemybase_rows": 988,
+  "enemybase_sha256": "1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7",
+  "exp_rows": 199,
+  "exp_sha256": "567569dce769ef6a2ae282297890bb5619cbb418acf2987a8b00062e0e137240",
+  "helper_template_presence": {
+    "401": true,
+    "718": true
+  },
+  "historical_official_deployment_verified": false,
+  "level_one_next_exp": 2,
+  "native_base_regression_vectors": 8,
+  "natural_level_or_acquisition_verified": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "original_full_process_started": false,
+  "schema": "stoneage.pet.recovered25.source_config_rebirth.r1",
+  "target_template_exists": true
+}
