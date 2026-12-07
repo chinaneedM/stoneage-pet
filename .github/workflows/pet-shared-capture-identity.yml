@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/pet_recovered25_capture_rebirth_factory.py'
       - 'tests/test_pet_recovered25_capture_rebirth_factory.py'
+      - 'tests/test_pet_recovered25_lifecycle.py'
+      - 'tools/pet_recovered25_rebirth_base_projection.py'
+      - 'tools/pet_recovered25_rebirth_offline_transition.py'
       - 'evidence/source-screen/recovered25-capture-rebirth-identity*.json'
       - 'tools/pet_recovered25_rebirth_shared_session.py'
       - '.github/workflows/pet-shared-capture-identity.yml'
@@ -36,3 +39,4 @@ jobs:
           test "$(git -C .shared-governance hash-object tools/stoneage_local_runtime_session_coordinator.py)" = "68f2cb97fa17613d0aafd021185324d1640d9746"
           test "$(git -C .shared-governance hash-object tests/test_stoneage_local_runtime_session_coordinator.py)" = "17769260be8cbbe00d069568a4eac32045f5131a"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m unittest discover -s tests -p test_pet_recovered25_capture_rebirth_factory.py -v
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m unittest discover -s tests -p test_pet_recovered25_lifecycle.py -v
