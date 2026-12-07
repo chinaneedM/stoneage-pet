@@ -1,0 +1,103 @@
+name: PET recovered25 native base combat projection
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_base_projection.py'
+      - '.github/workflows/pet-native-base-projection.yml'
+permissions:
+  contents: read
+jobs:
+  base-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 46eb236dc5722b808f5d3f8a8ecba273fc924e3f
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            research/recovered
+          persist-credentials: false
+      - name: Verify exact shared replay and original receipt
+        run: |
+          test "$(git -C .shared-governance hash-object tools/stoneage_player_growth_model.py)" = "7cc480687c5f096155eacc44fb2b73b9fda412bc"
+          test "$(git hash-object evidence/source-screen/recovered25-native-exp-setter.json)" = "b174c8a83b7d9af5506373025fb18f6441e84396"
+          test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+          test "$(git -C .shared-governance hash-object tools/stoneage_capture_roster_source.py)" = "1c490aea7548f7506e44473623aecd9e17799b19"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-STAGE-A-WORLD36-CAPTURE-ROSTER-SOURCE-R1.json)" = "57188e87663adc8c26791adc38840fe51f2f60f7"
+      - name: Install archive extractor
+        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      # Exact existing extraction recipe from governance 46eb236dc5722b808f5d3f8a8ecba273fc924e3f.
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            with op.open(req,timeout=60) as r:
+              info=json.load(r)['response']['file_info']
+            if str(info.get('hash','')).lower()!=expected[key]:
+              raise SystemExit('metadata hash changed')
+            with op.open(
+              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          get('ev7l29fw77891go','001')
+          get('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          mkdir -p /tmp/sa25/out
+          ulimit -c 0
+          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Execute actual native compliance and compare shared base stats
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          mkdir -p /tmp/derived
+          python3 -m venv "$RUNNER_TEMP/pet-exp"
+          "$RUNNER_TEMP/pet-exp/bin/pip" install unicorn==2.1.4
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_native_base_projection \
+            --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-base-projection.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-base-projection
+          path: /tmp/derived/pet-native-base-projection.json
+          if-no-files-found: error
