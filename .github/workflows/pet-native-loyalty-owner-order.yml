@@ -5,8 +5,11 @@ on:
     paths:
       - 'tools/pet_recovered25_native_loyalty_owner_order.py'
       - 'tools/pet_recovered25_loyalty_model.py'
+      - 'tools/pet_recovered25_loyalty_input_replay.py'
+      - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
       - 'tests/test_pet_recovered25_loyalty_model.py'
       - 'evidence/source-screen/recovered25-native-loyalty-owner-order*.json'
+      - 'evidence/source-screen/recovered25-loyalty-input-replay*.json'
       - '.github/workflows/pet-native-loyalty-owner-order.yml'
 permissions:
   contents: read
@@ -35,6 +38,7 @@ jobs:
           test "$(git hash-object evidence/source-screen/recovered25-native-loyalty-probe.json)" = "1a71e601fea2f0bad22710279261cdd5400c21b3"
           test "$(git hash-object evidence/source-screen/recovered25-native-loyalty-x87.json)" = "c691e348f5fce489e434e0d977261490b6a8dbd6"
           test "$(git hash-object evidence/source-screen/recovered25-native-loyalty-owner-boundary.json)" = "4a96fbf079574deacf84fa82891c4cf49d1cb96e"
+          test "$(git hash-object evidence/source-screen/recovered25-rebirth-native-chain-replay.json)" = "fc59bcff215319f21f0cfcb44146d596f312dd8d"
           test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
           test "$(git -C .shared-governance hash-object tools/stoneage_capture_roster_source.py)" = "1c490aea7548f7506e44473623aecd9e17799b19"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-STAGE-A-WORLD36-CAPTURE-ROSTER-SOURCE-R1.json)" = "57188e87663adc8c26791adc38840fe51f2f60f7"
@@ -93,7 +97,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Verify native owner bonus constant and clamp order
+      - name: Replay native loyalty arithmetic and state flow
         run: |
           set -euo pipefail
           PYTHONPATH="$GITHUB_WORKSPACE" python3 -m unittest discover -s tests -p test_pet_recovered25_loyalty_model.py -v
@@ -105,8 +109,16 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_native_loyalty_owner_order \
             --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-loyalty-owner-order.json
           cmp /tmp/derived/pet-native-loyalty-owner-order.json evidence/source-screen/recovered25-native-loyalty-owner-order.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-exp/bin/python" -m tools.pet_recovered25_loyalty_input_replay \
+            --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loyalty-input-replay.json
+          cmp /tmp/derived/pet-loyalty-input-replay.json evidence/source-screen/recovered25-loyalty-input-replay.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-loyalty-owner-order
           path: /tmp/derived/pet-native-loyalty-owner-order.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-loyalty-input-replay
+          path: /tmp/derived/pet-loyalty-input-replay.json
           if-no-files-found: error
