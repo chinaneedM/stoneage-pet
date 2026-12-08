@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native pickup final return](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR514 accepted; 14 actual returns (8 normal1, 6 refusal0), 16 gates; actual object reference cleanup and roster restoration preserved. Independent ZIP CRC/SHA and exact raw Git identity. Forward and inverse isolated normal returns now established with controlled log/notifications. NEXT one-machine repeated round trip, actual placement state reused as pickup input; no live world or module acceptance. PET active, NPC locked.
+
 - [Pickup talk / forward native return](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR512 accepted, pickup 14 cases/13 gates, eight normal reach LogPet after source third-format controlled talk; forward six cases/seven gates, four actual normal returns1 and two failures0, notification/log controlled. Two previous raw reports reproduced byte-exact; all four ZIPs independently checked. NEXT pickup log-to-return, then same-machine placement/pickup cycle. No full roundtrip or live world. PET active, NPC locked.
 
 - [Pickup status + forward getter evidence](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR510 14 cases/10 gates, eight actual pet object ref clears 2→-1 after K/W controlled requests, prior roster raw report identical; third formatter boundary at 4678368. PR506 six cases/four gates, 16 actual getter reads, normal LogPet boundary, duplicate/allocation-failure return0. Both artifact CRC/SHA independently checked. No final normal returns, actual notifications/log or live world. NEXT third format/log and final original return qualification. PET active; NPC locked.
