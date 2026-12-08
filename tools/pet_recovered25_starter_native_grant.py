@@ -19,6 +19,7 @@ from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
 from tools.stoneage_tw10_25_bridge_model import build_pet_birth_bridge
+from tools.pet_recovered25_native_base_projection import WORK_KEYS
 
 ROOT=Path(__file__).resolve().parents[1]
 GRANT_END=GRANT+1808
@@ -40,6 +41,11 @@ def derive(archive,exe):
     previous=rp.with_name("recovered25-starter-default-master-grant.json").read_bytes()
     assert sha256(previous).hexdigest()==receipt["raw_sha256"]
     source=json.loads(previous)
+    baseline_path=ROOT/'evidence/source-screen/recovered25-starter-native-grant.json'
+    baseline_bytes=baseline_path.read_bytes()
+    assert sha256(baseline_bytes).hexdigest()=='8a530c4e3368737c0b3c1d864cd6747f9ccfaa117dd9310afeeb97fd2f37e0a1'
+    baseline=json.loads(baseline_bytes)
+    assert baseline['completed_positive_grants']==4 and baseline['completed_negative_guards']==2
     assert source["exe_sha256"]==sha256(raw).hexdigest()
     proof=json.loads((ROOT/"evidence/source-screen/recovered25-starter-grant-preflight.json").read_bytes())
     assert sha256(take(GRANT,GRANT_END-GRANT)).hexdigest()==proof["compiled_windows"]["_ENEMY_createPetFromEnemyIndex"]["sha256"]
@@ -89,7 +95,12 @@ def derive(archive,exe):
     heap_snapshot=bytes(cpu.mem_read(HEAP,HEAP_SIZE))
     regs=cpu.context_save()
     rows=[]
-    for enemy,full in [(None,False),(1,True),(1,False),(2,False),(3,False),(4,False)]:
+    midpoint=RAW_RAND_SCALE//2
+    schedule=[(enemy,full,midpoint) for enemy,full in
+        [(None,False),(1,True),(1,False),(2,False),(3,False),(4,False)]]
+    # Boundary RNG controls on one representative; no per-template repetition.
+    schedule.extend([(1,False,0),(1,False,RAW_RAND_SCALE-1)])
+    for enemy,full,raw_roll in schedule:
         cpu.context_restore(regs)
         cpu.mem_write(base,image_snapshot)
         cpu.mem_write(STACK,stack_snapshot)
@@ -142,7 +153,7 @@ def derive(archive,exe):
                     name=cstr(args(1)[0],32);assert not name or name in registry
                     result=registry.get(name,0)
                 elif addr==0x55b030:
-                    result=RAW_RAND_SCALE//2;rng.append(hex(get(sp)[0]-5))
+                    result=raw_roll;rng.append(hex(get(sp)[0]-5))
                     assert len(rng)<64
                 elif addr==0x55ae10:
                     result=123456789
@@ -187,6 +198,7 @@ def derive(archive,exe):
         after=list(get(rec(OWNER)+cap.ROSTER_OFFSET,5))
         changed=[i for i,x in enumerate(before) if x!=sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest()]
         owned=None
+        owner_projection=None
         if returned and result is not None and result>=0:
             assert enemy is not None and not full
             assert cap.PET_START<=result<cap.PET_END and result in after
@@ -194,6 +206,19 @@ def derive(archive,exe):
             assert owned["template"]==candidate["template"] and owned["level"]==1
             assert get(rec(result))[0]==1
             assert set(changed)<={OWNER,result}
+            address=rec(result)
+            owner_account=cstr(address+cap.STRINGS_OFFSET+3*64,64)
+            owner_name=cstr(address+cap.STRINGS_OFFSET+4*64,64)
+            serial=cstr(address+cap.STRINGS_OFFSET+6*64,64)
+            assert owner_account==b'OwnerAccount' and owner_name==b'OwnerName'
+            assert serial and get(address+cap.WORK_OFFSET+83*4)[0]==OWNER
+            assert get(address+4+54*4)[0]==3
+            owner_projection=dict(owner_account_matches=True,owner_name_matches=True,
+                owner_work_index=OWNER,pet_type=3,serial_present=True,
+                serial_length=len(serial),rebirth_count=get(address+4+79*4)[0],
+                fixed_ai_at_grant_return=get(address+cap.WORK_OFFSET+36*4)[0],
+                hp=get(address+4+10*4)[0],
+                derived_work={name:get(address+cap.WORK_OFFSET+4*key)[0] for name,key in WORK_KEYS.items()})
         if returned and (full or enemy is None):
             assert result==-1 and after==slots and not changed
         if not returned and not blocked:
@@ -204,19 +229,36 @@ def derive(archive,exe):
         if candidate is not None and allocations:
             assert len(allocations)==1
             t=master_templates[candidate['template']]
-            # Same fixed raw midpoint draws: four zero offsets and ten
-            # allocation draws of 2. Keep any mismatch visible.
-            b=build_pet_birth_bridge(t,level=1,birth_offsets=(0,)*4,spawn_allocation_rolls=(2,)*10)
+            # Same controlled raw RNG mapping as the admitted ordinary birth.
+            offsets=(raw_roll*5//RAW_RAND_SCALE-2,)*4
+            allocations_rolls=(raw_roll*4//RAW_RAND_SCALE,)*10
+            b=build_pet_birth_bridge(t,level=1,birth_offsets=offsets,spawn_allocation_rolls=allocations_rolls)
             expected=dict(level=1,template=t.tempno,modai=t.ai,variable_ai=0,
                 allocpoint=b.alloc_point,petrank=b.pet_rank,vital=b.internal_vital,
                 strength=b.internal_strength,toughness=b.internal_toughness,dexterity=b.internal_dexterity)
             differential=dict(native=allocations[0],shared_bridge=expected,exact_match=allocations[0]==expected)
+            if owner_projection is not None:
+                projected=b.combat_projection()
+                actual=owner_projection['derived_work']
+                owner_projection['shared_combat_projection_matches']=(
+                    owner_projection['hp']==projected['max_hp'] and
+                    actual['max_hp']==projected['max_hp'] and
+                    actual['attack_power']==projected['attack'] and
+                    actual['defence_power']==projected['defense'] and
+                    actual['quick']==projected['quick'])
+                owner_projection['birth_fields_retained']=owned==expected
         rows.append(dict(enemy=enemy,master_index=index,full_roster=full,returned=returned,result=result,
-            birth_differential=differential,
+            birth_differential=differential,raw_roll=raw_roll,owner_projection=owner_projection,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
-    return dict(schema="stoneage.pet.recovered25.starter_native_grant.r1",
+    # Do not replace the previous accepted positive/negative witness.
+    for old,new in zip(baseline['cases'],rows[:6]):
+        for key in ('enemy','master_index','full_roster','returned','result','after_slots','owned_fields','birth_differential'):
+            assert old[key]==new[key],(key,old[key],new[key])
+    return dict(schema="stoneage.pet.recovered25.starter_owned_fields.r1",
+        baseline_native_grant_sha256=sha256(baseline_bytes).hexdigest(),
+        baseline_cases_reproduced=6,
         exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
         prior_join_sha256=receipt["raw_sha256"],cases=rows,
         completed_positive_grants=sum(c["owned_fields"] is not None for c in rows),
