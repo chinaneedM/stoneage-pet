@@ -36,7 +36,7 @@ NAMES={"NPC_EventFile","NPC_ItemFullCheck","NPC_MsgDisp",
 def gitblob(raw):return sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
 
 
-def derive(archive,exe):
+def derive(archive,exe,*,capacity_probe=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -55,19 +55,23 @@ def derive(archive,exe):
     block="EventNo:-1|TYPE:ACCEPT|EVENT:"+source["condition_literal"]+"|GetPet:1479|GetItem:19624|EndSetFlg:70|"
     accepted,=[x for x in json.loads(screen)["candidate_functions"] if x["symbol"]=="NPC_AcceptDel"]
     assert accepted["entry_va"]==ENTRY
+    entry=4890576 if capacity_probe else ENTRY
+    target_name="NPC_ItemFullCheck" if capacity_probe else "NPC_AcceptDel"
     starts=defaultdict(set);labels=defaultdict(set);sections=set()
     for name,va,kind,storage,section in code_symbols(raw):
         key=name.lstrip("_").split("@",1)[0]
         labels[va].add(key)
-        if key=="NPC_AcceptDel" and va==ENTRY:sections.add(section)
+        if key==target_name and va==entry:sections.add(section)
         if name.startswith("_") and (kind&0x20 or storage in (2,3)):starts[section].add(va)
     section,=sections
-    hi=min(x for x in starts[section] if x>ENTRY)
-    assert 0<hi-ENTRY<=65536
+    hi=min(x for x in starts[section] if x>entry)
+    assert 0<hi-entry<=65536
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
-    ins=list(cs.disasm(take(ENTRY,hi-ENTRY),ENTRY))
+    ins=list(cs.disasm(take(entry,hi-entry),entry))
     actual={(x.address,x.operands[0].imm) for x in ins if x.mnemonic=="call"
             and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM}
+    if capacity_probe:
+        return capacity_cases(raw,cap,entry,hi,take,actual,labels,block)
     adapters={}
     for c in accepted["outgoing"]:
         if c["callee"] in NAMES:
@@ -173,7 +177,107 @@ def derive(archive,exe):
         original_npc_selection_verified=False,full_quest_execution_verified=False,
         historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
 
+def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
+    """Actual native capacity branch, controlled inventory accessor and string helpers."""
+    from tools.stoneage_exchangeman_mutation_model import item_capacity_projection
+    from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
+        UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW)
+    permitted={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
+               "strstr","atoi","CHAR_getItemIndex","ITEM_CHECKINDEX","strlen","strcmp"}
+    adapters={(site+5,dest):name for site,dest in actual for name in labels[dest] if name in permitted}
+    assert "CHAR_getItemIndex" in adapters.values()
+    def execute(mode,free):
+        cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw);cpu.mem_map(STACK,0x10000)
+        def put(addr,*values):cpu.mem_write(addr,struct.pack("<"+"I"*len(values),*(x&0xffffffff for x in values)))
+        def get(addr,n=1):return struct.unpack("<"+"I"*n,cpu.mem_read(addr,4*n))
+        def cstr(addr):
+            out=bytearray()
+            for k in range(2048):
+                v=bytes(cpu.mem_read(addr+k,1))
+                if v==b"\0":return out.decode("ascii")
+                out+=v
+            raise ValueError("unterminated bounded string")
+        def write(addr,text,capacity):
+            payload=text.encode("ascii")+b"\0"
+            assert len(payload)<=capacity<=4096 and STACK<=addr and addr+len(payload)<=STACK+0x10000
+            cpu.mem_write(addr,payload)
+        sp=STACK+0x8000;arg=STACK+0xa000
+        write(arg,block,2048);put(sp,STOP,NPC,ACTOR,arg,mode,1)
+        for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
+        blocked=[];trace=[];slots=[];valid_items=set()
+        def hook(machine,addr,n,_):
+            current=machine.reg_read(UC_X86_REG_ESP);ret,=get(current)
+            name=adapters.get((ret,addr))
+            if name:
+                a,b,c,d,e=get(current+4,5);event=dict(name=name,site=ret-5)
+                v=0
+                if name=="NPC_Util_GetStrFromStrWithDelim":
+                    key=cstr(b);value=get_arg_field(cstr(a),key)
+                    if value is not None:write(c,value,d);v=c
+                    event.update(key=key,found=value is not None)
+                elif name=="getStringFromIndexWithDelim_body":
+                    source,delimiter=cstr(a),cstr(b)
+                    assert delimiter in (",","*","&")
+                    parts=source.split(delimiter)
+                    if 1<=c<=len(parts):
+                        write(d,parts[c-1],e);v=1
+                    else:write(d,"",e)
+                    event.update(index=c,success=bool(v))
+                elif name=="CHAR_getItemIndex":
+                    assert a==ACTOR and 0<=b<256
+                    if b not in slots:slots.append(b)
+                    is_free=free=="all" or free=="one" and b==slots[0]
+                    v=-1 if is_free else 100+b
+                    if not is_free:valid_items.add(v)
+                    event.update(slot=b,controlled_item_index=v)
+                elif name=="ITEM_CHECKINDEX":
+                    v=int(a in valid_items);event.update(valid=bool(v))
+                elif name=="strstr":
+                    index=cstr(a).find(cstr(b));v=a+index if index>=0 else 0
+                elif name=="strlen":v=len(cstr(a))
+                elif name=="strcmp":
+                    left,right=cstr(a),cstr(b);v=(left>right)-(left<right)
+                elif name=="atoi":
+                    import re
+                    m=re.match(r"\s*[+-]?\d+",cstr(a));v=int(m[0]) if m else 0
+                trace.append(event)
+                machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
+                machine.reg_write(UC_X86_REG_ESP,current+4);machine.reg_write(UC_X86_REG_EIP,ret)
+                return
+            if not entry<=addr<hi or addr+n>hi:
+                blocked.append(dict(kind="unadmitted_dependency",address=addr,symbols=sorted(labels[addr])));machine.emu_stop()
+        def write_hook(machine,access,addr,n,value,_):
+            if not STACK<=addr or addr+n>STACK+0x10000:
+                blocked.append(dict(kind="unadmitted_write",address=addr,size=n));machine.emu_stop()
+        h=cpu.hook_add(UC_HOOK_CODE,hook);m=cpu.hook_add(UC_HOOK_MEM_WRITE,write_hook)
+        try:cpu.emu_start(entry,STOP,count=20000)
+        except UcError as e:blocked.append(dict(kind="cpu_fault",address=cpu.reg_read(UC_X86_REG_EIP),detail=str(e)))
+        finally:cpu.hook_del(h);cpu.hook_del(m)
+        returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
+        if not returned and not blocked:blocked.append(dict(kind="instruction_budget",address=cpu.reg_read(UC_X86_REG_EIP)))
+        result=cpu.reg_read(UC_X86_REG_EAX) if returned else None
+        # If mode1 bypasses scan, use the one-slot minimum model fixture;
+        # mode1 should not depend on physical capacity for this block.
+        count=max(1,len(slots))
+        items=tuple(None if free=="all" or free=="one" and i==0 else 999 for i in range(count))
+        expected=item_capacity_projection(block,mode=mode,event_branch_index=1,carried_item_ids=items)
+        return dict(mode=mode,free_fixture=free,returned=returned,result=result,blocked=blocked,
+                    visited_slots=slots,trace=trace,model_allowed=expected.allowed,
+                    matches=returned and not blocked and result==int(expected.allowed))
+    cases=[execute(mode,free) for mode,free in itertools.product((0,1),("none","one","all"))]
+    return dict(schema="stoneage.pet.recovered25.helper718_native_item_capacity.r1",
+                exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
+                native_entry=entry,window=[entry,hi],window_sha256=sha256(take(entry,hi-entry)).hexdigest(),
+                reward_item=19624,controlled_inventory_and_string_helpers=True,
+                cases=cases,matched_count=sum(x["matches"] for x in cases),
+                original_item_instances_created=False,original_npc_selection_verified=False,
+                full_quest_execution_verified=False,historical_official_deployment_verified=False,
+                official_closures=0,npc_locked=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    p.add_argument("--capacity",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,capacity_probe=a.capacity),sort_keys=True))

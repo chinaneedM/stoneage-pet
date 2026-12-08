@@ -119,8 +119,16 @@ jobs:
           "$RUNNER_TEMP/flags/bin/pip" install capstone==5.0.3 unicorn==2.1.4
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/flags/bin/python" -m tools.pet_recovered25_helper718_native_accept --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-accept.json
+          echo '4647247426b7514dde5c5744f4b03e5a5349908c038eebb1d03d51df9893ee81  /tmp/derived/helper718-native-accept.json' | sha256sum -c -
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/flags/bin/python" -m tools.pet_recovered25_helper718_native_accept --capacity --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-item-capacity.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-helper718-native-accept
           path: /tmp/derived/helper718-native-accept.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-helper718-native-item-capacity
+          path: /tmp/derived/helper718-native-item-capacity.json
           if-no-files-found: error
