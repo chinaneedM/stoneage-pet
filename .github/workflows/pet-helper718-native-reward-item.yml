@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_helper718_native_reward_item.py'
       - 'tools/pet_recovered25_native_inventory_record.py'
+      - 'evidence/source-screen/recovered25-native-inventory-record-final.json'
       - '.github/workflows/pet-helper718-native-reward-item.yml'
 permissions:
   contents: read
@@ -120,6 +121,7 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/reward-item/bin/python" -m tools.pet_recovered25_helper718_native_reward_item --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-reward-item.json
           cmp /tmp/derived/helper718-native-reward-item.json evidence/source-screen/recovered25-helper718-native-reward-item-boundary.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/reward-item/bin/python" -m tools.pet_recovered25_native_inventory_record --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-inventory-record.json
+          cmp /tmp/derived/native-inventory-record.json evidence/source-screen/recovered25-native-inventory-record-final.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-helper718-native-reward-item
