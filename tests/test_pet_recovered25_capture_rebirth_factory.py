@@ -53,6 +53,13 @@ class TestCaptureRebirthFactory(unittest.TestCase):
         self.assertFalse(d["reward_or_transfer_verified"])
 
     def test_actual_capture_settlement_and_filesystem_restore(self):
+        self._capture_save_fixture(candidate=False)
+
+    def test_candidate_capture_cap_success_failure_and_filesystem_restore(self):
+        self._capture_save_fixture(candidate=True)
+
+    def _capture_save_fixture(self, *, candidate):
+        from tools.pet_recovered25_capture_cap_adapter_candidate import apply_candidate_to_capture_result
         profile = load_runtime_bootstrap_file(
             ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
         stack = _FakeStack(profile)
@@ -112,7 +119,11 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             # The low-charm, high-roll path must not create a local identity.
             failed_context, failure = resolve(100, 0)
             self.assertEqual(originals, [])
+            if candidate:
+                self.assertIs(apply_candidate_to_capture_result(context,failed_context,failure),failed_context)
             captured_context, result = resolve(1,100)
+            if candidate:
+                captured_context = apply_candidate_to_capture_result(context,captured_context,result)
             self.assertEqual(result.after.result,"victory")
             self.assertEqual(len(originals),1)
             self.assertNotIn(META, originals[0].state)
@@ -121,15 +132,19 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(
                 captured_context)
             pet = settled.player_state.pets[PetSlot(0)]
-            self.assertEqual(pet.growth,growth)
+            self.assertEqual(pet.growth,replace(growth,variable_ai=-4000) if candidate else growth)
             self.assertEqual(pet.state[META],{"count":0,"owner_key":"OwnerAccount",
                 "owner_name":"OwnerName","owner_index":1})
             self.assertEqual(pet.state["hp"],10)
-            self.assertEqual(pet.state[CAPTURE_LOYALTY], {
+            expected_observation = {
                 "owner_level":5, "effective_charm":5, "owner_transmigration":0,
                 "pet_level":pet.state["level"], "modai":4, "variable_ai":0,
                 "owner_valid":True, "fixed_ai":100,
-            })
+            }
+            if candidate:
+                expected_observation.update(pre_cap_fixed_ai=100,variable_ai=-4000,
+                                            fixed_ai=60,candidate_only=True)
+            self.assertEqual(pet.state[CAPTURE_LOYALTY],expected_observation)
             coordinator.save_game("capture",settled)
             restored = coordinator.continue_game("capture")
             self.assertEqual(restored.player_state.pets[PetSlot(0)],pet)
