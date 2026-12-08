@@ -206,13 +206,20 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
-def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rolls, allied=False):
-    """Continue the reloaded captured actor, without a health or EXP overlay."""
+def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rolls, allied=False, quest_reward=False):
+    """Continue a reloaded owned actor without a health or EXP overlay."""
     stack = coordinator.stack
     exp = stack.exp_runtime
     captured = session.player_state.pets[new_slot]
     origin = session.player_position
-    assert (captured.state["level"], captured.state["hp"], captured.state["exp"]) == (1, 11, 0)
+    if quest_reward:
+        from tools.pet_recovered25_quest_grant_candidate import REWARD_META
+        assert allied and captured.template_id.value == 718 and captured.variant_id.value == 1479
+        assert captured.state[REWARD_META]["source_initial_status_loaded"] is True
+        assert captured.state[REWARD_META]["gate_admission_controlled"] is True
+        assert (captured.state["level"], captured.state["hp"], captured.state["exp"]) == (1, 37, 0)
+    else:
+        assert (captured.state["level"], captured.state["hp"], captured.state["exp"]) == (1, 11, 0)
     def loyalty(current):
         return read_owned_pet_loyalty(current, slot=new_slot, owner=owner,
             effective_charm=current.player_state.character.fields["charm"],
@@ -305,7 +312,10 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         assert (pet.variant_id, pet.template_id, pet.skills) == (captured.variant_id, captured.template_id, captured.skills)
         assert (pet.growth.pet_rank, pet.growth.alloc_point) == (captured.growth.pet_rank, captured.growth.alloc_point)
         assert pet.state[META] == captured.state[META]
-        assert pet.state[CAPTURE_LOYALTY] == captured.state[CAPTURE_LOYALTY]
+        if quest_reward:
+            assert pet.state[REWARD_META] == captured.state[REWARD_META]
+        else:
+            assert pet.state[CAPTURE_LOYALTY] == captured.state[CAPTURE_LOYALTY]
         assert pet.growth.variable_ai == min(10000, before.growth.variable_ai + kill_delta + 500 * gains)
         if gains:
             assert all(getattr(pet.growth, k) > getattr(before.growth, k) for k in (
@@ -328,8 +338,9 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         if gains:
             break
     assert reports[-1]["levels_gained"] > 0
-    coordinator.save_game("fresh-captured-trained", session)
-    resumed = coordinator.continue_game("fresh-captured-trained")
+    save_name = "quest-reward-trained" if quest_reward else "fresh-captured-trained"
+    coordinator.save_game(save_name, session)
+    resumed = coordinator.continue_game(save_name)
     assert resumed == session and loyalty(resumed) == loyalty(session)
     assert resumed.player_state.pets[PetSlot(0)] == initial
     report = dict(schema="stoneage.pet.recovered25.fresh_captured_training.r1",
@@ -350,18 +361,27 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         report.update(schema="stoneage.pet.recovered25.fresh_captured_allied_training.r1",
                       ordinary_allied_combat=True, mounted=False, learned_skill_from_birth=True,
                       source_element_profile=True)
+    if quest_reward:
+        report.update(schema="stoneage.pet.recovered25.quest_reward_allied_training.r1",
+                      reward_slot=report.pop("capture_slot"),
+                      reward_variant=report.pop("capture_variant"),
+                      reward_template=report.pop("capture_template"),
+                      source_status_reward_grant=True, controlled_quest_gate=True,
+                      reward_metadata_preserved=True, full_quest_completion_verified=False,
+                      actual_quest_location_verified=False)
     return report
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False):
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False, quest_reward_training=False):
     if allied_training:
         training = True
     if training:
         combat_capture = True
-    if capture and combat_capture:
-        raise ValueError('choose one capture replay mode')
+    if (capture and combat_capture) or (quest_reward_training and (capture or combat_capture or training or allied_training)):
+        raise ValueError('choose one replay mode')
     verified_grant_evidence()
-    masters = SourceStarterMasters.load(archive, exe)
+    masters = SourceStarterMasters.load(archive, exe,
+        additional_status_templates=(718,) if quest_reward_training else ())
     profile = load_runtime_bootstrap_file(ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     data = exe.parent / "data"
     owner = {"index": 1, "key": "fresh-local-owner", "name": "fresh-local-player"}
@@ -414,6 +434,22 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
         assert session.player_state.pets[slot] == initial
         coordinator.save_game("walk-arrival", session)
         assert coordinator.continue_game("walk-arrival") == session
+        if quest_reward_training:
+            from tools.pet_recovered25_quest_grant_candidate import apply_candidate, LITERAL
+            # The gate is supplied explicitly in a controlled training fixture;
+            # this location is NOT the natural quest reward NPC or its event.
+            before = session
+            session, reward = apply_candidate(session, masters=masters, literal=LITERAL,
+                owner=owner, gate_admitted=True, source_status_aware=True,
+                roll_factory=lambda _: EnemyBirthRolls(1,(0,0,0,0),(2,)*10))
+            assert reward.slot == PetSlot(1) and session.player_state.pets[slot] == initial
+            assert session.player_position == before.player_position and session.world_flags == before.world_flags
+            assert session.player_state.inventory == before.player_state.inventory
+            coordinator.save_game("quest-reward-before-training", session)
+            reloaded = coordinator.continue_game("quest-reward-before-training")
+            assert reloaded == session
+            return train_captured(coordinator, reloaded, owner=owner, initial=initial,
+                new_slot=reward.slot, growth_rolls=growth_rolls, allied=True, quest_reward=True)
 
         battle = coordinator.start_group_battle(
             session, request, entry_count_roll=1, selection_rolls=(rolls.enemy_roll,) * 100,
@@ -608,7 +644,8 @@ if __name__ == "__main__":
     mode.add_argument("--combat-capture", action="store_true")
     mode.add_argument("--training", action="store_true")
     mode.add_argument("--allied-training", action="store_true")
+    mode.add_argument("--quest-reward-training", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
                          capture=args.capture, combat_capture=args.combat_capture, training=args.training,
-                         allied_training=args.allied_training), sort_keys=True))
+                         allied_training=args.allied_training, quest_reward_training=args.quest_reward_training), sort_keys=True))
