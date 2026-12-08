@@ -14,12 +14,12 @@ from types import MappingProxyType, SimpleNamespace
 
 from tools.pet_recovered25_owned_basic_skill import resolve_owned_basic_skill
 from tools.pet_recovered25_capture_rebirth_factory import CAPTURE_LOYALTY, resolve_capture_round_with_loyalty
-from tools.pet_recovered25_rebirth_shared_session import META
+from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
 from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters, digest
 from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
 from tools.stoneage_battle_round_model import (
-    BATTLE_COM_CAPTURE, BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile,
+    BATTLE_COM_ATTACK, BATTLE_COM_CAPTURE, BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile,
     BattleCommand, OrdinaryAttackRolls, OrdinaryCaptureContext, OrdinaryCaptureRolls,
 )
 from tools.stoneage_encount_chain_probe import parse_encount
@@ -35,6 +35,7 @@ from tools.stoneage_recovered25_local_runtime_stack_smoke import _first_weighted
 from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSkill, PetSlot, PlayerState
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 from tools.stoneage_singleplayer_persistence import decode_persistent_state
+from tools.stoneage_pet_growth_model import PetLevelGrowthRolls, RANK_ROLL_RANGES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -205,7 +206,116 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False):
+def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rolls):
+    """Continue the reloaded captured actor, without a health or EXP overlay."""
+    stack = coordinator.stack
+    exp = stack.exp_runtime
+    captured = session.player_state.pets[new_slot]
+    origin = session.player_position
+    assert (captured.state["level"], captured.state["hp"], captured.state["exp"]) == (1, 11, 0)
+    def loyalty(current):
+        return read_owned_pet_loyalty(current, slot=new_slot, owner=owner,
+            effective_charm=current.player_state.character.fields["charm"],
+            enemybase_runtime=stack.enemybase_runtime)
+
+    initial_loyalty = loyalty(session)
+    reports = []
+    wait = BattleCommand(BATTLE_COM_WAIT)
+    rolls = OrdinaryAttackRolls(dodge_roll_1_10000=10000,
+        critical_roll_1_10000=10000, damage_roll=0, minimum_damage_roll_0_1=1)
+    for _ in range(8):
+        before = session.player_state.pets[new_slot]
+        player_before = session.player_state.character.fields
+        group = stack.request_encounter_group(session, group_roll=100)
+        assert (group.area_index, group.group_id) == (21, 89)
+        ctx = coordinator.start_group_battle(session, group, entry_count_roll=1,
+            selection_rolls=(0,), birth_rolls=(EnemyBirthRolls(1, (0, 0, 0, 0), growth_rolls),),
+            ride_pet_slot=new_slot.value)
+        spawn, = ctx.spawned_enemies
+        enemy = spawn.participant
+        assert (spawn.variant.enemy_id, spawn.birth.level) == (120, 3)
+        assert enemy.hp == enemy.max_hp
+        assert ctx.battle.ride_pet.hp == before.state["hp"]
+        reward = stack.enemy_exp_runtime.spawn_reward(spawn)
+        assert reward == enemy.reward_exp
+        eid = enemy.participant_id
+        ctx = coordinator.begin_persistent_group_battle(ctx, slots={"player": 0, eid: 10})
+        profiles = {
+            "player": BattleCombatProfile(ctx.battle.player.quick, 0, 0, 0, 0, 0),
+            eid: BattleCombatProfile(enemy.quick, 0, *(getattr(spawn.template, k) for k in ("earth", "water", "fire", "wind"))),
+        }
+        losses = []
+        for _ in range(enemy.hp):
+            ctx, result = coordinator.resolve_persistent_attack_wait_round(ctx,
+                commands={"player": BattleCommand(BATTLE_COM_ATTACK, command2=10), eid: wait},
+                initiative_random_subtracts={"player": 0, eid: 0}, profiles=profiles,
+                attack_rolls={"player": rolls}, defense_profile="newpower_70pct")
+            prior_hp = result.before.hp_by_participant_id[eid]
+            next_hp = result.after.hp_by_participant_id[eid]
+            assert prior_hp > next_hp
+            losses.append(prior_hp - next_hp)
+            if result.after.result == "victory":
+                break
+        assert result.after.result == "victory" and sum(losses) == enemy.hp
+        award = result.after.pending_exp_by_participant_id[f"pet:{new_slot.value}"]
+        assert award == reward * 60 // 100 and award > 0
+        level = before.state["level"]
+        remainder = before.state["exp"] + award
+        while remainder >= exp.threshold(level):
+            remainder -= exp.threshold(level)
+            level += 1
+        gains = level - before.state["level"]
+        rank_roll = RANK_ROLL_RANGES[before.growth.pet_rank][0]
+        session = coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
+            pet_level_growth_rolls_by_slot={new_slot.value: tuple(
+                PetLevelGrowthRolls(growth_rolls, rank_roll) for _ in range(gains))})
+        pet = session.player_state.pets[new_slot]
+        assert (pet.state["level"], pet.state["exp"], pet.state["max_exp"]) == (
+            level, remainder, exp.threshold(level))
+        assert (pet.variant_id, pet.template_id, pet.skills) == (captured.variant_id, captured.template_id, captured.skills)
+        assert (pet.growth.pet_rank, pet.growth.alloc_point) == (captured.growth.pet_rank, captured.growth.alloc_point)
+        assert pet.state[META] == captured.state[META]
+        assert pet.state[CAPTURE_LOYALTY] == captured.state[CAPTURE_LOYALTY]
+        assert pet.growth.variable_ai == min(10000, before.growth.variable_ai + 500 * gains)
+        if gains:
+            assert all(getattr(pet.growth, k) > getattr(before.growth, k) for k in (
+                "internal_vital", "internal_strength", "internal_toughness", "internal_dexterity"))
+        assert session.player_state.pets[PetSlot(0)] == initial
+        assert session.player_position == origin
+        player_after = session.player_state.character.fields
+        assert player_after["level"] >= player_before["level"]
+        assert player_after["free_stat_points"] >= player_before["free_stat_points"]
+        reports.append(dict(player_level=player_after["level"], player_exp=player_after["exp"],
+            player_charm=player_after["charm"], player_free_stat_points=player_after["free_stat_points"],
+            player_duel_point_like_state=player_after["duel_point_like_state"],
+            enemy_variant=120, enemy_level=3, full_hp=enemy.hp,
+            actual_round_losses=losses, reward=reward, pet_award=award,
+            level=level, exp=remainder, next_threshold=exp.threshold(level), levels_gained=gains))
+        if gains:
+            break
+    assert reports[-1]["levels_gained"] > 0
+    coordinator.save_game("fresh-captured-trained", session)
+    resumed = coordinator.continue_game("fresh-captured-trained")
+    assert resumed == session and loyalty(resumed) == loyalty(session)
+    assert resumed.player_state.pets[PetSlot(0)] == initial
+    return dict(schema="stoneage.pet.recovered25.fresh_captured_training.r1",
+        capture_slot=new_slot.value, capture_variant=captured.variant_id.value,
+        capture_template=captured.template_id.value, initial_hp=captured.state["hp"],
+        initial_level=1, initial_exp=0, initial_loyalty=initial_loyalty,
+        battles=reports, final_level=pet.state["level"], final_exp=pet.state["exp"],
+        final_hp=pet.state["hp"], final_max_hp=pet.state["max_hp"],
+        final_variable_ai=pet.growth.variable_ai, refreshed_loyalty=loyalty(resumed),
+        rank_base_skill_owner_preserved=True, starter_unchanged=True, both_pets_save_reload=True,
+        arrival_position_preserved=True, manual_hp_exp_override=False,
+        controlled_rolls_and_profiles=True, ride_eligibility_not_verified=True,
+        direct_training_encounter_request=True, stable_encounter_admission=False,
+        native_client_execution=False, historical_official_deployment_verified=False,
+        original_assets_published=False, official_closures=0, npc_locked=True)
+
+
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False):
+    if training:
+        combat_capture = True
     if capture and combat_capture:
         raise ValueError('choose one capture replay mode')
     verified_grant_evidence()
@@ -220,6 +330,8 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
             "name": owner["name"], "level": 1, "exp": 0, "max_exp": masters.exp.threshold(1),
             "hp": 40, "max_hp": 40, "attack": 10, "defense": 10, "quick": 10, "mp": 0, "max_mp": 0,
             "transmigrations": 0, "charm": 50,
+            # Explicit local test-character state, not a historical new-game stat claim.
+            "free_stat_points": 0, "duel_point_like_state": 0,
         })))
 
     starter = OwnedStarterPlayerFactory(
@@ -381,6 +493,9 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
             if combat_capture:
                 assert pet.state["hp"] == live_hp and pet.state["max_hp"] == full_hp
                 assert resumed.player_state.pets[new_slot].state["hp"] == live_hp
+                if training:
+                    return train_captured(coordinator, resumed, owner=owner, initial=initial,
+                        new_slot=new_slot, growth_rolls=growth_rolls)
                 return {
                     "schema": "stoneage.pet.recovered25.fresh_starter_combat_capture.r1",
                     "approach_steps": len(path), "ordinary_classic_warps": warps,
@@ -449,6 +564,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--capture", action="store_true")
     mode.add_argument("--combat-capture", action="store_true")
+    mode.add_argument("--training", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
-                         capture=args.capture, combat_capture=args.combat_capture), sort_keys=True))
+                         capture=args.capture, combat_capture=args.combat_capture, training=args.training), sort_keys=True))
