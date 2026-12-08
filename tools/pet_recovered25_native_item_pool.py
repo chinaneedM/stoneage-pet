@@ -45,7 +45,31 @@ def data_symbols(raw):
         i+=1+aux
     return out
 
-def derive(archive,exe):
+def reward_source_rows(root, source_rows):
+    """Compare archived text rows without exporting original row contents."""
+    by_name = {row["table"].casefold(): row for row in source_rows}
+    found = {name: [] for name in by_name}
+    for path in sorted(root.rglob("*")):
+        name = path.name.casefold()
+        if name not in by_name or not path.is_file() or path.is_symlink():
+            continue
+        expected = by_name[name]
+        raw = path.read_bytes()
+        matches = []
+        for number, line in enumerate(raw.splitlines(), start=1):
+            fields = line.split(b",")
+            if len(fields) <= 16 or fields[16].strip() != b"19624":
+                continue
+            digest = sha256(line).hexdigest()
+            matches.append(dict(line=number, fields=len(fields), sha256=digest,
+                                exact_row=digest == expected["sha256"],
+                                at_receipted_line=number == expected["source_row_1based"]))
+        found[name].append(dict(path=path.relative_to(root).as_posix(),
+                                sha256=sha256(raw).hexdigest(), reward_rows=matches))
+    return found
+
+
+def derive(archive,exe,allocation_source_root=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE
@@ -81,6 +105,31 @@ def derive(archive,exe):
                        absolute_memory_refs=sorted({o.mem.disp&0xffffffff for x in ins(k) for o in x.operands
                                                    if o.type==X86_OP_MEM and not o.mem.base and not o.mem.index}))
     symbols=data_symbols(raw)
+    if allocation_source_root is not None:
+        if not allocation_source_root.is_dir():
+            raise ValueError("allocation source root is not a directory")
+        quest_path=ROOT/".shared-governance/research/recovered/STONEAGE-QUEST29-SPIRIT-KING-EVENT69-SOURCE-R1.json"
+        quest_raw=quest_path.read_bytes()
+        quest_blob=sha1(b"blob "+str(len(quest_raw)).encode()+b"\0"+quest_raw).hexdigest()
+        if quest_blob!="97edf42813e4457efcae3f28b58d15dead8aff03":
+            raise ValueError("reward source receipt changed")
+        reward,=[row for row in json.loads(quest_raw)["source_items"] if row["item_ID"]==19624]
+        frontier={key:source[key] for key in ("ITEM_makeItemAndRegist","ITEM_initExistItemsOne")}
+        addresses={address for contract in frontier.values() for address in contract["absolute_memory_refs"]}
+        global_symbols={str(address):sorted(name for name, values in symbols.items()
+                                           if address in values)
+                        for address in sorted(addresses)}
+        initializer=windows["ITEM_initExistItemsOne"][0]
+        if not any(call["target"]==initializer for call in frontier["ITEM_makeItemAndRegist"]["direct_calls"]):
+            raise ValueError("factory no longer reaches the initializer directly")
+        return dict(schema="stoneage.pet.recovered25.reward_item_allocation_source.r1",
+                    archive_sha256=cap.ARCHIVE_SHA, exe_sha256=cap.EXE_SHA,
+                    source_quest_git_blob=quest_blob, item_id=reward["item_ID"],
+                    receipted_rows=reward["source_rows"],
+                    same_archive_tables=reward_source_rows(allocation_source_root,reward["source_rows"]),
+                    factory_and_initializer=frontier, global_symbols=global_symbols,
+                    original_factory_executed=False, original_item_source_rows_loaded=False,
+                    historical_official_deployment_verified=False, official_closures=0, npc_locked=True)
     count_candidates=sorted(symbols["ITEM_UseItemnum"])
     count_global=count_candidates[0] if len(count_candidates)==1 and count_candidates[0] in source["ITEM_endExistItemsOne"]["absolute_memory_refs"] else None
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
@@ -161,4 +210,5 @@ def derive(archive,exe):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    p.add_argument("--allocation-source-root",type=Path)
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.allocation_source_root),sort_keys=True))
