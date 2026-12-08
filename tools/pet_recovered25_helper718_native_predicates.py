@@ -337,13 +337,34 @@ def derive(archive,exe,*,compound=False,selection=False):
             result.update(bits=list(bits),model_selection=expected,native_selection=actual)
             result["matches"]=result["returned"] and not result["blocked"] and not result["record_changes"] and actual==expected and (expected is not None or result["result"]==0xffffffff)
             cases.append(result)
-        return dict(schema="stoneage.pet.recovered25.helper718_native_ordered_selection.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
+        full_report=dict(schema="stoneage.pet.recovered25.helper718_native_ordered_selection.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
             source_quest_git_blob="97edf42813e4457efcae3f28b58d15dead8aff03",source_block_count=16,
             previous_blocked_run=48064608438,selector_source_facts=facts["NPC_EventFile"],cases=cases,matched_count=sum(x["matches"] for x in cases),
             returned_count=sum(x["returned"] for x in cases),controlled_arg_loader_and_work_fields=True,
             controlled_inventory_identity=True,source_numeric_projection_only=True,
             original_file_loading_verified=False,original_item_event_effects_executed=False,
             full_quest_execution_verified=False,historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
+        # Preserve exact prior raw witness without repeating multi-megabyte traces.
+        # Any semantic or trace drift fails the regression before compact publication.
+        from collections import Counter
+        raw_full=(json.dumps(full_report,sort_keys=True)+"\n").encode()
+        full_sha=sha256(raw_full).hexdigest()
+        assert full_sha=="815460bfc0a257549b90a1cf941fa5e46e7e17b27cabb105178a9be6922cba7b",full_sha
+        compact=[]
+        for case in cases:
+            trace=case["trace"]
+            trace_raw=json.dumps(trace,sort_keys=True,separators=(",",":")).encode()
+            counts=Counter((event["kind"]+":"+event.get("function","")) for event in trace)
+            row={k:v for k,v in case.items() if k!="trace"}
+            row.update(trace_count=len(trace),trace_sha256=sha256(trace_raw).hexdigest(),
+                trace_kind_counts=dict(sorted(counts.items())))
+            compact.append(row)
+        assert full_report["returned_count"]==full_report["matched_count"]==32
+        out={**full_report,"schema":"stoneage.pet.recovered25.helper718_native_ordered_selection.r2",
+             "cases":compact,"exact_full_r1_sha256":full_sha,"exact_full_r1_bytes":len(raw_full),
+             "prior_full_r1_artifact":16169856981,"full_r1_regression_byte_identical":True}
+        assert len(json.dumps(out,sort_keys=True))<100000
+        return out
     if compound:
         prior_compound=(ROOT/"evidence/source-screen/recovered25-helper718-native-predicates.json").read_bytes()
         assert sha256(prior_compound).hexdigest()=="5ae58801d1095c69dc87105ff096398efbf6347dc2f1bea3bc35ecd19f093251"
