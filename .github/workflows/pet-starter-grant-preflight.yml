@@ -133,6 +133,8 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --quest-refresh --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-getpet-refresh.json
           cmp /tmp/derived/native-getpet-refresh.json evidence/source-screen/recovered25-native-getpet-refresh.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --quest-post --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-getpet-post-compliance.json
+          cmp /tmp/derived/native-getpet-post-compliance.json evidence/source-screen/recovered25-native-getpet-post-compliance.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --quest-fields --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-getpet-field-crosswalk.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-starter-status-fields-derived
@@ -153,4 +155,10 @@ jobs:
         with:
           name: pet-native-getpet-post-compliance
           path: /tmp/derived/native-getpet-post-compliance.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-getpet-field-crosswalk
+          path: /tmp/derived/native-getpet-field-crosswalk.json
           if-no-files-found: error

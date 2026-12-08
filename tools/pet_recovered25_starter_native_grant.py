@@ -32,7 +32,13 @@ N=13
 STOP=STACK+0x80
 
 
-def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False):
+def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False,quest_fields=False):
+    if quest_fields:
+        quest_post=True
+        # Existing WORLD36 witnessed field 58 reset, not a threshold write.
+        prior_world36=(ROOT/'.shared-governance/research/recovered/STONEAGE-STAGE-A-WORLD36-CAPTURE-ROSTER-SOURCE-R1.json').read_bytes()
+        from hashlib import sha1
+        assert sha1(b'blob '+str(len(prior_world36)).encode()+b'\0'+prior_world36).hexdigest()=='57188e87663adc8c26791adc38840fe51f2f60f7'
     if quest_post:
         quest_refresh=True
         import re
@@ -191,6 +197,7 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False)
         refresh_calls=[]
         post_calls=[]
         post_pending={}
+        field_witness={}
         formatted={}
         post_sinks={
             0x4abd84:0x55ae20,0x4abdc8:0x55ae20,0x4abe29:0x55ae20,
@@ -236,6 +243,17 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False)
                 refresh_calls.append(args(1)[0])
                 events.append(dict(kind="native_handler_compliance_entry",actor=args(1)[0],
                     fixed_ai=get(rec(args(1)[0])+cap.WORK_OFFSET+36*4)[0]))
+            if quest_fields and addr==refresh_end:
+                assert len(created)==1 and not field_witness
+                address=rec(created[0])
+                field_witness.update(creator_event_word=get(address+4+67*4)[0],
+                    current_exp_before_fixture=get(address+4+58*4)[0],
+                    sentinel_current_exp=98765)
+                assert field_witness["creator_event_word"]==0
+                assert field_witness["current_exp_before_fixture"]==0
+                # Alter only current EXP in the controlled diagnostic case,
+                # not an assertion of natural quest birth experience.
+                put(address+4+58*4,98765)
             if quest_post and addr in (site+5 for site in post_setters):
                 entry=post_pending.pop(addr)
                 entry["changes"]=changed_words(entry.pop("before_bytes"),snapshot_pet())
@@ -246,6 +264,11 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False)
                 assert site+5 not in post_pending
                 post_pending[site+5]=dict(kind="native_setter_return",call_va=site,target_va=addr,
                     first_three_stack_args=list(args(3)),before_bytes=snapshot_pet())
+                if quest_fields:
+                    if site==0x4abfbe:
+                        post_pending[site+5]["native_int_setter_actor_field_value"]=list(args(5)[2:])
+                    else:
+                        post_pending[site+5]["native_exp_helper_actor_level"]=list(args(2))
             if quest_post and get(sp)[0]-5 in post_sinks and addr==post_sinks[get(sp)[0]-5]:
                 site=get(sp)[0]-5
                 entry=dict(kind="controlled_external_adapter",call_va=site,target_va=addr)
@@ -502,7 +525,35 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False)
                 native_handler_return_under_controlled_sinks=post_native_handler_return,
                 setter_calls_returned=len(setters),
                 status_notice_native_execution_verified=False)
+            if quest_fields:
+                assert len(created)==1 and field_witness
+                addr=rec(created[0])
+                field_witness.update(final_event_word=get(addr+4+67*4)[0],
+                    final_current_exp=get(addr+4+58*4)[0])
+                event_setters=[x for x in setters if x["call_va"]==0x4abfbe]
+                exp_setters=[x for x in setters if x["call_va"]==0x4abfe2]
+                assert len(exp_setters)==1
+                assert exp_setters[0]["native_exp_helper_actor_level"]==[created[0],1]
+                assert exp_setters[0]["changes"]==[dict(offset=4+58*4,before=98765,after=0)]
+                assert field_witness["final_current_exp"]==0
+                assert len(event_setters)==int(case_index==0)
+                if event_setters:
+                    assert event_setters[0]["native_int_setter_actor_field_value"]==[created[0],67,1]
+                    assert event_setters[0]["changes"]==[dict(offset=4+67*4,before=0,after=1)]
+                assert field_witness["final_event_word"]==int(case_index==0)
+                rows[-1]["field_witness"]=field_witness
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
+    if quest_fields:
+        assert len(rows)==2 and all(r["field_witness"] for r in rows)
+        return dict(schema="stoneage.pet.recovered25.native_getpet_field_crosswalk.r1",
+            exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
+            literal=1479,template=718,modes=[0,1],cases=rows,
+            mode_zero_sets_native_field67_to_one=True,mode_one_leaves_field67_zero=True,
+            current_exp_field58_reset_verified=True,controlled_nonzero_exp_sentinel=98765,
+            field67_pet_endevent_name_is_descendant_crosswalk_candidate=True,
+            rename_flag_semantics_verified=False,next_exp_threshold_semantics_verified=False,
+            controlled_io_adapters=True,full_quest_execution_verified=False,
+            historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     if quest_post:
         assert len(rows)==2 and any(r["setter_calls_returned"] for r in rows)
         return dict(schema="stoneage.pet.recovered25.native_getpet_post_compliance.r1",
@@ -569,5 +620,6 @@ if __name__=="__main__":
     p.add_argument("--quest-grant",action="store_true")
     p.add_argument("--quest-refresh",action="store_true")
     p.add_argument("--quest-post",action="store_true")
+    p.add_argument("--quest-fields",action="store_true")
     a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,quest_grant=a.quest_grant,
-                                           quest_refresh=a.quest_refresh,quest_post=a.quest_post),sort_keys=True))
+                                           quest_refresh=a.quest_refresh,quest_post=a.quest_post,quest_fields=a.quest_fields),sort_keys=True))
