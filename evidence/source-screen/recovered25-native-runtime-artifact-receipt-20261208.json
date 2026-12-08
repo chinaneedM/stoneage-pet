@@ -1,0 +1,118 @@
+{
+  "schema": "stoneage.pet.recovered25.native_runtime_artifact_receipt.r1",
+  "recorded_at": "2026-12-08",
+  "repository": "chinaneedM/stoneage-pet",
+  "accepted_main_head_at_recovery": "9f39f9276a226c63a8637b412c5f323b23560e3d",
+  "source": {
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "qualification": "Recovered25 source binary and archive are hash-pinned; this does not establish a historical official PC deployment."
+  },
+  "inventory_record": {
+    "pr": 480,
+    "pr_head": "6e3226a1f77c5d3e0758ce29fc10bcde5ac69b63",
+    "merge_commit": "9f39f9276a226c63a8637b412c5f323b23560e3d",
+    "workflow_run": 48073236021,
+    "job": 147501345164,
+    "checks": {
+      "source_and_integrity": "success"
+    },
+    "artifact": {
+      "id": 16174016377,
+      "name": "pet-native-inventory-record.zip",
+      "zip_bytes": 2404,
+      "zip_sha256": "40b09bb96952d0af69aeae01aa2709af242be294f2056f1b46a5710b2c67a51d",
+      "member": "native-inventory-record.json",
+      "member_bytes": 15178,
+      "member_sha256": "6811d8b92247031bc333ad8b69fc91b312b8139f1577155043bcacb1ef1cf582",
+      "downloaded_and_hash_verified": true
+    },
+    "committed_result": "evidence/source-screen/recovered25-native-inventory-record-final.json",
+    "findings": {
+      "contiguous_slots": 20,
+      "first_offset": 1216,
+      "last_offset": 1292,
+      "step_bytes": 4,
+      "native_slot_readback_verified": true,
+      "setter_clear_and_attach_verified": true,
+      "attachment_cases": [
+        {
+          "free_slot": null,
+          "return_value": 20
+        },
+        {
+          "free_slot": 5,
+          "return_value": 5
+        },
+        {
+          "free_slot": 8,
+          "return_value": 8
+        },
+        {
+          "free_slot": 19,
+          "return_value": 19
+        }
+      ],
+      "actual_item_allocation_executed": false,
+      "original_item_owner_mutation_executed": false,
+      "original_unique_code_mutation_executed": false,
+      "full_quest_execution_verified": false,
+      "historical_official_deployment_verified": false,
+      "official_closures": 0,
+      "npc_locked": true
+    }
+  },
+  "item_pool": {
+    "pr": 481,
+    "pr_head": "52cf9d25a72b0c1f0e93d8366811deac50dfc818",
+    "merge_commit": "b641cd77a92592f09bf03817740c27e6a7abb0cc",
+    "workflow_run": 48073035828,
+    "job": 147500646027,
+    "checks": {
+      "native_item_pool_release": "success"
+    },
+    "artifact": {
+      "id": 16172299176,
+      "name": "pet-native-item-pool.zip",
+      "zip_bytes": 1641,
+      "zip_sha256": "ab36802d4b0b09586001631db5393892dc32e6d1ec74920b8a6944afa64762ba",
+      "member": "native-item-pool.json",
+      "member_bytes": 7561,
+      "member_sha256": "6365fe609228fc24a9a08b2db1e8f3365e3a13049e8d6a298e315d9b23a2cf93",
+      "downloaded_and_hash_verified": true
+    },
+    "committed_result": "evidence/source-screen/recovered25-native-item-pool-final.json",
+    "findings": {
+      "linear_pool_stride_verified": true,
+      "observed_stride_bytes": 1924,
+      "pool_pointer_global": 6403648,
+      "pool_size_global": 6403664,
+      "item_use_count_global": 6403632,
+      "native_use_flag_verified": true,
+      "native_unreferenced_release_verified": true,
+      "release_fixture": "ITEM_endExistItemsOne executed with a controlled zero-player-count return; no live player records were scanned.",
+      "original_factory_executed": false,
+      "original_item_source_rows_loaded": false,
+      "original_item_owner_mutation_verified": false,
+      "full_quest_execution_verified": false,
+      "historical_official_deployment_verified": false,
+      "official_closures": 0,
+      "npc_locked": true
+    }
+  },
+  "correction": {
+    "issue": "Previously committed initial/second-partial inventory snapshots predate the final exact-head run and do not represent its successful setter/attachment result.",
+    "action": "Preserve the historical partial snapshots unchanged; add final run outputs and provenance, and add CI byte-for-byte comparisons so future workflow runs cannot silently leave the final evidence stale.",
+    "verification": "Downloaded artifact ZIP SHA-256 values matched GitHub artifact digests; exact member sizes and SHA-256 values independently checked."
+  },
+  "next": {
+    "task": "Trace the real ITEM_makeItemAndRegist / ITEM_initExistItemsOne allocation path and resolve the ITEM_getInt metadata boundary using the pinned native item-pool layout and original source rows where available.",
+    "guardrails": [
+      "Do not stub the core factory as a success in the acceptance result.",
+      "Use only controlled isolated item/actor records; no real player ownership or unique-code mutation.",
+      "Keep full quest execution and historical official deployment separate and unclaimed.",
+      "If original item source rows are absent from the preserved archive, record the exact missing dependency and proceed only with independent PET work.",
+      "NPC remains locked."
+    ]
+  }
+}
