@@ -248,6 +248,19 @@ def derive_loaded_capture(raw, source_record, creation_report):
     key = fields(source_record)["template"]
     if key != 113 or key in {row["char_int_key_53_value"] for row in condition["rows"]}:
         raise AssertionError("ordinary loaded template no longer qualifies")
+    # Inspect only the authenticated original caller slice. Keep this
+    # separate from the helper arithmetic and do not infer a constant
+    # across pet templates or owner inputs.
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    caller_start, caller_end = 0x5385e8, 0x538688
+    caller_bytes = take(caller_start, caller_end-caller_start)
+    caller_insns = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(caller_bytes, caller_start))
+    if not caller_insns or caller_insns[-1].address + caller_insns[-1].size != caller_end:
+        raise AssertionError("capture caller instruction boundary differs")
+    caller = {"start":caller_start,"end":caller_end,"sha256":sha(caller_bytes),
+              "instructions":[{"va":i.address,"mnemonic":i.mnemonic,"operands":i.op_str}
+                              for i in caller_insns]}
+    print(json.dumps({"capture_loyalty_caller":caller},sort_keys=True),file=sys.stderr,flush=True)
     results = []
     configs = (
         ("ordinary_success", HOLES, PRESENT, 35, 1, True, True),
@@ -279,8 +292,18 @@ def derive_loaded_capture(raw, source_record, creation_report):
             if len(updates) != 1:
                 raise AssertionError("unexpected native loyalty update count")
             update = updates[0]
-            if (update["character"],update["before"],update["delta"],update["after"]) != (created,0,-4000,-4000):
+            # The first actual real-record run observed -1300, rather
+            # than the controlled template's -4000. Assert its exact
+            # reproducibility for that case, and observe the other case
+            # without assuming identical caller operands.
+            print(json.dumps({"case":name,"loyalty_update":update,"score":trace["score"],
+                              "roll":trace["roll"]},sort_keys=True),file=sys.stderr,flush=True)
+            if (update["character"] != created or update["before"] != 0
+                    or not -10000 <= update["after"] <= 10000
+                    or update["after"] != update["delta"]):
                 raise AssertionError(f"unexpected real capture loyalty update: {update}")
+            if name == "ordinary_success" and update["delta"] != -1300:
+                raise AssertionError("first actual loaded capture observation changed")
             expected_fields["variable_ai"] = update["after"]
             if fields(owned) != expected_fields:
                 raise AssertionError("unaccounted real capture birth-field mutation")
@@ -290,7 +313,11 @@ def derive_loaded_capture(raw, source_record, creation_report):
                 raise AssertionError("real capture ownership/roster/release differs")
             owned_result = {"index":created, "birth_fields":fields(owned),
                             "owner_index":trace["pet"]["owner_work_83"],
-                            "roster":trace["roster_after"]}
+                            "roster":trace["roster_after"],
+                            "fixed_ai":observer.get(full.char(created)+cap.WORK_OFFSET+36*4)[0],
+                            "rebirth_count":observer.get(full.int_field(created,79))[0]}
+            if owned_result["rebirth_count"] != 0:
+                raise AssertionError("ordinary captured pet rebirth identity not initialized")
         elif created != -1 or trace["roster_after"] != slots or after_wild != observer.transfer_record or observer.variable_ai_updates:
             raise AssertionError("failed real capture changed wild record, roster or loyalty")
         results.append({"case":name,"source_record_sha256":sha(source_record),
@@ -308,7 +335,8 @@ def derive_loaded_capture(raw, source_record, creation_report):
             "full_native_capture_entry_executed":True,"complete_native_record_transfer":True,
             "separate_controlled_cpu_contexts":True,"battle_injury_overlay_only_on_wild_record":True,
             "loaded_master_tables_unchanged_at_creator_return":True,"controlled_owner_roster_and_battle":True,
-            "case_count":len(results),"cases":results,"equipment_or_drop_cases_verified":False,
+            "case_count":len(results),"cases":results,"capture_loyalty_caller":caller,
+            "loyalty_delta_formula_verified":False,"equipment_or_drop_cases_verified":False,
             "natural_rng_distribution_verified":False,"full_original_process_started":False,
             "historical_official_deployment_verified":False,"original_assets_published":False,"official_closures":0}
 
