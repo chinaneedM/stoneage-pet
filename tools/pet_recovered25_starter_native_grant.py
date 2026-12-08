@@ -9,12 +9,14 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
+import sys
 
 from tools import stoneage_capture_roster_source as cap
 from tools.pet_recovered25_enemy_loader_replay import STACK, HEAP, HEAP_SIZE, LoaderObservation, code_boundaries, TABLES
 from tools.pet_recovered25_starter_lookup_replay import GRANT
 from tools.pet_recovered25_wild_birth_replay import map_image, symbols, FIELDS, RAW_RAND_SCALE
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
+from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 
 ROOT=Path(__file__).resolve().parents[1]
 GRANT_END=GRANT+1808
@@ -42,35 +44,56 @@ def derive(archive,exe):
     _,registry,_=cap.program_data(take)
     labels={}
     for name,addr,*_ in code_symbols(raw): labels.setdefault(addr,set()).add(name)
+    # Load the source masters once. The native grant uses the same immutable
+    # table across cases; restore guest image, CPU registers, stack and roster
+    # from a post-loader baseline, and verify allocated master bytes each time.
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+    map_image(cpu,raw)
+    cpu.mem_map(STACK,0x20000);cpu.mem_map(HEAP,HEAP_SIZE)
+    cpu.mem_map(POOL,0x40000)
+    def get(addr,n=1): return struct.unpack("<"+"i"*n,cpu.mem_read(addr,4*n))
+    def put(addr,*v): cpu.mem_write(addr,struct.pack("<"+"i"*len(v),*v))
+    def rec(i): return POOL+i*cap.CHAR_STRIDE
+    def cstr(ptr,limit=256):
+        data=bytearray()
+        for k in range(limit):
+            b=bytes(cpu.mem_read(ptr+k,1))
+            if b==b"\0": return bytes(data)
+            data.extend(b)
+        return bytes(data)
+    def fields(addr):
+        out={k:get(addr+4+4*v)[0] for k,v in FIELDS.items()}
+        out["allocpoint"]&=0xffffffff
+        return out
+    observer=LoaderObservation(cpu,*code_boundaries(raw))
+    h=cpu.hook_add(UC_HOOK_BLOCK,observer.hook)
+    for name,key,prefix,_ in TABLES:
+        rel="data/enemybase.txt" if prefix=="ENEMYTEMP" else "data/enemy.txt"
+        data=(exe.parent/rel).read_bytes()
+        assert sha256(data).hexdigest()==proof["member_sha256"][rel]
+        observer.load(name,rel,data)
+        print("native master loaded: "+prefix,file=sys.stderr,flush=True)
+    cpu.hook_del(h)
+    g=symbols(raw)
+    hashes={p:sha256(bytes(cpu.mem_read(p,n))).hexdigest() for p,n in observer.allocations.items()}
+    base,_=sections(raw)
+    pe=struct.unpack_from("<I",raw,60)[0]
+    size=struct.unpack_from("<I",raw,pe+24+56)[0]
+    assert 0<size<=0x2000000
+    size=(size+4095)&~4095
+    image_snapshot=bytes(cpu.mem_read(base,size))
+    stack_snapshot=bytes(cpu.mem_read(STACK,0x20000))
+    heap_snapshot=bytes(cpu.mem_read(HEAP,HEAP_SIZE))
+    regs=cpu.context_save()
     rows=[]
     for enemy,full in [(None,False),(1,True),(1,False),(2,False),(3,False),(4,False)]:
-        cpu=Uc(UC_ARCH_X86,UC_MODE_32)
-        map_image(cpu,raw)
-        cpu.mem_map(STACK,0x20000);cpu.mem_map(HEAP,HEAP_SIZE)
-        cpu.mem_map(POOL,0x40000)
-        def get(addr,n=1): return struct.unpack("<"+"i"*n,cpu.mem_read(addr,4*n))
-        def put(addr,*v): cpu.mem_write(addr,struct.pack("<"+"i"*len(v),*v))
-        def rec(i): return POOL+i*cap.CHAR_STRIDE
-        def cstr(ptr,limit=256):
-            data=bytearray()
-            for k in range(limit):
-                b=bytes(cpu.mem_read(ptr+k,1))
-                if b==b"\0": return bytes(data)
-                data.extend(b)
-            return bytes(data)
-        def fields(addr):
-            out={k:get(addr+4+4*v)[0] for k,v in FIELDS.items()}
-            out["allocpoint"]&=0xffffffff
-            return out
-        observer=LoaderObservation(cpu,*code_boundaries(raw))
-        h=cpu.hook_add(UC_HOOK_BLOCK,observer.hook)
-        for name,key,prefix,_ in TABLES:
-            rel="data/enemybase.txt" if prefix=="ENEMYTEMP" else "data/enemy.txt"
-            data=(exe.parent/rel).read_bytes()
-            assert sha256(data).hexdigest()==proof["member_sha256"][rel]
-            observer.load(name,rel,data)
-        cpu.hook_del(h)
-        g=symbols(raw)
+        cpu.context_restore(regs)
+        cpu.mem_write(base,image_snapshot)
+        cpu.mem_write(STACK,stack_snapshot)
+        cpu.mem_write(HEAP,heap_snapshot)
+        cpu.mem_write(POOL,bytes(0x40000))
+        assert all(sha256(bytes(cpu.mem_read(p,n))).hexdigest()==hashes[p] for p,n in observer.allocations.items())
+        print(f"starting native grant: enemy={enemy} full={full}",file=sys.stderr,flush=True)
         index=-1
         candidate=None
         if enemy is not None:
@@ -78,7 +101,6 @@ def derive(archive,exe):
             record=observer.read_record(observer.ints(g["ENEMY_enemy"])[0],observer.ints(g["ENEMY_enemynum"])[0],enemy,12)
             index=record["record_index"]
             assert tuple(record["record_int_prefix"][:4])==(enemy,candidate["template"],1,1)
-        hashes={p:sha256(bytes(cpu.mem_read(p,n))).hexdigest() for p,n in observer.allocations.items()}
         for lo,hi in cap.WRITABLE_SOURCE: cpu.mem_write(lo,take(lo,hi-lo))
         put(0x6c63f0,POOL);put(0x5ab500,N);put(0x5ab510,cap.PET_START)
         put(0x5ab520,cap.PET_END-cap.PET_START);put(0x5ab4e0,41);put(0x5ab4f0,900)
@@ -161,12 +183,14 @@ def derive(archive,exe):
         rows.append(dict(enemy=enemy,master_index=index,full_roster=full,returned=returned,result=result,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
+        print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
     return dict(schema="stoneage.pet.recovered25.starter_native_grant.r1",
         exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
         prior_join_sha256=receipt["raw_sha256"],cases=rows,
         completed_positive_grants=sum(c["owned_fields"] is not None for c in rows),
         completed_negative_guards=sum(c["returned"] and c["result"]==-1 for c in rows[:2]),
-        native_master_loaded=True,controlled_owner_roster=True,scripted_rng=True,
+        native_master_loaded=True,master_loader_passes=1,isolated_post_loader_snapshots=True,
+        controlled_owner_roster=True,scripted_rng=True,
         full_original_process_started=False,historical_official_deployment_verified=False,
         original_assets_published=False,official_closures=0,npc_locked=True)
 
