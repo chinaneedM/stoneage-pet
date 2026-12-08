@@ -1,0 +1,85 @@
+{
+  "schema": "stoneage.pet.recovered25.rebirth_helper_acquisition.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 432,
+  "source_head": "f7709dc5f4ef3de2547ad9d1e74494c5b6607afb",
+  "accepted_merge": "23f042212e89be962146a92745385f59b46ed3e9",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48039834024,
+  "job_id": 147385927226,
+  "artifact_id": 16156399778,
+  "zip_bytes": 893,
+  "zip_sha256": "864a375222652c3335d344c877c8587bbdfc1b0796a7b2ffb22134f8f8bbbc64",
+  "raw_path": "evidence/source-screen/recovered25-rebirth-helper-acquisition.json",
+  "raw_bytes": 1477,
+  "raw_sha256": "9e789b0ac157ab9fa882c03d71e3916f5fae4152f0ff3e73ba4ce767e6b76fd4",
+  "raw_git_blob": "e7fd5102147af1176c78b3bccd6f78b2f0de443a",
+  "zip_crc_verified": true,
+  "independent_zip_and_semantic_check": true,
+  "exact_pr_ci": "success",
+  "active_encounter_area_count": 660,
+  "stable_area_count": 402,
+  "helpers": [
+    {
+      "template": 401,
+      "variant": 2547,
+      "level": 1,
+      "capturable": true,
+      "positive_group_routes": 0,
+      "acquisition": "UNKNOWN"
+    },
+    {
+      "template": 718,
+      "variant": 1479,
+      "level": 1,
+      "capturable": true,
+      "positive_group_routes": 0,
+      "acquisition": "STATIC_GETPET_QUEST_CANDIDATE"
+    }
+  ],
+  "source_crosscheck": {
+    "quest_receipt": {
+      "path": "research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-21-GETPET-QUEST-BRANCHES-R1.json",
+      "git_blob": "f8614b9e90e548efb6d61e269d725d17ea173a74"
+    },
+    "instance_crosswalk": {
+      "path": "research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-05-GETPET-INSTANCE-TEMPLATE-SPR-R1.json",
+      "git_blob": "e4496d75236ef1050c4761fab8dcb3a2719da884"
+    },
+    "later_handler_semantics": {
+      "path": "research/recovered/STONEAGE-STAGE-A-OFFLINE-WORLD-CONTENT-07-GETPET-HANDLER-SOURCE-SEMANTICS-R1.json",
+      "git_blob": "766e58f36ae93965cb26e866ae609aef08cdcecf"
+    },
+    "helper718": {
+      "script": "king/event69_7",
+      "file_sha256": "022aaa645db2074216bfb9f87b04d8a87626ea7f9fd2b5a25b175f7eb0111634",
+      "create": "king/event69_alpha.create",
+      "create_ordinal": 5,
+      "floor": 2000,
+      "block_lines": [
+        109,
+        123
+      ],
+      "getpet_line": 120,
+      "getpet_line_sha256": "8c51942e12e8d63f9275cc7f476fe5956781d8a941d5941f4b87adda5c9a6146",
+      "literal": 1479,
+      "template": 718,
+      "conditions": "ENDEV=4&ENDEV=69&NOWEV=70",
+      "reward_item": 19624,
+      "end_set_flag": 70,
+      "original_getpet_native_execution_verified": false
+    },
+    "helper401": {
+      "literal_variant": 2547,
+      "no_matching_GetPet_literal_in_existing_27_script_receipt": true,
+      "numeric_item_collision_not_pet_identity": true
+    }
+  },
+  "natural_acquisition_verified": false,
+  "quest_or_exchange_acquisition_verified": false,
+  "original_client_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Prioritize original recovered25 GetPet handler and single literal 1479→active instance→template718, exact quest gate and inventory/roster effects; avoid assuming later descendant handler runs in this binary. Search helper401 exchange/gift/script source only, no wild route invented. Keep NPC module locked."
+}
