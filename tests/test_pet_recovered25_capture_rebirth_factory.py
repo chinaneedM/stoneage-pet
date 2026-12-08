@@ -212,7 +212,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
         # Bind only source-backed fields; unknown name/skill/EXP inputs remain
         # controlled fixture values, not an official template reconstruction.
         template = replace(stack.enemybase_runtime.templates[88],tempno=tv["TEMPNO"],
-            name="source-numeric-fixture",graphic_id=tv["IMGNUMBER"],
+            name=None,graphic_id=tv["IMGNUMBER"],
             base_vital=tv["BASEVITAL"],base_strength=tv["BASESTR"],
             base_toughness=tv["BASETGH"],base_dexterity=tv["BASEDEX"],
             init_num=tv["INITNUM"],level_up_point=native["inputs"]["lvup_point"],
@@ -254,7 +254,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                     self.assertEqual((enemy.max_hp,enemy.attack,enemy.defense,enemy.quick),
                         tuple(work[k] for k in ("max_hp","attack_power","defence_power","quick")))
                     # Controlled injury only, as in the native capture evidence.
-                    enemy = replace(context.battle.enemies[0],hp=1)
+                    enemy = replace(context.battle.enemies[0],hp=1,name="source-numeric-fixture")
                     context = replace(context,battle=replace(context.battle,enemies=(enemy,)))
                     eid = enemy.participant_id
                     context = coordinator.begin_persistent_group_battle(context,slots={"player":0,eid:10})
