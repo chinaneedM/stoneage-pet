@@ -35,7 +35,8 @@ LITERAL=1479
 TEMPLATE=718
 
 
-def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_factory):
+def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_factory,
+                    source_status_aware=False):
     """Use a free slot and explicit source rolls; never mutate input state.
 
     Rejection before calling the roll factory is a deliberate local invariant,
@@ -68,21 +69,41 @@ def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_fac
     template=masters.resolve(plan)
     if template is None or template.tempno!=TEMPLATE:
         raise ValueError("source template identity drift")
+    if type(source_status_aware) is not bool:
+        raise ValueError("explicit status mode required")
+    source_status=masters.initial_status_by_template.get(TEMPLATE) if source_status_aware else None
+    if source_status_aware and source_status is None:
+        raise ValueError("missing exact reward source status")
     pet=build_level_one_source_pet(masters,plan,roll_factory(plan))
     fields=dict(pet.state)
+    if source_status_aware:
+        fields.update(source_status)
     fields[META]=dict(count=0,owner_key=owner["key"],owner_name=owner["name"],owner_index=owner["index"])
     fields[REWARD_META]=dict(instance=literal,template=TEMPLATE,
         source_path="king/event69_7",source_line=120,gate_admission_controlled=True,
         original_grant_execution_verified=False,initial_status_candidate=True)
+    if source_status_aware:
+        fields[REWARD_META].update(source_initial_status_loaded=True,
+            initial_skill_slot_ids=list(template.skill_slot_ids))
     pet=replace(pet,state=MappingProxyType(fields))
     return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
 
 
-def run(archive,exe):
+def run(archive,exe,*,source_status_aware=False):
     audit=evidence("recovered25-helper-npc-source-audit")
     q=audit["quest718"]
     assert (q["instance"],q["template"],q["physical_line"])==(LITERAL,TEMPLATE,120)
-    masters=SourceStarterMasters.load(archive,exe)
+    masters=SourceStarterMasters.load(archive,exe,
+        additional_status_templates=(TEMPLATE,) if source_status_aware else ())
+    if source_status_aware:
+        witness=evidence("recovered25-native-quest-grant-return")
+        assert witness["literal"]==LITERAL and witness["template"]==TEMPLATE
+        native_cases=witness["cases"]
+        assert len(native_cases)==2
+        for case in native_cases:
+            status=case["status_projection"]
+            assert dict(masters.initial_status_by_template[TEMPLATE])==status["source_expected"]
+            assert all(status["source_equal"].values()) and status["skill_slots_exact_equal"]
     profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     world=Recovered25WorldProfileAdapter.from_repository(profile)
     owner=dict(index=1,key="local-test-key",name="local-test")
@@ -109,7 +130,7 @@ def run(archive,exe):
         def apply(current,**changes):
             return apply_candidate(current,**dict(
                 dict(masters=masters,literal=LITERAL,owner=owner,gate_admitted=True,
-                    roll_factory=roll),**changes))
+                    roll_factory=roll,source_status_aware=source_status_aware),**changes))
         rejects=[]
         def reject(current,label,**changes):
             n=len(calls)
@@ -139,6 +160,16 @@ def run(archive,exe):
         assert resumed==after
         loyalty=read_owned_pet_loyalty(resumed,slot=pet.slot,owner=owner,effective_charm=50,
                                        enemybase_runtime=masters.templates)
+        if source_status_aware:
+            for case in native_cases:
+                status=case["status_projection"]
+                assert all(pet.state[key]==value for key,value in status["observed"].items())
+                assert pet.state[REWARD_META]["initial_skill_slot_ids"]==status["raw_skill_slots"]
+            assert loyalty==55  # controlled owner; formula read from persistent state
+            # A changed effective charm must change the live result, not replay a cached 55.
+            assert read_owned_pet_loyalty(resumed,slot=pet.slot,owner=owner,effective_charm=0,
+                                          enemybase_runtime=masters.templates)==0
+            assert resumed.player_state.pets[pet.slot].state==pet.state
         # Controlled repeated grants are only a full-roster test, NOT a claim
         # the original task can be repeated or rewards multiple copies.
         full=resumed
@@ -154,7 +185,7 @@ def run(archive,exe):
         filled,added=apply(gap)
         assert added.slot==PetSlot(2) and all(filled.player_state.pets[k]==v for k,v in gap.player_state.pets.items())
         assert calls==[1,2,3,4,2]
-        return dict(schema="stoneage.pet.recovered25.quest_grant_candidate.r1",
+        report=dict(schema="stoneage.pet.recovered25.quest_grant_candidate.r1",
             instance=LITERAL,template=TEMPLATE,source_path=q["path"],source_line=q["physical_line"],
             allocated_slot=pet.slot.value,level=pet.state["level"],hp=pet.state["hp"],
             max_exp=pet.state["max_exp"],skill_ids=[s.template_id for s in pet.skills],
@@ -165,11 +196,21 @@ def run(archive,exe):
             repeated_grant_only_roster_fixture=True,original_getpet_execution_verified=False,
             original_event_item_effects_verified=False,full_quest_completion_verified=False,
             historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
+        if source_status_aware:
+            report.update(schema="stoneage.pet.recovered25.quest_grant_source_status.r1",
+                source_status_native_return_match=True,
+                source_status=dict(masters.initial_status_by_template[TEMPLATE]),
+                initial_skill_slot_ids=pet.state[REWARD_META]["initial_skill_slot_ids"],
+                live_loyalty_changed_with_effective_charm=True,
+                rename_flag_and_next_exp_field_verified=False,
+                original_status_notice_executed=False)
+        return report
 
 
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
+    p.add_argument("--source-status",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.archive,a.exe),sort_keys=True))
+    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status),sort_keys=True))

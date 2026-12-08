@@ -62,7 +62,9 @@ class SourceStarterMasters:
     initial_status_by_template: dict = field(default_factory=dict)
 
     @classmethod
-    def load(cls, archive, exe):
+    def load(cls, archive, exe, *, additional_status_templates=()):
+        if additional_status_templates not in ((), (718,)):
+            raise ValueError("outside bounded additional status source scope")
         if digest(archive) != ARCHIVE_SHA:
             raise ValueError("source archive differs")
         proof = evidence("recovered25-starter-grant-preflight")
@@ -99,6 +101,7 @@ class SourceStarterMasters:
         source_rows,_,malformed,_,_=parse_file(data/"enemybase.txt")
         assert not malformed
         starter_ids={b["template"] for b in proof["candidate_bindings"]}
+        starter_ids.update(additional_status_templates)
         keys={"graphic_id":"IMGNUMBER","base_graphic_id":"IMGNUMBER",
             "earth":"EARTHAT","water":"WATERAT","fire":"FIREAT","wind":"WINDAT",
             "max_skill_slots":"SLOT","critical":"CRITICAL","counter":"COUNTER",
