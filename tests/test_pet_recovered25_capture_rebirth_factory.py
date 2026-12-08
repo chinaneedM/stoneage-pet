@@ -37,6 +37,31 @@ RECEIPT = ROOT / "evidence/source-screen/recovered25-capture-rebirth-identity.js
 
 
 class TestCaptureRebirthFactory(unittest.TestCase):
+    def test_permanent_source_lifecycle_receipt(self):
+        path = ROOT / "evidence/source-screen/recovered25-source-lifecycle.json"
+        raw = path.read_bytes()
+        receipt = json.loads(path.with_name("recovered25-source-lifecycle-receipt.json").read_bytes())
+        from hashlib import sha1
+        self.assertEqual(len(raw),receipt["raw_bytes"])
+        self.assertEqual(sha256(raw).hexdigest(),receipt["raw_sha256"])
+        self.assertEqual(sha1(b"blob "+str(len(raw)).encode()+bytes(1)+raw).hexdigest(),receipt["raw_git_blob"])
+        self.assertTrue(receipt["crc_verified"] and receipt["raw_matches_job_log"])
+        report = json.loads(raw)
+        self.assertEqual((report["floor"],report["area"],report["capture_group"],
+            report["capture_variant"],report["template"]),(100,21,88,119,113))
+        self.assertEqual([(b["enemy_exp"],b["ride_award"],b["level"],b["remaining_exp"],
+            b["next_threshold"],b["levels_gained"]) for b in report["battle_results"]],
+            [(3,1,1,1,2,0),(3,1,2,0,6,1)])
+        self.assertEqual((report["capture_variable_ai"],report["final_variable_ai"],
+            report["capture_fixed_ai"],report["refreshed_loyalty"]),(-4000,-3500,60,64))
+        self.assertTrue(report["save_reload_verified"] and report["source_loaded"])
+        self.assertFalse(report["stable_encounter_admission"])
+        self.assertFalse(report["historical_official_deployment_verified"])
+        self.assertFalse(report["full_original_process_started"])
+        self.assertFalse(report["original_assets_published"])
+        self.assertTrue(report["npc_locked"])
+        self.assertEqual(receipt["official_closures"],0)
+
     def test_exact_native_receipt(self):
         raw = RECEIPT.read_bytes()
         self.assertEqual(sha256(raw).hexdigest(),
