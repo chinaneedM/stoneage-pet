@@ -186,6 +186,125 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                         owner_level=5,effective_charm=5,pet_level=pet.state["level"],
                         modai=4,owner_transmigration=0,owner_valid=True,variable_ai=-4000))
 
+    def test_source_backed_spawn_to_owned_service(self):
+        """Actual accepted numeric inputs; fixture world/skills/EXP, not native execution."""
+        from tools.stoneage_recovered25_enemybase_runtime import Recovered25EnemybaseRuntime
+        from tools.stoneage_recovered25_exp_runtime import Recovered25ExpRuntime
+        from tools.pet_recovered25_rebirth_shared_session import read_owned_pet_loyalty
+        from tools.pet_recovered25_loyalty_model import visible_loyalty
+        from tools.stoneage_singleplayer_domain import PlayerState, PetSkill
+
+        evidence = ROOT / "evidence/source-screen"
+        def read_verified(stem):
+            raw = (evidence / (stem+".json")).read_bytes()
+            receipt = json.loads((evidence / (stem+"-receipt.json")).read_bytes())
+            self.assertEqual(sha256(raw).hexdigest(), receipt["raw_sha256"])
+            return json.loads(raw)
+        creation = read_verified("recovered25-loaded-master-creation-return")
+        capture = read_verified("recovered25-loaded-master-capture")
+        native = creation["birth_preallocation"]
+        saved = creation["saved_source_inputs"]
+        tv, iv = saved["template"]["values"], saved["instance"]["values"]
+        self.assertEqual((iv["ID"],tv["TEMPNO"]),(119,113))
+        profile = load_runtime_bootstrap_file(
+            ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+        stack = _FakeStack(profile)
+        # Bind only source-backed fields; unknown name/skill/EXP inputs remain
+        # controlled fixture values, not an official template reconstruction.
+        template = replace(stack.enemybase_runtime.templates[88],tempno=tv["TEMPNO"],
+            name=None,graphic_id=tv["IMGNUMBER"],
+            base_vital=tv["BASEVITAL"],base_strength=tv["BASESTR"],
+            base_toughness=tv["BASETGH"],base_dexterity=tv["BASEDEX"],
+            init_num=tv["INITNUM"],level_up_point=native["inputs"]["lvup_point"],
+            ai=tv["MODAI"],capture_default=tv["GET"],
+            skill_ids=(),skill_slot_ids=())
+        stack.enemybase_runtime = Recovered25EnemybaseRuntime({113:template})
+        stack.exp_runtime = Recovered25ExpRuntime(tuple([0]+[50]*139),"fixture-exp")
+        variant = replace(stack.encounter_runtime.enemies[700],enemy_id=iv["ID"],
+            tempno=iv["TEMPNO"],level_min=iv["LV_MIN"],level_max=iv["LV_MAX"])
+        group = replace(stack.encounter_runtime.groups[7],enemy_slots=((119,100),))
+        stack.encounter_runtime.enemies = {119:variant}
+        stack.encounter_runtime.groups = {7:group}
+        stack.encounter_runtime.static_data = replace(stack.encounter_runtime.static_data,
+            enemy_variants={119:variant},encounter_groups={7:group})
+        with TemporaryDirectory() as tmp:
+            coordinator = LocalRuntimeSessionCoordinator(stack=stack,
+                persistence=LocalFilesystemPersistenceStore(Path(tmp)))
+            for row in capture["cases"][:3]:
+                with self.subTest(case=row["case"]):
+                    ps = _battle_player_state()
+                    ps.character = PlayerState(MappingProxyType({**ps.character.fields,
+                        "level":row["owner_level"],"transmigrations":0}))
+                    session = LocalRuntimeSessionState(profile.contract_id,
+                        profile.runtime_world_profile,1,MapPosition(1,0,0),ps)
+                    selection = stack.request_encounter_group(session,group_roll=0)
+                    context = coordinator.start_group_battle(session,selection,
+                        entry_count_roll=1,selection_rolls=(0,),birth_rolls=(
+                            EnemyBirthRolls(level_roll=0,birth_offsets=tuple(native["offsets"]),
+                                spawn_allocation_rolls=tuple(native["allocation"])),))
+                    spawn = context.spawned_enemies[0]
+                    b = spawn.birth
+                    expected = native["native"]
+                    self.assertEqual((b.pet_rank,b.alloc_point,b.internal_vital,
+                        b.internal_strength,b.internal_toughness,b.internal_dexterity),
+                        tuple(expected[k] for k in ("petrank","allocpoint","vital",
+                            "strength","toughness","dexterity")))
+                    work = creation["creation"]["work"]
+                    enemy = spawn.participant
+                    self.assertEqual((enemy.max_hp,enemy.attack,enemy.defense,enemy.quick),
+                        tuple(work[k] for k in ("max_hp","attack_power","defence_power","quick")))
+                    # Controlled injury only, as in the native capture evidence.
+                    enemy = replace(context.battle.enemies[0],hp=1,name="source-numeric-fixture")
+                    context = replace(context,battle=replace(context.battle,enemies=(enemy,)))
+                    eid = enemy.participant_id
+                    context = coordinator.begin_persistent_group_battle(context,slots={"player":0,eid:10})
+                    inputs = {eid:dict(unchanged_birth_state=True,mp=0,max_mp=0,
+                        rename_flag=0,free_name="",skills=(),
+                        status_counters={k:0 for k in ("poison","paralysis","sleep","stone","drunk","confusion")})}
+                    options = dict(owner=OWNER,effective_charm=row["effective_charm"],
+                        commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
+                                  eid:BattleCommand(BATTLE_COM_WAIT)},
+                        initiative_random_subtracts={"player":0,eid:0},
+                        profiles={key:BattleCombatProfile(fixed_dex=dex,fixed_luck=0,
+                            earth=0,water=0,fire=0,wind=0) for key,dex in (("player",100),(eid,4))},
+                        attack_rolls={},capture_context=OrdinaryCaptureContext(
+                            attacker_charm=100,occupied_pet_slots=()),
+                        capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),
+                        defense_profile="newpower_70pct")
+                    with self.assertRaisesRegex(ValueError,"exactly one"):
+                        resolve_capture_round_with_loyalty(coordinator,context,**options)
+                    with self.assertRaisesRegex(ValueError,"unknown spawned identity"):
+                        resolve_capture_round_with_loyalty(coordinator,context,
+                            spawn_capture_inputs_by_target_id={"unknown":inputs[eid]},**options)
+                    with self.assertRaisesRegex(ValueError,"explicit live spawn inputs"):
+                        resolve_capture_round_with_loyalty(coordinator,context,
+                            spawn_capture_inputs_by_target_id={},**options)
+                    with self.assertRaisesRegex(ValueError,"verified unchanged birth state"):
+                        resolve_capture_round_with_loyalty(coordinator,context,
+                            spawn_capture_inputs_by_target_id={eid:{**inputs[eid],"unchanged_birth_state":False}},**options)
+                    after,result = resolve_capture_round_with_loyalty(coordinator,context,
+                        spawn_capture_inputs_by_target_id=inputs,**options)
+                    self.assertEqual(result.after.result,"victory")
+                    settled = coordinator.settle_persistent_group_battle_without_level_crossing(after)
+                    pet = settled.player_state.pets[PetSlot(0)]
+                    self.assertEqual((pet.variant_id.value,pet.template_id.value),(119,113))
+                    self.assertEqual(pet.growth,PetGrowthState(expected["petrank"],expected["allocpoint"],
+                        expected["vital"],expected["strength"],expected["toughness"],expected["dexterity"],
+                        row["owned"]["birth_fields"]["variable_ai"]))
+                    self.assertEqual(pet.state["hp"],1)
+                    self.assertEqual((pet.state["exp"],pet.state["max_exp"]),(0,50))
+                    self.assertEqual(pet.state[CAPTURE_LOYALTY]["fixed_ai"],row["owned"]["fixed_ai"])
+                    self.assertEqual(pet.state[CAPTURE_LOYALTY]["pre_cap_fixed_ai"],row["pre_cap"]["fixed_ai"])
+                    coordinator.save_game(row["case"],settled)
+                    restored = coordinator.continue_game(row["case"])
+                    self.assertEqual(restored.player_state.pets[PetSlot(0)],pet)
+                    current = read_owned_pet_loyalty(restored,slot=PetSlot(0),owner=OWNER,
+                        effective_charm=row["effective_charm"],enemybase_runtime=stack.enemybase_runtime)
+                    self.assertEqual(current,visible_loyalty(owner_level=row["owner_level"],
+                        effective_charm=row["effective_charm"],pet_level=1,modai=150,
+                        owner_transmigration=0,owner_valid=True,variable_ai=pet.growth.variable_ai))
+                    self.assertEqual(session.player_state.pets,{})
+
     def test_native_refresh_boundary_and_explicit_inputs(self):
         evidence = ROOT / "evidence/source-screen"
         raw = (evidence / "recovered25-capture-refresh-boundary.json").read_bytes()

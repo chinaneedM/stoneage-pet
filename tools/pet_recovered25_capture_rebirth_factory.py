@@ -97,14 +97,18 @@ def wrap_ordinary_capture_with_loyalty(factory, *, world_profile, owner,
 
 
 def resolve_capture_round_with_loyalty(coordinator, context, *, owner,
-                                         effective_charm, captured_pet_factory,
+                                         effective_charm, captured_pet_factory=None,
+                                         spawn_capture_inputs_by_target_id=None,
                                          owner_transmigration=None, **round_options):
     """Bind the existing capture application service to its loaded master.
 
     Charm is the explicit effective WORKFIXCHARM input, not the raw character
     charm or a guessed synonym for the capture-roll charm. The owner level
     comes from the active battle player and MODAI from the version-bound
-    enemybase. No mutation or new capture RNG is introduced.
+    enemybase. For an unchanged ordinary spawn, pass explicit live inputs keyed
+    by participant ID and reuse the shared birth-to-owned builder. A custom
+    success-only factory remains available for callers with separate live
+    records. Exactly one input route is required; no new birth RNG.
     """
     from tools.stoneage_local_runtime_session_coordinator import (
         LocalRuntimeSessionCoordinator, LocalRuntimeBattleContext,
@@ -122,6 +126,26 @@ def resolve_capture_round_with_loyalty(coordinator, context, *, owner,
         raise ValueError("recovered25 enemybase runtime required")
     if "captured_pets_by_target_id" in round_options:
         raise ValueError("capture loyalty requires the success-only factory")
+    if (captured_pet_factory is None) == (spawn_capture_inputs_by_target_id is None):
+        raise ValueError("exactly one capture factory or live spawn input mapping required")
+    if spawn_capture_inputs_by_target_id is not None:
+        from tools.stoneage_enemy_spawn_model import build_ordinary_spawn_capture
+        spawns = {spawn.participant.participant_id: spawn for spawn in context.spawned_enemies}
+        if len(spawns) != len(context.spawned_enemies):
+            raise ValueError("ordinary capture requires unique spawned identities")
+        live_inputs = {key: dict(value) for key, value in spawn_capture_inputs_by_target_id.items()}
+        if not set(live_inputs) <= set(spawns):
+            raise ValueError("ordinary capture inputs contain unknown spawned identity")
+
+        def captured_pet_factory(target, slot):
+            key = target.participant_id
+            if key not in spawns or key not in live_inputs:
+                raise ValueError("successful capture requires explicit live spawn inputs")
+            spawn = spawns[key]
+            if master.templates.get(spawn.template.tempno) != spawn.template:
+                raise ValueError("ordinary capture spawned master drift")
+            return build_ordinary_spawn_capture(spawn, target, slot, **live_inputs[key])
+
     from tools.stoneage_singleplayer_persistence import decode_persistent_state
     payload = (context.persistent_state_payload if context.working_persistent_state_payload is None
                else context.working_persistent_state_payload)
