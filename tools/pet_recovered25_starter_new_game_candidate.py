@@ -5,7 +5,7 @@ birth bridge, pending direct native starter-grant comparison. Never enable
 this as an accepted historical default solely because persistence works.
 """
 from argparse import ArgumentParser
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -17,7 +17,8 @@ from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
 from tools.stoneage_encount_chain_probe import parse_enemy
 from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
 from tools.stoneage_recovered25_exp_runtime import load_recovered25_exp_runtime
-from tools.stoneage_tw10_25_bridge_model import build_pet_birth_bridge
+from tools.stoneage_tw10_25_bridge_model import build_pet_birth_bridge, c_atoi
+from tools.stoneage_enemybase_probe import parse_file
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_player_birth_model import birth_state
 from tools.stoneage_singleplayer_domain import (
@@ -58,6 +59,7 @@ class SourceStarterMasters:
     indices: dict
     templates: object
     exp: object
+    initial_status_by_template: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls, archive, exe):
@@ -93,7 +95,23 @@ class SourceStarterMasters:
                 b["consensus_name"],b["graphic"],b["initnum"],b["modai"])
         for c in lookup["cases"]:
             assert indices.get(c["selected_id"],-1) == c["native_lookup_index"]
-        return cls(tuple(rows),indices,templates,exp)
+        # Reuse authenticated enemybase, not a hard-coded four-pet table.
+        source_rows,_,malformed,_,_=parse_file(data/"enemybase.txt")
+        assert not malformed
+        starter_ids={b["template"] for b in proof["candidate_bindings"]}
+        keys={"graphic_id":"IMGNUMBER","base_graphic_id":"IMGNUMBER",
+            "earth":"EARTHAT","water":"WATERAT","fire":"FIREAT","wind":"WINDAT",
+            "max_skill_slots":"SLOT","critical":"CRITICAL","counter":"COUNTER",
+            "rare":"RARE","poison":"POISON","paralysis":"PARALYSIS","sleep":"SLEEP",
+            "stone":"STONE","drunk":"DRUNK","confusion":"CONFUSION"}
+        status={}
+        for row in source_rows:
+            tid=int(row["TEMPNO"])
+            if tid not in starter_ids: continue
+            assert tid not in status
+            status[tid]=MappingProxyType({name:c_atoi(row[key]) for name,key in keys.items()})
+        assert set(status)==starter_ids
+        return cls(tuple(rows),indices,templates,exp,MappingProxyType(status))
 
     def lookup(self, enemy_id):
         return self.indices.get(enemy_id,-1)
