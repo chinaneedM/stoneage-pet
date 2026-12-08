@@ -1,0 +1,175 @@
+"""Candidate local post-gate ordinary reward grant using the shared birth path.
+
+Scope is the source-supported GetPet literal1479 -> template718 only.
+The caller supplies an explicitly admitted gate and local owner. This
+module does not implement quest predicates, item rewards, event mutations,
+native post-grant setters, or historical acquisition eligibility.
+"""
+from argparse import ArgumentParser
+from dataclasses import replace
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import MappingProxyType
+
+from tools.pet_recovered25_starter_new_game_candidate import (
+    SourceStarterMasters, build_level_one_source_pet, evidence,
+)
+from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory
+from tools.pet_recovered25_starter_selection import Recovered25StarterSelection, StarterGrantPlan
+from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_singleplayer_domain import PetSlot, PersistentPlayerState, PlayerState
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
+from tools.stoneage_recovered25_world_profile_adapter import (
+    Recovered25WorldProfileAdapter, Recovered25FreshStartFactory,
+)
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+
+ROOT=Path(__file__).resolve().parents[1]
+REWARD_META="recovered25_quest_grant_candidate"
+LITERAL=1479
+TEMPLATE=718
+
+
+def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_factory):
+    """Use a free slot and explicit source rolls; never mutate input state.
+
+    Rejection before calling the roll factory is a deliberate local invariant,
+    not a claim about native RNG timing.
+    """
+    if not isinstance(session,LocalRuntimeSessionState) or session.world_profile!="recovered25":
+        raise ValueError("recovered25 local session required")
+    if gate_admitted is not True:
+        raise ValueError("explicit candidate gate admission required")
+    if type(literal) is not int or literal!=LITERAL:
+        raise ValueError("outside source-qualified single-literal reward")
+    if (set(owner)!={"index","key","name"} or type(owner["index"]) is not int
+        or owner["index"]<0 or any(not isinstance(owner[k],str) or not owner[k] for k in ("key","name"))):
+        raise ValueError("explicit local owner required")
+    state=session.player_state
+    if state.character is None or state.character.fields.get("name")!=owner["name"]:
+        raise ValueError("local owner name mismatch")
+    for slot,pet in state.pets.items():
+        if pet.slot!=slot:
+            raise ValueError("inconsistent roster slot")
+        meta=pet.state.get(META)
+        if not isinstance(meta,dict) or any(meta.get("owner_"+key)!=owner[key]
+                                             for key in ("index","key","name")):
+            raise ValueError("roster owner identity mismatch")
+    available=next((i for i in range(5) if PetSlot(i) not in state.pets),None)
+    if available is None:
+        raise ValueError("roster full")
+    idx=masters.lookup(literal)
+    plan=StarterGrantPlan(available,literal,idx)
+    template=masters.resolve(plan)
+    if template is None or template.tempno!=TEMPLATE:
+        raise ValueError("source template identity drift")
+    pet=build_level_one_source_pet(masters,plan,roll_factory(plan))
+    fields=dict(pet.state)
+    fields[META]=dict(count=0,owner_key=owner["key"],owner_name=owner["name"],owner_index=owner["index"])
+    fields[REWARD_META]=dict(instance=literal,template=TEMPLATE,
+        source_path="king/event69_7",source_line=120,gate_admission_controlled=True,
+        original_grant_execution_verified=False,initial_status_candidate=True)
+    pet=replace(pet,state=MappingProxyType(fields))
+    return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
+
+
+def run(archive,exe):
+    audit=evidence("recovered25-helper-npc-source-audit")
+    q=audit["quest718"]
+    assert (q["instance"],q["template"],q["physical_line"])==(LITERAL,TEMPLATE,120)
+    masters=SourceStarterMasters.load(archive,exe)
+    profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    world=Recovered25WorldProfileAdapter.from_repository(profile)
+    owner=dict(index=1,key="local-test-key",name="local-test")
+    rolls=EnemyBirthRolls(1,(0,0,0,0),(2,)*10)
+    def base(_):
+        return PersistentPlayerState(character=PlayerState(MappingProxyType(dict(
+            name=owner["name"],level=1,exp=0,max_exp=masters.exp.threshold(1),
+            hp=40,max_hp=40,attack=10,defense=10,quick=10,mp=0,max_mp=0,
+            transmigrations=0,charm=50))))
+    factory=OwnedStarterPlayerFactory(masters,Recovered25StarterSelection(),base,
+                                    lambda _:rolls,lambda _:dict(owner))
+    with TemporaryDirectory() as tmp:
+        stack=Recovered25LocalRuntimeStack(profile=profile,world_adapter=world,
+            region_provider=None,transition_resolver=None,transition_evaluator=None,
+            fresh_start_factory=Recovered25FreshStartFactory(world,factory),
+            enemybase_runtime=masters.templates,exp_runtime=masters.exp)
+        coordinator=LocalRuntimeSessionCoordinator(stack,LocalFilesystemPersistenceStore(Path(tmp)))
+        initial=coordinator.new_game(1)
+        starter=initial.player_state.pets[PetSlot(0)]
+        calls=[]
+        def roll(plan):
+            calls.append(plan.slot)
+            return rolls
+        def apply(current,**changes):
+            return apply_candidate(current,**dict(
+                dict(masters=masters,literal=LITERAL,owner=owner,gate_admitted=True,
+                    roll_factory=roll),**changes))
+        rejects=[]
+        def reject(current,label,**changes):
+            n=len(calls)
+            try:
+                apply(current,**changes)
+            except ValueError as error:
+                rejects.append(dict(case=label,message=str(error)))
+            else:
+                raise AssertionError("unadmitted candidate grant accepted")
+            assert len(calls)==n
+        reject(initial,"gate_not_admitted",gate_admitted=False)
+        reject(initial,"wrong_literal",literal=2547)
+        reject(initial,"unknown_literal",literal=999999)
+        reject(initial,"wrong_owner",owner={**owner,"key":"other"})
+        after,pet=apply(initial)
+        assert len(initial.player_state.pets)==1 and initial.player_state.pets[PetSlot(0)]==starter
+        assert after.player_state.pets[PetSlot(0)]==starter and pet.slot==PetSlot(1)
+        assert after.player_state.character==initial.player_state.character
+        assert after.player_state.inventory==initial.player_state.inventory
+        assert after.player_state.default_pet_slot==initial.player_state.default_pet_slot
+        assert after.player_position==initial.player_position and after.world_flags==initial.world_flags
+        assert pet.state["level"]==1 and pet.state["exp"]==0
+        assert pet.state["hp"]==pet.state["max_hp"]
+        assert tuple(s.template_id for s in pet.skills)==masters.templates.templates[TEMPLATE].skill_ids
+        coordinator.save_game("quest-grant-candidate",after)
+        resumed=coordinator.continue_game("quest-grant-candidate")
+        assert resumed==after
+        loyalty=read_owned_pet_loyalty(resumed,slot=pet.slot,owner=owner,effective_charm=50,
+                                       enemybase_runtime=masters.templates)
+        # Controlled repeated grants are only a full-roster test, NOT a claim
+        # the original task can be repeated or rewards multiple copies.
+        full=resumed
+        for slot in (2,3,4):
+            full,added=apply(full)
+            assert added.slot==PetSlot(slot)
+        reject(full,"full_roster")
+        assert calls==[1,2,3,4]
+        assert full.player_state.pets[PetSlot(0)]==starter
+        # Verify first-free behavior even when earlier and later slots exist.
+        gap=replace(full,player_state=replace(full.player_state,pets={
+            k:v for k,v in full.player_state.pets.items() if k!=PetSlot(2)}))
+        filled,added=apply(gap)
+        assert added.slot==PetSlot(2) and all(filled.player_state.pets[k]==v for k,v in gap.player_state.pets.items())
+        assert calls==[1,2,3,4,2]
+        return dict(schema="stoneage.pet.recovered25.quest_grant_candidate.r1",
+            instance=LITERAL,template=TEMPLATE,source_path=q["path"],source_line=q["physical_line"],
+            allocated_slot=pet.slot.value,level=pet.state["level"],hp=pet.state["hp"],
+            max_exp=pet.state["max_exp"],skill_ids=[s.template_id for s in pet.skills],
+            pet_rank=pet.growth.pet_rank,alloc_point=pet.growth.alloc_point,
+            current_projected_loyalty=loyalty,starter_unchanged=True,player_inventory_flags_unchanged=True,
+            both_pets_save_reload=True,first_free_gap_verified=True,rejections=rejects,
+            rejected_before_roll_factory=True,common_birth_path=True,controlled_gate_admission=True,
+            repeated_grant_only_roster_fixture=True,original_getpet_execution_verified=False,
+            original_event_item_effects_verified=False,full_quest_completion_verified=False,
+            historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
+
+
+if __name__=="__main__":
+    p=ArgumentParser()
+    p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--exe",type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(run(a.archive,a.exe),sort_keys=True))
