@@ -9,6 +9,9 @@ on:
       - 'tools/pet_recovered25_enemy_loader_replay.py'
       - 'tools/pet_recovered25_native_pet_follow.py'
       - 'tools/pet_recovered25_native_follow_placement.py'
+      - 'tools/pet_recovered25_native_map_link_entry.py'
+      - 'tools/pet_recovered25_native_map_link_fixture.py'
+      - 'evidence/source-screen/recovered25-native-map-link-entry.json'
       - 'evidence/source-screen/recovered25-native-item-pool-final.json'
       - 'evidence/source-screen/recovered25-native-item-factory-fixture.json'
       - 'evidence/source-screen/recovered25-native-item-loader-factory.json'
@@ -133,6 +136,8 @@ jobs:
           cmp /tmp/derived/native-item-loader-factory.json evidence/source-screen/recovered25-native-item-loader-factory.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-follow-placement.json
           cmp /tmp/derived/native-follow-placement.json evidence/source-screen/recovered25-native-follow-placement.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_map_link_entry --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-map-link-entry.json
+          cmp /tmp/derived/native-map-link-entry.json evidence/source-screen/recovered25-native-map-link-entry.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-item-pool
@@ -153,3 +158,27 @@ jobs:
           name: pet-native-follow-placement
           path: /tmp/derived/native-follow-placement.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-map-link-entry
+          path: /tmp/derived/native-map-link-entry.json
+          if-no-files-found: error
+      - name: Execute isolated native map-link fixture
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_map_link_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-map-link-fixture.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --joined-map | tee /tmp/derived/native-follow-map-join.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-map-link-fixture
+          path: /tmp/derived/native-map-link-fixture.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-map-join
+          path: /tmp/derived/native-follow-map-join.json
+          if-no-files-found: ignore

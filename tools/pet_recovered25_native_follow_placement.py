@@ -22,7 +22,7 @@ OBJECT_CURSOR = 0x5AB240
 OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
-def derive(archive, executable):
+def derive(archive, executable, *, joined_map=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -49,14 +49,19 @@ def derive(archive, executable):
     cs.detail = True
     object_start, object_end = OBJECT_ALLOCATOR
     assert entries[object_start][0] == "initObjectOne"
+    from tools import pet_recovered25_native_map_link_fixture as mf
+    from tools.pet_recovered25_native_map_link_entry import START as MAP_START, END as MAP_END, WINDOW_SHA as MAP_SHA
+    assert sha256(take(MAP_START, MAP_END-MAP_START)).hexdigest() == MAP_SHA
     direct_calls = {(ins.operands[0].imm, ins.address+ins.size): entries[ins.operands[0].imm][0]
-                    for lo, hi in ((START, END), OBJECT_ALLOCATOR) for ins in cs.disasm(take(lo, hi-lo), lo)
+                    for lo, hi in ((START, END), OBJECT_ALLOCATOR, (MAP_START, MAP_END)) for ins in cs.disasm(take(lo, hi-lo), lo)
                     if ins.mnemonic == "call" and ins.operands[0].type == X86_OP_IMM}
 
+    map_return_sites = {ret for (addr, ret), name in direct_calls.items() if name == "MAP_addNewObj" and addr == MAP_START}
+    assert map_return_sites
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -77,6 +82,25 @@ def derive(archive, executable):
             put(0x5AB260, 4)
             for i in range(4):
                 put(OBJECTS+i*OBJECT_STRIDE, int(i == 1 or object_full))
+        tile = mf.TILES+4*(122*mf.WIDTH+121)
+        map_returns, map_writes = [], []
+        if map_mode is not None:
+            assert native_object
+            admitted_windows.append((MAP_START, MAP_END))
+            cpu.mem_map(mf.LOOKUP, 0x2000)
+            cpu.mem_map(mf.TILES, mf.TILE_BYTES)
+            cpu.mem_map(mf.NODES, 0x1000)
+            put(mf.FLOOR_MAX, mf.FLOOR)
+            put(mf.FLOOR_LOOKUP, mf.LOOKUP)
+            put(mf.MAP_RECORDS, mf.RECORD)
+            put(mf.LOOKUP, *([-1]*(mf.FLOOR+1)))
+            if map_mode != "missing_floor":
+                put(mf.LOOKUP+mf.FLOOR*4, 0)
+            put(mf.RECORD+4, mf.WIDTH, mf.HEIGHT)
+            put(mf.RECORD+0x54, mf.TILES)
+            if map_mode in ("duplicate", "occupied", "occupied_failure"):
+                put(tile, mf.OLD)
+                put(mf.OLD, 2 if map_mode == "duplicate" else 1, 0)
         put(0x5AB500, 4)
         put(0x6C63F0, POOL)
         put(owner, 1)
@@ -98,16 +122,21 @@ def derive(archive, executable):
                 actor, offset = divmod(address-POOL, stride)
                 assert actor in (OWNER, PET) and size == 4
                 writes.append([actor, offset, get(address)[0], struct.unpack("<i", struct.pack("<I", value&0xffffffff))[0]])
+            elif map_mode is not None and address in (tile, mf.OLD, mf.OLD+4, mf.NEW, mf.NEW+4):
+                assert size == 4
+                map_writes.append([address, get(address)[0], struct.unpack("<i", struct.pack("<I", value&0xffffffff))[0]])
             elif not (STACK <= address <= STACK+0x10000-size or native_object and address == OBJECT_CURSOR and size == 4):
                 raise ValueError(f"native write outside follow fixture at {address:#x}")
 
         def dispatch(machine, address, size, _data):
+            if map_mode is not None and address in map_return_sites:
+                map_returns.append(struct.unpack("<i", struct.pack("<I", machine.reg_read(UC_X86_REG_EAX)))[0])
             if any(lo <= address and address+size <= hi for lo, hi in admitted_windows):
                 return
             cur = machine.reg_read(UC_X86_REG_ESP)
             ret, = get(cur)
             name = direct_calls.get((address, ret))
-            object_adapters = ("MAP_addNewObj", "memcpy", "getreent", "fprintf")
+            object_adapters = ("MAP_addNewObj", "memcpy", "getreent", "fprintf", "allocateMemory") if map_mode is not None else ("MAP_addNewObj", "memcpy", "getreent", "fprintf")
             if (name in ("MAP_walkAbleFromPoint", "MAP_getTopObj") or name == "initObjectOne" and object_result is not None
                     or native_object and name in object_adapters):
                 interactions[name] += 1
@@ -115,6 +144,9 @@ def derive(archive, executable):
                 if name == "MAP_addNewObj":
                     assert get(cur+4, 4) == (20, 121, 122, 2)
                     result = int(map_link)
+                elif name == "allocateMemory":
+                    assert map_mode is not None and get(cur+4)[0] == 8 and interactions[name] == 1
+                    result = 0 if map_mode in ("empty_failure", "occupied_failure") else mf.NEW
                 elif name == "memcpy":
                     dst, src, size = get(cur+4, 3)
                     assert dst == OBJECTS+2*OBJECT_STRIDE and size == OBJECT_STRIDE and STACK <= src <= STACK+0x10000-size
@@ -144,7 +176,34 @@ def derive(archive, executable):
         if native_object:
             result.update(object_flags=[get(OBJECTS+i*OBJECT_STRIDE)[0] for i in range(4)],
                           object_cursor=get(OBJECT_CURSOR)[0])
+        if map_mode is not None:
+            node, = get(tile)
+            ids, seen = [], set()
+            while node:
+                assert node in (mf.OLD, mf.NEW) and node not in seen
+                seen.add(node)
+                object_id, node = get(node, 2)
+                ids.append(object_id)
+            result.update(native_map_returns=map_returns, map_writes=map_writes, tile_object_ids=ids)
         return result
+
+    if joined_map:
+        modes = ("empty", "occupied", "duplicate", "empty_failure", "occupied_failure", "missing_floor")
+        joined = {mode: trial(native_object=True, map_mode=mode) for mode in modes}
+        joined["object_pool_full"] = trial(native_object=True, map_mode="empty", object_full=True)
+        expected = {"empty": [1], "occupied": [1], "duplicate": [0], "empty_failure": [-1], "occupied_failure": [-1], "missing_floor": [-1], "object_pool_full": []}
+        assert all(joined[k]["native_map_returns"] == value for k, value in expected.items())
+        assert joined["empty"]["tile_object_ids"] == [2] and joined["occupied"]["tile_object_ids"] == [1, 2]
+        assert all(joined[k]["tile_object_ids"] == v for k, v in {"duplicate": [2], "empty_failure": [], "occupied_failure": [1], "missing_floor": [], "object_pool_full": []}.items())
+        # Do not normalize the native caller behavior: explicitly observe whether -1 or 0 mutates ownership.
+        ownership_preserved = {k: not c["character_pool_changed"] and c["owner_roster"][ROSTER_SLOT] == PET for k,c in joined.items()}
+        return {"schema": "stoneage.pet.recovered25.native_follow_map_join.r1", "archive_sha256": capture.ARCHIVE_SHA,
+                "executable_sha256": capture.EXE_SHA, "window_sha256": window_sha, "map_window_sha256": MAP_SHA,
+                "cases": joined, "ownership_preserved": ownership_preserved,
+                "native_map_and_object_and_character_bodies_joined": True,
+                "map_walk_query_allocator_diagnostics_and_memcpy_controlled": True,
+                "live_world_map_link_created": False, "original_notification_executed": False,
+                "official_closures": 0, "npc_locked": True}
 
     cases = {"battle": trial(battle=1), "missing_pet": trial(has_pet=False), "before_object_creation": trial(),
              "object_failure": trial(object_result=-1), "object_success": trial(object_result=7),
@@ -179,5 +238,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--joined-map", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(derive(args.archive, args.exe), sort_keys=True))
+    print(json.dumps(derive(args.archive, args.exe, joined_map=args.joined_map), sort_keys=True))
