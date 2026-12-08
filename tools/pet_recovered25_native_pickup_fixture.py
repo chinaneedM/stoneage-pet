@@ -28,7 +28,7 @@ def native_pickup(archive, executable, *, joined=False):
     admitted_names = {"CHAR_pickupFollowPet","CHAR_CHECKINDEX","CHAR_getCharPetElement",
         "CHAR_getCharPet","CHAR_getWorkInt","CHAR_getInt","CHAR_getIntStrict","CHAR_setWorkInt","CHAR_getChar"}
     if joined:
-        admitted_names.update({"CHAR_setCharPet","CHAR_setInt","CHAR_ObjectDelete","endObjectOne","MAP_removeObj",
+        admitted_names.update({"CHAR_setCharPet","CHAR_setPetUniCode","CHAR_setChar","CHAR_setInt","CHAR_ObjectDelete","endObjectOne","MAP_removeObj",
                                "OBJECT_getType","OBJECT_getIndex","OBJECT_getFloor","OBJECT_getX","OBJECT_getY","CHECKOBJECT","CHECKOBJECTUSE"})
     windows = []
     for addresses in starts.values():
@@ -50,6 +50,11 @@ def native_pickup(archive, executable, *, joined=False):
             if e["kind"]=="call":
                 edges[e["target"],e["site"]+5] = names[e["target"]]
     if joined:
+        # Exact source windows independently replayed by pinned capture roster
+        # acceptance, not inferred from the pickup caller alone.
+        for a,b,digest in ((0x431fa0,0x43222b,"b7b21c0307e22e7a22eab2dd9d1518d7f6a158fbb5d8dcaeec3d15181ac4dd20"),
+                           (0x432230,0x4322fb,"beef329978e5836bb9e7ab16709d1d1554da29d6fdc9b72e2564585109a16290")):
+            assert sha256(take(a,b-a)).hexdigest()==digest
         for lo,hi,digest in (DELETE,ENDOBJECT,REMOVE):
             assert (lo,hi) in windows and sha256(take(lo,hi-lo)).hexdigest()==digest
     stride,work,strings = capture.CHAR_STRIDE,capture.WORK_OFFSET,capture.STRINGS_OFFSET
@@ -60,7 +65,7 @@ def native_pickup(archive, executable, *, joined=False):
     sentinel=mf.NODES+0x300
 
     def trial(*, actor=OWNER, selector=PET, follower=PET, full=False, mismatch=False,
-              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0):
+              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41):
         cpu = Uc(UC_ARCH_X86,UC_MODE_32)
         map_image(cpu,raw)
         cpu.mem_map(POOL,(ACTORS*stride+4095)&~4095)
@@ -92,6 +97,8 @@ def native_pickup(archive, executable, *, joined=False):
             set_identity(OWNER,0,b"name-beta")
             set_identity(PET,3,b"account-alpha" if identity_variant not in ("account","swapped") else b"name-beta")
             set_identity(PET,4,b"name-beta" if identity_variant not in ("name","swapped") else b"account-alpha")
+            set_identity(PET,6,serial_seed)
+            put(0x6bf390,123456789);put(0x5ab4e0,serial_counter)
             for addr,size in ((objbase,4096),(mf.LOOKUP,0x2000),(mf.TILES,mf.TILE_BYTES),(mf.NODES,0x1000)):
                 cpu.mem_map(addr,size)
             put(0x5AB250,objbase);put(0x5AB260,4)
@@ -128,6 +135,7 @@ def native_pickup(archive, executable, *, joined=False):
         cpu.reg_write(UC_X86_REG_EFLAGS,2)
         writes,controlled,stops,entered = [],[],[],[]
         map_writes,obj_writes,freed,map_calls,delete_calls=[],[],[],[],[]
+        serial_writes,serial_adapters=[],[]
         def cstring(addr):
             for length in range(64):
                 b=bytes(cpu.mem_read(addr+length,1))
@@ -135,6 +143,9 @@ def native_pickup(archive, executable, *, joined=False):
             raise ValueError("unterminated fixture compare")
         def write(_machine,_access,addr,size,val,_data):
             if STACK <= addr <= STACK+STACK_SIZE-size: return
+            if joined and addr==0x5ab4e0:
+                assert size==4
+                serial_writes.append([get(addr)[0],val&0xffffffff]);return
             if joined and addr in (tile,mf.OLD+4,mf.NEW+4):
                 assert size==4
                 map_writes.append([addr,get(addr)[0],val&0xffffffff]);return
@@ -172,6 +183,43 @@ def native_pickup(archive, executable, *, joined=False):
             elif joined and "freeMemory" in aliases:
                 assert args[0]==mf.NEW and not freed
                 freed.append(args[0]);label,value="freeMemory",0
+            elif joined and addr in (0x404e80,0x4062a0,0x55ae10,0x55b000,0x55af70,0x55b150) and aliases:
+                # Reuse the independently verified capture-roster ABI, with
+                # strict destination guards and explicit controlled dependency
+                # trace. No generic dependency return is admitted.
+                label=sorted(aliases)[0]
+                def safe_write(dest,payload):
+                    in_stack=STACK<=dest<=STACK+STACK_SIZE-len(payload)
+                    in_serial=rec(PET)+strings+384<=dest<=rec(PET)+strings+448-len(payload)
+                    in_identity=rec(PET)+strings+192<=dest<=rec(PET)+strings+320-len(payload)
+                    assert in_stack or in_serial or in_identity,(hex(dest),len(payload))
+                    previous=bytes(cpu.mem_read(dest,len(payload)))
+                    cpu.mem_write(dest,payload)
+                    serial_adapters.append({"symbol":label,"dest":dest,"before_hex":previous.hex(),"after_hex":payload.hex()})
+                if addr==0x404e80:
+                    value=2
+                elif addr==0x55ae10:
+                    if args[0]:safe_write(args[0],struct.pack("<I",123456789))
+                    value=123456789
+                elif addr==0x55b000:
+                    dest,fmt,timestamp,sep,server,counter=get(cur+4,6)
+                    assert cstring(fmt)==b"%ld%s%d%d"
+                    assert timestamp==123456789 and server==2 and 0<=counter<=999
+                    payload=b"%d%s%d%d"%(timestamp,cstring(sep),server,counter)
+                    safe_write(dest,payload+b"\0");value=len(payload)
+                elif addr==0x4062a0:
+                    dest,capacity,source=args[:3]
+                    assert 0<capacity<=64
+                    safe_write(dest,cstring(source)[:capacity-1]+b"\0");value=dest
+                elif addr==0x55af70:
+                    source,needle=args[:2]
+                    assert 0<=needle<=255
+                    at=cstring(source).find(bytes([needle]));value=source+at if at>=0 else 0
+                else:
+                    dest,source,count=args[:3]
+                    assert 0<=count<=64
+                    safe_write(dest,bytes(cpu.mem_read(source,count)));value=dest
+                serial_adapters.append({"symbol":label,"address":addr,"return_site":ret,"result":value})
             elif "strcmp" in aliases:
                 label="strcmp"
                 left,right=cstring(args[0]),cstring(args[1])
@@ -207,6 +255,8 @@ def native_pickup(archive, executable, *, joined=False):
                 assert node in (mf.OLD,mf.NEW) and node not in seen
                 seen.add(node);obj,node=get(node,2);chain.append(obj)
             result.update(identity_variant=identity_variant,notice_return=notice_return,
+                          serial_before=serial_seed.decode("ascii"),serial_after=cstring(rec(PET)+strings+384).decode("ascii"),
+                          serial_counter_before=serial_counter,serial_counter_after=get(0x5ab4e0)[0],serial_writes=serial_writes,serial_adapters=serial_adapters,
                           initial_tile_chain=[1,2] if occupied else [2],tile_chain=chain,
                           object_type_after=get(objbase+target_obj*objstride)[0],map_calls=map_calls,delete_calls=delete_calls,
                           object_writes=obj_writes,map_writes=map_writes,freed=freed,
@@ -220,8 +270,10 @@ def native_pickup(archive, executable, *, joined=False):
                "middle_occupied_notice0":trial(occupied=True,notice_return=0),"middle_occupied_notice1":trial(occupied=True,notice_return=1),
                "account_mismatch":trial(identity_variant="account"),"name_mismatch":trial(identity_variant="name"),
                "swapped_fields":trial(identity_variant="swapped"),"full_roster":trial(full=True,occupied=True),
-               "invalid_owner":trial(actor=-1),"stale_implicit":trial(selector=-1,follower=8)}
-        success=("empty_explicit","empty_implicit","middle_occupied_notice0","middle_occupied_notice1")
+               "invalid_owner":trial(actor=-1),"stale_implicit":trial(selector=-1,follower=8),
+               "empty_serial":trial(empty_roster=True,serial_seed=b""),
+               "serial_wrap":trial(occupied=True,serial_seed=b"",serial_counter=999)}
+        success=("empty_explicit","empty_implicit","middle_occupied_notice0","middle_occupied_notice1","empty_serial","serial_wrap")
         mismatch=("account_mismatch","name_mismatch","swapped_fields")
         def restored(c):
             expected=list(c["initial_roster"]);expected[expected.index(-1)]=PET
@@ -242,6 +294,7 @@ def native_pickup(archive, executable, *, joined=False):
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,"windows":fingerprints,"cases":cases,"gates":gates,
                 "post_roster_dependencies_observational_only":True,"forward_executed_in_same_machine":False,
                 "original_notification_executed":False,"controlled_strcmp_notification_free_diagnostics":True,
+                "serial_dependency_adapters_controlled":True,"failed_predecessor":{"head":"3dde506f404895a6b2288917b938ade20e1b9fde","run":48109716245,"job":147631088755,"artifact":16189484524,"reason":"stopped before actual CHAR_setPetUniCode; roster gate false"},
                 "live_world_executed":False,"official_closures":0,"npc_locked":True}
     cases={"explicit":trial(),"implicit":trial(selector=-1),
            "invalid_owner":trial(actor=-1),"inactive_owner":trial(actor=0),
