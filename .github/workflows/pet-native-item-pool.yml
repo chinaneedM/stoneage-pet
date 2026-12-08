@@ -9,6 +9,7 @@ on:
       - 'tools/pet_recovered25_enemy_loader_replay.py'
       - 'tools/pet_recovered25_native_pet_follow.py'
       - 'tools/pet_recovered25_native_follow_placement.py'
+      - 'tools/pet_recovered25_native_follow_field23_matrix.py'
       - 'tools/pet_recovered25_native_map_link_entry.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
       - 'tools/pet_recovered25_native_follow_inverse_screen.py'
@@ -454,4 +455,18 @@ jobs:
         with:
           name: pet-native-follow-pickup-roundtrip
           path: /tmp/derived/pet-native-follow-pickup-roundtrip.json
+          if-no-files-found: ignore
+
+      - name: Discriminate source owner integer 23 and target roster slot
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_field23_matrix --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --derived /tmp/derived | tee /tmp/derived/pet-native-follow-field23-matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-field23-matrix
+          path: /tmp/derived/pet-native-follow-field23-matrix.json
           if-no-files-found: ignore
