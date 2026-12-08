@@ -1,0 +1,44 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_coordinator_candidate_scope.r1",
+  "base_pet_main": "9f9acdc8db4822425a32642c9176abbcaab88f2a",
+  "accepted_session": {
+    "pr": 517,
+    "head": "0a20a2543695f65fa9d04e33d0158a59a82bf98e",
+    "tree": "968f9ebb70761547ff7b869e09b870ee25a29282",
+    "runs": [
+      48123065806,
+      48123065373
+    ],
+    "exact_main_push_run_available": false
+  },
+  "shared_governance_commit": "3fa9b19217f4ca4d5d1b7554a4e758210252b46a",
+  "scope": "Actual shared coordinator and occupancy registry; controlled topology, collision router, placement outcome and overability; normal movement and real coordinator filesystem save/continue after pickup",
+  "unresolved_native_state": {
+    "report_blob": "52453447baff9344c91fa8c35acf6ceacdf2b8a3",
+    "observed_owner_write": {
+      "offset": 96,
+      "source_integer_index_candidate": 23,
+      "before": 0,
+      "after": -1,
+      "observed": "second placement, slot 0, all four cases"
+    },
+    "qualification": "Numeric write only; DEFAULTPET mapping and predicate not authenticated. Need source differential varying integer field independently of selected slot; no assumption that all slot 0 placements clear selection."
+  },
+  "guards_not_original_rules": [
+    "active follower successful player movement blocked, no follower motion invented",
+    "active follower save blocked through adapter; do not bypass with naked roster-only state",
+    "reserved adapter object ID namespace, reject orphan or registry drift",
+    "selected default pet remains unsupported"
+  ],
+  "remaining": [
+    "original movement/watch/warp/logout and persistence rules",
+    "source-qualified default selection",
+    "item consumption",
+    "real map/allocator integration beyond controlled inputs",
+    "full module and official deployment"
+  ],
+  "native_executed_by_adapter": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "acceptance": "pending CI"
+}
