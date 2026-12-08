@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Compact native selector regression](evidence/source-screen/recovered25-helper718-native-ordered-selection-compact-receipt.json): PR472 passed, exact original 9,323,027-byte SHA reproduced; 31,725-byte bounded report preserves 32/32 matches, trace counts and fingerprints. Independent ZIP CRC/SHA and raw log Git identity. Full artifact expiry remains explicit. PET active; NPC locked.
+
 - [Native ordered source selector](evidence/source-screen/recovered25-helper718-native-ordered-selection-receipt.json): PR470 accepted, exact source run 48065083655; independent ZIP CRC/SHA and 32/32 actual returns/matches. Reward ordinal12 only for two expected cases. Large raw output 9.3MB is identified by exact SHA rather than duplicated; compact trace fingerprints and full-report regression added. Original argument file loading, real item/flag side effects and full quest remain open. PET active; NPC locked.
 
 - [Ordered local source reward admission](evidence/source-screen/recovered25-quest-reward-ordered-source-gate-receipt.json): PR469 accepted, 32 controlled cases, 2 grants and 30 pre-RNG refusals; completed event70 shadows reward at ordinals2/11 even if NOWEV70 remains. Four prior outputs unchanged. Native selector PR470 and actual completion/item mutation remain open. PET active; NPC locked.
