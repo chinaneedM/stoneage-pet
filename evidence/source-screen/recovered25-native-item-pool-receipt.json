@@ -1,0 +1,47 @@
+{
+  "schema": "stoneage.pet.recovered25.native_item_pool.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 481,
+  "source_head": "52cf9d25a72b0c1f0e93d8366811deac50dfc818",
+  "accepted_merge": "b641cd77a92592f09bf03817740c27e6a7abb0cc",
+  "run_id": 48073035828,
+  "job_id": 147500646027,
+  "artifact_id": 16172299176,
+  "zip_bytes": 1641,
+  "zip_sha256": "ab36802d4b0b09586001631db5393892dc32e6d1ec74920b8a6944afa64762ba",
+  "raw_path": "evidence/source-screen/recovered25-native-item-pool.json",
+  "raw_bytes": 7561,
+  "raw_sha256": "6365fe609228fc24a9a08b2db1e8f3365e3a13049e8d6a298e315d9b23a2cf93",
+  "raw_git_blob": "72d7a661e3564861ffeb55a08dea75e5ba9f2e46",
+  "zip_crc_verified": true,
+  "raw_matches_job_log": true,
+  "independent_zip_semantic_check": true,
+  "item_record_stride": 1924,
+  "empty_checks": 8,
+  "occupancy_checks": 8,
+  "actual_unreferenced_native_release": true,
+  "controlled_zero_player_count": true,
+  "live_counter_global": 6403632,
+  "release_record_relative_changes": [
+    {
+      "offset": 0,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "offset": 1872,
+      "before": 0,
+      "after": 4294967295
+    }
+  ],
+  "live_count_before": 1,
+  "live_count_after": 0,
+  "original_factory_executed": false,
+  "referenced_item_release_verified": false,
+  "actual_source_item_creation_verified": false,
+  "historical_official_deployment_verified": false,
+  "full_quest_execution_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Use exact item record stride and globals to verify source factory creation and actual attachment, protect live player references before release. PR480 native inventory setter dependency corrections pending."
+}
