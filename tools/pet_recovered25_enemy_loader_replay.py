@@ -229,7 +229,7 @@ class LoaderObservation:
                 "record_int_prefix": self.ints(pointer+index*stride, prefix_length)}
 
 
-def derive(archive, exe):
+def derive(archive, exe, *, complete=False):
     from unicorn import Uc, UC_ARCH_X86, UC_HOOK_BLOCK, UC_MODE_32
 
     proof = preflight(archive, exe)
@@ -278,12 +278,23 @@ def derive(archive, exe):
         "base": list(base_record[3:7]), "modai": base_record[7],
         "raw_rand": list(RAW_ROLLS)*3,
     }
-    birth = replay(raw, globals_, case, loaded=(cpu, records["ENEMY"]["record_index"], base_record[0]))
+    continuation = None
+    if complete:
+        from tools.pet_recovered25_wild_creation_return import CompleteCreation
+        stride = records["ENEMY"]["record_stride_bytes"]
+        start = loaded_globals["ENEMY_enemy"] + records["ENEMY"]["record_index"] * stride
+        continuation = CompleteCreation(take, (), {
+            "tactics": enemy_record[6], "pet_flag": enemy_record[10],
+            "capture_default": base_record[8],
+        }, loaded_variant=(start, start + stride))
+    birth = replay(raw, globals_, case, continuation=continuation,
+                   loaded=(cpu, records["ENEMY"]["record_index"], base_record[0]))
     if (any(observer.ints(globals_[key])[0] != value for key, value in loaded_globals.items())
             or any(sha(bytes(cpu.mem_read(pointer, observer.allocations[pointer]))) != digest
                    for pointer, digest in tables_before.items())):
-        raise AssertionError("original preallocation changed the loaded master tables")
-    return {
+        raise AssertionError("original creator changed the loaded master tables")
+    creation = birth.pop("creation", None)
+    report = {
         "schema": "stoneage.pet.recovered25.enemy_loader_replay.r1",
         "exe_sha256": proof["exe_sha256"], "archive_sha256": proof["archive_sha256"],
         "saved_source_inputs": source, "loaded_records": records,
@@ -294,14 +305,35 @@ def derive(archive, exe):
         "full_original_process_started": False, "historical_official_deployment_verified": False,
         "original_assets_published": False, "official_closures": 0,
     }
+    if complete:
+        import hashlib
+        prior_path = Path(__file__).resolve().parents[1] / "evidence/source-screen/recovered25-loaded-master-creator-bridge.json"
+        prior = prior_path.read_bytes()
+        blob = hashlib.sha1(b"blob "+str(len(prior)).encode()+b"\0"+prior).hexdigest()
+        if blob != "95a5163ed2690dd911ee56c33d752c21969236f3":
+            raise AssertionError("accepted loaded bridge identity differs")
+        if json.loads(json.dumps(report)) != json.loads(prior):
+            raise AssertionError("loaded inputs or original preallocation changed")
+        if creation is None or not creation["full_return"]["actual_return"]:
+            raise AssertionError("complete native return missing")
+        report.update(schema="stoneage.pet.recovered25.loaded_master_creation_return.r1",
+                      native_allocation_executed=True, native_default_executed=True,
+                      default_record_adapter=False, complete_ordinary_creator_return_verified=True,
+                      native_compliance_and_hp_setter_executed=True,
+                      accepted_bridge_git_blob=blob, creation=creation,
+                      equipment_or_drop_cases_verified=False,
+                      natural_rng_distribution_verified=False)
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--complete", action="store_true",
+                        help="extend exact loaded master replay to ordinary creator return")
     args = parser.parse_args()
-    print(json.dumps(derive(args.archive, args.exe), indent=2, sort_keys=True))
+    print(json.dumps(derive(args.archive, args.exe, complete=args.complete), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

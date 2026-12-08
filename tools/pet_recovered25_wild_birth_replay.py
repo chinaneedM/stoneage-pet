@@ -112,8 +112,8 @@ def replay(raw, globals_, case, *, continuation=None, loaded=None):
         map_image(cpu,raw)
         enemy_index,template_id=0,88
     else:
-        if continuation is not None:
-            raise ValueError("loaded masters are admitted only to the allocation boundary")
+        if continuation is not None and not getattr(continuation,"supports_loaded_master",False):
+            raise ValueError("continuation is not admitted for loaded masters")
         cpu,enemy_index,template_id=loaded
     scratch=0x20000000
     cpu.mem_map(scratch,0x40000)
