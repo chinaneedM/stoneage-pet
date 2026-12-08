@@ -72,7 +72,7 @@ def derive(archive,exe,*,compound=False):
     helper_windows={name:window(name) for name in allowed_names if len(names[name])==1}
     assert helper_windows["NPC_EventCheckFlg"][0]==4783200
     assert helper_windows["NPC_NowEventCheckFlg"][0]==4783552
-    compound_names=("NPC_ExChangeManEventCheck","NPC_EventBigSmallCheck","NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim")
+    compound_names=("NPC_ExChangeManEventCheck","NPC_EventBigSmallCheck","NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body")
     compound_windows={name:window(name) for name in compound_names} if compound else {}
     windows=(dispatcher,endsetter,*helper_windows.values(),*compound_windows.values(),(0x42d960,0x42d998),
              (0x42db90,0x42dbac),(0x42dc30,0x42deda))
