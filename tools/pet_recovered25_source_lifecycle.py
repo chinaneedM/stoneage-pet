@@ -31,7 +31,6 @@ from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRunti
 from tools.stoneage_recovered25_world_profile_adapter import Recovered25WorldProfileAdapter
 from tools.stoneage_recovered25_encounter_runtime import load_recovered25_encounter_runtime, _area
 from tools.stoneage_encount_chain_probe import parse_encount
-from tools.stoneage_singleplayer_world import HistoricalMapDefinition, HistoricalWorldTopology
 from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
 from tools.stoneage_recovered25_exp_runtime import load_recovered25_exp_runtime
 from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
@@ -72,13 +71,15 @@ def run(archive, exe):
         assert digest(data/name) == provenance["original_sources"][name]["sha256"]
     assert digest(setup) == creation["saved_source_inputs"]["member_sha256"]["setup.cf"]
     profile = load_runtime_bootstrap_file(SHARED/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
-    # Floor100 is a changed map, excluded by the stable-world adapter.
-    # Preserve that production boundary. Test only a bounded later-recovered
-    # data projection with source rectangles and evidenced map dimensions;
-    # no collision/tiles/transition coverage or map admission is implied.
-    stable_world = Recovered25WorldProfileAdapter.from_repository(profile)
+    # Floor100 is a changed map represented in materializable topology,
+    # but its encounters are excluded by the stable encounter loader.
+    # Preserve that boundary: test a bounded later-recovered encounter
+    # projection on the actual materializable topology, not production
+    # encounter admission or tile/collision/transition coverage.
+    world = Recovered25WorldProfileAdapter.from_repository(profile)
     stable_runtime = load_recovered25_encounter_runtime(data_dir=data,setup=setup)
-    assert 100 not in stable_world.topology.maps
+    map100 = world.topology.maps[100]
+    assert (map100.width,map100.height) == (800,800)
     assert all(a.floor != 100 for a in stable_runtime.encounter_areas)
     lineage = (SHARED/"research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt").read_text()
     changed, = [line for line in lineage.splitlines() if line.startswith("CHANGED|path=100.dat|")]
@@ -93,10 +94,8 @@ def run(archive, exe):
         encounter_groups=stable_runtime.groups,enemy_variants=stable_runtime.enemies)
     projection = SimpleNamespace(encounter_areas=areas,groups=static.encounter_groups,
         enemies=static.enemy_variants,static_data=static)
-    topology = HistoricalWorldTopology(maps={100:HistoricalMapDefinition(
-        100,800,800,evidence="CHANGED_MAP_BOUNDED_LATER_RECOVERED_GEOMETRY_ONLY")})
     stack = Recovered25LocalRuntimeStack(profile=profile,
-        world_adapter=SimpleNamespace(topology=topology),
+        world_adapter=world,
         region_provider=None, transition_resolver=None, transition_evaluator=None,
         fresh_start_factory=None,
         encounter_runtime=projection,
@@ -243,7 +242,8 @@ def run(archive, exe):
         assert not original.player_state.pets
     return dict(schema="stoneage.pet.recovered25.source_lifecycle.r1",
         archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
-        stable_world_admission=False,changed_map_geometry_only=True,source_floor_area_count=len(areas),
+        stable_encounter_admission=False,materializable_topology_used=True,
+        changed_map_encounter_projection=True,source_floor_area_count=len(areas),
         area=21,floor=100,position=[position.x,position.y],capture_group=88,
         capture_variant=119,template=113,capture_level=1,initial_threshold=2,
         capture_fixed_ai=pet.state[CAPTURE_LOYALTY]["fixed_ai"],
