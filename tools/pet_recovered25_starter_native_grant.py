@@ -20,6 +20,8 @@ from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
 from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
 from tools.stoneage_tw10_25_bridge_model import build_pet_birth_bridge
 from tools.pet_recovered25_native_base_projection import WORK_KEYS
+from tools.stoneage_enemybase_probe import parse_file
+from tools.stoneage_tw10_25_bridge_model import c_atoi
 
 ROOT=Path(__file__).resolve().parents[1]
 GRANT_END=GRANT+1808
@@ -50,6 +52,13 @@ def derive(archive,exe):
     proof=json.loads((ROOT/"evidence/source-screen/recovered25-starter-grant-preflight.json").read_bytes())
     assert sha256(take(GRANT,GRANT_END-GRANT)).hexdigest()==proof["compiled_windows"]["_ENEMY_createPetFromEnemyIndex"]["sha256"]
     _,registry,_=cap.program_data(take)
+    owned_baseline=(ROOT/'evidence/source-screen/recovered25-starter-owned-fields.json').read_bytes()
+    assert sha256(owned_baseline).hexdigest()=='880078cd911c72a629ca96ec237c31c3cec8ab36c9867492d9293a70b33fd4e1'
+    owned_baseline=json.loads(owned_baseline)
+    source_rows,_,malformed,_,_=parse_file(exe.parent/'data/enemybase.txt')
+    assert not malformed
+    source_templates={int(row['TEMPNO']):row for row in source_rows}
+    assert len(source_templates)==len(source_rows)
     master_templates=load_recovered25_enemybase_runtime(data_dir=exe.parent/'data',setup=exe.parent/'setup.cf').templates
     labels={}
     for name,addr,*_ in code_symbols(raw): labels.setdefault(addr,set()).add(name)
@@ -199,6 +208,7 @@ def derive(archive,exe):
         changed=[i for i,x in enumerate(before) if x!=sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest()]
         owned=None
         owner_projection=None
+        status_projection=None
         if returned and result is not None and result>=0:
             assert enemy is not None and not full
             assert cap.PET_START<=result<cap.PET_END and result in after
@@ -219,6 +229,46 @@ def derive(archive,exe):
                 fixed_ai_at_grant_return=get(address+cap.WORK_OFFSET+36*4)[0],
                 hp=get(address+4+10*4)[0],
                 derived_work={name:get(address+cap.WORK_OFFSET+4*key)[0] for name,key in WORK_KEYS.items()})
+            t=master_templates[candidate["template"]]
+            source_row=source_templates[t.tempno]
+            # Numbered data positions are crosswalk hypotheses from the
+            # shared capture record and descendant grant source. Preserve
+            # observations even if a source value or candidate differs.
+            candidate_keys={"graphic_id":1,"base_graphic_id":2,"mp":11,
+                "earth":19,"water":20,"fire":21,"wind":22,
+                "max_skill_slots":23,"critical":24,"counter":25,"rare":26,
+                "poison":33,"paralysis":34,"sleep":35,"stone":36,
+                "drunk":37,"confusion":38,"exp":58}
+            numeric={key:get(address+4+4*idx)[0] for key,idx in candidate_keys.items()}
+            numeric["max_mp"]=get(address+cap.WORK_OFFSET+14*4)[0]
+            source_keys={"graphic_id":"IMGNUMBER","base_graphic_id":"IMGNUMBER",
+                "earth":"EARTHAT","water":"WATERAT","fire":"FIREAT","wind":"WINDAT",
+                "max_skill_slots":"SLOT","critical":"CRITICAL","counter":"COUNTER",
+                "rare":"RARE","poison":"POISON","paralysis":"PARALYSIS",
+                "sleep":"SLEEP","stone":"STONE","drunk":"DRUNK","confusion":"CONFUSION"}
+            expected={name:c_atoi(source_row[key]) for name,key in source_keys.items()
+                      if source_row.get(key) is not None}
+            raw_skills=list(get(address+cap.ROSTER_OFFSET,7))
+            expected_skills=list(t.skill_slot_ids)
+            observed_name=cstr(address+cap.STRINGS_OFFSET,64)
+            try:
+                name_matches=(observed_name.decode("cp950")==t.name
+                              and observed_name.decode("big5")==t.name)
+            except UnicodeDecodeError:
+                name_matches=False
+            defaults={name:0 for name in ("mp","max_mp","exp","poison","paralysis",
+                                           "sleep","stone","drunk","confusion")}
+            status_projection=dict(numbered_field_crosswalk=candidate_keys,
+                observed=numeric,source_expected=expected,
+                source_equal={k:numeric[k]==v for k,v in expected.items()},
+                local_zero_defaults_equal={k:numeric[k]==v for k,v in defaults.items()},
+                raw_skill_slots=raw_skills,source_skill_slots=expected_skills,
+                skill_slots_exact_equal=raw_skills==expected_skills,
+                positive_skill_ids_equal=[x for x in raw_skills if x>0]==list(t.skill_ids),
+                native_name_matches_source_consensus=name_matches,
+                numbered_fields_are_candidate_crosswalk=True,
+                rename_flag_verified=False,next_exp_field_verified=False)
+
         if returned and (full or enemy is None):
             assert result==-1 and after==slots and not changed
         if not returned and not blocked:
@@ -249,6 +299,7 @@ def derive(archive,exe):
                 owner_projection['birth_fields_retained']=owned==expected
         rows.append(dict(enemy=enemy,master_index=index,full_roster=full,returned=returned,result=result,
             birth_differential=differential,raw_roll=raw_roll,owner_projection=owner_projection,
+            status_projection=status_projection,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
@@ -256,7 +307,13 @@ def derive(archive,exe):
     for old,new in zip(baseline['cases'],rows[:6]):
         for key in ('enemy','master_index','full_roster','returned','result','after_slots','owned_fields','birth_differential'):
             assert old[key]==new[key],(key,old[key],new[key])
-    return dict(schema="stoneage.pet.recovered25.starter_owned_fields.r1",
+    for old,new in zip(owned_baseline["cases"],rows):
+        for key in ("enemy","raw_roll","full_roster","returned","result","after_slots",
+                    "owned_fields","birth_differential","owner_projection"):
+            assert old[key]==new[key],(key,old[key],new[key])
+    return dict(schema="stoneage.pet.recovered25.starter_status_fields.r1",
+        prior_owned_field_cases_reproduced=8,
+        source_status_readback_executed=True,
         baseline_native_grant_sha256=sha256(baseline_bytes).hexdigest(),
         baseline_cases_reproduced=6,
         exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,

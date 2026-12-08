@@ -48,6 +48,21 @@ def run(archive,exe,*,owned=False):
         verified_grant_evidence()
     owner={"index":1,"key":"local-battle-owner","name":"battle-player"}
     loyalty_checks=[]
+    if owned:
+        status_report=evidence("recovered25-starter-status-fields")
+        native_status, = (
+            case["status_projection"] for case in status_report["cases"]
+            if case["enemy"]==1 and case["raw_roll"]==1<<30 and case["status_projection"] is not None
+        )
+        assert native_status["skill_slots_exact_equal"]
+        stable_status={
+            key:native_status["observed"][key] for key in (
+                "graphic_id","base_graphic_id","earth","water","fire","wind",
+                "max_skill_slots","critical","counter","rare",
+            )
+        }
+        raw_skill_slots=native_status["raw_skill_slots"]
+        initial_skill_ids=tuple(skill for skill in raw_skill_slots if skill>0)
     prior=evidence("recovered25-starter-new-game-candidate-run")
     assert prior["existing_new_game_port"] and not prior["native_starter_grant_equivalence"]
     masters=SourceStarterMasters.load(archive,exe)
@@ -93,6 +108,10 @@ def run(archive,exe,*,owned=False):
                                   "owner_name":owner["name"],"owner_index":owner["index"]}
         assert pet.state[GRANT_META]["fixed_ai_at_grant_return"]==0
         assert pet.state[GRANT_META]["owner_binding_native_verified"] is True
+        assert pet.state[GRANT_META]["source_initial_status_verified"] is True
+        assert pet.state[GRANT_META]["initial_skill_slot_ids"]==raw_skill_slots
+        assert tuple(skill.template_id for skill in pet.skills)==initial_skill_ids
+        assert all(pet.state[key]==value for key,value in stable_status.items())
         charm=session.player_state.character.fields["charm"]
         owner_level=session.player_state.character.fields["level"]
         modai=masters.templates.templates[pet.template_id.value].ai
@@ -101,8 +120,19 @@ def run(archive,exe,*,owned=False):
         assert value==visible_loyalty(owner_level=owner_level,effective_charm=charm,
             pet_level=pet.state["level"],modai=modai,variable_ai=pet.growth.variable_ai,
             owner_valid=True,owner_transmigration=0)
+        # Read the same session below the cap to expose the growth delta
+        # without changing the charm used during the controlled battle.
+        uncapped=read_owned_pet_loyalty(session,slot=PetSlot(0),owner=owner,
+            effective_charm=2,enemybase_runtime=masters.templates)
+        without_growth=visible_loyalty(owner_level=owner_level,effective_charm=2,
+            pet_level=pet.state["level"],modai=modai,variable_ai=0,
+            owner_valid=True,owner_transmigration=0)
+        assert 0<uncapped<100
+        assert uncapped-without_growth==pet.growth.variable_ai//100
         loyalty_checks.append(dict(stage=stage,level=pet.state["level"],
-            variable_ai=pet.growth.variable_ai,current_loyalty=value,owner_preserved=True))
+            variable_ai=pet.growth.variable_ai,current_loyalty=value,owner_preserved=True,
+            source_status_and_skill_identity_preserved=True,
+            controlled_charm_loyalty=uncapped,controlled_charm_loyalty_without_growth=without_growth))
     stack=Recovered25LocalRuntimeStack(profile=profile,world_adapter=world,
         region_provider=None,transition_resolver=None,transition_evaluator=None,
         fresh_start_factory=Recovered25FreshStartFactory(world,starter),
@@ -179,6 +209,7 @@ def run(archive,exe,*,owned=False):
         if owned:
             check_owner(resumed,"grown_reload")
             assert loyalty_checks[-1]["current_loyalty"]==loyalty_checks[-2]["current_loyalty"]
+            assert loyalty_checks[-1]["controlled_charm_loyalty"]==loyalty_checks[-2]["controlled_charm_loyalty"]
             assert loyalty_checks[-1]["variable_ai"]>loyalty_checks[0]["variable_ai"]
             try:
                 read_owned_pet_loyalty(resumed,slot=PetSlot(0),owner={**owner,"key":"other"},
@@ -195,6 +226,7 @@ def run(archive,exe,*,owned=False):
             previous_battle_results_reproduced=True,battle_results=reports,
             ownership_and_growth_checks=loyalty_checks,wrong_owner_rejected_after_reload=True,
             native_numeric_birth_verified_in_prior_receipt=True,
+            native_status_and_skill_identity_retained=True,controlled_query_effective_charm=2,
             owned_factory_executed=True,initial_save_reload=True,grown_save_reload=True,
             controlled_player_level=35,controlled_map_placement=True,
             controlled_ride_selection=True,controlled_hp_and_rng=True,

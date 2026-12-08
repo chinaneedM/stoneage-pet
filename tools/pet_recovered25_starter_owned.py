@@ -87,11 +87,30 @@ class OwnedStarterPlayerFactory:
     def __call__(self,ordinal):
         base=CandidateStarterPlayerFactory(self.masters,self.selection,
                                           self.player_factory,self.roll_factory)
-        return bind_starter_owner(base(ordinal),self.owner_factory(ordinal))
+        state=base(ordinal)
+        pet=state.pets[PetSlot(0)]
+        fields=dict(pet.state)
+        status=self.masters.initial_status_by_template[pet.template_id.value]
+        # Source-owned values supersede earlier illustrative zero defaults.
+        fields.update(status)
+        template=self.masters.templates.templates[pet.template_id.value]
+        assert tuple(s.template_id for s in pet.skills)==template.skill_ids
+        state=replace(state,pets={pet.slot:replace(pet,state=MappingProxyType(fields))})
+        bound=bind_starter_owner(state,self.owner_factory(ordinal))
+        pet=bound.pets[PetSlot(0)]
+        fields=dict(pet.state)
+        fields[GRANT_META]={**fields[GRANT_META],
+            "source_initial_status_verified":True,
+            "initial_skill_slot_ids":list(template.skill_slot_ids),
+            "status_defaults_candidate":True}
+        return replace(bound,pets={pet.slot:replace(pet,state=MappingProxyType(fields))})
 
 
 def run(archive,exe):
     witnesses=verified_grant_evidence()
+    statuses=evidence("recovered25-starter-status-fields")
+    status_cases=[c for c in statuses['cases'] if c['status_projection'] is not None]
+    assert len(status_cases)==len(witnesses)==6
     masters=SourceStarterMasters.load(archive,exe)
     profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     world=Recovered25WorldProfileAdapter.from_repository(profile)
@@ -124,6 +143,15 @@ def run(archive,exe):
                 pet.growth.internal_strength,pet.growth.internal_toughness,
                 pet.growth.internal_dexterity,pet.growth.variable_ai)==tuple(
                 n[k] for k in ("petrank","allocpoint","vital","strength","toughness","dexterity","variable_ai"))
+            status_witness=status_cases[i]
+            assert (status_witness["enemy"],status_witness["raw_roll"])==(enemy,raw)
+            native_status=status_witness["status_projection"]
+            assert all(native_status["source_equal"].values())
+            assert all(native_status["local_zero_defaults_equal"].values())
+            assert native_status["skill_slots_exact_equal"] and native_status["native_name_matches_source_consensus"]
+            assert all(pet.state[k]==v for k,v in native_status["observed"].items())
+            assert pet.state[GRANT_META]["initial_skill_slot_ids"]==native_status["raw_skill_slots"]
+            assert tuple(s.template_id for s in pet.skills)==tuple(x for x in native_status["raw_skill_slots"] if x>0)
             w=p["derived_work"]
             assert (pet.state["hp"],pet.state["max_hp"],pet.state["attack"],
                 pet.state["defense"],pet.state["quick"])==(
@@ -155,10 +183,13 @@ def run(archive,exe):
             cases.append(dict(enemy=enemy,template=n["template"],raw_roll=raw,
                 exact_native_numeric_match=True,owner_bound=True,rebirth_count=0,
                 hp=pet.state["hp"],grant_fixed_ai=0,current_projected_loyalty=loyalty,
+                source_status_matches=True,skill_slots_match=True,
                 save_reload=True,wrong_owner_rejected=True,rebinding_rejected=True))
     return dict(schema="stoneage.pet.recovered25.starter_owned_offline.r1",
         native_owned_fields_sha256=sha256((ROOT/"evidence/source-screen/recovered25-starter-owned-fields.json").read_bytes()).hexdigest(),
         cases=cases,numeric_birth_and_owner_projection_verified=True,
+        native_source_status_and_skill_slots_verified=True,
+        rename_flag_and_startup_next_exp_field_verified=False,
         local_owner_metadata=True,current_loyalty_projection_executed=True,
         original_startup_loyalty_refresh_timing_verified=False,
         candidate_status_defaults_retained=True,commercial_serial_persisted=False,
