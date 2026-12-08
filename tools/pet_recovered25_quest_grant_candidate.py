@@ -33,6 +33,59 @@ ROOT=Path(__file__).resolve().parents[1]
 REWARD_META="recovered25_quest_grant_candidate"
 LITERAL=1479
 TEMPLATE=718
+GATE="ENDEV=4&ENDEV=69&NOWEV=70"
+GATE_FLAG_NAMESPACE="recovered25:source-gate-fixture:"
+QUEST29_BLOB="97edf42813e4457efcae3f28b58d15dead8aff03"
+
+
+def load_source_gate_contract():
+    """Join existing exact QUEST29 source receipt and active PET graph, not raw dialogue."""
+    from hashlib import sha1
+    path=ROOT/".shared-governance/research/recovered/STONEAGE-QUEST29-SPIRIT-KING-EVENT69-SOURCE-R1.json"
+    raw=path.read_bytes()
+    assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==QUEST29_BLOB
+    data=json.loads(raw)
+    script,=[x for x in data["source_event_scripts"] if x["path"]=="king/event69_7"]
+    graph=evidence("recovered25-helper718-event-prerequisites")
+    assert script["sha256"]==graph["reward_script_sha256"]
+    target,=[x for x in script["events"] if x["commands"].get("GetPet")==["1479"]]
+    assert target["ordinal"]==12 and target["source_type_line"]==112
+    assert target["type"]=="ACCEPT" and target["event_no"]==-1
+    assert target["condition_literal"]==GATE and target["exact_EventEnd_found"]
+    assert target["commands"]=={"GetItem":["19624"],"GetPet":["1479"],"EndSetFlg":["70"]}
+    assert graph["reward_instance"]==LITERAL and graph["reward_template"]==TEMPLATE
+    assert graph["reward_item"]==19624 and graph["end_flag"]==70
+    return target
+
+
+def fixture_flags(end_flags,now_flags):
+    return frozenset(GATE_FLAG_NAMESPACE+kind+":"+str(flag)
+                     for kind,flags in (("ENDEV",end_flags),("NOWEV",now_flags)) for flag in flags)
+
+
+def apply_source_gate_candidate(session,*,masters,owner,roll_factory,contract):
+    """Local isolated reward-block admission only; no NPC selection or flag/item effects.
+
+    The namespace is explicitly a controlled persistence fixture, not an original
+    wire/save format or a generic new quest design. No caller-supplied gate bool.
+    """
+    from tools.stoneage_exchangeman_condition_model import ExchangeState,evaluate_event_expression
+    if contract!=load_source_gate_contract():
+        raise ValueError("source gate contract mismatch")
+    end_flags=set();now_flags=set()
+    for token in session.world_flags:
+        if not token.startswith(GATE_FLAG_NAMESPACE):
+            continue
+        kind,sep,flag=token[len(GATE_FLAG_NAMESPACE):].partition(":")
+        if not sep or kind not in ("ENDEV","NOWEV") or flag not in ("4","69","70"):
+            raise ValueError("invalid controlled gate fixture flag")
+        (end_flags if kind=="ENDEV" else now_flags).add(int(flag))
+    branch=evaluate_event_expression(contract["condition_literal"],
+              ExchangeState(end_flags=frozenset(end_flags),now_flags=frozenset(now_flags)))
+    if branch!=1:
+        raise ValueError("source reward block predicate not admitted")
+    return apply_candidate(session,masters=masters,literal=LITERAL,owner=owner,
+                           gate_admitted=True,roll_factory=roll_factory,source_status_aware=True)
 
 
 def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_factory,
@@ -89,7 +142,9 @@ def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_fac
     return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
 
 
-def run(archive,exe,*,source_status_aware=False):
+def run(archive,exe,*,source_status_aware=False,source_gate_aware=False):
+    if source_gate_aware:
+        source_status_aware=True
     audit=evidence("recovered25-helper-npc-source-audit")
     q=audit["quest718"]
     assert (q["instance"],q["template"],q["physical_line"])==(LITERAL,TEMPLATE,120)
@@ -127,6 +182,46 @@ def run(archive,exe,*,source_status_aware=False):
         def roll(plan):
             calls.append(plan.slot)
             return rolls
+        if source_gate_aware:
+            import itertools
+            contract=load_source_gate_contract()
+            truth=[]
+            stable=initial.world_flags|frozenset({"unrelated-local-flag"})
+            for bits in itertools.product((False,True),repeat=3):
+                ends={f for f,b in zip((4,69),bits[:2]) if b}
+                nows={70} if bits[2] else set()
+                state=replace(initial,world_flags=stable|fixture_flags(ends,nows))
+                coordinator.save_game("source-gate-fixture",state)
+                before=coordinator.continue_game("source-gate-fixture")
+                assert before==state
+                n=len(calls)
+                try:
+                    after,pet=apply_source_gate_candidate(before,masters=masters,owner=owner,roll_factory=roll,contract=contract)
+                except ValueError as e:
+                    assert not all(bits) and str(e)=="source reward block predicate not admitted"
+                    assert len(calls)==n and before==state and len(before.player_state.pets)==1
+                    truth.append(dict(bits=list(bits),admitted=False,roll_factory_called=False))
+                else:
+                    assert all(bits) and calls[n:]==[1]
+                    assert pet.template_id.value==718 and pet.variant_id.value==1479
+                    assert pet.state["hp"]==37 and pet.state["level"]==1
+                    assert after.player_state.pets[PetSlot(0)]==starter
+                    assert after.world_flags==state.world_flags and after.player_state.inventory==state.player_state.inventory
+                    assert after.player_state.character==state.player_state.character
+                    coordinator.save_game("source-gate-grant",after)
+                    assert coordinator.continue_game("source-gate-grant")==after
+                    truth.append(dict(bits=list(bits),admitted=True,roll_factory_called=True,slot=pet.slot.value))
+            assert sum(x["admitted"] for x in truth)==1 and calls==[1]
+            return dict(schema="stoneage.pet.recovered25.quest_reward_source_gate_candidate.r1",
+                source_quest29_git_blob=QUEST29_BLOB,source_script="king/event69_7",source_block_ordinal=contract["ordinal"],
+                source_type=contract["type"],source_event_no=contract["event_no"],source_gate=GATE,
+                source_reward_instance=LITERAL,source_reward_template=TEMPLATE,source_item=19624,source_end_flag=70,
+                truth_table=truth,all_seven_negative_cases_rejected_before_rng=True,
+                source_status_reward_granted=True,fixture_flag_persistence_verified=True,
+                unrelated_flags_and_starter_preserved=True,source_model_only=True,
+                original_native_compound_parser_verified=False,original_npc_block_selection_verified=False,
+                original_item_event_effects_executed=False,full_quest_execution_verified=False,
+                historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
         def apply(current,**changes):
             return apply_candidate(current,**dict(
                 dict(masters=masters,literal=LITERAL,owner=owner,gate_admitted=True,
@@ -212,5 +307,6 @@ if __name__=="__main__":
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--source-status",action="store_true")
+    p.add_argument("--source-gate",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status),sort_keys=True))
+    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate),sort_keys=True))
