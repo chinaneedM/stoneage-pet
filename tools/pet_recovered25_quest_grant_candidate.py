@@ -124,12 +124,25 @@ def verify_completion_source(quest_file):
     assert sha256(raw).hexdigest()==QUEST_SHA
     lines=raw.splitlines()
     keys={}
-    for line in lines[108:123]:
-        m=FIELD.fullmatch(line)
-        if m:keys[m[1].decode("ascii").lower()]=m[2].strip()
+    starts=[i for i,line in enumerate(lines) if line.startswith(b"TYPE:")]
+    assert len(starts)==16 and starts[12]==111
+    start=starts[12]
+    while start>0 and not lines[start].startswith(b"EventNo:"):
+        start-=1
+    assert lines[start].strip()==b"EventNo:-1"
+    end=next(i for i in range(starts[12]+1,starts[13]) if lines[i].strip()==b"EventEnd")
+    keys={}
+    key_rows=[]
+    for i in range(start,end+1):
+        m=FIELD.fullmatch(lines[i])
+        if m:
+            key=m[1].decode("ascii").lower()
+            keys[key]=m[2].strip()
+            key_rows.append(dict(key=key,line=i+1,value_sha256=sha256(m[2].strip()).hexdigest(),value_bytes=len(m[2].strip())))
+    print("completion-source-witness "+json.dumps(dict(start_line=start+1,end_line=end+1,key_rows=key_rows),sort_keys=True),flush=True)
     assert keys["type"]==b"ACCEPT" and keys["event"]==GATE.encode("ascii")
     assert keys["getpet"]==b"1479" and keys["getitem"]==b"19624" and keys["endsetflg"]==b"70"
-    assert keys.get("thanksmsg"),"source completion callback requires nonempty ThanksMsg"
+    assert keys.get("thanksmsg"),("source completion callback not established; preserve fail-closed", [x["key"] for x in key_rows])
     return dict(source_sha256=QUEST_SHA,thanksmsg_present=True,thanksmsg_sha256=sha256(keys["thanksmsg"]).hexdigest(),
                 numeric_commands={"GetPet":1479,"GetItem":19624,"EndSetFlg":70})
 
