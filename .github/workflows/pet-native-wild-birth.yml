@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/pet_recovered25_enemy_loader_preflight.py'
+      - 'evidence/source-screen/recovered25-enemy-loader*.json'
       - 'tools/pet_recovered25_wild_birth_preflight.py'
       - 'tools/pet_recovered25_wild_birth_replay.py'
       - 'tools/pet_recovered25_wild_creation_replay.py'
@@ -138,6 +140,13 @@ jobs:
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_to_owned_capture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-wild-to-owned-capture.json
           if test -f evidence/source-screen/recovered25-wild-to-owned-capture.json; then cmp /tmp/derived/pet-wild-to-owned-capture.json evidence/source-screen/recovered25-wild-to-owned-capture.json; fi
+      - name: Verify the saved enemy row pair and original loader symbols
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-enemy-loader-preflight.json
+          if test -f evidence/source-screen/recovered25-enemy-loader-preflight.json; then cmp /tmp/derived/pet-enemy-loader-preflight.json evidence/source-screen/recovered25-enemy-loader-preflight.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pet-wild-birth-preflight
@@ -147,4 +156,5 @@ jobs:
             /tmp/derived/pet-wild-creation.json
             /tmp/derived/pet-wild-creation-return.json
             /tmp/derived/pet-wild-to-owned-capture.json
+            /tmp/derived/pet-enemy-loader-preflight.json
           if-no-files-found: error
