@@ -1,4 +1,4 @@
-name: PET recovered25 starter selector origin
+name: PET recovered25 starter setter source
 on:
   pull_request:
     branches: [main]
@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_starter_grant_preflight.py'
       - 'tools/pet_recovered25_starter_lookup_replay.py'
       - 'tools/pet_recovered25_starter_selector_origin.py'
+      - 'tools/pet_recovered25_starter_setter_source.py'
       - 'evidence/source-screen/recovered25-starter-grant-preflight*.json'
       - '.github/workflows/pet-starter-grant-preflight.yml'
 permissions:
@@ -121,9 +122,9 @@ jobs:
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_grant_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-grant.json
           cmp /tmp/derived/starter-grant.json evidence/source-screen/recovered25-starter-grant-preflight.json
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_selector_origin --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-selector-origin.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_setter_source --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-setter-source.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-starter-selector-origin-derived
-          path: /tmp/derived/starter-selector-origin.json
+          name: pet-starter-setter-source-derived
+          path: /tmp/derived/starter-setter-source.json
           if-no-files-found: error
