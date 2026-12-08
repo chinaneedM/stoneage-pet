@@ -51,6 +51,31 @@ class CaptureCapCandidateTests(unittest.TestCase):
                 self.assertEqual(case["variable_ai_updates"],[])
                 self.assertIsNone(case["owned"])
 
+    def test_loaded_master_native_capture_settlement(self):
+        evidence = ROOT / "evidence/source-screen"
+        raw = (evidence / "recovered25-loaded-master-capture.json").read_bytes()
+        receipt = json.loads((evidence / "recovered25-loaded-master-capture-receipt.json").read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),receipt["raw_sha256"])
+        self.assertEqual(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),receipt["raw_git_blob"])
+        report = json.loads(raw)
+        self.assertEqual(len(report["cases"]),5)
+        self.assertFalse(report["full_original_process_started"])
+        self.assertFalse(report["historical_official_deployment_verified"])
+        seen = []
+        for row in report["cases"]:
+            if not row["result"]:
+                self.assertIsNone(row["owned"])
+                self.assertEqual(row["variable_ai_updates"],[])
+                continue
+            pre = row["pre_cap"]
+            result = project_capture_settlement(**{k:pre[k] for k in (
+                "owner_level","effective_charm","pet_level","modai","owner_transmigration")})
+            self.assertEqual(result.pre_cap_fixed_ai,pre["fixed_ai"])
+            self.assertEqual(result.variable_ai,row["owned"]["birth_fields"]["variable_ai"])
+            self.assertEqual(result.fixed_ai_at_return,row["owned"]["fixed_ai"])
+            seen.append((result.pre_cap_fixed_ai,result.variable_ai,result.fixed_ai_at_return))
+        self.assertEqual(seen,[(100,-4000,60),(73,-1300,60),(0,0,0)])
+
     def test_compose_with_accepted_native_zero_variable_ai_observations(self):
         evidence = ROOT / "evidence/source-screen"
         raw = (evidence / "recovered25-native-loyalty-x87.json").read_bytes()

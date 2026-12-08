@@ -59,7 +59,8 @@ def wrap_ordinary_capture_with_loyalty(factory, *, world_profile, owner,
 
     The shared coordinator invokes this factory only after a successful roll.
     Owner and template inputs are explicit source responsibilities. Persist
-    a capture-time observation, not a permanently current loyalty value.
+    a pre-cap capture-time observation, not a permanently current loyalty value.
+    The ordinary capture service applies the initial cap after shared validation.
     The actual native network notices are not executed by this offline port.
     """
     attached = wrap_ordinary_capture_factory(
@@ -131,5 +132,9 @@ def resolve_capture_round_with_loyalty(coordinator, context, *, owner,
         owner_level=context.persistent_battle_state.session.player.level,
         effective_charm=effective_charm, owner_transmigration=count,
         modai_by_template={key: template.ai for key, template in master.templates.items()})
-    return coordinator.resolve_persistent_capture_round(
+    after, result = coordinator.resolve_persistent_capture_round(
         context, captured_pet_factory=wrapped, **round_options)
+    # Keep the shared zero-reset validation before the original post-capture
+    # adjustment. Do not cap later loyalty refresh or noncapture acquisition.
+    from tools.pet_recovered25_capture_cap_adapter_candidate import apply_initial_capture_cap
+    return apply_initial_capture_cap(context, after, result), result

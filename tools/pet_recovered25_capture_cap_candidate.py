@@ -1,9 +1,10 @@
-"""Candidate recovered25 initial capture cap, not an admitted runtime rule.
+"""Bounded recovered25 ordinary initial capture cap.
 
 Three pinned descendant capture callers and matching headers agree on the
 success-only reset, excess adjustment and initial display cap. Accepted
 controlled original executions agree with the output pair (-4000, 60).
-Real-record caller observation remains required before runtime integration.
+Actual loaded-master caller observations (PR392/393) additionally establish
+pre-cap 100/73/0 and hidden adjustments -4000/-1300/0 in the controlled cases.
 This pure projection starts from the observed pre-cap FIXAI, not an inferred
 charm or a permanently current loyalty value.
 """
@@ -38,7 +39,7 @@ class CaptureSettlementCandidate:
 
 def project_capture_settlement(*, owner_level, effective_charm, pet_level,
                                modai, owner_transmigration):
-    """Compose accepted loyalty projection with the unadmitted capture cap.
+    """Compose accepted loyalty projection with the source-bounded initial capture cap.
 
     This is a success-only candidate, with zero hidden AI before the cap.
     Do not use the cap on later refreshes or confuse the immediate native
