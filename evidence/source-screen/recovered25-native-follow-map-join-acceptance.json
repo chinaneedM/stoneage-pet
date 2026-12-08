@@ -34,5 +34,77 @@
   "original_notification_executed": false,
   "official_closures": 0,
   "npc_locked": true,
-  "next": "Continue from controlled notification boundary, screen exact native inverse follow and map removal symbols, then join return-to-roster transition. Keep new original-source acquisition separate and preserve prior reports."
+  "next": "Continue from controlled notification boundary, screen exact native inverse follow and map removal symbols, then join return-to-roster transition. Keep new original-source acquisition separate and preserve prior reports.",
+  "independent_original_and_replay_readback": {
+    "verified": true,
+    "crc_verified": true,
+    "member_byte_identity_verified": true,
+    "original_run": 48094772061,
+    "replay_run": 48096249026,
+    "outputs": [
+      {
+        "name": "native-map-link-fixture.json",
+        "original_artifact": 16182692871,
+        "replay_artifact": 16184496673,
+        "original_zip_sha256": "17b9d00a918d292a6fc8fd5de88d4ed70e0db96fe2cf16fea838196e5a5d3bdc",
+        "replay_zip_sha256": "6538a7a015863754eecc87cedb9e2d74e69e4a4ff0840ec65d62dc089a0c4561",
+        "raw_bytes": 5707,
+        "raw_sha256": "54f2269782ea94a33d89c03a6cfc0f5b5e27a73a5cc1d7cad0e69b3527864c91",
+        "raw_git_blob": "fdc7cb1149ec68ff2d017f530c76db5e768a06c2"
+      },
+      {
+        "name": "native-follow-map-join.json",
+        "original_artifact": 16184225265,
+        "replay_artifact": 16185305998,
+        "original_zip_sha256": "230d3d43d3a23c93dc1aaa9eca9436f8c05dbe3dd8fceff8ec7d1212572f6259",
+        "replay_zip_sha256": "765fa2b2de30593bd1c3ee4d894731b417763663e8da66b5b91a6249950e41f7",
+        "raw_bytes": 4167,
+        "raw_sha256": "d2e61131d8b473ef922a6423ff3c3ca08bcce95ef1fc5ad1fa8fd5ba8af24ec4",
+        "raw_git_blob": "233c7600ab630799221e318330ab6ed0ecd05e2b"
+      }
+    ]
+  },
+  "post_notice_and_inverse_screen": {
+    "pr": 492,
+    "head": "b3f8b46669a4bd8ddc9f9946da0c8f9d038a966d",
+    "merge": "3f4df0601512d5003b18a04c73b8389b583d12ee",
+    "run": 48096249026,
+    "integrity_run": 48096248936,
+    "job": 147583048348,
+    "conclusion": "success",
+    "outputs": [
+      {
+        "schema": "stoneage.pet.recovered25.native_follow_post_notice.r1",
+        "name": "recovered25-native-follow-post-notice.json",
+        "id": 16184792451,
+        "zip_bytes": 1179,
+        "zip_sha256": "060c6dc005a15c4b5bbc9ab2a229a059e0e0d809178c908d6a24e9946a029d00",
+        "raw_bytes": 6183,
+        "raw_sha256": "18ab96af50074e555bf4d56059f70d5a7e2949d6c8cc5aed9e19590944bc6cf0",
+        "raw_git_blob": "2174c8e766a075d83d58a2e489e091402951c4c0"
+      },
+      {
+        "schema": "stoneage.pet.recovered25.native_follow_inverse_source_screen.r1",
+        "name": "recovered25-native-follow-inverse-screen.json",
+        "id": 16185161513,
+        "zip_bytes": 1510,
+        "zip_sha256": "f1fc62d726bffd14cacfd84954fd52bff84d0a48e85832562e87eb37483ec5f0",
+        "raw_bytes": 5523,
+        "raw_sha256": "231e973bd88cf2df9a60824f961ebf987eaffa7c8a10b90bdc5b06780bd5db61",
+        "raw_git_blob": "0ff9926b44f1b4aa5e4f9197100ec9aac14d2787"
+      }
+    ],
+    "zip_crc_and_sha_verified": true,
+    "post_notice_cases": 6,
+    "notice_return_differential_pairs": 2,
+    "failed_placement_cases_unchanged": 2,
+    "successful_placement_stops_before": "CHAR_getChar",
+    "inverse_screen_candidate_count": 4,
+    "actual_inverse_executed": false,
+    "original_notification_executed": false,
+    "live_world_map_link_created": false,
+    "official_closures": 0,
+    "interpretation": "PET_dropPetFollow is the observed forward placement path, not a proven inverse. endObjectOne directly calls MAP_removeObj, a bounded removal lead only. No return-to-roster identity or behavior inferred from names.",
+    "next": "Resolve CHAR_getChar exact original ABI and continue forward execution only if material. Independently inspect callers of MAP_removeObj/endObjectOne and trace actual roster/follow-field restoration to locate the inverse; then test removal and ownership invariants including failure, duplicate, full roster and unrelated object preservation. No broad per-entity search or new game design."
+  }
 }

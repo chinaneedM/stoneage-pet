@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native map/follow post-notice and inverse source screen](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR492 accepted, six cases (two controlled notification return pairs, two failure cases), successful placement stops before CHAR_getChar. Four static candidates; endObjectOne calls MAP_removeObj; PET_dropPetFollow is forward, not inverse. Independent original/replay ZIP CRC/SHA and raw Git identity verified. NEXT exact caller/ABI and return-to-roster invariants; no original notification, live world, official closure or module acceptance. PET active; NPC locked.
+
 - [Native item instance pool and release](evidence/source-screen/recovered25-native-item-pool-receipt.json): PR481 accepted; observed stride1924, 8 empty +8 occupancy checks, actual unreferenced release clears use word, resets relative offset1872 to -1 and decrements live count. Controlled zero player count, no owned/stale release or factory claim. NEXT source-qualified factory and attachment, PR480 inventory dependency correction. PET active; NPC locked.
 
 - [Actual native reward completion flag write](evidence/source-screen/recovered25-helper718-native-completion-flags-receipt.json): PR478 passed four mode/outcome cases. Actual native outer caller and NPC_EventSetFlg mutate only target actor offset280 word32→96 after successful controlled accept; failure unchanged, NOWEV70 and other actor records preserved. Controlled AcceptDel/AddFMAdv, mode88 stops at network notification. Original outer report byte-identical; raw artifact independently CRC/SHA/log checked. NEXT actual item inventory record/allocation and integrated grant. PET active; NPC locked.
