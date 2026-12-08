@@ -79,10 +79,55 @@ def derive(archive, executable, derived):
                 and c["placement"]["active_roster_slot"]==(4 if i==0 else 0)
                 and c["actual_shared_machine"] and c["before"]["serial"]==q["serial"] and c["before"]["identity"]==q["identity"]
                 and c["before"]["unrelated_actor_sha"]==q["unrelated_actor_sha"] and c["before"]["other_tiles_sha"]==q["other_tiles_sha"])
-    gates={"eight_actual_shared_state_cycles":all(len(v)==2 and all(valid(c,k.split("_")[0],i) for i,c in enumerate(v)) for k,v in cases.items()),
+    # Failure/retry uses a fresh machine per case, but the failed operation,
+    # retry and pickup must execute in the same machine without reseeding.
+    retry_cases={}
+    for mode in ("empty","occupied"):
+        cpu=None;initial=[];retry_before=[];row={}
+        try:
+            cpu,fail=place(native_object=True,map_mode=mode+"_failure",notice_return=0,
+                           shared_mode=True,initial_slot=4,observer=lambda m:initial.append(snapshot(m)) or initial[-1])
+            after_failure=snapshot(cpu)
+            row.update(before=initial[0],failure=fail,after_failure=after_failure)
+            machine=cpu
+            cpu,success=place(native_object=True,map_mode=mode,notice_return=0,shared=cpu,
+                              shared_mode=True,observer=lambda m:retry_before.append(snapshot(m)) or retry_before[-1])
+            placed=snapshot(cpu)
+            row.update(retry_before=retry_before[0],placement=success,placed=placed,actual_shared_machine=(machine is cpu))
+            assert success["native_return"]==1,(success["stopped_before"],success["next_dependencies"])
+            inverse=collect(shared=cpu,selector=-1,notice_return=0,status_return=0)
+            row.update(pickup=inverse,restored=snapshot(cpu))
+        except Exception as exc:
+            row.update(error=type(exc).__name__+": "+str(exc),traceback=traceback.format_exc(),
+                       state=snapshot(cpu) if cpu is not None else None)
+        retry_cases[mode]=row
+    def failure_preserved(c):
+        if not all(k in c for k in ("before","failure","after_failure")):return False
+        b,f,a=c["before"],c["failure"],c["after_failure"]
+        return (f["native_return"]==0 and f["native_map_returns"]==[-1]
+                and f["controlled_dependencies"].get("allocateMemory")==1
+                and not f["character_pool_changed"] and not f["writes"]
+                and not f["allocated_objects"] and not f["controlled_first_notification"]
+                and not f["controlled_logs"] and not f["controlled_tail_fd_calls"]
+                and not f["controlled_tail_ks_calls"]
+                and b["cursor"]==1 and a["cursor"]==3
+                and {k:v for k,v in b.items() if k!="cursor"}=={k:v for k,v in a.items() if k!="cursor"}
+                and b["roster"]==[-1,-1,-1,-1,2] and b["follow"]==b["pet_object"]==-1)
+    def retry_restored(c,mode):
+        if "error" in c:return False
+        return (failure_preserved(c) and c["after_failure"]==c["retry_before"]
+                and c["placed"]["pet_object"]==3 and c["placed"]["cursor"]==0
+                and valid({**c,"before":c["retry_before"]},mode,0))
+    gates={"allocation_failure_preserves_owned_pet":all(failure_preserved(c) for c in retry_cases.values()),
+           "allocation_failure_same_machine_retry_and_pickup":all(retry_restored(c,m) for m,c in retry_cases.items()),
+           "slot_zero_notification_pair":all(len(v)==2 and all("error" not in c for c in v)
+               and not v[0]["placement"]["controlled_tail_fd_calls"] and not v[0]["placement"]["controlled_tail_ks_calls"]
+               and len(v[1]["placement"]["controlled_tail_fd_calls"])==len(v[1]["placement"]["controlled_tail_ks_calls"])==1
+               for v in cases.values()),
+           "eight_actual_shared_state_cycles":all(len(v)==2 and all(valid(c,k.split("_")[0],i) for i,c in enumerate(v)) for k,v in cases.items()),
            "no_machine_reset_between_operations":all(len(v)==2 and all(c.get("actual_shared_machine") is True for c in v) and v[1]["before"]==v[0]["restored"] for v in cases.values())}
     return {"schema":"stoneage.pet.recovered25.native_follow_pickup_roundtrip.r1","archive_sha256":capture.ARCHIVE_SHA,
-            "executable_sha256":capture.EXE_SHA,"cases":cases,"gates":gates,"notifications_logging_allocator_controlled":True,
+            "executable_sha256":capture.EXE_SHA,"cases":cases,"allocation_retry_cases":retry_cases,"gates":gates,"notifications_logging_allocator_controlled":True,
             "live_world_executed":False,"official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True);p.add_argument("--derived",type=Path,required=True)

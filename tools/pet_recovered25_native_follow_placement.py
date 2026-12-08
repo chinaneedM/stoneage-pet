@@ -153,7 +153,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         cpu.reg_write(UC_X86_REG_ESP, sp)
         cpu.reg_write(UC_X86_REG_EFLAGS, 2)
         writes, interactions, boundary = [], Counter(), []
-        tail_fd_calls=[]
+        tail_fd_calls=[];tail_ks_calls=[]
 
         def require_fixture_write(_machine, _access, address, size, value, _data):
             if POOL <= address and address+size <= POOL+pool_bytes:
@@ -236,6 +236,18 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                     machine.reg_write(UC_X86_REG_ESP,cur+4)
                     machine.reg_write(UC_X86_REG_EIP,ret)
                     return
+                # The actual second-run source tail loads the returned
+                # descriptor, the active roster slot and a literal zero.
+                # Control only that notification call; do not run sockets.
+                if shared_mode and name=="lssproto_KS_send" and address==4355808 and ret==4627719:
+                    assert active_slot==0 and len(tail_fd_calls)==1 and not tail_ks_calls
+                    assert get(cur+4,3)==(tail_fd_calls[0]["controlled_return"],active_slot,0)
+                    tail_ks_calls.append({**info, "controlled_return":notice_return,
+                                          "scope":"synthetic notification; no original send"})
+                    machine.reg_write(UC_X86_REG_EAX,notice_return)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
                 if post_log and name=="LogPet" and address==4293136 and ret==4627198:
                     assert not controlled_logs and len(getter_reads)==4
                     words=list(get(cur+4,12))
@@ -297,6 +309,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         if shared_mode:
             result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
             result["controlled_tail_fd_calls"]=tail_fd_calls
+            result["controlled_tail_ks_calls"]=tail_ks_calls
             result["source_tail_instructions"]=[{"address":ins.address,"mnemonic":ins.mnemonic,"operands":ins.op_str} for ins in cs.disasm(take(4627698,END-4627698),4627698)]
             return cpu,result
         return result
