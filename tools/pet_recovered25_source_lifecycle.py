@@ -1,0 +1,263 @@
+"""Bounded same-bundle offline lifecycle: never export raw assets or save files.
+
+World geometry, encounter/master data, EXP and capture-item requirements use
+existing version-bound loaders. Owner, effective charm, battle decisions and
+RNG are explicit controls; no claim of native process or natural play.
+"""
+from argparse import ArgumentParser
+from dataclasses import replace
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import MappingProxyType, SimpleNamespace
+
+from test_stoneage_local_runtime_session_coordinator import _battle_player_state
+from tools.pet_recovered25_capture_rebirth_factory import (
+    CAPTURE_LOYALTY, resolve_capture_round_with_loyalty,
+)
+from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
+from tools.pet_recovered25_loyalty_model import visible_loyalty
+from tools.stoneage_battle_round_model import (
+    BattleCombatProfile, BattleCommand, BATTLE_COM_CAPTURE, BATTLE_COM_WAIT,
+    BATTLE_COM_ATTACK, OrdinaryCaptureContext, OrdinaryCaptureRolls, OrdinaryAttackRolls,
+)
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+from tools.stoneage_pet_growth_model import PetLevelGrowthRolls
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_recovered25_world_profile_adapter import Recovered25WorldProfileAdapter
+from tools.stoneage_recovered25_encounter_runtime import load_recovered25_encounter_runtime, _area
+from tools.stoneage_encount_chain_probe import parse_encount
+from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
+from tools.stoneage_recovered25_exp_runtime import load_recovered25_exp_runtime
+from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
+from tools.stoneage_recovered25_capture_items import load_recovered25_capture_items
+from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
+from tools.stoneage_singleplayer_domain import MapPosition, PlayerState, PetSlot, PetSkill, HistoricalStaticData
+
+ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT / ".shared-governance"
+OWNER = {"index": 1, "key": "OwnerAccount", "name": "OwnerName"}
+ARCHIVE_SHA = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        h = sha256()
+        for chunk in iter(lambda: stream.read(1024*1024), b""):
+            h.update(chunk)
+        return h.hexdigest()
+
+
+def receipt(stem):
+    path = ROOT / "evidence/source-screen" / (stem + ".json")
+    raw = path.read_bytes()
+    meta = json.loads(path.with_name(stem+"-receipt.json").read_bytes())
+    assert sha256(raw).hexdigest() == meta["raw_sha256"]
+    return json.loads(raw)
+
+
+def run(archive, exe):
+    assert digest(archive) == ARCHIVE_SHA
+    data, setup = exe.parent / "data", exe.parent / "setup.cf"
+    provenance = json.loads((SHARED / "research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json").read_bytes())
+    creation = receipt("recovered25-loaded-master-creation-return")
+    captures = receipt("recovered25-loaded-master-capture")
+    assert provenance["original_sources"]["mixed25_rar"]["sha256"] == ARCHIVE_SHA
+    for name in ("encount.txt","group1.txt","enemy.txt","enemybase.txt"):
+        assert digest(data/name) == provenance["original_sources"][name]["sha256"]
+    assert digest(setup) == creation["saved_source_inputs"]["member_sha256"]["setup.cf"]
+    profile = load_runtime_bootstrap_file(SHARED/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    # Floor100 is a changed map represented in materializable topology,
+    # but its encounters are excluded by the stable encounter loader.
+    # Preserve that boundary: test a bounded later-recovered encounter
+    # projection on the actual materializable topology, not production
+    # encounter admission or tile/collision/transition coverage.
+    world = Recovered25WorldProfileAdapter.from_repository(profile)
+    stable_runtime = load_recovered25_encounter_runtime(data_dir=data,setup=setup)
+    map100 = world.topology.maps[100]
+    assert (map100.width,map100.height) == (800,800)
+    assert all(a.floor != 100 for a in stable_runtime.encounter_areas)
+    lineage = (SHARED/"research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt").read_text()
+    changed, = [line for line in lineage.splitlines() if line.startswith("CHANGED|path=100.dat|")]
+    assert "size_a=800x800|size_b=800x800" in changed
+    _, rows, bad, _ = parse_encount(data/"encount.txt")
+    assert bad == 0
+    areas = tuple(_area(row) for row in rows if row["floor"] == 100)
+    assert len(areas) == 45
+    # Use the original shared-loader groups/enemies, without filtering weights
+    # or substituting missing groups. Any selected invalid reference fails.
+    static = HistoricalStaticData(encounter_areas=areas,
+        encounter_groups=stable_runtime.groups,enemy_variants=stable_runtime.enemies)
+    projection = SimpleNamespace(encounter_areas=areas,groups=static.encounter_groups,
+        enemies=static.enemy_variants,static_data=static)
+    stack = Recovered25LocalRuntimeStack(profile=profile,
+        world_adapter=world,
+        region_provider=None, transition_resolver=None, transition_evaluator=None,
+        fresh_start_factory=None,
+        encounter_runtime=projection,
+        enemybase_runtime=load_recovered25_enemybase_runtime(data_dir=data,setup=setup),
+        exp_runtime=load_recovered25_exp_runtime(data_dir=data,setup=setup),
+        enemy_exp_runtime=load_recovered25_enemy_exp_runtime(exe),
+        capture_items=load_recovered25_capture_items(exe))
+    exp = stack.exp_runtime
+    assert (exp.threshold(1),exp.threshold(2)) == (2,6)
+    runtime = stack.encounter_runtime
+    area, = [a for a in runtime.encounter_areas if a.index == 21]
+    assert (area.floor,area.min_x,area.min_y,area.max_x,area.max_y) == (100,582,399,783,560)
+    assert tuple((i,w) for i,w in area.group_slots if i>=0 and w>0) == (
+        (88,50),(91,50),(89,10),(92,10),(1230,100))
+    assert runtime.groups[88].enemy_slots[0] == (119,1)
+    assert (runtime.enemies[119].tempno,runtime.enemies[119].level_min,
+        runtime.enemies[119].level_max,runtime.enemies[119].exp_override) == (113,1,1,-1)
+    assert (runtime.enemies[120].tempno,runtime.enemies[120].level_min,
+        runtime.enemies[120].level_max) == (113,2,3)
+    template = stack.enemybase_runtime.templates[113]
+    assert template.name == provenance["source_named_pet_links"][0]["pet_name_original_CP950"]
+    assert 113 in stack.enemybase_runtime.consensus_name_template_ids
+    assert stack.capture_items.slots_for_capture(113,{}) == ()
+    # Resolve actual overlapping source rectangles, not a fabricated area.
+    position = next(MapPosition(100,x,y) for y in range(area.min_y,area.max_y+1)
+        for x in range(area.min_x,area.max_x+1)
+        if active_encounter_area(runtime.encounter_areas,floor=100,x=x,y=y) == area
+        and stack.world_adapter.topology.is_valid_position(MapPosition(100,x,y)))
+    native = creation["birth_preallocation"]
+    b = native["native"]
+    rolls = tuple(native["allocation"])
+    offsets = tuple(native["offsets"])
+    ps = _battle_player_state()
+    ps.character = PlayerState(MappingProxyType({**ps.character.fields,
+        "level":35,"transmigrations":0,"max_exp":exp.threshold(35)}))
+    original = LocalRuntimeSessionState(profile.contract_id,profile.runtime_world_profile,1,position,ps)
+    row = next(c for c in captures["cases"] if c["case"] == "ordinary_success")
+    with TemporaryDirectory() as tmp:
+        coordinator = LocalRuntimeSessionCoordinator(stack,LocalFilesystemPersistenceStore(Path(tmp)))
+        def battle(session, group_roll, level_roll, ride=None):
+            group = stack.request_encounter_group(session,group_roll=group_roll)
+            ctx = coordinator.start_group_battle(session,group,entry_count_roll=1,
+                selection_rolls=(0,),birth_rolls=(EnemyBirthRolls(level_roll,offsets,rolls),),
+                ride_pet_slot=ride)
+            return group,ctx
+        def common(ctx, command):
+            eid = ctx.battle.enemies[0].participant_id
+            return dict(commands={"player":BattleCommand(command,command2=10),
+                eid:BattleCommand(BATTLE_COM_WAIT)},
+                initiative_random_subtracts={"player":0,eid:0},
+                profiles={key:BattleCombatProfile(fixed_dex=dex,fixed_luck=0,
+                    earth=0,water=0,fire=0,wind=0) for key,dex in (("player",100),(eid,4))},
+                defense_profile="newpower_70pct")
+        group,ctx = battle(original,0,0)
+        assert (group.area_index,group.group_id) == (21,88)
+        spawn = ctx.spawned_enemies[0]
+        assert (spawn.variant.enemy_id,spawn.template.tempno) == (119,113)
+        birth = spawn.birth
+        assert (birth.pet_rank,birth.alloc_point,birth.internal_vital,birth.internal_strength,
+            birth.internal_toughness,birth.internal_dexterity) == tuple(
+            b[k] for k in ("petrank","allocpoint","vital","strength","toughness","dexterity"))
+        assert spawn.participant.reward_exp == stack.enemy_exp_runtime.spawn_reward(spawn)
+        enemy = replace(ctx.battle.enemies[0],hp=1)
+        ctx = replace(ctx,battle=replace(ctx.battle,enemies=(enemy,)))
+        eid = enemy.participant_id
+        ctx = coordinator.begin_persistent_group_battle(ctx,slots={"player":0,eid:10})
+        # Skill identity/order comes from source; view metadata, MP and live
+        # counters are explicit fixture inputs, not asserted as native values.
+        inputs = {eid:dict(unchanged_birth_state=True,mp=0,max_mp=0,rename_flag=0,
+            free_name="",skills=tuple(PetSkill(i,MappingProxyType({})) for i in birth.skill_ids),
+            status_counters={k:0 for k in ("poison","paralysis","sleep","stone","drunk","confusion")})}
+        ctx,result = resolve_capture_round_with_loyalty(coordinator,ctx,owner=OWNER,
+            effective_charm=row["effective_charm"],spawn_capture_inputs_by_target_id=inputs,
+            attack_rolls={},capture_context=OrdinaryCaptureContext(attacker_charm=100,occupied_pet_slots=()),
+            capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),**common(ctx,BATTLE_COM_CAPTURE))
+        assert result.after.result == "victory"
+        session = coordinator.settle_persistent_group_battle_without_level_crossing(ctx)
+        pet = session.player_state.pets[PetSlot(0)]
+        assert (pet.state["level"],pet.state["exp"],pet.state["max_exp"]) == (1,0,2)
+        assert pet.growth.variable_ai == row["owned"]["birth_fields"]["variable_ai"]
+        assert pet.state[CAPTURE_LOYALTY]["fixed_ai"] == row["owned"]["fixed_ai"]
+        coordinator.save_game("captured",session)
+        session = coordinator.continue_game("captured")
+        assert session.player_state.pets[PetSlot(0)] == pet
+        # Same source area, level-3 wild variant120 of the same template.
+        # Select group89 via its original positive-weight interval.
+        reports = []
+        level_rolls = (0,1,2,3,0,1,2,3,0,1)
+        for _ in range(8):
+            before = session.player_state.pets[PetSlot(0)]
+            group,ctx = battle(session,100,1,ride=0)
+            assert (group.area_index,group.group_id) == (21,89)
+            opponent = ctx.spawned_enemies[0]
+            assert (opponent.variant.enemy_id,opponent.birth.level) == (120,3)
+            raw = opponent.participant.reward_exp
+            assert raw == stack.enemy_exp_runtime.spawn_reward(opponent)
+            enemy = replace(ctx.battle.enemies[0],hp=1)
+            ctx = replace(ctx,battle=replace(ctx.battle,enemies=(enemy,)))
+            eid = enemy.participant_id
+            ctx = coordinator.begin_persistent_group_battle(ctx,slots={"player":0,eid:10})
+            ctx,result = coordinator.resolve_persistent_attack_wait_round(ctx,
+                attack_rolls={"player":OrdinaryAttackRolls(dodge_roll_1_10000=10000,
+                    critical_roll_1_10000=10000,damage_roll=0,minimum_damage_roll_0_1=1)},
+                **common(ctx,BATTLE_COM_ATTACK))
+            assert result.after.result == "victory"
+            award = result.after.pending_exp_by_participant_id["pet:0"]
+            assert before.state["level"] <= 8
+            assert award == raw*60//100 and award > 0
+            # Independently walk exact loaded thresholds; do not guess
+            # one level per battle now that the original table is bound.
+            level = before.state["level"]
+            remainder = before.state["exp"] + award
+            while remainder >= exp.threshold(level):
+                remainder -= exp.threshold(level)
+                level += 1
+            gains = level-before.state["level"]
+            session = coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
+                pet_level_growth_rolls_by_slot={0:tuple(PetLevelGrowthRolls(level_rolls,600)
+                    for _ in range(gains))})
+            after = session.player_state.pets[PetSlot(0)]
+            assert (after.state["level"],after.state["exp"],after.state["max_exp"]) == (
+                level,remainder,exp.threshold(level))
+            assert after.growth.pet_rank == pet.growth.pet_rank
+            assert after.growth.alloc_point == pet.growth.alloc_point
+            fields = ("internal_vital","internal_strength","internal_toughness","internal_dexterity")
+            assert tuple(getattr(after.growth,k)-getattr(before.growth,k) for k in fields) == tuple(
+                gains*d for d in (90,138,120,174))
+            assert after.growth.variable_ai == before.growth.variable_ai+500*gains
+            assert after.state[META] == pet.state[META]
+            assert after.state[CAPTURE_LOYALTY] == pet.state[CAPTURE_LOYALTY]
+            reports.append(dict(enemy_variant=120,enemy_level=3,enemy_exp=raw,ride_award=award,
+                levels_gained=gains,level=level,remaining_exp=remainder,next_threshold=exp.threshold(level)))
+            if gains:
+                break
+        assert reports[-1]["levels_gained"] > 0
+        coordinator.save_game("grown",session)
+        resumed = coordinator.continue_game("grown")
+        assert resumed.player_state.pets[PetSlot(0)] == after
+        loyalty = read_owned_pet_loyalty(resumed,slot=PetSlot(0),owner=OWNER,
+            effective_charm=row["effective_charm"],enemybase_runtime=stack.enemybase_runtime)
+        assert loyalty == visible_loyalty(owner_level=35,effective_charm=row["effective_charm"],
+            pet_level=after.state["level"],modai=150,owner_transmigration=0,
+            owner_valid=True,variable_ai=after.growth.variable_ai)
+        assert not original.player_state.pets
+    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r1",
+        archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
+        stable_encounter_admission=False,materializable_topology_used=True,
+        changed_map_encounter_projection=True,source_floor_area_count=len(areas),
+        area=21,floor=100,position=[position.x,position.y],capture_group=88,
+        capture_variant=119,template=113,capture_level=1,initial_threshold=2,
+        capture_fixed_ai=pet.state[CAPTURE_LOYALTY]["fixed_ai"],
+        capture_variable_ai=pet.growth.variable_ai,growth_group=89,
+        battle_results=reports,final_variable_ai=after.growth.variable_ai,
+        refreshed_loyalty=loyalty,save_reload_verified=True,
+        source_skill_identity_only=True,scripted_rng=True,controlled_hp=True,
+        full_original_process_started=False,historical_official_deployment_verified=False,
+        original_assets_published=False,npc_locked=True)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--archive",type=Path,required=True)
+    parser.add_argument("--exe",type=Path,required=True)
+    args=parser.parse_args()
+    print(json.dumps(run(args.archive,args.exe),sort_keys=True))
