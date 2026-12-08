@@ -11,6 +11,9 @@ on:
       - 'tools/pet_recovered25_native_follow_placement.py'
       - 'tools/pet_recovered25_native_map_link_entry.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
+      - 'tools/pet_recovered25_native_follow_inverse_screen.py'
+      - 'evidence/source-screen/recovered25-native-map-link-fixture.json'
+      - 'evidence/source-screen/recovered25-native-follow-map-join.json'
       - 'evidence/source-screen/recovered25-native-map-link-entry.json'
       - 'evidence/source-screen/recovered25-native-item-pool-final.json'
       - 'evidence/source-screen/recovered25-native-item-factory-fixture.json'
@@ -169,7 +172,9 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_map_link_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-map-link-fixture.json
+          cmp /tmp/derived/native-map-link-fixture.json evidence/source-screen/recovered25-native-map-link-fixture.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --joined-map | tee /tmp/derived/native-follow-map-join.json
+          cmp /tmp/derived/native-follow-map-join.json evidence/source-screen/recovered25-native-follow-map-join.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -181,4 +186,29 @@ jobs:
         with:
           name: pet-native-follow-map-join
           path: /tmp/derived/native-follow-map-join.json
+          if-no-files-found: ignore
+      - name: Observe follow continuation after controlled notification
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-notice | tee /tmp/derived/native-follow-post-notice.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-post-notice
+          path: /tmp/derived/native-follow-post-notice.json
+          if-no-files-found: ignore
+      - name: Screen inverse follow and map removal symbols
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_inverse_screen --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-follow-inverse-screen.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-inverse-screen
+          path: /tmp/derived/native-follow-inverse-screen.json
           if-no-files-found: ignore
