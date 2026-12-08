@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native pickup gates and independent map removal](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR498 accepted; 11 pickup cases (7 actual zero returns, 1 notification boundary, 3 object deletion boundaries). Original follow reference clears even on identity mismatch; duplicate in roster reaches deletion boundary, observational only. 15 map cases/16 calls; unlink returns 1, invalid/absent/repeat returns 0, duplicate chain removes first match only. Exact raw ZIP/log blobs independently checked. No joined pickup success or live world. NEXT original endObjectOne/map unlink join, PET active, NPC locked.
+
 - [Pickup input and string accessor evidence](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR496 accepted; four original caller windows/five sites (logout, walkcall, watch, pickup). Native CHAR_getChar 10 valid and 6 invalid/inactive observations all returned, no character record mutation; invalid pointer observed, content not classified. Exact ZIP/log byte identities. NEXT isolated native pickup gate and actual deletion boundary; PET active, NPC locked.
 
 - [Native inverse caller screen](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR494 accepted, 2632 bounded windows, 6/27 first/second-hop candidates. CHAR_pickupFollowPet calls CHAR_ObjectDelete and roster setter, then deletion chain reaches MAP_removeObj; alternative ordinary/mail pickup separate. CHAR_getChar exact 192-byte window and four forward call sites verified; no inverse or accessor execution. Independent artifact CRC/SHA; NEXT exact pickup caller ABI and actual return-to-roster state, PET active; NPC locked.
