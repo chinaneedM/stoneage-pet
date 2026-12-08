@@ -1,0 +1,116 @@
+"""PET-owned adapter to the actual local occupancy and save coordinator.
+
+The shared coordinator remains authoritative for collision, map bounds and
+persistence. The follower state is transient and kept by this adapter; callers
+must not bypass it with the roster-only session while a follower exists.
+Object allocation, placement coordinates and overability remain explicit
+inputs, not a claim of original engine allocation/collision rules.
+"""
+from tools.pet_recovered25_follow_session import (
+    FollowSession, Placement, pickup_follower, use_follow_item,
+)
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
+from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
+from tools.stoneage_map_collision_model import CHARACTER
+
+PREFIX = "pet-follow:"
+PROVENANCE = "recovered25:bounded-local-follow-placement"
+
+
+def _key(placement):
+    return PREFIX + str(placement.object_id.value)
+
+
+class FollowCoordinator:
+    """One bounded local session, with explicit unresolved lifecycle guards."""
+
+    def __init__(self, coordinator, session, owner):
+        if not isinstance(coordinator, LocalRuntimeSessionCoordinator):
+            raise TypeError("actual local runtime coordinator required")
+        coordinator._validate_session(session)
+        self.coordinator = coordinator
+        self._state = FollowSession(session, owner, {})
+        self._object = None
+        self._check()
+
+    @property
+    def state(self):
+        return self._state
+
+    def _check(self):
+        registry = self.coordinator.occupancy_registry
+        actual = {k:v for k,v in registry.objects.items() if k.startswith(PREFIX)}
+        expected = {} if self._object is None else {self._object.object_id:self._object}
+        if actual != expected:
+            raise ValueError("follower occupancy mismatch; no ownership mutation")
+        if (self._state.follower is None) != (self._object is None):
+            raise ValueError("follower state mismatch")
+        if self._object is not None:
+            p = self._state.follower.placement
+            if self._object.object_id != _key(p) or self._object.position != p.position:
+                raise ValueError("follower placement mismatch")
+        self.coordinator._validate_session(self._state.session)
+        self.coordinator._validate_occupancy_registry(registry)
+
+    def use_item(self, *, item_slot, target_slot, battle, loyalty, placement, overable):
+        self._check()
+        if type(overable) is not bool:
+            raise TypeError("explicit overability boolean required")
+        if placement is not None and not isinstance(placement, Placement):
+            raise TypeError("explicit placement required")
+        new, decision = use_follow_item(self._state, item_slot=item_slot,
+            target_slot=target_slot, battle=battle, loyalty=loyalty, placement=placement)
+        if new is self._state:
+            return decision
+        registry = self.coordinator.occupancy_registry
+        if not self.coordinator.topology.is_valid_position(placement.position):
+            raise ValueError("follower placement outside topology")
+        if _key(placement) in registry.objects:
+            raise ValueError("follower object ID collision")
+        obj = LiveRuntimeObject(_key(placement), CHARACTER, placement.position,
+                                overable, PROVENANCE)
+        registry.upsert(obj)
+        self._state = new
+        self._object = obj
+        self._check()
+        return decision
+
+    def pickup(self):
+        self._check()
+        new, success = pickup_follower(self._state)
+        if not success:
+            return False
+        # No unrelated object changes or synthetic state reseeding.
+        removed = self.coordinator.occupancy_registry.remove(self._object.object_id)
+        if removed != self._object:
+            raise ValueError("follower removal mismatch")
+        self._object = None
+        self._state = new
+        self._check()
+        return True
+
+    def walk(self, *, destination, map_objmove_ok=True):
+        self._check()
+        result = self.coordinator.walk_one_cell_with_runtime_collision(
+            self._state.session, destination=destination, map_objmove_ok=map_objmove_ok)
+        # The underlying ordinary step is an isolated value projection. A blocked
+        # step can be returned, but committing movement with active follower
+        # would require source-qualified movement/warp/lifetime behavior.
+        if self._state.follower is not None:
+            if result.session.player_position != self._state.session.player_position:
+                raise ValueError("active follower movement not source-qualified")
+            return result
+        from dataclasses import replace
+        self._state = replace(self._state, session=result.session)
+        self._check()
+        return result
+
+    def save(self, key):
+        self._check()
+        self.coordinator.save_game(key, self._state.session_for_save())
+
+    @classmethod
+    def continue_game(cls, coordinator, key, owner):
+        # Use a freshly constructed coordinator at the caller's session boundary.
+        # An orphaned follower registry entry is rejected on construction.
+        return cls(coordinator, coordinator.continue_game(key), owner)
