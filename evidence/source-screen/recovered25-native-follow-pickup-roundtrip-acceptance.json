@@ -1,0 +1,77 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_pickup_roundtrip.acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "pr": 516,
+  "source_head": "c74e63e0d50db10eb9d7ce8096f9a7848c6409d1",
+  "source_tree": "294d4cca7db5e070223aac61726112dd3eac158a",
+  "source_run": 48120801190,
+  "source_job": 147670520353,
+  "integrity_run": 48120801228,
+  "source_conclusions": {
+    "native": "success",
+    "integrity": "success"
+  },
+  "artifact": {
+    "id": 16195935364,
+    "zip_bytes": 4619,
+    "zip_sha256": "3358bc1e1862f51da51748212325c0007b3e9251d85159840874aeac1a283fdd",
+    "raw_bytes": 114363,
+    "raw_sha256": "e6cf59954b1cfe73bcdc8aedc5d5a63183b3930b581180e0f72cbde68a3c4546",
+    "raw_git_blob": "52453447baff9344c91fa8c35acf6ceacdf2b8a3",
+    "raw_path": "evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json",
+    "independent_zip_crc_sha_verified": true,
+    "job_log_reconstruction_matches_raw_git_blob": true
+  },
+  "source_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "source_executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "gates": {
+    "allocation_failure_preserves_owned_pet": true,
+    "allocation_failure_same_machine_retry_and_pickup": true,
+    "eight_actual_shared_state_cycles": true,
+    "no_machine_reset_between_operations": true,
+    "slot_zero_notification_pair": true
+  },
+  "independent_report_semantic_replay": {
+    "normal_cycles": 8,
+    "allocation_failure_retry_cycles": 2,
+    "all_pass": true,
+    "checked": [
+      "actual returns",
+      "roster and object identity",
+      "tile links and unrelated state",
+      "serial and counter",
+      "same-machine input continuity",
+      "first-free roster slot transition 4→0",
+      "object index transition 2→3",
+      "descriptor and notification raw arguments",
+      "allocation failure cursor only",
+      "empty failure no map write",
+      "occupied failure idempotent zero store"
+    ]
+  },
+  "controlled": [
+    "allocator",
+    "logging",
+    "notification",
+    "synthetic descriptor",
+    "initial fixture records"
+  ],
+  "failed_attempts": [
+    {
+      "head": "68c9a0445e2136b77a46c36d3096d610c5ee238e",
+      "run": 48119075944,
+      "boundary": "getfdFromCharaIndex"
+    },
+    {
+      "head": "25d618b981a50f6db271afde4d3cf7a8b9ae2fd6",
+      "run": 48120120664,
+      "boundary": "lssproto_KS_send"
+    }
+  ],
+  "main_review_base": "59e5ad31010875805458ffeada620cd259308823",
+  "main_integration_status": "candidate; receipt commit must pass its own checks before merge",
+  "original_live_world_executed": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "After exact-head integrity and merge-tree verification, accept this bounded roundtrip. Move to material offline reference integration: connect the already qualified follow-item decision with roster/map placement and pickup transitions, test failure and slot exceptions. Do not expand original network/log side effects."
+}
