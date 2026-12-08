@@ -17,6 +17,9 @@ STOP = STACK+0x100
 START, END = 0x469530, 0x469D10
 ROSTER = 0x1CBC
 OWNER, PET, ROSTER_SLOT = 1, 2, 4
+OBJECTS, OBJECT_STRIDE = 0x2C000000, 296
+OBJECT_CURSOR = 0x5AB240
+OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
 def derive(archive, executable):
@@ -44,14 +47,16 @@ def derive(archive, executable):
                for address, (name, section) in entries.items() if name in admitted]
     cs = Cs(CS_ARCH_X86, CS_MODE_32)
     cs.detail = True
+    object_start, object_end = OBJECT_ALLOCATOR
+    assert entries[object_start][0] == "initObjectOne"
     direct_calls = {(ins.operands[0].imm, ins.address+ins.size): entries[ins.operands[0].imm][0]
-                    for ins in cs.disasm(body, START)
+                    for lo, hi in ((START, END), OBJECT_ALLOCATOR) for ins in cs.disasm(take(lo, hi-lo), lo)
                     if ins.mnemonic == "call" and ins.operands[0].type == X86_OP_IMM}
 
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -64,6 +69,14 @@ def derive(archive, executable):
             return struct.unpack(f"<{count}i", cpu.mem_read(address, count*4))
 
         owner, pet = POOL+OWNER*stride, POOL+PET*stride
+        admitted_windows = [*windows, OBJECT_ALLOCATOR] if native_object else windows
+        if native_object:
+            cpu.mem_map(OBJECTS, 4096)
+            put(OBJECT_CURSOR, 1)
+            put(0x5AB250, OBJECTS)
+            put(0x5AB260, 4)
+            for i in range(4):
+                put(OBJECTS+i*OBJECT_STRIDE, int(i == 1 or object_full))
         put(0x5AB500, 4)
         put(0x6C63F0, POOL)
         put(owner, 1)
@@ -85,18 +98,30 @@ def derive(archive, executable):
                 actor, offset = divmod(address-POOL, stride)
                 assert actor in (OWNER, PET) and size == 4
                 writes.append([actor, offset, get(address)[0], struct.unpack("<i", struct.pack("<I", value&0xffffffff))[0]])
-            elif not STACK <= address <= STACK+0x10000-size:
+            elif not (STACK <= address <= STACK+0x10000-size or native_object and address == OBJECT_CURSOR and size == 4):
                 raise ValueError(f"native write outside follow fixture at {address:#x}")
 
         def dispatch(machine, address, size, _data):
-            if any(lo <= address and address+size <= hi for lo, hi in windows):
+            if any(lo <= address and address+size <= hi for lo, hi in admitted_windows):
                 return
             cur = machine.reg_read(UC_X86_REG_ESP)
             ret, = get(cur)
             name = direct_calls.get((address, ret))
-            if name in ("MAP_walkAbleFromPoint", "MAP_getTopObj") or (name == "initObjectOne" and object_result is not None):
+            object_adapters = ("MAP_addNewObj", "memcpy", "getreent", "fprintf")
+            if (name in ("MAP_walkAbleFromPoint", "MAP_getTopObj") or name == "initObjectOne" and object_result is not None
+                    or native_object and name in object_adapters):
                 interactions[name] += 1
                 result = object_result if name == "initObjectOne" else int(name == "MAP_walkAbleFromPoint")
+                if name == "MAP_addNewObj":
+                    assert get(cur+4, 4) == (20, 121, 122, 2)
+                    result = int(map_link)
+                elif name == "memcpy":
+                    dst, src, size = get(cur+4, 3)
+                    assert dst == OBJECTS+2*OBJECT_STRIDE and size == OBJECT_STRIDE and STACK <= src <= STACK+0x10000-size
+                    cpu.mem_write(dst, bytes(cpu.mem_read(src, size)))
+                    result = dst
+                elif name == "getreent":
+                    result = STACK+0x200
                 machine.reg_write(UC_X86_REG_EAX, result & 0xffffffff)
                 machine.reg_write(UC_X86_REG_ESP, cur+4)
                 machine.reg_write(UC_X86_REG_EIP, ret)
@@ -112,14 +137,21 @@ def derive(archive, executable):
         returned = cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == sp+4
         assert returned or len(boundary) == 1
         changed = bytes(cpu.mem_read(POOL, pool_bytes)) != before
-        return {"native_return": cpu.reg_read(UC_X86_REG_EAX) if returned else None,
-                "stopped_before": boundary[0] if boundary else None, "writes": writes,
-                "controlled_dependencies": dict(interactions), "owner_roster": list(get(owner+ROSTER, 5)),
-                "pet_floor_and_position": list(get(pet+0x14, 3)), "character_pool_changed": changed}
+        result = {"native_return": cpu.reg_read(UC_X86_REG_EAX) if returned else None,
+                  "stopped_before": boundary[0] if boundary else None, "writes": writes,
+                  "controlled_dependencies": dict(interactions), "owner_roster": list(get(owner+ROSTER, 5)),
+                  "pet_floor_and_position": list(get(pet+0x14, 3)), "character_pool_changed": changed}
+        if native_object:
+            result.update(object_flags=[get(OBJECTS+i*OBJECT_STRIDE)[0] for i in range(4)],
+                          object_cursor=get(OBJECT_CURSOR)[0])
+        return result
 
     cases = {"battle": trial(battle=1), "missing_pet": trial(has_pet=False), "before_object_creation": trial(),
-             "object_failure": trial(object_result=-1), "object_success": trial(object_result=7)}
-    for case in (cases["battle"], cases["missing_pet"], cases["object_failure"]):
+             "object_failure": trial(object_result=-1), "object_success": trial(object_result=7),
+             "map_link_success": trial(native_object=True), "map_link_failure": trial(native_object=True, map_link=False),
+             "object_pool_full": trial(native_object=True, object_full=True)}
+    for key in ("battle", "missing_pet", "object_failure", "map_link_failure", "object_pool_full"):
+        case = cases[key]
         assert case["native_return"] == 0 and not case["writes"] and not case["character_pool_changed"]
     assert cases["before_object_creation"]["stopped_before"] == "initObjectOne"
     assert not cases["before_object_creation"]["writes"]
@@ -127,10 +159,18 @@ def derive(archive, executable):
     assert success["stopped_before"] == "CHAR_sendCToArroundCharacter" and success["character_pool_changed"]
     assert success["writes"][:2] == [[PET, work+0x46*4, 0, 7], [OWNER, ROSTER+ROSTER_SLOT*4, PET, -1]]
     assert success["owner_roster"] == [-1]*5 and success["pet_floor_and_position"] == [20, 121, 122]
+    linked = cases["map_link_success"]
+    assert linked["object_flags"] == [0, 1, 1, 0] and linked["object_cursor"] == 3
+    assert linked["writes"][:2] == [[PET, work+0x46*4, 0, 2], [OWNER, ROSTER+ROSTER_SLOT*4, PET, -1]]
+    assert linked["owner_roster"] == [-1]*5 and linked["pet_floor_and_position"] == [20, 121, 122]
+    assert cases["map_link_failure"]["object_flags"] == [0, 1, 0, 0] and cases["map_link_failure"]["object_cursor"] == 3
+    assert cases["object_pool_full"]["object_flags"] == [1]*4 and cases["object_pool_full"]["object_cursor"] == 1
+    assert "MAP_addNewObj" not in cases["object_pool_full"]["controlled_dependencies"]
     return {"schema": "stoneage.pet.recovered25.native_follow_placement.r1", "archive_sha256": capture.ARCHIVE_SHA,
             "executable_sha256": capture.EXE_SHA, "native_window": [START, END], "window_sha256": window_sha,
             "cases": cases, "native_character_record_writes_executed": True,
-            "map_query_and_object_creation_controlled": True, "actual_world_object_created": False,
+            "native_object_record_written_in_fixture": True, "map_query_and_link_controlled": True,
+            "actual_world_map_link_created": False,
             "original_notification_executed": False, "historical_official_deployment_verified": False,
             "official_closures": 0, "npc_locked": True}
 
