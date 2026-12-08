@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native item instance pool and release](evidence/source-screen/recovered25-native-item-pool-receipt.json): PR481 accepted; observed stride1924, 8 empty +8 occupancy checks, actual unreferenced release clears use word, resets relative offset1872 to -1 and decrements live count. Controlled zero player count, no owned/stale release or factory claim. NEXT source-qualified factory and attachment, PR480 inventory dependency correction. PET active; NPC locked.
+
 - [Actual native reward completion flag write](evidence/source-screen/recovered25-helper718-native-completion-flags-receipt.json): PR478 passed four mode/outcome cases. Actual native outer caller and NPC_EventSetFlg mutate only target actor offset280 word32→96 after successful controlled accept; failure unchanged, NOWEV70 and other actor records preserved. Controlled AcceptDel/AddFMAdv, mode88 stops at network notification. Original outer report byte-identical; raw artifact independently CRC/SHA/log checked. NEXT actual item inventory record/allocation and integrated grant. PET active; NPC locked.
 
 - [Local source-qualified reward completion](evidence/source-screen/recovered25-quest-reward-completion-candidate-receipt.json): PR473 accepted six cases, five completed/save/repeat refusals; mode0 full capacity refused, mode1 bypass, full roster refused. Source has ThanksMsg1/2/3; existing substring lookup model matches 1. Native outer lookup PR475 pending; controlled item identity only. Preserve exact raw diagnostic+report and separate canonical JSON, direct diagnostic to stderr. PET active; NPC locked.
