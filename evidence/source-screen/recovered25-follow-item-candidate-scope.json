@@ -1,0 +1,26 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_item_candidate_scope.r1",
+  "source": "evidence/source-screen/recovered25-native-item-loader-factory.json",
+  "source_git_blob": "ec3e1e2897a2620b057b2c696f4f52aa6454d1bc",
+  "item_id": 19624,
+  "loaded_level_limit": 80,
+  "callback_window_sha256": "b1b73219b21fdc87097fc9746bc3f0862769755d12d07383906033f12de8e8b0",
+  "descendant_comparison": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "file": "tools/stoneage_item_effect_model.py",
+    "blob": "5188ed74300fddd6090efe9fcdf83a7109e30e08",
+    "observed_gaps": [
+      "no battle flag",
+      "no stale follower reset"
+    ],
+    "descendant_unchanged": true
+  },
+  "observed_case_count": 9,
+  "model_only_predictions": [
+    "slots 0–3 and combined conditions"
+  ],
+  "candidate_not_original_execution": true,
+  "live_world_effect_executed": false,
+  "official_closures": 0,
+  "npc_locked": true
+}

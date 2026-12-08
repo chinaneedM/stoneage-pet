@@ -47,8 +47,18 @@ jobs:
         run: |
           test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O94-NEW-CHARACTER-PET-GRANT-R1.json)" = "3010363104afdf85a7cb6f9257dd2824af0682a3"
-      - name: Install archive extractor
-        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      - name: Detect archive extractor and bound package setup
+        run: |
+          set -euo pipefail
+          # Prefer runner-provided tools; do not contact apt mirrors on every replay.
+          if command -v objdump >/dev/null && (command -v unar >/dev/null || command -v 7z >/dev/null || command -v 7zz >/dev/null); then
+            echo "Using preinstalled extractor and objdump"
+          else
+            timeout 120s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
+            timeout 120s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y unar binutils
+          fi
+          command -v objdump
+          command -v unar || command -v 7z || command -v 7zz
       # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
       - name: Recover verified preservation bundle
         run: |
@@ -123,9 +133,32 @@ jobs:
           PY
           cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
           test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
-          mkdir -p /tmp/sa25/out
+          # Independently verify the recovered member; never accept a different
+          # executable just because an alternate extractor exits successfully.
           ulimit -c 0
-          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+          verify_member() {
+            local -a members
+            mapfile -d '' members < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+            [[ "${#members[@]}" == 1 ]] || return 1
+            [[ "$(sha256sum "${members[0]}" | awk '{print $1}')" == d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00 ]]
+          }
+          recovered=0
+          for extractor in unar 7z 7zz; do
+            command -v "$extractor" >/dev/null || continue
+            rm -rf /tmp/sa25/out
+            mkdir -p /tmp/sa25/out
+            echo "Extracting verified bundle with $extractor"
+            if [[ "$extractor" == unar ]]; then
+              if timeout 180s unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/tmp/sa25/extract.log 2>&1 && verify_member; then recovered=1; break; fi
+            else
+              if timeout 180s "$extractor" x -y -o/tmp/sa25/out /tmp/sa25/bundle.rar >/tmp/sa25/extract.log 2>&1 && verify_member; then recovered=1; break; fi
+            fi
+            echo "::warning::Extractor $extractor failed or exact member verification failed"
+            tail -n 15 /tmp/sa25/extract.log
+          done
+          test "$recovered" = 1
+          verify_member
+          echo "Verified archive and exact executable bytes"
       - name: Execute actual native item pool validity and release
         run: |
           set -euo pipefail
@@ -325,9 +358,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --char-object-removal | tee /tmp/derived/pet-native-char-object-delete.json
+          test "$(sha256sum /tmp/derived/pet-native-char-object-delete.json | awk '{print $1}')" = 'de6ca4bcb25de3ec0b2c99cf66c1375bf5cbc2e4b024644399fbda352f573194'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-char-object-delete
           path: /tmp/derived/pet-native-char-object-delete.json
+          if-no-files-found: ignore
+
+      - name: Join original pickup roster update and map cleanup using distinct identity pairs
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-join | tee /tmp/derived/pet-native-pickup-roster-map-join.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-roster-map-join
+          path: /tmp/derived/pet-native-pickup-roster-map-join.json
           if-no-files-found: ignore
