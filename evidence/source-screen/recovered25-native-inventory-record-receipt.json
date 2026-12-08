@@ -1,0 +1,108 @@
+{
+  "schema": "stoneage.pet.recovered25.native_inventory_record.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 480,
+  "source_head": "6e3226a1f77c5d3e0758ce29fc10bcde5ac69b63",
+  "accepted_merge": "9f39f9276a226c63a8637b412c5f323b23560e3d",
+  "run_id": 48073236021,
+  "integrity_run_id": 48073236045,
+  "job_id": 147501345164,
+  "artifact_id": 16174016377,
+  "zip_bytes": 2404,
+  "zip_sha256": "40b09bb96952d0af69aeae01aa2709af242be294f2056f1b46a5710b2c67a51d",
+  "raw_path": "evidence/source-screen/recovered25-native-inventory-record.json",
+  "raw_bytes": 15178,
+  "raw_sha256": "6811d8b92247031bc333ad8b69fc91b312b8139f1577155043bcacb1ef1cf582",
+  "raw_git_blob": "19096cdc218bf71bb489c8d785a253a83f21a832",
+  "zip_crc_verified": true,
+  "raw_matches_job_log": true,
+  "independent_zip_semantic_check": true,
+  "slot_offsets": [
+    1216,
+    1220,
+    1224,
+    1228,
+    1232,
+    1236,
+    1240,
+    1244,
+    1248,
+    1252,
+    1256,
+    1260,
+    1264,
+    1268,
+    1272,
+    1276,
+    1280,
+    1284,
+    1288,
+    1292
+  ],
+  "readback_count": 20,
+  "native_setter_clear_and_attach_verified": true,
+  "attachment_cases": [
+    {
+      "free_slot": null,
+      "return_value": 20,
+      "record_changes": 0
+    },
+    {
+      "free_slot": 5,
+      "return_value": 5,
+      "record_changes": 1
+    },
+    {
+      "free_slot": 8,
+      "return_value": 8,
+      "record_changes": 1
+    },
+    {
+      "free_slot": 19,
+      "return_value": 19,
+      "record_changes": 1
+    }
+  ],
+  "actual_actor_reference_mutation_verified": true,
+  "observed_controlled_item_work_calls": [
+    {
+      "field": 0,
+      "value": -1
+    },
+    {
+      "field": 1,
+      "value": 1
+    }
+  ],
+  "original_item_owner_mutation_executed": false,
+  "original_item_unique_code_mutation_executed": false,
+  "controlled_item_validity_and_metadata": true,
+  "controlled_notification": true,
+  "prior_reward_item_report_byte_identical": true,
+  "prior_partial_evidence": [
+    {
+      "run_id": 48071975844,
+      "artifact_id": 16173122193,
+      "zip_sha256": "e5318121612adb7c912236a395dbf83b4cf763439b91a546036822b9f4791d42",
+      "raw_bytes": 11131,
+      "raw_sha256": "2bee110ead422433cde0836381322a3af4109886504831a4cab16f3bce183133",
+      "raw_git_blob": "58afaa6305dac3fabffab55cb683aeffe329694b",
+      "blocker": "ITEM_setItemUniCode@4399872"
+    },
+    {
+      "run_id": 48072439977,
+      "artifact_id": 16171984328,
+      "zip_sha256": "da7c839dba57f4f663d9e56296b0d27424a027da680455d93e3177780492f3e4",
+      "raw_bytes": 11317,
+      "raw_sha256": "5e2992d6316b7befd2430de3e78c38961a9a4427c4f7e3bc7cfe03321b606540",
+      "raw_git_blob": "498d2e7d134d376b8b9e736f9eac00d467cb91a4",
+      "blocker": "ITEM_getWorkInt@5209552"
+    }
+  ],
+  "actual_item_allocation_executed": false,
+  "full_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Use independently verified instance pool stride1924, actual inventory references and observed work setter arguments; verify actual native owner-field mutation, source-qualified factory and referenced-item release guard."
+}
