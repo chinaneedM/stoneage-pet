@@ -1,0 +1,54 @@
+{
+  "source_repository": "chinaneedM/stoneage-pet",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "zip_crc_verified": true,
+  "independent_zip_and_semantic_check": true,
+  "raw_matches_job_log": true,
+  "exact_pr_ci": "success",
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "schema": "stoneage.pet.recovered25.helper_alternate_acquisition.receipt.r1",
+  "source_pr": 440,
+  "source_head": "6af8e9dced41f5aa57e5158397b74bd45a5836f1",
+  "accepted_merge": "b1802f31b0f586539c8076805ad1d217eef713d5",
+  "run_id": 48043122658,
+  "job_id": 147397278214,
+  "artifact_id": 16160092398,
+  "zip_bytes": 7175,
+  "zip_sha256": "568d767bbd0606a4c617290bcf42853d31a7bfed4a84a9135c0b0e41926372cd",
+  "raw_path": "evidence/source-screen/recovered25-helper-alternate-acquisition.json",
+  "raw_bytes": 65036,
+  "raw_sha256": "e3c18fcea04da85f4b966cf42cb7b2df959195a45065fce06e05c3217e3589ee",
+  "raw_git_blob": "c23757a2196826af3af2d1c4fca24b14a926bce9",
+  "helpers": [
+    {
+      "template": 718,
+      "instance": 1479,
+      "name": "瑪蕾菲雅",
+      "graphic_id": 100451,
+      "skill_ids": [
+        1,
+        2
+      ],
+      "pettalk": "pettalk/ptalk01.arg"
+    },
+    {
+      "template": 401,
+      "instance": 2547,
+      "name": "瑪蕾菲雅",
+      "graphic_id": 100454,
+      "skill_ids": [
+        1,
+        2
+      ],
+      "pettalk": "pettalk/ptalk06.arg"
+    }
+  ],
+  "enemyPetNo718_fields": 100,
+  "petTempNo_fields": 2,
+  "native_call_operand_witnesses": 10,
+  "direct_helper_number_immediates_found": 0,
+  "helper401_acquisition_verified": false,
+  "next": "Trace native pet talk and configuration-based grant channels, not mere template ID references. Keep 401 and718 independent; no inferred wild route."
+}
