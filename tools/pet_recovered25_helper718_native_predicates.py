@@ -169,15 +169,13 @@ def derive(archive,exe,*,compound=False):
                     i=(cstr(a)+b"\0").find(bytes([b&255]));v=a+i if i>=0 else 0
                 else:
                     if kind=="strcpy":payload=cstr(b)+b"\0"
-                    elif kind=="strncpy":
-                        assert c<=512
-                        payload=cstr(b)[:c].ljust(c,b"\0")
-                    elif kind=="memcpy":
-                        assert c<=512
-                        payload=bytes(cpu.mem_read(b,c))
                     else:
-                        assert c<=512
-                        payload=bytes([b&255])*c
+                        # The native utility clears its whole local buffer;
+                        # bound the actual destination, not the expression size.
+                        assert STACK<=a<=STACK+0x8000 and c<=STACK+0x8000-a, (kind,ret,a,c)
+                        if kind=="strncpy":payload=cstr(b)[:c].ljust(c,b"\0")
+                        elif kind=="memcpy":payload=bytes(cpu.mem_read(b,c))
+                        else:payload=bytes([b&255])*c
                     assert STACK<=a and a+len(payload)<=STACK+0x8000
                     cpu.mem_write(a,payload);v=a
                 trace.append(dict(kind="controlled_c_library",function=kind,call_return=ret))
