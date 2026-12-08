@@ -68,7 +68,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None):
         assert not shared_mode or native_object and post_log and map_mode in ("empty","occupied","empty_failure","occupied_failure")
         cpu = shared if shared is not None else Uc(UC_ARCH_X86, UC_MODE_32)
         if shared is None:
@@ -147,6 +147,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
             assert get(owner+work+0x74*4)[0]==-1 and get(pet+work+0x46*4)[0]==-1
         else:active_slot=ROSTER_SLOT
         before = bytes(cpu.mem_read(POOL, pool_bytes))
+        initial_snapshot=observer(cpu) if observer is not None else None
         sp = STACK+0xD000
         put(sp, STOP, OWNER, active_slot, -1, -1, -1)
         cpu.reg_write(UC_X86_REG_ESP, sp)
@@ -281,7 +282,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 result["log_boundary_raw_words"]=list(get(cur+4,12))
         if post_log:result["controlled_logs"]=controlled_logs
         if shared_mode:
-            result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot)
+            result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
             return cpu,result
         return result
 

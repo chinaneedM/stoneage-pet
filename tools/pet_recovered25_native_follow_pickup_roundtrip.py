@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from hashlib import sha256
 import struct
+import traceback
 
 from tools import stoneage_capture_roster_source as capture
 from tools import pet_recovered25_native_follow_placement as forward
@@ -43,16 +44,24 @@ def derive(archive, executable, derived):
             cpu=None;cycles=[];key=f"{mode}_{status}"
             for i in range(2):
                 before=snapshot(cpu) if cpu is not None else None
-                old=cpu
+                old=cpu;out=None;placed=None;phase="placement";initial=[]
+                def observe(machine):
+                    v=snapshot(machine);initial.append(v);return v
                 try:
-                    cpu,out=place(native_object=True,map_mode=mode,notice_return=status,shared=cpu,shared_mode=True,initial_slot=4)
+                    cpu,out=place(native_object=True,map_mode=mode,notice_return=status,shared=cpu,shared_mode=True,initial_slot=4,observer=observe)
                     assert old is None or old is cpu
                     placed=snapshot(cpu)
+                    phase="placement_return"
+                    assert out["native_return"]==1, (out["stopped_before"],out["next_dependencies"])
+                    phase="pickup"
                     inverse=collect(shared=cpu,selector=2 if i==0 else -1,notice_return=status,status_return=status)
                     restored=snapshot(cpu)
-                    cycles.append({"before":before,"placement":out,"placed":placed,"pickup":inverse,"restored":restored})
+                    cycles.append({"before":initial[0],"placement":out,"placed":placed,"pickup":inverse,"restored":restored,
+                                   "actual_shared_machine":True})
                 except Exception as e:
-                    cycles.append({"error":type(e).__name__+": "+str(e),"before":before,"state":snapshot(cpu) if cpu is not None else None})
+                    cycles.append({"error":type(e).__name__+": "+str(e),"phase":phase,
+                                   "traceback":traceback.format_exc(),"before":initial[0] if initial else before,
+                                   "placement":out,"placed":placed,"state":snapshot(cpu) if cpu is not None else None})
                     break
             cases[key]=cycles
     def valid(c,mode,i):
@@ -68,10 +77,10 @@ def derive(archive, executable, derived):
                 and p["other_tiles_sha"]==q["other_tiles_sha"]
                 and all(c["pickup"][k] for k in ("unrelated_records_unchanged","unrelated_map_unchanged","unrelated_node_bytes_unchanged","map_records_unchanged","unrelated_object_bytes_unchanged"))
                 and c["placement"]["active_roster_slot"]==(4 if i==0 else 0)
-                and (i==0 or c["before"]["serial"]==q["serial"] and c["before"]["identity"]==q["identity"]
-                     and c["before"]["unrelated_actor_sha"]==q["unrelated_actor_sha"] and c["before"]["other_tiles_sha"]==q["other_tiles_sha"]))
+                and c["actual_shared_machine"] and c["before"]["serial"]==q["serial"] and c["before"]["identity"]==q["identity"]
+                and c["before"]["unrelated_actor_sha"]==q["unrelated_actor_sha"] and c["before"]["other_tiles_sha"]==q["other_tiles_sha"])
     gates={"eight_actual_shared_state_cycles":all(len(v)==2 and all(valid(c,k.split("_")[0],i) for i,c in enumerate(v)) for k,v in cases.items()),
-           "no_machine_reset_between_operations":True}
+           "no_machine_reset_between_operations":all(len(v)==2 and all(c.get("actual_shared_machine") is True for c in v) and v[1]["before"]==v[0]["restored"] for v in cases.values())}
     return {"schema":"stoneage.pet.recovered25.native_follow_pickup_roundtrip.r1","archive_sha256":capture.ARCHIVE_SHA,
             "executable_sha256":capture.EXE_SHA,"cases":cases,"gates":gates,"notifications_logging_allocator_controlled":True,
             "live_world_executed":False,"official_closures":0,"npc_locked":True}
