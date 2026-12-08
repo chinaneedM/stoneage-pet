@@ -34,7 +34,7 @@ DISPATCH=4887328
 END_SET=0x4900d0
 
 
-def derive(archive,exe):
+def derive(archive,exe,*,compound=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_REG_EBP
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -72,11 +72,13 @@ def derive(archive,exe):
     helper_windows={name:window(name) for name in allowed_names if len(names[name])==1}
     assert helper_windows["NPC_EventCheckFlg"][0]==4783200
     assert helper_windows["NPC_NowEventCheckFlg"][0]==4783552
-    windows=(dispatcher,endsetter,*helper_windows.values(),(0x42d960,0x42d998),
+    compound_names=("NPC_ExChangeManEventCheck","NPC_EventBigSmallCheck","NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim")
+    compound_windows={name:window(name) for name in compound_names} if compound else {}
+    windows=(dispatcher,endsetter,*helper_windows.values(),*compound_windows.values(),(0x42d960,0x42d998),
              (0x42db90,0x42dbac),(0x42dc30,0x42deda))
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     facts={}
-    for name,(lo,hi) in {"NPC_EventFreeIfCheck":dispatcher,"NPC_EventSetFlg":endsetter,**helper_windows}.items():
+    for name,(lo,hi) in {"NPC_EventFreeIfCheck":dispatcher,"NPC_EventSetFlg":endsetter,**helper_windows,**compound_windows}.items():
         ins=list(cs.disasm(take(lo,hi-lo),lo))
         facts[name]=dict(window=[lo,hi],window_sha256=sha256(take(lo,hi-lo)).hexdigest(),
             positive_ebp_offsets=sorted({op.mem.disp for x in ins for op in x.operands
@@ -86,6 +88,13 @@ def derive(archive,exe):
     strcmp_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strcmp" in x["symbols"]}
     strstr_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strstr" in x["symbols"]}
     assert strstr_addresses=={5615920}
+    compound_calls={}
+    if compound:
+        for name in compound_windows:
+            for call in facts[name]["direct_calls"]:
+                for label in call["symbols"]:
+                    if label in ("strcmp","strstr","atoi","strlen","strncmp","strcpy","strncpy","memcpy","memset","strchr"):
+                        compound_calls[(call["site"]+5,call["target"])]=label
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
     pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
     cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,0x8000)
@@ -94,7 +103,7 @@ def derive(archive,exe):
     def rec(i):return POOL+i*cap.CHAR_STRIDE
     def cstr(addr):
         out=bytearray()
-        for k in range(64):
+        for k in range(512 if compound else 64):
             b=bytes(cpu.mem_read(addr+k,1))
             if b==b"\0":return bytes(out)
             out+=b
@@ -135,6 +144,43 @@ def derive(archive,exe):
                 trace.append(dict(kind="controlled_AddFMAdv_return",call_return=ret,
                                   first_three_stack_words=list(get(current_sp+4,3)),return_value=0))
                 machine.reg_write(UC_X86_REG_EAX,0)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                return
+            if compound and (get(current_sp)[0],addr) in compound_calls:
+                ret,=get(current_sp)
+                kind=compound_calls[(ret,addr)]
+                a,b,c=get(current_sp+4,3)
+                if kind in ("strstr","strcmp","strncmp"):
+                    left,right=cstr(a),cstr(b)
+                    if kind=="strstr":
+                        i=left.find(right);v=a+i if i>=0 else 0
+                    else:
+                        if kind=="strncmp":
+                            assert c<=512
+                            left,right=left[:c],right[:c]
+                        v=(left>right)-(left<right)
+                elif kind=="atoi":
+                    import re
+                    m=re.match(rb"\s*[+-]?\d+",cstr(a));v=int(m[0]) if m else 0
+                elif kind=="strlen":v=len(cstr(a))
+                elif kind=="strchr":
+                    i=(cstr(a)+b"\0").find(bytes([b&255]));v=a+i if i>=0 else 0
+                else:
+                    if kind=="strcpy":payload=cstr(b)+b"\0"
+                    elif kind=="strncpy":
+                        assert c<=512
+                        payload=cstr(b)[:c].ljust(c,b"\0")
+                    elif kind=="memcpy":
+                        assert c<=512
+                        payload=bytes(cpu.mem_read(b,c))
+                    else:
+                        assert c<=512
+                        payload=bytes([b&255])*c
+                    assert STACK<=a and a+len(payload)<=STACK+0x8000
+                    cpu.mem_write(a,payload);v=a
+                trace.append(dict(kind="controlled_c_library",function=kind,call_return=ret))
+                machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
                 machine.reg_write(UC_X86_REG_ESP,current_sp+4)
                 machine.reg_write(UC_X86_REG_EIP,ret)
                 return
@@ -187,6 +233,31 @@ def derive(archive,exe):
             fixed_descendant_expected=expected,comparable=result["returned"] and not result["blocked"] and result["result"] in (0,1) and not result["record_changes"])
         result["matches_model"]=result["comparable"] and bool(result["result"])==expected
         return result
+    if compound:
+        prior_compound=(ROOT/"evidence/source-screen/recovered25-helper718-native-predicates.json").read_bytes()
+        assert sha256(prior_compound).hexdigest()=="5ae58801d1095c69dc87105ff096398efbf6347dc2f1bea3bc35ecd19f093251"
+        parser=compound_windows["NPC_ExChangeManEventCheck"][0]
+        cases=[]
+        # Source reward gate plus OR/AND ordering and negation controls.
+        expressions=(GATE,"ENDEV=4,NOWEV=70","ENDEV=4&ENDEV=69,NOWEV=70","ENDEV!=4&NOWEV!=70")
+        for expression,bits in itertools.product(expressions,itertools.product((False,True),repeat=3)):
+            ends={f for f,b in zip((4,69),bits[:2]) if b}
+            nows={70} if bits[2] else set()
+            reset(ends,nows)
+            result=replay(parser,(0,ACTOR,TOKEN),"EVENT:"+expression+"|")
+            expected=evaluate_event_expression(expression,ExchangeState(end_flags=frozenset(ends),now_flags=frozenset(nows)))
+            result.update(expression=expression,bits=list(bits),expected_branch=expected)
+            result["native_branch"]=(result["result"] if result["result"]!=0xffffffff else -1) if result["returned"] else None
+            result["matches"]=result["returned"] and not result["blocked"] and not result["record_changes"] and result["native_branch"]==expected
+            cases.append(result)
+        return dict(schema="stoneage.pet.recovered25.helper718_native_compound.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
+            prior_atomic_sha256=sha256(prior_compound).hexdigest(),model_git_blob=MODEL_BLOB,
+            native_compound_source_facts={k:facts[k] for k in compound_windows},cases=cases,
+            matched_count=sum(x["matches"] for x in cases),returned_count=sum(x["returned"] for x in cases),
+            actual_reward_gate_parser_verified=all(x["matches"] for x in cases if x["expression"]==GATE),
+            all_compound_cases_verified=all(x["matches"] for x in cases),
+            controlled_c_library_adapters=True,original_npc_block_selection_verified=False,
+            full_quest_execution_verified=False,historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     matrix=[]
     for kind,flag,op,present in itertools.product(("ENDEV","NOWEV"),FLAGS,("=","!="),(False,True)):
         e={flag} if present and kind=="ENDEV" else set()
@@ -245,5 +316,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
+    p.add_argument("--compound",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,compound=a.compound),sort_keys=True))
