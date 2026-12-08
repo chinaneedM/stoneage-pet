@@ -6,7 +6,6 @@ HP. Native capture starts at function entry; roster/owner/battle state is a
 controlled fixture. Never emit the raw character record or original assets.
 """
 import argparse
-from collections import deque
 import hashlib
 import json
 from pathlib import Path
@@ -19,7 +18,6 @@ from tools.pet_recovered25_wild_birth_replay import (
     CREATOR, END, FIELDS, replay, symbols,
 )
 from tools.pet_recovered25_wild_creation_return import CompleteCreation
-from tools.pet_recovered25_wild_birth_preflight import code_symbols
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"evidence/source-screen/recovered25-wild-creation-return.json"
@@ -30,6 +28,7 @@ PRESENT=[3,4,6]
 VARIABLE_AI_START, VARIABLE_AI_END = 0x434f40, 0x434fb0
 VARIABLE_AI_SHA = "a977d4c61afa57c276be8c01c46b40334796e5bacfe3244d109d88e501eebb6a"
 VARIABLE_AI_RETURN = 0x538688
+SCORE_ENTRY = 0x5389ca
 
 
 def sha(raw):
@@ -43,20 +42,21 @@ def fields(raw):
 
 
 class Transfer(full.Tail):
-    def __init__(self,raw,injured_hp):
+    def __init__(self,raw,injured_hp,owner_level):
         key=fields(raw)["template"]
         super().__init__(key,{},from_entry=True)
         self.code += ((VARIABLE_AI_START, VARIABLE_AI_END),)
         self.wild_items=[]
         self.raw=raw
         self.injured_hp=injured_hp
+        self.owner_level=owner_level
         self.transfer_record=None
         self.entry_work=None
-        self.recent_pc=deque(maxlen=24)
         self.variable_ai_updates=[]
 
     def initialize(self,cpu):
         super().initialize(cpu)
+        self.put(full.int_field(cap.ACTOR, 8), self.owner_level)
         address=full.char(cap.WILD)
         if len(self.raw)!=cap.CHAR_STRIDE:
             raise ValueError("complete native source record required")
@@ -81,8 +81,6 @@ class Transfer(full.Tail):
         self.before=self.snapshot()
         if self.writes:
             raise AssertionError("guest write trace contaminated during initialization")
-        from unicorn import UC_HOOK_CODE
-        cpu.hook_add(UC_HOOK_CODE,lambda machine,address,size,data: self.recent_pc.append((address,size)))
 
     def observe(self, address):
         super().observe(address)
@@ -98,65 +96,10 @@ class Transfer(full.Tail):
                 "character": character, "delta": delta, "before": self.get(field_address)[0],
             })
         if address == VARIABLE_AI_RETURN:
+            if not self.variable_ai_updates or "after" in self.variable_ai_updates[-1]:
+                raise ValueError("native loyalty helper returned without a captured call")
             update = self.variable_ai_updates[-1]
             update["after"] = self.get(full.int_field(update["character"], FIELDS["variable_ai"]))[0]
-
-
-def failure_witness(raw,take,observer):
-    """Return bounded symbol/call metadata for newly reached original code.
-
-    This is diagnostic only, never an admission of another code window.
-    Original bytes and full record contents are not emitted.
-    """
-    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
-    from capstone.x86_const import X86_OP_IMM
-    from unicorn.x86_const import UC_X86_REG_EIP,UC_X86_REG_ESP
-    syms=code_symbols(raw)
-    names={}
-    for name,va,typ,storage,sec in syms:
-        if name.startswith("_") and (typ&0x20 or storage in (2,3)):
-            names.setdefault(va,set()).add(name)
-    pc=observer.cpu.reg_read(UC_X86_REG_EIP)
-    esp=observer.cpu.reg_read(UC_X86_REG_ESP)
-    cs=Cs(CS_ARCH_X86,CS_MODE_32)
-    cs.detail=True
-    def info(address):
-        starts=[va for va in names if va<=address]
-        if not starts:
-            return None
-        start=max(starts)
-        end=min((va for va in names if va>start),default=start)
-        return {"start":hex(start),"symbols":sorted(names[start]),
-                "next_symbol_candidate":hex(end)}
-    function=info(pc)
-    calls=[]
-    if function:
-        start=int(function["start"],16)
-        end=int(function["next_symbol_candidate"],16)
-        if 0<end-start<=16384:
-            for ins in cs.disasm(take(start,end-start),start):
-                if ins.mnemonic=="call" and len(ins.operands)==1 and ins.operands[0].type==X86_OP_IMM:
-                    target=ins.operands[0].imm
-                    calls.append({"call_va":hex(ins.address),"target":hex(target),
-                                  "symbols":sorted(names.get(target,()))})
-            function["sha256"]=sha(take(start,end-start))
-    preceding=[]
-    for address,size in observer.recent_pc:
-        ins=next(cs.disasm(take(address,size),address),None)
-        if ins is None:
-            continue
-        row={"va":hex(address),"mnemonic":ins.mnemonic}
-        if ins.mnemonic=="call" and len(ins.operands)==1 and ins.operands[0].type==X86_OP_IMM:
-            row["target"]=hex(ins.operands[0].imm)
-            row["symbols"]=sorted(names.get(ins.operands[0].imm,()))
-        preceding.append(row)
-    stack_return=None
-    try:
-        stack_return=hex(observer.get(esp)[0]&0xffffffff)
-    except Exception:
-        pass
-    return {"fault_pc":hex(pc),"fault_function":function,"direct_call_candidates":calls,
-            "stack_return_candidate":stack_return,"recent_native_steps":preceding}
 
 
 def derive(archive,exe):
@@ -180,11 +123,16 @@ def derive(archive,exe):
         raise ValueError("fixture key now has capture requirements")
     globals_=symbols(raw)
     results=[]
-    configs=(("capturable_get17",1,HOLES,PRESENT,True),
-             ("capturable_get55",4,HOLES,PRESENT,True),
-             ("uncapturable_get100",2,HOLES,PRESENT,False),
-             ("full_roster",4,FULL,FULL,False))
-    for name,i,slots,pool,expected_success in configs:
+    # name, creator case, roster, pool, owner level, modifier, result, loyalty delta
+    configs=(
+        ("capturable_get17", 1, HOLES, PRESENT, 35, 1, True, -4000),
+        ("capturable_get55", 4, HOLES, PRESENT, 35, 1, True, -4000),
+        ("equal_owner_level", 1, HOLES, PRESENT, 1, 1, True, None),
+        ("uncapturable_get100", 2, HOLES, PRESENT, 35, 1, False, None),
+        ("full_roster", 4, FULL, FULL, 35, 1, False, None),
+        ("score_rejection", 1, HOLES, PRESENT, 35, -100, False, None),
+    )
+    for name,i,slots,pool,owner_level,modifier,expected_success,expected_delta in configs:
         expected=prior["cases"][i]
         old=expected["creation"]["full_return"]
         creator=CompleteCreation(take,expected["creation"]["occupied_other_slots"],old["master_inputs"])
@@ -194,14 +142,9 @@ def derive(archive,exe):
         source_record=bytes(creator.cpu.mem_read(creator.record(creator.index),cap.CHAR_STRIDE))
         if fields(source_record)!=expected["native"]:
             raise AssertionError("actual source record does not match accepted birth fields")
-        observer=Transfer(source_record,1)
-        try:
-            trace=cap.replay(take,slots,pool,level=expected["native"]["level"],
-                             hp_mp=(expected["creation"]["hp"],0),tail=observer)
-        except ValueError as error:
-            if hasattr(observer,"cpu"):
-                print(json.dumps({"case":name,"native_boundary_diagnostic":failure_witness(raw,take,observer)},sort_keys=True),file=sys.stderr)
-            raise
+        observer=Transfer(source_record,1,owner_level)
+        trace=cap.replay(take,slots,pool,modifier=modifier,level=expected["native"]["level"],
+                         hp_mp=(expected["creation"]["hp"],0),tail=observer)
         if observer.requirement_return!=1:
             raise AssertionError("synthetic ordinary target unexpectedly has required items")
         print(json.dumps({
@@ -210,6 +153,14 @@ def derive(archive,exe):
         }, sort_keys=True), file=sys.stderr)
         if bool(trace["result_flag"])!=expected_success:
             raise AssertionError(f"capture outcome {name}: {trace['result_flag']} != {expected_success}")
+        if [update["delta"] for update in observer.variable_ai_updates] != (
+                [] if expected_delta is None else [expected_delta]):
+            raise AssertionError(f"unexpected loyalty update calls in {name}")
+        score_compared = SCORE_ENTRY in trace["tail"]["entry_milestones"]
+        if score_compared != (name != "uncapturable_get100"):
+            raise AssertionError(f"unexpected path to capture score in {name}")
+        if score_compared and (trace["roll"] < trace["score"]) != (name != "score_rejection"):
+            raise AssertionError(f"unexpected capture comparison in {name}")
         created=trace["created_character"]
         after_wild=bytes(observer.cpu.mem_read(full.char(cap.WILD),cap.CHAR_STRIDE))
         if expected_success:
@@ -244,6 +195,8 @@ def derive(archive,exe):
                         "record_bytes":len(source_record),
                         "battle_overlay":{"hp_before":expected["creation"]["hp"],"hp_after":1},
                         "source_fields":fields(source_record),"entry_work":observer.entry_work,
+                        "owner_level":owner_level,"capture_modifier":modifier,
+                        "capture_comparison":{"score":trace["score"],"roll":trace["roll"]} if score_compared else None,
                         "result":bool(trace["result_flag"]),"owned":owned_result,
                         "wild_in_use_after":observer.get(full.char(cap.WILD))[0],
                         "variable_ai_updates":observer.variable_ai_updates,
