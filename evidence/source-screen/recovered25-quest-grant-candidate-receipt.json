@@ -20,7 +20,7 @@
   "artifact_id": 16159852352,
   "zip_bytes": 720,
   "zip_sha256": "bf601156ec05e75c2d42dd029ee13f9efa7efee9b470ce177fd5351e29b06b7c",
-  "raw_path": "evidence/source-screen/recovered25-quest-grant-candidate.json",
+  "raw_path": "evidence/source-screen/recovered25-quest-grant-local-report.json",
   "raw_bytes": 1211,
   "raw_sha256": "5d0ac92e26a344bc2d4ac40163ac9f3af94c9b1b4009f5d2457885c2097b145c",
   "raw_git_blob": "db2c2acff4e1d942b4d10b0797d2dd4b0d8a7c44",
@@ -51,5 +51,6 @@
   "controlled_gate_admission": true,
   "rejection_cases": 5,
   "original_event_item_effects_verified": false,
-  "original_getpet_execution_verified": false
+  "original_getpet_execution_verified": false,
+  "archive_naming_correction": "The generic static-plan preflight reserves the -candidate.json suffix; rename the new unmerged raw runtime report with exact same Git blob."
 }
