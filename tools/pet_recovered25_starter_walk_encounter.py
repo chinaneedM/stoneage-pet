@@ -1,0 +1,304 @@
+"""Replay a walk from a fresh local starter session into an admitted encounter."""
+
+from argparse import ArgumentParser
+from collections import defaultdict, deque
+from dataclasses import replace
+from functools import cache
+from heapq import heappop, heappush
+from itertools import count
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from types import MappingProxyType, SimpleNamespace
+
+from tools.pet_recovered25_owned_basic_skill import resolve_owned_basic_skill
+from tools.pet_recovered25_rebirth_shared_session import META
+from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters, digest
+from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence
+from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
+from tools.stoneage_battle_round_model import BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile, BattleCommand
+from tools.stoneage_encount_chain_probe import parse_encount
+from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
+from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_GUARD
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_recovered25_encounter_runtime import _area
+from tools.stoneage_recovered25_local_runtime_stack_smoke import _first_weighted_roll, _walk_to_ordinary_encounter
+from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSlot, PlayerState
+from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CARDINAL = ((1, 0), (0, 1), (-1, 0), (0, -1))
+MATERIALIZABLE_SOURCE_FLOOR = 100
+
+
+def _add_materializable_encounters(stack, data):
+    """Admit the established single-floor source sample for this replay only."""
+    source_path = ROOT / ".shared-governance/research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json"
+    source = json.loads(source_path.read_bytes())["original_sources"]
+    for name in ("encount.txt", "group1.txt", "enemy.txt", "enemybase.txt"):
+        assert digest(data / name) == source[name]["sha256"]
+    adapter = stack.encounter_runtime
+    floor = MATERIALIZABLE_SOURCE_FLOOR
+    assert floor in stack.world_adapter.topology.maps and all(area.floor != floor for area in adapter.encounter_areas)
+    _, rows, malformed, _ = parse_encount(data / "encount.txt")
+    assert not malformed
+    extra = tuple(_area(row) for row in rows if row["floor"] == floor)
+    assert len(extra) == 45 and len({area.index for area in extra}) == 45
+    areas = tuple(sorted((*adapter.encounter_areas, *extra), key=lambda area: area.index))
+    static = HistoricalStaticData(
+        encounter_areas=areas, encounter_groups=adapter.groups, enemy_variants=adapter.enemies,
+    )
+    defects = tuple(area.index for area in extra if any(
+        gid >= 0 and weight > 0 and gid not in adapter.groups for gid, weight in area.group_slots
+    ))
+    return replace(stack, encounter_runtime=SimpleNamespace(
+        encounter_areas=areas, groups=static.encounter_groups, enemies=static.enemy_variants, static_data=static,
+        specimen_defect_area_indices=(*adapter.specimen_defect_area_indices, *defects),
+    ))
+
+
+def _encounter_candidates(stack):
+    adapter = stack.encounter_runtime
+    defects = set(adapter.specimen_defect_area_indices)
+    candidates = {}
+    for area in adapter.encounter_areas:
+        if (area.floor != MATERIALIZABLE_SOURCE_FLOOR or area.index in defects or area.zorder <= 0
+                or not 0 <= area.probability_min <= area.probability_max < ROLL_MODULUS
+                or area.probability_max == 0):
+            continue
+        groups = area.resolved_group_choices(adapter.groups, ())
+        for group, weight in groups:
+            if weight <= 0:
+                continue
+            choices = group.resolved_enemy_choices(adapter.enemies)
+            if any(variant.tempno not in stack.enemybase_runtime.templates for variant, _ in choices):
+                continue
+            variant = next((
+                variant for variant, chance in choices
+                if chance > 0 and variant.create_max > 0 and 1 <= variant.choose_level(0) <= 10
+            ), None)
+            if variant is None:
+                continue
+            group_roll = _first_weighted_roll(groups, lambda item: item.group_id == group.group_id)
+            enemy_roll = _first_weighted_roll(choices, lambda item: item.enemy_id == variant.enemy_id)
+            candidates[area.index] = (area, group.group_id, variant, EncounterRolls(group_roll, enemy_roll, 0))
+            break
+    return candidates
+
+
+def _floor_distances(topology, goal_floors):
+    incoming = defaultdict(set)
+    for edge in topology.legacy_warps:
+        if edge.active:
+            incoming[edge.destination.floor_id].add(edge.source.floor_id)
+    distances = dict.fromkeys(goal_floors, 0)
+    frontier = deque(sorted(goal_floors))
+    while frontier:
+        floor = frontier.popleft()
+        for origin in sorted(incoming[floor] - distances.keys()):
+            distances[origin] = distances[floor] + 1
+            frontier.append(origin)
+    return distances
+
+
+def plan_encounter_walk(coordinator, fresh, candidates):
+    """Search current collision and active Warp boundaries without altering the replay session."""
+    topology = coordinator.topology
+    areas_by_floor = defaultdict(list)
+    for area in coordinator.stack.encounter_runtime.encounter_areas:
+        areas_by_floor[area.floor].append(area)
+    distances = _floor_distances(topology, {row[0].floor for row in candidates.values()})
+    origin = fresh.player_position
+    if origin.floor_id not in distances:
+        raise ValueError("no admitted encounter floor is reachable in the current Warp graph")
+    exits = defaultdict(list)
+    for edge in topology.legacy_warps:
+        source, destination = edge.source, edge.destination
+        floor = source.floor_id
+        if (edge.active and floor in distances
+                and distances.get(destination.floor_id) == distances[floor] - 1):
+            exits[floor].append(source)
+    goals = defaultdict(list)
+    for area, *_ in candidates.values():
+        goals[area.floor].append(area)
+
+    def guide(position):
+        floor, x, y = position.floor_id, position.x, position.y
+        if distances[floor] > 0:
+            return min(abs(x - exit.x) + abs(y - exit.y) for exit in exits[floor])
+        return min(max(area.min_x - x, x - area.max_x, 0)
+                   + max(area.min_y - y, y - area.max_y, 0) for area in goals[floor])
+
+    @cache
+    def legal_steps(position):
+        steps = []
+        for dx, dy in CARDINAL:
+            command = MapPosition(position.floor_id, position.x + dx, position.y + dy)
+            if not topology.is_valid_position(command):
+                continue
+            walk = coordinator.walk_one_cell_with_runtime_collision(
+                replace(fresh, player_position=position), destination=command,
+            )
+            final = walk.session.player_position
+            if walk.resolution.moved:
+                steps.append((command, final, walk.resolution.encounter_suppressed))
+        return tuple(steps)
+
+    @cache
+    def active(position):
+        return active_encounter_area(
+            areas_by_floor[position.floor_id], floor=position.floor_id, x=position.x, y=position.y,
+        )
+
+    # Collision still decides each edge. The remaining floor hops and a
+    # distance estimate only prioritize the search toward an eligible exit.
+    parents = {origin: None}
+    queue = []
+    serial = count()
+
+    def enqueue(position, walked):
+        estimate = guide(position)
+        heappush(queue, (
+            distances[position.floor_id], walked + estimate, estimate, next(serial), walked, position,
+        ))
+
+    enqueue(origin, 0)
+    while queue:
+        *_, walked, position = heappop(queue)
+        area = active(position)
+        if area is not None and area.index in candidates:
+            for first, middle, first_warp in legal_steps(position):
+                if first_warp or first != middle or active(middle) != area:
+                    continue
+                for second, end, second_warp in legal_steps(middle):
+                    if second_warp or second != end or end == position or active(end) != area:
+                        continue
+                    path = []
+                    cursor = position
+                    while parents[cursor] is not None:
+                        previous, command = parents[cursor]
+                        path.append((command, cursor))
+                        cursor = previous
+                    return tuple(reversed(path)), (position, middle, end), candidates[area.index]
+        distance = distances[position.floor_id]
+        for command, final, _ in legal_steps(position):
+            if final in parents:
+                continue
+            if final.floor_id != position.floor_id and distances.get(final.floor_id, distance) >= distance:
+                continue
+            parents[final] = (position, command)
+            enqueue(final, walked + 1)
+        if len(parents) > 30_000:
+            reached = sorted({distances[cell.floor_id] for cell in parents})
+            raise ValueError(f"starter route search exceeded 30000 positions; remaining floor-hop bands {reached}")
+    raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
+
+
+def run(archive, exe, client_map, client_adrn):
+    verified_grant_evidence()
+    masters = SourceStarterMasters.load(archive, exe)
+    profile = load_runtime_bootstrap_file(ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+    data = exe.parent / "data"
+    owner = {"index": 1, "key": "fresh-local-owner", "name": "fresh-local-player"}
+    growth_rolls = (0, 1, 2, 3, 0, 1, 2, 3, 0, 1)
+
+    def player(_):
+        return PersistentPlayerState(character=PlayerState(MappingProxyType({
+            "name": owner["name"], "level": 1, "exp": 0, "max_exp": masters.exp.threshold(1),
+            "hp": 40, "max_hp": 40, "attack": 10, "defense": 10, "quick": 10, "mp": 0, "max_mp": 0,
+            "transmigrations": 0, "charm": 50,
+        })))
+
+    starter = OwnedStarterPlayerFactory(
+        masters, Recovered25StarterSelection(), player,
+        lambda _: EnemyBirthRolls(1, (0, 0, 0, 0), growth_rolls), lambda _: dict(owner),
+    )
+    stack = Recovered25LocalRuntimeStack.from_verified_bundle(
+        profile=profile, player_state_factory=starter, client_dat_dir=client_map, client_adrn_path=client_adrn,
+        npc_dir=data / "npc", setup=exe.parent / "setup.cf", server_map_root=data / "map",
+        mapset_path=data / "map/mapset.txt", server_data_dir=data, server_exe=exe,
+    )
+    stack = _add_materializable_encounters(stack, data)
+    with TemporaryDirectory() as directory:
+        coordinator = LocalRuntimeSessionCoordinator(stack, LocalFilesystemPersistenceStore(Path(directory)))
+        session = coordinator.new_game(1)
+        slot = PetSlot(0)
+        initial = session.player_state.pets[slot]
+        candidates = _encounter_candidates(stack)
+        print(f"Planning from the fresh session with {len(candidates)} single-floor source candidates", file=sys.stderr, flush=True)
+        path, trigger_steps, (area, group, variant, rolls) = plan_encounter_walk(coordinator, session, candidates)
+        print(f"Replaying {len(path)} approach steps before the encounter rolls", file=sys.stderr, flush=True)
+
+        warps = 0
+        collision_kinds = set()
+        for command, expected in path:
+            step = coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+                session, destination=command, frequency_roll=ROLL_MODULUS - 1, encounter_rolls=rolls,
+            )
+            assert step.walk.resolution.moved and step.walk.session.player_position == expected
+            assert step.group_encounter is None and step.encounter is None
+            warps += int(session.player_position.floor_id != expected.floor_id)
+            collision_kinds.add(step.walk.collision_provider_kind)
+            session = step.walk.session
+        assert warps > 0 and session.player_position == trigger_steps[0]
+        session, request = _walk_to_ordinary_encounter(
+            coordinator, session, trigger_steps, rolls, area, group, variant.enemy_id, variant.choose_level(0),
+        )
+        assert session.player_state.pets[slot] == initial
+        coordinator.save_game("walk-arrival", session)
+        assert coordinator.continue_game("walk-arrival") == session
+
+        battle = coordinator.start_group_battle(
+            session, request, entry_count_roll=1, selection_rolls=(rolls.enemy_roll,) * 100,
+            birth_rolls=(EnemyBirthRolls(0, (0, 0, 0, 0), growth_rolls),), allied_pet_slots=(slot.value,),
+        )
+        spawn, = battle.spawned_enemies
+        ally, = battle.battle.allied_pets
+        assert (spawn.variant.enemy_id, spawn.participant.level) == (variant.enemy_id, variant.choose_level(0))
+        assert ally.source_template_id == initial.template_id.value and initial.state[META]["owner_key"] == owner["key"]
+        eid, pid = spawn.participant.participant_id, ally.participant_id
+        battle = coordinator.begin_persistent_group_battle(battle, slots={"player": 0, pid: 5, eid: 10})
+        runtime = stack.petskill_runtime
+        guard, = (skill.template_id for skill in initial.skills
+                  if runtime.skills[skill.template_id].function_name == NORMAL_GUARD)
+        actor, command = resolve_owned_basic_skill(battle, pet_slot=slot, skill_id=guard, runtime=runtime)
+        wait = BattleCommand(BATTLE_COM_WAIT)
+        actors = ("player", pid, eid)
+        after, _ = coordinator.resolve_persistent_attack_wait_round(
+            battle, commands={"player": wait, pid: command, eid: wait},
+            profiles={name: BattleCombatProfile(10, 0, 0, 0, 0, 0) for name in actors},
+            initiative_random_subtracts=dict.fromkeys(actors, 0), attack_rolls={}, defense_profile="newpower_70pct",
+        )
+        assert actor == pid and command.command1 == BATTLE_COM_GUARD
+        assert after.persistent_battle_state.last_commands[pid] == command
+
+    return {
+        "schema": "stoneage.pet.recovered25.fresh_starter_walk_encounter.r1",
+        "fresh_hometown_ordinal": 1, "starter_template": initial.template_id.value,
+        "approach_steps": len(path), "ordinary_classic_warps": warps,
+        "walk_collision_providers": sorted(collision_kinds),
+        "materializable_source_floor": area.floor, "encounter_area": area.index, "encounter_group": group,
+        "stable_encounter_admission": False,
+        "spawn_variant": variant.enemy_id, "spawn_level": spawn.participant.level,
+        "miss_then_hit": True, "controlled_rolls": True, "controlled_local_player_fields": True,
+        "owned_pet_entered_battle": True, "owned_learned_guard_executed": True,
+        "arrival_save_reload": True, "placement_override_in_replay": False,
+        "native_client_execution": False, "historical_official_deployment_verified": False,
+        "original_assets_published": False, "official_closures": 0, "npc_locked": True,
+    }
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--client-map", type=Path, required=True)
+    parser.add_argument("--client-adrn", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn), sort_keys=True))
