@@ -1,17 +1,18 @@
-name: PET rank5 source birth rebirth native caller
+name: PET native rebirth rank and allocation matrix
 on:
   pull_request:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
       - 'tools/pet_recovered25_source113_rebirth_replay.py'
+      - 'tools/pet_recovered25_rebirth_rank_matrix.py'
       - '.github/workflows/pet-source113-rebirth.yml'
 permissions:
   contents: read
 jobs:
   source113-rebirth:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -106,8 +107,10 @@ jobs:
           "$RUNNER_TEMP/rebirth/bin/python" -m tools.pet_recovered25_rebirth_npc_caller_replay --exe "${files[0]}" --native-creation > /tmp/derived/old-chain.json
           cmp /tmp/derived/old-chain.json evidence/source-screen/recovered25-rebirth-native-chain-replay.json
           "$RUNNER_TEMP/rebirth/bin/python" -m tools.pet_recovered25_source113_rebirth_replay --exe "${files[0]}" | tee /tmp/derived/source113-rebirth.json
+          cmp /tmp/derived/source113-rebirth.json evidence/source-screen/recovered25-source113-rebirth.json
+          "$RUNNER_TEMP/rebirth/bin/python" -m tools.pet_recovered25_rebirth_rank_matrix --exe "${files[0]}" | tee /tmp/derived/rank-matrix.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-source113-rebirth-derived
-          path: /tmp/derived/source113-rebirth.json
+          name: pet-rebirth-rank-matrix-derived
+          path: /tmp/derived/rank-matrix.json
           if-no-files-found: error

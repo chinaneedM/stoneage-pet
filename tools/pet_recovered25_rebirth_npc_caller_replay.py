@@ -59,7 +59,8 @@ def fixtures():
     ]
 
 
-def expected(f, *, target_components=TARGET_COMPONENTS, target_rank=0):
+def expected(f, *, target_components=TARGET_COMPONENTS, target_rank=0,
+             helper_components=HELPER_COMPONENTS):
     valid_ids=(401,) if f["prior"] else (718,401)
     selected=next((i for i,h in sorted(f["helpers"].items())
                    if h["id"] in valid_ids and h["level"]==79 and h["key"] and h["name"]),None)
@@ -69,9 +70,9 @@ def expected(f, *, target_components=TARGET_COMPONENTS, target_rank=0):
     chosen=f["helpers"][selected]["id"]
     if not f["target_present"] or not f["template_present"]:
         return 0,events,None
-    m=min(sum(HELPER_COMPONENTS),150)
+    m=min(sum(helper_components),150)
     total=model(m,sum(target_components),130,target_rank,f["prior"],64,(100.,1.3,1.2))
-    allocation=distribute(target_components,HELPER_COMPONENTS,m,total)
+    allocation=distribute(target_components,helper_components,m,total)
     for slot,h in sorted(f["helpers"].items()):
         if h["id"]!=chosen:
             continue
@@ -91,7 +92,7 @@ def expected(f, *, target_components=TARGET_COMPONENTS, target_rank=0):
 
 def replay(data, *, native_creation=False, observe_compliance=None,
            target_id=TARGET_ID, target_components=TARGET_COMPONENTS,
-           target_rank=0, target_initnum=20):
+           target_rank=0, target_initnum=20, helper_components=HELPER_COMPONENTS):
     if observe_compliance is not None and not native_creation:
         raise ValueError("a compliance observer requires native creation")
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
@@ -159,7 +160,7 @@ def replay(data, *, native_creation=False, observe_compliance=None,
             return read_i(esp+4+4*i)
         if address==0x44b170:
             actual=tuple(arg(i) for i in range(5))
-            assert actual==(min(sum(HELPER_COMPONENTS),150),sum(target_components),130,target_rank,f["prior"])
+            assert actual==(min(sum(helper_components),150),sum(target_components),130,target_rank,f["prior"])
             total_calls.append(actual)
             return
         if native_creation and address==0x46e190:
@@ -231,7 +232,7 @@ def replay(data, *, native_creation=False, observe_compliance=None,
                 ret={53:target_id,61:pack(target_components),65:target_rank,8:130,79:state["prior"]}[key]
             elif who in pets:
                 h=pets[who]
-                ret={53:h["id"],8:h["level"],61:pack(HELPER_COMPONENTS),65:1}[key]
+                ret={53:h["id"],8:h["level"],61:pack(helper_components),65:1}[key]
             elif who==OWNER and key in (4,5,6):
                 ret=0
             else:
@@ -341,7 +342,7 @@ def replay(data, *, native_creation=False, observe_compliance=None,
             cpu.reg_write(reg,val)
         cpu.emu_start(0x4c1a60,sentinel,count=100000)
         result,expected_events,allocation=expected(f,target_components=target_components,
-            target_rank=target_rank)
+            target_rank=target_rank,helper_components=helper_components)
         if (cpu.reg_read(UC_X86_REG_EIP)!=sentinel
                 or cpu.reg_read(UC_X86_REG_EAX)!=result or events!=expected_events
                 or cpu.reg_read(UC_X86_REG_FPCW)!=0x037f):
