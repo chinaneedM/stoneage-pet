@@ -302,5 +302,64 @@
     "official_closures": 0,
     "independent_strict_acceptance_review": "All seven refusal cases actually completed with return zero and no unknown dependency; full roster stopped specifically at CHAR_talkToCli with no record writes; three deletion cases stopped specifically at CHAR_ObjectDelete with object index 7. All fifteen map cases completed without unadmitted dependency, sixteen calls including repeat; unrelated tiles, records, sentinel node unchanged. Generic no-delete gate alone insufficient.",
     "next": "Execute original endObjectOne and MAP_removeObj together using the verified object-pool stride/coordinate layout, then qualify CHAR_ObjectDelete dependencies and finally join pickup. Preserve the observed failure order and duplicate behavior. Strengthen source replay refusal gates using the actual seven completed returns, full-roster notification and three deletion boundaries; keep exact previous report bytes for regression."
+  },
+  "native_object_map_unlink": {
+    "pr": 500,
+    "head": "a455901713cf15b9ad807acae35fc55de98caa22",
+    "merge": "c67c182b5cac955ca8ff3b230ca33e46cad8d44e",
+    "run": 48105851577,
+    "job": 147617253052,
+    "conclusion": "success",
+    "artifact": {
+      "id": 16189735119,
+      "zip_bytes": 1335,
+      "zip_sha256": "ff56969c9396b3c46fca7bf1004e4a9c4bf21e7140518e9dc9e6293f378ca848",
+      "raw_path": "evidence/source-screen/recovered25-native-object-map-unlink.json",
+      "raw_bytes": 8919,
+      "raw_sha256": "3e228caf0c8113f0e62dad8f32ed506c7e46b16c3cfe649f129d0fa9fe7e7bed",
+      "raw_git_blob": "f338154dc72836607dd327d6e95d111291871d1f",
+      "independent_zip_crc_sha_verified": true
+    },
+    "prior_reports_byte_identical_replay": [
+      {
+        "artifact": 16188896631,
+        "zip_sha256": "f188a7a71a038106a56af8469a3b724e64043577ff2a7fd38a02d0afed7a66a9",
+        "raw_sha256": "1832bf03e131e4756c781ad64f276af25878ae5be03e6ea68a177ebf369bd3aa"
+      },
+      {
+        "artifact": 16188156932,
+        "zip_sha256": "e0cbc433eadcfc8a651663fd8f61bea7af56e8b35ad2b1734d600f8e6b6af6e2",
+        "raw_sha256": "fb5703c7e10ed17a7cf96ef4a07dbf7ddcdf720f0f8524cc4f50556aa79ba1d4"
+      }
+    ],
+    "cases": 13,
+    "executions": 14,
+    "gates": {
+      "actual_original_map_arguments": true,
+      "all_cases_return": true,
+      "exact_object_map_link_removals": true,
+      "invalid_index_no_mutation": true,
+      "target_flag_cleared": true,
+      "unrelated_memory_unchanged": true
+    },
+    "observed_exceptions": {
+      "absent_link": "flag 1→0, return 0, unrelated chain retained",
+      "missing_floor_and_negative_x": "flag 1→0, link remains, return 0",
+      "inactive_with_link": "flag 0→0, link removed, return 1",
+      "negative_index": "return 1, no mutation or map call",
+      "index_at_extent": "return 0, no mutation or map call",
+      "repeat": "returns 1 then 0; one free",
+      "duplicate": "first matching node removed; later duplicate remains while flag cleared"
+    },
+    "controlled_dependencies": [
+      "freeMemory",
+      "getreent",
+      "fprintf"
+    ],
+    "char_object_delete_joined": false,
+    "pickup_joined": false,
+    "live_world_executed": false,
+    "official_closures": 0,
+    "next": "Qualify CHAR_ObjectDelete's actual getter and notification dependency arguments, including type 4 special handling and two tail jumps to endObjectOne; join native bodies without stubbing map removal. Observe failure order and original returns, then join native pickup roster restoration. Preserve exact existing report regression."
   }
 }
