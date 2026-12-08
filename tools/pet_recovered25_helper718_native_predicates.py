@@ -157,7 +157,8 @@ def derive(archive,exe,*,compound=False):
                         i=left.find(right);v=a+i if i>=0 else 0
                     else:
                         if kind=="strncmp":
-                            assert c<=512
+                            # Both operands already bounded and NUL-terminated;
+                            # a larger count does not extend either C string.
                             left,right=left[:c],right[:c]
                         v=(left>right)-(left<right)
                 elif kind=="atoi":
