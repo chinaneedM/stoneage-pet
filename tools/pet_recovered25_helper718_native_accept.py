@@ -225,14 +225,16 @@ def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
                     else:write(d,"",e)
                     event.update(index=c,success=bool(v))
                 elif name=="CHAR_getItemIndex":
-                    assert a==ACTOR and 0<=b<256
-                    if b not in slots:slots.append(b)
-                    is_free=free=="all" or free=="one" and b==slots[0]
-                    v=-1 if is_free else 100+b
+                    # Native debug macro prepends file and line to actor/slot.
+                    assert addr==0x42e2e0 and c==ACTOR and 0<=d<256, (addr,a,b,c,d)
+                    if d not in slots:slots.append(d)
+                    is_free=free=="all" or free=="one" and d==slots[0]
+                    v=-1 if is_free else 100+d
                     if not is_free:valid_items.add(v)
-                    event.update(slot=b,controlled_item_index=v)
+                    event.update(slot=d,controlled_item_index=v,debug_macro_arguments=True)
                 elif name=="ITEM_CHECKINDEX":
-                    v=int(a in valid_items);event.update(valid=bool(v))
+                    assert addr==0x4f71b0, (addr,a,b,c)
+                    v=int(c in valid_items);event.update(valid=bool(v),checked_index=c,debug_macro_arguments=True)
                 elif name=="strstr":
                     index=cstr(a).find(cstr(b));v=a+index if index>=0 else 0
                 elif name=="strchr":
@@ -272,6 +274,7 @@ def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
                 exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
                 native_entry=entry,window=[entry,hi],window_sha256=sha256(take(entry,hi-entry)).hexdigest(),
                 reward_item=19624,controlled_inventory_and_string_helpers=True,
+                prior_failed_run=48061474888,prior_failure_macro_argument_positions_corrected=True,
                 prior_partial_diagnostic_sha256="23c2c42a1deab00e27788bb968006199a2e5285fcf89e080724c2e2cf5e1d949",
                 cases=cases,matched_count=sum(x["matches"] for x in cases),
                 original_item_instances_created=False,original_npc_selection_verified=False,
