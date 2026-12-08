@@ -695,3 +695,9 @@ Two recovered25 native-runtime checks now have durable, exact output records. Th
 - [Native metadata report](evidence/source-screen/recovered25-reward-item-metadata.json) detects the actual first `ITEM_getInt` read after the controlled attachment. Two isolated item-pool fixtures return their distinct values from byte offset 4 of the same selected record. The caller's factory and attachment are controlled in this check. The [evidence receipt](evidence/source-screen/recovered25-reward-item-allocation-metadata-receipt.json) records the source, exact CI run, ZIP digest and report identities.
 
 **NEXT:** map the native table loader for the configured itemset and validate the loaded row for `19624` before running the native allocator against an isolated item pool. Runtime loading, full reward execution, and historical official deployment remain open. PET stays active and NPC stays locked.
+
+### Native item allocation fixture
+
+[Allocator observation](evidence/source-screen/recovered25-native-item-factory-fixture.json) executes both native factory and pool-initializer bodies from the exact Recovered25 executable. One synthetic runtime table record carries the already verified source ID `19624`. With slot 2 free, the original routines fill only slot 2 and increment the use count from 2 to 3. A full usable pool and an unregistered ID each return `-1` without changing the pool records or use count. The full pool reaches the initializer after 66 controlled RNG calls. The unregistered ID exits in the factory before RNG or initialization.
+
+The executable's startup function directly calls `ITEM_readItemConfFile`. The next step is to run that loader against the configured source table and independently compare its resulting `19624` record before exercising the full source-backed grant. This fixture controls RNG, absent actor/callback dependencies and diagnostics. The original source table was not loaded in this experiment. NPC remains locked.
