@@ -229,5 +229,78 @@
     "official_closures": 0,
     "correction_note": "Use exact source call targets: CHAR_setWorkInt 0x42de30 (4382256) and CHAR_setCharPet 0x432230 (4399664). Ordinary/mail candidates in prior receipt are separate and their exact setter identities must be checked, not presumed roster writes.",
     "next": "Execute CHAR_pickupFollowPet in controlled actor records with explicit and -1 selector arguments. Observe invalid owner, stale follower, full roster, wrong identity and valid matching owner cases up to CHAR_ObjectDelete; preserve all record writes and actual call arguments. Admit object/map deletion only after observed ABI and state bounds; do not stub deletion and label it original execution. Join verified CHAR_getChar to forward lane when material."
+  },
+  "native_pickup_and_independent_map_unlink": {
+    "pr": 498,
+    "head": "7e615cbf7032696d0553ba9a398113c0b05bbad3",
+    "merge": "50e501ce28ffa9602fc0c0d42123fff61087c860",
+    "run": 48104689990,
+    "job": 147613116562,
+    "conclusion": "success",
+    "outputs": [
+      {
+        "schema": "stoneage.pet.recovered25.native_pickup_fixture.r1",
+        "name": "recovered25-native-pickup-fixture.json",
+        "id": 16188240831,
+        "zip_bytes": 1783,
+        "zip_sha256": "36da0d379a00b81ad697892bb158ed5999187798cf3a25cf733231536747bae8",
+        "raw_bytes": 11058,
+        "raw_sha256": "1832bf03e131e4756c781ad64f276af25878ae5be03e6ea68a177ebf369bd3aa",
+        "raw_git_blob": "353fbb2c4690ea41766a3a200fd3709302f31846"
+      },
+      {
+        "schema": "stoneage.pet.recovered25.native_map_removal_fixture.r1",
+        "name": "recovered25-native-map-removal.json",
+        "id": 16187428911,
+        "zip_bytes": 1121,
+        "zip_sha256": "6140267accaf11bc1527f57529c202ca1bc2758320096f9742430fb024785e21",
+        "raw_bytes": 7150,
+        "raw_sha256": "fb5703c7e10ed17a7cf96ef4a07dbf7ddcdf720f0f8524cc4f50556aa79ba1d4",
+        "raw_git_blob": "0fd5c216f294650401620b3a8c00d103043dfbdd"
+      }
+    ],
+    "independent_zip_crc_sha_verified": true,
+    "raw_job_stdout_git_identity_verified": true,
+    "pickup_cases": 11,
+    "pickup_completed_refusal_returns": 7,
+    "pickup_full_roster_notification_boundary": 1,
+    "pickup_object_deletion_boundary": 3,
+    "pickup_completed_success_return": 0,
+    "follow_reference_clear_before_delete_or_refusal": {
+      "offset": 8516,
+      "field": 116,
+      "new_value": -1,
+      "cases": [
+        "explicit",
+        "implicit",
+        "already_in_roster",
+        "identity_mismatch",
+        "inactive_pet",
+        "stale_explicit",
+        "stale_implicit"
+      ]
+    },
+    "identity_mismatch_refusal_mutates_follow_reference": true,
+    "already_in_roster_reaches_delete_observational_only": true,
+    "full_roster_before_notification_state_unchanged": true,
+    "pickup_roster_unchanged_all_cases": true,
+    "object_delete_executed_in_pickup": false,
+    "map_removal_cases": 15,
+    "map_removal_executions": 16,
+    "map_remove_success_return": 1,
+    "map_remove_invalid_absent_repeat_return": 0,
+    "duplicate_chain_first_match_only": true,
+    "map_unrelated_records_unchanged": true,
+    "controlled_dependencies": [
+      "strcmp",
+      "getreent",
+      "fprintf",
+      "freeMemory"
+    ],
+    "pickup_map_joined": false,
+    "live_world_executed": false,
+    "official_closures": 0,
+    "independent_strict_acceptance_review": "All seven refusal cases actually completed with return zero and no unknown dependency; full roster stopped specifically at CHAR_talkToCli with no record writes; three deletion cases stopped specifically at CHAR_ObjectDelete with object index 7. All fifteen map cases completed without unadmitted dependency, sixteen calls including repeat; unrelated tiles, records, sentinel node unchanged. Generic no-delete gate alone insufficient.",
+    "next": "Execute original endObjectOne and MAP_removeObj together using the verified object-pool stride/coordinate layout, then qualify CHAR_ObjectDelete dependencies and finally join pickup. Preserve the observed failure order and duplicate behavior. Strengthen source replay refusal gates using the actual seven completed returns, full-roster notification and three deletion boundaries; keep exact previous report bytes for regression."
   }
 }
