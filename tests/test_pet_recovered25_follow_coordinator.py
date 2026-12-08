@@ -114,3 +114,47 @@ class FollowCoordinatorTest(unittest.TestCase):
                 a.walk(destination=POS)
             self.assertTrue(a.pickup())
             self.assertTrue(a.walk(destination=POS).resolution.moved)
+
+
+class NativeField23ArchiveTest(unittest.TestCase):
+    def test_exact_archive_and_all_sixty_numeric_transitions(self):
+        import hashlib
+        import json
+        from itertools import product
+        from collections import Counter
+        raw = (Path(__file__).resolve().parents[1] /
+               "evidence/source-screen/recovered25-native-follow-field23-matrix.json").read_bytes()
+        self.assertEqual(len(raw), 129616)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "2edc08b8527818d27c6e6c00f8cb6b235a06327df5a78da693bfbae496ce8f1a")
+        report = json.loads(raw)
+        self.assertEqual(report["source_integer_index"], 23)
+        self.assertEqual(report["source_byte_offset"], 96)
+        self.assertIs(report["source_field_name_verified"], False)
+        self.assertEqual(report["official_closures"], 0)
+        cases = list(report["cases"].values())
+        self.assertEqual(len(cases), 60)
+        self.assertEqual({(c["mode"], c["slot"], c["seed"]) for c in cases},
+                         set(product(("empty", "empty_failure"), range(5), range(-1, 5))))
+        counts = Counter()
+        for c in cases:
+            with self.subTest(mode=c["mode"], slot=c["slot"], seed=c["seed"]):
+                slot, seed = c["slot"], c["seed"]
+                ok = c["mode"] == "empty"
+                hit = ok and slot == seed
+                self.assertEqual(c["native_return"], int(ok))
+                self.assertEqual(c["active_roster_slot"], slot)
+                self.assertEqual(c["owner_field23_after"], -1 if hit else seed)
+                self.assertEqual([w for w in c["writes"] if w[:2] == [1, 96]],
+                                 [[1, 96, seed, -1]] if hit else [])
+                self.assertEqual(len(c["controlled_tail_fd_calls"]), int(hit))
+                self.assertEqual(len(c["controlled_tail_ks_calls"]), int(hit))
+                self.assertEqual(c["owner_roster"],
+                                 [-1] * 5 if ok else [2 if i == slot else -1 for i in range(5)])
+                self.assertEqual(c["owner_follow_work"], 2 if ok else -1)
+                self.assertEqual(c["pet_object_work"], 2 if ok else -1)
+                self.assertEqual(c["tile_object_ids"], [2] if ok else [])
+                if not ok:
+                    self.assertFalse(c["character_pool_changed"])
+                counts["hit" if hit else "other" if ok else "failure"] += 1
+        self.assertEqual(counts, {"hit": 5, "other": 25, "failure": 30})
