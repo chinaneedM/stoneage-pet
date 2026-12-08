@@ -4,6 +4,7 @@ Actor pickup stops before object deletion/notification; map removal executes
 separately against synthetic tile chains, with freeMemory and diagnostics controlled.
 """
 import argparse
+from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ import struct
 
 from tools import stoneage_capture_roster_source as capture
 from tools import pet_recovered25_native_map_link_fixture as mf
-from tools.pet_recovered25_native_pickup_boundary import setup, PICKUP, ENDOBJECT
+from tools.pet_recovered25_native_pickup_boundary import setup, PICKUP, ENDOBJECT, DELETE
 from tools.pet_recovered25_wild_birth_replay import map_image
 from tools.pet_recovered25_native_follow_callers import decoded_edges
 
@@ -155,10 +156,11 @@ def native_pickup(archive, executable):
     return result
 
 
-def map_removal(archive,executable, *, object_entry=False):
+def map_removal(archive,executable, *, object_entry=False, char_entry=False):
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,UC_X86_REG_EFLAGS
-    raw,take,names,_,cs=setup(archive,executable)
+    raw,take,names,starts,cs=setup(archive,executable)
+    assert not char_entry or object_entry
     lo,hi,digest=REMOVE
     assert "MAP_removeObj" in names[lo] and sha256(take(lo,hi-lo)).hexdigest()==digest
     ops,end,calls=decoded_edges(cs,take(lo,hi-lo),lo,set(names))
@@ -173,9 +175,49 @@ def map_removal(archive,executable, *, object_entry=False):
         admitted.update(i.address for i in extra)
         edges.update({(e["target"],e["site"]+5):names[e["target"]] for e in extra_calls if e["kind"]=="call"})
     objects,stride=0x2C000000,296
+    char_windows=[]
+    type_offset=None
+    if char_entry:
+        allowed={"CHAR_ObjectDelete","OBJECT_getType","OBJECT_getIndex","OBJECT_getFloor","OBJECT_getX","OBJECT_getY","CHECKOBJECT","CHECKOBJECTUSE"}
+        for addresses in starts.values():
+            ordered=sorted(addresses)
+            for a,b in zip(ordered,ordered[1:]):
+                aliases=names[a]
+                if not aliases&allowed:continue
+                body=take(a,b-a)
+                extra,extra_end,extra_calls=decoded_edges(cs,body,a,set(names))
+                assert extra_end==b
+                admitted.update(i.address for i in extra)
+                edges.update({(e["target"],e["site"]+5):names[e["target"]] for e in extra_calls if e["kind"]=="call"})
+                char_windows.append({"start":a,"end":b,"aliases":sorted(aliases),"sha256":sha256(body).hexdigest()})
+        assert any(q["start"]==DELETE[0] and q["end"]==DELETE[1] and q["sha256"]==DELETE[2] for q in char_windows)
+        type_entries=[q for q in char_windows if "OBJECT_getType" in q["aliases"]]
+        assert len(type_entries)==1
+        # Learn the field offset from two actual native reads, not from an assumed
+        # layout. Use one distinct value per word; verify two independent seeds.
+        def probe_type(seed):
+            m=Uc(UC_ARCH_X86,UC_MODE_32);map_image(m,raw)
+            m.mem_map(STACK,STACK_SIZE);m.mem_map(objects,4096)
+            def put(a,*vs):m.mem_write(a,struct.pack("<"+"I"*len(vs),*vs))
+            put(0x5AB250,objects);put(0x5AB260,4)
+            put(objects+2*stride,*[seed+i for i in range(stride//4)])
+            put(objects+2*stride,1)
+            sp=STACK+0xD000;put(sp,STOP,2);m.reg_write(UC_X86_REG_ESP,sp);m.reg_write(UC_X86_REG_EFLAGS,2)
+            def guard(machine,addr,size,_):
+                if addr not in admitted:raise ValueError(f"type probe external dependency {addr:#x}")
+            def write(_m,_a,addr,size,_v,_d):
+                if not STACK<=addr<=STACK+STACK_SIZE-size:raise ValueError("type probe changed nonstack memory")
+            m.hook_add(UC_HOOK_CODE,guard);m.hook_add(UC_HOOK_MEM_WRITE,write)
+            m.emu_start(type_entries[0]["start"],STOP,count=2000)
+            assert m.reg_read(UC_X86_REG_EIP)==STOP and m.reg_read(UC_X86_REG_ESP)==sp+4
+            i=m.reg_read(UC_X86_REG_EAX)-seed
+            assert 0<i<stride//4
+            return 4*i
+        type_offset=probe_type(1000)
+        assert type_offset==probe_type(2000) and type_offset not in (0,280,284,288)
     idx=122*mf.WIDTH+121
     other_idx=idx+1
-    def trial(ids,args=(mf.FLOOR,121,122,2),present=True,repeat=False,object_index=2,object_active=True):
+    def trial(ids,args=(mf.FLOOR,121,122,2),present=True,repeat=False,object_index=2,object_active=True,object_type=1,notice_return=None):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32)
         map_image(cpu,raw)
         for a,n in ((STACK,STACK_SIZE),(mf.LOOKUP,0x2000),(mf.TILES,mf.TILE_BYTES),(mf.NODES,0x1000)):
@@ -192,13 +234,14 @@ def map_removal(archive,executable, *, object_entry=False):
         put(mf.TILES+4*idx,nodes[0] if nodes else 0)
         sentinel=mf.NODES+0x300
         put(sentinel,99,0);put(mf.TILES+4*other_idx,sentinel)
-        object_writes,map_calls=[],[]
+        object_writes,map_calls,delete_entries,notices=[],[],[],[]
         if object_entry:
             cpu.mem_map(objects,4096)
             put(0x5AB250,objects);put(0x5AB260,4)
             for oid in (1,2,3):
                 put(objects+oid*stride,int(oid!=2 or object_active))
                 put(objects+oid*stride+280,args[1],args[2],args[0])
+                if char_entry:put(objects+oid*stride+type_offset,object_type if oid==object_index else 1)
             initial_objects=bytes(cpu.mem_read(objects,4096))
         original_tiles=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
         original_records=bytes(cpu.mem_read(mf.LOOKUP,0x2000))
@@ -222,6 +265,10 @@ def map_removal(archive,executable, *, object_entry=False):
             writes.append([a,get(a)[0],v&0xffffffff])
         def dispatch(machine,a,size,_data):
             if a in admitted:
+                if char_entry and a==ENDOBJECT[0]:
+                    cur=machine.reg_read(UC_X86_REG_ESP)
+                    assert STACK<=cur<=STACK+STACK_SIZE-8
+                    delete_entries.append(get(cur,2)[1])
                 if object_entry and a==REMOVE[0]:
                     cur=machine.reg_read(UC_X86_REG_ESP)
                     assert STACK<=cur<=STACK+STACK_SIZE-20
@@ -235,6 +282,13 @@ def map_removal(archive,executable, *, object_entry=False):
                 label,value="freeMemory",0
                 if arg not in nodes or arg in freed:raise ValueError("unexpected or repeated free")
                 freed.append(arg)
+            elif char_entry and a==4436560 and any(n.startswith("CHAR_send") for n in aliases):
+                assert STACK<=cur<=STACK+STACK_SIZE-20
+                info={"address":a,"aliases":sorted(aliases),"return_site":ret,"raw_args":list(get(cur+4,4)),"controlled_return":notice_return}
+                notices.append(info)
+                if notice_return is None:
+                    stops.append(info);machine.emu_stop();return
+                label,value="controlled_delete_notification",notice_return
             elif "getreent" in aliases:label,value="getreent",STACK+0x200
             elif "fprintf" in aliases:label,value="fprintf",0
             else:
@@ -248,7 +302,7 @@ def map_removal(archive,executable, *, object_entry=False):
         for _ in range(2 if repeat else 1):
             put(sp,STOP,*((object_index,) if object_entry else args));cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EFLAGS,2)
             error=None
-            try:cpu.emu_start(ENDOBJECT[0] if object_entry else lo,STOP,count=30000)
+            try:cpu.emu_start(DELETE[0] if char_entry else ENDOBJECT[0] if object_entry else lo,STOP,count=30000)
             except (UcError,ValueError) as e:error=str(e)
             returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and error is None
             passes.append({"returned":returned,"error":error,"return":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None,
@@ -267,7 +321,36 @@ def map_removal(archive,executable, *, object_entry=False):
                           final_object_flags=[get(objects+i*stride)[0] for i in range(4)],
                           object_writes=object_writes,native_map_calls=map_calls,
                           unrelated_object_bytes_unchanged=all(initial_objects[i:i+4]==final_objects[i:i+4] for i in range(0,4096,4) if i!=target_offset))
+        if char_entry:
+            result.update(type_seed=object_type,notification_return=notice_return,
+                          native_end_object_entries=delete_entries,notification_boundaries=notices)
         return result
+    if char_entry:
+        cases={"notice_boundary":trial([1,2,3]),"notice0":trial([1,2,3],notice_return=0),
+               "notice1":trial([1,2,3],notice_return=1),
+               "special4_notice0":trial([1,2,3],object_type=4,notice_return=0),
+               "special4_notice1":trial([1,2,3],object_type=4,notice_return=1),
+               "absent":trial([1,3],notice_return=0),"inactive_with_link":trial([2],object_active=False,notice_return=0),
+               "missing_floor":trial([2],present=False,notice_return=0),
+               "negative_index":trial([2],object_index=-1,notice_return=0),
+               "index_at_extent":trial([2],object_index=4,notice_return=0)}
+        # A deliberately strict scope: an unknown dependency remains a blocker.
+        # Only observed tail entry + map argument + mutation count as joined.
+        def joined(c):
+            return (c["passes"][0]["returned"] and c["native_end_object_entries"]==[2]
+                    and c["native_map_calls"]==[[mf.FLOOR,121,122,2]]
+                    and c["passes"][0]["chain"]==[1,3] and c["freed_node_indices"]==[1]
+                    and c["final_object_flags"]==[0,1,0,1])
+        gates={"no_unrelated_state_mutation":all(c["other_tiles_unchanged"] and c["map_records_unchanged"] and c["nodes_unchanged_outside_seed_links"] and c["unrelated_object_bytes_unchanged"] for c in cases.values()),
+               "notice0_and_notice1_native_join":all(joined(cases[k]) for k in ("notice0","notice1")),
+               "notice_boundary_identified_before_cleanup":len(cases["notice_boundary"]["notification_boundaries"])==1 and not cases["notice_boundary"]["native_end_object_entries"] and not cases["notice_boundary"]["object_writes"]}
+        return {"schema":"stoneage.pet.recovered25.native_char_object_delete_fixture.r1","archive_sha256":capture.ARCHIVE_SHA,
+                "executable_sha256":capture.EXE_SHA,"admitted_char_windows":char_windows,
+                "type_offset_from_two_native_getter_reads":type_offset,
+                "cases":cases,"gates":gates,"other_cases_observational_only":True,
+                "original_notification_executed":False,"notification_return_controlled":True,
+                "free_and_diagnostics_controlled":True,"native_pickup_joined":False,
+                "live_world_map_removal_executed":False,"official_closures":0,"npc_locked":True}
     if object_entry:
         cases={"single":trial([2]),"head":trial([2,1,3]),"middle":trial([1,2,3]),"tail":trial([1,3,2]),
                "other_object":trial([1,2,3],object_index=1),"absent":trial([1,3]),"repeat":trial([2],repeat=True),
@@ -318,16 +401,17 @@ if __name__=="__main__":
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--map-removal",action="store_true")
     parser.add_argument("--object-removal",action="store_true")
+    parser.add_argument("--char-object-removal",action="store_true")
     args=parser.parse_args()
-    assert not (args.map_removal and args.object_removal)
-    result=map_removal(args.archive,args.exe,object_entry=args.object_removal) if args.map_removal or args.object_removal else native_pickup(args.archive,args.exe)
+    assert sum((args.map_removal,args.object_removal,args.char_object_removal))<=1
+    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe)
     print(json.dumps(result,sort_keys=True),flush=True)
     assert all(result["gates"].values()),result["gates"]
     # Strict checks established by independent readback of PR498. Keep the
     # exact prior report bytes unchanged; do not interpret an arbitrary stop
     # as an observed refusal.
     c=result["cases"]
-    if not args.map_removal and not args.object_removal:
+    if not args.map_removal and not args.object_removal and not args.char_object_removal:
         for key in ("invalid_owner","inactive_owner","owner_upper_bound","stale_explicit","stale_implicit","inactive_pet","identity_mismatch"):
             assert c[key]["returned"] and c[key]["eax"]==0 and not c[key]["stops"],key
         assert c["full_roster"]["stops"][0]["aliases"]==["CHAR_talkToCli"] and not c["full_roster"]["writes"]
