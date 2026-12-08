@@ -1,0 +1,51 @@
+{
+  "schema": "stoneage.pet.recovered25.native_item_factory_acceptance.r1",
+  "scope": "Isolated factory execution from the hash-pinned Recovered25 community preservation bundle.",
+  "acceptance": {
+    "pr": 486,
+    "head": "0b6d6be2b1c56945eef8dbcf02753040fcd58546",
+    "tree": "7d2965682853f7bb26dda6e627659d2d1cd91254",
+    "merge": "51b6aace8830da69d7f83083280e3e16d3aacbe4",
+    "native_run": 48083414410,
+    "native_job": 147537277141,
+    "integrity_run": 48083414412,
+    "integrity_job": 147537276234,
+    "native_conclusion": "success",
+    "integrity_conclusion": "success"
+  },
+  "artifact": {
+    "id": 16177632668,
+    "zip_bytes": 923,
+    "zip_sha256": "b31683e49e0557e3ba8300c408c792d82683babc45c5f0b624df9af80c833328",
+    "member": "native-item-factory-fixture.json",
+    "member_bytes": 1779,
+    "member_sha256": "9826d6620d89b7789c035e3723f1e34b680a0bec2e87210f2a10febbc140c77e",
+    "git_report": "evidence/source-screen/recovered25-native-item-factory-fixture.json",
+    "git_blob": "ffa2498f9b5790ea666234c529d586b497136b62",
+    "independent_zip_digest_crc_and_member_byte_match": true
+  },
+  "next_source_binding": {
+    "source_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "source_executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "setup_cf_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+    "setup_topdir": {"line": 328, "value": "."},
+    "setup_itemset6file": {"line": 338, "value": "data/itemset.txt"},
+    "compiled_descriptor": {
+      "file_offset": 1421216,
+      "length": 48,
+      "sha256": "ea27776f5ff6ff56e4e7115ab5887fb6700d2f4eca6706124460905d1d3eb852",
+      "key": "itemset6file",
+      "buffer_pointer_offset": 32,
+      "buffer_virtual_address": "0x61cb6c"
+    },
+    "lastConfig_writes_buffer_by_strcpysafe_at": "0x40544f",
+    "getItemfile_return_value": "0x61cb6c",
+    "startup_calls_getItemfile_at": "0x401f9c",
+    "startup_passes_getter_result_to_ITEM_readItemConfFile_at": "0x401fa4",
+    "source_itemset_member_sha256": "a415e78f9aab2e5ea5ca92ecb7430253f7be1ba7c876d6b0bb6d067b1b466688",
+    "dynamic_config_and_table_loading_verified": false
+  },
+  "next": "Replay ITEM_readItemConfFile against the exact itemset6file member with bounded file adapters. Verify the resulting ITEM_idx/ITEM_tbl entry for 19624 and then repeat the accepted factory cases with that loader-produced record. Preserve the layout, controlled owner/callback/I/O boundaries, and separate official-deployment gate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
