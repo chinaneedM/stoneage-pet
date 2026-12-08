@@ -513,5 +513,136 @@
     "previous_full_regression_passed": true,
     "apt_fallback_not_exercised": true,
     "process_improvement_not_pet_functionality": true
+  },
+  "native_pickup_post_status": {
+    "pr": 510,
+    "head": "764ef65fe0f6987059af1bc93d927145e0c0885a",
+    "merge": "fd728d616747c94a8fbc0db92649b546fb0a2894",
+    "run": 48114360518,
+    "job": 147647622848,
+    "artifact": {
+      "schema": "stoneage.pet.recovered25.native_pickup_post_status.r1",
+      "name": "recovered25-native-pickup-post-status.json",
+      "id": 16190089776,
+      "zip_bytes": 4288,
+      "zip_sha256": "f39a5f955709643319e3cf704a30dd91b55aef535fea70e8420ad7ee848357ac",
+      "raw_bytes": 54925,
+      "raw_sha256": "c7da18353d22296a7d65bee3bcf4f0c7f160ebe9f02316cb2418b9a3a68c1377",
+      "raw_git_blob": "d24b95641f02732a62bf31820c7fe83fe1345328"
+    },
+    "independent_zip_crc_sha_verified": true,
+    "prior_roster_report_artifact": 16190743615,
+    "prior_roster_report_exact_sha256": "0c69ce90c9daec4ad58a66fa98cfaad67b8c4dcf4efa60ab9ff3d0b283db47d7",
+    "cases": 14,
+    "gates": {
+      "distinct_identity_mismatches_complete_refusal": true,
+      "full_roster_no_delete_before_named_notification": true,
+      "invalid_and_stale_no_delete": true,
+      "original_roster_map_object_join": true,
+      "post_status_successful_state": true,
+      "prior_roster_map_serial_state_and_write_prefix_preserved": true,
+      "refusals_do_not_emit_status_requests": true,
+      "status_return_differential": true,
+      "two_source_formats_and_status_requests": true,
+      "unrelated_state_preserved": true
+    },
+    "normal_cases": 8,
+    "native_object_reference_clear": {
+      "actor": 2,
+      "offset": 8332,
+      "before": 2,
+      "after": -1
+    },
+    "status_templates": [
+      "K%d",
+      "W%d"
+    ],
+    "actual_status_request_sites": [
+      4678095,
+      4678163
+    ],
+    "status_return_controlled": [
+      0,
+      1
+    ],
+    "third_format_boundary": {
+      "address": 5615136,
+      "return_site": 4678368,
+      "capacity": 256,
+      "format_pointer": 5868681,
+      "first_argument_actor2_string_field1": 704662404,
+      "format_unverified": true
+    },
+    "completed_normal_return": false,
+    "actual_notification_delivered": false,
+    "official_closures": 0
+  },
+  "native_forward_post_getchar": {
+    "pr": 506,
+    "head": "5559236d254f25b505d8667389612959d542ccc6",
+    "merge": "ae0c027171bfde64fb8cbdfd6a23f27029f63e04",
+    "run": 48114522649,
+    "job": 147648201041,
+    "artifact": {
+      "schema": "stoneage.pet.recovered25.native_follow_post_getchar.r1",
+      "name": "recovered25-native-follow-post-getchar.json",
+      "id": 16191921880,
+      "zip_bytes": 1471,
+      "zip_sha256": "1c4018e202c22014ffaecbeabf4bc8af973f3cf1028876c205871aef4abb3227",
+      "raw_bytes": 9365,
+      "raw_sha256": "0a112a4bbf48ec1c2d0ccf043abd8789a4cf936152c936260d9dfa221c0a79a5",
+      "raw_git_blob": "ed62bd95b92f17430cade309498289d239b3a1ce"
+    },
+    "independent_zip_crc_sha_verified": true,
+    "cases": 6,
+    "gates": {
+      "failure_never_reaches_getter": true,
+      "four_actual_getters_then_log_boundary": true,
+      "notification_return_differential": true,
+      "prior_state_and_map_writes_identical": true
+    },
+    "normal_cases": 4,
+    "actual_getter_reads": 16,
+    "actual_getter_sequence": [
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "failure_returns_zero": 2,
+    "log_boundary": {
+      "symbol": "LogPet",
+      "raw_stack_words": [
+        704652960,
+        704653088,
+        704662340,
+        0,
+        5864528,
+        20,
+        120,
+        121,
+        704662724,
+        0,
+        0,
+        0
+      ],
+      "abi_unproven": true
+    },
+    "completed_normal_return": false,
+    "actual_log_executed": false,
+    "official_closures": 0,
+    "next": "Inspect actual LogPet native ABI and original call arguments; qualify logging boundary separately from in-game state. Continue pickup third formatter and talk then log; continue placement after LogPet, checking original return or next exact dependency. Preserve exact prior reports and no fake live-world or official closure."
   }
 }
