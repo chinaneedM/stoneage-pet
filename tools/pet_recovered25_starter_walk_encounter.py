@@ -4,6 +4,8 @@ from argparse import ArgumentParser
 from collections import defaultdict, deque
 from dataclasses import replace
 from functools import cache
+from heapq import heappop, heappush
+from itertools import count
 import json
 from pathlib import Path
 import sys
@@ -86,6 +88,23 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     origin = fresh.player_position
     if origin.floor_id not in distances:
         raise ValueError("no admitted encounter floor is reachable in the current Warp graph")
+    exits = defaultdict(list)
+    for edge in topology.legacy_warps:
+        source, destination = edge.source, edge.destination
+        floor = source.floor_id
+        if (edge.active and floor in distances
+                and distances.get(destination.floor_id) == distances[floor] - 1):
+            exits[floor].append(source)
+    goals = defaultdict(list)
+    for area, *_ in candidates.values():
+        goals[area.floor].append(area)
+
+    def guide(position):
+        floor, x, y = position.floor_id, position.x, position.y
+        if distances[floor] > 0:
+            return min(abs(x - exit.x) + abs(y - exit.y) for exit in exits[floor])
+        return min(max(area.min_x - x, x - area.max_x, 0)
+                   + max(area.min_y - y, y - area.max_y, 0) for area in goals[floor])
 
     @cache
     def legal_steps(position):
@@ -108,10 +127,21 @@ def plan_encounter_walk(coordinator, fresh, candidates):
             areas_by_floor[position.floor_id], floor=position.floor_id, x=position.x, y=position.y,
         )
 
+    # Collision still decides each edge. The remaining floor hops and a
+    # distance estimate only prioritize the search toward an eligible exit.
     parents = {origin: None}
-    queue = deque([origin])
+    queue = []
+    serial = count()
+
+    def enqueue(position, walked):
+        estimate = guide(position)
+        heappush(queue, (
+            distances[position.floor_id], walked + estimate, estimate, next(serial), walked, position,
+        ))
+
+    enqueue(origin, 0)
     while queue:
-        position = queue.popleft()
+        *_, walked, position = heappop(queue)
         area = active(position)
         if area is not None and area.index in candidates:
             for first, middle, first_warp in legal_steps(position):
@@ -134,9 +164,10 @@ def plan_encounter_walk(coordinator, fresh, candidates):
             if final.floor_id != position.floor_id and distances.get(final.floor_id, distance) >= distance:
                 continue
             parents[final] = (position, command)
-            queue.append(final)
+            enqueue(final, walked + 1)
         if len(parents) > 30_000:
-            raise ValueError("bounded starter route search exceeded 30000 positions")
+            reached = sorted({distances[cell.floor_id] for cell in parents})
+            raise ValueError(f"starter route search exceeded 30000 positions; remaining floor-hop bands {reached}")
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
