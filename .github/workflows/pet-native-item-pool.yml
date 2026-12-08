@@ -13,6 +13,7 @@ on:
       - 'tools/pet_recovered25_native_map_link_fixture.py'
       - 'tools/pet_recovered25_native_follow_inverse_screen.py'
       - 'tools/pet_recovered25_native_follow_callers.py'
+      - 'tools/pet_recovered25_native_pickup_boundary.py'
       - 'evidence/source-screen/recovered25-native-map-link-fixture.json'
       - 'evidence/source-screen/recovered25-native-follow-map-join.json'
       - 'evidence/source-screen/recovered25-native-map-link-entry.json'
@@ -222,9 +223,38 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_callers --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-follow-callers.json
+          test "$(sha256sum /tmp/derived/native-follow-callers.json | awk '{print $1}')" = 'f9e31fe1ea5563e5c17e109a24ecb0da9a861e259848a25a13d257ccb6a70560'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-follow-callers
           path: /tmp/derived/native-follow-callers.json
+          if-no-files-found: ignore
+
+      - name: Trace pickup caller arguments and deletion path
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_boundary --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-pickup-boundary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-boundary
+          path: /tmp/derived/pet-native-pickup-boundary.json
+          if-no-files-found: ignore
+
+      - name: Execute isolated source CHAR_getChar record reads
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_boundary --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --accessor | tee /tmp/derived/pet-native-char-getchar.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-char-getchar
+          path: /tmp/derived/pet-native-char-getchar.json
           if-no-files-found: ignore
