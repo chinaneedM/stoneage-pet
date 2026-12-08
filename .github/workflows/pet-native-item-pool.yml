@@ -12,6 +12,7 @@ on:
       - 'tools/pet_recovered25_native_map_link_entry.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
       - 'tools/pet_recovered25_native_follow_inverse_screen.py'
+      - 'tools/pet_recovered25_native_follow_callers.py'
       - 'evidence/source-screen/recovered25-native-map-link-fixture.json'
       - 'evidence/source-screen/recovered25-native-follow-map-join.json'
       - 'evidence/source-screen/recovered25-native-map-link-entry.json'
@@ -193,6 +194,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-notice | tee /tmp/derived/native-follow-post-notice.json
+          cmp /tmp/derived/native-follow-post-notice.json evidence/source-screen/recovered25-native-follow-post-notice.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -211,4 +213,18 @@ jobs:
         with:
           name: pet-native-follow-inverse-screen
           path: /tmp/derived/native-follow-inverse-screen.json
+          if-no-files-found: ignore
+
+      - name: Trace bounded inverse callers and CHAR_getChar source boundary
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_callers --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-follow-callers.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-callers
+          path: /tmp/derived/native-follow-callers.json
           if-no-files-found: ignore
