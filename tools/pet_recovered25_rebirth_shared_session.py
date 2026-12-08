@@ -115,8 +115,8 @@ def apply_rebirth(session, *, owner, template_pet_id, initnum, projection,
                   reject_creation_index=False):
     """Return a new existing session, result, and controlled effect trace.
 
-    The current joined native fixture domain is slot 0, level 130/rank 0 and
-    prior count 0 or 1. Synthetic trace indexes are not runtime object IDs.
+    The bounded caller domain is slot 0, level 130, ranks 0 through 5 and
+    prior count 0 or 1. Outer dialogue eligibility remains unverified. Synthetic trace indexes are not runtime object IDs.
     The caller supplies external compliance/EXP projection results, not a
     purported recovered implementation of those callbacks.
     """

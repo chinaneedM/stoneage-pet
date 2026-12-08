@@ -186,23 +186,27 @@ class TestSharedRebirthSession(unittest.TestCase):
                     expected_contract_id="fixture-contract",expected_world_profile="recovered25")
                 self.assertEqual(encode_local_runtime_save(restored),encoded)
 
-    def test_rank5_domain_rejects_unverified_inputs(self):
+    def test_common_rank_parameter_guards(self):
         from dataclasses import replace
         f=fixtures()[0]
         before=setup(f)
         slot=PetSlot(0)
         target=before.player_state.pets[slot]
-        for template,packed,initnum in ((113,202641948,15),(114,202641947,15),(113,202641947,16)):
-            before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(template),
-                growth=replace(target.growth,pet_rank=5,alloc_point=packed))
-            with self.assertRaisesRegex(ValueError,"fixture domain"):
-                apply(before,f,template_pet_id=template,initnum=initnum)
-        before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(113),
-            growth=replace(target.growth,pet_rank=5,alloc_point=202641947))
+        # Reject rank/packed mismatches, not untested template names.
+        for rank,packed in ((5,pack((25,25,25,25))),(1,202641947),(6,202641947)):
+            before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(114),
+                growth=replace(target.growth,pet_rank=rank,alloc_point=packed))
+            with self.assertRaisesRegex(ValueError,"fixture domain|allocation/rank mismatch"):
+                apply(before,f,template_pet_id=114,initnum=16)
+        before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(114),
+            growth=replace(target.growth,pet_rank=5,alloc_point=202641948))
+        after,result,_=apply(before,f,template_pet_id=114,initnum=16)
+        self.assertEqual(result,1)
+        self.assertEqual(after.player_state.pets[slot].template_id.value,114)
         helper=before.player_state.pets[PetSlot(1)]
-        before.player_state.pets[PetSlot(1)]=replace(helper,growth=replace(helper.growth,alloc_point=1))
-        with self.assertRaisesRegex(ValueError,"rank5 helper fixture domain"):
-            apply(before,f,template_pet_id=113,initnum=15)
+        before.player_state.pets[PetSlot(1)]=replace(helper,growth=replace(helper.growth,alloc_point=0))
+        with self.assertRaisesRegex(ValueError,"empty helper growth allocation"):
+            apply(before,f,template_pet_id=114,initnum=16)
 
     def test_legacy_and_other_profile_refuse(self):
         from dataclasses import replace
