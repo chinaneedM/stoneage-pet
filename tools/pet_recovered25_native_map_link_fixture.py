@@ -137,7 +137,7 @@ def derive(archive, executable):
                 chain.append({"node_offset": node-NODES, "object_id": object_id})
                 node = successor
             chains[str(idx)] = chain
-        return {"args": list(args), "return": cpu.reg_read(UC_X86_REG_EAX),
+        return {"args": list(args), "return": struct.unpack("<i", struct.pack("<I", cpu.reg_read(UC_X86_REG_EAX)))[0],
                 "tile_reads": sorted(set(tile_reads)), "changed_tiles": changed_tiles,
                 "chains": chains, "writes": writes, "controlled_calls": calls,
                 "nodes_changed": bytes(cpu.mem_read(NODES, 0x1000)) != before_nodes}
@@ -166,12 +166,19 @@ def derive(archive, executable):
     def untouched(key):
         c = cases[key]
         return not c["changed_tiles"] and not c["nodes_changed"] and not c["writes"]
+    def unchanged_with_idempotent_writes(key):
+        c = cases[key]
+        return not c["changed_tiles"] and not c["nodes_changed"] and all(w[2] == w[3] for w in c["writes"])
     invalid = ("missing_floor", "negative_floor", "floor_above_max", "negative_x", "negative_y", "x_at_extent", "y_at_extent")
     verified = {
         "native_empty_tile_link": True,
         "occupied_tile_preserves_both_objects": sorted(ids("occupied")) == [1, 2],
         "duplicate_does_not_create_second_link": ids("duplicate") == [2] and untouched("duplicate"),
-        "allocation_failures_leave_fixture_unchanged": all(untouched(key) for key in ("empty_allocation_failure", "occupied_allocation_failure")),
+        "allocation_failures_leave_fixture_unchanged": all(unchanged_with_idempotent_writes(key) for key in ("empty_allocation_failure", "occupied_allocation_failure")),
+        "occupied_failure_exact_idempotent_write": cases["occupied_allocation_failure"]["writes"] == [["node", 4, 0, 0]],
+        "empty_failure_no_writes": untouched("empty_allocation_failure"),
+        "signed_return_contract": all(cases[k]["return"] == 1 for k in ("empty", "occupied", "origin", "neighbor")) and cases["duplicate"]["return"] == 0 and all(cases[k]["return"] == -1 for k in (*invalid, "empty_allocation_failure", "occupied_allocation_failure")),
+        "eight_byte_node_allocation": all(c["first_stack_word"] == 8 for case in cases.values() for c in case["controlled_calls"] if c["symbol"] == "allocateMemory"),
         "invalid_floor_or_coordinates_leave_fixture_unchanged": all(untouched(key) for key in invalid),
         "distinct_neighbor_tile": len(cases["neighbor"]["changed_tiles"]) == 1 and cases["neighbor"]["changed_tiles"] != [idx],
         "origin_uses_first_tile": cases["origin"]["changed_tiles"] == [0],

@@ -1,0 +1,16 @@
+{
+  "schema": "stoneage.pet.recovered25.native_map_link_fixture_failed_gate.r1",
+  "head": "f2f0506f17412ea79721c485d4f45c0f4ca836c3",
+  "run": 48093871932,
+  "job": 147574581052,
+  "conclusion": "failure",
+  "artifact_id": 16182412927,
+  "api_zip_sha256": "sha256:2bde4c164ffa28853c8ebfdd54dd07562e8f27dc2d23377ce121dc1e2ad1bf88",
+  "zip_bytes": 1181,
+  "independent_zip_digest_verified": false,
+  "report_path": "evidence/source-screen/recovered25-native-map-link-fixture-first-observation.json",
+  "report_bytes": 5630,
+  "cause": "occupied allocation failure stores the existing zero tail pointer again; no byte or chain changes; old gate required zero write instructions",
+  "corrective_gate": "preserve idempotent write exactly; check final state and signed return contract; require no writes in empty allocation failure",
+  "next": "Verify corrected fixture on same executable, join actual MAP_addNewObj to native follow placement, and distinguish native return -1/0/1 at caller."
+}
