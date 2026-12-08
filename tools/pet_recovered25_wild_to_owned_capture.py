@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import sys
 
 from tools import stoneage_capture_roster_source as cap
 from tools import stoneage_world37_capture_tail_source as full
@@ -26,6 +27,9 @@ SOURCE_SHA="7ee419e495cd7f7dab73a41da7f01b5250f6eb9d59d6d14a5ab5af9f5384501d"
 HOLES=[3,4,-1,6,-1]
 FULL=[3,4,5,6,7]
 PRESENT=[3,4,6]
+VARIABLE_AI_START, VARIABLE_AI_END = 0x434f40, 0x434fb0
+VARIABLE_AI_SHA = "a977d4c61afa57c276be8c01c46b40334796e5bacfe3244d109d88e501eebb6a"
+VARIABLE_AI_RETURN = 0x538688
 
 
 def sha(raw):
@@ -42,12 +46,14 @@ class Transfer(full.Tail):
     def __init__(self,raw,injured_hp):
         key=fields(raw)["template"]
         super().__init__(key,{},from_entry=True)
+        self.code += ((VARIABLE_AI_START, VARIABLE_AI_END),)
         self.wild_items=[]
         self.raw=raw
         self.injured_hp=injured_hp
         self.transfer_record=None
         self.entry_work=None
         self.recent_pc=deque(maxlen=24)
+        self.variable_ai_updates=[]
 
     def initialize(self,cpu):
         super().initialize(cpu)
@@ -78,8 +84,22 @@ class Transfer(full.Tail):
         from unicorn import UC_HOOK_CODE
         cpu.hook_add(UC_HOOK_CODE,lambda machine,address,size,data: self.recent_pc.append((address,size)))
 
-    def result(self):
-        return super().result()
+    def observe(self, address):
+        super().observe(address)
+        if address == VARIABLE_AI_START:
+            from unicorn.x86_const import UC_X86_REG_ESP
+
+            stack = self.cpu.reg_read(UC_X86_REG_ESP)
+            return_address, character, delta = self.get(stack, 3)
+            if return_address != VARIABLE_AI_RETURN or character not in range(cap.PET_START, cap.PET_END):
+                raise ValueError("unexpected capture loyalty update target or caller")
+            field_address = full.int_field(character, FIELDS["variable_ai"])
+            self.variable_ai_updates.append({
+                "character": character, "delta": delta, "before": self.get(field_address)[0],
+            })
+        if address == VARIABLE_AI_RETURN:
+            update = self.variable_ai_updates[-1]
+            update["after"] = self.get(full.int_field(update["character"], FIELDS["variable_ai"]))[0]
 
 
 def failure_witness(raw,take,observer):
@@ -141,10 +161,14 @@ def failure_witness(raw,take,observer):
 
 def derive(archive,exe):
     raw=exe.read_bytes()
-    _,take,_,_,_=cap.original_image(raw,cap.SYMBOLS|full.SYMBOLS|{"_ENEMY_createEnemy":CREATOR})
+    _,take,_,_,_=cap.original_image(raw,cap.SYMBOLS|full.SYMBOLS|{
+        "_ENEMY_createEnemy":CREATOR, "_CHAR_PetAddVariableAi":VARIABLE_AI_START,
+    })
     cap.verify_archive(archive,json.loads(cap.REPORT.read_bytes())["source_member"],raw)
     if sha(take(CREATOR,END-CREATOR))!="272ea96beb6b4209879d853a08d75d1331726c501dff585b2d858c1e7579dc0b":
         raise ValueError("creator source differs")
+    if sha(take(VARIABLE_AI_START, VARIABLE_AI_END - VARIABLE_AI_START)) != VARIABLE_AI_SHA:
+        raise ValueError("native variable loyalty helper differs")
     source=SOURCE.read_bytes()
     if sha(source)!=SOURCE_SHA:
         raise ValueError("accepted complete creator receipt differs")
@@ -176,20 +200,31 @@ def derive(archive,exe):
                              hp_mp=(expected["creation"]["hp"],0),tail=observer)
         except ValueError as error:
             if hasattr(observer,"cpu"):
-                print(json.dumps({"case":name,"native_boundary_diagnostic":failure_witness(raw,take,observer)},sort_keys=True))
+                print(json.dumps({"case":name,"native_boundary_diagnostic":failure_witness(raw,take,observer)},sort_keys=True),file=sys.stderr)
             raise
         if observer.requirement_return!=1:
             raise AssertionError("synthetic ordinary target unexpectedly has required items")
+        print(json.dumps({
+            "case": name, "flag": trace["result_flag"], "score": trace["score"], "roll": trace["roll"],
+            "created": trace["created_character"], "variable_ai_updates": observer.variable_ai_updates,
+        }, sort_keys=True), file=sys.stderr)
         if bool(trace["result_flag"])!=expected_success:
-            raise AssertionError(f"capture outcome {name}: {trace['result_flag']} != {expected_success}; score={trace['score']}, roll={trace['roll']}")
+            raise AssertionError(f"capture outcome {name}: {trace['result_flag']} != {expected_success}")
         created=trace["created_character"]
         after_wild=bytes(observer.cpu.mem_read(full.char(cap.WILD),cap.CHAR_STRIDE))
         if expected_success:
             if not cap.PET_START<=created<cap.PET_END:
                 raise AssertionError("no captured pet in owned partition")
             owned=bytes(observer.cpu.mem_read(full.char(created),cap.CHAR_STRIDE))
-            if fields(owned)!=fields(source_record):
-                raise AssertionError(f"native capture changed individual birth fields {name}: {fields(owned)} vs {fields(source_record)}")
+            source_fields = fields(source_record)
+            expected_owned = dict(source_fields)
+            for update in observer.variable_ai_updates:
+                if (update["character"] != created or update["before"] != expected_owned["variable_ai"]
+                        or update["after"] != update["before"] + update["delta"]):
+                    raise AssertionError(f"unexpected native capture loyalty transition {name}: {update}")
+                expected_owned["variable_ai"] = update["after"]
+            if fields(owned)!=expected_owned:
+                raise AssertionError(f"native capture changed unaccounted birth fields {name}: {fields(owned)} vs {expected_owned}")
             if trace["pet"]["owner_work_83"]!=cap.ACTOR or trace["pet"]["type"]!=3:
                 raise AssertionError("owned record not bound to actor")
             if trace["roster_after"]!=[3,4,created,6,-1] or observer.get(full.char(cap.WILD))[0]!=0:
@@ -199,7 +234,8 @@ def derive(archive,exe):
                           "roster":trace["roster_after"],
                           "fixed_ai":observer.get(full.char(created)+cap.WORK_OFFSET+36*4)[0]}
         else:
-            if created!=-1 or trace["roster_after"]!=slots or after_wild!=observer.transfer_record:
+            if (created!=-1 or trace["roster_after"]!=slots or after_wild!=observer.transfer_record
+                    or observer.variable_ai_updates):
                 raise AssertionError("failed capture changed source or owner roster")
             owned_result=None
         results.append({"case":name,"prior_case":expected["prior_case"],
@@ -210,11 +246,13 @@ def derive(archive,exe):
                         "source_fields":fields(source_record),"entry_work":observer.entry_work,
                         "result":bool(trace["result_flag"]),"owned":owned_result,
                         "wild_in_use_after":observer.get(full.char(cap.WILD))[0],
+                        "variable_ai_updates":observer.variable_ai_updates,
                         "capture_events":trace["events"],
                         "original_capture_entry_milestones":trace["tail"]["entry_milestones"]})
     return {"schema":"stoneage.pet.recovered25.wild_to_owned_capture.r1",
             "exe_sha256":cap.EXE_SHA,"archive_sha256":cap.ARCHIVE_SHA,
             "accepted_creation_return_sha256":SOURCE_SHA,"case_count":len(results),"cases":results,
+            "capture_variable_ai_helper_sha256":VARIABLE_AI_SHA,
             "complete_native_record_transfer":True,"separate_controlled_cpu_contexts":True,
             "battle_injury_overlay_only_on_wild_record":True,"full_native_capture_entry_executed":True,
             "actual_master_loader_executed":False,"full_original_process_started":False,
