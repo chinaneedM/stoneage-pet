@@ -20,11 +20,11 @@ from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verif
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_CAPTURE, BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile,
-    BattleCommand, OrdinaryCaptureContext, OrdinaryCaptureRolls,
+    BattleCommand, OrdinaryAttackRolls, OrdinaryCaptureContext, OrdinaryCaptureRolls,
 )
 from tools.stoneage_encount_chain_probe import parse_encount
 from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
-from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_GUARD
+from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_ATTACK, NORMAL_GUARD
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
@@ -34,6 +34,7 @@ from tools.stoneage_recovered25_encounter_runtime import _area
 from tools.stoneage_recovered25_local_runtime_stack_smoke import _first_weighted_roll, _walk_to_ordinary_encounter
 from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSkill, PetSlot, PlayerState
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
+from tools.stoneage_singleplayer_persistence import decode_persistent_state
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -204,7 +205,9 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False):
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False):
+    if capture and combat_capture:
+        raise ValueError('choose one capture replay mode')
     verified_grant_evidence()
     masters = SourceStarterMasters.load(archive, exe)
     profile = load_runtime_bootstrap_file(ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -267,11 +270,11 @@ def run(archive, exe, client_map, client_adrn, *, capture=False):
         assert (spawn.variant.enemy_id, spawn.participant.level) == (variant.enemy_id, variant.choose_level(0))
         assert ally.source_template_id == initial.template_id.value and initial.state[META]["owner_key"] == owner["key"]
         eid, pid = spawn.participant.participant_id, ally.participant_id
-        if capture:
-            # Match the prior controlled capture sample; do not silently claim
-            # natural weakening or change the birth/growth identity.
+        if capture or combat_capture:
             assert (area.index, group, variant.enemy_id, spawn.template.tempno) == (21, 88, 119, 113)
             assert stack.capture_items.slots_for_capture(113, {}) == ()
+        if capture:
+            # Preserve the earlier controlled injury regression.
             battle = replace(battle, battle=replace(
                 battle.battle, enemies=(replace(battle.battle.enemies[0], hp=1),),
             ))
@@ -289,7 +292,38 @@ def run(archive, exe, client_map, client_adrn, *, capture=False):
         )
         assert actor == pid and command.command1 == BATTLE_COM_GUARD
         assert after.persistent_battle_state.last_commands[pid] == command
-        if capture:
+        if capture or combat_capture:
+            profiles = {name: BattleCombatProfile(10, 0, 0, 0, 0, 0) for name in actors}
+            capture_charm = 100
+            if combat_capture:
+                enemy = spawn.participant
+                full_hp = enemy.hp
+                assert full_hp == enemy.max_hp == after.persistent_battle_state.hp_by_participant_id[eid]
+                elements = ("earth", "water", "fire", "wind")
+                profiles = {
+                    "player": BattleCombatProfile(session.player_state.character.fields["quick"], 0, 0, 0, 0, 0),
+                    pid: BattleCombatProfile(ally.quick, 0, *(initial.state[key] for key in elements)),
+                    eid: BattleCombatProfile(enemy.quick, 0, *(getattr(spawn.template, key) for key in elements)),
+                }
+                capture_charm = session.player_state.character.fields["charm"]
+                attack, = (skill.template_id for skill in initial.skills
+                           if runtime.skills[skill.template_id].function_name == NORMAL_ATTACK)
+                actor, attack_command = resolve_owned_basic_skill(
+                    after, pet_slot=slot, skill_id=attack, runtime=runtime, enemy_id=eid,
+                )
+                assert actor == pid
+                after, damage_result = coordinator.resolve_persistent_attack_wait_round(
+                    after, commands={"player": wait, pid: attack_command, eid: wait},
+                    profiles=profiles, initiative_random_subtracts=dict.fromkeys(actors, 0),
+                    attack_rolls={pid: OrdinaryAttackRolls(
+                        dodge_roll_1_10000=10000, critical_roll_1_10000=10000, damage_roll=0,
+                        guard_roll_1_100=1, minimum_damage_roll_0_1=1,
+                    )}, defense_profile="newpower_70pct",
+                )
+                live_hp = after.persistent_battle_state.hp_by_participant_id[eid]
+                assert 0 < live_hp < full_hp
+                assert damage_result.before.hp_by_participant_id[eid] == full_hp
+                assert damage_result.after.last_commands[pid] == attack_command
             # Same session and battle, no relocation, roster reset or second
             # encounter request. Keep the starter in the active allied slot.
             birth = spawn.birth
@@ -299,16 +333,33 @@ def run(archive, exe, client_map, client_adrn, *, capture=False):
                 status_counters=dict.fromkeys(("poison", "paralysis", "sleep", "stone", "drunk", "confusion"), 0),
             )}
             assert tuple(session.player_state.pets) == (slot,)
-            captured, result = resolve_capture_round_with_loyalty(
-                coordinator, after, owner=owner, effective_charm=50,
-                spawn_capture_inputs_by_target_id=inputs,
-                commands={"player": BattleCommand(BATTLE_COM_CAPTURE, command2=10), pid: wait, eid: wait},
-                initiative_random_subtracts=dict.fromkeys(actors, 0),
-                profiles={name: BattleCombatProfile(10, 0, 0, 0, 0, 0) for name in actors},
-                attack_rolls={}, defense_profile="newpower_70pct",
-                capture_context=OrdinaryCaptureContext(attacker_charm=100, occupied_pet_slots=(slot.value,)),
-                capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),
-            )
+            def attempt(context, roll):
+                return resolve_capture_round_with_loyalty(
+                    coordinator, context, owner=owner, effective_charm=50,
+                    spawn_capture_inputs_by_target_id=inputs,
+                    commands={"player": BattleCommand(BATTLE_COM_CAPTURE, command2=10), pid: wait, eid: wait},
+                    initiative_random_subtracts=dict.fromkeys(actors, 0),
+                    profiles=profiles, attack_rolls={}, defense_profile="newpower_70pct",
+                    capture_context=OrdinaryCaptureContext(
+                        attacker_charm=capture_charm, occupied_pet_slots=(slot.value,),
+                    ),
+                    capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=roll),
+                )
+            if combat_capture:
+                after, failure = attempt(after, 100)
+                failed_event, = (event for event in failure.round.events if event.capture_resolution is not None)
+                assert not failed_event.capture_resolution.success
+                assert failed_event.capture_resolution.failure_reason == "capture_roll_failed"
+                assert failed_event.target_hp_before == failed_event.target_hp_after == live_hp
+                assert decode_persistent_state(after.working_persistent_state_payload).pets == {slot: initial}
+                assert after.persistent_battle_state.hp_by_participant_id[eid] == live_hp
+            captured, result = attempt(after, 1)
+            if combat_capture:
+                capture_event, = (event for event in result.round.events if event.capture_resolution is not None)
+                assert capture_event.capture_resolution.success
+                assert capture_event.target_hp_before == capture_event.target_hp_after == live_hp
+                assert capture_event.capture_resolution.assigned_pet_slot == 1
+                assert capture_event.capture_resolution.displayed_probability == failed_event.capture_resolution.displayed_probability
             assert result.after.result == "victory"
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
             new_slot = PetSlot(1)
@@ -327,6 +378,31 @@ def run(archive, exe, client_map, client_adrn, *, capture=False):
             resumed = coordinator.continue_game("fresh-walk-captured")
             assert resumed == settled
             assert tuple(session.player_state.pets) == (slot,)
+            if combat_capture:
+                assert pet.state["hp"] == live_hp and pet.state["max_hp"] == full_hp
+                assert resumed.player_state.pets[new_slot].state["hp"] == live_hp
+                return {
+                    "schema": "stoneage.pet.recovered25.fresh_starter_combat_capture.r1",
+                    "approach_steps": len(path), "ordinary_classic_warps": warps,
+                    "floor": area.floor, "encounter_area": area.index, "encounter_group": group,
+                    "starter_template": initial.template_id.value, "capture_variant": pet.variant_id.value,
+                    "capture_template": pet.template_id.value, "capture_level": pet.state["level"],
+                    "learned_attack_skill": attack, "target_full_hp": full_hp,
+                    "actual_round_damage": full_hp - live_hp, "target_capture_hp": live_hp,
+                    "saved_captured_hp": pet.state["hp"], "capture_probability": capture_event.capture_resolution.displayed_probability,
+                    "failed_roll": 100, "successful_roll": 1, "failed_capture_roster_unchanged": True,
+                    "capture_charm_from_local_character": capture_charm, "controlled_effective_charm": 50,
+                    "capture_fixed_ai": pet.state[CAPTURE_LOYALTY]["fixed_ai"],
+                    "capture_variable_ai": pet.growth.variable_ai,
+                    "capture_slot": new_slot.value, "roster_slots": sorted(s.value for s in resumed.player_state.pets),
+                    "starter_unchanged": True, "both_pets_save_reload": True, "arrival_position_preserved": True,
+                    "birth_and_skill_identity_preserved": True, "owner_bound": True,
+                    "manual_target_hp_override": False, "placement_override_in_replay": False,
+                    "controlled_rolls": True, "controlled_profiles_and_local_player_fields": True,
+                    "stable_encounter_admission": False, "native_client_execution": False,
+                    "historical_official_deployment_verified": False, "original_assets_published": False,
+                    "official_closures": 0, "npc_locked": True,
+                }
             return {
                 "schema": "stoneage.pet.recovered25.fresh_starter_walk_capture.r1",
                 "fresh_hometown_ordinal": 1, "starter_template": initial.template_id.value,
@@ -370,6 +446,9 @@ if __name__ == "__main__":
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--client-map", type=Path, required=True)
     parser.add_argument("--client-adrn", type=Path, required=True)
-    parser.add_argument("--capture", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--capture", action="store_true")
+    mode.add_argument("--combat-capture", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn, capture=args.capture), sort_keys=True))
+    print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
+                         capture=args.capture, combat_capture=args.combat_capture), sort_keys=True))
