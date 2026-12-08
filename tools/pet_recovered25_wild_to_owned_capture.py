@@ -214,6 +214,105 @@ def derive(archive,exe):
             "official_closures":0}
 
 
+def derive_loaded_capture(raw, source_record, creation_report):
+    """Use the real generated record, not a replacement master or birth fixture.
+
+    A second bounded CPU context supplies controlled owner, roster and battle
+    state. Capture success and failure cases share identical original record
+    bytes, apart from the explicitly checked battle-injury overlay.
+    """
+    prior_path = ROOT / "evidence/source-screen/recovered25-loaded-master-creation-return.json"
+    prior_bytes = prior_path.read_bytes()
+    if sha(prior_bytes) != "2e664e23392a423750bf0e9c259c5bb4bf7d22bfabd4de25e90959fb2afaa3ce":
+        raise ValueError("accepted loaded-master creator identity differs")
+    prior = json.loads(prior_bytes)
+    if json.loads(json.dumps(creation_report)) != prior:
+        raise AssertionError("complete original loaded-master creation changed")
+    if fields(source_record) != prior["birth_preallocation"]["native"]:
+        raise AssertionError("real source record does not match accepted birth fields")
+    if len(source_record) != cap.CHAR_STRIDE:
+        raise AssertionError("incomplete original character record")
+    # No item objects accompany this ordinary, no-equipment creation lane.
+    # Reject dangling original item references rather than fabricating items.
+    item_slots = struct.unpack_from("<50i", source_record, full.ITEMS_OFFSET)
+    if any(i != -1 for i in item_slots):
+        raise AssertionError("real generated record contains unresolved item references")
+    _, take, _, _, _ = cap.original_image(raw, cap.SYMBOLS | full.SYMBOLS | {
+        "_ENEMY_createEnemy": CREATOR, "_CHAR_PetAddVariableAi": VARIABLE_AI_START,
+    })
+    if sha(raw) != prior["exe_sha256"] or sha(take(VARIABLE_AI_START, VARIABLE_AI_END-VARIABLE_AI_START)) != VARIABLE_AI_SHA:
+        raise ValueError("original capture executable or loyalty helper differs")
+    condition = json.loads(full.R2B.read_bytes())["original_condition_table"]
+    if sha(take(full.TABLE, full.TABLE_SIZE)) != condition["raw_table_sha256"]:
+        raise ValueError("capture requirement table differs")
+    key = fields(source_record)["template"]
+    if key != 113 or key in {row["char_int_key_53_value"] for row in condition["rows"]}:
+        raise AssertionError("ordinary loaded template no longer qualifies")
+    results = []
+    configs = (
+        ("ordinary_success", HOLES, PRESENT, 35, 1, True, True),
+        ("equal_owner_level", HOLES, PRESENT, 1, 1, True, True),
+        ("full_roster", FULL, FULL, 35, 1, False, True),
+        ("score_rejection", HOLES, PRESENT, 35, -100, False, False),
+    )
+    for name, slots, pool, owner_level, modifier, expected_success, score_pass in configs:
+        observer = Transfer(source_record, 1, owner_level)
+        trace = cap.replay(take, slots, pool, modifier=modifier,
+                           level=prior["birth_preallocation"]["native"]["level"],
+                           hp_mp=(prior["creation"]["hp"], 0), tail=observer)
+        if observer.requirement_return != 1 or SCORE_ENTRY not in trace["tail"]["entry_milestones"]:
+            raise AssertionError(f"ordinary capture gate differs: {name}")
+        if observer.entry_work != {"max_hp":19, "quick":4, "capture_default":11,
+                                   "pet_flag":1, "tactics":1}:
+            raise AssertionError("real loaded capture inputs changed")
+        if bool(trace["result_flag"]) != expected_success or (trace["roll"] < trace["score"]) != score_pass:
+            raise AssertionError(f"capture result or score gate differs: {name}, score={trace['score']}, roll={trace['roll']}")
+        created = trace["created_character"]
+        after_wild = bytes(observer.cpu.mem_read(full.char(cap.WILD), cap.CHAR_STRIDE))
+        owned_result = None
+        if expected_success:
+            if not cap.PET_START <= created < cap.PET_END:
+                raise AssertionError("captured character not in owned partition")
+            owned = bytes(observer.cpu.mem_read(full.char(created), cap.CHAR_STRIDE))
+            expected_fields = dict(fields(source_record))
+            updates = observer.variable_ai_updates
+            if len(updates) != 1:
+                raise AssertionError("unexpected native loyalty update count")
+            update = updates[0]
+            if (update["character"],update["before"],update["delta"],update["after"]) != (created,0,-4000,-4000):
+                raise AssertionError(f"unexpected real capture loyalty update: {update}")
+            expected_fields["variable_ai"] = update["after"]
+            if fields(owned) != expected_fields:
+                raise AssertionError("unaccounted real capture birth-field mutation")
+            if (trace["pet"]["owner_work_83"] != cap.ACTOR or trace["pet"]["type"] != 3
+                    or trace["roster_after"] != [3,4,created,6,-1]
+                    or observer.get(full.char(cap.WILD))[0] != 0):
+                raise AssertionError("real capture ownership/roster/release differs")
+            owned_result = {"index":created, "birth_fields":fields(owned),
+                            "owner_index":trace["pet"]["owner_work_83"],
+                            "roster":trace["roster_after"]}
+        elif created != -1 or trace["roster_after"] != slots or after_wild != observer.transfer_record or observer.variable_ai_updates:
+            raise AssertionError("failed real capture changed wild record, roster or loyalty")
+        results.append({"case":name,"source_record_sha256":sha(source_record),
+                        "transfer_sha256":sha(observer.transfer_record),
+                        "record_bytes":len(source_record),"battle_overlay":{"hp_before":19,"hp_after":1},
+                        "entry_work":observer.entry_work,"owner_level":owner_level,"modifier":modifier,
+                        "score":trace["score"],"roll":trace["roll"],"result":bool(trace["result_flag"]),
+                        "owned":owned_result,"wild_in_use_after":observer.get(full.char(cap.WILD))[0],
+                        "variable_ai_updates":observer.variable_ai_updates,
+                        "entry_milestones":trace["tail"]["entry_milestones"]})
+    return {"schema":"stoneage.pet.recovered25.loaded_master_capture.r1",
+            "archive_sha256":prior["archive_sha256"],"exe_sha256":prior["exe_sha256"],
+            "accepted_creator_report_sha256":sha(prior_bytes),"template":key,"instance":119,
+            "actual_master_loader_executed":True,"complete_ordinary_creator_return_verified":True,
+            "full_native_capture_entry_executed":True,"complete_native_record_transfer":True,
+            "separate_controlled_cpu_contexts":True,"battle_injury_overlay_only_on_wild_record":True,
+            "loaded_master_tables_unchanged_at_creator_return":True,"controlled_owner_roster_and_battle":True,
+            "case_count":len(results),"cases":results,"equipment_or_drop_cases_verified":False,
+            "natural_rng_distribution_verified":False,"full_original_process_started":False,
+            "historical_official_deployment_verified":False,"original_assets_published":False,"official_closures":0}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive",type=Path,required=True)

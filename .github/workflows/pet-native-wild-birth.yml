@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_enemy_loader_replay.py'
       - 'evidence/source-screen/recovered25-enemy-loader*.json'
       - 'evidence/source-screen/recovered25-loaded-master-creation-return*.json'
+      - 'evidence/source-screen/recovered25-loaded-master-capture*.json'
       - 'tools/pet_recovered25_wild_birth_preflight.py'
       - 'tools/pet_recovered25_wild_birth_replay.py'
       - 'tools/pet_recovered25_wild_creation_replay.py'
@@ -164,7 +165,9 @@ jobs:
           set -euo pipefail
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_replay --complete --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loaded-master-creation-return.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_replay --complete --capture-report /tmp/derived/pet-loaded-master-capture.json --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loaded-master-creation-return.json
+          cat /tmp/derived/pet-loaded-master-capture.json
+          if test -f evidence/source-screen/recovered25-loaded-master-capture.json; then cmp /tmp/derived/pet-loaded-master-capture.json evidence/source-screen/recovered25-loaded-master-capture.json; fi
           if test -f evidence/source-screen/recovered25-loaded-master-creation-return.json; then cmp /tmp/derived/pet-loaded-master-creation-return.json evidence/source-screen/recovered25-loaded-master-creation-return.json; fi
       - uses: actions/upload-artifact@v4
         with:
@@ -177,4 +180,5 @@ jobs:
             /tmp/derived/pet-wild-to-owned-capture.json
             /tmp/derived/pet-enemy-loader-preflight.json
             /tmp/derived/pet-loaded-master-creation-return.json
+            /tmp/derived/pet-loaded-master-capture.json
           if-no-files-found: error
