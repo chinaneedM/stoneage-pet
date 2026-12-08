@@ -1,4 +1,4 @@
-name: PET recovered25 starter candidate battle growth
+name: PET recovered25 starter owned battle growth
 on:
   pull_request:
     branches: [main]
@@ -6,6 +6,8 @@ on:
       - 'tools/pet_recovered25_starter_candidate_battle.py'
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
       - 'tools/pet_recovered25_starter_selection.py'
+      - 'tools/pet_recovered25_starter_owned.py'
+      - 'tools/pet_recovered25_rebirth_shared_session.py'
       - '.github/workflows/pet-starter-candidate-battle.yml'
 permissions:
   contents: read
@@ -120,9 +122,9 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_candidate_battle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-candidate-battle.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_candidate_battle --owned --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-owned-battle.json
       - uses: actions/upload-artifact@v4
         with:
-          name: starter-candidate-battle-derived
-          path: /tmp/derived/starter-candidate-battle.json
+          name: starter-owned-battle-derived
+          path: /tmp/derived/starter-owned-battle.json
           if-no-files-found: error

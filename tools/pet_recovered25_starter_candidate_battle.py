@@ -17,6 +17,9 @@ from tools.pet_recovered25_starter_new_game_candidate import (
     SourceStarterMasters, CandidateStarterPlayerFactory, evidence, digest,
 )
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
+from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence, GRANT_META
+from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
+from tools.pet_recovered25_loyalty_model import visible_loyalty
 from tools.stoneage_battle_round_model import (
     BattleCombatProfile, BattleCommand, BATTLE_COM_WAIT, BATTLE_COM_ATTACK,
     OrdinaryAttackRolls,
@@ -40,7 +43,26 @@ ROOT=Path(__file__).resolve().parents[1]
 SHARED=ROOT/".shared-governance"
 
 
-def run(archive,exe):
+def run(archive,exe,*,owned=False):
+    if owned:
+        verified_grant_evidence()
+    owner={"index":1,"key":"local-battle-owner","name":"battle-player"}
+    loyalty_checks=[]
+    if owned:
+        status_report=evidence("recovered25-starter-status-fields")
+        native_status, = (
+            case["status_projection"] for case in status_report["cases"]
+            if case["enemy"]==1 and case["raw_roll"]==1<<30 and case["status_projection"] is not None
+        )
+        assert native_status["skill_slots_exact_equal"]
+        stable_status={
+            key:native_status["observed"][key] for key in (
+                "graphic_id","base_graphic_id","earth","water","fire","wind",
+                "max_skill_slots","critical","counter","rare",
+            )
+        }
+        raw_skill_slots=native_status["raw_skill_slots"]
+        initial_skill_ids=tuple(skill for skill in raw_skill_slots if skill>0)
     prior=evidence("recovered25-starter-new-game-candidate-run")
     assert prior["existing_new_game_port"] and not prior["native_starter_grant_equivalence"]
     masters=SourceStarterMasters.load(archive,exe)
@@ -77,6 +99,40 @@ def run(archive,exe):
     birth_rolls=(0,1,2,3,0,1,2,3,0,1)
     starter=CandidateStarterPlayerFactory(masters,Recovered25StarterSelection(),player,
         lambda _:EnemyBirthRolls(1,(0,0,0,0),birth_rolls))
+    if owned:
+        starter=OwnedStarterPlayerFactory(masters,Recovered25StarterSelection(),player,
+            lambda _:EnemyBirthRolls(1,(0,0,0,0),birth_rolls),lambda _:dict(owner))
+    def check_owner(session,stage):
+        pet=session.player_state.pets[PetSlot(0)]
+        assert pet.state[META]=={"count":0,"owner_key":owner["key"],
+                                  "owner_name":owner["name"],"owner_index":owner["index"]}
+        assert pet.state[GRANT_META]["fixed_ai_at_grant_return"]==0
+        assert pet.state[GRANT_META]["owner_binding_native_verified"] is True
+        assert pet.state[GRANT_META]["source_initial_status_verified"] is True
+        assert pet.state[GRANT_META]["initial_skill_slot_ids"]==raw_skill_slots
+        assert tuple(skill.template_id for skill in pet.skills)==initial_skill_ids
+        assert all(pet.state[key]==value for key,value in stable_status.items())
+        charm=session.player_state.character.fields["charm"]
+        owner_level=session.player_state.character.fields["level"]
+        modai=masters.templates.templates[pet.template_id.value].ai
+        value=read_owned_pet_loyalty(session,slot=PetSlot(0),owner=owner,
+            effective_charm=charm,enemybase_runtime=masters.templates)
+        assert value==visible_loyalty(owner_level=owner_level,effective_charm=charm,
+            pet_level=pet.state["level"],modai=modai,variable_ai=pet.growth.variable_ai,
+            owner_valid=True,owner_transmigration=0)
+        # Read the same session below the cap to expose the growth delta
+        # without changing the charm used during the controlled battle.
+        uncapped=read_owned_pet_loyalty(session,slot=PetSlot(0),owner=owner,
+            effective_charm=2,enemybase_runtime=masters.templates)
+        without_growth=visible_loyalty(owner_level=owner_level,effective_charm=2,
+            pet_level=pet.state["level"],modai=modai,variable_ai=0,
+            owner_valid=True,owner_transmigration=0)
+        assert 0<uncapped<100
+        assert uncapped-without_growth==pet.growth.variable_ai//100
+        loyalty_checks.append(dict(stage=stage,level=pet.state["level"],
+            variable_ai=pet.growth.variable_ai,current_loyalty=value,owner_preserved=True,
+            source_status_and_skill_identity_preserved=True,
+            controlled_charm_loyalty=uncapped,controlled_charm_loyalty_without_growth=without_growth))
     stack=Recovered25LocalRuntimeStack(profile=profile,world_adapter=world,
         region_provider=None,transition_resolver=None,transition_evaluator=None,
         fresh_start_factory=Recovered25FreshStartFactory(world,starter),
@@ -89,9 +145,11 @@ def run(archive,exe):
         witness=prior["independent"][0]
         assert (initial.variant_id.value,initial.template_id.value,initial.state["hp"])==(
             witness["enemy"],witness["template"],witness["hp"])
+        if owned: check_owner(s,"new_game")
         c.save_game("initial",s)
         s=c.continue_game("initial")
         assert s.player_state.pets[PetSlot(0)]==initial
+        if owned: check_owner(s,"initial_reload")
         # Explicit test placement, not a historical route.
         s=replace(s,player_position=position)
         reports=[]
@@ -139,6 +197,7 @@ def run(archive,exe):
             if gains:
                 assert pet.growth!=before.growth
                 assert pet.growth.variable_ai==min(10000,before.growth.variable_ai+500*gains)
+            if owned: check_owner(s,"battle_"+str(len(reports)+1))
             reports.append(dict(enemy=120,enemy_level=3,source_reward=reward,pet_award=award,
                 levels_gained=gains,level=level,exp=rem,next_exp=exp.threshold(level),
                 growth_identity_preserved=True))
@@ -147,6 +206,34 @@ def run(archive,exe):
         c.save_game("grown",s)
         resumed=c.continue_game("grown")
         assert resumed.player_state.pets[PetSlot(0)]==pet
+        if owned:
+            check_owner(resumed,"grown_reload")
+            assert loyalty_checks[-1]["current_loyalty"]==loyalty_checks[-2]["current_loyalty"]
+            assert loyalty_checks[-1]["controlled_charm_loyalty"]==loyalty_checks[-2]["controlled_charm_loyalty"]
+            assert loyalty_checks[-1]["variable_ai"]>loyalty_checks[0]["variable_ai"]
+            try:
+                read_owned_pet_loyalty(resumed,slot=PetSlot(0),owner={**owner,"key":"other"},
+                    effective_charm=resumed.player_state.character.fields["charm"],
+                    enemybase_runtime=masters.templates)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("wrong owner accepted after battle")
+    if owned:
+        accepted=evidence("recovered25-starter-candidate-battle")
+        assert reports==accepted["battle_results"]
+        return dict(schema="stoneage.pet.recovered25.starter_owned_battle.r1",
+            previous_battle_results_reproduced=True,battle_results=reports,
+            ownership_and_growth_checks=loyalty_checks,wrong_owner_rejected_after_reload=True,
+            native_numeric_birth_verified_in_prior_receipt=True,
+            native_status_and_skill_identity_retained=True,controlled_query_effective_charm=2,
+            owned_factory_executed=True,initial_save_reload=True,grown_save_reload=True,
+            controlled_player_level=35,controlled_map_placement=True,
+            controlled_ride_selection=True,controlled_hp_and_rng=True,
+            original_startup_loyalty_refresh_timing_verified=False,
+            stable_encounter_admission=False,full_original_process_started=False,
+            historical_official_deployment_verified=False,original_assets_published=False,
+            official_closures=0,npc_locked=True)
     return dict(schema="stoneage.pet.recovered25.starter_candidate_battle.r1",
         prior_candidate_sha256=sha256((ROOT/"evidence/source-screen/recovered25-starter-new-game-candidate-run.json").read_bytes()).hexdigest(),
         starter_enemy=initial.variant_id.value,starter_template=initial.template_id.value,
@@ -161,4 +248,5 @@ def run(archive,exe):
 
 if __name__=="__main__":
     p=ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(run(a.archive,a.exe),sort_keys=True))
+    p.add_argument("--owned",action="store_true")
+    a=p.parse_args();print(json.dumps(run(a.archive,a.exe,owned=a.owned),sort_keys=True))
