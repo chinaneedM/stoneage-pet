@@ -361,5 +361,71 @@
     "live_world_executed": false,
     "official_closures": 0,
     "next": "Qualify CHAR_ObjectDelete's actual getter and notification dependency arguments, including type 4 special handling and two tail jumps to endObjectOne; join native bodies without stubbing map removal. Observe failure order and original returns, then join native pickup roster restoration. Preserve exact existing report regression."
+  },
+  "native_char_object_delete": {
+    "pr": 502,
+    "head": "0c26ffb85ed5b712b46200dfb393963a064aaf6a",
+    "merge": "11cbf1dd9536f1fff7ad40d77b72855381b9326f",
+    "run": 48108832461,
+    "job": 147627912649,
+    "conclusion": "success",
+    "first_failure": {
+      "head": "ea4cc5c45e9469395fbaea012ff231b2cd93fdeb",
+      "run": 48106892827,
+      "job": 147620968500,
+      "artifact": 16189065994,
+      "zip_bytes": 184,
+      "zip_sha256": "ea7bdb460883de80a22a89de2a7d67999d071ddbb8c5b684fdd79d65acc8395b",
+      "member_bytes": 0,
+      "independent_crc_verified": true,
+      "reason": "incorrect nonzero-offset word assumption, no report emitted"
+    },
+    "artifact": {
+      "id": 16190142289,
+      "zip_bytes": 2119,
+      "zip_sha256": "3cbd63f0bdc3d5eb8e2391dc1484ccfab5aa7e5eef3486be3764fff82802fd3e",
+      "raw_path": "evidence/source-screen/recovered25-native-char-object-delete-observation.jsonl",
+      "raw_bytes": 12098,
+      "raw_sha256": "de6ca4bcb25de3ec0b2c99cf66c1375bf5cbc2e4b024644399fbda352f573194",
+      "raw_git_blob": "6eaa023eaa0d219a592a35acafdc0762007c4b0d",
+      "independent_zip_crc_sha_verified": true
+    },
+    "actual_type_field": {
+      "offset": 0,
+      "width": 4,
+      "aliases_use": true,
+      "probe_cases": 4,
+      "field_perturbations": [
+        1,
+        4
+      ]
+    },
+    "char_delete_cases": 10,
+    "gates": {
+      "no_unrelated_state_mutation": true,
+      "notice0_and_notice1_native_join": true,
+      "notice_boundary_identified_before_cleanup": true
+    },
+    "notification_symbol": "CHAR_sendCDArroundChar_Main",
+    "normal_0_1_state_differential_equal": true,
+    "actual_join": [
+      "CHAR_ObjectDelete",
+      "endObjectOne",
+      "MAP_removeObj"
+    ],
+    "type4": "special diagnostics then actual cleanup; initial type4→0",
+    "negative_index": "unmapped read in isolated fixture, no completed return, not proven live crash",
+    "index_at_extent": "controlled notification arguments [0,0,0,4], lower cleanup returns 0, no map call",
+    "controlled_dependencies": [
+      "CHAR_sendCDArroundChar_Main",
+      "freeMemory",
+      "getreent",
+      "fprintf"
+    ],
+    "native_pickup_joined": false,
+    "original_notification_executed": false,
+    "live_world_executed": false,
+    "official_closures": 0,
+    "next": "Join actual native pickup with the verified char/object/map chain, admit real roster setter and record state writes. Apply distinct identity pairs and actual placement object index per join preflight; validate exact first-free roster slot, follow reference, map unlink, object type clear, and unchanged unrelated actors. Stop at any unadmitted post-roster dependency and preserve return boundaries."
   }
 }
