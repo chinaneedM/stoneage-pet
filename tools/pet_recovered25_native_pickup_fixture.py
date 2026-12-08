@@ -21,12 +21,15 @@ OWNER, PET, ACTORS, ROSTER = 1, 2, 9, 0x1CBC
 REMOVE = (0x4f5150, 0x4f52f0, "0b17d9a1a9141912de04cfa52d430d9a3487871640ef0881e9c53cd278c38948")
 
 
-def native_pickup(archive, executable):
+def native_pickup(archive, executable, *, joined=False):
     from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EFLAGS
     raw,take,names,starts,cs = setup(archive,executable)
     admitted_names = {"CHAR_pickupFollowPet","CHAR_CHECKINDEX","CHAR_getCharPetElement",
         "CHAR_getCharPet","CHAR_getWorkInt","CHAR_getInt","CHAR_getIntStrict","CHAR_setWorkInt","CHAR_getChar"}
+    if joined:
+        admitted_names.update({"CHAR_setCharPet","CHAR_setPetUniCode","CHAR_setChar","CHAR_setInt","CHAR_ObjectDelete","endObjectOne","MAP_removeObj",
+                               "OBJECT_getType","OBJECT_getIndex","OBJECT_getFloor","OBJECT_getX","OBJECT_getY","CHECKOBJECT","CHECKOBJECTUSE"})
     windows = []
     for addresses in starts.values():
         ordered = sorted(addresses)
@@ -46,10 +49,23 @@ def native_pickup(archive, executable):
         for e in calls:
             if e["kind"]=="call":
                 edges[e["target"],e["site"]+5] = names[e["target"]]
+    if joined:
+        # Exact source windows independently replayed by pinned capture roster
+        # acceptance, not inferred from the pickup caller alone.
+        for a,b,digest in ((0x431fa0,0x43222b,"b7b21c0307e22e7a22eab2dd9d1518d7f6a158fbb5d8dcaeec3d15181ac4dd20"),
+                           (0x432230,0x4322fb,"beef329978e5836bb9e7ab16709d1d1554da29d6fdc9b72e2564585109a16290")):
+            assert sha256(take(a,b-a)).hexdigest()==digest
+        for lo,hi,digest in (DELETE,ENDOBJECT,REMOVE):
+            assert (lo,hi) in windows and sha256(take(lo,hi-lo)).hexdigest()==digest
     stride,work,strings = capture.CHAR_STRIDE,capture.WORK_OFFSET,capture.STRINGS_OFFSET
+    objbase,objstride=0x2C000000,296
+    target_obj=2
+    tile_index=122*mf.WIDTH+121
+    tile=mf.TILES+4*tile_index
+    sentinel=mf.NODES+0x300
 
     def trial(*, actor=OWNER, selector=PET, follower=PET, full=False, mismatch=False,
-              inactive_pet=False, other_slot=False):
+              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41):
         cpu = Uc(UC_ARCH_X86,UC_MODE_32)
         map_image(cpu,raw)
         cpu.mem_map(POOL,(ACTORS*stride+4095)&~4095)
@@ -70,18 +86,56 @@ def native_pickup(archive, executable):
                 # Synthetic identities: no historical source strings are inferred.
                 word = b"other" if mismatch and a==PET else b"same"
                 cpu.mem_write(rec(a)+strings+64*f,word+b"\0")
-        roster = [3,4,5,6,7] if full else [3,4,-1,5,6]
+        if joined:
+            # All fields differ except the two observed identity pairs.
+            for a in range(1,8):
+                for field in range(7):
+                    cpu.mem_write(rec(a)+strings+64*field,f"actor{a}-field{field}".encode().ljust(63,b"!")+b"\0")
+            def set_identity(a,field,value):
+                cpu.mem_write(rec(a)+strings+64*field,value.ljust(64,b"\0"))
+            set_identity(OWNER,2,b"account-alpha")
+            set_identity(OWNER,0,b"name-beta")
+            set_identity(PET,3,b"account-alpha" if identity_variant not in ("account","swapped") else b"name-beta")
+            set_identity(PET,4,b"name-beta" if identity_variant not in ("name","swapped") else b"account-alpha")
+            set_identity(PET,6,serial_seed)
+            put(0x6bf390,123456789);put(0x5ab4e0,serial_counter)
+            for addr,size in ((objbase,4096),(mf.LOOKUP,0x2000),(mf.TILES,mf.TILE_BYTES),(mf.NODES,0x1000)):
+                cpu.mem_map(addr,size)
+            put(0x5AB250,objbase);put(0x5AB260,4)
+            for oid in (1,2,3):
+                put(objbase+oid*objstride,1)
+                put(objbase+oid*objstride+280,121,122,mf.FLOOR)
+            put(mf.FLOOR_MAX,mf.FLOOR);put(mf.FLOOR_LOOKUP,mf.LOOKUP);put(mf.MAP_RECORDS,mf.RECORD)
+            put(mf.LOOKUP,*([-1]*(mf.FLOOR+1)));put(mf.LOOKUP+4*mf.FLOOR,0)
+            put(mf.RECORD+4,mf.WIDTH,mf.HEIGHT);put(mf.RECORD+0x54,mf.TILES)
+            put(mf.NEW,target_obj,0)
+            if occupied:
+                put(mf.OLD,1,mf.NEW);put(tile,mf.OLD)
+            else:put(tile,mf.NEW)
+            put(sentinel,99,0);put(tile+4,sentinel)
+            initial_map=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
+            initial_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
+            initial_records=bytes(cpu.mem_read(mf.LOOKUP,0x2000))
+            initial_objects=bytes(cpu.mem_read(objbase,4096))
+            put(rec(PET)+20,mf.FLOOR,121,122)
+            # Observed post-placement state from accepted report; the fixture
+            # does not execute the forward placement within this trial.
+            put(rec(PET)+8392,1,0)
+            put(rec(PET)+336,1)
+        roster = [3,4,5,6,7] if full else [-1]*5 if empty_roster else [3,4,-1,5,6]
         if other_slot:
             roster[0]=PET
         put(rec(OWNER)+ROSTER,*roster)
         put(rec(OWNER)+work+0x74*4,follower)
-        put(rec(PET)+work+0x46*4,7)
+        put(rec(PET)+work+0x46*4,target_obj if joined else 7)
         before = bytes(cpu.mem_read(POOL,ACTORS*stride))
         sp = STACK+0xD000
         put(sp,STOP,actor,selector)
         cpu.reg_write(UC_X86_REG_ESP,sp)
         cpu.reg_write(UC_X86_REG_EFLAGS,2)
         writes,controlled,stops,entered = [],[],[],[]
+        map_writes,obj_writes,freed,map_calls,delete_calls=[],[],[],[],[]
+        serial_writes,serial_adapters=[],[]
         def cstring(addr):
             for length in range(64):
                 b=bytes(cpu.mem_read(addr+length,1))
@@ -89,6 +143,15 @@ def native_pickup(archive, executable):
             raise ValueError("unterminated fixture compare")
         def write(_machine,_access,addr,size,val,_data):
             if STACK <= addr <= STACK+STACK_SIZE-size: return
+            if joined and addr==0x5ab4e0:
+                assert size==4
+                serial_writes.append([get(addr)[0],val&0xffffffff]);return
+            if joined and addr in (tile,mf.OLD+4,mf.NEW+4):
+                assert size==4
+                map_writes.append([addr,get(addr)[0],val&0xffffffff]);return
+            if joined and addr==objbase+target_obj*objstride:
+                assert size==4
+                obj_writes.append([get(addr)[0],val&0xffffffff]);return
             if not (POOL <= addr <= POOL+ACTORS*stride-size and size==4):
                 raise ValueError(f"pickup unexpected write {addr:#x}/{size}")
             a,offset=divmod(addr-POOL,stride)
@@ -97,6 +160,11 @@ def native_pickup(archive, executable):
                            "after":struct.unpack("<i",struct.pack("<I",val&0xffffffff))[0]})
         def dispatch(machine,addr,size,_data):
             if addr in instructions:
+                if joined and addr in (DELETE[0],ENDOBJECT[0],REMOVE[0]):
+                    cur=machine.reg_read(UC_X86_REG_ESP)
+                    assert STACK<=cur<=STACK+STACK_SIZE-20
+                    if addr==REMOVE[0]:map_calls.append(list(get(cur+4,4)))
+                    else:delete_calls.append([addr,get(cur+4)[0]])
                 if addr in names and names[addr]&admitted_names:
                     entered.append({"address":addr,"aliases":sorted(names[addr])})
                 return
@@ -109,6 +177,49 @@ def native_pickup(archive, executable):
                 label,value="getreent",STACK+0x200
             elif "fprintf" in aliases:
                 label,value="fprintf",0
+            elif joined and "CHAR_sendCDArroundChar_Main" in aliases and addr==4436560:
+                assert args[:4]==[mf.FLOOR,121,122,target_obj]
+                label,value="controlled_delete_notification",notice_return
+            elif joined and "freeMemory" in aliases:
+                assert args[0]==mf.NEW and not freed
+                freed.append(args[0]);label,value="freeMemory",0
+            elif joined and addr in (0x404e80,0x4062a0,0x55ae10,0x55b000,0x55af70,0x55b150) and aliases:
+                # Reuse the independently verified capture-roster ABI, with
+                # strict destination guards and explicit controlled dependency
+                # trace. No generic dependency return is admitted.
+                label=sorted(aliases)[0]
+                def safe_write(dest,payload):
+                    in_stack=STACK<=dest<=STACK+STACK_SIZE-len(payload)
+                    in_serial=rec(PET)+strings+384<=dest<=rec(PET)+strings+448-len(payload)
+                    in_identity=rec(PET)+strings+192<=dest<=rec(PET)+strings+320-len(payload)
+                    assert in_stack or in_serial or in_identity,(hex(dest),len(payload))
+                    previous=bytes(cpu.mem_read(dest,len(payload)))
+                    cpu.mem_write(dest,payload)
+                    serial_adapters.append({"symbol":label,"dest":dest,"before_hex":previous.hex(),"after_hex":payload.hex()})
+                if addr==0x404e80:
+                    value=2
+                elif addr==0x55ae10:
+                    if args[0]:safe_write(args[0],struct.pack("<I",123456789))
+                    value=123456789
+                elif addr==0x55b000:
+                    dest,fmt,timestamp,sep,server,counter=get(cur+4,6)
+                    assert cstring(fmt)==b"%ld%s%d%d"
+                    assert timestamp==123456789 and server==2 and 0<=counter<=999
+                    payload=b"%d%s%d%d"%(timestamp,cstring(sep),server,counter)
+                    safe_write(dest,payload+b"\0");value=len(payload)
+                elif addr==0x4062a0:
+                    dest,capacity,source=args[:3]
+                    assert 0<capacity<=64
+                    safe_write(dest,cstring(source)[:capacity-1]+b"\0");value=dest
+                elif addr==0x55af70:
+                    source,needle=args[:2]
+                    assert 0<=needle<=255
+                    at=cstring(source).find(bytes([needle]));value=source+at if at>=0 else 0
+                else:
+                    dest,source,count=args[:3]
+                    assert 0<=count<=64
+                    safe_write(dest,bytes(cpu.mem_read(source,count)));value=dest
+                serial_adapters.append({"symbol":label,"address":addr,"return_site":ret,"result":value})
             elif "strcmp" in aliases:
                 label="strcmp"
                 left,right=cstring(args[0]),cstring(args[1])
@@ -129,12 +240,62 @@ def native_pickup(archive, executable):
         except (UcError,ValueError) as e: error=str(e)
         returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and error is None
         after=bytes(cpu.mem_read(POOL,ACTORS*stride))
-        return {"args":[actor,selector],"initial_follower":follower,"initial_roster":roster,
+        result={"args":[actor,selector],"initial_follower":follower,"initial_roster":roster,
             "returned":returned,"eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None,
             "stops":stops,"error":error,"writes":writes,"controlled":controlled,"native_entries":entered,
             "roster_after":list(get(rec(OWNER)+ROSTER,5)),"follower_after":get(rec(OWNER)+work+0x74*4)[0],
             "pet_object_after":get(rec(PET)+work+0x46*4)[0],
             "unrelated_records_unchanged":all(before[a*stride:(a+1)*stride]==after[a*stride:(a+1)*stride] for a in range(ACTORS) if a not in (OWNER,PET))}
+        if joined:
+            final_map=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
+            final_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
+            final_objects=bytes(cpu.mem_read(objbase,4096))
+            chain,seen=[],set();node=get(tile)[0]
+            while node:
+                assert node in (mf.OLD,mf.NEW) and node not in seen
+                seen.add(node);obj,node=get(node,2);chain.append(obj)
+            result.update(identity_variant=identity_variant,notice_return=notice_return,
+                          serial_before=serial_seed.decode("ascii"),serial_after=cstring(rec(PET)+strings+384).decode("ascii"),
+                          serial_counter_before=serial_counter,serial_counter_after=get(0x5ab4e0)[0],serial_writes=serial_writes,serial_adapters=serial_adapters,
+                          initial_tile_chain=[1,2] if occupied else [2],tile_chain=chain,
+                          object_type_after=get(objbase+target_obj*objstride)[0],map_calls=map_calls,delete_calls=delete_calls,
+                          object_writes=obj_writes,map_writes=map_writes,freed=freed,
+                          unrelated_map_unchanged=initial_map[:4*tile_index]==final_map[:4*tile_index] and initial_map[4*(tile_index+1):]==final_map[4*(tile_index+1):],
+                          unrelated_node_bytes_unchanged=all(initial_nodes[i:i+4]==final_nodes[i:i+4] for i in range(0,0x1000,4) if i not in (mf.OLD-mf.NODES+4,mf.NEW-mf.NODES+4)),
+                          map_records_unchanged=initial_records==bytes(cpu.mem_read(mf.LOOKUP,0x2000)),
+                          unrelated_object_bytes_unchanged=all(initial_objects[i:i+4]==final_objects[i:i+4] for i in range(0,4096,4) if i!=target_obj*objstride))
+        return result
+    if joined:
+        cases={"empty_explicit":trial(empty_roster=True),"empty_implicit":trial(empty_roster=True,selector=-1),
+               "middle_occupied_notice0":trial(occupied=True,notice_return=0),"middle_occupied_notice1":trial(occupied=True,notice_return=1),
+               "account_mismatch":trial(identity_variant="account"),"name_mismatch":trial(identity_variant="name"),
+               "swapped_fields":trial(identity_variant="swapped"),"full_roster":trial(full=True,occupied=True),
+               "invalid_owner":trial(actor=-1),"stale_implicit":trial(selector=-1,follower=8),
+               "empty_serial":trial(empty_roster=True,serial_seed=b""),
+               "serial_wrap":trial(occupied=True,serial_seed=b"",serial_counter=999)}
+        success=("empty_explicit","empty_implicit","middle_occupied_notice0","middle_occupied_notice1","empty_serial","serial_wrap")
+        mismatch=("account_mismatch","name_mismatch","swapped_fields")
+        def restored(c):
+            expected=list(c["initial_roster"]);expected[expected.index(-1)]=PET
+            return (c["error"] is None and c["roster_after"]==expected and c["follower_after"]==-1
+                    and c["delete_calls"]==[[DELETE[0],target_obj],[ENDOBJECT[0],target_obj]]
+                    and c["map_calls"]==[[mf.FLOOR,121,122,target_obj]] and c["freed"]==[mf.NEW]
+                    and c["object_type_after"]==0 and c["tile_chain"]==[x for x in c["initial_tile_chain"] if x!=target_obj])
+        def unchanged_map(c):
+            return (not c["delete_calls"] and not c["map_calls"] and not c["freed"]
+                    and c["object_type_after"]==1 and c["tile_chain"]==c["initial_tile_chain"]
+                    and c["roster_after"]==c["initial_roster"])
+        gates={"original_roster_map_object_join":all(restored(cases[k]) for k in success),
+               "distinct_identity_mismatches_complete_refusal":all(unchanged_map(cases[k]) and cases[k]["returned"] and cases[k]["eax"]==0 and cases[k]["follower_after"]==-1 for k in mismatch),
+               "full_roster_no_delete_before_named_notification":unchanged_map(cases["full_roster"]) and cases["full_roster"]["follower_after"]==PET and len(cases["full_roster"]["stops"])==1 and "CHAR_talkToCli" in cases["full_roster"]["stops"][0]["aliases"],
+               "invalid_and_stale_no_delete":all(unchanged_map(cases[k]) and cases[k]["returned"] and cases[k]["eax"]==0 for k in ("invalid_owner","stale_implicit")),
+               "unrelated_state_preserved":all(all(c[k] for k in ("unrelated_records_unchanged","unrelated_map_unchanged","unrelated_node_bytes_unchanged","map_records_unchanged","unrelated_object_bytes_unchanged")) for c in cases.values())}
+        return {"schema":"stoneage.pet.recovered25.native_pickup_roster_map_join.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,"windows":fingerprints,"cases":cases,"gates":gates,
+                "post_roster_dependencies_observational_only":True,"forward_executed_in_same_machine":False,
+                "original_notification_executed":False,"controlled_strcmp_notification_free_diagnostics":True,
+                "serial_dependency_adapters_controlled":True,"failed_predecessor":{"head":"3dde506f404895a6b2288917b938ade20e1b9fde","run":48109716245,"job":147631088755,"artifact":16189484524,"reason":"stopped before actual CHAR_setPetUniCode; roster gate false"},
+                "live_world_executed":False,"official_closures":0,"npc_locked":True}
     cases={"explicit":trial(),"implicit":trial(selector=-1),
            "invalid_owner":trial(actor=-1),"inactive_owner":trial(actor=0),
            "owner_upper_bound":trial(actor=ACTORS),
@@ -439,16 +600,17 @@ if __name__=="__main__":
     parser.add_argument("--map-removal",action="store_true")
     parser.add_argument("--object-removal",action="store_true")
     parser.add_argument("--char-object-removal",action="store_true")
+    parser.add_argument("--pickup-join",action="store_true")
     args=parser.parse_args()
-    assert sum((args.map_removal,args.object_removal,args.char_object_removal))<=1
-    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe)
+    assert sum((args.map_removal,args.object_removal,args.char_object_removal,args.pickup_join))<=1
+    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe,joined=args.pickup_join)
     print(json.dumps(result,sort_keys=True),flush=True)
     assert all(result["gates"].values()),result["gates"]
     # Strict checks established by independent readback of PR498. Keep the
     # exact prior report bytes unchanged; do not interpret an arbitrary stop
     # as an observed refusal.
     c=result["cases"]
-    if not args.map_removal and not args.object_removal and not args.char_object_removal:
+    if not args.map_removal and not args.object_removal and not args.char_object_removal and not args.pickup_join:
         for key in ("invalid_owner","inactive_owner","owner_upper_bound","stale_explicit","stale_implicit","inactive_pet","identity_mismatch"):
             assert c[key]["returned"] and c[key]["eax"]==0 and not c[key]["stops"],key
         assert c["full_roster"]["stops"][0]["aliases"]==["CHAR_talkToCli"] and not c["full_roster"]["writes"]

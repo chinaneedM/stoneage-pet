@@ -312,9 +312,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --char-object-removal | tee /tmp/derived/pet-native-char-object-delete.json
+          test "$(sha256sum /tmp/derived/pet-native-char-object-delete.json | awk '{print $1}')" = 'de6ca4bcb25de3ec0b2c99cf66c1375bf5cbc2e4b024644399fbda352f573194'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-char-object-delete
           path: /tmp/derived/pet-native-char-object-delete.json
+          if-no-files-found: ignore
+
+      - name: Join original pickup roster update and map cleanup using distinct identity pairs
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-join | tee /tmp/derived/pet-native-pickup-roster-map-join.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-roster-map-join
+          path: /tmp/derived/pet-native-pickup-roster-map-join.json
           if-no-files-found: ignore
