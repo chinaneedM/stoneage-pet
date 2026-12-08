@@ -267,6 +267,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-pickup-fixture.json
+          test "$(sha256sum /tmp/derived/pet-native-pickup-fixture.json | awk '{print $1}')" = '1832bf03e131e4756c781ad64f276af25878ae5be03e6ea68a177ebf369bd3aa'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -281,9 +282,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --map-removal | tee /tmp/derived/pet-native-map-removal.json
+          test "$(sha256sum /tmp/derived/pet-native-map-removal.json | awk '{print $1}')" = 'fb5703c7e10ed17a7cf96ef4a07dbf7ddcdf720f0f8524cc4f50556aa79ba1d4'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-map-removal
           path: /tmp/derived/pet-native-map-removal.json
+          if-no-files-found: ignore
+
+      - name: Join actual endObjectOne and MAP_removeObj in object and map fixture
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --object-removal | tee /tmp/derived/pet-native-object-map-unlink.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-object-map-unlink
+          path: /tmp/derived/pet-native-object-map-unlink.json
           if-no-files-found: ignore
