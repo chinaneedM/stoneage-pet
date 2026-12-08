@@ -229,7 +229,9 @@ class LoaderObservation:
                 "record_int_prefix": self.ints(pointer+index*stride, prefix_length)}
 
 
-def derive(archive, exe, *, complete=False):
+def derive(archive, exe, *, complete=False, capture_report=None):
+    if capture_report is not None and not complete:
+        raise ValueError("capture requires complete loaded-master creator return")
     from unicorn import Uc, UC_ARCH_X86, UC_HOOK_BLOCK, UC_MODE_32
 
     proof = preflight(archive, exe)
@@ -323,6 +325,12 @@ def derive(archive, exe, *, complete=False):
                       accepted_bridge_git_blob=blob, creation=creation,
                       equipment_or_drop_cases_verified=False,
                       natural_rng_distribution_verified=False)
+    if capture_report is not None:
+        from tools.pet_recovered25_wild_to_owned_capture import derive_loaded_capture
+        source_record = bytes(continuation.cpu.mem_read(
+            continuation.record(continuation.index), capture.CHAR_STRIDE))
+        result = derive_loaded_capture(raw, source_record, report)
+        capture_report.write_text(json.dumps(result, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     return report
 
 
@@ -332,8 +340,11 @@ def main():
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--complete", action="store_true",
                         help="extend exact loaded master replay to ordinary creator return")
+    parser.add_argument("--capture-report", type=Path,
+                        help="also replay capture from the complete real generated record")
     args = parser.parse_args()
-    print(json.dumps(derive(args.archive, args.exe, complete=args.complete), indent=2, sort_keys=True))
+    print(json.dumps(derive(args.archive, args.exe, complete=args.complete,
+                            capture_report=args.capture_report), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

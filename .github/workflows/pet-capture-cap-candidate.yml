@@ -1,0 +1,24 @@
+name: PET capture cap candidate offline
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_capture_cap_candidate.py'
+      - 'tests/test_pet_recovered25_capture_cap_candidate.py'
+      - '.github/workflows/pet-capture-cap-candidate.yml'
+      - 'evidence/source-screen/recovered25-wild-to-owned-capture.json'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate candidate arithmetic and accepted controlled evidence
+        run: python -m unittest discover -s tests -p test_pet_recovered25_capture_cap_candidate.py -v
