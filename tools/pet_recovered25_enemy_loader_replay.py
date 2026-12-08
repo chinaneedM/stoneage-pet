@@ -45,7 +45,7 @@ TABLES = (
 )
 
 
-def code_boundaries(raw):
+def code_boundaries(raw, *, windows=NATIVE_WINDOWS, helpers=PARSER_HELPERS, builtins=BUILTINS):
     starts = defaultdict(set)
     functions = defaultdict(set)
     by_address = defaultdict(set)
@@ -53,33 +53,35 @@ def code_boundaries(raw):
         by_address[address].add(name)
         if name.startswith("_") and (kind & 0x20 or storage in (2, 3)):
             starts[section].add(address)
-        if name in PARSER_HELPERS or name in BUILTINS:
+        if name in helpers or name in builtins:
             functions[name].add((address, section))
 
     adapters = {}
-    allowed = [(begin, end) for begin, end, _ in NATIVE_WINDOWS.values()]
+    allowed = [(begin, end) for begin, end, _ in windows.values()]
     for name, matches in functions.items():
         if len(matches) != 1:
             raise ValueError(f"ambiguous parser boundary {name}")
         address, section = next(iter(matches))
-        if name in PARSER_HELPERS:
+        if name in helpers:
             allowed.append((address, min(candidate for candidate in starts[section] if candidate > address)))
         else:
-            adapters[address] = BUILTINS[name]
+            adapters[address] = builtins[name]
     return tuple(allowed), adapters, by_address
 
 
 class LoaderObservation:
-    def __init__(self, cpu, allowed, adapters, names):
+    def __init__(self, cpu, allowed, adapters, names, *, heap_size=HEAP_SIZE):
         self.cpu = cpu
         self.allowed = allowed
         self.adapters = adapters
         self.names = names
         self.cursor = HEAP
+        self.heap_end = HEAP + heap_size
         self.allocations = {}
         self.calls = Counter()
         self.active = None
         self.last_block = None
+        self.block_limits = {}
 
     def ints(self, address, count=1):
         return struct.unpack(f"<{count}i", self.cpu.mem_read(address, 4 * count))
@@ -136,7 +138,7 @@ class LoaderObservation:
         return 0
 
     def allocate(self, size):
-        if not 0 < size <= HEAP_SIZE or self.cursor+size > HEAP+HEAP_SIZE:
+        if size <= 0 or self.cursor+size > self.heap_end:
             raise ValueError(f"unexpected loader allocation size {size}")
         start = self.cursor
         self.allocations[start] = size
@@ -164,9 +166,9 @@ class LoaderObservation:
         return len(self.cstr(source))
 
     def hook(self, _machine, address, size, _data):
-        from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
-
         if address in self.adapters:
+            from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
+
             index = self.cpu.reg_read(UC_X86_REG_ESP)
             name, argc = self.adapters[address]
             return_address = self.ints(index)[0]
@@ -178,13 +180,20 @@ class LoaderObservation:
             self.cpu.reg_write(UC_X86_REG_EAX, value & 0xffffffff)
             self.cpu.reg_write(UC_X86_REG_EIP, return_address)
             return
-        if not any(lo <= address and address+size <= hi for lo, hi in self.allowed):
-            prev = self.last_block
+        end = self.block_limits.get(address)
+        if end is None:
+            end = max((hi for lo, hi in self.allowed if lo <= address < hi), default=0)
+            self.block_limits[address] = end
+        if address+size > end:
             raise ValueError(f"native loader left admitted code at {address:#x} "
-                             f"{sorted(self.names[address])}, preceding block={prev}")
-        self.last_block = hex(address)
+                             f"{sorted(self.names[address])}, preceding block={self.last_block}")
+        self.last_block = address
 
     def load(self, name, path, content):
+        return self.run_loader(name, NATIVE_WINDOWS[name][0], path, content)
+
+    def run_loader(self, name, entry, path, content, *, expected_allocations=1,
+                   instruction_limit=250_000_000, minimum_stream_bytes=None):
         from unicorn import UcError
         from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -199,15 +208,17 @@ class LoaderObservation:
         self.cpu.mem_write(sp, struct.pack("<II", STOP, PATH))
         self.cpu.reg_write(UC_X86_REG_ESP, sp)
         try:
-            self.cpu.emu_start(NATIVE_WINDOWS[name][0], STOP, count=250_000_000)
+            self.cpu.emu_start(entry, STOP, count=instruction_limit)
         except UcError as exc:
             pc = self.cpu.reg_read(UC_X86_REG_EIP)
             raise ValueError(f"{name} fault at {pc:#x}; adapters={dict(self.calls)}") from exc
         return_value = self.cpu.reg_read(UC_X86_REG_EAX)
+        if minimum_stream_bytes is None:
+            minimum_stream_bytes = len(content)*2
         if ((self.cpu.reg_read(UC_X86_REG_EIP), self.cpu.reg_read(UC_X86_REG_ESP)) != (STOP, sp+4)
-                or self.active is not None or not return_value or self.calls["allocate"] != 1
+                or self.active is not None or not return_value or self.calls["allocate"] != expected_allocations
                 or self.calls["open_file"] != 1 or self.calls["seek_file"] != 1
-                or self.calls["close_file"] != 1 or self.bytes_read < len(content)*2):
+                or self.calls["close_file"] != 1 or self.bytes_read < minimum_stream_bytes):
             raise AssertionError(f"{name} incomplete loader return: {return_value}, "
                                  f"adapters={dict(self.calls)}, bytes={self.bytes_read}")
         return {"native_return": return_value, "stream_bytes_read": self.bytes_read,
