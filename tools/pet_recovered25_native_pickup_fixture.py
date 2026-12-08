@@ -21,7 +21,8 @@ OWNER, PET, ACTORS, ROSTER = 1, 2, 9, 0x1CBC
 REMOVE = (0x4f5150, 0x4f52f0, "0b17d9a1a9141912de04cfa52d430d9a3487871640ef0881e9c53cd278c38948")
 
 
-def native_pickup(archive, executable, *, joined=False):
+def native_pickup(archive, executable, *, joined=False, post_status=False, baseline=None):
+    assert not post_status or joined and baseline is not None
     from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP, UC_X86_REG_EFLAGS
     raw,take,names,starts,cs = setup(archive,executable)
@@ -65,7 +66,7 @@ def native_pickup(archive, executable, *, joined=False):
     sentinel=mf.NODES+0x300
 
     def trial(*, actor=OWNER, selector=PET, follower=PET, full=False, mismatch=False,
-              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41):
+              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41, status_return=0):
         cpu = Uc(UC_ARCH_X86,UC_MODE_32)
         map_image(cpu,raw)
         cpu.mem_map(POOL,(ACTORS*stride+4095)&~4095)
@@ -136,6 +137,7 @@ def native_pickup(archive, executable, *, joined=False):
         writes,controlled,stops,entered = [],[],[],[]
         map_writes,obj_writes,freed,map_calls,delete_calls=[],[],[],[],[]
         serial_writes,serial_adapters=[],[]
+        status_formats,status_calls=[],[]
         def cstring(addr):
             for length in range(64):
                 b=bytes(cpu.mem_read(addr+length,1))
@@ -183,6 +185,26 @@ def native_pickup(archive, executable, *, joined=False):
             elif joined and "freeMemory" in aliases:
                 assert args[0]==mf.NEW and not freed
                 freed.append(args[0]);label,value="freeMemory",0
+            elif post_status and addr==5615136 and ret in (4678070,4678136) and "snprintf" in aliases:
+                # Exact caller/format, narrow ABI, controlled formatter only.
+                # Neither the third formatter nor actual client notification is admitted.
+                dest,capacity,fmt,slot=args[:4]
+                template=cstring(fmt)
+                assert template in (b"K%d",b"W%d"),(hex(fmt),template)
+                assert capacity==3 and slot==roster.index(-1)
+                assert STACK<=dest<=STACK+STACK_SIZE-capacity
+                payload=template%slot
+                cpu.mem_write(dest,payload+b"\0")
+                status_formats.append({"site":ret-5,"format_pointer":fmt,"format_hex":template.hex(),
+                                       "capacity":capacity,"slot":slot,"payload_hex":payload.hex()})
+                label,value="controlled_status_formatter",len(payload)
+            elif post_status and addr==4425680 and ret in (4678100,4678168) and "CHAR_sendStatusString" in aliases:
+                assert args[0]==OWNER and len(status_formats)==len(status_calls)+1
+                assert STACK<=args[1]<=STACK+STACK_SIZE-3
+                payload=cstring(args[1])
+                assert payload.hex()==status_formats[-1]["payload_hex"]
+                status_calls.append({"site":ret-5,"owner":args[0],"payload_hex":payload.hex(),"controlled_return":status_return})
+                label,value="controlled_status_notice",status_return
             elif joined and addr in (0x404e80,0x4062a0,0x55ae10,0x55b000,0x55af70,0x55b150) and aliases:
                 # Reuse the independently verified capture-roster ABI, with
                 # strict destination guards and explicit controlled dependency
@@ -264,6 +286,8 @@ def native_pickup(archive, executable, *, joined=False):
                           unrelated_node_bytes_unchanged=all(initial_nodes[i:i+4]==final_nodes[i:i+4] for i in range(0,0x1000,4) if i not in (mf.OLD-mf.NODES+4,mf.NEW-mf.NODES+4)),
                           map_records_unchanged=initial_records==bytes(cpu.mem_read(mf.LOOKUP,0x2000)),
                           unrelated_object_bytes_unchanged=all(initial_objects[i:i+4]==final_objects[i:i+4] for i in range(0,4096,4) if i!=target_obj*objstride))
+        if post_status:
+            result.update(status_formats=status_formats,status_calls=status_calls,status_return=status_return)
         return result
     if joined:
         cases={"empty_explicit":trial(empty_roster=True),"empty_implicit":trial(empty_roster=True,selector=-1),
@@ -290,6 +314,41 @@ def native_pickup(archive, executable, *, joined=False):
                "full_roster_no_delete_before_named_notification":unchanged_map(cases["full_roster"]) and cases["full_roster"]["follower_after"]==PET and len(cases["full_roster"]["stops"])==1 and "CHAR_talkToCli" in cases["full_roster"]["stops"][0]["aliases"],
                "invalid_and_stale_no_delete":all(unchanged_map(cases[k]) and cases[k]["returned"] and cases[k]["eax"]==0 for k in ("invalid_owner","stale_implicit")),
                "unrelated_state_preserved":all(all(c[k] for k in ("unrelated_records_unchanged","unrelated_map_unchanged","unrelated_node_bytes_unchanged","map_records_unchanged","unrelated_object_bytes_unchanged")) for c in cases.values())}
+        if post_status:
+            # Add controlled-notification return differentials without changing
+            # the archived baseline cases or the original source fingerprints.
+            cases["empty_status1"]=trial(empty_roster=True,status_return=1)
+            cases["middle_status1"]=trial(occupied=True,status_return=1)
+            success+=("empty_status1","middle_status1")
+            raw_baseline=baseline.read_bytes()
+            assert sha256(raw_baseline).hexdigest()=="0c69ce90c9daec4ad58a66fa98cfaad67b8c4dcf4efa60ab9ff3d0b283db47d7"
+            prior=json.loads(raw_baseline)
+            assert prior["archive_sha256"]==capture.ARCHIVE_SHA and prior["executable_sha256"]==capture.EXE_SHA
+            stable=("roster_after","follower_after","tile_chain","map_calls","delete_calls","map_writes",
+                    "object_writes","freed","object_type_after","serial_after","serial_counter_after")
+            gates["prior_roster_map_serial_state_and_write_prefix_preserved"]=all(
+                all(cases[k][q]==v[q] for q in stable) and cases[k]["writes"][:len(v["writes"])]==v["writes"]
+                for k,v in prior["cases"].items())
+            gates["two_source_formats_and_status_requests"]=all(
+                [bytes.fromhex(v["format_hex"]) for v in cases[k]["status_formats"]]==[b"K%d",b"W%d"]
+                and len(cases[k]["status_calls"])==2
+                and all(v["slot"]==cases[k]["initial_roster"].index(-1) for v in cases[k]["status_formats"])
+                for k in success)
+            gates["refusals_do_not_emit_status_requests"]=all(
+                not cases[k]["status_calls"] and not cases[k]["status_formats"] for k in cases if k not in success)
+            gates["post_status_successful_state"]=all(
+                restored(cases[k]) and cases[k]["pet_object_after"]==-1 and cases[k]["error"] is None
+                and len(cases[k]["stops"])==1 and cases[k]["stops"][0]["aliases"]==["snprintf"]
+                and cases[k]["stops"][0]["return_site"]==4678368 for k in success)
+            gates["status_return_differential"]=all(
+                all(cases[a][key]==cases[b][key] for key in (*stable,"writes","pet_object_after","stops","status_formats"))
+                for a,b in (("empty_explicit","empty_status1"),("middle_occupied_notice0","middle_status1")))
+            gates["unrelated_state_preserved"]=all(all(c[k] for k in ("unrelated_records_unchanged","unrelated_map_unchanged","unrelated_node_bytes_unchanged","map_records_unchanged","unrelated_object_bytes_unchanged")) for c in cases.values())
+            return {"schema":"stoneage.pet.recovered25.native_pickup_post_status.r1","archive_sha256":capture.ARCHIVE_SHA,
+                    "executable_sha256":capture.EXE_SHA,"windows":fingerprints,"cases":cases,"gates":gates,
+                    "baseline_sha256":sha256(raw_baseline).hexdigest(),"original_notification_executed":False,
+                    "third_format_and_log_unadmitted":True,"forward_executed_in_same_machine":False,
+                    "live_world_executed":False,"official_closures":0,"npc_locked":True}
         return {"schema":"stoneage.pet.recovered25.native_pickup_roster_map_join.r1",
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,"windows":fingerprints,"cases":cases,"gates":gates,
                 "post_roster_dependencies_observational_only":True,"forward_executed_in_same_machine":False,
@@ -601,16 +660,18 @@ if __name__=="__main__":
     parser.add_argument("--object-removal",action="store_true")
     parser.add_argument("--char-object-removal",action="store_true")
     parser.add_argument("--pickup-join",action="store_true")
+    parser.add_argument("--pickup-post-status",action="store_true")
+    parser.add_argument("--baseline",type=Path)
     args=parser.parse_args()
-    assert sum((args.map_removal,args.object_removal,args.char_object_removal,args.pickup_join))<=1
-    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe,joined=args.pickup_join)
+    assert sum((args.map_removal,args.object_removal,args.char_object_removal,args.pickup_join,args.pickup_post_status))<=1
+    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe,joined=args.pickup_join or args.pickup_post_status,post_status=args.pickup_post_status,baseline=args.baseline)
     print(json.dumps(result,sort_keys=True),flush=True)
     assert all(result["gates"].values()),result["gates"]
     # Strict checks established by independent readback of PR498. Keep the
     # exact prior report bytes unchanged; do not interpret an arbitrary stop
     # as an observed refusal.
     c=result["cases"]
-    if not args.map_removal and not args.object_removal and not args.char_object_removal and not args.pickup_join:
+    if not args.map_removal and not args.object_removal and not args.char_object_removal and not args.pickup_join and not args.pickup_post_status:
         for key in ("invalid_owner","inactive_owner","owner_upper_bound","stale_explicit","stale_implicit","inactive_pet","identity_mismatch"):
             assert c[key]["returned"] and c[key]["eax"]==0 and not c[key]["stops"],key
         assert c["full_roster"]["stops"][0]["aliases"]==["CHAR_talkToCli"] and not c["full_roster"]["writes"]
