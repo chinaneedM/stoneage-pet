@@ -81,6 +81,8 @@ def derive(archive,exe,*,compound=False,selection=False):
         if selection:
             compound_windows["NPC_EventFile"]=window("NPC_EventFile")
             assert compound_windows["NPC_EventFile"][0]==4890000
+            compound_windows["chkstk"]=window("chkstk")
+            assert compound_windows["chkstk"][0]==5614944
         compound_windows["strcpysafe"]=window("strcpysafe")
         assert compound_windows["strcpysafe"][0]==4219552
         if len(names["ScanOneByte"])==1:
@@ -120,7 +122,7 @@ def derive(archive,exe,*,compound=False,selection=False):
         for key in ("NPC_EventFile","NPC_EventFreeIfCheck"):
             for call in facts[key]["direct_calls"]:
                 for label in call["symbols"]:
-                    if label in ("NPC_Util_GetArgStr","CHAR_setWorkInt","CHAR_getItemIndex","ITEM_CHECKINDEX","ITEM_getInt"):
+                    if label in ("NPC_Util_GetArgStr","CHAR_setWorkInt","CHAR_getItemIndex","ITEM_CHECKINDEX","ITEM_getInt","getreent","fwrite"):
                         selection_calls[(call["site"]+5,call["target"])]=label
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
     pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
@@ -182,8 +184,14 @@ def derive(archive,exe,*,compound=False,selection=False):
                 if selection_call=="NPC_Util_GetArgStr":
                     assert source_projection is not None and a==0
                     payload=source_projection.encode("ascii")+b"\0"
-                    assert len(payload)<=c<=16384 and STACK<=b and b+len(payload)<=stack_top,(a,b,c,len(payload))
+                    assert STACK<=b and len(payload)<=c<=stack_top-b,(a,b,c,len(payload))
                     cpu.mem_write(b,payload);v=b
+                elif selection_call=="getreent":
+                    assert ret-5==4890505
+                    v=TOKEN+0x3000;cpu.mem_write(v,bytes(256))
+                elif selection_call=="fwrite":
+                    assert ret-5==4890542
+                    v=c;event["controlled_no_effect_diagnostic"]=True
                 elif selection_call=="CHAR_setWorkInt":
                     # Source selector resets an NPC interaction scratch field.
                     # Preserve raw words but do not claim real work-field mutation.
@@ -331,7 +339,7 @@ def derive(archive,exe,*,compound=False,selection=False):
             cases.append(result)
         return dict(schema="stoneage.pet.recovered25.helper718_native_ordered_selection.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
             source_quest_git_blob="97edf42813e4457efcae3f28b58d15dead8aff03",source_block_count=16,
-            selector_source_facts=facts["NPC_EventFile"],cases=cases,matched_count=sum(x["matches"] for x in cases),
+            previous_blocked_run=48064608438,selector_source_facts=facts["NPC_EventFile"],cases=cases,matched_count=sum(x["matches"] for x in cases),
             returned_count=sum(x["returned"] for x in cases),controlled_arg_loader_and_work_fields=True,
             controlled_inventory_identity=True,source_numeric_projection_only=True,
             original_file_loading_verified=False,original_item_event_effects_executed=False,
