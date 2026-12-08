@@ -1,0 +1,58 @@
+{
+  "schema": "stoneage.pet.recovered25.getpet_handler_screen.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 435,
+  "source_head": "8a525de22b7a6fddc1dbd35dc8627f456c296ef1",
+  "accepted_merge": "a130c165ee587988b217e317d07de14c321c6236",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48041277638,
+  "job_id": 147390924090,
+  "artifact_id": 16159026570,
+  "zip_bytes": 6266,
+  "zip_sha256": "8cc01ee54af3fc52e343fa00167ed1517805564029f78b38f638c3780af38abc",
+  "raw_path": "evidence/source-screen/recovered25-getpet-handler-screen.json",
+  "raw_bytes": 65398,
+  "raw_sha256": "bbbb247cc211710294db684797ad22450192dfc155135a39f2ab9c8cd9f8cfb0",
+  "raw_git_blob": "327784400ab5210feba2ea9cd4fe031733ac921c",
+  "zip_crc_verified": true,
+  "independent_zip_and_semantic_check": true,
+  "raw_matches_job_log": true,
+  "exact_pr_ci": "success",
+  "native_handler": {
+    "symbol": "NPC_EventAddPet",
+    "entry_va": 4897696,
+    "instruction_count": 307,
+    "instruction_sha256": "7774626147735ce2027fe0861bb16999670656ba2a97a11e344deb91548a9833",
+    "incoming": [
+      "NPC_EventAdd",
+      "NPC_AcceptDel"
+    ],
+    "ordinary_grant_call_va": 4897981,
+    "ordinary_grant_va": 4641904,
+    "observed_direct_calls": [
+      "CHAR_getCharPet",
+      "strchr",
+      "getStringFromIndexWithDelim_body",
+      "rand",
+      "atoi",
+      "ENEMY_getEnemyNum",
+      "ENEMY_getInt",
+      "ENEMY_createPetFromEnemyIndex",
+      "CHAR_complianceParameter",
+      "CHAR_setInt",
+      "CHAR_setMaxExpFromLevel"
+    ]
+  },
+  "ordinary_grant_direct_call_count": 14,
+  "other_npc_grant_callers": [
+    "NPC_EventAddEgg",
+    "NPC_TransmigrationAddPet",
+    "NPC_ActionAddPet"
+  ],
+  "native_getpet_execution_verified": false,
+  "original_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Native bounded replay of GetPet single literal1479 on actual loaded master and controlled roster; full and unknown-instance rejection; observe real instance-index resolution and ordinary grant, then actual NPC effects. Independently inspect NPC_TransmigrationAddPet/NPC_ActionAddPet for helper401 acquisition; no assumed grant."
+}
