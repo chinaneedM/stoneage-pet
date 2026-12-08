@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_enemy_loader_preflight.py'
       - 'tools/pet_recovered25_enemy_loader_replay.py'
       - 'evidence/source-screen/recovered25-enemy-loader*.json'
+      - 'evidence/source-screen/recovered25-loaded-master-creation-return*.json'
       - 'tools/pet_recovered25_wild_birth_preflight.py'
       - 'tools/pet_recovered25_wild_birth_replay.py'
       - 'tools/pet_recovered25_wild_creation_replay.py'
@@ -158,13 +159,13 @@ jobs:
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-enemy-loader-preflight.json
           if test -f evidence/source-screen/recovered25-enemy-loader-preflight.json; then cmp /tmp/derived/pet-enemy-loader-preflight.json evidence/source-screen/recovered25-enemy-loader-preflight.json; fi
-      - name: Execute original loader entries on the configured master files
+      - name: Execute original loader and complete ordinary creator return on real loaded records
         run: |
           set -euo pipefail
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_replay --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-enemy-loader-replay.json
-          if test -f evidence/source-screen/recovered25-enemy-loader-replay.json; then cmp /tmp/derived/pet-enemy-loader-replay.json evidence/source-screen/recovered25-enemy-loader-replay.json; fi
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_replay --complete --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-loaded-master-creation-return.json
+          if test -f evidence/source-screen/recovered25-loaded-master-creation-return.json; then cmp /tmp/derived/pet-loaded-master-creation-return.json evidence/source-screen/recovered25-loaded-master-creation-return.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pet-wild-birth-preflight
@@ -175,5 +176,5 @@ jobs:
             /tmp/derived/pet-wild-creation-return.json
             /tmp/derived/pet-wild-to-owned-capture.json
             /tmp/derived/pet-enemy-loader-preflight.json
-            /tmp/derived/pet-enemy-loader-replay.json
+            /tmp/derived/pet-loaded-master-creation-return.json
           if-no-files-found: error

@@ -112,8 +112,8 @@ def replay(raw, globals_, case, *, continuation=None, loaded=None):
         map_image(cpu,raw)
         enemy_index,template_id=0,88
     else:
-        if continuation is not None:
-            raise ValueError("loaded masters are admitted only to the allocation boundary")
+        if continuation is not None and not getattr(continuation,"supports_loaded_master",False):
+            raise ValueError("continuation is not admitted for loaded masters")
         cpu,enemy_index,template_id=loaded
     scratch=0x20000000
     cpu.mem_map(scratch,0x40000)
@@ -136,6 +136,7 @@ def replay(raw, globals_, case, *, continuation=None, loaded=None):
     cpu.reg_write(UC_X86_REG_FPCW,0x037f)
     roll_iter=iter(case["raw_rand"])
     consumed=[]
+    tail_rng=[]
     calls=Counter()
     snapshot={}
     if continuation is not None:
@@ -161,11 +162,24 @@ def replay(raw, globals_, case, *, continuation=None, loaded=None):
             if not CREATOR<=ret<END:
                 raise ValueError("unexpected adapter caller")
             if address==RAND:
-                try:
-                    value=next(roll_iter)
-                except StopIteration as exc:
-                    raise ValueError("more native RNG calls than fixture input") from exc
-                consumed.append(value)
+                if snapshot and loaded is not None and continuation is not None:
+                    # The exact preflight records two direct rand call sites
+                    # after allocation. Keep them outside the birth fixture.
+                    site=ret-5
+                    if (site not in (0x46c428,0x46c7f0)
+                            or len(consumed)!=len(case["raw_rand"])
+                            or len(tail_rng)>=16):
+                        raise ValueError(f"unadmitted post-allocation RNG at {site:#x}; trace={tail_rng}")
+                    value=RAW_RAND_SCALE-1
+                    tail_rng.append({"call_va":site,"raw_value":value})
+                    import sys
+                    print(f"loaded-master post-allocation RNG {site:#x}: {value}",file=sys.stderr,flush=True)
+                else:
+                    try:
+                        value=next(roll_iter)
+                    except StopIteration as exc:
+                        raise ValueError(f"more native birth RNG calls than fixture input at {ret-5:#x}; allocated={bool(snapshot)}") from exc
+                    consumed.append(value)
             elif address==DEFAULT:
                 record,ident=get(esp+4,2)
                 if ident!=31010 or not scratch<=record<scratch+0x40000:
@@ -220,6 +234,9 @@ def replay(raw, globals_, case, *, continuation=None, loaded=None):
     result={"inputs":case,"offsets":offsets,"allocation":allocation,"native":snapshot}
     if continuation is not None:
         result["creation"]=continuation.result()
+        if loaded is not None:
+            result["creation"]["post_allocation_rng"] = tail_rng
+            result["creation"]["post_allocation_rng_policy"] = "bounded scripted maximum; no distribution claim"
     return result
 
 

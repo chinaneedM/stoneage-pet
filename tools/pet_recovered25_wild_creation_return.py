@@ -28,9 +28,11 @@ WORK_CHAR_WINDOW=(0x42e0e0,0x42e190)
 class CompleteCreation(Creation):
     stop_at_hp=False
 
-    def __init__(self,take,occupied,master_inputs):
+    def __init__(self,take,occupied,master_inputs,*,loaded_variant=None):
         super().__init__(take,occupied)
         self.master_inputs=dict(master_inputs)
+        self.loaded_variant=loaded_variant
+        self.supports_loaded_master=loaded_variant is not None
         self.int_writes={}
         self.char_writes={}
 
@@ -38,6 +40,9 @@ class CompleteCreation(Creation):
         super().initialize(cpu,scratch,case,get,put)
         self.scratch=scratch
         self.get=get
+        if self.loaded_variant is not None:
+            # Real master tables are read-only inputs, not fixture storage.
+            return
         # The original compiled record prefix is already witnessed in the
         # enemy EXP and birth lanes; only the controlled input operands change.
         put(scratch+0x1000+6*4,self.master_inputs["tactics"])
@@ -67,13 +72,24 @@ class CompleteCreation(Creation):
                     raise AssertionError(f"master input {name}: {value} != {expected}")
                 rows[name]={"call_va":call,"key":key,"value":value}
             else:
-                # Controlled string fields are empty. Do not publish original
-                # names or claim nonempty-string behavior.
-                if not self.scratch+0x1000<=value<self.scratch+0x3000:
-                    raise AssertionError("tail string does not originate from variant fixture")
-                if bytes(machine.mem_read(value,1))!=b"\0":
-                    raise AssertionError("expected empty controlled variant string")
-                rows[name]={"call_va":call,"key":key,"source_empty":True}
+                if self.loaded_variant is None:
+                    # Preserve the earlier controlled fixture and output.
+                    if not self.scratch+0x1000<=value<self.scratch+0x3000:
+                        raise AssertionError("tail string does not originate from variant fixture")
+                    if bytes(machine.mem_read(value,1))!=b"\0":
+                        raise AssertionError("expected empty controlled variant string")
+                    rows[name]={"call_va":call,"key":key,"source_empty":True}
+                else:
+                    start,end=self.loaded_variant
+                    if not start<=value<end:
+                        raise AssertionError("tail string is not within the loaded variant")
+                    source=bytes(machine.mem_read(value,end-value))
+                    if b"\0" not in source:
+                        raise AssertionError("unterminated loaded variant string")
+                    source=source.split(b"\0",1)[0]
+                    rows[name]={"call_va":call,"key":key,"source_empty":not source,
+                                "source_offset":value-start,"source_bytes":len(source),
+                                "source_sha256":hashlib.sha256(source).hexdigest()}
         return super().observe(machine,address,size,esp,get,put)
 
     def result(self):
