@@ -44,7 +44,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
         from hashlib import sha1
         self.assertEqual(len(raw),receipt["raw_bytes"])
         self.assertEqual(sha256(raw).hexdigest(),receipt["raw_sha256"])
-        self.assertEqual(sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest(),receipt["raw_git_blob"])
+        self.assertEqual(sha1(b"blob "+str(len(raw)).encode()+bytes(1)+raw).hexdigest(),receipt["raw_git_blob"])
         self.assertTrue(receipt["crc_verified"] and receipt["raw_matches_job_log"])
         report = json.loads(raw)
         self.assertEqual((report["floor"],report["area"],report["capture_group"],
