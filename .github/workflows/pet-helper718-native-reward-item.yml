@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_helper718_native_reward_item.py'
+      - 'tools/pet_recovered25_native_inventory_record.py'
       - '.github/workflows/pet-helper718-native-reward-item.yml'
 permissions:
   contents: read
@@ -117,8 +118,16 @@ jobs:
           "$RUNNER_TEMP/reward-item/bin/pip" install capstone==5.0.3 unicorn==2.1.4
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/reward-item/bin/python" -m tools.pet_recovered25_helper718_native_reward_item --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-reward-item.json
+          cmp /tmp/derived/helper718-native-reward-item.json evidence/source-screen/recovered25-helper718-native-reward-item-boundary.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/reward-item/bin/python" -m tools.pet_recovered25_native_inventory_record --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-inventory-record.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-helper718-native-reward-item
           path: /tmp/derived/helper718-native-reward-item.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-inventory-record
+          path: /tmp/derived/native-inventory-record.json
           if-no-files-found: error
