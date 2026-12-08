@@ -14,9 +14,11 @@ import struct
 from tools import stoneage_capture_roster_source as capture
 from tools.pet_recovered25_enemy_loader_preflight import derive as preflight
 from tools.pet_recovered25_wild_birth_preflight import code_symbols, sha
-from tools.pet_recovered25_wild_birth_replay import map_image, symbols
+from tools.pet_recovered25_wild_birth_replay import (
+    CREATOR, END, RAW_ROLLS, map_image, replay, symbols,
+)
 
-STACK = 0x20000000
+STACK = 0x24000000
 HEAP = 0x21000000
 HEAP_SIZE = 0x1000000
 STOP = STACK + 0x80
@@ -24,13 +26,10 @@ BOOTSTRAP = STACK + 0x400
 PATH = STACK + 0x800
 HANDLE = STACK + 0xc00
 BUILTINS = {
-    "_fopen": "open_file", "_fgets": "read_line", "_fseek": "seek_file",
-    "_fclose": "close_file", "_allocateMemory": "allocate",
-    "___getreent": "get_reent", "_fprintf": "log", "_fwrite": "write_log",
-    "_atoi": "atoi", "_strcpy": "strcpy", "_strncpy": "strncpy",
-    "_strlen": "strlen", "_strchr": "strchr", "_strstr": "strstr",
-    "_memcmp": "memcmp", "_memcpy": "memcpy", "_memmove": "memcpy",
-    "_memset": "memset",
+    "_fopen": ("open_file", 2), "_fgets": ("read_line", 3), "_fseek": ("seek_file", 3),
+    "_fclose": ("close_file", 1), "_allocateMemory": ("allocate", 1),
+    "___getreent": ("get_reent", 0), "_fprintf": ("log", 0), "_atoi": ("atoi", 1),
+    "_strcpy": ("strcpy", 2), "_strlen": ("strlen", 1),
 }
 PARSER_HELPERS = {
     "_dchop", "_replaceString", "_getStringFromIndexWithDelim_body",
@@ -80,7 +79,6 @@ class LoaderObservation:
         self.allocations = {}
         self.calls = Counter()
         self.active = None
-        self.loads = []
         self.last_block = None
 
     def ints(self, address, count=1):
@@ -151,9 +149,6 @@ class LoaderObservation:
     def log(self):
         return 0
 
-    def write_log(self, _buffer, _size, count, _stream):
-        return count
-
     def atoi(self, source):
         match = re.match(rb"\s*([+-]?[0-9]+)", self.cstr(source))
         value = int(match[1]) if match else 0
@@ -165,52 +160,20 @@ class LoaderObservation:
         self.cpu.mem_write(destination, self.cstr(source)+b"\0")
         return destination
 
-    def strncpy(self, destination, source, size):
-        if not 0 <= size <= 4096:
-            raise ValueError("unexpected strncpy size")
-        data = bytes(self.cpu.mem_read(source, size)).split(b"\0", 1)[0]
-        self.cpu.mem_write(destination, data.ljust(size, b"\0"))
-        return destination
-
     def strlen(self, source):
         return len(self.cstr(source))
-
-    def strchr(self, source, character):
-        position = (self.cstr(source)+b"\0").find(bytes((character & 255,)))
-        return source+position if position >= 0 else 0
-
-    def strstr(self, source, target):
-        position = self.cstr(source).find(self.cstr(target))
-        return source+position if position >= 0 else 0
-
-    def memcmp(self, first, second, size):
-        a, b = (bytes(self.cpu.mem_read(ptr, size)) for ptr in (first, second))
-        return (a > b) - (a < b)
-
-    def memcpy(self, destination, source, size):
-        if not 0 <= size <= HEAP_SIZE:
-            raise ValueError("unexpected memcpy size")
-        self.cpu.mem_write(destination, bytes(self.cpu.mem_read(source, size)))
-        return destination
-
-    def memset(self, destination, value, size):
-        if not 0 <= size <= HEAP_SIZE:
-            raise ValueError("unexpected memset size")
-        self.cpu.mem_write(destination, bytes((value & 255,))*size)
-        return destination
 
     def hook(self, _machine, address, size, _data):
         from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
         if address in self.adapters:
             index = self.cpu.reg_read(UC_X86_REG_ESP)
-            method = getattr(self, self.adapters[address])
+            name, argc = self.adapters[address]
             return_address = self.ints(index)[0]
             if not any(lo < return_address <= hi for lo, hi in self.allowed):
                 raise ValueError(f"unexpected adapter caller at {return_address:#x}")
-            argc = method.__func__.__code__.co_argcount-1
-            value = method(*self.ints(index+4, argc))
-            self.calls[self.adapters[address]] += 1
+            value = getattr(self, name)(*self.ints(index+4, argc))
+            self.calls[name] += 1
             self.cpu.reg_write(UC_X86_REG_ESP, index+4)
             self.cpu.reg_write(UC_X86_REG_EAX, value & 0xffffffff)
             self.cpu.reg_write(UC_X86_REG_EIP, return_address)
@@ -283,7 +246,7 @@ def derive(archive, exe):
     cpu.mem_map(STACK, 0x20000)
     cpu.mem_map(HEAP, HEAP_SIZE)
     observer = LoaderObservation(cpu, *code_boundaries(raw))
-    cpu.hook_add(UC_HOOK_BLOCK, observer.hook)
+    loader_hook = cpu.hook_add(UC_HOOK_BLOCK, observer.hook)
     globals_ = symbols(raw)
     records = {}
     for name, config_key, prefix, key in TABLES:
@@ -303,11 +266,31 @@ def derive(archive, exe):
             base_expected[k] for k in ("TEMPNO", "INITNUM", "BASEVITAL", "BASESTR",
                                        "BASETGH", "BASEDEX", "MODAI", "GET", "IMGNUMBER", "PETFLG")]:
         raise AssertionError(f"native template field projection differs: {base_record}")
+    cpu.hook_del(loader_hook)
+    if sha(take(CREATOR, END-CREATOR)) != "272ea96beb6b4209879d853a08d75d1331726c501dff585b2d858c1e7579dc0b":
+        raise ValueError("original creator code differs")
+    loaded_globals = {name: observer.ints(address)[0] for name, address in globals_.items()}
+    tables_before = {pointer: sha(bytes(cpu.mem_read(pointer, size)))
+                     for pointer, size in observer.allocations.items()}
+    case = {
+        "level_min": enemy_record[2], "level_max": enemy_record[3], "baselevel": 0,
+        "init_num": base_record[1], "lvup_point": base_record[2],
+        "base": list(base_record[3:7]), "modai": base_record[7],
+        "raw_rand": list(RAW_ROLLS)*3,
+    }
+    birth = replay(raw, globals_, case, loaded=(cpu, records["ENEMY"]["record_index"], base_record[0]))
+    if (any(observer.ints(globals_[key])[0] != value for key, value in loaded_globals.items())
+            or any(sha(bytes(cpu.mem_read(pointer, observer.allocations[pointer]))) != digest
+                   for pointer, digest in tables_before.items())):
+        raise AssertionError("original preallocation changed the loaded master tables")
     return {
         "schema": "stoneage.pet.recovered25.enemy_loader_replay.r1",
         "exe_sha256": proof["exe_sha256"], "archive_sha256": proof["archive_sha256"],
         "saved_source_inputs": source, "loaded_records": records,
-        "actual_master_loader_executed": True, "original_creator_executed_with_loaded_tables": False,
+        "actual_master_loader_executed": True, "original_creator_executed_with_loaded_tables": True,
+        "native_allocation_boundary_reached": True, "native_allocation_executed": False,
+        "scripted_raw_rng": True, "name_copy_adapter": True, "default_record_adapter": True, "loaded_master_tables_unchanged": True,
+        "birth_preallocation": birth,
         "full_original_process_started": False, "historical_official_deployment_verified": False,
         "original_assets_published": False, "official_closures": 0,
     }

@@ -103,12 +103,18 @@ def map_image(cpu, raw):
             cpu.mem_write(base+rva,raw[offset:offset+size])
 
 
-def replay(raw, globals_, case, *, continuation=None):
+def replay(raw, globals_, case, *, continuation=None, loaded=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UcError
     from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_ESP,
         UC_X86_REG_EIP, UC_X86_REG_EFLAGS, UC_X86_REG_FPCW)
-    cpu=Uc(UC_ARCH_X86,UC_MODE_32)
-    map_image(cpu,raw)
+    if loaded is None:
+        cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+        map_image(cpu,raw)
+        enemy_index,template_id=0,88
+    else:
+        if continuation is not None:
+            raise ValueError("loaded masters are admitted only to the allocation boundary")
+        cpu,enemy_index,template_id=loaded
     scratch=0x20000000
     cpu.mem_map(scratch,0x40000)
     variant,template,sp=scratch+0x1000,scratch+0x3000,scratch+0x3e000
@@ -116,14 +122,15 @@ def replay(raw, globals_, case, *, continuation=None):
         cpu.mem_write(addr,struct.pack("<"+"i"*len(values),*values))
     def get(addr,n=1):
         return struct.unpack("<"+"i"*n,cpu.mem_read(addr,4*n))
-    # Single variant at index 0; zeroed tail supplies resolved template index 0.
-    put(variant,1,88,case["level_min"],case["level_max"],1,1,0,37,0)
-    put(template,88,case["init_num"],case["lvup_point"],*case["base"],case["modai"])
-    put(template+29*4,5,100250)
-    for name,value in (("ENEMY_enemy",variant),("ENEMYTEMP_enemy",template),
-                       ("ENEMY_enemynum",1),("ENEMYTEMP_enemynum",1)):
-        put(globals_[name],value)
-    put(sp,scratch+0x100,0,case["baselevel"])
+    if loaded is None:
+        # Single variant at index 0; zeroed tail supplies resolved template index 0.
+        put(variant,1,88,case["level_min"],case["level_max"],1,1,0,37,0)
+        put(template,88,case["init_num"],case["lvup_point"],*case["base"],case["modai"])
+        put(template+29*4,5,100250)
+        for name,value in (("ENEMY_enemy",variant),("ENEMYTEMP_enemy",template),
+                           ("ENEMY_enemynum",1),("ENEMYTEMP_enemynum",1)):
+            put(globals_[name],value)
+    put(sp,scratch+0x100,enemy_index,case["baselevel"])
     cpu.reg_write(UC_X86_REG_ESP,sp)
     cpu.reg_write(UC_X86_REG_EFLAGS,2)
     cpu.reg_write(UC_X86_REG_FPCW,0x037f)
@@ -205,7 +212,7 @@ def replay(raw, globals_, case, *, continuation=None):
     allocation=tuple(next(raw_rng)*4//RAW_RAND_SCALE for _ in range(10))
     model=project_pet_birth(template_base=case["base"],init_num=case["init_num"],
           lvup_point=case["lvup_point"],level=level,offsets=offsets,birth_rolls=allocation)
-    expected={"level":level,"template":88,"modai":case["modai"],"variable_ai":0,
+    expected={"level":level,"template":template_id,"modai":case["modai"],"variable_ai":0,
               "allocpoint":model.packed_alloc_point,"petrank":model.rank,
               **dict(zip(("vital","strength","toughness","dexterity"),model.internal_stats))}
     if snapshot!=expected:
