@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Ordered local source reward admission](evidence/source-screen/recovered25-quest-reward-ordered-source-gate-receipt.json): PR469 accepted, 32 controlled cases, 2 grants and 30 pre-RNG refusals; completed event70 shadows reward at ordinals2/11 even if NOWEV70 remains. Four prior outputs unchanged. Native selector PR470 and actual completion/item mutation remain open. PET active; NPC locked.
+
 - [Native reward item boundary](evidence/source-screen/recovered25-helper718-native-reward-item-boundary-receipt.json): PR466 accepted, four source caller cases; failed allocation returns false, attachment failure/invalid slot invoke cleanup and return false, success stops at metadata. Independent ZIP/log identity verified. All allocation/attachment/cleanup effects controlled, not actual item mutation. NEXT source NPC selection, outer event effects, actual item creation where source ABI supports. PET active; NPC locked.
 
 - [Native compound parser](evidence/source-screen/recovered25-helper718-native-compound-receipt.json) and [native reward item capacity](evidence/source-screen/recovered25-helper718-native-item-capacity-receipt.json): PR461/464 accepted; 32/32 native condition branches and 6/6 native capacity cases match existing models. Native mode0 scans slots5–19, full rejects, one free accepts; mode1 skips scan. Prior atomic and ACCEPT reports byte-identical. Independent ZIP CRC/SHA/raw log identity verified. NEXT actual source NPC selection, item allocation and attachment (PR466 controlled caller candidate), outer event effects. Original client and historical official deployment remain unverified. PET active, NPC locked.
