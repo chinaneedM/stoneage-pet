@@ -58,7 +58,10 @@ class TestCaptureRebirthFactory(unittest.TestCase):
     def test_candidate_capture_cap_success_failure_and_filesystem_restore(self):
         self._capture_save_fixture(candidate=True)
 
-    def _capture_save_fixture(self, *, candidate):
+    def test_candidate_nonempty_roster_preserved_and_duplicate_rejected(self):
+        self._capture_save_fixture(candidate=True, occupied=True)
+
+    def _capture_save_fixture(self, *, candidate, occupied=False):
         from tools.pet_recovered25_capture_cap_adapter_candidate import apply_candidate_to_capture_result
         profile = load_runtime_bootstrap_file(
             ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -66,9 +69,18 @@ class TestCaptureRebirthFactory(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             store = LocalFilesystemPersistenceStore(Path(tmp))
             coordinator = LocalRuntimeSessionCoordinator(stack=stack, persistence=store)
+            player_state = _battle_player_state()
+            existing = PetActor(PetSlot(0), EnemyVariantId(700), PetTemplateId(88), None,
+                {"name":"Existing pet", "level":5,"hp":100,"max_hp":100,
+                 "attack":20,"defense":20,"quick":30,"exp":0,"max_exp":500},
+                (), PetGrowthState(0,0,2000,2000,2000,2000,variable_ai=500))
+            if occupied:
+                player_state.pets[PetSlot(0)] = existing
+            expected_prior = {PetSlot(0):existing} if occupied else {}
+            capture_slot = PetSlot(1 if occupied else 0)
             session = LocalRuntimeSessionState(profile.contract_id,
                 profile.runtime_world_profile, 1, MapPosition(1,0,0),
-                _battle_player_state(), frozenset({"capture-route"}))
+                player_state, frozenset({"capture-route"}))
             group = stack.request_encounter_group(session, group_roll=0)
             context = coordinator.start_group_battle(session, group,
                 entry_count_roll=1, selection_rolls=(0,), birth_rolls=(
@@ -112,7 +124,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                     initiative_random_subtracts={"player":0,enemy_id:0},
                     profiles=profiles, attack_rolls={},
                     capture_context=OrdinaryCaptureContext(
-                        attacker_charm=charm, occupied_pet_slots=()),
+                        attacker_charm=charm, occupied_pet_slots=(0,) if occupied else ()), 
                     capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=roll),
                     captured_pet_factory=wrapped, defense_profile="newpower_70pct")
 
@@ -124,14 +136,19 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             captured_context, result = resolve(1,100)
             if candidate:
                 captured_context = apply_candidate_to_capture_result(context,captured_context,result)
+                with self.assertRaisesRegex(ValueError,"unadjusted captured identity"):
+                    apply_candidate_to_capture_result(context,captured_context,result)
             self.assertEqual(result.after.result,"victory")
             self.assertEqual(len(originals),1)
             self.assertNotIn(META, originals[0].state)
             self.assertNotIn(CAPTURE_LOYALTY, originals[0].state)
-            self.assertEqual(session.player_state.pets,{})
+            self.assertEqual(session.player_state.pets,expected_prior)
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(
                 captured_context)
-            pet = settled.player_state.pets[PetSlot(0)]
+            pet = settled.player_state.pets[capture_slot]
+            self.assertEqual(set(settled.player_state.pets), set(expected_prior) | {capture_slot})
+            if occupied:
+                self.assertEqual(settled.player_state.pets[PetSlot(0)],existing)
             self.assertEqual(pet.growth,replace(growth,variable_ai=-4000) if candidate else growth)
             self.assertEqual(pet.state[META],{"count":0,"owner_key":"OwnerAccount",
                 "owner_name":"OwnerName","owner_index":1})
@@ -147,7 +164,8 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             self.assertEqual(pet.state[CAPTURE_LOYALTY],expected_observation)
             coordinator.save_game("capture",settled)
             restored = coordinator.continue_game("capture")
-            self.assertEqual(restored.player_state.pets[PetSlot(0)],pet)
+            self.assertEqual(restored.player_state.pets[capture_slot],pet)
+            self.assertEqual(restored.player_state.pets,settled.player_state.pets)
             self.assertEqual(restored.world_flags,settled.world_flags)
 
     def test_native_refresh_boundary_and_explicit_inputs(self):
