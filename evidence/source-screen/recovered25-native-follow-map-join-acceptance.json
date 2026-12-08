@@ -644,5 +644,92 @@
     "actual_log_executed": false,
     "official_closures": 0,
     "next": "Inspect actual LogPet native ABI and original call arguments; qualify logging boundary separately from in-game state. Continue pickup third formatter and talk then log; continue placement after LogPet, checking original return or next exact dependency. Preserve exact prior reports and no fake live-world or official closure."
+  },
+  "native_pickup_post_talk": {
+    "pr": 512,
+    "head": "01c183c41ca52a65cb175786ea232c4e4af05790",
+    "merge": "01d92f158c803e88b74968e47664f67a7d323bc3",
+    "run": 48115530216,
+    "job": 147651782797,
+    "artifact": {
+      "schema": "stoneage.pet.recovered25.native_pickup_post_talk.r1",
+      "name": "recovered25-native-pickup-post-talk.json",
+      "id": 16193770170,
+      "zip_bytes": 3463,
+      "zip_sha256": "a2939c6b1ab3bfa7293e394cd29ecc7834f979c59325513790a55a00586b1a0c",
+      "raw_bytes": 61883,
+      "raw_sha256": "4e9901ac187906127aea986f026d30878917ab0d54506b8a76ebde267a2fa25d",
+      "raw_git_blob": "b698314beeae51e5b66b4784df84ed330aaffc06"
+    },
+    "independent_zip_crc_sha_verified": true,
+    "cases": 14,
+    "gates": {
+      "distinct_identity_mismatches_complete_refusal": true,
+      "full_roster_no_delete_before_named_notification": true,
+      "invalid_and_stale_no_delete": true,
+      "original_roster_map_object_join": true,
+      "post_status_successful_state": true,
+      "prior_roster_map_serial_state_and_write_prefix_preserved": true,
+      "prior_status_writes_and_state_preserved": true,
+      "refusals_do_not_emit_status_requests": true,
+      "refusals_no_third_format_or_talk": true,
+      "status_return_differential": true,
+      "third_format_and_talk_boundary": true,
+      "two_source_formats_and_status_requests": true,
+      "unrelated_state_preserved": true
+    },
+    "normal_reaching_log": 8,
+    "third_format_hex": "ac42a65e202573",
+    "string_field": 1,
+    "capacity": 256,
+    "controlled_talk_return": [
+      0,
+      1
+    ],
+    "next": "LogPet",
+    "native_normal_return_observed": false,
+    "original_talk_executed": false,
+    "official_closures": 0
+  },
+  "native_forward_post_log": {
+    "pr": 512,
+    "head": "01c183c41ca52a65cb175786ea232c4e4af05790",
+    "merge": "01d92f158c803e88b74968e47664f67a7d323bc3",
+    "run": 48115530216,
+    "job": 147651782797,
+    "artifact": {
+      "schema": "stoneage.pet.recovered25.native_follow_post_log.r1",
+      "name": "recovered25-native-follow-post-log.json",
+      "id": 16193380770,
+      "zip_bytes": 1438,
+      "zip_sha256": "996f9e4ae4d2c95404f7dd8a3b4157ec9c270d2ec758ac76accebb9e06ea4398",
+      "raw_bytes": 9204,
+      "raw_sha256": "e836725529d8d87d418e8e67ee0e447f986ff28af3a2aacafc06ec8e487d81cb",
+      "raw_git_blob": "3dbacfa67950d09c5bd37532fa7015c8496b3359"
+    },
+    "independent_zip_crc_sha_verified": true,
+    "cases": 6,
+    "gates": {
+      "failure_never_reaches_getter": true,
+      "failure_never_reaches_log": true,
+      "four_actual_getters_then_log_boundary": true,
+      "known_post_log_boundary": true,
+      "notification_return_differential": true,
+      "prior_getters_and_state_preserved": true,
+      "prior_state_and_map_writes_identical": true
+    },
+    "normal_native_returns": 4,
+    "normal_return_value": 1,
+    "failure_native_returns": 2,
+    "failure_return_value": 0,
+    "controlled_log_return": [
+      0,
+      1
+    ],
+    "original_log_executed": false,
+    "original_notification_executed": false,
+    "same_machine_roundtrip_executed": false,
+    "official_closures": 0,
+    "next": "Qualify pickup LogPet call words against actual getter sources and caller instructions. Execute native pickup to original return with controlled logging. Then reuse one actual emulation state for placement then pickup, preserving roster/map/object reference/identity and testing repeated round trips. No live-world claim."
   }
 }
