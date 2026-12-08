@@ -243,17 +243,13 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False,
                 refresh_calls.append(args(1)[0])
                 events.append(dict(kind="native_handler_compliance_entry",actor=args(1)[0],
                     fixed_ai=get(rec(args(1)[0])+cap.WORK_OFFSET+36*4)[0]))
-            if quest_fields and addr==refresh_end:
+            if quest_fields and addr==GRANT_CALL+5:
                 assert len(created)==1 and not field_witness
                 address=rec(created[0])
                 field_witness.update(creator_event_word=get(address+4+67*4)[0],
-                    current_exp_before_fixture=get(address+4+58*4)[0],
-                    sentinel_current_exp=98765)
+                    creator_current_exp=get(address+4+58*4)[0])
                 assert field_witness["creator_event_word"]==0
-                assert field_witness["current_exp_before_fixture"]==0
-                # Alter only current EXP in the controlled diagnostic case,
-                # not an assertion of natural quest birth experience.
-                put(address+4+58*4,98765)
+                assert field_witness["creator_current_exp"]==0
             if quest_post and addr in (site+5 for site in post_setters):
                 entry=post_pending.pop(addr)
                 entry["changes"]=changed_words(entry.pop("before_bytes"),snapshot_pet())
@@ -262,6 +258,15 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False,
             if quest_post and get(sp)[0]-5 in post_setters and addr==post_setters[get(sp)[0]-5]:
                 site=get(sp)[0]-5
                 assert site+5 not in post_pending
+                if quest_fields and site==0x4abfe2:
+                    # Native control flow reaches this call BEFORE compliance.
+                    # Inject exactly at the actual helper entry, not at a later
+                    # status refresh boundary. Prior natural reports stay unchanged.
+                    assert len(created)==1 and "sentinel_current_exp" not in field_witness
+                    address=rec(created[0])
+                    field_witness.update(current_exp_before_fixture=get(address+4+58*4)[0],
+                        sentinel_current_exp=98765,fixture_injected_at_native_helper_entry=True)
+                    put(address+4+58*4,98765)
                 post_pending[site+5]=dict(kind="native_setter_return",call_va=site,target_va=addr,
                     first_three_stack_args=list(args(3)),before_bytes=snapshot_pet())
                 if quest_fields:
@@ -534,7 +539,7 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False,
                 exp_setters=[x for x in setters if x["call_va"]==0x4abfe2]
                 assert len(exp_setters)==1
                 assert exp_setters[0]["native_exp_helper_actor_level"]==[created[0],1]
-                assert exp_setters[0]["changes"]==[dict(offset=4+58*4,before=98765,after=0)]
+                assert exp_setters[0]["changes"]==[dict(offset=4+58*4,before=98765,after=0)], (field_witness, exp_setters, event_setters)
                 assert field_witness["final_current_exp"]==0
                 assert len(event_setters)==int(case_index==0)
                 if event_setters:
@@ -550,6 +555,7 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False,
             literal=1479,template=718,modes=[0,1],cases=rows,
             mode_zero_sets_native_field67_to_one=True,mode_one_leaves_field67_zero=True,
             current_exp_field58_reset_verified=True,controlled_nonzero_exp_sentinel=98765,
+            prior_failed_run=48056809306,prior_failure_late_fixture_injection_corrected=True,
             field67_pet_endevent_name_is_descendant_crosswalk_candidate=True,
             rename_flag_semantics_verified=False,next_exp_threshold_semantics_verified=False,
             controlled_io_adapters=True,full_quest_execution_verified=False,
