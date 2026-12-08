@@ -32,7 +32,12 @@ N=13
 STOP=STACK+0x80
 
 
-def derive(archive,exe,*,quest_grant=False):
+def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
+    if quest_refresh:
+        quest_grant=True
+        from tools.pet_recovered25_loyalty_model import visible_loyalty
+        refresh_call=4898152
+        refresh_end=refresh_call+5
     from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_BLOCK
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ESP,UC_X86_REG_EIP,UC_X86_REG_FPCW,UC_X86_REG_EFLAGS
     raw=exe.read_bytes()
@@ -135,6 +140,10 @@ def derive(archive,exe,*,quest_grant=False):
         call=take(GRANT_CALL,5)
         assert call[0]==0xe8 and GRANT_CALL+5+struct.unpack("<i",call[1:])[0]==GRANT
         observer.allowed+=lookup_windows+cap.CODE
+        if quest_refresh:
+            refresh_instruction=take(refresh_call,5)
+            assert refresh_instruction[0]==0xe8
+            assert refresh_end+struct.unpack("<i",refresh_instruction[1:])[0]==0x438840
     for case_index,(enemy,full,raw_roll) in enumerate(schedule):
         cpu.context_restore(regs)
         cpu.mem_write(base,image_snapshot)
@@ -163,6 +172,11 @@ def derive(archive,exe,*,quest_grant=False):
             put(rec(0),1)
         put(rec(OWNER),1);put(rec(OWNER)+4+54*4,1)
         put(rec(OWNER)+4+8*4,1)
+        if quest_refresh:
+            # The effective charm input uses the independently verified work
+            # field; it is controlled, not an assertion of a natural quest owner.
+            put(rec(OWNER)+cap.WORK_OFFSET+34*4,50)
+            put(rec(OWNER)+4+79*4,0)
         put(rec(OWNER)+cap.ROSTER_OFFSET,*slots)
         for i in slots:
             if i>=0: put(rec(i),1)
@@ -170,6 +184,8 @@ def derive(archive,exe,*,quest_grant=False):
         cpu.mem_write(rec(OWNER)+cap.STRINGS_OFFSET+128,b"OwnerAccount\0")
         before=[sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest() for i in range(N)]
         events=[];blocked=[];rng=[];adapters={}
+        created=[]
+        refresh_calls=[]
         windows=cap.CODE+((GRANT,GRANT_END),PET_ALLOC)
         if quest_grant:
             windows+=lookup_windows
@@ -183,6 +199,18 @@ def derive(archive,exe,*,quest_grant=False):
             if quest_grant and addr==GRANT:
                 events.append(dict(kind="native_getpet_grant_entry",owner=args(2)[0],
                     master_index=args(2)[1],return_va=get(sp)[0]))
+            if quest_refresh and addr==GRANT_CALL+5:
+                pet_id=struct.unpack("<i",struct.pack("<I",machine.reg_read(UC_X86_REG_EAX)))[0]
+                assert cap.PET_START<=pet_id<cap.PET_END and not created
+                created.append(pet_id)
+                events.append(dict(kind="native_creator_return",
+                    actor=pet_id,roster=list(get(rec(OWNER)+cap.ROSTER_OFFSET,5)),
+                    fixed_ai=get(rec(pet_id)+cap.WORK_OFFSET+36*4)[0]))
+            if quest_refresh and addr==0x438840 and get(sp)[0]==refresh_end:
+                assert len(created)==1 and args(1)[0]==created[0]
+                refresh_calls.append(args(1)[0])
+                events.append(dict(kind="native_handler_compliance_entry",actor=args(1)[0],
+                    fixed_ai=get(rec(args(1)[0])+cap.WORK_OFFSET+36*4)[0]))
             if quest_grant and addr in observer.adapters and observer.adapters[addr][0]=="atoi":
                 observer.hook(machine,addr,size,None)
                 adapters["quest_atoi"]=adapters.get("quest_atoi",0)+1
@@ -242,7 +270,7 @@ def derive(archive,exe,*,quest_grant=False):
             cpu.mem_write(TOKEN,b"1479\0")
             put(sp,STOP,0,OWNER,TOKEN,case_index)
             entry=HANDLER
-            endpoint=GRANT_CALL+5
+            endpoint=refresh_end if quest_refresh else GRANT_CALL+5
         else:
             put(sp,STOP,OWNER,index)
             entry=GRANT
@@ -254,6 +282,9 @@ def derive(archive,exe,*,quest_grant=False):
         cpu.hook_del(hh)
         returned=cpu.reg_read(UC_X86_REG_EIP)==endpoint
         result=struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None
+        if quest_refresh and returned:
+            assert len(created)==len(refresh_calls)==1 and created==refresh_calls
+            result=created[0]
         after=list(get(rec(OWNER)+cap.ROSTER_OFFSET,5))
         changed=[i for i,x in enumerate(before) if x!=sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest()]
         owned=None
@@ -279,6 +310,18 @@ def derive(archive,exe,*,quest_grant=False):
                 fixed_ai_at_grant_return=get(address+cap.WORK_OFFSET+36*4)[0],
                 hp=get(address+4+10*4)[0],
                 derived_work={name:get(address+cap.WORK_OFFSET+4*key)[0] for name,key in WORK_KEYS.items()})
+            if quest_refresh:
+                final_ai=owner_projection["fixed_ai_at_grant_return"]
+                creator=[e for e in events if e["kind"]=="native_creator_return"][0]
+                owner_projection["fixed_ai_at_grant_return"]=creator["fixed_ai"]
+                owner_projection["fixed_ai_after_native_handler_compliance"]=final_ai
+                expected_ai=visible_loyalty(owner_level=1,effective_charm=50,
+                    pet_level=owned["level"],modai=owned["modai"],variable_ai=owned["variable_ai"],
+                    owner_valid=True,owner_transmigration=0)
+                assert final_ai==expected_ai, (final_ai,expected_ai)
+                assert creator["fixed_ai"]==0
+                events.append(dict(kind="native_handler_compliance_return",actor=result,
+                    fixed_ai=final_ai,shared_loyalty_projection=expected_ai))
             t=master_templates[candidate["template"]]
             source_row=source_templates[t.tempno]
             # Numbered data positions are crosswalk hypotheses from the
@@ -363,6 +406,20 @@ def derive(archive,exe,*,quest_grant=False):
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
+    if quest_refresh:
+        assert len(rows)==2
+        return dict(schema="stoneage.pet.recovered25.native_getpet_refresh.r1",
+            exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
+            literal=1479,template=718,handler_entry=HANDLER,grant_return_site=GRANT_CALL+5,
+            handler_compliance_call=refresh_call,handler_compliance_return=refresh_end,
+            cases=rows,modes=[0,1],controlled_owner_level=1,controlled_effective_charm=50,
+            controlled_owner_transmigration=0,actual_shared_native_allocation_returned=True,
+            native_handler_compliance_returned=True,native_and_shared_loyalty_match=True,
+            native_handler_full_return_verified=False,status_notice_executed=False,
+            outer_quest_gate_verified=False,post_grant_item_event_effects_verified=False,
+            controlled_owner_roster=True,scripted_rng=True,native_master_loaded=True,
+            full_original_process_started=False,historical_official_deployment_verified=False,
+            original_assets_published=False,official_closures=0,npc_locked=True)
     if quest_grant:
         assert len(rows)==2
         return dict(schema="stoneage.pet.recovered25.native_quest_grant_return.r1",
@@ -400,4 +457,6 @@ def derive(archive,exe,*,quest_grant=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--quest-grant",action="store_true")
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,quest_grant=a.quest_grant),sort_keys=True))
+    p.add_argument("--quest-refresh",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,quest_grant=a.quest_grant,
+                                           quest_refresh=a.quest_refresh),sort_keys=True))
