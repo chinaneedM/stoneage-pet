@@ -10,14 +10,15 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 
 from tools.pet_recovered25_owned_basic_skill import resolve_owned_basic_skill
 from tools.pet_recovered25_rebirth_shared_session import META
-from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters
+from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters, digest
 from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
 from tools.stoneage_battle_round_model import BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile, BattleCommand
+from tools.stoneage_encount_chain_probe import parse_encount
 from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
 from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_GUARD
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
@@ -25,13 +26,41 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_recovered25_encounter_runtime import _area
 from tools.stoneage_recovered25_local_runtime_stack_smoke import _first_weighted_roll, _walk_to_ordinary_encounter
-from tools.stoneage_singleplayer_domain import EncounterRolls, MapPosition, PersistentPlayerState, PetSlot, PlayerState
+from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSlot, PlayerState
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDINAL = ((1, 0), (0, 1), (-1, 0), (0, -1))
+MATERIALIZABLE_SOURCE_FLOOR = 100
+
+
+def _add_materializable_encounters(stack, data):
+    """Admit the established single-floor source sample for this replay only."""
+    source_path = ROOT / ".shared-governance/research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json"
+    source = json.loads(source_path.read_bytes())["original_sources"]
+    for name in ("encount.txt", "group1.txt", "enemy.txt", "enemybase.txt"):
+        assert digest(data / name) == source[name]["sha256"]
+    adapter = stack.encounter_runtime
+    floor = MATERIALIZABLE_SOURCE_FLOOR
+    assert floor in stack.world_adapter.topology.maps and all(area.floor != floor for area in adapter.encounter_areas)
+    _, rows, malformed, _ = parse_encount(data / "encount.txt")
+    assert not malformed
+    extra = tuple(_area(row) for row in rows if row["floor"] == floor)
+    assert len(extra) == 45 and len({area.index for area in extra}) == 45
+    areas = tuple(sorted((*adapter.encounter_areas, *extra), key=lambda area: area.index))
+    static = HistoricalStaticData(
+        encounter_areas=areas, encounter_groups=adapter.groups, enemy_variants=adapter.enemies,
+    )
+    defects = tuple(area.index for area in extra if any(
+        gid >= 0 and weight > 0 and gid not in adapter.groups for gid, weight in area.group_slots
+    ))
+    return replace(stack, encounter_runtime=SimpleNamespace(
+        encounter_areas=areas, groups=static.encounter_groups, enemies=static.enemy_variants, static_data=static,
+        specimen_defect_area_indices=(*adapter.specimen_defect_area_indices, *defects),
+    ))
 
 
 def _encounter_candidates(stack):
@@ -39,7 +68,7 @@ def _encounter_candidates(stack):
     defects = set(adapter.specimen_defect_area_indices)
     candidates = {}
     for area in adapter.encounter_areas:
-        if (area.index in defects or area.zorder <= 0
+        if (area.floor != MATERIALIZABLE_SOURCE_FLOOR or area.index in defects or area.zorder <= 0
                 or not 0 <= area.probability_min <= area.probability_max < ROLL_MODULUS
                 or area.probability_max == 0):
             continue
@@ -195,13 +224,14 @@ def run(archive, exe, client_map, client_adrn):
         npc_dir=data / "npc", setup=exe.parent / "setup.cf", server_map_root=data / "map",
         mapset_path=data / "map/mapset.txt", server_data_dir=data, server_exe=exe,
     )
+    stack = _add_materializable_encounters(stack, data)
     with TemporaryDirectory() as directory:
         coordinator = LocalRuntimeSessionCoordinator(stack, LocalFilesystemPersistenceStore(Path(directory)))
         session = coordinator.new_game(1)
         slot = PetSlot(0)
         initial = session.player_state.pets[slot]
         candidates = _encounter_candidates(stack)
-        print(f"Planning from the fresh session with {len(candidates)} admissible encounter areas", file=sys.stderr, flush=True)
+        print(f"Planning from the fresh session with {len(candidates)} single-floor source candidates", file=sys.stderr, flush=True)
         path, trigger_steps, (area, group, variant, rolls) = plan_encounter_walk(coordinator, session, candidates)
         print(f"Replaying {len(path)} approach steps before the encounter rolls", file=sys.stderr, flush=True)
 
@@ -253,7 +283,8 @@ def run(archive, exe, client_map, client_adrn):
         "fresh_hometown_ordinal": 1, "starter_template": initial.template_id.value,
         "approach_steps": len(path), "ordinary_classic_warps": warps,
         "walk_collision_providers": sorted(collision_kinds),
-        "stable_encounter_area": area.index, "encounter_group": group,
+        "materializable_source_floor": area.floor, "encounter_area": area.index, "encounter_group": group,
+        "stable_encounter_admission": False,
         "spawn_variant": variant.enemy_id, "spawn_level": spawn.participant.level,
         "miss_then_hit": True, "controlled_rolls": True, "controlled_local_player_fields": True,
         "owned_pet_entered_battle": True, "owned_learned_guard_executed": True,
