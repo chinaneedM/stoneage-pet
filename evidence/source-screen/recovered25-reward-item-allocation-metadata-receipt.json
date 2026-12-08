@@ -1,0 +1,65 @@
+{
+  "schema": "stoneage.pet.recovered25.reward_item_allocation_metadata_receipt.r1",
+  "recorded_at": "2026-12-08",
+  "scope": "Hash-pinned Recovered25 community preservation bundle. Historical official PC deployment remains unverified.",
+  "base": {
+    "commit": "b7a224c5dd9d1f5f157596a1fe65f59cab4da8c7",
+    "tree": "64bcb304ff7831f54c2076919ade01f12bc34779"
+  },
+  "observed_ci": {
+    "pr": 485,
+    "pr_head": "3ea39987df9ce33671561f6d13c05579e428f69f",
+    "tree": "4428371e97e0bd8d3da7d48bd838294f50023ef6",
+    "metadata_run": 48081098548,
+    "metadata_job": 147529060484,
+    "pool_regression_run": 48081098648,
+    "pool_regression_job": 147529060578,
+    "conclusions": ["success", "success"],
+    "archive_id": 16175753358,
+    "zip_bytes": 2368,
+    "zip_sha256": "0a280066b9e40c2269b30daac20d7a51754cbe0cd5703acb743aeb53e2db3662",
+    "downloaded_zip_sha_and_member_crc_verified": true,
+    "members": [
+      {
+        "filename": "reward-item-allocation-source.json",
+        "bytes": 4541,
+        "sha256": "88103b478c3df08a15fbd1e91544195e1825d14bd15badcf3986e2dc44f8ae01",
+        "git_path": "evidence/source-screen/recovered25-reward-item-allocation-source.json",
+        "git_blob": "13463bafa812b528b4000ecd0d031ae3fcd1b9a1"
+      },
+      {
+        "filename": "reward-item-metadata.json",
+        "bytes": 2010,
+        "sha256": "ea0bcf7474967e3e3b238d25a5d31c97fea231107bc974a27b3964b02be3b582",
+        "git_path": "evidence/source-screen/recovered25-reward-item-metadata.json",
+        "git_blob": "92e618bf5dbf3c44dffc211c4b75832a1de15d7f"
+      }
+    ]
+  },
+  "source_row_crosscheck": {
+    "item_id": 19624,
+    "fields_per_row": 94,
+    "row_bytes_excluding_terminator": 203,
+    "independent_same_archive_and_private_dossier_match": true,
+    "historical_private_dossier_sha256": "e710f97dfc165e06680f3b016b19313c6a5569558cfc700759da1cc2f0f28407",
+    "itemset_txt_line": 12432,
+    "itemset0710_txt_line": 12914,
+    "row_sha256": "2c988bb37ed7ff7eb8ce0d7a5ae5542519e80957db7db34bd04e2e41b3abe9e8",
+    "setup_selection_prior_receipt_git_blob": "27f353ce83fe8b8c5f89da633f7456c666d448b4",
+    "setup_selection_prior_receipt": "itemset3file through itemset6file point to data/itemset.txt in the same bundle. This is configuration evidence."
+  },
+  "observations": {
+    "factory_directly_calls_initializer": true,
+    "factory_static_table_globals": ["ITEM_idx", "ITEM_idxlen", "ITEM_tbl"],
+    "native_getter_returned_in_both_controlled_fixtures": true,
+    "getter_reads_record_use_word_and_field_at_byte_offset": [0, 4],
+    "factory_and_attach_in_getter_caller_controlled": true,
+    "native_factory_executed": false,
+    "native_source_row_loaded": false,
+    "original_notification_executed": false,
+    "historical_official_deployment_verified": false,
+    "official_closures": 0,
+    "npc_locked": true
+  },
+  "next": "Resolve the Recovered25 native table loader and runtime row layout for the configured itemset. Compare the loaded row with source ID 19624, then execute the actual factory against its isolated item pool. Test a missing ID and a full pool with distinct returns and record the still-open owner/notification boundary."
+}
