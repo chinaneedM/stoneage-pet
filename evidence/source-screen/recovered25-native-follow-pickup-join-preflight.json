@@ -1,0 +1,105 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_pickup_join_preflight.r1",
+  "base_commit": "7488660bb300eb86ebbdb19aab791c50f1b550bd",
+  "source_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "source_executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "accepted_inputs": [
+    {
+      "path": "evidence/source-screen/recovered25-native-follow-post-notice.json",
+      "git_blob": "2174c8e766a075d83d58a2e489e091402951c4c0"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-pickup-fixture.json",
+      "git_blob": "353fbb2c4690ea41766a3a200fd3709302f31846"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-char-getchar.json",
+      "git_blob": "aaf61d445d27a1b315b51173ab80f83a9168890b"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-object-map-unlink.json",
+      "git_blob": "f338154dc72836607dd327d6e95d111291871d1f"
+    }
+  ],
+  "observed_pointer_pairs": [
+    [
+      {
+        "actor": 2,
+        "offset": 700,
+        "field": 3
+      },
+      {
+        "actor": 1,
+        "offset": 636,
+        "field": 2
+      }
+    ],
+    [
+      {
+        "actor": 2,
+        "offset": 764,
+        "field": 4
+      },
+      {
+        "actor": 1,
+        "offset": 508,
+        "field": 0
+      }
+    ]
+  ],
+  "explicit_implicit_pairs_identical": true,
+  "each_pointer_confirmed_by_native_accessor": true,
+  "forward_state": {
+    "owner_roster": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "owner_follow_reference": 2,
+    "pet_object_reference": 2,
+    "pet_floor_xy": [
+      20,
+      121,
+      122
+    ],
+    "object_flags": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "empty_tile_chain": [
+      2
+    ],
+    "occupied_tile_chain": [
+      1,
+      2
+    ],
+    "source_boundary": "CHAR_getChar"
+  },
+  "inverse_fixture": {
+    "owner_roster": [
+      3,
+      4,
+      -1,
+      5,
+      6
+    ],
+    "owner_follow_reference": 2,
+    "pet_object_reference": 7,
+    "actual_delete_first_arg": 7,
+    "source_boundary": "CHAR_ObjectDelete"
+  },
+  "required_join_differentials": [
+    "Replace equal-string fixture with distinct field-specific values: owner field2 matches pet field3, owner field0 matches pet field4; independently mismatch each pair and test swapped and unrelated records.",
+    "Carry forward actual object index 2 rather than inverse-only fixture index 7; retain exact map coordinates and tile chain from native placement.",
+    "Do not copy inverse fixture roster [3,4,-1,5,6] into a forward-empty-roster state. Exercise first-free slot, intermediate-free slot, full roster separately.",
+    "Use actual native getter, object cleanup and map removal; distinguish controlled notification and logging from native execution.",
+    "Forward return currently unobserved; no claim of end-to-end joined run."
+  ],
+  "actual_join_executed": false,
+  "official_closures": 0,
+  "npc_locked": true
+}
