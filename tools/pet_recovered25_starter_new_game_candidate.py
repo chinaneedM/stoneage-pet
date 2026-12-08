@@ -130,8 +130,12 @@ class SourceStarterMasters:
         return t
 
 
-def candidate_pet(masters, plan, rolls):
-    """Shared bridge candidate, not native starter allocation/loyalty proof."""
+def build_level_one_source_pet(masters, plan, rolls):
+    """Common source-master birth projection for a new ordinary level-one pet.
+
+    This does not admit any acquisition action, allocate a roster slot, or
+    establish the original post-grant status. The caller owns those boundaries.
+    """
     t = masters.resolve(plan)
     if t is None:
         raise ValueError("cannot allocate an unresolved starter")
@@ -147,13 +151,18 @@ def candidate_pet(masters, plan, rolls):
                   poison=0,paralysis=0,sleep=0,stone=0,drunk=0,confusion=0)
     if t.rare is not None:
         fields["rare"]=t.rare
-    fields["recovered25_starter_candidate"]=True
     return PetActor(PetSlot(plan.slot),EnemyVariantId(plan.enemy_id),PetTemplateId(t.tempno),
         None,MappingProxyType(fields),
         tuple(PetSkill(i,MappingProxyType({})) for i in birth.skill_ids),
         PetGrowthState(birth.pet_rank,birth.alloc_point,birth.internal_vital,
                        birth.internal_strength,birth.internal_toughness,
                        birth.internal_dexterity,0))
+
+def candidate_pet(masters, plan, rolls):
+    """Retain the exact existing starter candidate marker and projection."""
+    pet=build_level_one_source_pet(masters,plan,rolls)
+    return replace(pet,state=MappingProxyType({
+        **pet.state,"recovered25_starter_candidate":True}))
 
 
 @dataclass

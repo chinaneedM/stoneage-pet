@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_starter_owned.py'
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
+      - 'tools/pet_recovered25_quest_grant_candidate.py'
       - 'tools/pet_recovered25_starter_selection.py'
       - '.github/workflows/pet-starter-owned.yml'
 permissions:
@@ -121,8 +122,15 @@ jobs:
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_owned --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-owned-offline.json
+          cmp /tmp/derived/starter-owned-offline.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-starter-owned-offline-status.json"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/quest-grant-candidate.json
       - uses: actions/upload-artifact@v4
         with:
           name: starter-owned-offline-derived
           path: /tmp/derived/starter-owned-offline.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-quest-grant-candidate-derived
+          path: /tmp/derived/quest-grant-candidate.json
           if-no-files-found: error
