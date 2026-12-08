@@ -295,6 +295,7 @@ def derive_loaded_capture(raw, source_record, creation_report):
               "instructions":[{"va":i.address,"mnemonic":i.mnemonic,"operands":i.op_str}
                               for i in caller_insns]}
     print(json.dumps({"capture_loyalty_caller":caller},sort_keys=True),file=sys.stderr,flush=True)
+    from tools.pet_recovered25_capture_cap_candidate import project_capture_cap
     results = []
     configs = (
         ("ordinary_success", HOLES, PRESENT, 35, 100, 1, True, True),
@@ -327,7 +328,8 @@ def derive_loaded_capture(raw, source_record, creation_report):
             pre = observer.before_cap
             if pre is None or pre["character"] != created or not 0 <= pre["fixed_ai"] <= 100:
                 raise AssertionError("missing bounded pre-cap native observation")
-            delta = min(0,60-pre["fixed_ai"])*100
+            settlement = project_capture_cap(pre["fixed_ai"])
+            delta = settlement.variable_ai
             print(json.dumps({"case":name,"pre_cap":pre,"expected_delta":delta,
                               "loyalty_updates":updates,"score":trace["score"],"roll":trace["roll"]},
                              sort_keys=True),file=sys.stderr,flush=True)
@@ -353,7 +355,7 @@ def derive_loaded_capture(raw, source_record, creation_report):
                             "rebirth_count":observer.get(full.int_field(created,79))[0]}
             if owned_result["rebirth_count"] != 0:
                 raise AssertionError("ordinary captured pet rebirth identity not initialized")
-            if owned_result["fixed_ai"] != min(60,pre["fixed_ai"]):
+            if owned_result["fixed_ai"] != settlement.fixed_ai:
                 raise AssertionError("native final FIXAI differs from initial capture cap")
         elif (created != -1 or trace["roster_after"] != slots or after_wild != observer.transfer_record
               or observer.variable_ai_updates or observer.before_cap is not None):
