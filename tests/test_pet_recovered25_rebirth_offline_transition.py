@@ -87,6 +87,62 @@ class TestRebirthOfflineTransition(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "fixture domain"):
                         run(loaded, f)  # reset level cannot be reused as level 130
 
+    def test_native_rank_matrix_arithmetic_and_outcomes(self):
+        from tools.pet_recovered25_rebirth_npc_caller_replay import TARGET_ID
+        path=ROOT/"evidence/source-screen/recovered25-rebirth-rank-matrix.json"
+        raw=path.read_bytes()
+        receipt=json.loads(path.with_name("recovered25-rebirth-rank-matrix-receipt.json").read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),receipt["raw_sha256"])
+        d=json.loads(raw)
+        self.assertEqual(d["counts"],{"cases":540,"successes":180,"rejections":360})
+        self.assertEqual(len(d["cells"]),36)
+        self.assertEqual({c["rank"] for c in d["cells"]},set(range(6)))
+        # Reconstruct every native report field from actual offline output.
+        # Native reports use TARGET=11 and helper slots, not object indices.
+        for c in d["cells"]:
+            reports=[]
+            for f in fixtures():
+                before=setup(f)
+                target=before["pets"].get("0")
+                if target:
+                    target["ints"].update({"53":TARGET_ID+c["rank"],
+                        "61":c["target_allocpoint"],"65":c["rank"]})
+                for k,p in before["pets"].items():
+                    if k!="0":
+                        p["ints"]["61"]=pack(c["helper_components"])
+                saved=json.loads(json.dumps(before))
+                after,result,trace=ordinary_rebirth(before,
+                    template_pet_id=TARGET_ID+c["rank"]+int(not f["template_present"]),
+                    initnum=c["initnum"],max_hp=321,offsets=(-2,2,-1,1),
+                    destinations=(0,1,2,3,0,1,2,3,0,1),
+                    reject_delete_slot=f["delete_failure"],reject_creation_index=f["creation_failure"])
+                self.assertEqual(before,saved)
+                # Compare successful arithmetic witnesses directly; all
+                # 540 side effects checked by the existing native fixtures
+                # and the per-case invariants below, rather than inventing
+                # native instrumentation fields in an offline report.
+                selected=next((h for _,h in sorted(f["helpers"].items())
+                    if h["id"] in ((401,) if f["prior"] else (718,401))
+                    and h["level"]==79 and h["key"] and h["name"]),None)
+                expected=bool(selected and f["target_present"] and f["template_present"]
+                    and f["delete_failure"] is None and not f["creation_failure"])
+                self.assertEqual(bool(result),expected)
+                if result:
+                    w=after["pets"]["0"]["ints"]
+                    self.assertEqual(after["event_calls"],[71])
+                    self.assertEqual(w["79"],f["prior"]+1)
+                    native=c["second"] if f["prior"] else c["first"]
+                    self.assertEqual({k:w[k] for k in native},native)
+                    self.assertFalse(any(p["ints"]["53"]==selected["id"]
+                        for k,p in after["pets"].items() if k!="0"))
+                else:
+                    self.assertEqual(after["event_calls"],[])
+                    self.assertEqual(after["pets"].get("0"),saved["pets"].get("0"))
+                reports.append(result)
+            self.assertEqual(sum(reports),c["successes"])
+        self.assertFalse(d["outer_dialogue_eligibility_verified"])
+        self.assertFalse(d["full_original_process_started"])
+
     def test_failures_are_not_rolled_back(self):
         cases = {f["name"]: f for f in fixtures()}
         f = cases["creation_rejected_after_delete"]

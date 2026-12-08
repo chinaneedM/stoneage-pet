@@ -56,12 +56,18 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
         return s, 0, trace
     ti = target["ints"]
     prior = ti["79"]
-    # Keep the previously accepted rank0 domain. Rank5 is enabled only for
-    # the exact source113 birth allocation and INITNUM replayed natively.
-    rank5_source113 = (ti["65"] == 5 and ti["53"] == 113
-                       and ti["61"] == 202641947 and initnum == 15)
-    if ti["8"] != 130 or (ti["65"] != 0 and not rank5_source113) or prior not in (0, 1):
+    # All six ranks use one caller/creation rule. The matrix samples each
+    # band; this is a bounded arithmetic generalization, not outer NPC
+    # eligibility. Retain the old rank0 fixture domain (including its
+    # intentionally rank-inconsistent inputs) for regression compatibility.
+    rank = ti["65"]
+    if (ti["8"] != 130 or type(rank) is not int or not 0 <= rank <= 5
+            or type(prior) is not int or prior not in (0, 1)):
         raise ValueError("outside joined native caller fixture domain")
+    target_parts = _parts(ti["61"])
+    if rank != 0 and (not sum(target_parts) or
+            next(i for i,v in enumerate(THRESHOLDS) if sum(target_parts)>=v) != rank):
+        raise ValueError("target allocation/rank mismatch")
     valid_ids = (401,) if prior else (718, 401)
     selected = next((p for k, p in sorted(pets.items()) if k != "0"
                      and p["ints"]["53"] in valid_ids
@@ -70,10 +76,9 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
                      and p["chars"]["4"] == owner["name"]), None)
     if selected is None or ti["53"] != template_pet_id:
         return s, 0, trace
-    target_parts = _parts(ti["61"])
     helper_parts = _parts(selected["ints"]["61"])
-    if rank5_source113 and helper_parts != (43, 7, 19, 3):
-        raise ValueError("outside joined native rank5 helper fixture domain")
+    if rank != 0 and not sum(helper_parts):
+        raise ValueError("empty helper growth allocation")
     m = min(sum(helper_parts), 150)
     total = model(m, sum(target_parts), ti["8"], ti["65"], prior,
                   64, (100., 1.3, 1.2))
