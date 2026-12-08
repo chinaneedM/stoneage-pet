@@ -71,7 +71,9 @@ def derive(archive,exe):
     count=observer.ints(globals_["ENEMY_enemynum"])[0]
     records={b["instance"]:observer.read_record(pointer,count,b["instance"],12) for b in proof["candidate_bindings"]}
     for b in proof["candidate_bindings"]:
-        assert records[b["instance"]]["record_int_prefix"][:4]==[b["instance"],b["template"],1,1]
+        actual=tuple(records[b["instance"]]["record_int_prefix"][:4])
+        expected=(b["instance"],b["template"],1,1)
+        assert actual==expected,(actual,expected)
     table_hashes={p:sha256(bytes(cpu.mem_read(p,n))).hexdigest() for p,n in observer.allocations.items()}
     current={};events=[];owner=7
     def get(addr,n=1):
