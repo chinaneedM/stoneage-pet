@@ -1,0 +1,46 @@
+{
+  "schema": "stoneage.pet.recovered25.native_getpet_field_crosswalk.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 458,
+  "source_head": "55d54153ae361c8749e2f5829087b1edf56367a7",
+  "accepted_merge": "41712b6cd95c0ff0f61fb600082b65d7bec7a74a",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48058456549,
+  "job_id": 147449987501,
+  "artifact_id": 16168065694,
+  "zip_bytes": 2727,
+  "zip_sha256": "eed6bc8dca82df92e1862b8f81efc2a6223934f83e394ade7f6f31d7c1c8ea47",
+  "raw_path": "evidence/source-screen/recovered25-native-getpet-field-crosswalk.json",
+  "raw_bytes": 13896,
+  "raw_sha256": "adf2c774c84925df4956c39de38f067cf19ce00b4cf958b7b2d8e0d9a06b02ea",
+  "raw_git_blob": "8baacfab78b79dec55f193da6a9fb1708c425767",
+  "zip_crc_verified": true,
+  "independent_zip_and_semantic_check": true,
+  "raw_matches_job_log": true,
+  "exact_pr_ci": "success",
+  "prior_failed_run": 48056809306,
+  "corrected_sentinel_injection_at_native_helper_entry": true,
+  "controlled_modes": [
+    0,
+    1
+  ],
+  "current_exp_field": 58,
+  "current_exp_sentinel": 98765,
+  "current_exp_after": [
+    0,
+    0
+  ],
+  "field67_after": [
+    1,
+    0
+  ],
+  "field67_endevent_name_descendant_candidate": true,
+  "rename_flag_verified": false,
+  "next_exp_threshold_verified": false,
+  "previous_four_reports_unchanged": true,
+  "full_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Use native mode1 for ACCEPT route (PR462); retain mode0 numeric field67 difference as separate source witness, not a rename flag. PR461 compound parser blocked at safe copy, corrected dependency candidate pending; PR464 native item capacity candidate pending. Verify actual item creation and outer event effects before full reward acceptance."
+}
