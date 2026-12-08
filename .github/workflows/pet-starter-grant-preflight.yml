@@ -1,4 +1,4 @@
-name: PET recovered25 starter native grant
+name: PET recovered25 starter owned fields
 on:
   pull_request:
     branches: [main]
@@ -126,9 +126,9 @@ jobs:
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_grant_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-grant.json
           cmp /tmp/derived/starter-grant.json evidence/source-screen/recovered25-starter-grant-preflight.json
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-native-grant.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-owned-fields.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-starter-native-grant-derived
+          name: pet-starter-owned-fields-derived
           path: /tmp/derived/starter-native-grant.json
           if-no-files-found: error
