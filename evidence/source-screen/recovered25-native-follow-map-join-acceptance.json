@@ -1,0 +1,38 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_map_join_acceptance.r1",
+  "recorded_at": "2026-12-08",
+  "pr": 491,
+  "head": "0b87d8e106a0796c41f2d5846013f83b7e0fafdf",
+  "merge": "c42849f7b4ac292a6cdfb940754e728ce3c659c5",
+  "tree": "16fdb27f1268c5263e37bd4e51d865d46869baf7",
+  "runs": {
+    "native": 48094772061,
+    "integrity": 48094772471,
+    "conclusion": "success",
+    "job": 147577780871
+  },
+  "outputs": [
+    {
+      "path": "evidence/source-screen/recovered25-native-map-link-fixture.json",
+      "bytes": 5707,
+      "artifact_id": 16182692871,
+      "api_zip_sha256": "17b9d00a918d292a6fc8fd5de88d4ed70e0db96fe2cf16fea838196e5a5d3bdc"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-follow-map-join.json",
+      "bytes": 4167,
+      "artifact_id": 16184225265,
+      "api_zip_sha256": "230d3d43d3a23c93dc1aaa9eca9436f8c05dbe3dd8fceff8ec7d1212572f6259"
+    }
+  ],
+  "report_transport": "exact successful job stdout; independent ZIP download/digest not verified; subsequent source workflow requires byte comparison",
+  "native_tile_cases": 14,
+  "native_tile_gates": 11,
+  "joined_cases": 7,
+  "ownership_preserved_on_failure": true,
+  "live_world_map_link_created": false,
+  "original_notification_executed": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Continue from controlled notification boundary, screen exact native inverse follow and map removal symbols, then join return-to-roster transition. Keep new original-source acquisition separate and preserve prior reports."
+}

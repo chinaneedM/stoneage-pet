@@ -22,7 +22,7 @@ OBJECT_CURSOR = 0x5AB240
 OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
-def derive(archive, executable, *, joined_map=False):
+def derive(archive, executable, *, joined_map=False, post_notice=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -61,7 +61,7 @@ def derive(archive, executable, *, joined_map=False):
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -84,6 +84,7 @@ def derive(archive, executable, *, joined_map=False):
                 put(OBJECTS+i*OBJECT_STRIDE, int(i == 1 or object_full))
         tile = mf.TILES+4*(122*mf.WIDTH+121)
         map_returns, map_writes = [], []
+        notices, next_dependencies = [], []
         if map_mode is not None:
             assert native_object
             admitted_windows.append((MAP_START, MAP_END))
@@ -158,6 +159,20 @@ def derive(archive, executable, *, joined_map=False):
                 machine.reg_write(UC_X86_REG_ESP, cur+4)
                 machine.reg_write(UC_X86_REG_EIP, ret)
                 return
+            if notice_return is not None:
+                assert STACK <= cur <= STACK+0x10000-24
+                info = {"symbol": name, "address": address, "return_site": ret,
+                        "raw_stack_words": list(get(cur+4, 5))}
+                if name == "CHAR_sendCToArroundCharacter" and not notices:
+                    notices.append({**info, "controlled_return": notice_return})
+                    machine.reg_write(UC_X86_REG_EAX, notice_return)
+                    machine.reg_write(UC_X86_REG_ESP, cur+4)
+                    machine.reg_write(UC_X86_REG_EIP, ret)
+                    return
+                next_dependencies.append(info)
+                boundary.append(name or f"unknown@{address:#x}")
+                machine.emu_stop()
+                return
             if name not in ("initObjectOne", "CHAR_sendCToArroundCharacter"):
                 raise ValueError(f"unadmitted placement dependency at {address:#x} from {ret:#x}")
             boundary.append(name)
@@ -185,7 +200,31 @@ def derive(archive, executable, *, joined_map=False):
                 object_id, node = get(node, 2)
                 ids.append(object_id)
             result.update(native_map_returns=map_returns, map_writes=map_writes, tile_object_ids=ids)
+        if notice_return is not None:
+            result.update(controlled_first_notification=notices, next_dependencies=next_dependencies,
+                          owner_follow_work=get(owner+work+0x74*4)[0],
+                          pet_object_work=get(pet+work+0x46*4)[0])
         return result
+
+    if post_notice:
+        cases = {f"{mode}_notice{ret}": trial(native_object=True, map_mode=mode, notice_return=ret)
+                 for mode in ("empty", "occupied") for ret in (0, 1)}
+        cases["duplicate_no_notification"] = trial(native_object=True, map_mode="duplicate", notice_return=0)
+        cases["allocation_failure_no_notification"] = trial(native_object=True, map_mode="empty_failure", notice_return=0)
+        for key in ("duplicate_no_notification", "allocation_failure_no_notification"):
+            assert not cases[key]["controlled_first_notification"] and cases[key]["owner_roster"][ROSTER_SLOT] == PET
+        for key in ("empty_notice0", "empty_notice1", "occupied_notice0", "occupied_notice1"):
+            assert len(cases[key]["controlled_first_notification"]) == 1
+        compared = {}
+        for mode in ("empty", "occupied"):
+            left, right = (cases[f"{mode}_notice{ret}"] for ret in (0, 1))
+            keys = ("writes", "next_dependencies", "native_return", "owner_follow_work", "pet_object_work", "tile_object_ids", "owner_roster")
+            compared[mode] = {key: left[key] == right[key] for key in keys}
+        return {"schema": "stoneage.pet.recovered25.native_follow_post_notice.r1",
+                "archive_sha256": capture.ARCHIVE_SHA, "executable_sha256": capture.EXE_SHA,
+                "window_sha256": window_sha, "cases": cases, "notice_return_differential": compared,
+                "original_notification_executed": False, "notification_return_controlled": True,
+                "live_world_map_link_created": False, "official_closures": 0, "npc_locked": True}
 
     if joined_map:
         modes = ("empty", "occupied", "duplicate", "empty_failure", "occupied_failure", "missing_floor")
@@ -239,5 +278,7 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--joined-map", action="store_true")
+    parser.add_argument("--post-notice", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(derive(args.archive, args.exe, joined_map=args.joined_map), sort_keys=True))
+    assert not (args.joined_map and args.post_notice)
+    print(json.dumps(derive(args.archive, args.exe, joined_map=args.joined_map, post_notice=args.post_notice), sort_keys=True))
