@@ -1,8 +1,8 @@
-"""Opt-in candidate post-capture adapter. Not wired into production runtime.
+"""Bounded recovered25 ordinary capture settlement, after shared validation.
 
 The existing success-only factory and shared coordinator still validate the
 zero-initialized growth identity. Only the newly owned actor in the returned
-working snapshot is eligible for the source-scoped candidate adjustment.
+working snapshot is eligible for the source-scoped initial adjustment (loaded-master PR392/393).
 No write to the input context or disk is performed here.
 """
 from dataclasses import replace
@@ -15,9 +15,9 @@ from tools.stoneage_singleplayer_persistence import (
 )
 
 
-def apply_candidate_to_capture_result(before, after, result):
+def apply_initial_capture_cap(before, after, result):
     if before.world_profile != "recovered25" or after.world_profile != before.world_profile:
-        raise ValueError("recovered25 candidate only")
+        raise ValueError("recovered25 ordinary capture only")
     if before.contract_id != after.contract_id:
         raise ValueError("capture context contract drift")
     prior = decode_persistent_state(before.working_persistent_state_payload
@@ -49,7 +49,7 @@ def apply_candidate_to_capture_result(before, after, result):
             raise ValueError("pre-cap observation drift")
         observation = {**obs,"pre_cap_fixed_ai":cap.pre_cap_fixed_ai,
                        "variable_ai":cap.variable_ai,"fixed_ai":cap.fixed_ai_at_return,
-                       "candidate_only":True}
+                       "initial_cap_only":True}
         working.pets[slot] = replace(pet,
             growth=replace(pet.growth,variable_ai=cap.variable_ai),
             state={**pet.state,CAPTURE_LOYALTY:observation})

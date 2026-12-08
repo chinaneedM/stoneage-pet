@@ -16,6 +16,7 @@ from test_stoneage_local_runtime_session_coordinator import (
 )
 from tools.pet_recovered25_capture_rebirth_factory import (
     CAPTURE_LOYALTY, wrap_ordinary_capture_factory, wrap_ordinary_capture_with_loyalty,
+    resolve_capture_round_with_loyalty,
 )
 from tools.pet_recovered25_rebirth_shared_session import META
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
@@ -55,17 +56,22 @@ class TestCaptureRebirthFactory(unittest.TestCase):
     def test_actual_capture_settlement_and_filesystem_restore(self):
         self._capture_save_fixture(candidate=False)
 
-    def test_candidate_capture_cap_success_failure_and_filesystem_restore(self):
+    def test_service_capture_cap_success_failure_and_filesystem_restore(self):
         self._capture_save_fixture(candidate=True)
 
-    def test_candidate_nonempty_roster_preserved_and_duplicate_rejected(self):
+    def test_service_nonempty_roster_preserved_and_duplicate_rejected(self):
         self._capture_save_fixture(candidate=True, occupied=True)
 
     def _capture_save_fixture(self, *, candidate, occupied=False):
-        from tools.pet_recovered25_capture_cap_adapter_candidate import apply_candidate_to_capture_result
+        from tools.pet_recovered25_capture_cap_adapter_candidate import apply_initial_capture_cap
+        from tools.stoneage_recovered25_enemybase_runtime import Recovered25EnemybaseRuntime
+        from tools.pet_recovered25_rebirth_shared_session import read_owned_pet_loyalty
+        from tools.pet_recovered25_loyalty_model import visible_loyalty
         profile = load_runtime_bootstrap_file(
             ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
         stack = _FakeStack(profile)
+        stack.enemybase_runtime = Recovered25EnemybaseRuntime({
+            88: replace(stack.enemybase_runtime.templates[88], ai=4)})
         with TemporaryDirectory() as tmp:
             store = LocalFilesystemPersistenceStore(Path(tmp))
             coordinator = LocalRuntimeSessionCoordinator(stack=stack, persistence=store)
@@ -118,7 +124,7 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                 earth=0,water=0,fire=0,wind=0)
                 for key,dex,luck in (("player",100,7),(enemy_id,20,0))}
             def resolve(roll, charm):
-                return coordinator.resolve_persistent_capture_round(context,
+                options = dict(
                     commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=10),
                               enemy_id:BattleCommand(BATTLE_COM_WAIT)},
                     initiative_random_subtracts={"player":0,enemy_id:0},
@@ -126,18 +132,23 @@ class TestCaptureRebirthFactory(unittest.TestCase):
                     capture_context=OrdinaryCaptureContext(
                         attacker_charm=charm, occupied_pet_slots=(0,) if occupied else ()), 
                     capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=roll),
-                    captured_pet_factory=wrapped, defense_profile="newpower_70pct")
+                    defense_profile="newpower_70pct")
+                if candidate:
+                    return resolve_capture_round_with_loyalty(coordinator,context,
+                        owner=OWNER,effective_charm=5,owner_transmigration=0,
+                        captured_pet_factory=factory,**options)
+                return coordinator.resolve_persistent_capture_round(context,
+                    captured_pet_factory=wrapped,**options)
 
             # The low-charm, high-roll path must not create a local identity.
             failed_context, failure = resolve(100, 0)
             self.assertEqual(originals, [])
             if candidate:
-                self.assertIs(apply_candidate_to_capture_result(context,failed_context,failure),failed_context)
+                self.assertIs(apply_initial_capture_cap(context,failed_context,failure),failed_context)
             captured_context, result = resolve(1,100)
             if candidate:
-                captured_context = apply_candidate_to_capture_result(context,captured_context,result)
                 with self.assertRaisesRegex(ValueError,"unadjusted captured identity"):
-                    apply_candidate_to_capture_result(context,captured_context,result)
+                    apply_initial_capture_cap(context,captured_context,result)
             self.assertEqual(result.after.result,"victory")
             self.assertEqual(len(originals),1)
             self.assertNotIn(META, originals[0].state)
@@ -160,13 +171,20 @@ class TestCaptureRebirthFactory(unittest.TestCase):
             }
             if candidate:
                 expected_observation.update(pre_cap_fixed_ai=100,variable_ai=-4000,
-                                            fixed_ai=60,candidate_only=True)
+                                            fixed_ai=60,initial_cap_only=True)
             self.assertEqual(pet.state[CAPTURE_LOYALTY],expected_observation)
             coordinator.save_game("capture",settled)
             restored = coordinator.continue_game("capture")
             self.assertEqual(restored.player_state.pets[capture_slot],pet)
             self.assertEqual(restored.player_state.pets,settled.player_state.pets)
             self.assertEqual(restored.world_flags,settled.world_flags)
+            if candidate:
+                self.assertEqual(read_owned_pet_loyalty(restored,slot=capture_slot,
+                    owner=OWNER,effective_charm=5,enemybase_runtime=stack.enemybase_runtime,
+                    owner_transmigration=0),
+                    visible_loyalty(
+                        owner_level=5,effective_charm=5,pet_level=pet.state["level"],
+                        modai=4,owner_transmigration=0,owner_valid=True,variable_ai=-4000))
 
     def test_native_refresh_boundary_and_explicit_inputs(self):
         evidence = ROOT / "evidence/source-screen"

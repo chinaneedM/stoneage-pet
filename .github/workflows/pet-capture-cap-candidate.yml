@@ -7,6 +7,7 @@ on:
       - 'tests/test_pet_recovered25_capture_cap_candidate.py'
       - '.github/workflows/pet-capture-cap-candidate.yml'
       - 'evidence/source-screen/recovered25-wild-to-owned-capture.json'
+      - 'evidence/source-screen/recovered25-loaded-master-capture*.json'
 permissions:
   contents: read
 jobs:
