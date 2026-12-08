@@ -10,7 +10,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 
 from test_stoneage_local_runtime_session_coordinator import _battle_player_state
 from tools.pet_recovered25_capture_rebirth_factory import (
@@ -29,13 +29,15 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 from tools.stoneage_pet_growth_model import PetLevelGrowthRolls
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
 from tools.stoneage_recovered25_world_profile_adapter import Recovered25WorldProfileAdapter
-from tools.stoneage_recovered25_encounter_runtime import load_recovered25_encounter_runtime
+from tools.stoneage_recovered25_encounter_runtime import load_recovered25_encounter_runtime, _area
+from tools.stoneage_encount_chain_probe import parse_encount
+from tools.stoneage_singleplayer_world import HistoricalMapDefinition, HistoricalWorldTopology
 from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
 from tools.stoneage_recovered25_exp_runtime import load_recovered25_exp_runtime
 from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
 from tools.stoneage_recovered25_capture_items import load_recovered25_capture_items
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
-from tools.stoneage_singleplayer_domain import MapPosition, PlayerState, PetSlot, PetSkill
+from tools.stoneage_singleplayer_domain import MapPosition, PlayerState, PetSlot, PetSkill, HistoricalStaticData
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / ".shared-governance"
@@ -70,13 +72,34 @@ def run(archive, exe):
         assert digest(data/name) == provenance["original_sources"][name]["sha256"]
     assert digest(setup) == creation["saved_source_inputs"]["member_sha256"]["setup.cf"]
     profile = load_runtime_bootstrap_file(SHARED/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
-    # Actual stack methods; region rendering, transitions and fresh-start
-    # ports are outside this bounded witness, and are not called.
+    # Floor100 is a changed map, excluded by the stable-world adapter.
+    # Preserve that production boundary. Test only a bounded later-recovered
+    # data projection with source rectangles and evidenced map dimensions;
+    # no collision/tiles/transition coverage or map admission is implied.
+    stable_world = Recovered25WorldProfileAdapter.from_repository(profile)
+    stable_runtime = load_recovered25_encounter_runtime(data_dir=data,setup=setup)
+    assert 100 not in stable_world.topology.maps
+    assert all(a.floor != 100 for a in stable_runtime.encounter_areas)
+    lineage = (SHARED/"research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt").read_text()
+    changed, = [line for line in lineage.splitlines() if line.startswith("CHANGED|path=100.dat|")]
+    assert "size_a=800x800|size_b=800x800" in changed
+    _, rows, bad, _ = parse_encount(data/"encount.txt")
+    assert bad == 0
+    areas = tuple(_area(row) for row in rows if row["floor"] == 100)
+    assert len(areas) == 45
+    # Use the original shared-loader groups/enemies, without filtering weights
+    # or substituting missing groups. Any selected invalid reference fails.
+    static = HistoricalStaticData(encounter_areas=areas,
+        encounter_groups=stable_runtime.groups,enemy_variants=stable_runtime.enemies)
+    projection = SimpleNamespace(encounter_areas=areas,groups=static.encounter_groups,
+        enemies=static.enemy_variants,static_data=static)
+    topology = HistoricalWorldTopology(maps={100:HistoricalMapDefinition(
+        100,800,800,evidence="CHANGED_MAP_BOUNDED_LATER_RECOVERED_GEOMETRY_ONLY")})
     stack = Recovered25LocalRuntimeStack(profile=profile,
-        world_adapter=Recovered25WorldProfileAdapter.from_repository(profile),
+        world_adapter=SimpleNamespace(topology=topology),
         region_provider=None, transition_resolver=None, transition_evaluator=None,
         fresh_start_factory=None,
-        encounter_runtime=load_recovered25_encounter_runtime(data_dir=data,setup=setup),
+        encounter_runtime=projection,
         enemybase_runtime=load_recovered25_enemybase_runtime(data_dir=data,setup=setup),
         exp_runtime=load_recovered25_exp_runtime(data_dir=data,setup=setup),
         enemy_exp_runtime=load_recovered25_enemy_exp_runtime(exe),
@@ -219,7 +242,8 @@ def run(archive, exe):
             owner_valid=True,variable_ai=after.growth.variable_ai)
         assert not original.player_state.pets
     return dict(schema="stoneage.pet.recovered25.source_lifecycle.r1",
-        archive_sha256=ARCHIVE_SHA,source_loaded=True,real_encounter_stack=True,
+        archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
+        stable_world_admission=False,changed_map_geometry_only=True,source_floor_area_count=len(areas),
         area=21,floor=100,position=[position.x,position.y],capture_group=88,
         capture_variant=119,template=113,capture_level=1,initial_threshold=2,
         capture_fixed_ai=pet.state[CAPTURE_LOYALTY]["fixed_ai"],
