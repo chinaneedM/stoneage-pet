@@ -1,0 +1,502 @@
+{
+  "accepted_creator_report_sha256": "2e664e23392a423750bf0e9c259c5bb4bf7d22bfabd4de25e90959fb2afaa3ce",
+  "actual_master_loader_executed": true,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "battle_injury_overlay_only_on_wild_record": true,
+  "capture_loyalty_caller": {
+    "end": 5473928,
+    "instructions": [
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 4], ebx",
+        "va": 5473768
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "edx, 0xd6b",
+        "va": 5473772
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "ebx, 0x24",
+        "va": 5473777
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 8], edx",
+        "va": 5473782
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "esi, dword ptr [ebp - 0x634]",
+        "va": 5473786
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp], esi",
+        "va": 5473792
+      },
+      {
+        "mnemonic": "call",
+        "operands": "0x438840",
+        "va": 5473795
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 0xc], edi",
+        "va": 5473800
+      },
+      {
+        "mnemonic": "xor",
+        "operands": "eax, eax",
+        "va": 5473804
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "edx, 0xd6c",
+        "va": 5473806
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 0x10], eax",
+        "va": 5473811
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "edi, 0x3c",
+        "va": 5473815
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp - 0x634]",
+        "va": 5473820
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 4], edx",
+        "va": 5473826
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp], 0x5a7b98",
+        "va": 5473830
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 8], ecx",
+        "va": 5473837
+      },
+      {
+        "mnemonic": "call",
+        "operands": "0x42dcf0",
+        "va": 5473841
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 0xc], ebx",
+        "va": 5473846
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "eax, 0xd6d",
+        "va": 5473850
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "esi, dword ptr [ebp - 0x634]",
+        "va": 5473855
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 4], eax",
+        "va": 5473861
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "ebx, edi",
+        "va": 5473865
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp], 0x5a7b98",
+        "va": 5473867
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 8], esi",
+        "va": 5473874
+      },
+      {
+        "mnemonic": "call",
+        "operands": "0x42ddc0",
+        "va": 5473878
+      },
+      {
+        "mnemonic": "sub",
+        "operands": "ebx, eax",
+        "va": 5473883
+      },
+      {
+        "mnemonic": "jns",
+        "operands": "0x5381fc",
+        "va": 5473885
+      },
+      {
+        "mnemonic": "lea",
+        "operands": "esi, [ebx + ebx*4]",
+        "va": 5473891
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "edi, 0x24",
+        "va": 5473894
+      },
+      {
+        "mnemonic": "lea",
+        "operands": "eax, [esi + esi*4]",
+        "va": 5473899
+      },
+      {
+        "mnemonic": "shl",
+        "operands": "eax, 2",
+        "va": 5473902
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "esi, 0xd71",
+        "va": 5473905
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp + 4], eax",
+        "va": 5473910
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "ecx, dword ptr [ebp - 0x634]",
+        "va": 5473914
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "dword ptr [esp], ecx",
+        "va": 5473920
+      },
+      {
+        "mnemonic": "call",
+        "operands": "0x434f40",
+        "va": 5473923
+      }
+    ],
+    "sha256": "038c8db91fc333b44a9de45d5ed10f9cf4cba4af3afc083604365faeda969b71",
+    "start": 5473768
+  },
+  "case_count": 5,
+  "cases": [
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 19
+      },
+      "case": "ordinary_success",
+      "effective_charm": 100,
+      "entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "entry_work": {
+        "capture_default": 11,
+        "max_hp": 19,
+        "pet_flag": 1,
+        "quick": 4,
+        "tactics": 1
+      },
+      "modifier": 1,
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 202641947,
+          "dexterity": 465,
+          "level": 1,
+          "modai": 150,
+          "petrank": 5,
+          "strength": 330,
+          "template": 113,
+          "toughness": 300,
+          "variable_ai": -4000,
+          "vital": 210
+        },
+        "fixed_ai": 60,
+        "index": 5,
+        "owner_index": 1,
+        "rebirth_count": 0,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 35,
+      "pre_cap": {
+        "character": 5,
+        "effective_charm": 100,
+        "fixed_ai": 100,
+        "modai": 150,
+        "owner_level": 35,
+        "owner_transmigration": 0,
+        "pet_level": 1,
+        "variable_ai": 0
+      },
+      "record_bytes": 9380,
+      "result": true,
+      "roll": 1,
+      "score": 76.36140441894531,
+      "source_record_sha256": "64d5ab571ad0e40591529062c46881013de41f36250033302adf4b5537e99902",
+      "transfer_sha256": "aa463ad282e159baf66e0e685f8edf0759bcdcda9dabb676c9f19879691bcad1",
+      "variable_ai_updates": [
+        {
+          "after": -4000,
+          "before": 0,
+          "character": 5,
+          "delta": -4000
+        }
+      ],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 19
+      },
+      "case": "equal_owner_level",
+      "effective_charm": 100,
+      "entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "entry_work": {
+        "capture_default": 11,
+        "max_hp": 19,
+        "pet_flag": 1,
+        "quick": 4,
+        "tactics": 1
+      },
+      "modifier": 1,
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 202641947,
+          "dexterity": 465,
+          "level": 1,
+          "modai": 150,
+          "petrank": 5,
+          "strength": 330,
+          "template": 113,
+          "toughness": 300,
+          "variable_ai": -1300,
+          "vital": 210
+        },
+        "fixed_ai": 60,
+        "index": 5,
+        "owner_index": 1,
+        "rebirth_count": 0,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 1,
+      "pre_cap": {
+        "character": 5,
+        "effective_charm": 100,
+        "fixed_ai": 73,
+        "modai": 150,
+        "owner_level": 1,
+        "owner_transmigration": 0,
+        "pet_level": 1,
+        "variable_ai": 0
+      },
+      "record_bytes": 9380,
+      "result": true,
+      "roll": 1,
+      "score": 42.36140441894531,
+      "source_record_sha256": "64d5ab571ad0e40591529062c46881013de41f36250033302adf4b5537e99902",
+      "transfer_sha256": "aa463ad282e159baf66e0e685f8edf0759bcdcda9dabb676c9f19879691bcad1",
+      "variable_ai_updates": [
+        {
+          "after": -1300,
+          "before": 0,
+          "character": 5,
+          "delta": -1300
+        }
+      ],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 19
+      },
+      "case": "low_charm_success",
+      "effective_charm": 0,
+      "entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "entry_work": {
+        "capture_default": 11,
+        "max_hp": 19,
+        "pet_flag": 1,
+        "quick": 4,
+        "tactics": 1
+      },
+      "modifier": 100,
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 202641947,
+          "dexterity": 465,
+          "level": 1,
+          "modai": 150,
+          "petrank": 5,
+          "strength": 330,
+          "template": 113,
+          "toughness": 300,
+          "variable_ai": 0,
+          "vital": 210
+        },
+        "fixed_ai": 0,
+        "index": 5,
+        "owner_index": 1,
+        "rebirth_count": 0,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 35,
+      "pre_cap": {
+        "character": 5,
+        "effective_charm": 0,
+        "fixed_ai": 0,
+        "modai": 150,
+        "owner_level": 35,
+        "owner_transmigration": 0,
+        "pet_level": 1,
+        "variable_ai": 0
+      },
+      "record_bytes": 9380,
+      "result": true,
+      "roll": 1,
+      "score": 99.0,
+      "source_record_sha256": "64d5ab571ad0e40591529062c46881013de41f36250033302adf4b5537e99902",
+      "transfer_sha256": "aa463ad282e159baf66e0e685f8edf0759bcdcda9dabb676c9f19879691bcad1",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 19
+      },
+      "case": "full_roster",
+      "effective_charm": 100,
+      "entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5472764
+      ],
+      "entry_work": {
+        "capture_default": 11,
+        "max_hp": 19,
+        "pet_flag": 1,
+        "quick": 4,
+        "tactics": 1
+      },
+      "modifier": 1,
+      "owned": null,
+      "owner_level": 35,
+      "pre_cap": null,
+      "record_bytes": 9380,
+      "result": false,
+      "roll": 1,
+      "score": 76.36140441894531,
+      "source_record_sha256": "64d5ab571ad0e40591529062c46881013de41f36250033302adf4b5537e99902",
+      "transfer_sha256": "aa463ad282e159baf66e0e685f8edf0759bcdcda9dabb676c9f19879691bcad1",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 1
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 19
+      },
+      "case": "score_rejection",
+      "effective_charm": 100,
+      "entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5472697,
+        5472764
+      ],
+      "entry_work": {
+        "capture_default": 11,
+        "max_hp": 19,
+        "pet_flag": 1,
+        "quick": 4,
+        "tactics": 1
+      },
+      "modifier": -100,
+      "owned": null,
+      "owner_level": 35,
+      "pre_cap": null,
+      "record_bytes": 9380,
+      "result": false,
+      "roll": 1,
+      "score": -24.638595581054688,
+      "source_record_sha256": "64d5ab571ad0e40591529062c46881013de41f36250033302adf4b5537e99902",
+      "transfer_sha256": "aa463ad282e159baf66e0e685f8edf0759bcdcda9dabb676c9f19879691bcad1",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 1
+    }
+  ],
+  "complete_native_record_transfer": true,
+  "complete_ordinary_creator_return_verified": true,
+  "controlled_owner_roster_and_battle": true,
+  "equipment_or_drop_cases_verified": false,
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "full_native_capture_entry_executed": true,
+  "full_original_process_started": false,
+  "historical_official_deployment_verified": false,
+  "initial_capture_cap_only": true,
+  "instance": 119,
+  "loaded_master_tables_unchanged_at_creator_return": true,
+  "loyalty_delta_formula_verified_for_observed_cases": true,
+  "loyalty_delta_rule": "100 * min(0, 60 - pre_cap_fixed_ai)",
+  "natural_rng_distribution_verified": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "schema": "stoneage.pet.recovered25.loaded_master_capture.r1",
+  "separate_controlled_cpu_contexts": true,
+  "template": 113
+}
