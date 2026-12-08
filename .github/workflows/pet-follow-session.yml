@@ -1,0 +1,42 @@
+name: PET recovered25 local follow session
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_follow_session.py'
+      - 'tools/pet_recovered25_follow_item_model.py'
+      - 'tests/test_pet_recovered25_follow_session.py'
+      - 'tests/test_pet_recovered25_follow_item_model.py'
+      - 'evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json'
+      - 'evidence/source-screen/recovered25-follow-session-candidate-scope.json'
+      - '.github/workflows/pet-follow-session.yml'
+permissions:
+  contents: read
+jobs:
+  local-follow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 3fa9b19217f4ca4d5d1b7554a4e758210252b46a
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            specs
+            game
+          persist-credentials: false
+      - name: Replay native evidence and shared local transition
+        run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "3fa9b19217f4ca4d5d1b7554a4e758210252b46a"
+          test "$(git -C .shared-governance hash-object tools/stoneage_singleplayer_domain.py)" = "bf80b9fca0120f1015ea1c71d00bf0d9eb71e9bd"
+          test "$(git -C .shared-governance hash-object tools/stoneage_local_runtime_core.py)" = "249ed58d3518b5380664cb654535d8f441830fe3"
+          test "$(git -C .shared-governance hash-object tools/stoneage_singleplayer_persistence.py)" = "35663c70bcc0430e30e97e00cd5eb37b8779d7cb"
+          test "$(git -C .shared-governance hash-object tools/stoneage_local_filesystem_persistence.py)" = "881139257f042f87c574c27572ba116434acfdee"
+          test "$(git hash-object evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json)" = "52453447baff9344c91fa8c35acf6ceacdf2b8a3"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_item_model.py' -v
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_session.py' -v
