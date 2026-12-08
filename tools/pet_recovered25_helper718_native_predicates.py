@@ -67,8 +67,11 @@ def derive(archive,exe):
     assert dispatcher[0]==DISPATCH
     endsetter=window("NPC_EventSetFlg")
     assert endsetter[0]==END_SET
-    allowed_names=("NPC_ENDEventNoCheck","NPC_NOWEventNoCheck","NPC_EventBigSmallLastCheck")
+    allowed_names=("NPC_ENDEventNoCheck","NPC_NOWEventNoCheck","NPC_EventBigSmallLastCheck",
+                   "NPC_EventCheckFlg","NPC_NowEventCheckFlg")
     helper_windows={name:window(name) for name in allowed_names if len(names[name])==1}
+    assert helper_windows["NPC_EventCheckFlg"][0]==4783200
+    assert helper_windows["NPC_NowEventCheckFlg"][0]==4783552
     windows=(dispatcher,endsetter,*helper_windows.values(),(0x42d960,0x42d998),
              (0x42db90,0x42dbac),(0x42dc30,0x42deda))
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
@@ -103,7 +106,7 @@ def derive(archive,exe):
             for flag in flags:
                 field,mask=fields[flag];addr=rec(actor)+4+4*field
                 put(addr,get(addr)[0]|mask)
-    def replay(entry,args,token=None):
+    def replay(entry,args,token=None,*,controlled_adv=False):
         sp=STACK+0x4000
         put(sp,STOP,*args)
         if token is not None:cpu.mem_write(TOKEN,token.encode("ascii")+b"\0")
@@ -121,6 +124,18 @@ def derive(archive,exe):
             if addr==0x42dcf0:
                 words=get(current_sp+12,3)
                 trace.append(dict(kind="setInt",actor=words[0],field=words[1],value=words[2]))
+            if controlled_adv and addr==4783952:
+                # Exact previously observed native side-effect call; only its
+                # caller continuation is tested. Clan contribution mutation
+                # remains unexecuted. Preserve unadapted stop cases separately.
+                ret,=get(current_sp)
+                assert ret==4784481+5 and entry==END_SET
+                trace.append(dict(kind="controlled_AddFMAdv_return",call_return=ret,
+                                  first_three_stack_words=list(get(current_sp+4,3)),return_value=0))
+                machine.reg_write(UC_X86_REG_EAX,0)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                return
             if addr in strcmp_addresses:
                 ret,left,right=get(current_sp,3)
                 a,b=cstr(left),cstr(right)
@@ -183,14 +198,23 @@ def derive(archive,exe):
         result=replay(END_SET,(ACTOR,flag))
         result.update(flag=flag,initially_set=present)
         end_cases.append(result)
-    return dict(schema="stoneage.pet.recovered25.helper718_native_predicates.r1",
+    end_continuations=[]
+    for flag in FLAGS:
+        reset(set(),set())
+        result=replay(END_SET,(ACTOR,flag),controlled_adv=True)
+        result.update(flag=flag,controlled_external_return=True)
+        end_continuations.append(result)
+    return dict(schema="stoneage.pet.recovered25.helper718_native_predicates.r2",
         exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,prior_flags_sha256=PRIOR_SHA,
-        condition_model_git_blob=MODEL_BLOB,descendant_argument_convention=["npc","actor","token","flag","operator"],
+        condition_model_git_blob=MODEL_BLOB,initial_diagnostic_sha256="d958131fd97490536ef328a4d2ac7475e11032345c07fd74f6c5261ca5efc6d0",
+        descendant_argument_convention=["npc","actor","token","flag","operator"],
         native_source_facts=facts,atomic_predicate_cases=matrix,
         atomic_comparable_count=sum(x["comparable"] for x in matrix),
         atomic_model_match_count=sum(x["matches_model"] for x in matrix),
         gate_truth_table=truth,gate_native_atoms_match_model=all(x["matches"] for x in truth),
         actor_isolation=isolated,end_setter_boundary_cases=end_cases,
+        end_setter_controlled_external_return_cases=end_continuations,
+        addfmadv_original_side_effect_executed=False,
         original_compound_parser_executed=False,actual_quest_admission_verified=False,
         end_setter_complete_semantics_verified=False,native_quest_execution_verified=False,
         native_client_execution=False,historical_official_deployment_verified=False,
