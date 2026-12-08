@@ -74,6 +74,11 @@ def derive(archive,exe,*,compound=False):
     assert helper_windows["NPC_NowEventCheckFlg"][0]==4783552
     compound_names=("NPC_ExChangeManEventCheck","NPC_EventBigSmallCheck","NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body")
     compound_windows={name:window(name) for name in compound_names} if compound else {}
+    if compound:
+        compound_windows["strcpysafe"]=window("strcpysafe")
+        assert compound_windows["strcpysafe"][0]==4219552
+        if len(names["ScanOneByte"])==1:
+            compound_windows["ScanOneByte"]=window("ScanOneByte")
     windows=(dispatcher,endsetter,*helper_windows.values(),*compound_windows.values(),(0x42d960,0x42d998),
              (0x42db90,0x42dbac),(0x42dc30,0x42deda))
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
@@ -251,6 +256,7 @@ def derive(archive,exe,*,compound=False):
             cases.append(result)
         return dict(schema="stoneage.pet.recovered25.helper718_native_compound.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
             prior_atomic_sha256=sha256(prior_compound).hexdigest(),model_git_blob=MODEL_BLOB,
+            prior_blocked_diagnostic_sha256="7be0310f5a2797a0f09ebba39bdd0f0315e40f681896009bb2d05ec5e3102611",
             native_compound_source_facts={k:facts[k] for k in compound_windows},cases=cases,
             matched_count=sum(x["matches"] for x in cases),returned_count=sum(x["returned"] for x in cases),
             actual_reward_gate_parser_verified=all(x["matches"] for x in cases if x["expression"]==GATE),
