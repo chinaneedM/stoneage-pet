@@ -3,6 +3,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/pet_recovered25_enemy_loader_preflight.py'
+      - 'tools/pet_recovered25_enemy_loader_replay.py'
+      - 'evidence/source-screen/recovered25-enemy-loader*.json'
       - 'tools/pet_recovered25_wild_birth_preflight.py'
       - 'tools/pet_recovered25_wild_birth_replay.py'
       - 'tools/pet_recovered25_wild_creation_replay.py'
@@ -41,13 +44,13 @@ jobs:
           test "$(git -C .shared-governance hash-object tools/stoneage_recovered25_enemy_exp_binary_preflight.py)" = "917bd1fbde2e9cb8ca9abc92b93e528d4b8227bb"
       - name: Install archive extractor
         run: sudo apt-get update && sudo apt-get install -y unar binutils
-      # Exact existing extraction recipe from governance 46eb236dc5722b808f5d3f8a8ecba273fc924e3f.
+      # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
           mkdir -p /tmp/sa25
           python3 - <<'PY'
-          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          import hashlib,html,json,re,http.cookiejar,urllib.error,urllib.parse,urllib.request
           from pathlib import Path
           ua='Mozilla/5.0'
           expected={
@@ -63,12 +66,22 @@ jobs:
               'https://www.mediafire.com/api/1.5/file/get_info.php',
               data=data,headers={'User-Agent':ua}
             )
-            with op.open(req,timeout=60) as r:
-              info=json.load(r)['response']['file_info']
-            if str(info.get('hash','')).lower()!=expected[key]:
-              raise SystemExit('metadata hash changed')
+            try:
+              with op.open(req,timeout=60) as r:
+                info=json.load(r)['response']['file_info']
+            except urllib.error.HTTPError as error:
+              if error.code not in (500,502,503,504,520,521,522,523,524):
+                raise
+              # Public pages are already recorded in the accepted Scene18 receipt.
+              # The downloaded part and joined archive still must match their pinned hashes.
+              print(f'Metadata API HTTP {error.code}; using recorded public file page for part {suffix}', flush=True)
+              page_url=f'https://www.mediafire.com/file/{key}/'
+            else:
+              if str(info.get('hash','')).lower()!=expected[key]:
+                raise SystemExit('metadata hash changed')
+              page_url=info['links']['normal_download']
             with op.open(
-              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              urllib.request.Request(page_url,headers={'User-Agent':ua}),
               timeout=60
             ) as r:
               page=r.read().decode('utf-8','replace'); ref=r.geturl()
@@ -138,6 +151,20 @@ jobs:
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_wild_to_owned_capture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-wild-to-owned-capture.json
           if test -f evidence/source-screen/recovered25-wild-to-owned-capture.json; then cmp /tmp/derived/pet-wild-to-owned-capture.json evidence/source-screen/recovered25-wild-to-owned-capture.json; fi
+      - name: Verify the saved enemy row pair and original loader symbols
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-enemy-loader-preflight.json
+          if test -f evidence/source-screen/recovered25-enemy-loader-preflight.json; then cmp /tmp/derived/pet-enemy-loader-preflight.json evidence/source-screen/recovered25-enemy-loader-preflight.json; fi
+      - name: Execute original loader entries on the configured master files
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/pet-birth/bin/python" -m tools.pet_recovered25_enemy_loader_replay --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-enemy-loader-replay.json
+          if test -f evidence/source-screen/recovered25-enemy-loader-replay.json; then cmp /tmp/derived/pet-enemy-loader-replay.json evidence/source-screen/recovered25-enemy-loader-replay.json; fi
       - uses: actions/upload-artifact@v4
         with:
           name: pet-wild-birth-preflight
@@ -147,4 +174,6 @@ jobs:
             /tmp/derived/pet-wild-creation.json
             /tmp/derived/pet-wild-creation-return.json
             /tmp/derived/pet-wild-to-owned-capture.json
+            /tmp/derived/pet-enemy-loader-preflight.json
+            /tmp/derived/pet-enemy-loader-replay.json
           if-no-files-found: error
