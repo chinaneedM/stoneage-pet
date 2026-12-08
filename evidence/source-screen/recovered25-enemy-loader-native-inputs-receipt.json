@@ -1,0 +1,79 @@
+{
+  "schema": "stoneage.pet.recovered25.enemy_loader_native_inputs.receipt.r1",
+  "code_candidate_pr": 387,
+  "source_head": "2e941ef4d94f4f10c04338d22120569d1923a9c7",
+  "source_tree": "0dd38335dce1fc19526f74cbc789c53f78644000",
+  "base_head": "4754bb4347f8b38eda17bd8bed30295b64165095",
+  "base_tree": "d4b8d0db85176e1fea0f5d538e0543e4e582092a",
+  "governance_dependency": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run": 47971607991,
+  "job": 147158800454,
+  "artifact": 16128014688,
+  "zip_bytes": 15062,
+  "zip_sha256": "0d4ea2f50a07343c08a7604bf88e49df3589c2e42b034189762c27624591baff",
+  "static_git_blob": "cac9ffa2ee26c33ff0c9a8941f4985ab95625b30",
+  "raw_bytes": 3468,
+  "raw_sha256": "930f0b27e3fcb511e683104f71aff9e5e0109fbecbbd6b9a2a7689afeb197d7b",
+  "raw_git_blob": "f36e936082dc71788d3f3f1dae760d28d374703a",
+  "case": {
+    "ENEMY": {
+      "record_index": 61,
+      "record_stride_bytes": 320,
+      "loaded_rows": 2087
+    },
+    "ENEMYTEMP": {
+      "record_index": 112,
+      "record_stride_bytes": 580,
+      "loaded_rows": 988
+    }
+  },
+  "crc_verified": true,
+  "raw_matches_job_log": true,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "static_artifact": {
+    "head": "6dbf0dfbaaa49a3e89946097c5d69af64a573886",
+    "tree": "15d906d8ee5fc8c1a79ca5bab30f625346723a01",
+    "run": 47971088367,
+    "job": 147157077916,
+    "artifact": 16127043647,
+    "zip_bytes": 13705,
+    "zip_sha256": "58f87689e5b58ad32797bc0afcc5c034ae8b074a1c6ffe243637b9ffe66cee99",
+    "raw_bytes": 12965,
+    "raw_sha256": "c53d0b261198349332cf22184fdb414384e14ca67792de61a712a25856335ee7",
+    "raw_git_blob": "cac9ffa2ee26c33ff0c9a8941f4985ab95625b30",
+    "crc_verified": true,
+    "raw_matches_job_log": true
+  },
+  "input_provenance": {
+    "path": "research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json",
+    "git_blob": "a25ae72eb2bf8fc8be7d83be9badb3e74f56d37c",
+    "enemy_id": 119,
+    "template_id": 113
+  },
+  "later_bridge_candidate": {
+    "head": "b3b6bfa7cea4c24e5aeeb7baffb9d9decc42eccf",
+    "blocked_attempts": [
+      {
+        "head": "fd9c5759059ce9615a7db357c44f66b510341074",
+        "run": 47972435424,
+        "jobs": [
+          147161582038,
+          147162246643
+        ],
+        "failure": "Metadata API HTTP 522 during preservation recovery"
+      },
+      {
+        "head": "b3b6bfa7cea4c24e5aeeb7baffb9d9decc42eccf",
+        "run": 47972884231,
+        "job": 147163085406,
+        "failure": "Metadata API and recorded public file page HTTP 522 during preservation recovery"
+      }
+    ],
+    "accepted_by_this_receipt": false
+  },
+  "qualification": "The exact preserved compiled template and instance loaders returned in one x86 context using the saved setup selection and original file bytes. Both byte streams were read twice. The guest loaded 988 template and 2087 instance records, including Kunyi instance 119 and template 113. Template token 4.50 occupied integer slot value 4 and GET remained 11. Read-only file, heap, C library and diagnostic boundaries use controlled adapters. This receipt records loader execution and the actual linked rows. It grants no acceptance of later native creator, allocation, capture, full server startup or official deployment.",
+  "remaining_scope": "Replay the staged same-context original creator bridge once the authenticated preservation members can be fetched. Check that actual loaded tables are unchanged and original preallocation reaches the admitted call site. Then validate complete native allocation and ordinary return, followed by the existing capture observer where appropriate.",
+  "official_closures": 0,
+  "original_assets_published": false
+}

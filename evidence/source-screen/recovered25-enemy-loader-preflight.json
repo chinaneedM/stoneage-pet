@@ -1,0 +1,601 @@
+{
+  "actual_master_loader_executed": false,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "full_original_process_started": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "original_loader_windows": {
+    "_ENEMYTEMP_initEnemy": {
+      "absolute_data_addresses": [
+        "0x5d37d8",
+        "0x5d37e8"
+      ],
+      "bytes": 1280,
+      "direct_calls": [
+        {
+          "at": "0x46a493",
+          "symbols": [
+            ".text",
+            "_fopen"
+          ],
+          "target": "0x55aee0"
+        },
+        {
+          "at": "0x46a4c9",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46a4f2",
+          "symbols": [
+            "_dchop"
+          ],
+          "target": "0x4060c0"
+        },
+        {
+          "at": "0x46a50e",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46a52c",
+          "symbols": [
+            ".text",
+            "_fseek"
+          ],
+          "target": "0x55aec0"
+        },
+        {
+          "at": "0x46a545",
+          "symbols": [
+            "_allocateMemory"
+          ],
+          "target": "0x40ec00"
+        },
+        {
+          "at": "0x46a5c1",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46a5f4",
+          "symbols": [
+            "_dchop"
+          ],
+          "target": "0x4060c0"
+        },
+        {
+          "at": "0x46a60b",
+          "symbols": [
+            "_replaceString"
+          ],
+          "target": "0x406e60"
+        },
+        {
+          "at": "0x46a674",
+          "symbols": [
+            ".text",
+            "_strcpy"
+          ],
+          "target": "0x55ae70"
+        },
+        {
+          "at": "0x46a67b",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a6a1",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46a6af",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46a6c1",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a6f5",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46a703",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46a718",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46a729",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a742",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46a757",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a77c",
+          "symbols": [
+            ".text",
+            "_fwrite"
+          ],
+          "target": "0x55ae00"
+        },
+        {
+          "at": "0x46a7f6",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46a7ff",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a838",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46a899",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46a8b4",
+          "symbols": [
+            ".text",
+            "_atoi"
+          ],
+          "target": "0x55afe0"
+        },
+        {
+          "at": "0x46a8d1",
+          "symbols": [
+            ".text",
+            "_strcpy"
+          ],
+          "target": "0x55ae70"
+        },
+        {
+          "at": "0x46a8db",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46a912",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46a964",
+          "symbols": [
+            "_strcpysafe"
+          ],
+          "target": "0x4062a0"
+        }
+      ],
+      "indirect_call_sites": [],
+      "next_symbol": "0x46a970",
+      "sha256": "c26bf51b29ef90bd3ef96ae6495e3d588799b24631afdf93c5e9eaafd4cd598c",
+      "start": "0x46a470"
+    },
+    "_ENEMY_initEnemy": {
+      "absolute_data_addresses": [
+        "0x5d37b8",
+        "0x5d37c8",
+        "0x5d37d8",
+        "0x5d37e8"
+      ],
+      "bytes": 1824,
+      "direct_calls": [
+        {
+          "at": "0x46aa83",
+          "symbols": [
+            ".text",
+            "_fopen"
+          ],
+          "target": "0x55aee0"
+        },
+        {
+          "at": "0x46aab9",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46aadd",
+          "symbols": [
+            "_dchop"
+          ],
+          "target": "0x4060c0"
+        },
+        {
+          "at": "0x46aafe",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46ab1c",
+          "symbols": [
+            ".text",
+            "_fseek"
+          ],
+          "target": "0x55aec0"
+        },
+        {
+          "at": "0x46ab37",
+          "symbols": [
+            "_allocateMemory"
+          ],
+          "target": "0x40ec00"
+        },
+        {
+          "at": "0x46abc7",
+          "symbols": [
+            ".text",
+            "_fgets"
+          ],
+          "target": "0x55aed0"
+        },
+        {
+          "at": "0x46abfa",
+          "symbols": [
+            "_dchop"
+          ],
+          "target": "0x4060c0"
+        },
+        {
+          "at": "0x46ac11",
+          "symbols": [
+            "_replaceString"
+          ],
+          "target": "0x406e60"
+        },
+        {
+          "at": "0x46ac84",
+          "symbols": [
+            ".text",
+            "_strcpy"
+          ],
+          "target": "0x55ae70"
+        },
+        {
+          "at": "0x46ac8b",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46acb1",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46acbf",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46acd1",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46ad07",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46ad15",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46ad2a",
+          "symbols": [
+            ".text",
+            "_fclose"
+          ],
+          "target": "0x55aeb0"
+        },
+        {
+          "at": "0x46ad3b",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46ad54",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46ad69",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46ad8e",
+          "symbols": [
+            ".text",
+            "_fwrite"
+          ],
+          "target": "0x55ae00"
+        },
+        {
+          "at": "0x46adda",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46ae3d",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46aea0",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46aeea",
+          "symbols": [
+            ".text",
+            "_atoi"
+          ],
+          "target": "0x55afe0"
+        },
+        {
+          "at": "0x46af39",
+          "symbols": [
+            "_getStringFromIndexWithDelim_body"
+          ],
+          "target": "0x407090"
+        },
+        {
+          "at": "0x46af42",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46af79",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46b02b",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46b062",
+          "symbols": [
+            ".text",
+            "_fprintf"
+          ],
+          "target": "0x55af50"
+        },
+        {
+          "at": "0x46b079",
+          "symbols": [
+            ".text",
+            "_strcpy"
+          ],
+          "target": "0x55ae70"
+        },
+        {
+          "at": "0x46b083",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46b0a0",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        },
+        {
+          "at": "0x46b0e4",
+          "symbols": [
+            "_strcpysafe"
+          ],
+          "target": "0x4062a0"
+        },
+        {
+          "at": "0x46b115",
+          "symbols": [
+            "_strcpysafe"
+          ],
+          "target": "0x4062a0"
+        },
+        {
+          "at": "0x46b146",
+          "symbols": [
+            "_strcpysafe"
+          ],
+          "target": "0x4062a0"
+        },
+        {
+          "at": "0x46b150",
+          "symbols": [
+            ".text",
+            "___getreent"
+          ],
+          "target": "0x55ad30"
+        }
+      ],
+      "indirect_call_sites": [],
+      "next_symbol": "0x46b180",
+      "sha256": "f9d5b6499a59296fcb1f69ddcf0370bb985b73a9e624edb9bd1ce887782ca27f",
+      "start": "0x46aa60"
+    }
+  },
+  "saved_source_inputs": {
+    "configured": {
+      "enemybasefile": "./data/enemybase.txt",
+      "enemyfile": "./data/enemy.txt"
+    },
+    "instance": {
+      "columns": 34,
+      "row_sha256": "07f86236e17ec05a671975e12b6aea8d9f08821c59ba9f0f7cc6c457de207a4d",
+      "source_line": 62,
+      "values": {
+        "EXP": -1,
+        "ID": 119,
+        "LV_MAX": 1,
+        "LV_MIN": 1,
+        "PETFLG": 1,
+        "TACTICS": 1,
+        "TEMPNO": 113
+      }
+    },
+    "member_sha256": {
+      "data/enemy.txt": "cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6",
+      "data/enemybase.txt": "1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7",
+      "setup.cf": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d"
+    },
+    "template": {
+      "columns": 56,
+      "lvup_point_token": "4.50",
+      "row_sha256": "78243a77e28c35bf51169ea131492d6f821079bbb74fcf8ed8ac6b6ad78c7bac",
+      "source_line": 113,
+      "values": {
+        "BASEDEX": 25,
+        "BASESTR": 20,
+        "BASETGH": 17,
+        "BASEVITAL": 13,
+        "GET": 11,
+        "IMGNUMBER": 100297,
+        "INITNUM": 15,
+        "MODAI": 150,
+        "PETFLG": 1,
+        "TEMPNO": 113
+      }
+    }
+  },
+  "schema": "stoneage.pet.recovered25.enemy_loader_preflight.r1"
+}

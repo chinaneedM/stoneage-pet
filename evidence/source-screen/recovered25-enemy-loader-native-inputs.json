@@ -1,0 +1,153 @@
+{
+  "actual_master_loader_executed": true,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "full_original_process_started": false,
+  "historical_official_deployment_verified": false,
+  "loaded_records": {
+    "ENEMY": {
+      "adapter_calls": {
+        "allocate": 1,
+        "atoi": 64697,
+        "close_file": 1,
+        "get_reent": 1,
+        "log": 1,
+        "open_file": 1,
+        "read_line": 4178,
+        "seek_file": 1,
+        "strcpy": 8348,
+        "strlen": 1396203
+      },
+      "fgets_buffer_capacities": {
+        "256": 4176
+      },
+      "fgets_eof_returns": 2,
+      "loaded_rows": 2087,
+      "native_return": 1,
+      "open_mode": "r",
+      "record_index": 61,
+      "record_int_prefix": [
+        119,
+        113,
+        1,
+        1,
+        2,
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        1,
+        1234
+      ],
+      "record_stride_bytes": 320,
+      "stream_bytes_read": 444926
+    },
+    "ENEMYTEMP": {
+      "adapter_calls": {
+        "allocate": 1,
+        "atoi": 37954,
+        "close_file": 1,
+        "get_reent": 1,
+        "log": 1,
+        "open_file": 1,
+        "read_line": 1992,
+        "seek_file": 1,
+        "strcpy": 5928,
+        "strlen": 1640080
+      },
+      "fgets_buffer_capacities": {
+        "256": 1990
+      },
+      "fgets_eof_returns": 2,
+      "loaded_rows": 988,
+      "native_return": 1,
+      "open_mode": "r",
+      "record_index": 112,
+      "record_int_prefix": [
+        113,
+        15,
+        4,
+        13,
+        20,
+        17,
+        25,
+        150,
+        11,
+        0,
+        0,
+        50,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        2,
+        0,
+        6,
+        100297,
+        1,
+        0
+      ],
+      "record_stride_bytes": 580,
+      "stream_bytes_read": 295500
+    }
+  },
+  "official_closures": 0,
+  "original_assets_published": false,
+  "original_creator_executed_with_loaded_tables": false,
+  "saved_source_inputs": {
+    "configured": {
+      "enemybasefile": "./data/enemybase.txt",
+      "enemyfile": "./data/enemy.txt"
+    },
+    "instance": {
+      "columns": 34,
+      "row_sha256": "07f86236e17ec05a671975e12b6aea8d9f08821c59ba9f0f7cc6c457de207a4d",
+      "source_line": 62,
+      "values": {
+        "EXP": -1,
+        "ID": 119,
+        "LV_MAX": 1,
+        "LV_MIN": 1,
+        "PETFLG": 1,
+        "TACTICS": 1,
+        "TEMPNO": 113
+      }
+    },
+    "member_sha256": {
+      "data/enemy.txt": "cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6",
+      "data/enemybase.txt": "1be7d5226798f7abaabe1f1e74aa1533fcd10e3eaf43f6497d63afa91df3e8b7",
+      "setup.cf": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d"
+    },
+    "template": {
+      "columns": 56,
+      "lvup_point_token": "4.50",
+      "row_sha256": "78243a77e28c35bf51169ea131492d6f821079bbb74fcf8ed8ac6b6ad78c7bac",
+      "source_line": 113,
+      "values": {
+        "BASEDEX": 25,
+        "BASESTR": 20,
+        "BASETGH": 17,
+        "BASEVITAL": 13,
+        "GET": 11,
+        "IMGNUMBER": 100297,
+        "INITNUM": 15,
+        "MODAI": 150,
+        "PETFLG": 1,
+        "TEMPNO": 113
+      }
+    }
+  },
+  "schema": "stoneage.pet.recovered25.enemy_loader_replay.r1"
+}
