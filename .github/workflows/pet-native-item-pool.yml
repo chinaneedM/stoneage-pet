@@ -203,6 +203,19 @@ jobs:
           name: pet-native-follow-post-notice
           path: /tmp/derived/native-follow-post-notice.json
           if-no-files-found: ignore
+      - name: Execute four original string getters in forward follow continuation
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-getchar | tee /tmp/derived/pet-native-follow-post-getchar.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-post-getchar
+          path: /tmp/derived/pet-native-follow-post-getchar.json
+          if-no-files-found: ignore
       - name: Screen inverse follow and map removal symbols
         if: success() || failure()
         run: |
