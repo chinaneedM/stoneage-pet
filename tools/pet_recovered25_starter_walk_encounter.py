@@ -206,7 +206,7 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
-def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rolls):
+def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rolls, allied=False):
     """Continue the reloaded captured actor, without a health or EXP overlay."""
     stack = coordinator.stack
     exp = stack.exp_runtime
@@ -219,6 +219,12 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
             enemybase_runtime=stack.enemybase_runtime)
 
     initial_loyalty = loyalty(session)
+    if allied:
+        runtime = stack.petskill_runtime
+        attack_ids = tuple(skill.template_id for skill in captured.skills
+                           if runtime.skills[skill.template_id].function_name == NORMAL_ATTACK)
+        assert len(attack_ids) == 1, ("source-born pet has no unique learned attack", attack_ids)
+        attack_skill, = attack_ids
     reports = []
     wait = BattleCommand(BATTLE_COM_WAIT)
     rolls = OrdinaryAttackRolls(dodge_roll_1_10000=10000,
@@ -230,26 +236,45 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         assert (group.area_index, group.group_id) == (21, 89)
         ctx = coordinator.start_group_battle(session, group, entry_count_roll=1,
             selection_rolls=(0,), birth_rolls=(EnemyBirthRolls(1, (0, 0, 0, 0), growth_rolls),),
-            ride_pet_slot=new_slot.value)
+            **({"allied_pet_slots": (new_slot.value,)} if allied else {"ride_pet_slot": new_slot.value}))
         spawn, = ctx.spawned_enemies
         enemy = spawn.participant
         assert (spawn.variant.enemy_id, spawn.birth.level) == (120, 3)
         assert enemy.hp == enemy.max_hp
-        assert ctx.battle.ride_pet.hp == before.state["hp"]
+        if allied:
+            assert ctx.battle.ride_pet is None
+            active, = ctx.battle.allied_pets
+            assert active.source_pet_slot == new_slot.value and active.hp == before.state["hp"]
+        else:
+            assert ctx.battle.ride_pet.hp == before.state["hp"]
         reward = stack.enemy_exp_runtime.spawn_reward(spawn)
         assert reward == enemy.reward_exp
         eid = enemy.participant_id
-        ctx = coordinator.begin_persistent_group_battle(ctx, slots={"player": 0, eid: 10})
+        slots = {"player": 0, eid: 10}
+        if allied:
+            slots[active.participant_id] = 5
+        ctx = coordinator.begin_persistent_group_battle(ctx, slots=slots)
         profiles = {
             "player": BattleCombatProfile(ctx.battle.player.quick, 0, 0, 0, 0, 0),
             eid: BattleCombatProfile(enemy.quick, 0, *(getattr(spawn.template, k) for k in ("earth", "water", "fire", "wind"))),
         }
+        if allied:
+            actor = active.participant_id
+            profiles[actor] = BattleCombatProfile(active.quick, 0, *(before.state[k] for k in ("earth", "water", "fire", "wind")))
+        else:
+            actor = "player"
         losses = []
         for _ in range(enemy.hp):
+            if allied:
+                resolved_actor, command = resolve_owned_basic_skill(ctx, pet_slot=new_slot,
+                    skill_id=attack_skill, runtime=runtime, enemy_id=eid)
+                assert resolved_actor == actor
+                commands = {"player": wait, actor: command, eid: wait}
+            else:
+                commands = {"player": BattleCommand(BATTLE_COM_ATTACK, command2=10), eid: wait}
             ctx, result = coordinator.resolve_persistent_attack_wait_round(ctx,
-                commands={"player": BattleCommand(BATTLE_COM_ATTACK, command2=10), eid: wait},
-                initiative_random_subtracts={"player": 0, eid: 0}, profiles=profiles,
-                attack_rolls={"player": rolls}, defense_profile="newpower_70pct")
+                commands=commands, initiative_random_subtracts=dict.fromkeys(profiles, 0), profiles=profiles,
+                attack_rolls={actor: rolls}, defense_profile="newpower_70pct")
             prior_hp = result.before.hp_by_participant_id[eid]
             next_hp = result.after.hp_by_participant_id[eid]
             assert prior_hp > next_hp
@@ -258,7 +283,12 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
                 break
         assert result.after.result == "victory" and sum(losses) == enemy.hp
         award = result.after.pending_exp_by_participant_id[f"pet:{new_slot.value}"]
-        assert award == reward * 60 // 100 and award > 0
+        assert award == (reward if allied else reward * 60 // 100) and award > 0
+        kill_delta = 0
+        if allied:
+            assert result.after.pending_exp_by_participant_id["player"] == 0
+            kill_delta = result.after.pending_pet_variable_ai_by_participant_id[actor]
+            assert kill_delta == (20 if enemy.level > before.state["level"] else 1)
         level = before.state["level"]
         remainder = before.state["exp"] + award
         while remainder >= exp.threshold(level):
@@ -276,7 +306,7 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         assert (pet.growth.pet_rank, pet.growth.alloc_point) == (captured.growth.pet_rank, captured.growth.alloc_point)
         assert pet.state[META] == captured.state[META]
         assert pet.state[CAPTURE_LOYALTY] == captured.state[CAPTURE_LOYALTY]
-        assert pet.growth.variable_ai == min(10000, before.growth.variable_ai + 500 * gains)
+        assert pet.growth.variable_ai == min(10000, before.growth.variable_ai + kill_delta + 500 * gains)
         if gains:
             assert all(getattr(pet.growth, k) > getattr(before.growth, k) for k in (
                 "internal_vital", "internal_strength", "internal_toughness", "internal_dexterity"))
@@ -291,6 +321,10 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
             enemy_variant=120, enemy_level=3, full_hp=enemy.hp,
             actual_round_losses=losses, reward=reward, pet_award=award,
             level=level, exp=remainder, next_threshold=exp.threshold(level), levels_gained=gains))
+        if allied:
+            assert session.player_state.character.fields == player_before
+            reports[-1].update(kill_variable_ai_delta=kill_delta, level_variable_ai_delta=500 * gains,
+                               learned_attack_skill=attack_skill, player_exp_award=0)
         if gains:
             break
     assert reports[-1]["levels_gained"] > 0
@@ -298,7 +332,7 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
     resumed = coordinator.continue_game("fresh-captured-trained")
     assert resumed == session and loyalty(resumed) == loyalty(session)
     assert resumed.player_state.pets[PetSlot(0)] == initial
-    return dict(schema="stoneage.pet.recovered25.fresh_captured_training.r1",
+    report = dict(schema="stoneage.pet.recovered25.fresh_captured_training.r1",
         capture_slot=new_slot.value, capture_variant=captured.variant_id.value,
         capture_template=captured.template_id.value, initial_hp=captured.state["hp"],
         initial_level=1, initial_exp=0, initial_loyalty=initial_loyalty,
@@ -311,9 +345,17 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         direct_training_encounter_request=True, stable_encounter_admission=False,
         native_client_execution=False, historical_official_deployment_verified=False,
         original_assets_published=False, official_closures=0, npc_locked=True)
+    if allied:
+        report.pop("ride_eligibility_not_verified")
+        report.update(schema="stoneage.pet.recovered25.fresh_captured_allied_training.r1",
+                      ordinary_allied_combat=True, mounted=False, learned_skill_from_birth=True,
+                      source_element_profile=True)
+    return report
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False):
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False):
+    if allied_training:
+        training = True
     if training:
         combat_capture = True
     if capture and combat_capture:
@@ -495,7 +537,7 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
                 assert resumed.player_state.pets[new_slot].state["hp"] == live_hp
                 if training:
                     return train_captured(coordinator, resumed, owner=owner, initial=initial,
-                        new_slot=new_slot, growth_rolls=growth_rolls)
+                        new_slot=new_slot, growth_rolls=growth_rolls, allied=allied_training)
                 return {
                     "schema": "stoneage.pet.recovered25.fresh_starter_combat_capture.r1",
                     "approach_steps": len(path), "ordinary_classic_warps": warps,
@@ -565,6 +607,8 @@ if __name__ == "__main__":
     mode.add_argument("--capture", action="store_true")
     mode.add_argument("--combat-capture", action="store_true")
     mode.add_argument("--training", action="store_true")
+    mode.add_argument("--allied-training", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
-                         capture=args.capture, combat_capture=args.combat_capture, training=args.training), sort_keys=True))
+                         capture=args.capture, combat_capture=args.combat_capture, training=args.training,
+                         allied_training=args.allied_training), sort_keys=True))
