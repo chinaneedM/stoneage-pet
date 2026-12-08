@@ -144,6 +144,8 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --capture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" | tee /tmp/derived/starter-fresh-walk-capture.json
           echo '6af5d6f49bb97514e811fb6ba12fc5cf7e3d67bfb0257a8d26e4cca1bf6bf587  /tmp/derived/starter-fresh-walk-capture.json' | sha256sum -c -
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --combat-capture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" | tee /tmp/derived/starter-fresh-combat-capture.json
+          echo '4938d5d24587fdb54250ea9e32e73990bb2ef4acd444731f0d6fd612e7fde0af  /tmp/derived/starter-fresh-combat-capture.json' | sha256sum -c -
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --training --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" | tee /tmp/derived/starter-fresh-captured-training.json
       - uses: actions/upload-artifact@v4
         with:
           name: starter-fresh-walk-encounter-derived
@@ -151,4 +153,5 @@ jobs:
             /tmp/derived/starter-fresh-walk-encounter.json
             /tmp/derived/starter-fresh-walk-capture.json
             /tmp/derived/starter-fresh-combat-capture.json
+            /tmp/derived/starter-fresh-captured-training.json
           if-no-files-found: error
