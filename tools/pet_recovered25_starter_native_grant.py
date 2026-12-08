@@ -32,7 +32,7 @@ N=13
 STOP=STACK+0x80
 
 
-def derive(archive,exe):
+def derive(archive,exe,*,quest_grant=False):
     from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_BLOCK
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ESP,UC_X86_REG_EIP,UC_X86_REG_FPCW,UC_X86_REG_EFLAGS
     raw=exe.read_bytes()
@@ -109,7 +109,33 @@ def derive(archive,exe):
         [(None,False),(1,True),(1,False),(2,False),(3,False),(4,False)]]
     # Boundary RNG controls on one representative; no per-template repetition.
     schedule.extend([(1,False,0),(1,False,RAW_RAND_SCALE-1)])
-    for enemy,full,raw_roll in schedule:
+    if quest_grant:
+        # Previously verified single literal and native call site; the second
+        # mode exercises a partially occupied roster, not repeated quest eligibility.
+        schedule=[(1479,False,midpoint),(1479,False,midpoint)]
+        from tools.pet_recovered25_native_getpet_lookup import HANDLER,GRANT_CALL,TOKEN
+        boundaries={}
+        starts={}
+        for name,addr,kind,storage,section in code_symbols(raw):
+            if name.startswith("_") and (kind & 0x20 or storage in (2,3)):
+                starts.setdefault(section,set()).add(addr)
+            key=name.lstrip("_").split("@",1)[0]
+            boundaries.setdefault(key,set()).add((addr,section))
+        def native_window(name,address):
+            matches=boundaries[name]
+            assert len(matches)==1
+            lo,section=next(iter(matches)); assert lo==address
+            hi=min(p for p in starts[section] if p>lo)
+            assert 0<hi-lo<=65536
+            return lo,hi
+        lookup_windows=tuple(native_window(name,addr) for name,addr in (
+            ("NPC_EventAddPet",4897696),("CHAR_getCharPet",4385296),
+            ("CHAR_CHECKINDEX",4381024),("ENEMY_getEnemyNum",4629008),
+            ("ENEMY_getInt",4628736)))
+        call=take(GRANT_CALL,5)
+        assert call[0]==0xe8 and GRANT_CALL+5+struct.unpack("<i",call[1:])[0]==GRANT
+        observer.allowed+=lookup_windows+cap.CODE
+    for case_index,(enemy,full,raw_roll) in enumerate(schedule):
         cpu.context_restore(regs)
         cpu.mem_write(base,image_snapshot)
         cpu.mem_write(STACK,stack_snapshot)
@@ -120,15 +146,21 @@ def derive(archive,exe):
         index=-1
         candidate=None
         if enemy is not None:
-            candidate=next(b for b in proof["candidate_bindings"] if b["instance"]==enemy)
+            candidate=({"instance":1479,"template":718} if quest_grant else
+                       next(b for b in proof["candidate_bindings"] if b["instance"]==enemy))
             record=observer.read_record(observer.ints(g["ENEMY_enemy"])[0],observer.ints(g["ENEMY_enemynum"])[0],enemy,12)
             index=record["record_index"]
             assert tuple(record["record_int_prefix"][:4])==(enemy,candidate["template"],1,1)
+            if quest_grant:
+                assert index==1102
         for lo,hi in cap.WRITABLE_SOURCE: cpu.mem_write(lo,take(lo,hi-lo))
         put(0x6c63f0,POOL);put(0x5ab500,N);put(0x5ab510,cap.PET_START)
         put(0x5ab520,cap.PET_END-cap.PET_START);put(0x5ab4e0,41);put(0x5ab4f0,900)
         put(0x6bf390,123456789)
         slots=[3,4,5,6,7] if full else [-1]*5
+        if quest_grant:
+            if case_index==1: slots=[3,-1,-1,-1,-1]
+            put(rec(0),1)
         put(rec(OWNER),1);put(rec(OWNER)+4+54*4,1)
         put(rec(OWNER)+4+8*4,1)
         put(rec(OWNER)+cap.ROSTER_OFFSET,*slots)
@@ -139,6 +171,8 @@ def derive(archive,exe):
         before=[sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest() for i in range(N)]
         events=[];blocked=[];rng=[];adapters={}
         windows=cap.CODE+((GRANT,GRANT_END),PET_ALLOC)
+        if quest_grant:
+            windows+=lookup_windows
         def intercept(value):
             sp=cpu.reg_read(UC_X86_REG_ESP);ret=get(sp)[0]
             cpu.reg_write(UC_X86_REG_EAX,value&0xffffffff)
@@ -146,6 +180,13 @@ def derive(archive,exe):
         def hook(machine,addr,size,_):
             sp=machine.reg_read(UC_X86_REG_ESP)
             def args(n): return get(sp+4,n)
+            if quest_grant and addr==GRANT:
+                events.append(dict(kind="native_getpet_grant_entry",owner=args(2)[0],
+                    master_index=args(2)[1],return_va=get(sp)[0]))
+            if quest_grant and addr in observer.adapters and observer.adapters[addr][0]=="atoi":
+                observer.hook(machine,addr,size,None)
+                adapters["quest_atoi"]=adapters.get("quest_atoi",0)+1
+                return
             if addr in (0x55af60,0x55b150,0x4062a0,0x55af70,0x4177f0,0x55b030,0x55ae10,0x404e80,0x55b000):
                 adapters[hex(addr)]=adapters.get(hex(addr),0)+1
                 if addr in (0x55af60,0x55b150):
@@ -195,14 +236,23 @@ def derive(archive,exe):
             elif addr==0x432230: events.append(dict(kind="native_attach",arguments=list(args(3))))
             elif addr==0x42df10: events.append(dict(kind="native_string_write",actor=args(5)[2],field=args(5)[3]))
         hh=cpu.hook_add(UC_HOOK_CODE,hook)
-        sp=STACK+0x15000;put(sp,STOP,OWNER,index)
+        sp=STACK+0x15000
+        endpoint=STOP
+        if quest_grant:
+            cpu.mem_write(TOKEN,b"1479\0")
+            put(sp,STOP,0,OWNER,TOKEN,case_index)
+            entry=HANDLER
+            endpoint=GRANT_CALL+5
+        else:
+            put(sp,STOP,OWNER,index)
+            entry=GRANT
         cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EFLAGS,2);cpu.reg_write(UC_X86_REG_FPCW,0x037f)
         try:
-            cpu.emu_start(GRANT,STOP,count=200000)
+            cpu.emu_start(entry,endpoint,count=500000 if quest_grant else 200000)
         except UcError as e:
             blocked.append(dict(kind="cpu_fault",address=hex(cpu.reg_read(UC_X86_REG_EIP)),detail=str(e)))
         cpu.hook_del(hh)
-        returned=cpu.reg_read(UC_X86_REG_EIP)==STOP
+        returned=cpu.reg_read(UC_X86_REG_EIP)==endpoint
         result=struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None
         after=list(get(rec(OWNER)+cap.ROSTER_OFFSET,5))
         changed=[i for i,x in enumerate(before) if x!=sha256(bytes(cpu.mem_read(rec(i),cap.CHAR_STRIDE))).hexdigest()]
@@ -297,12 +347,33 @@ def derive(archive,exe):
                     actual['defence_power']==projected['defense'] and
                     actual['quick']==projected['quick'])
                 owner_projection['birth_fields_retained']=owned==expected
+        if quest_grant:
+            assert returned and not blocked and result is not None and result>=0
+            expected_slots=list(slots); expected_slots[expected_slots.index(-1)]=result
+            assert after==expected_slots
+            calls=[e for e in events if e["kind"]=="native_getpet_grant_entry"]
+            assert calls==[dict(kind="native_getpet_grant_entry",owner=OWNER,
+                                master_index=1102,return_va=GRANT_CALL+5)]
+            assert differential is not None and differential["exact_match"]
+            assert owner_projection["birth_fields_retained"] and owner_projection["shared_combat_projection_matches"]
+            assert status_projection["positive_skill_ids_equal"]
         rows.append(dict(enemy=enemy,master_index=index,full_roster=full,returned=returned,result=result,
             birth_differential=differential,raw_roll=raw_roll,owner_projection=owner_projection,
             status_projection=status_projection,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
+    if quest_grant:
+        assert len(rows)==2
+        return dict(schema="stoneage.pet.recovered25.native_quest_grant_return.r1",
+            exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
+            literal=1479,template=718,handler_entry=HANDLER,grant_return_site=GRANT_CALL+5,
+            cases=rows,modes=[0,1],actual_shared_native_allocation_returned=True,
+            native_handler_full_return_verified=False,outer_quest_gate_verified=False,
+            post_grant_npc_status_item_event_effects_verified=False,
+            controlled_owner_roster=True,scripted_rng=True,native_master_loaded=True,
+            full_original_process_started=False,historical_official_deployment_verified=False,
+            original_assets_published=False,official_closures=0,npc_locked=True)
     # Do not replace the previous accepted positive/negative witness.
     for old,new in zip(baseline['cases'],rows[:6]):
         for key in ('enemy','master_index','full_roster','returned','result','after_slots','owned_fields','birth_differential'):
@@ -328,4 +399,5 @@ def derive(archive,exe):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    p.add_argument("--quest-grant",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,quest_grant=a.quest_grant),sort_keys=True))

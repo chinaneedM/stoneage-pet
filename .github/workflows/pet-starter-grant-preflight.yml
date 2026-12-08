@@ -127,8 +127,15 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_grant_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-grant.json
           cmp /tmp/derived/starter-grant.json evidence/source-screen/recovered25-starter-grant-preflight.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-status-fields.json
+          cmp /tmp/derived/starter-status-fields.json evidence/source-screen/recovered25-starter-status-fields.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --quest-grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-quest-grant-return.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-starter-status-fields-derived
           path: /tmp/derived/starter-status-fields.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-quest-grant-return
+          path: /tmp/derived/native-quest-grant-return.json
           if-no-files-found: error
