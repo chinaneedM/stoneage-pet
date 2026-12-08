@@ -127,7 +127,7 @@ def derive(archive,exe):
     configs=(
         ("capturable_get17", 1, HOLES, PRESENT, 35, 1, True, -4000),
         ("capturable_get55", 4, HOLES, PRESENT, 35, 1, True, -4000),
-        ("equal_owner_level", 1, HOLES, PRESENT, 1, 1, True, None),
+        ("equal_owner_level", 1, HOLES, PRESENT, 1, 1, True, -4000),
         ("uncapturable_get100", 2, HOLES, PRESENT, 35, 1, False, None),
         ("full_roster", 4, FULL, FULL, 35, 1, False, None),
         ("score_rejection", 1, HOLES, PRESENT, 35, -100, False, None),
