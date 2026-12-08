@@ -59,7 +59,7 @@ def fixtures():
     ]
 
 
-def expected(f):
+def expected(f, *, target_components=TARGET_COMPONENTS, target_rank=0):
     valid_ids=(401,) if f["prior"] else (718,401)
     selected=next((i for i,h in sorted(f["helpers"].items())
                    if h["id"] in valid_ids and h["level"]==79 and h["key"] and h["name"]),None)
@@ -70,8 +70,8 @@ def expected(f):
     if not f["target_present"] or not f["template_present"]:
         return 0,events,None
     m=min(sum(HELPER_COMPONENTS),150)
-    total=model(m,sum(TARGET_COMPONENTS),130,0,f["prior"],64,(100.,1.3,1.2))
-    allocation=distribute(TARGET_COMPONENTS,HELPER_COMPONENTS,m,total)
+    total=model(m,sum(target_components),130,target_rank,f["prior"],64,(100.,1.3,1.2))
+    allocation=distribute(target_components,HELPER_COMPONENTS,m,total)
     for slot,h in sorted(f["helpers"].items()):
         if h["id"]!=chosen:
             continue
@@ -89,7 +89,9 @@ def expected(f):
     return 1,events,allocation
 
 
-def replay(data, *, native_creation=False, observe_compliance=None):
+def replay(data, *, native_creation=False, observe_compliance=None,
+           target_id=TARGET_ID, target_components=TARGET_COMPONENTS,
+           target_rank=0, target_initnum=20):
     if observe_compliance is not None and not native_creation:
         raise ValueError("a compliance observer requires native creation")
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
@@ -130,7 +132,7 @@ def replay(data, *, native_creation=False, observe_compliance=None):
         cpu.mem_write(addr,struct.pack("<I",val&0xffffffff))
     if native_creation:
         for addr,val in ((0x5d37c8,1),(0x5d37b8,enemy),
-                         (0x5d37e8,1),(0x5d37d8,template),(template+4,20)):
+                         (0x5d37e8,1),(0x5d37d8,template),(template+4,target_initnum)):
             write_i(addr,val)
     thresholds=(130,100,95,85,80,0)
     # Exact dyadic midpoint of each verified bucket: floor(5*r/2**31)-2
@@ -157,7 +159,7 @@ def replay(data, *, native_creation=False, observe_compliance=None):
             return read_i(esp+4+4*i)
         if address==0x44b170:
             actual=tuple(arg(i) for i in range(5))
-            assert actual==(min(sum(HELPER_COMPONENTS),150),sum(TARGET_COMPONENTS),130,0,f["prior"])
+            assert actual==(min(sum(HELPER_COMPONENTS),150),sum(target_components),130,target_rank,f["prior"])
             total_calls.append(actual)
             return
         if native_creation and address==0x46e190:
@@ -226,7 +228,7 @@ def replay(data, *, native_creation=False, observe_compliance=None):
         elif address==0x42db90:
             who,key=arg(0),arg(1)
             if who==TARGET:
-                ret={53:TARGET_ID,61:pack(TARGET_COMPONENTS),65:0,8:130,79:state["prior"]}[key]
+                ret={53:target_id,61:pack(target_components),65:target_rank,8:130,79:state["prior"]}[key]
             elif who in pets:
                 h=pets[who]
                 ret={53:h["id"],8:h["level"],61:pack(HELPER_COMPONENTS),65:1}[key]
@@ -256,7 +258,7 @@ def replay(data, *, native_creation=False, observe_compliance=None):
             ret=1
         elif address==0x46a100:
             assert (arg(0),arg(1))==(0,1)
-            ret=TARGET_ID if f["template_present"] else TARGET_ID+1
+            ret=target_id if f["template_present"] else target_id+1
         elif address==0x4c0080:
             assert (arg(0),arg(1))==(NPC,OWNER)
             slot=arg(2)
@@ -338,7 +340,8 @@ def replay(data, *, native_creation=False, observe_compliance=None):
                         (UC_X86_REG_FPSW,0)):
             cpu.reg_write(reg,val)
         cpu.emu_start(0x4c1a60,sentinel,count=100000)
-        result,expected_events,allocation=expected(f)
+        result,expected_events,allocation=expected(f,target_components=target_components,
+            target_rank=target_rank)
         if (cpu.reg_read(UC_X86_REG_EIP)!=sentinel
                 or cpu.reg_read(UC_X86_REG_EAX)!=result or events!=expected_events
                 or cpu.reg_read(UC_X86_REG_FPCW)!=0x037f):
@@ -356,7 +359,7 @@ def replay(data, *, native_creation=False, observe_compliance=None):
                 expected_creation=[("rand",v) for v in random_values[:4]]
                 expected_creation.extend([("set_int",61,pack(post)),("set_int",65,rank)])
                 expected_creation.extend(("rand",v) for v in random_values[4:])
-                expected_creation.extend(("set_int",13+i,v*20) for i,v in enumerate(allocated))
+                expected_creation.extend(("set_int",13+i,v*target_initnum) for i,v in enumerate(allocated))
                 expected_creation.extend([("max_exp",TARGET,0),("set_int",8,1),
                     ("set_int",23,7),("compliance",TARGET),("get_work",13),
                     ("set_int",10,321),("owner_check",OWNER),("set_work",83,OWNER),

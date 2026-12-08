@@ -1,0 +1,113 @@
+name: PET rank5 source birth rebirth native caller
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_rebirth_npc_caller_replay.py'
+      - 'tools/pet_recovered25_source113_rebirth_replay.py'
+      - '.github/workflows/pet-source113-rebirth.yml'
+permissions:
+  contents: read
+jobs:
+  source113-rebirth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install archive extractor
+        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,time,urllib.error,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            try:
+              with op.open(req,timeout=60) as r:
+                info=json.load(r)['response']['file_info']
+            except urllib.error.HTTPError as error:
+              if error.code not in (500,502,503,504,520,521,522,523,524):
+                raise
+              # Public pages are already recorded in the accepted Scene18 receipt.
+              # The downloaded part and joined archive still must match their pinned hashes.
+              print(f'Metadata API HTTP {error.code}; using recorded public file page for part {suffix}', flush=True)
+              page_url=f'https://www.mediafire.com/file/{key}/'
+            else:
+              if str(info.get('hash','')).lower()!=expected[key]:
+                raise SystemExit('metadata hash changed')
+              page_url=info['links']['normal_download']
+            with op.open(
+              urllib.request.Request(page_url,headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          def recover(key,suffix):
+            for attempt in range(1,4):
+              try:
+                get(key,suffix)
+                return
+              except urllib.error.HTTPError as error:
+                if attempt==3 or error.code not in (429,500,502,503,504,520,521,522,523,524):
+                  raise
+                print(f'Transient HTTP {error.code} on part {suffix}; retry {attempt+1}/3',flush=True)
+              except (TimeoutError,urllib.error.URLError) as error:
+                if attempt==3:
+                  raise
+                print(f'Transient transport failure on part {suffix}: {type(error).__name__}; retry {attempt+1}/3',flush=True)
+              time.sleep(5*attempt)
+          recover('ev7l29fw77891go','001')
+          recover('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          mkdir -p /tmp/sa25/out
+          ulimit -c 0
+          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Replay old native chain unchanged and source113 rank5 caller
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          python3 -m venv "$RUNNER_TEMP/rebirth"
+          "$RUNNER_TEMP/rebirth/bin/pip" install unicorn==2.1.4
+          mkdir -p /tmp/derived
+          "$RUNNER_TEMP/rebirth/bin/python" -m tools.pet_recovered25_rebirth_npc_caller_replay --exe "${files[0]}" --native-creation > /tmp/derived/old-chain.json
+          cmp /tmp/derived/old-chain.json evidence/source-screen/recovered25-rebirth-native-chain-replay.json
+          "$RUNNER_TEMP/rebirth/bin/python" -m tools.pet_recovered25_source113_rebirth_replay --exe "${files[0]}" | tee /tmp/derived/source113-rebirth.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-source113-rebirth-derived
+          path: /tmp/derived/source113-rebirth.json
+          if-no-files-found: error
