@@ -688,3 +688,10 @@ Two recovered25 native-runtime checks now have durable, exact output records. Th
 - Both exact PR-head workflow runs passed and their downloaded artifact ZIP SHA-256 digests matched GitHub's artifact metadata. The main-branch combined status endpoint returned no statuses; this is not reported as a separate main-push CI pass. No official historical deployment or official-field closure is claimed; NPC remains locked.
 
 **NEXT:** trace the actual `ITEM_makeItemAndRegist` / `ITEM_initExistItemsOne` allocation path and resolve the `ITEM_getInt` metadata boundary using the pinned pool layout and any original item source rows present in the preserved archive. Do not substitute controlled returns for the core factory; keep all experiments isolated and preserve unknowns if the source-row dependency is absent.
+
+### Reward item 19624 source and metadata update
+
+- [Allocation source report](evidence/source-screen/recovered25-reward-item-allocation-source.json) resolves the exact archive rows at `itemset.txt:12432` and `itemset0710.txt:12914`. Both carry 94 fields and match the preserved reward-row digest. The compiled factory directly calls the item-pool initializer and references `ITEM_idx`, `ITEM_idxlen` and `ITEM_tbl`. The existing same-archive configuration receipt selects `data/itemset.txt` for the later item tables.
+- [Native metadata report](evidence/source-screen/recovered25-reward-item-metadata.json) detects the actual first `ITEM_getInt` read after the controlled attachment. Two isolated item-pool fixtures return their distinct values from byte offset 4 of the same selected record. The caller's factory and attachment are controlled in this check. The [evidence receipt](evidence/source-screen/recovered25-reward-item-allocation-metadata-receipt.json) records the source, exact CI run, ZIP digest and report identities.
+
+**NEXT:** map the native table loader for the configured itemset and validate the loaded row for `19624` before running the native allocator against an isolated item pool. Runtime loading, full reward execution, and historical official deployment remain open. PET stays active and NPC stays locked.

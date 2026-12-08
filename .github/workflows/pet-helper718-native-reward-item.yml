@@ -7,6 +7,8 @@ on:
       - 'tools/pet_recovered25_native_inventory_record.py'
       - 'tools/pet_recovered25_native_item_pool.py'
       - 'evidence/source-screen/recovered25-native-item-pool-final.json'
+      - 'evidence/source-screen/recovered25-reward-item-allocation-source.json'
+      - 'evidence/source-screen/recovered25-reward-item-metadata.json'
       - 'evidence/source-screen/recovered25-native-inventory-record-final.json'
       - '.github/workflows/pet-helper718-native-reward-item.yml'
 permissions:
@@ -141,6 +143,8 @@ jobs:
           assert report['metadata_getter_selected_field_verified'], report['cases']
           assert not report['original_factory_executed'] and report['official_closures'] == 0
           PY
+          cmp /tmp/derived/reward-item-allocation-source.json evidence/source-screen/recovered25-reward-item-allocation-source.json
+          cmp /tmp/derived/reward-item-metadata.json evidence/source-screen/recovered25-reward-item-metadata.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
