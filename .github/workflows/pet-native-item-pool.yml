@@ -14,6 +14,7 @@ on:
       - 'tools/pet_recovered25_native_follow_inverse_screen.py'
       - 'tools/pet_recovered25_native_follow_callers.py'
       - 'tools/pet_recovered25_native_pickup_boundary.py'
+      - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'evidence/source-screen/recovered25-native-map-link-fixture.json'
       - 'evidence/source-screen/recovered25-native-follow-map-join.json'
       - 'evidence/source-screen/recovered25-native-map-link-entry.json'
@@ -257,4 +258,32 @@ jobs:
         with:
           name: pet-native-char-getchar
           path: /tmp/derived/pet-native-char-getchar.json
+          if-no-files-found: ignore
+
+      - name: Execute native pickup gates through deletion boundary
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-native-pickup-fixture.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-fixture
+          path: /tmp/derived/pet-native-pickup-fixture.json
+          if-no-files-found: ignore
+
+      - name: Execute independent native map removal fixture
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --map-removal | tee /tmp/derived/pet-native-map-removal.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-map-removal
+          path: /tmp/derived/pet-native-map-removal.json
           if-no-files-found: ignore
