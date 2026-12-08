@@ -1,0 +1,37 @@
+{
+  "schema": "stoneage.pet.recovered25.native_item_loader_factory_acceptance.r1",
+  "recorded_at": "2026-12-08",
+  "pr": 488,
+  "head": "e82711b844c5500c8554fc2ba7b746e0c59a2e6b",
+  "tree": "f5581ec134a6d0446b95be8295af507e5614af55",
+  "merge": "2262922347fb279a1496ef861fbf3fdb204e6be8",
+  "runs": {
+    "item_native": {"id": 48088955284, "job": 147557011105, "conclusion": "success"},
+    "wild_birth_regression": {"id": 48088955168, "conclusion": "success"},
+    "evidence_integrity": {"id": 48088955129, "conclusion": "success"}
+  },
+  "artifact": {
+    "id": 16179503298,
+    "zip_bytes": 2157,
+    "zip_sha256": "0f327a90ab8a4e822769c61a2719bb710704737bcdc3d71fd11b0b04774341c1",
+    "member": "native-item-loader-factory.json",
+    "member_bytes": 7277,
+    "member_sha256": "0ad4ae0ad81b09bebe6c3bfcb409750d6041e23287572485c2d07d1271bb6a01",
+    "git_report": "evidence/source-screen/recovered25-native-item-loader-factory.json",
+    "git_blob": "ec3e1e2897a2620b057b2c696f4f52aa6454d1bc",
+    "independent_zip_digest_crc_and_local_replay_match": true
+  },
+  "scope": {
+    "source_scan_bytes": 3392473,
+    "source_active_rows": 13252,
+    "native_second_pass_rows": 13,
+    "native_delimiter_fields_compared": 1027,
+    "native_allocated_item": 19624,
+    "native_use_callback": "ITEM_petFollow",
+    "native_use_argument": 80,
+    "actual_pet_follow_effect_executed_in_this_report": false,
+    "full_catalogue_registered": false,
+    "official_closures": 0,
+    "npc_locked": true
+  }
+}
