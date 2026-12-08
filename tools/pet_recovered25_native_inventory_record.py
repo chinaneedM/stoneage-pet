@@ -55,7 +55,7 @@ def derive(archive,exe):
     call_contract={key:dict(window=list(pair),sha256=sha256(take(pair[0],pair[1]-pair[0])).hexdigest(),
                             direct_calls=[dict(site=a,target=b,symbols=sorted(labels[b])) for a,b in direct_calls(*pair)])
                    for key,pair in source_windows.items()}
-    permitted={"ITEM_CHECKINDEX","ITEM_getChar","ITEM_setWorkInt"}
+    permitted={"ITEM_CHECKINDEX","ITEM_getChar","ITEM_setWorkInt","ITEM_setItemUniCode"}
     adapters={(site+5,dest):name for pair in active.values() for site,dest in direct_calls(*pair)
               for name in labels[dest] if name in permitted}
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
@@ -86,6 +86,9 @@ def derive(archive,exe):
                 elif label=="ITEM_getChar":
                     # Controlled null metadata: never create a unique code or item string.
                     value=0;event=dict(raw_arguments=[a,b,c,d,e],controlled_null_metadata=True)
+                elif label=="ITEM_setItemUniCode":
+                    assert addr==4399872 and a==103
+                    value=0;event=dict(item_index=a,controlled_unique_code_write=True)
                 else:
                     value=0;event=dict(raw_arguments=[a,b,c,d,e],controlled_owner_write=True)
                 trace.append(dict(name=label,site=ret-5,**event))
@@ -128,7 +131,7 @@ def derive(archive,exe):
              distinct_contiguous_native_slots_verified=bool(contiguous),slot_offsets=offsets,
              native_slot_readback_verified=False,actual_setter_write_verified=False,
              native_attachment_record_verified=False,actual_item_allocation_executed=False,
-             original_item_owner_mutation_executed=False,full_quest_execution_verified=False,
+             original_item_owner_mutation_executed=False,original_unique_code_mutation_executed=False,prior_partial_run=48071975844,full_quest_execution_verified=False,
              historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     if not contiguous:return out
     def seed(values):
