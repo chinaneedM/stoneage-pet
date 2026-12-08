@@ -128,6 +128,8 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --source-status --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/quest-grant-source-status.json
           cmp /tmp/derived/quest-grant-source-status.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-quest-grant-source-status-report.json"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --source-gate --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/quest-reward-source-gate.json
+          cmp /tmp/derived/quest-reward-source-gate.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-quest-reward-source-gate.json"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --ordered-source-gate --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/quest-reward-ordered-source-gate.json
       - uses: actions/upload-artifact@v4
         with:
           name: starter-owned-offline-derived
@@ -148,4 +150,10 @@ jobs:
         with:
           name: pet-quest-reward-source-gate
           path: /tmp/derived/quest-reward-source-gate.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-quest-reward-ordered-source-gate
+          path: /tmp/derived/quest-reward-ordered-source-gate.json
           if-no-files-found: error
