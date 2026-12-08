@@ -94,8 +94,7 @@ def select_ordered_source_block(end_flags,now_flags,carried_item_ids):
     return None
 
 
-def apply_ordered_source_gate_candidate(session,*,masters,owner,roll_factory):
-    """Local source-order admission, not original NPC selection or event mutation."""
+def read_ordered_fixture_flags(session):
     end_flags=set();now_flags=set()
     for token in session.world_flags:
         if not token.startswith(GATE_FLAG_NAMESPACE):
@@ -104,12 +103,92 @@ def apply_ordered_source_gate_candidate(session,*,masters,owner,roll_factory):
         if not sep or kind not in ("ENDEV","NOWEV") or flag not in ("4","69","70","71","72","180"):
             raise ValueError("invalid ordered gate fixture flag")
         (end_flags if kind=="ENDEV" else now_flags).add(int(flag))
+    return end_flags,now_flags
+
+
+def apply_ordered_source_gate_candidate(session,*,masters,owner,roll_factory):
+    """Local source-order admission, not original NPC selection or event mutation."""
+    end_flags,now_flags=read_ordered_fixture_flags(session)
     carried=[x.template_id.value for slot,x in session.player_state.inventory.items()
              if 5<=slot.value<=19]
     if select_ordered_source_block(end_flags,now_flags,carried)!=(12,"ACCEPT",1):
         raise ValueError("ordered source reward block not selected")
     return apply_candidate(session,masters=masters,literal=LITERAL,owner=owner,
                            gate_admitted=True,roll_factory=roll_factory,source_status_aware=True)
+
+
+def verify_completion_source(quest_file):
+    """Read the exact preserved source block, export numeric fields and key names only."""
+    from tools.pet_recovered25_helper_npc_source_audit import QUEST_SHA,FIELD
+    raw=quest_file.read_bytes()
+    assert sha256(raw).hexdigest()==QUEST_SHA
+    lines=raw.splitlines()
+    keys={}
+    starts=[i for i,line in enumerate(lines) if line.startswith(b"TYPE:")]
+    assert len(starts)==16 and starts[12]==111
+    start=starts[12]
+    while start>0 and not lines[start].startswith(b"EventNo:"):
+        start-=1
+    assert lines[start].strip()==b"EventNo:-1"
+    end=next(i for i in range(starts[12]+1,starts[13]) if lines[i].strip()==b"EventEnd")
+    keys={}
+    key_rows=[]
+    for i in range(start,end+1):
+        m=FIELD.fullmatch(lines[i])
+        if m:
+            key=m[1].decode("ascii").lower()
+            keys[key]=m[2].strip()
+            key_rows.append(dict(key=key,line=i+1,value_sha256=sha256(m[2].strip()).hexdigest(),value_bytes=len(m[2].strip())))
+    print("completion-source-witness "+json.dumps(dict(start_line=start+1,end_line=end+1,key_rows=key_rows),sort_keys=True),flush=True)
+    assert keys["type"]==b"ACCEPT" and keys["event"]==GATE.encode("ascii")
+    assert keys["getpet"]==b"1479" and keys["getitem"]==b"19624" and keys["endsetflg"]==b"70"
+    # Existing fixed-descendant model uses substring lookup, not exact field equality.
+    # Keep source bytes ephemeral via reversible Latin-1 decoding.
+    from tools.stoneage_exchangeman_condition_model import get_arg_field
+    assert "thanksmsg" not in keys and all(keys.get("thanksmsg"+str(i)) for i in (1,2,3))
+    merged=b"|".join(lines[start:end]).decode("latin-1")
+    value=get_arg_field(merged,"ThanksMsg")
+    assert value is not None and value.encode("latin-1")==keys["thanksmsg1"].split(b":")[0]
+    return dict(source_sha256=QUEST_SHA,source_block_lines=[start+1,end+1],
+                exact_thanksmsg_key_present=False,numbered_thanksmsg_keys=[1,2,3],
+                thanksmsg_substring_lookup_model_verified=True,matched_numbered_key=1,
+                matched_value_sha256=sha256(value.encode("latin-1")).hexdigest(),
+                original_native_field_lookup_verified=False,prior_failed_runs=[48066734380,48067501967],
+                numeric_commands={"GetPet":1479,"GetItem":19624,"EndSetFlg":70})
+
+
+def apply_completion_candidate(session,*,masters,owner,roll_factory,item_outcome,source_witness,accept_mode):
+    """Controlled local completion after selected ACCEPT.
+
+    Reuse actual local source pet creation and the shared mutation model.
+    Item insertion is an explicitly controlled identity-only fixture, not
+    original item allocation. An outer native MsgDisp confirmation remains
+    required before promoting these semantics to the original engine.
+    """
+    from tools.stoneage_exchangeman_mutation_model import apply_flag_mutations,item_capacity_projection
+    assert source_witness["thanksmsg_substring_lookup_model_verified"] and source_witness["numeric_commands"]=={"GetPet":1479,"GetItem":19624,"EndSetFlg":70}
+    assert accept_mode in (0,1)
+    end_flags,now_flags=read_ordered_fixture_flags(session)
+    inv=session.player_state.inventory
+    carried=tuple(inv[InventorySlot(i)].template_id.value if InventorySlot(i) in inv else None for i in range(5,20))
+    if select_ordered_source_block(end_flags,now_flags,[x for x in carried if x is not None])!=(12,"ACCEPT",1):
+        raise ValueError("ordered source reward block not selected")
+    capacity=item_capacity_projection("GetItem:19624|",mode=accept_mode,event_branch_index=1,carried_item_ids=carried)
+    if not capacity.allowed:
+        raise ValueError("source reward capacity refused")
+    after,pet=apply_ordered_source_gate_candidate(session,masters=masters,owner=owner,roll_factory=roll_factory)
+    inventory=dict(after.player_state.inventory)
+    slot=next((InventorySlot(i) for i in range(5,20) if InventorySlot(i) not in inventory),None)
+    created=False
+    if item_outcome and slot is not None:
+        inventory[slot]=InventoryItem(slot,ItemTemplateId(19624),MappingProxyType({"controlled_identity_only":True}))
+        created=True
+    flags=apply_flag_mutations(now_flags=now_flags,end_flags=end_flags,event_no=-1,end_set=(70,))
+    assert flags["trace"]==(("set_end",70),)
+    stable=frozenset(x for x in after.world_flags if not x.startswith(GATE_FLAG_NAMESPACE))
+    after=replace(after,player_state=replace(after.player_state,inventory=inventory),
+                  world_flags=stable|fixture_flags(flags["end_flags"],flags["now_flags"]))
+    return after,pet,created,flags["trace"]
 
 
 def fixture_flags(end_flags,now_flags):
@@ -196,8 +275,8 @@ def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_fac
     return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
 
 
-def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_source_gate=False):
-    if source_gate_aware or ordered_source_gate:
+def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_source_gate=False,completion_quest_file=None):
+    if source_gate_aware or ordered_source_gate or completion_quest_file is not None:
         source_status_aware=True
     audit=evidence("recovered25-helper-npc-source-audit")
     q=audit["quest718"]
@@ -236,6 +315,66 @@ def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_
         def roll(plan):
             calls.append(plan.slot)
             return rolls
+        if completion_quest_file is not None:
+            witness=verify_completion_source(completion_quest_file)
+            stable=initial.world_flags|frozenset({"unrelated-local-flag"})
+            ready=replace(initial,world_flags=stable|fixture_flags({4,69},{70}))
+            cases=[]
+            for mode,requested,full in ((m,r,f) for m in (0,1) for r,f in ((True,False),(False,False),(True,True))):
+                inventory=dict(ready.player_state.inventory)
+                if full:
+                    for i in range(5,20):
+                        slot=InventorySlot(i)
+                        inventory[slot]=InventoryItem(slot,ItemTemplateId(19625),MappingProxyType({"controlled_identity_only":True}))
+                before=replace(ready,player_state=replace(ready.player_state,inventory=inventory))
+                n=len(calls)
+                try:
+                    after,pet,created,trace=apply_completion_candidate(before,masters=masters,owner=owner,roll_factory=roll,
+                                                                        item_outcome=requested,source_witness=witness,accept_mode=mode)
+                except ValueError as exc:
+                    assert mode==0 and full and str(exc)=="source reward capacity refused" and len(calls)==n
+                    assert read_ordered_fixture_flags(before)==({4,69},{70})
+                    cases.append(dict(accept_mode=mode,item_allocator_fixture=requested,full_inventory_fixture=full,
+                                      reward_created=False,capacity_refused_before_rng=True,end70_set=False,now70_retained=True))
+                    continue
+                assert calls[n:]==[1] and pet.template_id.value==718 and created==(requested and not full)
+                assert read_ordered_fixture_flags(after)==({4,69,70},{70})
+                assert after.player_state.pets[PetSlot(0)]==starter
+                assert len(after.player_state.inventory)==len(inventory)+int(created)
+                assert all(after.player_state.inventory[k]==v for k,v in inventory.items())
+                assert stable.issubset(after.world_flags)
+                coordinator.save_game("completed-source-reward",after)
+                resumed=coordinator.continue_game("completed-source-reward")
+                assert resumed==after
+                n=len(calls)
+                try:
+                    apply_completion_candidate(resumed,masters=masters,owner=owner,roll_factory=roll,
+                                               item_outcome=True,source_witness=witness,accept_mode=mode)
+                except ValueError as exc:
+                    assert str(exc)=="ordered source reward block not selected" and len(calls)==n
+                else:raise AssertionError("completed reward repeated")
+                cases.append(dict(accept_mode=mode,item_allocator_fixture=requested,full_inventory_fixture=full,
+                                  reward_created=True,controlled_item_identity_inserted=created,
+                                  end70_set=True,now70_retained=True,flag_trace=list(trace),
+                                  save_reload_equal=True,repeated_reward_rejected_before_rng=True))
+            full=ready
+            for slot in (1,2,3,4):
+                full,added=apply_ordered_source_gate_candidate(full,masters=masters,owner=owner,roll_factory=roll)
+                assert added.slot==PetSlot(slot)
+            n=len(calls)
+            try:
+                apply_completion_candidate(full,masters=masters,owner=owner,roll_factory=roll,item_outcome=True,source_witness=witness,accept_mode=1)
+            except ValueError as exc:
+                assert str(exc)=="roster full" and len(calls)==n
+                assert read_ordered_fixture_flags(full)==({4,69},{70})
+            else:raise AssertionError("full roster admitted")
+            assert len(cases)==6 and sum(x["reward_created"] for x in cases)==5
+            return dict(schema="stoneage.pet.recovered25.quest_reward_completion_candidate.r2",
+                source_witness=witness,cases=cases,full_roster_refusal_before_rng_and_end_set=True,
+                actual_accept_callback_mode_verified=False,mode0_capacity_gate_reused=True,mode1_capacity_bypass_reused=True,
+                source_model_only=True,controlled_item_identity_only=True,original_outer_msgdisp_verified=False,
+                original_item_allocation_verified=False,full_quest_execution_verified=False,
+                historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
         if ordered_source_gate:
             import itertools
             stable=initial.world_flags|frozenset({"unrelated-local-flag"})
@@ -407,5 +546,6 @@ if __name__=="__main__":
     p.add_argument("--source-status",action="store_true")
     p.add_argument("--source-gate",action="store_true")
     p.add_argument("--ordered-source-gate",action="store_true")
+    p.add_argument("--completion-quest-file",type=Path)
     a=p.parse_args()
-    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate,ordered_source_gate=a.ordered_source_gate),sort_keys=True))
+    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate,ordered_source_gate=a.ordered_source_gate,completion_quest_file=a.completion_quest_file),sort_keys=True))
