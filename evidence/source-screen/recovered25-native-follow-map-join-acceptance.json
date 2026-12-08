@@ -162,5 +162,72 @@
     "live_world_map_link_created": false,
     "official_closures": 0,
     "next": "Use exact CHAR_pickupFollowPet source window and callers to qualify input ABI and branch order; trace actual roster/follow/object mutation path and test successful, invalid/stale, full-roster and unrelated-object cases. Join CHAR_ObjectDelete/endObjectOne/MAP_removeObj only after their native argument and state contracts are observed. For forward continuation, validate CHAR_getChar record access against actual source before admitting it. Reuse existing source acquisition; retain controlled vs executed distinctions."
+  },
+  "pickup_boundary_and_native_accessor": {
+    "pr": 496,
+    "head": "a908f6e0c16031be7556702d473cab166eb0d9f4",
+    "merge": "2dfb9e1fe7f47ffb0d87039c71f666d8726954b8",
+    "run": 48103236397,
+    "job": 147607920182,
+    "conclusion": "success",
+    "outputs": [
+      {
+        "schema": "stoneage.pet.recovered25.native_pickup_boundary.r1",
+        "name": "recovered25-native-pickup-boundary.json",
+        "id": 16186038790,
+        "zip_bytes": 14496,
+        "zip_sha256": "aa3f5046aded8c3e1a2a4b6d672121cd270c352147007ff5e435e57747ef0e2b",
+        "raw_bytes": 88148,
+        "raw_sha256": "4e4b2627ecb7606a99655da484a64d41f93f7dcf68524c84d32ddd006e6d0fa0",
+        "raw_git_blob": "35bf3c1d84a5c565a84e774dd075d8f80c872e31"
+      },
+      {
+        "schema": "stoneage.pet.recovered25.native_char_getchar_fixture.r1",
+        "name": "recovered25-native-char-getchar.json",
+        "id": 16187512194,
+        "zip_bytes": 1017,
+        "zip_sha256": "9b6466ae38f10b027fdea174738e2034f9ddbec5679d6800c57175d79e3a0faf",
+        "raw_bytes": 5407,
+        "raw_sha256": "a96717e8c4eeabe4eae1126139f00634d8fdd8723e44838c00e082bd81776343",
+        "raw_git_blob": "aaf61d445d27a1b315b51173ab80f83a9168890b"
+      }
+    ],
+    "independent_zip_crc_sha_verified": true,
+    "raw_job_stdout_git_identity_verified": true,
+    "pickup_incoming_windows": 4,
+    "pickup_incoming_sites": 5,
+    "pickup_incoming_names": [
+      [
+        "CHAR_logout"
+      ],
+      [
+        "CHAR_walkcall"
+      ],
+      [
+        "PET_Watchfunc"
+      ],
+      [
+        "CHAR_PickUpItem"
+      ]
+    ],
+    "pickup_positive_frame_offsets": [
+      8,
+      12
+    ],
+    "getchar_valid_cases": 10,
+    "getchar_invalid_or_inactive_observations": 6,
+    "all_16_returned_and_record_pool_unchanged": true,
+    "invalid_return_pointer": 5850578,
+    "invalid_return_pointer_content_not_observed": true,
+    "source_record_stride": 9380,
+    "source_string_base": 508,
+    "diagnostic_dependencies_controlled": true,
+    "static_pickup_context_only": true,
+    "actual_pickup_executed": false,
+    "actual_map_removal_executed": false,
+    "forward_joined": false,
+    "official_closures": 0,
+    "correction_note": "Use exact source call targets: CHAR_setWorkInt 0x42de30 (4382256) and CHAR_setCharPet 0x432230 (4399664). Ordinary/mail candidates in prior receipt are separate and their exact setter identities must be checked, not presumed roster writes.",
+    "next": "Execute CHAR_pickupFollowPet in controlled actor records with explicit and -1 selector arguments. Observe invalid owner, stale follower, full roster, wrong identity and valid matching owner cases up to CHAR_ObjectDelete; preserve all record writes and actual call arguments. Admit object/map deletion only after observed ABI and state bounds; do not stub deletion and label it original execution. Join verified CHAR_getChar to forward lane when material."
   }
 }
