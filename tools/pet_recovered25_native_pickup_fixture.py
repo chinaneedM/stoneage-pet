@@ -11,7 +11,7 @@ import struct
 
 from tools import stoneage_capture_roster_source as capture
 from tools import pet_recovered25_native_map_link_fixture as mf
-from tools.pet_recovered25_native_pickup_boundary import setup, PICKUP
+from tools.pet_recovered25_native_pickup_boundary import setup, PICKUP, ENDOBJECT
 from tools.pet_recovered25_wild_birth_replay import map_image
 from tools.pet_recovered25_native_follow_callers import decoded_edges
 
@@ -155,7 +155,7 @@ def native_pickup(archive, executable):
     return result
 
 
-def map_removal(archive,executable):
+def map_removal(archive,executable, *, object_entry=False):
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,UC_X86_REG_EFLAGS
     raw,take,names,_,cs=setup(archive,executable)
@@ -165,9 +165,17 @@ def map_removal(archive,executable):
     assert end==hi
     admitted={i.address for i in ops}
     edges={(e["target"],e["site"]+5):names[e["target"]] for e in calls if e["kind"]=="call"}
+    if object_entry:
+        a,b,expected=ENDOBJECT
+        assert "endObjectOne" in names[a] and sha256(take(a,b-a)).hexdigest()==expected
+        extra,extra_end,extra_calls=decoded_edges(cs,take(a,b-a),a,set(names))
+        assert extra_end==b
+        admitted.update(i.address for i in extra)
+        edges.update({(e["target"],e["site"]+5):names[e["target"]] for e in extra_calls if e["kind"]=="call"})
+    objects,stride=0x2C000000,296
     idx=122*mf.WIDTH+121
     other_idx=idx+1
-    def trial(ids,args=(mf.FLOOR,121,122,2),present=True,repeat=False):
+    def trial(ids,args=(mf.FLOOR,121,122,2),present=True,repeat=False,object_index=2,object_active=True):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32)
         map_image(cpu,raw)
         for a,n in ((STACK,STACK_SIZE),(mf.LOOKUP,0x2000),(mf.TILES,mf.TILE_BYTES),(mf.NODES,0x1000)):
@@ -184,6 +192,14 @@ def map_removal(archive,executable):
         put(mf.TILES+4*idx,nodes[0] if nodes else 0)
         sentinel=mf.NODES+0x300
         put(sentinel,99,0);put(mf.TILES+4*other_idx,sentinel)
+        object_writes,map_calls=[],[]
+        if object_entry:
+            cpu.mem_map(objects,4096)
+            put(0x5AB250,objects);put(0x5AB260,4)
+            for oid in (1,2,3):
+                put(objects+oid*stride,int(oid!=2 or object_active))
+                put(objects+oid*stride+280,args[1],args[2],args[0])
+            initial_objects=bytes(cpu.mem_read(objects,4096))
         original_tiles=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
         original_records=bytes(cpu.mem_read(mf.LOOKUP,0x2000))
         original_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
@@ -196,11 +212,22 @@ def map_removal(archive,executable):
             return out
         def write(_machine,_access,a,size,v,_data):
             if STACK<=a<=STACK+STACK_SIZE-size:return
+            if object_entry and objects<=a<objects+4096:
+                if size!=4 or a!=objects+object_index*stride or not 0<=object_index<4:
+                    raise ValueError(f"unexpected object record write {a:#x}/{size}")
+                object_writes.append([object_index,get(a)[0],v&0xffffffff])
+                return
             if size!=4 or a not in {mf.TILES+4*idx,*[n+4 for n in nodes]}:
                 raise ValueError(f"unexpected unlink write {a:#x}/{size}")
             writes.append([a,get(a)[0],v&0xffffffff])
         def dispatch(machine,a,size,_data):
-            if a in admitted:return
+            if a in admitted:
+                if object_entry and a==REMOVE[0]:
+                    cur=machine.reg_read(UC_X86_REG_ESP)
+                    assert STACK<=cur<=STACK+STACK_SIZE-20
+                    words=get(cur,5)
+                    map_calls.append([struct.unpack("<i",struct.pack("<I",v))[0] for v in words[1:]])
+                return
             cur=machine.reg_read(UC_X86_REG_ESP)
             if not STACK<=cur<=STACK+STACK_SIZE-8:raise ValueError("unexpected unlink stack")
             ret,arg=get(cur,2);aliases=edges.get((a,ret),set())
@@ -219,20 +246,49 @@ def map_removal(archive,executable):
         cpu.hook_add(UC_HOOK_CODE,dispatch);cpu.hook_add(UC_HOOK_MEM_WRITE,write)
         passes=[];sp=STACK+0xD000
         for _ in range(2 if repeat else 1):
-            put(sp,STOP,*args);cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+            put(sp,STOP,*((object_index,) if object_entry else args));cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EFLAGS,2)
             error=None
-            try:cpu.emu_start(lo,STOP,count=30000)
+            try:cpu.emu_start(ENDOBJECT[0] if object_entry else lo,STOP,count=30000)
             except (UcError,ValueError) as e:error=str(e)
             returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and error is None
             passes.append({"returned":returned,"error":error,"return":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None,
                            "chain":chain(),"freed_count":len(freed)})
             if not returned:break
         end_tiles=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES));end_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
-        return {"args":list(args),"seed":ids,"passes":passes,"freed_node_indices":[nodes.index(n) for n in freed],
+        result={"args":list(args),"seed":ids,"passes":passes,"freed_node_indices":[nodes.index(n) for n in freed],
                 "writes":writes,"controlled":controlled,"stops":stops,
                 "other_tiles_unchanged":original_tiles[:idx*4]==end_tiles[:idx*4] and original_tiles[(idx+1)*4:]==end_tiles[(idx+1)*4:],
                 "map_records_unchanged":bytes(cpu.mem_read(mf.LOOKUP,0x2000))==original_records,
                 "nodes_unchanged_outside_seed_links":all(original_nodes[i:i+4]==end_nodes[i:i+4] for i in range(0,0x1000,4) if i not in {n-mf.NODES+4 for n in nodes})}
+        if object_entry:
+            final_objects=bytes(cpu.mem_read(objects,4096))
+            target_offset=object_index*stride if 0<=object_index<4 else -4
+            result.update(object_index=object_index,initial_object_flags=[struct.unpack_from("<I",initial_objects,i*stride)[0] for i in range(4)],
+                          final_object_flags=[get(objects+i*stride)[0] for i in range(4)],
+                          object_writes=object_writes,native_map_calls=map_calls,
+                          unrelated_object_bytes_unchanged=all(initial_objects[i:i+4]==final_objects[i:i+4] for i in range(0,4096,4) if i!=target_offset))
+        return result
+    if object_entry:
+        cases={"single":trial([2]),"head":trial([2,1,3]),"middle":trial([1,2,3]),"tail":trial([1,3,2]),
+               "other_object":trial([1,2,3],object_index=1),"absent":trial([1,3]),"repeat":trial([2],repeat=True),
+               "inactive_with_link":trial([2],object_active=False),"negative_index":trial([2],object_index=-1),
+               "index_at_extent":trial([2],object_index=4),
+               "missing_floor":trial([2],present=False),"negative_x":trial([2],(mf.FLOOR,-1,122,2)),
+               "duplicate_observation":trial([2,1,2])}
+        expected={"single":([],0),"head":([1,3],0),"middle":([1,3],1),"tail":([1,3],2),"other_object":([2,3],0)}
+        gates={
+            "all_cases_return":all(all(v["returned"] and v["error"] is None for v in c["passes"]) and not c["stops"] for c in cases.values()),
+            "exact_object_map_link_removals":all(cases[k]["passes"][-1]["chain"]==chain and cases[k]["freed_node_indices"]==[i] for k,(chain,i) in expected.items()),
+            "target_flag_cleared":all(cases[k]["final_object_flags"][cases[k]["object_index"]]==0 for k in expected),
+            "actual_original_map_arguments":all(cases[k]["native_map_calls"]==[[mf.FLOOR,121,122,cases[k]["object_index"]]] for k in expected),
+            "invalid_index_no_mutation":all(not cases[k]["writes"] and not cases[k]["object_writes"] and not cases[k]["native_map_calls"] and cases[k]["passes"][-1]["chain"]==[2] for k in ("negative_index","index_at_extent")),
+            "unrelated_memory_unchanged":all(c["other_tiles_unchanged"] and c["map_records_unchanged"] and c["nodes_unchanged_outside_seed_links"] and c["unrelated_object_bytes_unchanged"] for c in cases.values())}
+        return {"schema":"stoneage.pet.recovered25.native_object_map_unlink.r1","archive_sha256":capture.ARCHIVE_SHA,
+                "executable_sha256":capture.EXE_SHA,"object_window":list(ENDOBJECT[:2]),"object_window_sha256":ENDOBJECT[2],
+                "map_window":[lo,hi],"map_window_sha256":digest,"object_record_stride":stride,
+                "cases":cases,"gates":gates,"failure_order_and_repeat_observational_only":True,
+                "free_and_diagnostics_controlled":True,"native_pickup_joined":False,"char_object_delete_joined":False,
+                "live_world_map_removal_executed":False,"official_closures":0,"npc_locked":True}
     cases={"single":trial([2]),"head":trial([2,1,3]),"middle":trial([1,2,3]),"tail":trial([1,3,2]),
            "absent":trial([1,3]),"empty":trial([]),"repeat":trial([2],repeat=True),
            "missing_floor":trial([2],present=False),"negative_floor":trial([2],(-1,121,122,2)),
@@ -261,7 +317,25 @@ if __name__=="__main__":
     parser.add_argument("--archive",type=Path,required=True)
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--map-removal",action="store_true")
+    parser.add_argument("--object-removal",action="store_true")
     args=parser.parse_args()
-    result=(map_removal if args.map_removal else native_pickup)(args.archive,args.exe)
+    assert not (args.map_removal and args.object_removal)
+    result=map_removal(args.archive,args.exe,object_entry=args.object_removal) if args.map_removal or args.object_removal else native_pickup(args.archive,args.exe)
     print(json.dumps(result,sort_keys=True),flush=True)
     assert all(result["gates"].values()),result["gates"]
+    # Strict checks established by independent readback of PR498. Keep the
+    # exact prior report bytes unchanged; do not interpret an arbitrary stop
+    # as an observed refusal.
+    c=result["cases"]
+    if not args.map_removal and not args.object_removal:
+        for key in ("invalid_owner","inactive_owner","owner_upper_bound","stale_explicit","stale_implicit","inactive_pet","identity_mismatch"):
+            assert c[key]["returned"] and c[key]["eax"]==0 and not c[key]["stops"],key
+        assert c["full_roster"]["stops"][0]["aliases"]==["CHAR_talkToCli"] and not c["full_roster"]["writes"]
+        assert c["identity_mismatch"]["follower_after"]==-1 and c["identity_mismatch"]["roster_after"]==c["identity_mismatch"]["initial_roster"]
+    if args.map_removal:
+        for key in ("single","head","middle","tail","duplicate_observation"):
+            assert c[key]["passes"][0]["return"]==1,key
+        for key in ("absent","empty","missing_floor","negative_floor","above_floor","negative_x","negative_y","x_at_extent","y_at_extent"):
+            assert c[key]["passes"][0]["return"]==0,key
+        assert [q["return"] for q in c["repeat"]["passes"]]==[1,0]
+        assert c["duplicate_observation"]["passes"][0]["chain"]==[1,2]
