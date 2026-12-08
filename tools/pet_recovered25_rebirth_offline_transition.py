@@ -56,7 +56,11 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
         return s, 0, trace
     ti = target["ints"]
     prior = ti["79"]
-    if ti["8"] != 130 or ti["65"] != 0 or prior not in (0, 1):
+    # Keep the previously accepted rank0 domain. Rank5 is enabled only for
+    # the exact source113 birth allocation and INITNUM replayed natively.
+    rank5_source113 = (ti["65"] == 5 and ti["53"] == 113
+                       and ti["61"] == 202641947 and initnum == 15)
+    if ti["8"] != 130 or (ti["65"] != 0 and not rank5_source113) or prior not in (0, 1):
         raise ValueError("outside joined native caller fixture domain")
     valid_ids = (401,) if prior else (718, 401)
     selected = next((p for k, p in sorted(pets.items()) if k != "0"
@@ -68,6 +72,8 @@ def ordinary_rebirth(state, *, template_pet_id, initnum, max_hp,
         return s, 0, trace
     target_parts = _parts(ti["61"])
     helper_parts = _parts(selected["ints"]["61"])
+    if rank5_source113 and helper_parts != (43, 7, 19, 3):
+        raise ValueError("outside joined native rank5 helper fixture domain")
     m = min(sum(helper_parts), 150)
     total = model(m, sum(target_parts), ti["8"], ti["65"], prior,
                   64, (100., 1.3, 1.2))
