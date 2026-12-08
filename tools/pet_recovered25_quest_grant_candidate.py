@@ -7,6 +7,7 @@ native post-grant setters, or historical acquisition eligibility.
 """
 from argparse import ArgumentParser
 from dataclasses import replace
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -20,7 +21,8 @@ from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection, StarterGrantPlan
 from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
-from tools.stoneage_singleplayer_domain import PetSlot, PersistentPlayerState, PlayerState
+from tools.stoneage_singleplayer_domain import (PetSlot, PersistentPlayerState, PlayerState,
+    InventorySlot, InventoryItem, ItemTemplateId)
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
 from tools.stoneage_recovered25_world_profile_adapter import (
     Recovered25WorldProfileAdapter, Recovered25FreshStartFactory,
@@ -56,6 +58,58 @@ def load_source_gate_contract():
     assert graph["reward_instance"]==LITERAL and graph["reward_template"]==TEMPLATE
     assert graph["reward_item"]==19624 and graph["end_flag"]==70
     return target
+
+
+@lru_cache(maxsize=1)
+def load_ordered_source_blocks():
+    """Immutable projection of the exact pinned 16-block source receipt."""
+    from hashlib import sha1
+    raw=(ROOT/".shared-governance/research/recovered/STONEAGE-QUEST29-SPIRIT-KING-EVENT69-SOURCE-R1.json").read_bytes()
+    assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==QUEST29_BLOB
+    data=json.loads(raw)
+    script,=[x for x in data["source_event_scripts"] if x["path"]=="king/event69_7"]
+    assert script["sha256"]==evidence("recovered25-helper718-event-prerequisites")["reward_script_sha256"]
+    rows=tuple((x["ordinal"],x["type"],x["event_no"],x["condition_literal"])
+               for x in script["events"])
+    assert len(rows)==16 and tuple(x[0] for x in rows)==tuple(range(16))
+    assert all(x[2]==-1 for x in rows) and all(x["exact_EventEnd_found"] for x in script["events"])
+    assert rows[12]==(12,"ACCEPT",-1,GATE)
+    load_source_gate_contract()
+    return rows
+
+
+def select_ordered_source_block(end_flags,now_flags,carried_item_ids):
+    """First matching source projection, using the accepted descendant condition model.
+
+    All 16 blocks have EventNo -1. This model does not execute original
+    EventFile work fields, dialogue, native item accessors or side effects.
+    """
+    from tools.stoneage_exchangeman_condition_model import ExchangeState,ItemState,evaluate_event_expression
+    state=ExchangeState(end_flags=frozenset(end_flags),now_flags=frozenset(now_flags),
+                        items=tuple(ItemState(item_id=int(x)) for x in carried_item_ids))
+    for ordinal,kind,event_no,expression in load_ordered_source_blocks():
+        branch=evaluate_event_expression(expression,state)
+        if branch!=-1:
+            return ordinal,kind,branch
+    return None
+
+
+def apply_ordered_source_gate_candidate(session,*,masters,owner,roll_factory):
+    """Local source-order admission, not original NPC selection or event mutation."""
+    end_flags=set();now_flags=set()
+    for token in session.world_flags:
+        if not token.startswith(GATE_FLAG_NAMESPACE):
+            continue
+        kind,sep,flag=token[len(GATE_FLAG_NAMESPACE):].partition(":")
+        if not sep or kind not in ("ENDEV","NOWEV") or flag not in ("4","69","70","71","72","180"):
+            raise ValueError("invalid ordered gate fixture flag")
+        (end_flags if kind=="ENDEV" else now_flags).add(int(flag))
+    carried=[x.template_id.value for slot,x in session.player_state.inventory.items()
+             if 5<=slot.value<=19]
+    if select_ordered_source_block(end_flags,now_flags,carried)!=(12,"ACCEPT",1):
+        raise ValueError("ordered source reward block not selected")
+    return apply_candidate(session,masters=masters,literal=LITERAL,owner=owner,
+                           gate_admitted=True,roll_factory=roll_factory,source_status_aware=True)
 
 
 def fixture_flags(end_flags,now_flags):
@@ -142,8 +196,8 @@ def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_fac
     return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
 
 
-def run(archive,exe,*,source_status_aware=False,source_gate_aware=False):
-    if source_gate_aware:
+def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_source_gate=False):
+    if source_gate_aware or ordered_source_gate:
         source_status_aware=True
     audit=evidence("recovered25-helper-npc-source-audit")
     q=audit["quest718"]
@@ -182,6 +236,50 @@ def run(archive,exe,*,source_status_aware=False,source_gate_aware=False):
         def roll(plan):
             calls.append(plan.slot)
             return rolls
+        if ordered_source_gate:
+            import itertools
+            stable=initial.world_flags|frozenset({"unrelated-local-flag"})
+            rows=load_ordered_source_blocks()
+            cases=[]
+            for bits in itertools.product((False,True),repeat=5):
+                ends={f for f,b in zip((4,69,70),bits[:3]) if b}
+                nows={70} if bits[3] else set()
+                inventory=dict(initial.player_state.inventory)
+                if bits[4]:
+                    slot=InventorySlot(5)
+                    inventory[slot]=InventoryItem(slot,ItemTemplateId(19624),MappingProxyType({"controlled_identity_only":True}))
+                state=replace(initial,world_flags=stable|fixture_flags(ends,nows),
+                              player_state=replace(initial.player_state,inventory=inventory))
+                coordinator.save_game("ordered-source-gate-before",state)
+                before=coordinator.continue_game("ordered-source-gate-before")
+                assert before==state
+                selected=select_ordered_source_block(ends,nows,[19624] if bits[4] else [])
+                expected=bits[0] and bits[1] and not bits[2] and bits[3]
+                assert (selected==(12,"ACCEPT",1))==expected,(bits,selected)
+                count=len(calls)
+                try:
+                    after,pet=apply_ordered_source_gate_candidate(before,masters=masters,owner=owner,roll_factory=roll)
+                except ValueError as exc:
+                    assert not expected and str(exc)=="ordered source reward block not selected"
+                    assert before==state and len(calls)==count and len(before.player_state.pets)==1
+                    cases.append(dict(bits=list(bits),selected=selected,granted=False,rng_called=False))
+                else:
+                    assert expected and calls[count:]==[1] and pet.template_id.value==718
+                    assert after.player_state.inventory==state.player_state.inventory and after.world_flags==state.world_flags
+                    assert after.player_state.pets[PetSlot(0)]==starter
+                    coordinator.save_game("ordered-source-gate-after",after)
+                    assert coordinator.continue_game("ordered-source-gate-after")==after
+                    cases.append(dict(bits=list(bits),selected=selected,granted=True,rng_called=True))
+            assert len(cases)==32 and sum(x["granted"] for x in cases)==2 and calls==[1,1]
+            shadowed=[x for x in cases if x["bits"][0] and x["bits"][1] and x["bits"][2] and x["bits"][3]]
+            assert len(shadowed)==2 and all(x["selected"][0]<12 and not x["granted"] for x in shadowed)
+            return dict(schema="stoneage.pet.recovered25.quest_reward_ordered_source_gate.r1",
+                source_quest29_git_blob=QUEST29_BLOB,source_script="king/event69_7",source_block_count=len(rows),
+                bit_order=["ENDEV4","ENDEV69","ENDEV70","NOWEV70","carried19624"],cases=cases,
+                selected_reward_cases=2,rejected_cases=30,completed_event_shadows_reward_cases=shadowed,
+                all_rejections_before_rng=True,fixture_save_reload_verified=True,source_model_only=True,
+                original_npc_block_selection_verified=False,original_item_event_effects_executed=False,
+                full_quest_execution_verified=False,historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
         if source_gate_aware:
             import itertools
             contract=load_source_gate_contract()
@@ -308,5 +406,6 @@ if __name__=="__main__":
     p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--source-status",action="store_true")
     p.add_argument("--source-gate",action="store_true")
+    p.add_argument("--ordered-source-gate",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate),sort_keys=True))
+    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate,ordered_source_gate=a.ordered_source_gate),sort_keys=True))
