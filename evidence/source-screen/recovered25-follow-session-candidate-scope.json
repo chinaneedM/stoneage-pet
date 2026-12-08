@@ -1,0 +1,46 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_session_candidate_scope.r1",
+  "base_pet_main": "3aae450ac30453b8bee5c0a511caffc65f53d38a",
+  "shared_governance_commit": "3fa9b19217f4ca4d5d1b7554a4e758210252b46a",
+  "source_report": {
+    "path": "evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json",
+    "blob": "52453447baff9344c91fa8c35acf6ceacdf2b8a3",
+    "accepted_pr": 516,
+    "accepted_head": "910e6eb47c153f9f58c563b4f66b91cc0f04fb51",
+    "native_run": 48121659876,
+    "integrity_run": 48121659864,
+    "exact_main_push_run_available": false
+  },
+  "item_decision": {
+    "path": "tools/pet_recovered25_follow_item_model.py",
+    "blob": "89eb5fdb8456bbf6bb3917676c6f5a5c294f64a9",
+    "item_id": 19624
+  },
+  "logout_static_witness": {
+    "path": "evidence/source-screen/recovered25-native-pickup-boundary.json",
+    "blob": "35bf3c1d84a5c565a84e774dd075d8f80c872e31",
+    "caller": "CHAR_logout",
+    "call": 4466547,
+    "target": 4677264,
+    "nearby_selector": -1,
+    "scope": "linear decode only; reaching definition, conditional reachability, successful pickup and save behavior not established"
+  },
+  "implementation_scope": "PET-owned in-memory shared-session adapter using full existing PetActor; explicit external placement outcome; existing JSON/filesystem roundtrip after collection",
+  "candidate_guards_not_original_rules": [
+    "active follower save blocked only at adapter boundary",
+    "selected default pet placement rejected as unqualified",
+    "explicit owner binding required"
+  ],
+  "remaining": [
+    "coordinator and live map integration",
+    "original logout/save while following behavior",
+    "selected-default state changes",
+    "item consumption and inventory effect",
+    "movement/other lifecycle callers",
+    "original world and official deployment"
+  ],
+  "native_executed_by_adapter": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "acceptance": "pending CI"
+}

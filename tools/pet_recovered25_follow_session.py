@@ -1,0 +1,164 @@
+"""Bounded recovered25 local follow/pickup transition candidate.
+
+Reuses the shared PetActor/session and source-qualified item decision. External
+placement (object ID, tile and success) is supplied, not a native allocator.
+No historical save-while-following, selected-default transition, item consumption,
+movement or logout execution is inferred. The wrapper is not yet the coordinator.
+"""
+from dataclasses import dataclass, replace
+from types import MappingProxyType
+from typing import Mapping
+
+from tools.pet_recovered25_follow_item_model import ITEM_ID, follow_item_decision
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
+from tools.stoneage_singleplayer_domain import (
+    InventorySlot, MapPosition, PetActor, PetSlot, RuntimeObjectId,
+)
+
+OWNER_META = "recovered25_rebirth"
+
+
+@dataclass(frozen=True)
+class Owner:
+    index: int
+    key: str
+    name: str
+
+    def __post_init__(self):
+        if type(self.index) is not int or self.index < 0:
+            raise ValueError("explicit local owner index required")
+        if any(not isinstance(s, str) or not s for s in (self.key, self.name)):
+            raise ValueError("explicit local owner key and name required")
+
+
+def _bound(pet, owner):
+    meta = pet.state.get(OWNER_META)
+    if (not isinstance(meta, Mapping)
+            or meta.get("owner_key") != owner.key
+            or meta.get("owner_name") != owner.name
+            or ("owner_index" in meta and meta["owner_index"] != owner.index)):
+        raise ValueError("unqualified or conflicting local pet owner binding")
+
+
+@dataclass(frozen=True)
+class Placement:
+    object_id: RuntimeObjectId
+    position: MapPosition
+
+    def __post_init__(self):
+        if not isinstance(self.object_id, RuntimeObjectId) or not isinstance(self.position, MapPosition):
+            raise TypeError("explicit placement object and position required")
+
+
+@dataclass(frozen=True)
+class Follower:
+    actor: PetActor
+    placement: Placement
+
+
+@dataclass(frozen=True)
+class FollowSession:
+    session: LocalRuntimeSessionState
+    owner: Owner
+    tile_objects: Mapping[MapPosition, tuple[RuntimeObjectId, ...]]
+    follower: Follower | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.session, LocalRuntimeSessionState) or self.session.world_profile != "recovered25":
+            raise ValueError("recovered25 session required")
+        if not isinstance(self.owner, Owner):
+            raise TypeError("explicit local owner required")
+        ps = self.session.player_state
+        if ps.character is None or ps.character.fields.get("name") != self.owner.name:
+            raise ValueError("local character owner name mismatch")
+        if any(not isinstance(k, PetSlot) or not isinstance(v, PetActor) or k != v.slot for k, v in ps.pets.items()):
+            raise ValueError("inconsistent local roster")
+        if ps.default_pet_slot is not None and ps.default_pet_slot not in ps.pets:
+            raise ValueError("default selection must refer to an owned roster pet")
+        tiles = {pos: tuple(ids) for pos, ids in self.tile_objects.items()}
+        if any(not isinstance(pos, MapPosition) for pos in tiles):
+            raise TypeError("explicit map positions required")
+        ids = [oid for chain in tiles.values() for oid in chain]
+        if any(not isinstance(oid, RuntimeObjectId) for oid in ids) or len(ids) != len(set(ids)):
+            raise ValueError("duplicate or invalid map object identity")
+        if self.follower is not None:
+            if not isinstance(self.follower, Follower):
+                raise TypeError("invalid follower")
+            f = self.follower
+            _bound(f.actor, self.owner)
+            if any(p is f.actor for p in ps.pets.values()):
+                raise ValueError("same actor in roster and follower")
+            if f.placement.object_id not in tiles.get(f.placement.position, ()):
+                raise ValueError("follower map link missing")
+        object.__setattr__(self, "tile_objects", MappingProxyType(tiles))
+
+    def session_for_save(self):
+        # Safety guard for this adapter only; NOT an original logout/save rule.
+        # Do not hand an incomplete roster to the existing persistence encoder.
+        if self.follower is not None:
+            raise ValueError("active follower persistence not yet qualified; collect first")
+        return self.session
+
+
+def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement):
+    """Return (state, item decision). None placement is a controlled failure.
+
+    Only the already qualified item 19624 is admitted; the caller supplies the
+    result of map/allocator work. No inventory consumption is claimed.
+    """
+    if not isinstance(state, FollowSession):
+        raise TypeError("FollowSession required")
+    if not isinstance(item_slot, InventorySlot) or not isinstance(target_slot, PetSlot):
+        raise TypeError("explicit local slots required")
+    if placement is not None and not isinstance(placement, Placement):
+        raise TypeError("explicit placement or None required")
+    ps = state.session.player_state
+    item = ps.inventory.get(item_slot)
+    if item is not None and item.template_id.value != ITEM_ID:
+        raise ValueError("item not source-qualified for this adapter")
+    pet = ps.pets.get(target_slot)
+    decision = follow_item_decision(existing="valid" if state.follower else "absent",
+                                    battle=battle, target_valid=pet is not None,
+                                    item_valid=item is not None,
+                                    level=pet.state.get("level") if pet is not None else 0,
+                                    loyalty=loyalty, target_slot=target_slot.value,
+                                    drop_result=placement is not None)
+    if decision["reason"] != "drop_request_succeeded":
+        return state, decision
+    # Fail closed at unresolved selection/identity boundaries rather than
+    # pretending a convenient rule is the source game's behavior.
+    _bound(pet, state.owner)
+    if ps.default_pet_slot == target_slot:
+        raise ValueError("selected default pet placement not source-qualified")
+    if placement.position.floor_id != state.session.player_position.floor_id:
+        raise ValueError("cross-floor placement not source-qualified")
+    if any(placement.object_id in ids for ids in state.tile_objects.values()):
+        raise ValueError("placement object identity already linked")
+    pets = dict(ps.pets)
+    actor = pets.pop(target_slot)
+    tiles = dict(state.tile_objects)
+    tiles[placement.position] = tiles.get(placement.position, ()) + (placement.object_id,)
+    session = replace(state.session, player_state=replace(ps, pets=pets))
+    return replace(state, session=session, tile_objects=tiles,
+                   follower=Follower(actor, placement)), decision
+
+
+def pickup_follower(state):
+    """Return (state, success) for the bound, implicit pickup path only."""
+    if not isinstance(state, FollowSession):
+        raise TypeError("FollowSession required")
+    if state.follower is None:
+        return state, False
+    f = state.follower
+    _bound(f.actor, state.owner)
+    ps = state.session.player_state
+    free = next((PetSlot(i) for i in range(5) if PetSlot(i) not in ps.pets), None)
+    if free is None:
+        return state, False
+    pets = dict(ps.pets)
+    pets[free] = replace(f.actor, slot=free)
+    tiles = dict(state.tile_objects)
+    chain = tuple(oid for oid in tiles[f.placement.position] if oid != f.placement.object_id)
+    tiles[f.placement.position] = chain
+    session = replace(state.session, player_state=replace(ps, pets=pets))
+    return replace(state, session=session, tile_objects=tiles, follower=None), True
