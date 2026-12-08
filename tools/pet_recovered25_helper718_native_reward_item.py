@@ -68,7 +68,7 @@ def derive(archive,exe):
         assert (c["call_va"],c["callee_va"]) in calls
         dispatch[c["call_va"]+5,c["callee_va"]]=c["callee"]
     admitted={"getStringFromIndexWithDelim_body","strchr","atoi","ITEM_makeItemAndRegist",
-              "CHAR_addItemSpecificItemIndex","ITEM_endExistItemsOne"}
+              "CHAR_addItemSpecificItemIndex","ITEM_endExistItemsOne","getreent","fprintf"}
     metadata={"ITEM_getInt","ITEM_getChar","CHAR_getInt","CHAR_getChar","LogItem"}
     def execute(allocation,attachment):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw);cpu.mem_map(STACK,0x10000)
@@ -109,6 +109,15 @@ def derive(archive,exe):
                 elif name=="CHAR_addItemSpecificItemIndex":
                     assert (a,b)==(ACTOR,ITEM_INDEX)
                     v=attachment;event.update(actor=a,controlled_index=b,controlled_slot=v)
+                elif name=="getreent":
+                    assert ret-5 in (4894071,4894147)
+                    # Only an isolated zeroed diagnostic reentrancy record.
+                    # No real standard stream or host I/O is invoked.
+                    v=STACK+0xb000;cpu.mem_write(v,bytes(256))
+                    event["controlled_diagnostic_return"]=True
+                elif name=="fprintf":
+                    assert ret-5 in (4894105,4894177)
+                    event["controlled_no_effect_diagnostic"]=True
                 else:
                     # Original debug macro order differs by carrier; preserve
                     # all raw argument words, require allocated index present.
@@ -141,13 +150,15 @@ def derive(archive,exe):
     failed_allocation=cases[0]["returned"] and cases[0]["result"]==0 and "CHAR_addItemSpecificItemIndex" not in names(cases[0])
     failed_attach=[x["returned"] and x["result"]==0 and "ITEM_endExistItemsOne" in names(x) for x in (cases[1],cases[3])]
     success_boundary=any(x["kind"]=="metadata_after_attachment_boundary" for x in cases[2]["blocked"]) and "ITEM_endExistItemsOne" not in names(cases[2])
-    return dict(schema="stoneage.pet.recovered25.helper718_native_reward_item_boundary.r1",
+    assert failed_allocation and all(failed_attach) and success_boundary, cases
+    return dict(schema="stoneage.pet.recovered25.helper718_native_reward_item_boundary.r2",
         exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
         source_reward_block=source["ordinal"],source_item_identity=item,source_quest_git_blob=QUEST,
         prior_descendant_factory_acceptance_git_blob=FACTORY,
         prior_descendant_factory_profiles=f["native_profiles"],
         native_entry=ENTRY,window=[ENTRY,hi],window_sha256=sha256(take(ENTRY,hi-ENTRY)).hexdigest(),
         cases=cases,failed_allocation_stops=failed_allocation,failed_attachment_cleanup=failed_attach,
+        controlled_diagnostic_adapters=True,prior_blocked_diagnostic_sha256="e8cda552f7ca92f1ab63babab29a45e71c32c8d0bc8d0e131b9719615ce64f38",
         successful_attachment_metadata_boundary=success_boundary,
         actual_item_allocation_executed=False,actual_item_attachment_executed=False,
         original_metadata_and_notification_executed=False,
