@@ -296,6 +296,7 @@ def derive_loaded_capture(raw, source_record, creation_report):
                               for i in caller_insns]}
     print(json.dumps({"capture_loyalty_caller":caller},sort_keys=True),file=sys.stderr,flush=True)
     from tools.pet_recovered25_capture_cap_candidate import project_capture_cap
+    from tools.pet_recovered25_loyalty_model import visible_loyalty
     results = []
     configs = (
         ("ordinary_success", HOLES, PRESENT, 35, 100, 1, True, True),
@@ -337,10 +338,25 @@ def derive_loaded_capture(raw, source_record, creation_report):
                 {"character":created,"before":0,"delta":delta,"after":delta}]
             if updates != expected_updates:
                 raise AssertionError(f"native capture cap candidate differs: {updates} != {expected_updates}")
-            if name == "ordinary_success" and delta != -1300:
-                raise AssertionError("first actual loaded capture observation changed")
-            if name == "low_charm_success" and delta != 0:
-                raise AssertionError("low-charm control did not cover zero-delta path")
+            # Run 47985147751/job 147203652933 measured FIXAI=100 and
+            # delta=-4000 at owner level 35/charm 100. The earlier -1300
+            # hypothesis was assigned to the wrong owner configuration.
+            # Independently compare the accepted x87 model with the native
+            # pre-cap observer, rather than only projecting the observed AI.
+            predicted_pre = visible_loyalty(
+                owner_level=owner_level, effective_charm=effective_charm,
+                pet_level=pre["pet_level"], modai=pre["modai"],
+                variable_ai=0, owner_valid=True,
+                owner_transmigration=pre["owner_transmigration"])
+            if (pre["owner_level"] != owner_level or
+                    pre["effective_charm"] != effective_charm or
+                    pre["variable_ai"] != 0 or pre["fixed_ai"] != predicted_pre):
+                raise AssertionError(f"native pre-cap input/model differs: {name}: {pre}, predicted {predicted_pre}")
+            expected_cap = {"ordinary_success": (100, -4000),
+                            "equal_owner_level": (73, -1300),
+                            "low_charm_success": (0, 0)}[name]
+            if (pre["fixed_ai"], delta) != expected_cap:
+                raise AssertionError(f"capture cap control did not cover expected branch: {name}")
             expected_fields["variable_ai"] = delta
             if fields(owned) != expected_fields:
                 raise AssertionError("unaccounted real capture birth-field mutation")
