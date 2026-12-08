@@ -17,6 +17,8 @@ from tools.pet_recovered25_starter_lookup_replay import GRANT
 from tools.pet_recovered25_wild_birth_replay import map_image, symbols, FIELDS, RAW_RAND_SCALE
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.stoneage_recovered25_enemy_exp_binary_preflight import sections
+from tools.stoneage_recovered25_enemybase_runtime import load_recovered25_enemybase_runtime
+from tools.stoneage_tw10_25_bridge_model import build_pet_birth_bridge
 
 ROOT=Path(__file__).resolve().parents[1]
 GRANT_END=GRANT+1808
@@ -42,6 +44,7 @@ def derive(archive,exe):
     proof=json.loads((ROOT/"evidence/source-screen/recovered25-starter-grant-preflight.json").read_bytes())
     assert sha256(take(GRANT,GRANT_END-GRANT)).hexdigest()==proof["compiled_windows"]["_ENEMY_createPetFromEnemyIndex"]["sha256"]
     _,registry,_=cap.program_data(take)
+    master_templates=load_recovered25_enemybase_runtime(data_dir=exe.parent/'data',setup=exe.parent/'setup.cf').templates
     labels={}
     for name,addr,*_ in code_symbols(raw): labels.setdefault(addr,set()).add(name)
     # Load the source masters once. The native grant uses the same immutable
@@ -123,7 +126,7 @@ def derive(archive,exe):
         def hook(machine,addr,size,_):
             sp=machine.reg_read(UC_X86_REG_ESP)
             def args(n): return get(sp+4,n)
-            if addr in (0x55af60,0x55b150,0x4062a0,0x55af70,0x4177f0,0x55b030,0x55ae10,0x404e80):
+            if addr in (0x55af60,0x55b150,0x4062a0,0x55af70,0x4177f0,0x55b030,0x55ae10,0x404e80,0x55b000):
                 adapters[hex(addr)]=adapters.get(hex(addr),0)+1
                 if addr in (0x55af60,0x55b150):
                     dest,value,n=args(3)
@@ -144,6 +147,22 @@ def derive(archive,exe):
                 elif addr==0x55ae10:
                     result=123456789
                     if args(1)[0]: put(args(1)[0],result)
+                elif addr==0x55b000:
+                    # Existing WORLD36 serial format adapter, exact original
+                    # string required. No generic sprintf emulation.
+                    dest,fmt,timestamp,separator,server,counter=args(6)
+                    if cstr(fmt)!=b"%ld%s%d%d":
+                        blocked.append(dict(kind="unadmitted_serial_format",address=hex(addr),
+                                            format_sha256=sha256(cstr(fmt)).hexdigest()))
+                        machine.emu_stop();return
+                    sep=cstr(separator,64)
+                    payload=b"%d%s%d%d"%(timestamp,sep,server,counter)
+                    assert 0<len(payload)<64
+                    assert (STACK<=dest<=STACK+0x20000-len(payload)-1 or
+                            POOL<=dest<=POOL+0x40000-len(payload)-1)
+                    cpu.mem_write(dest,payload+b"\0")
+                    events.append(dict(kind="serial_format",length=len(payload),source_format_verified=True))
+                    result=len(payload)
                 else: result=2
                 intercept(result);return
             if not any(lo<=addr and addr+size<=hi for lo,hi in windows):
@@ -180,7 +199,20 @@ def derive(archive,exe):
         if not returned and not blocked:
             blocked.append(dict(kind="instruction_budget",address=hex(cpu.reg_read(UC_X86_REG_EIP))))
         assert all(sha256(bytes(cpu.mem_read(p,n))).hexdigest()==hashes[p] for p,n in observer.allocations.items())
+        differential=None
+        allocations=[e['fields'] for e in events if e['kind']=='native_pet_allocator_entry']
+        if candidate is not None and allocations:
+            assert len(allocations)==1
+            t=master_templates[candidate['template']]
+            # Same fixed raw midpoint draws: four zero offsets and ten
+            # allocation draws of 2. Keep any mismatch visible.
+            b=build_pet_birth_bridge(t,level=1,birth_offsets=(0,)*4,spawn_allocation_rolls=(2,)*10)
+            expected=dict(level=1,template=t.tempno,modai=t.ai,variable_ai=0,
+                allocpoint=b.alloc_point,petrank=b.pet_rank,vital=b.internal_vital,
+                strength=b.internal_strength,toughness=b.internal_toughness,dexterity=b.internal_dexterity)
+            differential=dict(native=allocations[0],shared_bridge=expected,exact_match=allocations[0]==expected)
         rows.append(dict(enemy=enemy,master_index=index,full_roster=full,returned=returned,result=result,
+            birth_differential=differential,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
