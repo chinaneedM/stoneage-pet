@@ -434,9 +434,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-log --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-log.json
+          test "$(sha256sum /tmp/derived/pet-native-pickup-post-log.json | awk '{print $1}')" = 'f8ead26230aca3c1ada24049225fe0c64b814d12c326690dc8d1fd51db274e47'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-pickup-post-log
           path: /tmp/derived/pet-native-pickup-post-log.json
+          if-no-files-found: ignore
+
+      - name: Execute repeated native follow and pickup in one machine
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_pickup_roundtrip --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --derived /tmp/derived | tee /tmp/derived/pet-native-follow-pickup-roundtrip.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-pickup-roundtrip
+          path: /tmp/derived/pet-native-follow-pickup-roundtrip.json
           if-no-files-found: ignore

@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native same-machine roundtrip and allocation recovery](evidence/source-screen/recovered25-native-follow-pickup-roundtrip-acceptance.json): PR516 candidate source head c74e63e0 passed both native/integrity runs; 8/8 repeated cycles, 2/2 allocation-failure→retry→pickup cycles, five gates, independent ZIP CRC/SHA and exact raw blob identity. Controlled allocator/log/network notifications, no original live-world or official module acceptance. After candidate integration gates, NEXT connect source-qualified follow-item decision with offline roster/map placement and pickup. PET active, NPC locked.
+
 - [Native pickup final return](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR514 accepted; 14 actual returns (8 normal1, 6 refusal0), 16 gates; actual object reference cleanup and roster restoration preserved. Independent ZIP CRC/SHA and exact raw Git identity. Forward and inverse isolated normal returns now established with controlled log/notifications. NEXT one-machine repeated round trip, actual placement state reused as pickup input; no live world or module acceptance. PET active, NPC locked.
 
 - [Pickup talk / forward native return](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR512 accepted, pickup 14 cases/13 gates, eight normal reach LogPet after source third-format controlled talk; forward six cases/seven gates, four actual normal returns1 and two failures0, notification/log controlled. Two previous raw reports reproduced byte-exact; all four ZIPs independently checked. NEXT pickup log-to-return, then same-machine placement/pickup cycle. No full roundtrip or live world. PET active, NPC locked.

@@ -22,8 +22,8 @@ OBJECT_CURSOR = 0x5AB240
 OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
-def derive(archive, executable, *, joined_map=False, post_notice=False, post_getchar=False, post_log=False, baseline=None):
-    assert not post_log or post_getchar and baseline is not None
+def derive(archive, executable, *, joined_map=False, post_notice=False, post_getchar=False, post_log=False, baseline=None, return_runner=False):
+    assert not post_log or post_getchar and (baseline is not None or return_runner)
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -68,11 +68,13 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None):
-        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-        map_image(cpu, raw)
-        cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
-        cpu.mem_map(STACK, 0x10000)
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None):
+        assert not shared_mode or native_object and post_log and map_mode in ("empty","occupied","empty_failure","occupied_failure")
+        cpu = shared if shared is not None else Uc(UC_ARCH_X86, UC_MODE_32)
+        if shared is None:
+            map_image(cpu, raw)
+            cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
+            cpu.mem_map(STACK, 0x10000)
 
         def put(address, *words):
             cpu.mem_write(address, struct.pack(f"<{len(words)}i", *words))
@@ -82,7 +84,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
 
         owner, pet = POOL+OWNER*stride, POOL+PET*stride
         admitted_windows = [*windows, OBJECT_ALLOCATOR] if native_object else windows
-        if native_object:
+        if native_object and shared is None:
             cpu.mem_map(OBJECTS, 4096)
             put(OBJECT_CURSOR, 1)
             put(0x5AB250, OBJECTS)
@@ -94,47 +96,64 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         notices, next_dependencies = [], []
         getter_reads, pending_getters = [], {}
         controlled_logs=[]
+        allocated_objects=[]
         if map_mode is not None:
             assert native_object
             admitted_windows.append((MAP_START, MAP_END))
-            cpu.mem_map(mf.LOOKUP, 0x2000)
-            cpu.mem_map(mf.TILES, mf.TILE_BYTES)
-            cpu.mem_map(mf.NODES, 0x1000)
-            put(mf.FLOOR_MAX, mf.FLOOR)
-            put(mf.FLOOR_LOOKUP, mf.LOOKUP)
-            put(mf.MAP_RECORDS, mf.RECORD)
-            put(mf.LOOKUP, *([-1]*(mf.FLOOR+1)))
-            if map_mode != "missing_floor":
-                put(mf.LOOKUP+mf.FLOOR*4, 0)
-            put(mf.RECORD+4, mf.WIDTH, mf.HEIGHT)
-            put(mf.RECORD+0x54, mf.TILES)
-            if map_mode in ("duplicate", "occupied", "occupied_failure"):
-                put(tile, mf.OLD)
-                put(mf.OLD, 2 if map_mode == "duplicate" else 1, 0)
-        put(0x5AB500, 4)
-        put(0x6C63F0, POOL)
-        put(owner, 1)
-        put(pet, 1)
-        put(owner+work, battle)
-        put(owner+work+0x74*4, -1)
-        put(owner+ROSTER, -1, -1, -1, -1, PET if has_pet else -1)
-        put(owner+4+4*4, 20, 120, 121, 3)
-        put(owner+4+0x57*4, -1)
-        if post_getchar:
-            for actor in (OWNER,PET):
-                for field in range(7):
-                    cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,
-                                  f"actor{actor}-field{field}".encode().ljust(64,b"\0"))
-            for actor,field,value in ((OWNER,2,b"account-alpha"),(OWNER,0,b"name-beta"),
-                                      (PET,3,b"account-alpha"),(PET,4,b"name-beta"),
-                                      (PET,6,b"123456789i240")):
-                cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,value.ljust(64,b"\0"))
+            if shared is None:
+                cpu.mem_map(mf.LOOKUP, 0x2000)
+                cpu.mem_map(mf.TILES, mf.TILE_BYTES)
+                cpu.mem_map(mf.NODES, 0x1000)
+                put(mf.FLOOR_MAX, mf.FLOOR)
+                put(mf.FLOOR_LOOKUP, mf.LOOKUP)
+                put(mf.MAP_RECORDS, mf.RECORD)
+                put(mf.LOOKUP, *([-1]*(mf.FLOOR+1)))
+                if map_mode != "missing_floor":
+                    put(mf.LOOKUP+mf.FLOOR*4, 0)
+                put(mf.RECORD+4, mf.WIDTH, mf.HEIGHT)
+                put(mf.RECORD+0x54, mf.TILES)
+                if map_mode in ("duplicate", "occupied", "occupied_failure"):
+                    put(tile, mf.OLD)
+                    put(mf.OLD, 2 if map_mode == "duplicate" else 1, 0)
+        if shared is None:
+            put(0x5AB500, 4)
+            put(0x6C63F0, POOL)
+            put(owner, 1)
+            put(pet, 1)
+            put(owner+work, battle)
+            put(owner+work+0x74*4, -1)
+            put(owner+ROSTER, -1, -1, -1, -1, PET if has_pet else -1)
+            put(owner+4+4*4, 20, 120, 121, 3)
+            put(owner+4+0x57*4, -1)
+            if post_getchar:
+                for actor in (OWNER,PET):
+                    for field in range(7):
+                        cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,
+                                      f"actor{actor}-field{field}".encode().ljust(64,b"\0"))
+                for actor,field,value in ((OWNER,2,b"account-alpha"),(OWNER,0,b"name-beta"),
+                                          (PET,3,b"account-alpha"),(PET,4,b"name-beta"),
+                                          (PET,6,b"123456789i240")):
+                    cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,value.ljust(64,b"\0"))
+            if shared_mode:
+                assert 0<=initial_slot<5
+                put(owner+ROSTER,*[PET if i==initial_slot else -1 for i in range(5)])
+                put(pet+work+0x46*4,-1)
+                put(0x5ab4e0,41);put(0x6bf390,123456789)
+                put(POOL+3*stride,1);put(POOL+3*stride+4,98765)
+        if shared_mode:
+            roster=list(get(owner+ROSTER,5))
+            assert roster.count(PET)==1
+            active_slot=roster.index(PET)
+            assert get(owner+work+0x74*4)[0]==-1 and get(pet+work+0x46*4)[0]==-1
+        else:active_slot=ROSTER_SLOT
         before = bytes(cpu.mem_read(POOL, pool_bytes))
+        initial_snapshot=observer(cpu) if observer is not None else None
         sp = STACK+0xD000
-        put(sp, STOP, OWNER, ROSTER_SLOT, -1, -1, -1)
+        put(sp, STOP, OWNER, active_slot, -1, -1, -1)
         cpu.reg_write(UC_X86_REG_ESP, sp)
         cpu.reg_write(UC_X86_REG_EFLAGS, 2)
         writes, interactions, boundary = [], Counter(), []
+        tail_fd_calls=[];tail_ks_calls=[]
 
         def require_fixture_write(_machine, _access, address, size, value, _data):
             if POOL <= address and address+size <= POOL+pool_bytes:
@@ -181,7 +200,12 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                     result = 0 if map_mode in ("empty_failure", "occupied_failure") else mf.NEW
                 elif name == "memcpy":
                     dst, src, size = get(cur+4, 3)
-                    assert dst == OBJECTS+2*OBJECT_STRIDE and size == OBJECT_STRIDE and STACK <= src <= STACK+0x10000-size
+                    if shared_mode:
+                        index,offset=divmod(dst-OBJECTS,OBJECT_STRIDE)
+                        assert 0<=index<4 and index!=1 and offset==0 and get(dst)[0]==0
+                        allocated_objects.append(index)
+                    else:assert dst == OBJECTS+2*OBJECT_STRIDE
+                    assert size == OBJECT_STRIDE and STACK <= src <= STACK+0x10000-size
                     cpu.mem_write(dst, bytes(cpu.mem_read(src, size)))
                     result = dst
                 elif name == "getreent":
@@ -199,6 +223,30 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                     machine.reg_write(UC_X86_REG_EAX, notice_return)
                     machine.reg_write(UC_X86_REG_ESP, cur+4)
                     machine.reg_write(UC_X86_REG_EIP, ret)
+                    return
+                # Second placement uses the first-free roster slot (0), unlike
+                # the historical isolated slot-4 fixture. Qualify only the
+                # actual source-derived call pair observed in failed CI.
+                if shared_mode and name=="getfdFromCharaIndex" and address==4237840 and ret==4627698:
+                    assert active_slot==0 and get(cur+4)[0]==OWNER
+                    assert not tail_fd_calls
+                    tail_fd_calls.append({**info, "controlled_return": 23,
+                                          "scope": "synthetic descriptor; no socket or original getter"})
+                    machine.reg_write(UC_X86_REG_EAX,23)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
+                # The actual second-run source tail loads the returned
+                # descriptor, the active roster slot and a literal zero.
+                # Control only that notification call; do not run sockets.
+                if shared_mode and name=="lssproto_KS_send" and address==4355808 and ret==4627719:
+                    assert active_slot==0 and len(tail_fd_calls)==1 and not tail_ks_calls
+                    assert get(cur+4,3)==(tail_fd_calls[0]["controlled_return"],active_slot,0)
+                    tail_ks_calls.append({**info, "controlled_return":notice_return,
+                                          "scope":"synthetic notification; no original send"})
+                    machine.reg_write(UC_X86_REG_EAX,notice_return)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
                     return
                 if post_log and name=="LogPet" and address==4293136 and ret==4627198:
                     assert not controlled_logs and len(getter_reads)==4
@@ -221,9 +269,10 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
             boundary.append(name)
             machine.emu_stop()
 
-        cpu.hook_add(UC_HOOK_CODE, dispatch)
-        cpu.hook_add(UC_HOOK_MEM_WRITE, require_fixture_write)
-        cpu.emu_start(START, STOP, count=50000)
+        hooks=[cpu.hook_add(UC_HOOK_CODE, dispatch),cpu.hook_add(UC_HOOK_MEM_WRITE, require_fixture_write)]
+        try:cpu.emu_start(START, STOP, count=50000)
+        finally:
+            for hook in hooks:cpu.hook_del(hook)
         returned = cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == sp+4
         assert returned or len(boundary) == 1
         changed = bytes(cpu.mem_read(POOL, pool_bytes)) != before
@@ -257,8 +306,17 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 assert STACK<=cur<=STACK+0x10000-52
                 result["log_boundary_raw_words"]=list(get(cur+4,12))
         if post_log:result["controlled_logs"]=controlled_logs
+        if shared_mode:
+            result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
+            result["controlled_tail_fd_calls"]=tail_fd_calls
+            result["controlled_tail_ks_calls"]=tail_ks_calls
+            result["source_tail_instructions"]=[{"address":ins.address,"mnemonic":ins.mnemonic,"operands":ins.op_str} for ins in cs.disasm(take(4627698,END-4627698),4627698)]
+            return cpu,result
         return result
 
+    if return_runner:
+        assert post_log
+        return trial
     if post_notice:
         cases = {f"{mode}_notice{ret}": trial(native_object=True, map_mode=mode, notice_return=ret)
                  for mode in ("empty", "occupied") for ret in (0, 1)}
