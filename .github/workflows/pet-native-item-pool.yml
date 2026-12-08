@@ -404,6 +404,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-talk --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-talk.json
+          test "$(sha256sum /tmp/derived/pet-native-pickup-post-talk.json | awk '{print $1}')" = '4e9901ac187906127aea986f026d30878917ab0d54506b8a76ebde267a2fa25d'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -418,9 +419,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-log --baseline /tmp/derived/pet-native-follow-post-getchar.json | tee /tmp/derived/pet-native-follow-post-log.json
+          test "$(sha256sum /tmp/derived/pet-native-follow-post-log.json | awk '{print $1}')" = 'e836725529d8d87d418e8e67ee0e447f986ff28af3a2aacafc06ec8e487d81cb'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-follow-post-log
           path: /tmp/derived/pet-native-follow-post-log.json
+          if-no-files-found: ignore
+
+      - name: Execute original pickup through controlled LogPet to actual return
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-log --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-log.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-post-log
+          path: /tmp/derived/pet-native-pickup-post-log.json
           if-no-files-found: ignore

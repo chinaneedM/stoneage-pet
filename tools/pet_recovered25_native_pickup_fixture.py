@@ -21,7 +21,8 @@ OWNER, PET, ACTORS, ROSTER = 1, 2, 9, 0x1CBC
 REMOVE = (0x4f5150, 0x4f52f0, "0b17d9a1a9141912de04cfa52d430d9a3487871640ef0881e9c53cd278c38948")
 
 
-def native_pickup(archive, executable, *, joined=False, post_status=False, baseline=None, post_talk=False):
+def native_pickup(archive, executable, *, joined=False, post_status=False, baseline=None, post_talk=False, post_log=False):
+    assert not post_log or post_talk
     assert not post_talk or post_status
     assert not post_status or joined and baseline is not None
     from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -140,6 +141,7 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
         serial_writes,serial_adapters=[],[]
         status_formats,status_calls=[],[]
         third_formats,talk_calls=[],[]
+        controlled_logs,full_notices=[],[]
         def cstring(addr):
             for length in range(64):
                 b=bytes(cpu.mem_read(addr+length,1))
@@ -187,6 +189,19 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             elif joined and "freeMemory" in aliases:
                 assert args[0]==mf.NEW and not freed
                 freed.append(args[0]);label,value="freeMemory",0
+            elif post_log and addr==4293136 and ret==4678705 and "LogPet" in aliases:
+                assert not controlled_logs and len(talk_calls)==1
+                assert STACK<=cur<=STACK+STACK_SIZE-52
+                words=list(get(cur+4,12))
+                assert words[:5]==[rec(OWNER)+strings,rec(OWNER)+strings+128,rec(PET)+strings,0,5868689]
+                # Capture full stack words; only the observed leading five
+                # are qualified here, not an inferred complete LogPet ABI.
+                controlled_logs.append({"site":ret-5,"raw_stack_words":words,"controlled_return":status_return})
+                label,value="controlled_pickup_log",status_return
+            elif post_log and addr==4661136 and ret==4678791 and "CHAR_talkToCli" in aliases:
+                assert full and not writes and not delete_calls and args[:4]==[OWNER,-1,5868712,4]
+                full_notices.append({"site":ret-5,"raw_args":args,"controlled_return":status_return})
+                label,value="controlled_full_roster_talk",status_return
             elif post_talk and addr==5615136 and ret==4678368 and "snprintf" in aliases:
                 dest,capacity,fmt,source=args[:4]
                 assert capacity==256 and fmt==5868681
@@ -314,6 +329,7 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             result.update(status_formats=status_formats,status_calls=status_calls,status_return=status_return)
         if post_talk:
             result.update(third_formats=third_formats,talk_calls=talk_calls)
+        if post_log:result.update(controlled_logs=controlled_logs,full_notices=full_notices)
         return result
     if joined:
         cases={"empty_explicit":trial(empty_roster=True),"empty_implicit":trial(empty_roster=True,selector=-1),
@@ -388,6 +404,30 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
                 gates["third_format_and_talk_boundary"]=all(
                     len(cases[k]["third_formats"])==len(cases[k]["talk_calls"])==1 for k in success)
                 gates["refusals_no_third_format_or_talk"]=all(not cases[k]["third_formats"] and not cases[k]["talk_calls"] for k in cases if k not in success)
+                if post_log:
+                    last_raw=(baseline.parent/"pet-native-pickup-post-talk.json").read_bytes()
+                    assert sha256(last_raw).hexdigest()=="4e9901ac187906127aea986f026d30878917ab0d54506b8a76ebde267a2fa25d"
+                    last=json.loads(last_raw)
+                    gates["post_status_successful_state"]=all(
+                        restored(cases[k]) and cases[k]["pet_object_after"]==-1 and cases[k]["error"] is None
+                        and cases[k]["returned"] and cases[k]["eax"]==1 and not cases[k]["stops"] for k in success)
+                    gates["full_roster_no_delete_before_named_notification"]=(
+                        unchanged_map(cases["full_roster"]) and cases["full_roster"]["follower_after"]==PET
+                        and cases["full_roster"]["returned"] and cases["full_roster"]["eax"]==0
+                        and len(cases["full_roster"]["full_notices"])==1 and not cases["full_roster"]["writes"])
+                    gates["prior_talk_state_preserved"]=all(
+                        all(cases[k][q]==v[q] for q in (*stable,"pet_object_after","status_formats","status_calls","third_formats","talk_calls"))
+                        and cases[k]["writes"][:len(v["writes"])]==v["writes"] for k,v in last["cases"].items())
+                    gates["log_leading_arguments_match_observed_boundary"]=all(
+                        len(cases[k]["controlled_logs"])==1 and
+                        cases[k]["controlled_logs"][0]["raw_stack_words"][:5]==last["cases"][k]["stops"][0]["raw_args"]
+                        for k in success)
+                    gates["refusals_never_reach_log"]=all(not cases[k]["controlled_logs"] for k in cases if k not in success)
+                    return {"schema":"stoneage.pet.recovered25.native_pickup_post_log.r1","archive_sha256":capture.ARCHIVE_SHA,
+                            "executable_sha256":capture.EXE_SHA,"cases":cases,"gates":gates,
+                            "baseline_sha256":sha256(last_raw).hexdigest(),"original_notification_executed":False,
+                            "original_log_executed":False,"log_abi_partially_qualified":True,
+                            "same_machine_roundtrip_executed":False,"official_closures":0,"npc_locked":True}
                 return {"schema":"stoneage.pet.recovered25.native_pickup_post_talk.r1","archive_sha256":capture.ARCHIVE_SHA,
                         "executable_sha256":capture.EXE_SHA,"cases":cases,"gates":gates,
                         "baseline_sha256":sha256(old_raw).hexdigest(),"original_notification_executed":False,
@@ -710,17 +750,18 @@ if __name__=="__main__":
     parser.add_argument("--pickup-join",action="store_true")
     parser.add_argument("--pickup-post-status",action="store_true")
     parser.add_argument("--pickup-post-talk",action="store_true")
+    parser.add_argument("--pickup-post-log",action="store_true")
     parser.add_argument("--baseline",type=Path)
     args=parser.parse_args()
-    assert sum((args.map_removal,args.object_removal,args.char_object_removal,args.pickup_join,args.pickup_post_status,args.pickup_post_talk))<=1
-    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe,joined=args.pickup_join or args.pickup_post_status or args.pickup_post_talk,post_status=args.pickup_post_status or args.pickup_post_talk,baseline=args.baseline,post_talk=args.pickup_post_talk)
+    assert sum((args.map_removal,args.object_removal,args.char_object_removal,args.pickup_join,args.pickup_post_status,args.pickup_post_talk,args.pickup_post_log))<=1
+    result=map_removal(args.archive,args.exe,object_entry=args.object_removal or args.char_object_removal,char_entry=args.char_object_removal) if args.map_removal or args.object_removal or args.char_object_removal else native_pickup(args.archive,args.exe,joined=args.pickup_join or args.pickup_post_status or args.pickup_post_talk or args.pickup_post_log,post_status=args.pickup_post_status or args.pickup_post_talk or args.pickup_post_log,baseline=args.baseline,post_talk=args.pickup_post_talk or args.pickup_post_log,post_log=args.pickup_post_log)
     print(json.dumps(result,sort_keys=True),flush=True)
     assert all(result["gates"].values()),result["gates"]
     # Strict checks established by independent readback of PR498. Keep the
     # exact prior report bytes unchanged; do not interpret an arbitrary stop
     # as an observed refusal.
     c=result["cases"]
-    if not args.map_removal and not args.object_removal and not args.char_object_removal and not args.pickup_join and not args.pickup_post_status and not args.pickup_post_talk:
+    if not args.map_removal and not args.object_removal and not args.char_object_removal and not args.pickup_join and not args.pickup_post_status and not args.pickup_post_talk and not args.pickup_post_log:
         for key in ("invalid_owner","inactive_owner","owner_upper_bound","stale_explicit","stale_implicit","inactive_pet","identity_mismatch"):
             assert c[key]["returned"] and c[key]["eax"]==0 and not c[key]["stops"],key
         assert c["full_roster"]["stops"][0]["aliases"]==["CHAR_talkToCli"] and not c["full_roster"]["writes"]
