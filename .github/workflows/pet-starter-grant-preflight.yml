@@ -1,4 +1,4 @@
-name: PET recovered25 starter image join
+name: PET recovered25 starter default fallback
 on:
   pull_request:
     branches: [main]
@@ -8,6 +8,7 @@ on:
       - 'tools/pet_recovered25_starter_selector_origin.py'
       - 'tools/pet_recovered25_starter_setter_source.py'
       - 'tools/pet_recovered25_starter_image_join.py'
+      - 'tools/pet_recovered25_starter_default_fallback.py'
       - 'evidence/source-screen/recovered25-starter-grant-preflight*.json'
       - '.github/workflows/pet-starter-grant-preflight.yml'
 permissions:
@@ -123,9 +124,9 @@ jobs:
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_grant_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-grant.json
           cmp /tmp/derived/starter-grant.json evidence/source-screen/recovered25-starter-grant-preflight.json
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_image_join --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-image-join.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_default_fallback --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-default-fallback.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-starter-image-join-derived
-          path: /tmp/derived/starter-image-join.json
+          name: pet-starter-default-fallback-derived
+          path: /tmp/derived/starter-default-fallback.json
           if-no-files-found: error
