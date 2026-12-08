@@ -119,8 +119,16 @@ jobs:
           "$RUNNER_TEMP/completion/bin/pip" install capstone==5.0.3 unicorn==2.1.4
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/completion/bin/python" -m tools.pet_recovered25_helper718_native_completion --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --quest-file "${quest[0]}" | tee /tmp/derived/helper718-native-completion.json
+          cmp /tmp/derived/helper718-native-completion.json evidence/source-screen/recovered25-helper718-native-outer-completion.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/completion/bin/python" -m tools.pet_recovered25_helper718_native_completion --native-flags --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --quest-file "${quest[0]}" | tee /tmp/derived/helper718-native-completion-flags.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-helper718-native-completion
           path: /tmp/derived/helper718-native-completion.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-helper718-native-completion-flags
+          path: /tmp/derived/helper718-native-completion-flags.json
           if-no-files-found: error

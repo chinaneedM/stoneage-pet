@@ -51,7 +51,7 @@ def source_block(path):
         fields=[dict(line=i+1,key=k.decode("ascii"),value_bytes=len(v),value_sha256=sha256(v).hexdigest()) for i,k,v in rows],
         thanksmsg_nonempty=bool(table.get(b"thanksmsg")))
 
-def derive(archive,exe,quest_file):
+def derive(archive,exe,quest_file,*,native_flags=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -85,6 +85,13 @@ def derive(archive,exe,quest_file):
              "strncmp","strcpy","strncpy","memcpy","memset"}
     adapters={(site+5,dest):name for site,dest in calls|reader_calls for name in labels[dest] if name in allowed}
     reader_sites={site+5 for site,dest in calls if dest==reader[0]}
+    flag_windows=()
+    if native_flags:
+        from tools.pet_recovered25_helper718_native_predicates import END_FIELDS,NOW_FIELDS
+        flag_windows=(window("NPC_EventSetFlg",4784336),(0x42d960,0x42d998),
+                      (0x42db90,0x42dbac),(0x42dc30,0x42deda))
+        prior=(ROOT/"evidence/source-screen/recovered25-helper718-native-outer-completion.json").read_bytes()
+        assert sha256(prior).hexdigest()=="160ea80d10e354cb9ae921bb11e5148e13896841afaddbf60c102dfb886067f1"
     def execute(num,accept_ok):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw);cpu.mem_map(STACK,STACK_SIZE)
         def put(addr,*v):cpu.mem_write(addr,struct.pack("<"+"I"*len(v),*(x&0xffffffff for x in v)))
@@ -99,6 +106,18 @@ def derive(archive,exe,quest_file):
         def write(addr,value,capacity):
             assert STACK<=addr and len(value)+1<=capacity<=STACK+STACK_SIZE-addr
             cpu.mem_write(addr,value+b"\0")
+        if native_flags:
+            pool=0x20000000;n=5;size=(n*cap.CHAR_STRIDE+4095)&~4095
+            cpu.mem_map(pool,size)
+            put(0x5ab500,n);put(0x6c63f0,pool)
+            for i in range(n):
+                rec=pool+i*cap.CHAR_STRIDE
+                put(rec,1);put(rec+4+54*4,1);put(rec+4+8*4,1)
+                for flags,fields in (({4,69},END_FIELDS),({70},NOW_FIELDS)):
+                    for flag in flags:
+                        field,mask=fields[flag];address=rec+4+4*field
+                        put(address,get(address)[0]|mask)
+            before=bytes(cpu.mem_read(pool,n*cap.CHAR_STRIDE))
         sp=STACK+0x30000;put(sp,STOP,NPC,ACTOR,num)
         for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
         trace=[];blocked=[];pending_readers={};work={}
@@ -115,6 +134,16 @@ def derive(archive,exe,quest_file):
                 assert key.isascii() and len(key)<=80 and cstr(a)==block
                 pending_readers[ret]=(key,c)
             name=adapters.get((ret,addr))
+            if native_flags and name=="NPC_EventSetFlg":
+                a,b=get(current+4,2);assert (a,b)==(ACTOR,70)
+                trace.append(dict(name=name,site=ret-5,flag=b,native_execution=True))
+                name=None
+            if native_flags and addr==4783952:
+                assert ret==4784486
+                trace.append(dict(name="controlled_AddFMAdv_return",site=ret-5))
+                machine.reg_write(UC_X86_REG_EAX,0)
+                machine.reg_write(UC_X86_REG_ESP,current+4);machine.reg_write(UC_X86_REG_EIP,ret)
+                return
             if name:
                 a,b,c,d,e=get(current+4,5);event=dict(name=name,site=ret-5);v=0
                 if name=="getfdFromCharaIndex":
@@ -174,10 +203,10 @@ def derive(archive,exe,quest_file):
                 machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
                 machine.reg_write(UC_X86_REG_ESP,current+4);machine.reg_write(UC_X86_REG_EIP,ret)
                 return
-            if not (lo<=addr and addr+n<=hi or stack_window[0]<=addr and addr+n<=stack_window[1] or reader[0]<=addr and addr+n<=reader[1]):
+            if not (lo<=addr and addr+n<=hi or stack_window[0]<=addr and addr+n<=stack_window[1] or reader[0]<=addr and addr+n<=reader[1] or any(a<=addr and addr+n<=b for a,b in flag_windows)):
                 blocked.append(dict(kind="unadmitted_dependency",address=addr,symbols=sorted(labels[addr])));machine.emu_stop()
         def write_hook(machine,access,addr,n,value,_):
-            if not STACK<=addr or addr+n>STACK+STACK_SIZE:
+            if not (STACK<=addr and addr+n<=STACK+STACK_SIZE or native_flags and pool<=addr and addr+n<=pool+5*cap.CHAR_STRIDE):
                 blocked.append(dict(kind="unadmitted_write",address=addr,size=n));machine.emu_stop()
         h=cpu.hook_add(UC_HOOK_CODE,hook);m=cpu.hook_add(UC_HOOK_MEM_WRITE,write_hook)
         try:cpu.emu_start(ENTRY,STOP,count=100000)
@@ -185,11 +214,37 @@ def derive(archive,exe,quest_file):
         finally:cpu.hook_del(h);cpu.hook_del(m)
         returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
         if not returned and not blocked:blocked.append(dict(kind="instruction_budget",address=cpu.reg_read(UC_X86_REG_EIP)))
-        return dict(num=num,accept_fixture=accept_ok,returned=returned,blocked=blocked,trace=trace,
+        result=dict(num=num,accept_fixture=accept_ok,returned=returned,blocked=blocked,trace=trace,
                     accept_calls=[x for x in trace if x["name"]=="NPC_AcceptDel"],
                     end_calls=[x for x in trace if x["name"]=="NPC_EventSetFlg"],
                     now_clear_calls=[x for x in trace if x["name"]=="NPC_NowEventSetFlgCls"])
-    cases=[execute(num,ok) for num in (8,88,2) for ok in (False,True)]
+        if native_flags:
+            after=bytes(cpu.mem_read(pool,5*cap.CHAR_STRIDE))
+            rec=pool+ACTOR*cap.CHAR_STRIDE
+            changes=[]
+            for i in range(5):
+                a=i*cap.CHAR_STRIDE
+                for off in range(0,cap.CHAR_STRIDE-3,4):
+                    old,new=struct.unpack_from("<I",before,a+off)[0],struct.unpack_from("<I",after,a+off)[0]
+                    if old!=new:changes.append(dict(actor=i,offset=off,before=old,after=new))
+            result.update(record_changes=changes,actor_end69_word=get(rec+4+4*69)[0],
+                          actor_now70_word=get(rec+4+4*75)[0],
+                          other_actor_records_unchanged=all(before[i*cap.CHAR_STRIDE:(i+1)*cap.CHAR_STRIDE]==after[i*cap.CHAR_STRIDE:(i+1)*cap.CHAR_STRIDE] for i in range(5) if i!=ACTOR))
+        return result
+    cases=[execute(num,ok) for num in ((8,88) if native_flags else (8,88,2)) for ok in (False,True)]
+    if native_flags:
+        for x in cases:
+            expected=[dict(actor=ACTOR,offset=280,before=32,after=96)] if x["accept_fixture"] else []
+            assert x["record_changes"]==expected,x
+            assert x["actor_end69_word"]==(96 if x["accept_fixture"] else 32) and x["actor_now70_word"]==64
+            assert x["other_actor_records_unchanged"] and not x["now_clear_calls"]
+            assert len(x["end_calls"])==int(x["accept_fixture"])
+            assert x["returned"] or x["num"]==88 and x["accept_fixture"] and x["blocked"]==[dict(kind="unadmitted_dependency",address=4356592,symbols=["lssproto_WN_send"])]
+        return dict(schema="stoneage.pet.recovered25.helper718_native_completion_flags.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
+            source_witness=witness,cases=cases,native_outer_and_end_setter_executed=True,
+            controlled_accept_return=True,controlled_AddFMAdv_return=True,original_network_notification_executed=False,
+            real_native_flag_record_mutation_verified=True,actual_item_allocation_executed=False,
+            full_quest_execution_verified=False,historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     return dict(schema="stoneage.pet.recovered25.helper718_native_outer_completion.r2",
         prior_exact_key_diagnostic_sha256="0ebdd4d9de1ecf3589968a5b7dbdd00ded4d9403b3ac4b07f90cd783a908b547",
         native_field_lookup_window=list(reader),native_field_lookup_actual_instructions=True,
@@ -205,4 +260,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--quest-file",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.quest_file),sort_keys=True))
+    p.add_argument("--native-flags",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.quest_file,native_flags=a.native_flags),sort_keys=True))
