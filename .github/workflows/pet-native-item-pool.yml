@@ -5,8 +5,12 @@ on:
     paths:
       - 'tools/pet_recovered25_native_item_pool.py'
       - 'tools/pet_recovered25_native_item_factory.py'
+      - 'tools/pet_recovered25_native_item_loader.py'
+      - 'tools/pet_recovered25_enemy_loader_replay.py'
+      - 'tools/pet_recovered25_native_pet_follow.py'
       - 'evidence/source-screen/recovered25-native-item-pool-final.json'
       - 'evidence/source-screen/recovered25-native-item-factory-fixture.json'
+      - 'evidence/source-screen/recovered25-native-item-loader-factory.json'
       - '.github/workflows/pet-native-item-pool.yml'
 permissions:
   contents: read
@@ -123,6 +127,8 @@ jobs:
           cmp /tmp/derived/native-item-pool.json evidence/source-screen/recovered25-native-item-pool-final.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_item_factory --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-item-factory-fixture.json
           cmp /tmp/derived/native-item-factory-fixture.json evidence/source-screen/recovered25-native-item-factory-fixture.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_item_loader --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/native-item-loader-factory.json
+          cmp /tmp/derived/native-item-loader-factory.json evidence/source-screen/recovered25-native-item-loader-factory.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-native-item-pool
@@ -132,4 +138,9 @@ jobs:
         with:
           name: pet-native-item-factory-fixture
           path: /tmp/derived/native-item-factory-fixture.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-item-loader-factory
+          path: /tmp/derived/native-item-loader-factory.json
           if-no-files-found: error
