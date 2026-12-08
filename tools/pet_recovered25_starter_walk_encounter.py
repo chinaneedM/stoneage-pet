@@ -13,11 +13,15 @@ from tempfile import TemporaryDirectory
 from types import MappingProxyType, SimpleNamespace
 
 from tools.pet_recovered25_owned_basic_skill import resolve_owned_basic_skill
+from tools.pet_recovered25_capture_rebirth_factory import CAPTURE_LOYALTY, resolve_capture_round_with_loyalty
 from tools.pet_recovered25_rebirth_shared_session import META
 from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters, digest
 from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
-from tools.stoneage_battle_round_model import BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile, BattleCommand
+from tools.stoneage_battle_round_model import (
+    BATTLE_COM_CAPTURE, BATTLE_COM_GUARD, BATTLE_COM_WAIT, BattleCombatProfile,
+    BattleCommand, OrdinaryCaptureContext, OrdinaryCaptureRolls,
+)
 from tools.stoneage_encount_chain_probe import parse_encount
 from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
 from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_GUARD
@@ -28,7 +32,7 @@ from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSession
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
 from tools.stoneage_recovered25_encounter_runtime import _area
 from tools.stoneage_recovered25_local_runtime_stack_smoke import _first_weighted_roll, _walk_to_ordinary_encounter
-from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSlot, PlayerState
+from tools.stoneage_singleplayer_domain import EncounterRolls, HistoricalStaticData, MapPosition, PersistentPlayerState, PetSkill, PetSlot, PlayerState
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 
 
@@ -200,7 +204,7 @@ def plan_encounter_walk(coordinator, fresh, candidates):
     raise ValueError(f"no collision-qualified encounter walk after searching {len(parents)} positions")
 
 
-def run(archive, exe, client_map, client_adrn):
+def run(archive, exe, client_map, client_adrn, *, capture=False):
     verified_grant_evidence()
     masters = SourceStarterMasters.load(archive, exe)
     profile = load_runtime_bootstrap_file(ROOT / ".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -263,6 +267,14 @@ def run(archive, exe, client_map, client_adrn):
         assert (spawn.variant.enemy_id, spawn.participant.level) == (variant.enemy_id, variant.choose_level(0))
         assert ally.source_template_id == initial.template_id.value and initial.state[META]["owner_key"] == owner["key"]
         eid, pid = spawn.participant.participant_id, ally.participant_id
+        if capture:
+            # Match the prior controlled capture sample; do not silently claim
+            # natural weakening or change the birth/growth identity.
+            assert (area.index, group, variant.enemy_id, spawn.template.tempno) == (21, 88, 119, 113)
+            assert stack.capture_items.slots_for_capture(113, {}) == ()
+            battle = replace(battle, battle=replace(
+                battle.battle, enemies=(replace(battle.battle.enemies[0], hp=1),),
+            ))
         battle = coordinator.begin_persistent_group_battle(battle, slots={"player": 0, pid: 5, eid: 10})
         runtime = stack.petskill_runtime
         guard, = (skill.template_id for skill in initial.skills
@@ -277,6 +289,64 @@ def run(archive, exe, client_map, client_adrn):
         )
         assert actor == pid and command.command1 == BATTLE_COM_GUARD
         assert after.persistent_battle_state.last_commands[pid] == command
+        if capture:
+            # Same session and battle, no relocation, roster reset or second
+            # encounter request. Keep the starter in the active allied slot.
+            birth = spawn.birth
+            inputs = {eid: dict(
+                unchanged_birth_state=True, mp=0, max_mp=0, rename_flag=0,
+                free_name="", skills=tuple(PetSkill(i, MappingProxyType({})) for i in birth.skill_ids),
+                status_counters=dict.fromkeys(("poison", "paralysis", "sleep", "stone", "drunk", "confusion"), 0),
+            )}
+            assert tuple(session.player_state.pets) == (slot,)
+            captured, result = resolve_capture_round_with_loyalty(
+                coordinator, after, owner=owner, effective_charm=50,
+                spawn_capture_inputs_by_target_id=inputs,
+                commands={"player": BattleCommand(BATTLE_COM_CAPTURE, command2=10), pid: wait, eid: wait},
+                initiative_random_subtracts=dict.fromkeys(actors, 0),
+                profiles={name: BattleCombatProfile(10, 0, 0, 0, 0, 0) for name in actors},
+                attack_rolls={}, defense_profile="newpower_70pct",
+                capture_context=OrdinaryCaptureContext(attacker_charm=100, occupied_pet_slots=(slot.value,)),
+                capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),
+            )
+            assert result.after.result == "victory"
+            settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+            new_slot = PetSlot(1)
+            assert set(settled.player_state.pets) == {slot, new_slot}
+            assert settled.player_state.pets[slot] == initial
+            pet = settled.player_state.pets[new_slot]
+            assert (pet.variant_id.value, pet.template_id.value) == (119, 113)
+            assert (pet.state["level"], pet.state["exp"], pet.state["max_exp"]) == (1, 0, masters.exp.threshold(1))
+            assert (pet.growth.pet_rank, pet.growth.alloc_point) == (birth.pet_rank, birth.alloc_point)
+            assert pet.state[META]["owner_key"] == owner["key"]
+            assert pet.state[META]["owner_name"] == owner["name"]
+            assert CAPTURE_LOYALTY in pet.state
+            assert tuple(skill.template_id for skill in pet.skills) == tuple(birth.skill_ids)
+            assert settled.player_position == session.player_position
+            coordinator.save_game("fresh-walk-captured", settled)
+            resumed = coordinator.continue_game("fresh-walk-captured")
+            assert resumed == settled
+            assert tuple(session.player_state.pets) == (slot,)
+            return {
+                "schema": "stoneage.pet.recovered25.fresh_starter_walk_capture.r1",
+                "fresh_hometown_ordinal": 1, "starter_template": initial.template_id.value,
+                "approach_steps": len(path), "ordinary_classic_warps": warps,
+                "encounter_area": area.index, "encounter_group": group, "floor": area.floor,
+                "capture_variant": pet.variant_id.value, "capture_template": pet.template_id.value,
+                "capture_level": pet.state["level"], "capture_slot": new_slot.value,
+                "roster_slots": sorted(s.value for s in resumed.player_state.pets),
+                "capture_fixed_ai": pet.state[CAPTURE_LOYALTY]["fixed_ai"],
+                "capture_variable_ai": pet.growth.variable_ai,
+                "starter_unchanged": True, "guard_then_capture_same_battle": True,
+                "capture_birth_identity_preserved": True, "source_skill_identity_preserved": True,
+                "owner_bound": True, "both_pets_save_reload": True, "arrival_position_preserved": True,
+                "placement_override_in_replay": False, "controlled_rolls": True,
+                "controlled_target_hp": 1, "controlled_capture_charm": 100,
+                "controlled_effective_charm": 50, "controlled_local_player_fields": True,
+                "stable_encounter_admission": False, "native_client_execution": False,
+                "historical_official_deployment_verified": False,
+                "original_assets_published": False, "official_closures": 0, "npc_locked": True,
+            }
 
     return {
         "schema": "stoneage.pet.recovered25.fresh_starter_walk_encounter.r1",
@@ -300,5 +370,6 @@ if __name__ == "__main__":
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--client-map", type=Path, required=True)
     parser.add_argument("--client-adrn", type=Path, required=True)
+    parser.add_argument("--capture", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn), sort_keys=True))
+    print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn, capture=args.capture), sort_keys=True))

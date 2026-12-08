@@ -140,8 +140,12 @@ jobs:
           client_adrn="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$client_map"; test -n "$client_adrn"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" | tee /tmp/derived/starter-fresh-walk-encounter.json
+          cmp /tmp/derived/starter-fresh-walk-encounter.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-starter-fresh-walk-encounter.json"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --capture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" | tee /tmp/derived/starter-fresh-walk-capture.json
       - uses: actions/upload-artifact@v4
         with:
           name: starter-fresh-walk-encounter-derived
-          path: /tmp/derived/starter-fresh-walk-encounter.json
+          path: |
+            /tmp/derived/starter-fresh-walk-encounter.json
+            /tmp/derived/starter-fresh-walk-capture.json
           if-no-files-found: error
