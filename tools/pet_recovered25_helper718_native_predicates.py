@@ -1,0 +1,249 @@
+"""Execute recovered25 event predicates on controlled flag words.
+
+Compare the native dispatcher and flag helpers with the existing fixed-descendant
+condition model. The five-argument dispatcher convention is a source hypothesis,
+not an asserted binary fact. Unknown calls stop; no synthetic quest success.
+"""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import itertools
+import json
+from pathlib import Path
+import struct
+
+from tools import stoneage_capture_roster_source as cap
+from tools.pet_recovered25_wild_birth_replay import map_image
+from tools.pet_recovered25_wild_birth_preflight import code_symbols
+from tools.stoneage_exchangeman_condition_model import ExchangeState, evaluate_term, evaluate_event_expression
+
+ROOT=Path(__file__).resolve().parents[1]
+POOL=0x20000000
+STACK=0x21000000
+STOP=STACK+0x7000
+TOKEN=STACK+0x6000
+N=5
+ACTOR=1
+FLAGS=(4,69,70)
+PRIOR_SHA="302a9fa1749135669dff7fddf295963dff2ea427dfb291825130be8af4832128"
+MODEL_BLOB="4479740184627fd31c7d474c58b73b3269f91ab7"
+GATE="ENDEV=4&ENDEV=69&NOWEV=70"
+END_FIELDS={4:(67,16),69:(69,32),70:(69,64)}
+NOW_FIELDS={4:(73,16),69:(75,32),70:(75,64)}
+DISPATCH=4887328
+END_SET=0x4900d0
+
+
+def derive(archive,exe):
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_REG_EBP
+    from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
+        UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW)
+    raw=exe.read_bytes()
+    _,take,_,_,_=cap.original_image(raw,cap.SYMBOLS)
+    cap.verify_archive(archive,json.loads(cap.REPORT.read_bytes())["source_member"],raw)
+    prior=(ROOT/"evidence/source-screen/recovered25-helper718-native-flags.json").read_bytes()
+    assert sha256(prior).hexdigest()==PRIOR_SHA
+    j=json.loads(prior)
+    assert j["all_target_named_clear_toggles_verified"] and j["coexistence_and_actor_isolation_verified"]
+    assert all(4+4*NOW_FIELDS[x["flag"]][0]==x["offset"] and NOW_FIELDS[x["flag"]][1]==x["mask"] for x in j["now_flag_checks"])
+    model=(ROOT/".shared-governance/tools/stoneage_exchangeman_condition_model.py").read_bytes()
+    from hashlib import sha1
+    assert sha1(b"blob "+str(len(model)).encode()+b"\0"+model).hexdigest()==MODEL_BLOB
+    labels=defaultdict(set);names=defaultdict(set);starts=defaultdict(set)
+    for name,va,kind,storage,section in code_symbols(raw):
+        key=name.lstrip("_").split("@",1)[0]
+        names[key].add((va,section));labels[va].add(key)
+        if name.startswith("_") and (kind&0x20 or storage in (2,3)):
+            starts[section].add(va)
+    def window(name):
+        matches=names[name];assert len(matches)==1,(name,matches)
+        lo,section=next(iter(matches))
+        hi=min(x for x in starts[section] if x>lo)
+        assert 0<hi-lo<=65536
+        return lo,hi
+    dispatcher=window("NPC_EventFreeIfCheck")
+    assert dispatcher[0]==DISPATCH
+    endsetter=window("NPC_EventSetFlg")
+    assert endsetter[0]==END_SET
+    allowed_names=("NPC_ENDEventNoCheck","NPC_NOWEventNoCheck","NPC_EventBigSmallLastCheck",
+                   "NPC_EventCheckFlg","NPC_NowEventCheckFlg")
+    helper_windows={name:window(name) for name in allowed_names if len(names[name])==1}
+    assert helper_windows["NPC_EventCheckFlg"][0]==4783200
+    assert helper_windows["NPC_NowEventCheckFlg"][0]==4783552
+    windows=(dispatcher,endsetter,*helper_windows.values(),(0x42d960,0x42d998),
+             (0x42db90,0x42dbac),(0x42dc30,0x42deda))
+    cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+    facts={}
+    for name,(lo,hi) in {"NPC_EventFreeIfCheck":dispatcher,"NPC_EventSetFlg":endsetter,**helper_windows}.items():
+        ins=list(cs.disasm(take(lo,hi-lo),lo))
+        facts[name]=dict(window=[lo,hi],window_sha256=sha256(take(lo,hi-lo)).hexdigest(),
+            positive_ebp_offsets=sorted({op.mem.disp for x in ins for op in x.operands
+                if op.type==X86_OP_MEM and op.mem.base==X86_REG_EBP and op.mem.disp>=8}),
+            direct_calls=[dict(site=x.address,target=x.operands[0].imm,symbols=sorted(labels[x.operands[0].imm]))
+                for x in ins if x.mnemonic=="call" and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM])
+    strcmp_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strcmp" in x["symbols"]}
+    strstr_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strstr" in x["symbols"]}
+    assert strstr_addresses=={5615920}
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
+    pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
+    cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,0x8000)
+    def put(addr,*values):cpu.mem_write(addr,struct.pack("<"+"I"*len(values),*(v&0xffffffff for v in values)))
+    def get(addr,n=1):return struct.unpack("<"+"I"*n,cpu.mem_read(addr,4*n))
+    def rec(i):return POOL+i*cap.CHAR_STRIDE
+    def cstr(addr):
+        out=bytearray()
+        for k in range(64):
+            b=bytes(cpu.mem_read(addr+k,1))
+            if b==b"\0":return bytes(out)
+            out+=b
+        raise ValueError("unbounded strcmp")
+    def reset(end_flags,now_flags,actor=ACTOR):
+        cpu.mem_write(POOL,bytes(pool_size));cpu.mem_write(STACK,bytes(0x8000))
+        put(0x5ab500,N);put(0x6c63f0,POOL)
+        for i in range(N):
+            put(rec(i),1);put(rec(i)+4+54*4,1);put(rec(i)+4+8*4,1)
+        for flags,fields in ((end_flags,END_FIELDS),(now_flags,NOW_FIELDS)):
+            for flag in flags:
+                field,mask=fields[flag];addr=rec(actor)+4+4*field
+                put(addr,get(addr)[0]|mask)
+    def replay(entry,args,token=None,*,controlled_adv=False):
+        sp=STACK+0x4000
+        put(sp,STOP,*args)
+        if token is not None:cpu.mem_write(TOKEN,token.encode("ascii")+b"\0")
+        before=bytes(cpu.mem_read(POOL,N*cap.CHAR_STRIDE))
+        for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):
+            cpu.reg_write(reg,v)
+        blocked=[];trace=[];getters={};executed=set()
+        def code_hook(machine,addr,n,_):
+            if addr in getters:
+                event=getters.pop(addr);event["value"]=machine.reg_read(UC_X86_REG_EAX);trace.append(event)
+            current_sp=machine.reg_read(UC_X86_REG_ESP)
+            if addr==0x42db90:
+                ret,actor,field=get(current_sp,3)
+                getters[ret]=dict(kind="getInt",actor=actor,field=field)
+            if addr==0x42dcf0:
+                words=get(current_sp+12,3)
+                trace.append(dict(kind="setInt",actor=words[0],field=words[1],value=words[2]))
+            if controlled_adv and addr==4783952:
+                # Exact previously observed native side-effect call; only its
+                # caller continuation is tested. Clan contribution mutation
+                # remains unexecuted. Preserve unadapted stop cases separately.
+                ret,=get(current_sp)
+                assert ret==4784481+5 and entry==END_SET
+                trace.append(dict(kind="controlled_AddFMAdv_return",call_return=ret,
+                                  first_three_stack_words=list(get(current_sp+4,3)),return_value=0))
+                machine.reg_write(UC_X86_REG_EAX,0)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                return
+            if addr in strstr_addresses:
+                ret,left,right=get(current_sp,3)
+                assert dispatcher[0]<=ret<dispatcher[1]
+                a,b=cstr(left),cstr(right)
+                index=a.find(b)
+                result=left+index if index>=0 else 0
+                machine.reg_write(UC_X86_REG_EAX,result)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                trace.append(dict(kind="controlled_strstr",matched=index>=0))
+                return
+            if addr in strcmp_addresses:
+                ret,left,right=get(current_sp,3)
+                a,b=cstr(left),cstr(right)
+                result=(a>b)-(a<b)
+                machine.reg_write(UC_X86_REG_EAX,result&0xffffffff)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                trace.append(dict(kind="controlled_strcmp",equal=a==b))
+                return
+            if not any(lo<=addr and addr+n<=hi for lo,hi in windows):
+                blocked.append(dict(kind="unadmitted_dependency",address=addr,symbols=sorted(labels[addr])))
+                machine.emu_stop()
+            elif addr in {lo for lo,hi in windows}:
+                executed.add(addr)
+        def write_hook(machine,access,addr,n,value,_):
+            if not (POOL<=addr and addr+n<=POOL+N*cap.CHAR_STRIDE or STACK<=addr and addr+n<=STACK+0x8000):
+                blocked.append(dict(kind="unadmitted_write",address=addr,size=n));machine.emu_stop()
+        h=cpu.hook_add(UC_HOOK_CODE,code_hook);m=cpu.hook_add(UC_HOOK_MEM_WRITE,write_hook)
+        try:cpu.emu_start(entry,STOP,count=15000)
+        except UcError as e:blocked.append(dict(kind="cpu_fault",address=cpu.reg_read(UC_X86_REG_EIP),detail=str(e)))
+        finally:cpu.hook_del(h);cpu.hook_del(m)
+        returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
+        if not returned and not blocked:blocked.append(dict(kind="instruction_budget",address=cpu.reg_read(UC_X86_REG_EIP)))
+        after=bytes(cpu.mem_read(POOL,N*cap.CHAR_STRIDE))
+        changes=[]
+        for i in range(0,len(before)-3,4):
+            a,b=struct.unpack_from("<I",before,i)[0],struct.unpack_from("<I",after,i)[0]
+            if a!=b:changes.append(dict(actor=i//cap.CHAR_STRIDE,offset=i%cap.CHAR_STRIDE,before=a,after=b))
+        return dict(returned=returned,result=cpu.reg_read(UC_X86_REG_EAX) if returned else None,
+            blocked=blocked,record_changes=changes,trace=trace,executed_entries=sorted(executed))
+    def predicate(kind,flag,op,end_flags,now_flags,actor=ACTOR):
+        reset(end_flags,now_flags)
+        result=replay(DISPATCH,(0,actor,TOKEN,flag,{"=":0,"!=":3}[op]),kind)
+        expected=evaluate_term(kind+op+str(flag),ExchangeState(end_flags=frozenset(end_flags),now_flags=frozenset(now_flags)) if actor==ACTOR else ExchangeState())
+        result.update(term=kind+op+str(flag),actor=actor,end_flags=sorted(end_flags),now_flags=sorted(now_flags),
+            fixed_descendant_expected=expected,comparable=result["returned"] and not result["blocked"] and result["result"] in (0,1) and not result["record_changes"])
+        result["matches_model"]=result["comparable"] and bool(result["result"])==expected
+        return result
+    matrix=[]
+    for kind,flag,op,present in itertools.product(("ENDEV","NOWEV"),FLAGS,("=","!="),(False,True)):
+        e={flag} if present and kind=="ENDEV" else set()
+        n={flag} if present and kind=="NOWEV" else set()
+        matrix.append(predicate(kind,flag,op,e,n))
+    # Actual gate's truth table combines individually executed native predicates;
+    # not an assertion that the original compound expression parser has executed.
+    truth=[]
+    for bits in itertools.product((False,True),repeat=3):
+        e={flag for flag,on in zip((4,69),bits[:2]) if on}
+        n={70} if bits[2] else set()
+        atoms=[predicate(k,f,"=",e,n) for k,f in (("ENDEV",4),("ENDEV",69),("NOWEV",70))]
+        comparable=all(x["comparable"] for x in atoms)
+        observed=all(bool(x["result"]) for x in atoms) if comparable else None
+        expected=evaluate_event_expression(GATE,ExchangeState(end_flags=frozenset(e),now_flags=frozenset(n)))==1
+        truth.append(dict(bits=list(bits),atoms=atoms,combined_native_atoms=observed,model_expected=expected,
+                          matches=comparable and observed==expected))
+    isolated=predicate("NOWEV",70,"=",{4,69},{70},actor=2)
+    end_cases=[]
+    for flag,present in itertools.product(FLAGS,(False,True)):
+        reset({flag} if present else set(),set())
+        result=replay(END_SET,(ACTOR,flag))
+        result.update(flag=flag,initially_set=present)
+        end_cases.append(result)
+    end_continuations=[]
+    for flag in FLAGS:
+        reset(set(),set())
+        result=replay(END_SET,(ACTOR,flag),controlled_adv=True)
+        result.update(flag=flag,controlled_external_return=True)
+        end_continuations.append(result)
+    assert len(matrix)==24 and all(x["matches_model"] for x in matrix), [x for x in matrix if not x["matches_model"]]
+    assert len(truth)==8 and all(x["matches"] for x in truth)
+    assert isolated["matches_model"] and isolated["result"]==0
+    for x in end_continuations:
+        field,mask=END_FIELDS[x["flag"]]
+        assert x["returned"] and not x["blocked"]
+        assert x["record_changes"]==[dict(actor=ACTOR,offset=4+4*field,before=0,after=mask)]
+    return dict(schema="stoneage.pet.recovered25.helper718_native_predicates.r3",
+        exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,prior_flags_sha256=PRIOR_SHA,
+        condition_model_git_blob=MODEL_BLOB,initial_diagnostic_sha256="d958131fd97490536ef328a4d2ac7475e11032345c07fd74f6c5261ca5efc6d0",
+        partial_diagnostic_sha256="f1d0d360b3dedc37a1727e90e86d49a6080704748cdc40b14134849e29f714ce",
+        descendant_argument_convention=["npc","actor","token","flag","operator"],
+        native_source_facts=facts,atomic_predicate_cases=matrix,
+        atomic_comparable_count=sum(x["comparable"] for x in matrix),
+        atomic_model_match_count=sum(x["matches_model"] for x in matrix),
+        gate_truth_table=truth,gate_native_atoms_match_model=all(x["matches"] for x in truth),
+        actor_isolation=isolated,end_setter_boundary_cases=end_cases,
+        end_setter_controlled_external_return_cases=end_continuations,
+        addfmadv_original_side_effect_executed=False,
+        original_compound_parser_executed=False,actual_quest_admission_verified=False,
+        end_setter_complete_semantics_verified=False,native_quest_execution_verified=False,
+        native_client_execution=False,historical_official_deployment_verified=False,
+        original_assets_published=False,official_closures=0,npc_locked=True)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--exe",type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
