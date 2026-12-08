@@ -192,8 +192,11 @@ class TestSharedRebirthSession(unittest.TestCase):
         before=setup(f)
         slot=PetSlot(0)
         target=before.player_state.pets[slot]
+        # Shared domain rejects out-of-range rank before the adapter.
+        with self.assertRaisesRegex(ValueError,"pet_rank must be in 0..5"):
+            replace(target.growth,pet_rank=6)
         # Reject rank/packed mismatches, not untested template names.
-        for rank,packed in ((5,pack((25,25,25,25))),(1,202641947),(6,202641947)):
+        for rank,packed in ((5,pack((25,25,25,25))),(1,202641947)):
             before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(114),
                 growth=replace(target.growth,pet_rank=rank,alloc_point=packed))
             with self.assertRaisesRegex(ValueError,"fixture domain|allocation/rank mismatch"):
