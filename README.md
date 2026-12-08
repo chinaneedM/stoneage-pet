@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Native inverse caller screen](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR494 accepted, 2632 bounded windows, 6/27 first/second-hop candidates. CHAR_pickupFollowPet calls CHAR_ObjectDelete and roster setter, then deletion chain reaches MAP_removeObj; alternative ordinary/mail pickup separate. CHAR_getChar exact 192-byte window and four forward call sites verified; no inverse or accessor execution. Independent artifact CRC/SHA; NEXT exact pickup caller ABI and actual return-to-roster state, PET active; NPC locked.
+
 - [Native map/follow post-notice and inverse source screen](evidence/source-screen/recovered25-native-follow-map-join-acceptance.json): PR492 accepted, six cases (two controlled notification return pairs, two failure cases), successful placement stops before CHAR_getChar. Four static candidates; endObjectOne calls MAP_removeObj; PET_dropPetFollow is forward, not inverse. Independent original/replay ZIP CRC/SHA and raw Git identity verified. NEXT exact caller/ABI and return-to-roster invariants; no original notification, live world, official closure or module acceptance. PET active; NPC locked.
 
 - [Native item instance pool and release](evidence/source-screen/recovered25-native-item-pool-receipt.json): PR481 accepted; observed stride1924, 8 empty +8 occupancy checks, actual unreferenced release clears use word, resets relative offset1872 to -1 and decrements live count. Controlled zero player count, no owned/stale release or factory claim. NEXT source-qualified factory and attachment, PR480 inventory dependency correction. PET active; NPC locked.

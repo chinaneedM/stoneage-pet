@@ -106,5 +106,61 @@
     "official_closures": 0,
     "interpretation": "PET_dropPetFollow is the observed forward placement path, not a proven inverse. endObjectOne directly calls MAP_removeObj, a bounded removal lead only. No return-to-roster identity or behavior inferred from names.",
     "next": "Resolve CHAR_getChar exact original ABI and continue forward execution only if material. Independently inspect callers of MAP_removeObj/endObjectOne and trace actual roster/follow-field restoration to locate the inverse; then test removal and ownership invariants including failure, duplicate, full roster and unrelated object preservation. No broad per-entity search or new game design."
+  },
+  "bounded_inverse_caller_screen": {
+    "pr": 494,
+    "head": "9be902480f423ef727873e315b10802bd1e6e2a2",
+    "merge": "963db69354a6036668e823c6e19e4ed75b94bec6",
+    "run": 48101756032,
+    "job": 147602648550,
+    "conclusion": "success",
+    "artifact": {
+      "id": 16184379348,
+      "zip_bytes": 9898,
+      "zip_sha256": "9944adf02051202fb5f6678e6ee2f4c1fac7d49cb94fd7c8d416734903b19d97",
+      "raw_path": "evidence/source-screen/recovered25-native-follow-callers.json",
+      "raw_bytes": 31896,
+      "raw_sha256": "f9e31fe1ea5563e5c17e109a24ecb0da9a861e259848a25a13d257ccb6a70560",
+      "raw_git_blob": "6b8522c5f9f62f89b2c67837c6b5a3ba9a89301b",
+      "independent_zip_crc_sha_verified": true
+    },
+    "bounded_windows": 2632,
+    "unavailable_windows": 1,
+    "first_hop": 6,
+    "second_hop": 27,
+    "unconfirmed_prefilter_windows": 0,
+    "decoded_confirmed_spans_complete": true,
+    "synthetic_checks": 6,
+    "independent_objdump_cases": 3,
+    "source_chain": [
+      "CHAR_pickupFollowPet@0x475e90",
+      "CHAR_ObjectDelete@0x43c540",
+      "endObjectOne@0x416cb0",
+      "MAP_removeObj@0x4f5150"
+    ],
+    "roster_setter": "CHAR_setCharPet@0x432230",
+    "other_roster_setter_candidates": [
+      "CHAR_PickUpItem",
+      "CHAR_AutoPickupMailPet"
+    ],
+    "char_getchar": {
+      "start": "0x42dc30",
+      "end": "0x42dcf0",
+      "window_sha256": "57e2e5b4e4b4cf151a0dfb670e09da802c3baa1784f415f910c09531b7983aa1",
+      "forward_call_sites": 4,
+      "observed_return_site_verified": true,
+      "ebp_positive_offsets": [
+        8,
+        12,
+        16,
+        20
+      ],
+      "executed": false
+    },
+    "interpretation": "Static caller/callee evidence confirms a material inverse candidate, not that all branches return a pet. Alternative ordinary and mail pickup candidates remain separate. The last unbounded symbol, indirect branches, and path feasibility remain unproven.",
+    "actual_inverse_executed": false,
+    "live_world_map_link_created": false,
+    "official_closures": 0,
+    "next": "Use exact CHAR_pickupFollowPet source window and callers to qualify input ABI and branch order; trace actual roster/follow/object mutation path and test successful, invalid/stale, full-roster and unrelated-object cases. Join CHAR_ObjectDelete/endObjectOne/MAP_removeObj only after their native argument and state contracts are observed. For forward continuation, validate CHAR_getChar record access against actual source before admitting it. Reuse existing source acquisition; retain controlled vs executed distinctions."
   }
 }
