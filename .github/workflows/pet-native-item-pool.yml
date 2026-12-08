@@ -297,9 +297,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --object-removal | tee /tmp/derived/pet-native-object-map-unlink.json
+          test "$(sha256sum /tmp/derived/pet-native-object-map-unlink.json | awk '{print $1}')" = '3e228caf0c8113f0e62dad8f32ed506c7e46b16c3cfe649f129d0fa9fe7e7bed'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-object-map-unlink
           path: /tmp/derived/pet-native-object-map-unlink.json
+          if-no-files-found: ignore
+
+      - name: Join CHAR_ObjectDelete through controlled notification to native cleanup
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --char-object-removal | tee /tmp/derived/pet-native-char-object-delete.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-char-object-delete
+          path: /tmp/derived/pet-native-char-object-delete.json
           if-no-files-found: ignore
