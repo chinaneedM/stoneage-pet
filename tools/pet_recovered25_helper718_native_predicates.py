@@ -93,13 +93,22 @@ def derive(archive,exe,*,compound=False):
     strcmp_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strcmp" in x["symbols"]}
     strstr_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strstr" in x["symbols"]}
     assert strstr_addresses=={5615920}
-    compound_calls={}
+    compound_calls={};compound_tail_jumps={}
     if compound:
         for name in compound_windows:
             for call in facts[name]["direct_calls"]:
                 for label in call["symbols"]:
                     if label in ("strcmp","strstr","atoi","strlen","strncmp","strcpy","strncpy","memcpy","memset","strchr"):
                         compound_calls[(call["site"]+5,call["target"])]=label
+        # Optimized safe-copy functions may tail-jump directly to libc.
+        # Admit only an observed direct JMP instruction in the allowed body.
+        lo,hi=compound_windows["strcpysafe"]
+        for x in cs.disasm(take(lo,hi-lo),lo):
+            if x.mnemonic=="jmp" and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM:
+                target=x.operands[0].imm
+                for label in labels[target]:
+                    if label in ("strcpy","strncpy"):
+                        compound_tail_jumps[(x.address,target)]=label
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
     pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
     cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,0x8000)
@@ -129,8 +138,9 @@ def derive(archive,exe,*,compound=False):
         before=bytes(cpu.mem_read(POOL,N*cap.CHAR_STRIDE))
         for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):
             cpu.reg_write(reg,v)
-        blocked=[];trace=[];getters={};executed=set()
+        blocked=[];trace=[];getters={};executed=set();previous=[None]
         def code_hook(machine,addr,n,_):
+            prev=previous[0];previous[0]=addr
             if addr in getters:
                 event=getters.pop(addr);event["value"]=machine.reg_read(UC_X86_REG_EAX);trace.append(event)
             current_sp=machine.reg_read(UC_X86_REG_ESP)
@@ -152,9 +162,13 @@ def derive(archive,exe,*,compound=False):
                 machine.reg_write(UC_X86_REG_ESP,current_sp+4)
                 machine.reg_write(UC_X86_REG_EIP,ret)
                 return
-            if compound and (get(current_sp)[0],addr) in compound_calls:
+            tail=compound_tail_jumps.get((prev,addr)) if compound else None
+            if compound and ((get(current_sp)[0],addr) in compound_calls or tail):
                 ret,=get(current_sp)
-                kind=compound_calls[(ret,addr)]
+                kind=tail or compound_calls[(ret,addr)]
+                if tail:
+                    assert any(c["site"]+5==ret and c["target"]==4219552 for k in compound_windows for c in facts[k]["direct_calls"]), (prev,addr,ret)
+                    trace.append(dict(kind="native_tail_jump",site=prev,target=addr,function=tail))
                 a,b,c=get(current_sp+4,3)
                 if kind in ("strstr","strcmp","strncmp"):
                     left,right=cstr(a),cstr(b)
@@ -256,6 +270,7 @@ def derive(archive,exe,*,compound=False):
             cases.append(result)
         return dict(schema="stoneage.pet.recovered25.helper718_native_compound.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
             prior_atomic_sha256=sha256(prior_compound).hexdigest(),model_git_blob=MODEL_BLOB,
+            previous_safe_copy_blocked_run=48061155155,
             prior_blocked_diagnostic_sha256="7be0310f5a2797a0f09ebba39bdd0f0315e40f681896009bb2d05ec5e3102611",
             native_compound_source_facts={k:facts[k] for k in compound_windows},cases=cases,
             matched_count=sum(x["matches"] for x in cases),returned_count=sum(x["returned"] for x in cases),
