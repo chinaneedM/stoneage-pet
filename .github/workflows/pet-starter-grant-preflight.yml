@@ -1,4 +1,4 @@
-name: PET recovered25 starter default master grant
+name: PET recovered25 starter native grant
 on:
   pull_request:
     branches: [main]
@@ -10,6 +10,7 @@ on:
       - 'tools/pet_recovered25_starter_image_join.py'
       - 'tools/pet_recovered25_starter_default_fallback.py'
       - 'tools/pet_recovered25_starter_default_master_grant.py'
+      - 'tools/pet_recovered25_starter_native_grant.py'
       - 'evidence/source-screen/recovered25-starter-grant-preflight*.json'
       - '.github/workflows/pet-starter-grant-preflight.yml'
 permissions:
@@ -125,9 +126,9 @@ jobs:
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_grant_preflight --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-grant.json
           cmp /tmp/derived/starter-grant.json evidence/source-screen/recovered25-starter-grant-preflight.json
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_default_master_grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-default-master-grant.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/starter/bin/python" -m tools.pet_recovered25_starter_native_grant --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-native-grant.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-starter-default-master-grant-derived
-          path: /tmp/derived/starter-default-master-grant.json
+          name: pet-starter-native-grant-derived
+          path: /tmp/derived/starter-native-grant.json
           if-no-files-found: error
