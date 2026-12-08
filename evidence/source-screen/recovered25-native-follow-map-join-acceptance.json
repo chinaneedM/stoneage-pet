@@ -427,5 +427,91 @@
     "live_world_executed": false,
     "official_closures": 0,
     "next": "Join actual native pickup with the verified char/object/map chain, admit real roster setter and record state writes. Apply distinct identity pairs and actual placement object index per join preflight; validate exact first-free roster slot, follow reference, map unlink, object type clear, and unchanged unrelated actors. Stop at any unadmitted post-roster dependency and preserve return boundaries."
+  },
+  "native_pickup_roster_map_join": {
+    "pr": 505,
+    "head": "6b3186dd066766013643d73169e308fe42a9b4e2",
+    "merge": "9fe54e8fdf4fb7adb4e065545bb3d8ed57f8bff2",
+    "run": 48111393458,
+    "job": 147637087724,
+    "integrity_run": 48111393457,
+    "conclusion": "success",
+    "artifact": {
+      "id": 16192335409,
+      "zip_bytes": 3883,
+      "zip_sha256": "99f818d946c4f96f046660c6e34b59917c339f8c613a34c9df41aa8bd8925b26",
+      "raw_path": "evidence/source-screen/recovered25-native-pickup-roster-map-join.json",
+      "raw_bytes": 37942,
+      "raw_sha256": "0c69ce90c9daec4ad58a66fa98cfaad67b8c4dcf4efa60ab9ff3d0b283db47d7",
+      "raw_git_blob": "c76f2fb44d8d69029f0890f2f4d3b277c661e278",
+      "independent_zip_crc_sha_verified": true
+    },
+    "failed_attempt": {
+      "head": "3dde506f404895a6b2288917b938ade20e1b9fde",
+      "run": 48109716245,
+      "job": 147631088755,
+      "artifact": 16189484524,
+      "raw_path": "evidence/source-screen/recovered25-native-pickup-roster-map-join-attempt1.json",
+      "raw_git_blob": "36dd6f92551cd2a734b963884121af5bfa991bc2",
+      "independent_previous_case_comparison": 10,
+      "exact_character_write_prefix_and_map_result_match": true
+    },
+    "cases": 12,
+    "gates": {
+      "distinct_identity_mismatches_complete_refusal": true,
+      "full_roster_no_delete_before_named_notification": true,
+      "invalid_and_stale_no_delete": true,
+      "original_roster_map_object_join": true,
+      "unrelated_state_preserved": true
+    },
+    "normal_actual_roster_restorations": 6,
+    "distinct_identity_refusals": 3,
+    "invalid_or_stale_refusals": 2,
+    "full_roster_notification_boundary": 1,
+    "serial": {
+      "existing": "123456789i240 preserved, counter41 unchanged",
+      "empty": "123456789i241, counter41→42",
+      "wrap": "123456789i2999, counter999→0",
+      "time_and_server_controlled": true
+    },
+    "post_roster_boundary": {
+      "name": "snprintf",
+      "address": 5615136,
+      "return_site": 4678070,
+      "observed_capacity": 3,
+      "observed_format_pointer": 5868673,
+      "observed_slot_arguments": [
+        0,
+        2
+      ],
+      "pet_object_reference_still_2": true,
+      "original_success_return_observed": false
+    },
+    "native_pickup_roster_map_join_executed": true,
+    "forward_same_machine": false,
+    "notification_execution_controlled": true,
+    "live_world_executed": false,
+    "official_closures": 0,
+    "next": "Qualify the actual snprintf format bytes at 5868673 and status-send ABI from pinned capture evidence. Continue native pickup beyond roster attachment; observe actual pet object reference clearing or retention, remaining status/log/network boundaries and native return. Do not assume pointer is cleared. Join forward only after both directions qualified."
+  },
+  "native_extractor_setup": {
+    "pr": 507,
+    "head": "2a330cac5d607936a5388c154648b4338236aef7",
+    "merge": "efb39d0bc5bbcbed227c131f41e197071b03ea9b",
+    "run": 48113014549,
+    "job": 147642883332,
+    "conclusion": "success",
+    "observed_tools": [
+      "/usr/bin/objdump",
+      "/usr/bin/7z"
+    ],
+    "setup_step_started": "2026-12-08T17:01:02Z",
+    "setup_step_completed": "2026-12-08T17:01:02Z",
+    "recover_step_started": "2026-12-08T17:01:02Z",
+    "recover_step_completed": "2026-12-08T17:01:18Z",
+    "archive_and_executable_exact_hash_verified": true,
+    "previous_full_regression_passed": true,
+    "apt_fallback_not_exercised": true,
+    "process_improvement_not_pet_functionality": true
   }
 }
