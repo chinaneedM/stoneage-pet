@@ -1,0 +1,56 @@
+{
+  "schema": "stoneage.pet.recovered25.helper718_native_flags_initial.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 452,
+  "source_head": "01203da7bfbb783f06ab151fd511c5309b75da43",
+  "source_candidate_not_merged_at_archival": true,
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48053380264,
+  "job_id": 147432540219,
+  "artifact_id": 16164442724,
+  "zip_bytes": 1479,
+  "zip_sha256": "b797fc1640d546ad020edf578c83bd3c8e95f81fa86018e46abc1e278a7f7e61",
+  "raw_path": "evidence/source-screen/recovered25-helper718-native-flags-initial.json",
+  "raw_bytes": 6230,
+  "raw_sha256": "b35033c174f589bbd7f2b76a52e6833eed066dd137628a69249ac3d8a4ca7690",
+  "raw_git_blob": "d6173069aa4e08df7c226f5894af9c6c1165fc1f",
+  "zip_crc_verified": true,
+  "raw_matches_job_log": true,
+  "independent_zip_and_semantic_check": true,
+  "exact_pr_ci": "success",
+  "initial_expected_idempotent_clear": false,
+  "observed_now_set_idempotent": true,
+  "observed_second_clear_restores_bit": true,
+  "observed_flag_word_masks": [
+    {
+      "flag": 4,
+      "offset": 296,
+      "mask": 16
+    },
+    {
+      "flag": 69,
+      "offset": 304,
+      "mask": 32
+    },
+    {
+      "flag": 70,
+      "offset": 304,
+      "mask": 64
+    }
+  ],
+  "controlled_actor_index": 1,
+  "end_set_stops_at": "AddFMAdv",
+  "end_flag_write_observed": false,
+  "predicate_candidate_functions": [
+    "NPC_ActionFreeIfCheck",
+    "NPC_EventFreeIfCheck"
+  ],
+  "predicate_reference_count": 5,
+  "predicate_truth_verified": false,
+  "natural_quest_prerequisites_verified": false,
+  "full_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Correct false idempotent-clear expectation using actual set/set/clear/clear sequence; test coexistence and actor isolation; observe native getter/setter and AddFMAdv boundary, do not infer complete end-flag or predicate semantics. Continue PR452 candidate with independent regressions."
+}
