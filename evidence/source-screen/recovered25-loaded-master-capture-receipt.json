@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.recovered25.loaded_master_capture.receipt.r1",
+  "code_pr": 392,
+  "code_head": "35bb52248ad32ce6cea3019cba38c69241b49aff",
+  "code_merge": "cbca089769f4d8154135952dd6e0f570d37568ff",
+  "base_head": "c7348096f40f9b7c2f62496aa8b4db2a8def6ad1",
+  "governance_dependency": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "failed_runs": [
+    {
+      "id": 47985147751,
+      "job": 147203652933,
+      "reason": "Incorrect fixed test expectation -1300 for level35/charm100; native measured -4000"
+    },
+    {
+      "id": 47985961877,
+      "job": 147206356497,
+      "reason": "HTTP503 three attempts at preservation part001; native replay not reached"
+    }
+  ],
+  "run": 47986504049,
+  "job": 147208138651,
+  "artifact": 16134767101,
+  "zip_bytes": 18260,
+  "zip_sha256": "605cdbb40d80243be66e1d9ae4860e53c1d7d983c969af01dd935ea74599e8fb",
+  "crc_verified": true,
+  "raw_matches_job_log": true,
+  "raw_member": "pet-loaded-master-capture.json",
+  "raw_path": "evidence/source-screen/recovered25-loaded-master-capture.json",
+  "raw_bytes": 12097,
+  "raw_sha256": "81784fa2c27d487777cd3178a304fb4411bba2ddef7aae1c71992f265f7acd2a",
+  "raw_git_blob": "81d5a6c11b75b3ca0cdf5bab769a1a3d4f013358",
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "prior_member_blobs": {
+    "pet-wild-birth-preflight.json": "095de82f8c0e2f77c5ceb8e13c89e5b52c57928a",
+    "pet-wild-birth-replay.json": "ecd3ec6a70abc5302b717f1c14139e76a0e658bc",
+    "pet-wild-creation.json": "25e1315a4ebbe59d8aa439bab0c078389a50c58b",
+    "pet-wild-creation-return.json": "e44ebf7174fe4556ca814bbf0c6a8c351cbd0e83",
+    "pet-wild-to-owned-capture.json": "5dbd3b9d10ca78baf37e53ea9a36d3d99d42f6c4",
+    "pet-enemy-loader-preflight.json": "cac9ffa2ee26c33ff0c9a8941f4985ab95625b30",
+    "pet-loaded-master-creation-return.json": "c35f944f0eec97a15e3d36cea827481de6f383de"
+  },
+  "offline_runs": [
+    47986504032,
+    47986504061
+  ],
+  "qualification": "Actual loaded instance119/template113, complete record transfer in separate controlled CPU contexts; three success cases, two failure cases; native pre-cap 100/73/0 and hidden delta -4000/-1300/0; ordinary capture initial cap only. No full process, deployment, natural RNG, equipment/drop, special item or noncapture acquisition qualification.",
+  "remaining_scope": "After archive acceptance wire the existing candidate post-capture adjustment into the PET-owned ordinary recovered25 capture service only; retain shared zero-reset validation; validate service, actual observation vs later refresh, save/reload, existing pets and failure. No repeat of unchanged native source acquisition solely for implementation.",
+  "official_closures": 0,
+  "original_assets_published": false,
+  "pet_active": true,
+  "npc_locked": true
+}
