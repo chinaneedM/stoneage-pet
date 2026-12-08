@@ -68,8 +68,9 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None, owner_field23_seed=None):
         assert not shared_mode or native_object and post_log and map_mode in ("empty","occupied","empty_failure","occupied_failure")
+        assert owner_field23_seed is None or (shared_mode and shared is None and type(owner_field23_seed) is int and -1<=owner_field23_seed<5)
         cpu = shared if shared is not None else Uc(UC_ARCH_X86, UC_MODE_32)
         if shared is None:
             map_image(cpu, raw)
@@ -138,6 +139,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 assert 0<=initial_slot<5
                 put(owner+ROSTER,*[PET if i==initial_slot else -1 for i in range(5)])
                 put(pet+work+0x46*4,-1)
+                if owner_field23_seed is not None:
+                    put(owner+4+23*4,owner_field23_seed)
                 put(0x5ab4e0,41);put(0x6bf390,123456789)
                 put(POOL+3*stride,1);put(POOL+3*stride+4,98765)
         if shared_mode:
@@ -153,7 +156,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         cpu.reg_write(UC_X86_REG_ESP, sp)
         cpu.reg_write(UC_X86_REG_EFLAGS, 2)
         writes, interactions, boundary = [], Counter(), []
-        tail_fd_calls=[];tail_ks_calls=[]
+        tail_fd_calls=[];tail_ks_calls=[];field23_reads=[]
 
         def require_fixture_write(_machine, _access, address, size, value, _data):
             if POOL <= address and address+size <= POOL+pool_bytes:
@@ -167,6 +170,11 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 raise ValueError(f"native write outside follow fixture at {address:#x}")
 
         def dispatch(machine, address, size, _data):
+            if owner_field23_seed is not None and entries.get(address,(None,None))[0] in ("CHAR_getInt","CHAR_getIntStrict","CHAR_setInt"):
+                cur=machine.reg_read(UC_X86_REG_ESP)
+                ret,source,line,actor,field=get(cur,5)
+                if actor==OWNER and field==23:
+                    field23_reads.append({"symbol":entries[address][0],"address":address,"return_site":ret,"raw_stack_words":list(get(cur+4,5)),"value_before":get(owner+4+23*4)[0]})
             if post_getchar and address in pending_getters:
                 row=pending_getters.pop(address)
                 pointer=machine.reg_read(UC_X86_REG_EAX)
@@ -228,7 +236,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 # the historical isolated slot-4 fixture. Qualify only the
                 # actual source-derived call pair observed in failed CI.
                 if shared_mode and name=="getfdFromCharaIndex" and address==4237840 and ret==4627698:
-                    assert active_slot==0 and get(cur+4)[0]==OWNER
+                    assert (active_slot==0 or owner_field23_seed is not None) and get(cur+4)[0]==OWNER
                     assert not tail_fd_calls
                     tail_fd_calls.append({**info, "controlled_return": 23,
                                           "scope": "synthetic descriptor; no socket or original getter"})
@@ -240,7 +248,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 # descriptor, the active roster slot and a literal zero.
                 # Control only that notification call; do not run sockets.
                 if shared_mode and name=="lssproto_KS_send" and address==4355808 and ret==4627719:
-                    assert active_slot==0 and len(tail_fd_calls)==1 and not tail_ks_calls
+                    assert (active_slot==0 or owner_field23_seed is not None) and len(tail_fd_calls)==1 and not tail_ks_calls
                     assert get(cur+4,3)==(tail_fd_calls[0]["controlled_return"],active_slot,0)
                     tail_ks_calls.append({**info, "controlled_return":notice_return,
                                           "scope":"synthetic notification; no original send"})
@@ -310,6 +318,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
             result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
             result["controlled_tail_fd_calls"]=tail_fd_calls
             result["controlled_tail_ks_calls"]=tail_ks_calls
+            if owner_field23_seed is not None:
+                result.update(owner_field23_seed=owner_field23_seed,owner_field23_after=get(owner+4+23*4)[0],owner_field23_accesses=field23_reads)
             result["source_tail_instructions"]=[{"address":ins.address,"mnemonic":ins.mnemonic,"operands":ins.op_str} for ins in cs.disasm(take(4627698,END-4627698),4627698)]
             return cpu,result
         return result
