@@ -214,6 +214,40 @@ def derive(archive,exe):
             "official_closures":0}
 
 
+class LoadedTransfer(Transfer):
+    """Observe the pre-cap compliance result, without altering guest logic."""
+    def __init__(self, raw, injured_hp, owner_level, effective_charm):
+        super().__init__(raw, injured_hp, owner_level)
+        self.effective_charm = effective_charm
+        self.before_cap = None
+
+    def initialize(self, cpu):
+        super().initialize(cpu)
+        self.put(full.char(cap.ACTOR)+cap.WORK_OFFSET+34*4,self.effective_charm)
+
+    def observe(self, address):
+        super().observe(address)
+        if address == 0x538608:
+            # Return from the original post-notice compliance call at
+            # 0x538603. Our first free roster slot is index 2.
+            if self.before_cap is not None:
+                raise AssertionError("duplicate post-notice compliance return")
+            character = self.get(full.char(cap.ACTOR)+cap.ROSTER_OFFSET+2*4)[0]
+            if not cap.PET_START <= character < cap.PET_END:
+                raise AssertionError("post-notice compliance lacks owned character")
+            self.before_cap = {
+                "character":character,
+                "fixed_ai":self.get(full.char(character)+cap.WORK_OFFSET+36*4)[0],
+                "variable_ai":self.get(full.int_field(character,FIELDS["variable_ai"]))[0],
+                "owner_level":self.get(full.int_field(cap.ACTOR,8))[0],
+                "effective_charm":self.get(full.char(cap.ACTOR)+cap.WORK_OFFSET+34*4)[0],
+                "owner_transmigration":self.get(full.int_field(cap.ACTOR,79))[0],
+                "pet_level":self.get(full.int_field(character,FIELDS["level"]))[0],
+                "modai":self.get(full.int_field(character,FIELDS["modai"]))[0],
+            }
+            print(json.dumps({"capture_pre_cap":self.before_cap},sort_keys=True),file=sys.stderr,flush=True)
+
+
 def derive_loaded_capture(raw, source_record, creation_report):
     """Use the real generated record, not a replacement master or birth fixture.
 
@@ -263,13 +297,14 @@ def derive_loaded_capture(raw, source_record, creation_report):
     print(json.dumps({"capture_loyalty_caller":caller},sort_keys=True),file=sys.stderr,flush=True)
     results = []
     configs = (
-        ("ordinary_success", HOLES, PRESENT, 35, 1, True, True),
-        ("equal_owner_level", HOLES, PRESENT, 1, 1, True, True),
-        ("full_roster", FULL, FULL, 35, 1, False, True),
-        ("score_rejection", HOLES, PRESENT, 35, -100, False, False),
+        ("ordinary_success", HOLES, PRESENT, 35, 100, 1, True, True),
+        ("equal_owner_level", HOLES, PRESENT, 1, 100, 1, True, True),
+        ("low_charm_success", HOLES, PRESENT, 35, 0, 100, True, True),
+        ("full_roster", FULL, FULL, 35, 100, 1, False, True),
+        ("score_rejection", HOLES, PRESENT, 35, 100, -100, False, False),
     )
-    for name, slots, pool, owner_level, modifier, expected_success, score_pass in configs:
-        observer = Transfer(source_record, 1, owner_level)
+    for name, slots, pool, owner_level, effective_charm, modifier, expected_success, score_pass in configs:
+        observer = LoadedTransfer(source_record, 1, owner_level, effective_charm)
         trace = cap.replay(take, slots, pool, modifier=modifier,
                            level=prior["birth_preallocation"]["native"]["level"],
                            hp_mp=(prior["creation"]["hp"], 0), tail=observer)
@@ -289,22 +324,22 @@ def derive_loaded_capture(raw, source_record, creation_report):
             owned = bytes(observer.cpu.mem_read(full.char(created), cap.CHAR_STRIDE))
             expected_fields = dict(fields(source_record))
             updates = observer.variable_ai_updates
-            if len(updates) != 1:
-                raise AssertionError("unexpected native loyalty update count")
-            update = updates[0]
-            # The first actual real-record run observed -1300, rather
-            # than the controlled template's -4000. Assert its exact
-            # reproducibility for that case, and observe the other case
-            # without assuming identical caller operands.
-            print(json.dumps({"case":name,"loyalty_update":update,"score":trace["score"],
-                              "roll":trace["roll"]},sort_keys=True),file=sys.stderr,flush=True)
-            if (update["character"] != created or update["before"] != 0
-                    or not -10000 <= update["after"] <= 10000
-                    or update["after"] != update["delta"]):
-                raise AssertionError(f"unexpected real capture loyalty update: {update}")
-            if name == "ordinary_success" and update["delta"] != -1300:
+            pre = observer.before_cap
+            if pre is None or pre["character"] != created or not 0 <= pre["fixed_ai"] <= 100:
+                raise AssertionError("missing bounded pre-cap native observation")
+            delta = min(0,60-pre["fixed_ai"])*100
+            print(json.dumps({"case":name,"pre_cap":pre,"expected_delta":delta,
+                              "loyalty_updates":updates,"score":trace["score"],"roll":trace["roll"]},
+                             sort_keys=True),file=sys.stderr,flush=True)
+            expected_updates = [] if delta == 0 else [
+                {"character":created,"before":0,"delta":delta,"after":delta}]
+            if updates != expected_updates:
+                raise AssertionError(f"native capture cap candidate differs: {updates} != {expected_updates}")
+            if name == "ordinary_success" and delta != -1300:
                 raise AssertionError("first actual loaded capture observation changed")
-            expected_fields["variable_ai"] = update["after"]
+            if name == "low_charm_success" and delta != 0:
+                raise AssertionError("low-charm control did not cover zero-delta path")
+            expected_fields["variable_ai"] = delta
             if fields(owned) != expected_fields:
                 raise AssertionError("unaccounted real capture birth-field mutation")
             if (trace["pet"]["owner_work_83"] != cap.ACTOR or trace["pet"]["type"] != 3
@@ -318,12 +353,16 @@ def derive_loaded_capture(raw, source_record, creation_report):
                             "rebirth_count":observer.get(full.int_field(created,79))[0]}
             if owned_result["rebirth_count"] != 0:
                 raise AssertionError("ordinary captured pet rebirth identity not initialized")
-        elif created != -1 or trace["roster_after"] != slots or after_wild != observer.transfer_record or observer.variable_ai_updates:
+            if owned_result["fixed_ai"] != min(60,pre["fixed_ai"]):
+                raise AssertionError("native final FIXAI differs from initial capture cap")
+        elif (created != -1 or trace["roster_after"] != slots or after_wild != observer.transfer_record
+              or observer.variable_ai_updates or observer.before_cap is not None):
             raise AssertionError("failed real capture changed wild record, roster or loyalty")
         results.append({"case":name,"source_record_sha256":sha(source_record),
                         "transfer_sha256":sha(observer.transfer_record),
                         "record_bytes":len(source_record),"battle_overlay":{"hp_before":19,"hp_after":1},
-                        "entry_work":observer.entry_work,"owner_level":owner_level,"modifier":modifier,
+                        "entry_work":observer.entry_work,"owner_level":owner_level,"effective_charm":effective_charm,
+                        "modifier":modifier,"pre_cap":observer.before_cap,
                         "score":trace["score"],"roll":trace["roll"],"result":bool(trace["result_flag"]),
                         "owned":owned_result,"wild_in_use_after":observer.get(full.char(cap.WILD))[0],
                         "variable_ai_updates":observer.variable_ai_updates,
@@ -336,7 +375,9 @@ def derive_loaded_capture(raw, source_record, creation_report):
             "separate_controlled_cpu_contexts":True,"battle_injury_overlay_only_on_wild_record":True,
             "loaded_master_tables_unchanged_at_creator_return":True,"controlled_owner_roster_and_battle":True,
             "case_count":len(results),"cases":results,"capture_loyalty_caller":caller,
-            "loyalty_delta_formula_verified":False,"equipment_or_drop_cases_verified":False,
+            "loyalty_delta_formula_verified_for_observed_cases":True,
+            "loyalty_delta_rule":"100 * min(0, 60 - pre_cap_fixed_ai)",
+            "initial_capture_cap_only":True,"equipment_or_drop_cases_verified":False,
             "natural_rng_distribution_verified":False,"full_original_process_started":False,
             "historical_official_deployment_verified":False,"original_assets_published":False,"official_closures":0}
 
