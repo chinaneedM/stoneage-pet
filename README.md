@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+- [Actual native reward completion flag write](evidence/source-screen/recovered25-helper718-native-completion-flags-receipt.json): PR478 passed four mode/outcome cases. Actual native outer caller and NPC_EventSetFlg mutate only target actor offset280 word32→96 after successful controlled accept; failure unchanged, NOWEV70 and other actor records preserved. Controlled AcceptDel/AddFMAdv, mode88 stops at network notification. Original outer report byte-identical; raw artifact independently CRC/SHA/log checked. NEXT actual item inventory record/allocation and integrated grant. PET active; NPC locked.
+
 - [Local source-qualified reward completion](evidence/source-screen/recovered25-quest-reward-completion-candidate-receipt.json): PR473 accepted six cases, five completed/save/repeat refusals; mode0 full capacity refused, mode1 bypass, full roster refused. Source has ThanksMsg1/2/3; existing substring lookup model matches 1. Native outer lookup PR475 pending; controlled item identity only. Preserve exact raw diagnostic+report and separate canonical JSON, direct diagnostic to stderr. PET active; NPC locked.
 
 - [Compact native selector regression](evidence/source-screen/recovered25-helper718-native-ordered-selection-compact-receipt.json): PR472 passed, exact original 9,323,027-byte SHA reproduced; 31,725-byte bounded report preserves 32/32 matches, trace counts and fingerprints. Independent ZIP CRC/SHA and raw log Git identity. Full artifact expiry remains explicit. PET active; NPC locked.
