@@ -84,6 +84,8 @@ def derive(archive,exe):
             direct_calls=[dict(site=x.address,target=x.operands[0].imm,symbols=sorted(labels[x.operands[0].imm]))
                 for x in ins if x.mnemonic=="call" and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM])
     strcmp_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strcmp" in x["symbols"]}
+    strstr_addresses={x["target"] for x in facts["NPC_EventFreeIfCheck"]["direct_calls"] if "strstr" in x["symbols"]}
+    assert strstr_addresses=={5615920}
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
     pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
     cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,0x8000)
@@ -135,6 +137,17 @@ def derive(archive,exe):
                 machine.reg_write(UC_X86_REG_EAX,0)
                 machine.reg_write(UC_X86_REG_ESP,current_sp+4)
                 machine.reg_write(UC_X86_REG_EIP,ret)
+                return
+            if addr in strstr_addresses:
+                ret,left,right=get(current_sp,3)
+                assert dispatcher[0]<=ret<dispatcher[1]
+                a,b=cstr(left),cstr(right)
+                index=a.find(b)
+                result=left+index if index>=0 else 0
+                machine.reg_write(UC_X86_REG_EAX,result)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4)
+                machine.reg_write(UC_X86_REG_EIP,ret)
+                trace.append(dict(kind="controlled_strstr",matched=index>=0))
                 return
             if addr in strcmp_addresses:
                 ret,left,right=get(current_sp,3)
@@ -204,9 +217,17 @@ def derive(archive,exe):
         result=replay(END_SET,(ACTOR,flag),controlled_adv=True)
         result.update(flag=flag,controlled_external_return=True)
         end_continuations.append(result)
-    return dict(schema="stoneage.pet.recovered25.helper718_native_predicates.r2",
+    assert len(matrix)==24 and all(x["matches_model"] for x in matrix), [x for x in matrix if not x["matches_model"]]
+    assert len(truth)==8 and all(x["matches"] for x in truth)
+    assert isolated["matches_model"] and isolated["result"]==0
+    for x in end_continuations:
+        field,mask=END_FIELDS[x["flag"]]
+        assert x["returned"] and not x["blocked"]
+        assert x["record_changes"]==[dict(actor=ACTOR,offset=4+4*field,before=0,after=mask)]
+    return dict(schema="stoneage.pet.recovered25.helper718_native_predicates.r3",
         exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,prior_flags_sha256=PRIOR_SHA,
         condition_model_git_blob=MODEL_BLOB,initial_diagnostic_sha256="d958131fd97490536ef328a4d2ac7475e11032345c07fd74f6c5261ca5efc6d0",
+        partial_diagnostic_sha256="f1d0d360b3dedc37a1727e90e86d49a6080704748cdc40b14134849e29f714ce",
         descendant_argument_convention=["npc","actor","token","flag","operator"],
         native_source_facts=facts,atomic_predicate_cases=matrix,
         atomic_comparable_count=sum(x["comparable"] for x in matrix),
