@@ -243,6 +243,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-getchar | tee /tmp/derived/pet-native-follow-post-getchar.json
+          test "$(sha256sum /tmp/derived/pet-native-follow-post-getchar.json | awk '{print $1}')" = '0a112a4bbf48ec1c2d0ccf043abd8789a4cf936152c936260d9dfa221c0a79a5'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -388,9 +389,38 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-status --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-status.json
+          test "$(sha256sum /tmp/derived/pet-native-pickup-post-status.json | awk '{print $1}')" = 'c7da18353d22296a7d65bee3bcf4f0c7f160ebe9f02316cb2418b9a3a68c1377'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-pickup-post-status
           path: /tmp/derived/pet-native-pickup-post-status.json
+          if-no-files-found: ignore
+
+      - name: Continue original pickup through source third format and talk boundary
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-talk --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-talk.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-post-talk
+          path: /tmp/derived/pet-native-pickup-post-talk.json
+          if-no-files-found: ignore
+
+      - name: Continue original placement after controlled log boundary
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_placement --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-log --baseline /tmp/derived/pet-native-follow-post-getchar.json | tee /tmp/derived/pet-native-follow-post-log.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-post-log
+          path: /tmp/derived/pet-native-follow-post-log.json
           if-no-files-found: ignore
