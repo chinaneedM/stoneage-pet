@@ -22,7 +22,8 @@ OBJECT_CURSOR = 0x5AB240
 OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
-def derive(archive, executable, *, joined_map=False, post_notice=False, post_getchar=False):
+def derive(archive, executable, *, joined_map=False, post_notice=False, post_getchar=False, post_log=False, baseline=None):
+    assert not post_log or post_getchar and baseline is not None
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -92,6 +93,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         map_returns, map_writes = [], []
         notices, next_dependencies = [], []
         getter_reads, pending_getters = [], {}
+        controlled_logs=[]
         if map_mode is not None:
             assert native_object
             admitted_windows.append((MAP_START, MAP_END))
@@ -198,6 +200,18 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                     machine.reg_write(UC_X86_REG_ESP, cur+4)
                     machine.reg_write(UC_X86_REG_EIP, ret)
                     return
+                if post_log and name=="LogPet" and address==4293136 and ret==4627198:
+                    assert not controlled_logs and len(getter_reads)==4
+                    words=list(get(cur+4,12))
+                    # Match the four proven string pointers and the actual
+                    # original call-site stack. A log side effect is not run.
+                    pointers=[getter_reads[i]["returned_pointer"] for i in (3,2,1,0)]
+                    assert [words[i] for i in (0,1,2,8)]==pointers
+                    controlled_logs.append({"address":address,"return_site":ret,"raw_stack_words":words,"controlled_return":notice_return})
+                    machine.reg_write(UC_X86_REG_EAX,notice_return)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
                 next_dependencies.append(info)
                 boundary.append(name or f"unknown@{address:#x}")
                 machine.emu_stop()
@@ -242,6 +256,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 cur=cpu.reg_read(UC_X86_REG_ESP)
                 assert STACK<=cur<=STACK+0x10000-52
                 result["log_boundary_raw_words"]=list(get(cur+4,12))
+        if post_log:result["controlled_logs"]=controlled_logs
         return result
 
     if post_notice:
@@ -268,6 +283,22 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                    "prior_state_and_map_writes_identical":all(all(cases[k][q]==prior["cases"][k][q] for q in state_keys) for k in cases),
                    "failure_never_reaches_getter":all(not cases[k]["native_getter_reads"] and cases[k]["native_return"]==0 for k in failed),
                    "notification_return_differential":all(all(v.values()) for v in compared.values())}
+            if post_log:
+                old_raw=baseline.read_bytes()
+                assert sha256(old_raw).hexdigest()=="0a112a4bbf48ec1c2d0ccf043abd8789a4cf936152c936260d9dfa221c0a79a5"
+                old=json.loads(old_raw)
+                gates["four_actual_getters_then_log_boundary"]=all(
+                    len(cases[k]["native_getter_reads"])==4 and len(cases[k]["controlled_logs"])==1
+                    and cases[k]["controlled_logs"][0]["raw_stack_words"]==old["cases"][k]["log_boundary_raw_words"] for k in successful)
+                gates["prior_getters_and_state_preserved"]=all(
+                    all(cases[k][q]==v[q] for q in (*state_keys,"native_getter_reads")) for k,v in old["cases"].items())
+                gates["known_post_log_boundary"]=all(
+                    cases[k]["stopped_before"]=="snprintf" and cases[k]["next_dependencies"][-1]["return_site"]==4627612
+                    or cases[k]["native_return"] is not None for k in successful)
+                gates["failure_never_reaches_log"]=all(not cases[k]["controlled_logs"] for k in failed)
+                return {"schema":"stoneage.pet.recovered25.native_follow_post_log.r1","archive_sha256":capture.ARCHIVE_SHA,
+                        "executable_sha256":capture.EXE_SHA,"cases":cases,"gates":gates,"baseline_sha256":sha256(old_raw).hexdigest(),
+                        "original_log_executed":False,"original_notification_executed":False,"official_closures":0,"npc_locked":True}
             return {"schema":"stoneage.pet.recovered25.native_follow_post_getchar.r1","archive_sha256":capture.ARCHIVE_SHA,
                     "executable_sha256":capture.EXE_SHA,"window_sha256":window_sha,"cases":cases,"gates":gates,
                     "notification_return_controlled":True,"original_log_executed":False,"original_notification_executed":False,
@@ -332,8 +363,10 @@ if __name__ == "__main__":
     parser.add_argument("--joined-map", action="store_true")
     parser.add_argument("--post-notice", action="store_true")
     parser.add_argument("--post-getchar",action="store_true")
+    parser.add_argument("--post-log",action="store_true")
+    parser.add_argument("--baseline",type=Path)
     args = parser.parse_args()
-    assert sum((args.joined_map,args.post_notice,args.post_getchar))<=1
-    result=derive(args.archive,args.exe,joined_map=args.joined_map,post_notice=args.post_notice or args.post_getchar,post_getchar=args.post_getchar)
+    assert sum((args.joined_map,args.post_notice,args.post_getchar,args.post_log))<=1
+    result=derive(args.archive,args.exe,joined_map=args.joined_map,post_notice=args.post_notice or args.post_getchar or args.post_log,post_getchar=args.post_getchar or args.post_log,post_log=args.post_log,baseline=args.baseline)
     print(json.dumps(result,sort_keys=True),flush=True)
-    if args.post_getchar:assert all(result["gates"].values()),result["gates"]
+    if args.post_getchar or args.post_log:assert all(result["gates"].values()),result["gates"]
