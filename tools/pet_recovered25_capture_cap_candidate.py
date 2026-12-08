@@ -26,3 +26,29 @@ def project_capture_cap(pre_cap_fixed_ai: int) -> CaptureCapCandidate:
         raise ValueError("pre-cap FIXAI outside bounded domain")
     excess = max(0, pre_cap_fixed_ai - CAPTURE_INITIAL_CAP)
     return CaptureCapCandidate(-100 * excess, pre_cap_fixed_ai - excess)
+
+
+@dataclass(frozen=True)
+class CaptureSettlementCandidate:
+    pre_cap_fixed_ai: int
+    variable_ai: int
+    fixed_ai_at_return: int
+    projected_later_refresh: int
+
+
+def project_capture_settlement(*, owner_level, effective_charm, pet_level,
+                               modai, owner_transmigration):
+    """Compose accepted loyalty projection with the unadmitted capture cap.
+
+    This is a success-only candidate, with zero hidden AI before the cap.
+    Do not use the cap on later refreshes or confuse the immediate native
+    WORKFIXAI write with a later x87 recalculation.
+    """
+    from tools.pet_recovered25_loyalty_model import visible_loyalty
+    inputs = dict(owner_level=owner_level,effective_charm=effective_charm,
+                  pet_level=pet_level,modai=modai,owner_valid=True,
+                  owner_transmigration=owner_transmigration)
+    pre = visible_loyalty(**inputs,variable_ai=0)
+    settled = project_capture_cap(pre)
+    refreshed = visible_loyalty(**inputs,variable_ai=settled.variable_ai)
+    return CaptureSettlementCandidate(pre,settled.variable_ai,settled.fixed_ai,refreshed)

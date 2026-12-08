@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 import unittest
 
-from tools.pet_recovered25_capture_cap_candidate import project_capture_cap
+from tools.pet_recovered25_capture_cap_candidate import (
+    project_capture_cap, project_capture_settlement,
+)
+from tools.pet_recovered25_loyalty_model import visible_loyalty
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,6 +50,39 @@ class CaptureCapCandidateTests(unittest.TestCase):
             if not case["result"]:
                 self.assertEqual(case["variable_ai_updates"],[])
                 self.assertIsNone(case["owned"])
+
+    def test_compose_with_accepted_native_zero_variable_ai_observations(self):
+        evidence = ROOT / "evidence/source-screen"
+        raw = (evidence / "recovered25-native-loyalty-x87.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+            "ff38f908b5a72388db6a15d5215f49fee0e2eb98fb649e23fb58574ccb54cdbb")
+        prior = json.loads(raw)
+        keys = ("owner_level","effective_charm","pet_level","modai")
+        count = 0
+        for row in prior["cases"]:
+            values = row["inputs"]
+            if values[4] != 0 or values[5] is not True:
+                continue
+            inputs = dict(zip(keys,values[:4]),owner_transmigration=0)
+            with self.subTest(case=row["case"]):
+                settlement = project_capture_settlement(**inputs)
+                self.assertEqual(settlement.pre_cap_fixed_ai,row["native_ai"])
+                cap = project_capture_cap(row["native_ai"])
+                self.assertEqual(settlement.variable_ai,cap.variable_ai)
+                self.assertEqual(settlement.fixed_ai_at_return,cap.fixed_ai)
+                self.assertEqual(settlement.projected_later_refresh,
+                    visible_loyalty(**inputs,owner_valid=True,variable_ai=cap.variable_ai))
+                count += 1
+        self.assertGreater(count,0)
+
+    def test_later_refresh_is_not_lifetime_cap(self):
+        args = dict(owner_level=100,effective_charm=100,pet_level=1,
+                    modai=100,owner_transmigration=0)
+        settlement = project_capture_settlement(**args)
+        self.assertEqual((settlement.pre_cap_fixed_ai,settlement.variable_ai,
+                          settlement.fixed_ai_at_return),(100,-4000,60))
+        # Subsequent independent refresh after training is not recapped.
+        self.assertEqual(visible_loyalty(**args,owner_valid=True,variable_ai=0),100)
 
     def test_reject_invalid_inputs(self):
         for value in (-1,101):
