@@ -1,0 +1,136 @@
+{
+  "schema": "stoneage.pet.recovered25.helper718_native_flags.receipt.r2",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 452,
+  "source_head": "69fbea71f92a56887309f6cb3d8ec08b76358811",
+  "accepted_merge": "7fd07a76b2eb73cbb53304e1a47cee1c5d2d24c5",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48054394338,
+  "job_id": 147436012702,
+  "artifact_id": 16165036590,
+  "zip_bytes": 1939,
+  "zip_sha256": "54232fb16ac1cd20625c117770cf8c41b1b93a7832874ed5b33633a94bec7df1",
+  "raw_path": "evidence/source-screen/recovered25-helper718-native-flags.json",
+  "raw_bytes": 15017,
+  "raw_sha256": "302a9fa1749135669dff7fddf295963dff2ea427dfb291825130be8af4832128",
+  "raw_git_blob": "d001d2079ed7e488653a6c1e1c0c57381344b7df",
+  "zip_crc_verified": true,
+  "independent_zip_and_semantic_check": true,
+  "raw_matches_job_log": true,
+  "exact_pr_ci": "success",
+  "initial_diagnostic_raw_sha256": "b35033c174f589bbd7f2b76a52e6833eed066dd137628a69249ac3d8a4ca7690",
+  "initial_false_clear_expectation_preserved": true,
+  "now_flag_cases": 15,
+  "coexistence_and_actor_isolation_cases": 7,
+  "now_flag_checks": [
+    {
+      "flag": 4,
+      "mask": 16,
+      "named_clear_toggles_bit": true,
+      "offset": 296,
+      "setting_idempotent": true
+    },
+    {
+      "flag": 69,
+      "mask": 32,
+      "named_clear_toggles_bit": true,
+      "offset": 304,
+      "setting_idempotent": true
+    },
+    {
+      "flag": 70,
+      "mask": 64,
+      "named_clear_toggles_bit": true,
+      "offset": 304,
+      "setting_idempotent": true
+    }
+  ],
+  "setting_idempotent": true,
+  "named_clear_toggles": true,
+  "named_clear_idempotent": false,
+  "end_flag_setter_stops_before_addfmadv_return": true,
+  "end_flag_write_observed": false,
+  "end_flag_getter_stack_words": [
+    {
+      "flag": 4,
+      "trace": [
+        {
+          "call_return": 4784398,
+          "first_two_stack_words": [
+            1,
+            67
+          ],
+          "kind": "getInt",
+          "returned_eax": 0
+        }
+      ]
+    },
+    {
+      "flag": 69,
+      "trace": [
+        {
+          "call_return": 4784398,
+          "first_two_stack_words": [
+            1,
+            69
+          ],
+          "kind": "getInt",
+          "returned_eax": 0
+        }
+      ]
+    },
+    {
+      "flag": 70,
+      "trace": [
+        {
+          "call_return": 4784398,
+          "first_two_stack_words": [
+            1,
+            69
+          ],
+          "kind": "getInt",
+          "returned_eax": 0
+        }
+      ]
+    }
+  ],
+  "predicate_token_references": [
+    {
+      "entry": 5156144,
+      "function": "NPC_ActionFreeIfCheck",
+      "reference_va": 5156802,
+      "token": "ENDEV"
+    },
+    {
+      "entry": 5156144,
+      "function": "NPC_ActionFreeIfCheck",
+      "reference_va": 5156844,
+      "token": "NOWEV"
+    },
+    {
+      "entry": 4887328,
+      "function": "NPC_EventFreeIfCheck",
+      "reference_va": 4887385,
+      "token": "ENDEV"
+    },
+    {
+      "entry": 4887328,
+      "function": "NPC_EventFreeIfCheck",
+      "reference_va": 4887407,
+      "token": "NOWEV"
+    },
+    {
+      "entry": 4887328,
+      "function": "NPC_EventFreeIfCheck",
+      "reference_va": 4887959,
+      "token": "NOWEV"
+    }
+  ],
+  "predicate_truth_verified": false,
+  "natural_quest_prerequisites_verified": false,
+  "full_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Actual NPC_EventFreeIfCheck predicate controlled replay and ENDEV setter branch/side-effect boundary; cross-check existing WORLD36 current EXP reset before any next-EXP or rename mapping. Continue independent quest reward allied training PR453. Do not implement hypothetical flag behavior or full quest."
+}
