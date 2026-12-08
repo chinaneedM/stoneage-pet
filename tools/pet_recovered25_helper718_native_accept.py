@@ -184,7 +184,7 @@ def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
         UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW)
     permitted={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
-               "strstr","atoi","CHAR_getItemIndex","ITEM_CHECKINDEX","strlen","strcmp"}
+               "strstr","strchr","atoi","CHAR_getItemIndex","ITEM_CHECKINDEX","strlen","strcmp"}
     adapters={(site+5,dest):name for site,dest in actual for name in labels[dest] if name in permitted}
     assert "CHAR_getItemIndex" in adapters.values()
     def execute(mode,free):
@@ -235,6 +235,8 @@ def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
                     v=int(a in valid_items);event.update(valid=bool(v))
                 elif name=="strstr":
                     index=cstr(a).find(cstr(b));v=a+index if index>=0 else 0
+                elif name=="strchr":
+                    index=(cstr(a)+"\0").find(chr(b&255));v=a+index if index>=0 else 0
                 elif name=="strlen":v=len(cstr(a))
                 elif name=="strcmp":
                     left,right=cstr(a),cstr(b);v=(left>right)-(left<right)
@@ -270,6 +272,7 @@ def capacity_cases(raw,cap,entry,hi,take,actual,labels,block):
                 exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
                 native_entry=entry,window=[entry,hi],window_sha256=sha256(take(entry,hi-entry)).hexdigest(),
                 reward_item=19624,controlled_inventory_and_string_helpers=True,
+                prior_partial_diagnostic_sha256="23c2c42a1deab00e27788bb968006199a2e5285fcf89e080724c2e2cf5e1d949",
                 cases=cases,matched_count=sum(x["matches"] for x in cases),
                 original_item_instances_created=False,original_npc_selection_verified=False,
                 full_quest_execution_verified=False,historical_official_deployment_verified=False,
