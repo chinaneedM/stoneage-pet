@@ -130,5 +130,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pet-starter-owned-fields-derived
-          path: /tmp/derived/starter-native-grant.json
+          path: /tmp/derived/starter-owned-fields.json
           if-no-files-found: error
