@@ -45,7 +45,7 @@ def derive(archive,exe):
            "ITEM_makeItemAndRegist":5220304,"ITEM_endExistItemsOne":5206688}
     source_windows={k:window(k,v) for k,v in roots.items()}
     active={k:v for k,v in source_windows.items() if k.startswith("CHAR_")}
-    for key in ("CHAR_CHECKINDEX","CHAR_CHECKITEMINDEX","CHAR_findEmptyItemBoxFromChar"):
+    for key in ("CHAR_CHECKINDEX","CHAR_CHECKITEMINDEX","CHAR_findEmptyItemBoxFromChar","CHAR_getCharPointer"):
         if len(names[key])==1:active[key]=window(key)
     active["prior_verified_char_check_window"]=(0x42d960,0x42d998)
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
@@ -55,7 +55,7 @@ def derive(archive,exe):
     call_contract={key:dict(window=list(pair),sha256=sha256(take(pair[0],pair[1]-pair[0])).hexdigest(),
                             direct_calls=[dict(site=a,target=b,symbols=sorted(labels[b])) for a,b in direct_calls(*pair)])
                    for key,pair in source_windows.items()}
-    permitted={"ITEM_CHECKINDEX","ITEM_getChar","ITEM_setWorkInt","ITEM_setItemUniCode"}
+    permitted={"ITEM_CHECKINDEX","ITEM_getChar","ITEM_setWorkInt","ITEM_setItemUniCode","ITEM_getWorkInt","CHAR_sendItemData"}
     adapters={(site+5,dest):name for pair in active.values() for site,dest in direct_calls(*pair)
               for name in labels[dest] if name in permitted}
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
@@ -89,6 +89,13 @@ def derive(archive,exe):
                 elif label=="ITEM_setItemUniCode":
                     assert addr==4399872 and a==103
                     value=0;event=dict(item_index=a,controlled_unique_code_write=True)
+                elif label=="ITEM_getWorkInt":
+                    # Exact setter time-limit query, controlled already initialized value.
+                    assert addr==5209552 and ret-5==4400292 and a==103
+                    value=0;event=dict(item_index=a,field=b,controlled_existing_work_value=0)
+                elif label=="CHAR_sendItemData":
+                    assert addr==4666688 and ret-5==4677233 and a==ACTOR
+                    value=0;event=dict(actor=a,raw_arguments=[a,b,c,d,e],controlled_no_effect_notification=True)
                 else:
                     value=0;event=dict(raw_arguments=[a,b,c,d,e],controlled_owner_write=True)
                 trace.append(dict(name=label,site=ret-5,**event))
@@ -131,7 +138,7 @@ def derive(archive,exe):
              distinct_contiguous_native_slots_verified=bool(contiguous),slot_offsets=offsets,
              native_slot_readback_verified=False,actual_setter_write_verified=False,
              native_attachment_record_verified=False,actual_item_allocation_executed=False,
-             original_item_owner_mutation_executed=False,original_unique_code_mutation_executed=False,prior_partial_run=48071975844,full_quest_execution_verified=False,
+             original_item_owner_mutation_executed=False,original_unique_code_mutation_executed=False,prior_partial_run=48071975844,prior_second_partial_run=48072439977,full_quest_execution_verified=False,
              historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     if not contiguous:return out
     def seed(values):
