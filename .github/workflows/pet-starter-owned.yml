@@ -134,6 +134,7 @@ jobs:
           mapfile -d '' quest < <(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/npc/king/event69_7' -print0)
           test "${#quest[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --completion-quest-file "${quest[0]}" --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/quest-reward-completion-candidate.json
+          cmp /tmp/derived/quest-reward-completion-candidate.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-quest-reward-completion-candidate.json"
       - uses: actions/upload-artifact@v4
         with:
           name: starter-owned-offline-derived

@@ -139,7 +139,7 @@ def verify_completion_source(quest_file):
             key=m[1].decode("ascii").lower()
             keys[key]=m[2].strip()
             key_rows.append(dict(key=key,line=i+1,value_sha256=sha256(m[2].strip()).hexdigest(),value_bytes=len(m[2].strip())))
-    print("completion-source-witness "+json.dumps(dict(start_line=start+1,end_line=end+1,key_rows=key_rows),sort_keys=True),flush=True)
+    print("completion-source-witness "+json.dumps(dict(start_line=start+1,end_line=end+1,key_rows=key_rows),sort_keys=True),flush=True,file=__import__("sys").stderr)
     assert keys["type"]==b"ACCEPT" and keys["event"]==GATE.encode("ascii")
     assert keys["getpet"]==b"1479" and keys["getitem"]==b"19624" and keys["endsetflg"]==b"70"
     # Existing fixed-descendant model uses substring lookup, not exact field equality.
