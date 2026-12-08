@@ -359,7 +359,7 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
                 assert capture_event.capture_resolution.success
                 assert capture_event.target_hp_before == capture_event.target_hp_after == live_hp
                 assert capture_event.capture_resolution.assigned_pet_slot == 1
-                assert capture_event.capture_resolution.probability == failed_event.capture_resolution.probability
+                assert capture_event.capture_resolution.displayed_probability == failed_event.capture_resolution.displayed_probability
             assert result.after.result == "victory"
             settled = coordinator.settle_persistent_group_battle_without_level_crossing(captured)
             new_slot = PetSlot(1)
@@ -389,7 +389,7 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
                     "capture_template": pet.template_id.value, "capture_level": pet.state["level"],
                     "learned_attack_skill": attack, "target_full_hp": full_hp,
                     "actual_round_damage": full_hp - live_hp, "target_capture_hp": live_hp,
-                    "saved_captured_hp": pet.state["hp"], "capture_probability": capture_event.capture_resolution.probability,
+                    "saved_captured_hp": pet.state["hp"], "capture_probability": capture_event.capture_resolution.displayed_probability,
                     "failed_roll": 100, "successful_roll": 1, "failed_capture_roster_unchanged": True,
                     "capture_charm_from_local_character": capture_charm, "controlled_effective_charm": 50,
                     "capture_fixed_ai": pet.state[CAPTURE_LOYALTY]["fixed_ai"],
