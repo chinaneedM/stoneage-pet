@@ -1,0 +1,33 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_placement_acceptance.r1",
+  "recorded_at": "2026-12-08",
+  "pr": 489,
+  "head": "6a6bc43fea3991eb1cb620213f54a25a6f041800",
+  "tree": "2af759c5bdb8e448332cea65da11d278c7e74989",
+  "merge": "03ae81d3f58932b01b0aa461e27be49bb85c68a6",
+  "runs": {
+    "item_native": {"id": 48090657561, "job": 147563076926, "conclusion": "success"},
+    "evidence_integrity": {"id": 48090657782, "job": 147563077496, "conclusion": "success"}
+  },
+  "artifact": {
+    "id": 16181117320,
+    "zip_bytes": 1009,
+    "zip_sha256": "5f1957499cd8aefe69e7b56d780a120f6d9d75266273f9e05321c37a92b31c64",
+    "member": "native-follow-placement.json",
+    "member_bytes": 3275,
+    "member_sha256": "fedb5e34b843f45d1dac91e54a896073e6587ee335eb0718692928b7956d4864",
+    "git_report": "evidence/source-screen/recovered25-native-follow-placement.json",
+    "git_blob": "83ceb1d4545c21ee5e34aef607d8d8a59c44b8eb",
+    "independent_zip_digest_crc_and_local_replay_match": true
+  },
+  "next_source_anchor": {
+    "symbol": "MAP_addNewObj",
+    "start": "0x4f5640",
+    "end_exclusive": "0x4f5840",
+    "window_sha256": "5ec670350d3c16cfa83edf298ca371a7002450811fa2401bdf4a2c19a559195a",
+    "verified_scope": "Static entry and function span in the same pinned executable. Map-link return is controlled in the accepted placement report."
+  },
+  "next": "Replay native tile-list insertion against bounded map storage, including duplicate, allocation-failure and invalid-coordinate cases. Then join the real link operation to native follow placement and trace the remaining owner/pet updates and return to the roster. Keep the notification and official-deployment gates separate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
