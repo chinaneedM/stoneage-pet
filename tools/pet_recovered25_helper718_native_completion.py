@@ -46,7 +46,7 @@ def source_block(path):
     assert table[b"getpet"]==b"1479" and table[b"getitem"]==b"19624" and table[b"endsetflg"]==b"70"
     # No original dialogue bytes appear in the report. They remain only in
     # the ephemeral in-memory fixture used by native code.
-    block=b"\n".join(lines[start:end])+b"\n"
+    block=b"|".join(lines[start:end])+b"|"
     return block,table,dict(start_line=start+1,end_line=end+1,source_sha256=QUEST_SHA,
         fields=[dict(line=i+1,key=k.decode("ascii"),value_bytes=len(v),value_sha256=sha256(v).hexdigest()) for i,k,v in rows],
         thanksmsg_nonempty=bool(table.get(b"thanksmsg")))
@@ -75,11 +75,16 @@ def derive(archive,exe,quest_file):
     calls={(x.address,x.operands[0].imm) for x in cs.disasm(take(lo,hi-lo),lo)
         if x.mnemonic=="call" and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM}
     assert all((k,v) in calls for k,v in KNOWN.items())
+    reader=window("NPC_Util_GetStrFromStrWithDelim",4780992)
+    reader_calls={(x.address,x.operands[0].imm) for x in cs.disasm(take(reader[0],reader[1]-reader[0]),reader[0])
+                  if x.mnemonic=="call" and len(x.operands)==1 and x.operands[0].type==X86_OP_IMM}
     allowed={"getfdFromCharaIndex","NPC_Util_GetArgStr","getStringFromIndexWithDelim_body",
-             "NPC_Util_GetStrFromStrWithDelim","strstr","atoi","CHAR_setWorkInt",
+             "strstr","atoi","CHAR_setWorkInt","CHAR_getWorkInt",
              "NPC_EventCheckFlg","NPC_ExChangeManEventCheck","strcpysafe","NPC_AcceptDel",
-             "NPC_EventSetFlg","NPC_NowEventSetFlgCls","strlen","strcmp","strchr"}
-    adapters={(site+5,dest):name for site,dest in calls for name in labels[dest] if name in allowed}
+             "NPC_EventSetFlg","NPC_NowEventSetFlgCls","strlen","strcmp","strchr",
+             "strncmp","strcpy","strncpy","memcpy","memset"}
+    adapters={(site+5,dest):name for site,dest in calls|reader_calls for name in labels[dest] if name in allowed}
+    reader_sites={site+5 for site,dest in calls if dest==reader[0]}
     def execute(num,accept_ok):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw);cpu.mem_map(STACK,STACK_SIZE)
         def put(addr,*v):cpu.mem_write(addr,struct.pack("<"+"I"*len(v),*(x&0xffffffff for x in v)))
@@ -96,9 +101,19 @@ def derive(archive,exe,quest_file):
             cpu.mem_write(addr,value+b"\0")
         sp=STACK+0x30000;put(sp,STOP,NPC,ACTOR,num)
         for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
-        trace=[];blocked=[]
+        trace=[];blocked=[];pending_readers={};work={}
         def hook(machine,addr,n,_):
+            if addr in pending_readers:
+                key,dest=pending_readers.pop(addr)
+                found=machine.reg_read(UC_X86_REG_EAX)!=0
+                value=cstr(dest) if found else b""
+                trace.append(dict(name="native_field_lookup_return",site=addr-5,key=key.decode("ascii"),found=found,
+                                  value_sha256=sha256(value).hexdigest() if found else None,value_bytes=len(value)))
             current=machine.reg_read(UC_X86_REG_ESP);ret,=get(current)
+            if addr==reader[0] and ret in reader_sites:
+                a,b,c,d=get(current+4,4);key=cstr(b)
+                assert key.isascii() and len(key)<=80 and cstr(a)==block
+                pending_readers[ret]=(key,c)
             name=adapters.get((ret,addr))
             if name:
                 a,b,c,d,e=get(current+4,5);event=dict(name=name,site=ret-5);v=0
@@ -106,29 +121,32 @@ def derive(archive,exe,quest_file):
                     assert a==ACTOR;v=7
                 elif name=="NPC_Util_GetArgStr":
                     assert a==NPC
-                    write(b,block+b"EventEnd\n",c);v=b
+                    write(b,block+b"EventEnd|",c);v=b
                 elif name=="getStringFromIndexWithDelim_body":
                     source,delimiter=cstr(a),cstr(b)
                     parts=source.split(delimiter)
                     valid=1<=c<=len(parts) and bool(parts[c-1].strip())
                     write(d,parts[c-1] if valid else b"",e);v=int(valid)
                     event.update(index=c,delimiter_sha256=sha256(delimiter).hexdigest(),found=valid)
-                elif name=="NPC_Util_GetStrFromStrWithDelim":
-                    # Query field names only; never emit values or dialogue.
-                    key=cstr(b).lower()
-                    assert key.isascii() and len(key)<=80
-                    source=cstr(a)
-                    assert source==block or source.strip()==block.strip()
-                    val=table.get(key)
-                    if val is not None:write(c,val,d);v=c
-                    event.update(key=key.decode("ascii"),found=val is not None,nonempty=bool(val))
                 elif name=="strstr":
                     i=cstr(a).find(cstr(b));v=a+i if i>=0 else 0
                 elif name=="strchr":
                     i=(cstr(a)+b"\0").find(bytes([b&255]));v=a+i if i>=0 else 0
                 elif name=="strlen":v=len(cstr(a))
-                elif name=="strcmp":
-                    aa,bb=cstr(a),cstr(b);v=(aa>bb)-(aa<bb)
+                elif name in ("strcmp","strncmp"):
+                    aa,bb=cstr(a),cstr(b)
+                    if name=="strncmp":aa,bb=aa[:c],bb[:c]
+                    v=(aa>bb)-(aa<bb)
+                elif name in ("strcpy","strncpy","memcpy","memset"):
+                    assert STACK<=a<STACK+STACK_SIZE
+                    if name=="strcpy":payload=cstr(b)+b"\0"
+                    else:
+                        assert c<=STACK+STACK_SIZE-a
+                        if name=="strncpy":payload=cstr(b)[:c].ljust(c,b"\0")
+                        elif name=="memcpy":payload=bytes(cpu.mem_read(b,c))
+                        else:payload=bytes([b&255])*c
+                    assert a+len(payload)<=STACK+STACK_SIZE
+                    cpu.mem_write(a,payload);v=a
                 elif name=="atoi":
                     import re
                     m=re.match(rb"\s*[+-]?\d+",cstr(a));v=int(m[0]) if m else 0
@@ -137,7 +155,10 @@ def derive(archive,exe,quest_file):
                     write(a,value,b);v=len(value)
                 elif name=="CHAR_setWorkInt":
                     assert c==ACTOR and addr==4382256
-                    event.update(field=d,value=e)
+                    work[(c,d)]=e;event.update(field=d,value=e)
+                elif name=="CHAR_getWorkInt":
+                    assert c in (NPC,ACTOR) and addr==4382144
+                    v=work.get((c,d),0);event.update(actor=c,field=d,value=v)
                 elif name=="NPC_EventCheckFlg":
                     assert a==ACTOR and b==0xffffffff
                     v=0
@@ -153,7 +174,7 @@ def derive(archive,exe,quest_file):
                 machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
                 machine.reg_write(UC_X86_REG_ESP,current+4);machine.reg_write(UC_X86_REG_EIP,ret)
                 return
-            if not (lo<=addr and addr+n<=hi or stack_window[0]<=addr and addr+n<=stack_window[1]):
+            if not (lo<=addr and addr+n<=hi or stack_window[0]<=addr and addr+n<=stack_window[1] or reader[0]<=addr and addr+n<=reader[1]):
                 blocked.append(dict(kind="unadmitted_dependency",address=addr,symbols=sorted(labels[addr])));machine.emu_stop()
         def write_hook(machine,access,addr,n,value,_):
             if not STACK<=addr or addr+n>STACK+STACK_SIZE:
@@ -168,8 +189,10 @@ def derive(archive,exe,quest_file):
                     accept_calls=[x for x in trace if x["name"]=="NPC_AcceptDel"],
                     end_calls=[x for x in trace if x["name"]=="NPC_EventSetFlg"],
                     now_clear_calls=[x for x in trace if x["name"]=="NPC_NowEventSetFlgCls"])
-    cases=[execute(num,ok) for num in (8,2) for ok in (False,True)]
-    return dict(schema="stoneage.pet.recovered25.helper718_native_outer_completion.r1",
+    cases=[execute(num,ok) for num in (8,88,2) for ok in (False,True)]
+    return dict(schema="stoneage.pet.recovered25.helper718_native_outer_completion.r2",
+        prior_exact_key_diagnostic_sha256="0ebdd4d9de1ecf3589968a5b7dbdd00ded4d9403b3ac4b07f90cd783a908b547",
+        native_field_lookup_window=list(reader),native_field_lookup_actual_instructions=True,
         exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,source_witness=witness,
         native_window=[lo,hi],native_window_sha256=sha256(take(lo,hi-lo)).hexdigest(),
         accepted_static_edges_verified=len(KNOWN),cases=cases,
