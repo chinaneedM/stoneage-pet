@@ -360,9 +360,24 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-join | tee /tmp/derived/pet-native-pickup-roster-map-join.json
+          test "$(sha256sum /tmp/derived/pet-native-pickup-roster-map-join.json | awk '{print $1}')" = '0c69ce90c9daec4ad58a66fa98cfaad67b8c4dcf4efa60ab9ff3d0b283db47d7'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-pickup-roster-map-join
           path: /tmp/derived/pet-native-pickup-roster-map-join.json
+          if-no-files-found: ignore
+
+      - name: Continue native pickup through exact status formats and controlled notices
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_pickup_fixture --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --pickup-post-status --baseline /tmp/derived/pet-native-pickup-roster-map-join.json | tee /tmp/derived/pet-native-pickup-post-status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-pickup-post-status
+          path: /tmp/derived/pet-native-pickup-post-status.json
           if-no-files-found: ignore
