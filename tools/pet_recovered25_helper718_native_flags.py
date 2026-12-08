@@ -29,6 +29,8 @@ FLAGS=(4,69,70)
 SETTERS={"NPC_NowEventSetFlg":NOW_SET,"NPC_NowEventSetFlgCls":NOW_CLEAR,
          "NPC_EventSetFlg":END_SET}
 GRAPH_SHA="090f70515cac855945fc9c23195870ac11196d3dc9776878bbd0584a9ac1f411"
+INITIAL_DIAGNOSTIC_RAW_SHA="b35033c174f589bbd7f2b76a52e6833eed066dd137628a69249ac3d8a4ca7690"
+EXPECTED_TARGET_MASKS={4:(296,16),69:(304,32),70:(304,64)}
 
 
 def derive(archive,exe):
@@ -101,8 +103,21 @@ def derive(archive,exe):
         for reg,val in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),
                         (UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):
             cpu.reg_write(reg,val)
-        blocked=[];visited=set()
+        blocked=[];visited=set();native_io=[];pending_getters={}
         def code_hook(machine,addr,n,_):
+            if addr in pending_getters:
+                event=pending_getters.pop(addr)
+                event["returned_eax"]=machine.reg_read(UC_X86_REG_EAX)
+                native_io.append(event)
+            if addr in (0x42db90,0x42dcf0):
+                current_sp=machine.reg_read(UC_X86_REG_ESP)
+                call_return,=struct.unpack("<I",machine.mem_read(current_sp,4))
+                if addr==0x42db90:
+                    args=struct.unpack("<II",machine.mem_read(current_sp+4,8))
+                    pending_getters[call_return]=dict(kind="getInt",call_return=call_return,first_two_stack_words=list(args))
+                else:
+                    args=struct.unpack("<IIIII",machine.mem_read(current_sp+4,20))
+                    native_io.append(dict(kind="setInt",call_return=call_return,stack_words_3_to_5=list(args[2:])))
             if not any(lo<=addr and addr+n<=hi for lo,hi in windows):
                 blocked.append(dict(kind="unadmitted_dependency",address=addr,
                                     symbols=sorted(labels[addr])))
@@ -134,7 +149,8 @@ def derive(archive,exe):
                 if old!=new:
                     changes.append(dict(actor=i,offset=k,before=old,after=new,xor=old^new))
         return dict(function=name,actor=actor,flag=flag,returned=returned,
-                    blocked=blocked,changed_words=changes,executed_entries=sorted(visited))
+                    blocked=blocked,changed_words=changes,executed_entries=sorted(visited),
+                    native_integer_access_trace=native_io)
 
     cases=[];now_checks=[]
     for flag in FLAGS:
@@ -143,20 +159,46 @@ def derive(archive,exe):
         b=replay("NPC_NowEventSetFlg",flag)
         c=replay("NPC_NowEventSetFlgCls",flag)
         d=replay("NPC_NowEventSetFlgCls",flag)
-        cases.extend([a,b,c,d])
-        x=a["changed_words"];y=c["changed_words"]
-        ok=(all(z["returned"] and not z["blocked"] for z in (a,b,c,d))
-            and len(x)==len(y)==1 and not b["changed_words"] and not d["changed_words"]
-            and x[0]["actor"]==y[0]["actor"]==ACTOR and x[0]["offset"]==y[0]["offset"]
-            and x[0]["before"]==y[0]["after"]==0 and x[0]["after"]==y[0]["before"]
-            and x[0]["xor"]!=0 and x[0]["xor"]&(x[0]["xor"]-1)==0)
-        now_checks.append(dict(flag=flag,set_clear_idempotent=ok,
-                               bit_mapping=x[0] if ok else None))
+        e=replay("NPC_NowEventSetFlgCls",flag)
+        cases.extend([a,b,c,d,e])
+        offset,mask=EXPECTED_TARGET_MASKS[flag]
+        def expected(before,after,actor=ACTOR):
+            return [dict(actor=actor,offset=offset,before=before,after=after,xor=before^after)]
+        ok=(all(z["returned"] and not z["blocked"] for z in (a,b,c,d,e))
+            and a["changed_words"]==expected(0,mask)
+            and not b["changed_words"]
+            and c["changed_words"]==expected(mask,0)
+            and d["changed_words"]==expected(0,mask)
+            and e["changed_words"]==expected(mask,0))
+        assert ok, ("initial actual toggle counterexample not reproduced", flag, a,b,c,d,e)
+        now_checks.append(dict(flag=flag,setting_idempotent=True,named_clear_toggles_bit=True,
+                               offset=offset,mask=mask))
     reset()
+    # Set adjacent bits in a common word and one in a different word; toggle
+    # only 69, leave the other two untouched, then exercise actor isolation.
+    coexist=[]
+    for function,flag,actor,offset,before,after in (
+        ("NPC_NowEventSetFlg",4,1,296,0,16),
+        ("NPC_NowEventSetFlg",69,1,304,0,32),
+        ("NPC_NowEventSetFlg",70,1,304,32,96),
+        ("NPC_NowEventSetFlgCls",69,1,304,96,64),
+        ("NPC_NowEventSetFlg",69,2,304,0,32),
+        ("NPC_NowEventSetFlgCls",70,1,304,64,0),
+        ("NPC_NowEventSetFlgCls",69,2,304,32,0),
+    ):
+        result=replay(function,flag,actor)
+        assert result["returned"] and not result["blocked"]
+        assert result["changed_words"]==[dict(actor=actor,offset=offset,before=before,after=after,xor=before^after)]
+        coexist.append(result)
+    end_cases=[]
     for flag in FLAGS:
-        cases.append(replay("NPC_EventSetFlg",flag))
-        # No continuation from a stopped external side effect into another case.
         reset()
+        result=replay("NPC_EventSetFlg",flag)
+        end_cases.append(result)
+        # The exact original AddFMAdv is not executed/stubbed. Retain the
+        # source getter trace and the record snapshot at the stop boundary.
+        assert not result["returned"] and result["blocked"], result
+    cases.extend(end_cases)
     # Predicate references: locate token literals in actual mapped sections,
     # then decode only named relevant NPC routines. No original strings or
     # instruction bytes are included in the report.
@@ -186,12 +228,16 @@ def derive(archive,exe):
                 if value in tokens:
                     references.append(dict(function=name,entry=lo,reference_va=x.address,
                                            token=tokens[value]))
-    return dict(schema="stoneage.pet.recovered25.helper718_native_flags.r1",
+    return dict(schema="stoneage.pet.recovered25.helper718_native_flags.r2",
         source_exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
         prior_graph_sha256=GRAPH_SHA,flags=list(FLAGS),setter_source_facts=facts,
         controlled_argument_order=["actor","flag"],native_cases=cases,
-        now_flag_checks=now_checks,
-        all_target_now_flag_set_clear_verified=all(x["set_clear_idempotent"] for x in now_checks),
+        now_flag_checks=now_checks,initial_diagnostic_raw_sha256=INITIAL_DIAGNOSTIC_RAW_SHA,
+        all_target_now_flag_set_idempotent_verified=True,
+        all_target_named_clear_toggles_verified=True,
+        named_clear_is_idempotent=False,coexistence_and_actor_isolation_cases=coexist,
+        coexistence_and_actor_isolation_verified=True,
+        end_flag_setter_boundary_cases=end_cases,
         predicate_token_addresses=[dict(address=k,token=v) for k,v in sorted(tokens.items())],
         predicate_candidate_functions_scanned=scanned,predicate_token_references=references,
         predicate_truth_verified=False,end_flag_semantics_verified=False,
