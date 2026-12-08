@@ -193,28 +193,62 @@ def map_removal(archive,executable, *, object_entry=False, char_entry=False):
         assert any(q["start"]==DELETE[0] and q["end"]==DELETE[1] and q["sha256"]==DELETE[2] for q in char_windows)
         type_entries=[q for q in char_windows if "OBJECT_getType" in q["aliases"]]
         assert len(type_entries)==1
-        # Learn the field offset from two actual native reads, not from an assumed
-        # layout. Use one distinct value per word; verify two independent seeds.
-        def probe_type(seed):
+        # Capture actual record reads. Use a pair of byte patterns, then
+        # perturb only the observed field. Do not assume a 32-bit getter or
+        # separate type/use fields. Preserve the observations before gating.
+        from unicorn import UC_HOOK_MEM_READ
+        from unicorn.x86_const import UC_X86_REG_EIP
+        type_probe_rows=[]
+        def probe_type(seed, patch=None):
             m=Uc(UC_ARCH_X86,UC_MODE_32);map_image(m,raw)
             m.mem_map(STACK,STACK_SIZE);m.mem_map(objects,4096)
             def put(a,*vs):m.mem_write(a,struct.pack("<"+"I"*len(vs),*vs))
             put(0x5AB250,objects);put(0x5AB260,4)
-            put(objects+2*stride,*[seed+i for i in range(stride//4)])
-            put(objects+2*stride,1)
+            base=objects+2*stride
+            m.mem_write(base,bytes((i*37+seed)%251+1 for i in range(stride)))
+            put(base,1)
+            if patch is not None:
+                off,width,value=patch
+                m.mem_write(base+off,value.to_bytes(width,"little"))
             sp=STACK+0xD000;put(sp,STOP,2);m.reg_write(UC_X86_REG_ESP,sp);m.reg_write(UC_X86_REG_EFLAGS,2)
+            reads=[]
             def guard(machine,addr,size,_):
                 if addr not in admitted:raise ValueError(f"type probe external dependency {addr:#x}")
             def write(_m,_a,addr,size,_v,_d):
                 if not STACK<=addr<=STACK+STACK_SIZE-size:raise ValueError("type probe changed nonstack memory")
-            m.hook_add(UC_HOOK_CODE,guard);m.hook_add(UC_HOOK_MEM_WRITE,write)
+            def read(machine,_a,addr,size,_v,_d):
+                if base<=addr and addr+size<=base+stride:
+                    data=bytes(machine.mem_read(addr,size))
+                    reads.append({"site":machine.reg_read(UC_X86_REG_EIP),"offset":addr-base,
+                                  "width":size,"value":int.from_bytes(data,"little")})
+            m.hook_add(UC_HOOK_CODE,guard);m.hook_add(UC_HOOK_MEM_WRITE,write);m.hook_add(UC_HOOK_MEM_READ,read)
             m.emu_start(type_entries[0]["start"],STOP,count=2000)
             assert m.reg_read(UC_X86_REG_EIP)==STOP and m.reg_read(UC_X86_REG_ESP)==sp+4
-            i=m.reg_read(UC_X86_REG_EAX)-seed
-            assert 0<i<stride//4
-            return 4*i
-        type_offset=probe_type(1000)
-        assert type_offset==probe_type(2000) and type_offset not in (0,280,284,288)
+            row={"seed":seed,"patch":patch,"eax":m.reg_read(UC_X86_REG_EAX),"record_reads":reads}
+            type_probe_rows.append(row)
+            return row
+        left,right=probe_type(17),probe_type(83)
+        def possible(row):
+            return {(r["offset"],r["width"]) for r in row["record_reads"]
+                    if r["width"] in (1,2,4) and (r["value"]==row["eax"] or
+                        (int.from_bytes(r["value"].to_bytes(r["width"],"little"),"little",signed=True)&0xffffffff)==row["eax"])}
+        candidates=sorted(possible(left)&possible(right))
+        verified=[]
+        for off,width in candidates:
+            if probe_type(17,(off,width,1))["eax"]==1 and probe_type(83,(off,width,4))["eax"]==4:
+                verified.append((off,width))
+        type_report={"schema":"stoneage.pet.recovered25.native_object_type_probe.r1",
+                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                     "getter_window":type_entries[0],"reads":type_probe_rows,"candidates":candidates,
+                     "verified":verified,"failed_predecessor":{"head":"ea4cc5c45e9469395fbaea012ff231b2cd93fdeb",
+                     "run":48106892827,"job":147620968500,"reason":"seed subtraction assumed a nonzero aligned word offset"}}
+        print(json.dumps(type_report,sort_keys=True),flush=True)
+        assert len(verified)==1, "getter field not uniquely confirmed"
+        type_offset,type_width=verified[0]
+        assert type_offset+type_width<=stride and type_offset not in (280,284,288)
+        # Existing cleanup writes a four-byte zero at offset 0. If type shares
+        # the same field, model that alias rather than invent a second field.
+        type_aliases_use=type_offset==0
     idx=122*mf.WIDTH+121
     other_idx=idx+1
     def trial(ids,args=(mf.FLOOR,121,122,2),present=True,repeat=False,object_index=2,object_active=True,object_type=1,notice_return=None):
@@ -241,7 +275,10 @@ def map_removal(archive,executable, *, object_entry=False, char_entry=False):
             for oid in (1,2,3):
                 put(objects+oid*stride,int(oid!=2 or object_active))
                 put(objects+oid*stride+280,args[1],args[2],args[0])
-                if char_entry:put(objects+oid*stride+type_offset,object_type if oid==object_index else 1)
+                if char_entry:
+                    value=object_type if oid==object_index else 1
+                    if type_aliases_use and oid==object_index and not object_active:value=0
+                    cpu.mem_write(objects+oid*stride+type_offset,value.to_bytes(type_width,"little"))
             initial_objects=bytes(cpu.mem_read(objects,4096))
         original_tiles=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
         original_records=bytes(cpu.mem_read(mf.LOOKUP,0x2000))
@@ -346,7 +383,7 @@ def map_removal(archive,executable, *, object_entry=False, char_entry=False):
                "notice_boundary_identified_before_cleanup":len(cases["notice_boundary"]["notification_boundaries"])==1 and not cases["notice_boundary"]["native_end_object_entries"] and not cases["notice_boundary"]["object_writes"]}
         return {"schema":"stoneage.pet.recovered25.native_char_object_delete_fixture.r1","archive_sha256":capture.ARCHIVE_SHA,
                 "executable_sha256":capture.EXE_SHA,"admitted_char_windows":char_windows,
-                "type_offset_from_two_native_getter_reads":type_offset,
+                "type_offset_from_two_native_getter_reads":type_offset,"type_width":type_width,"type_aliases_use":type_aliases_use,
                 "cases":cases,"gates":gates,"other_cases_observational_only":True,
                 "original_notification_executed":False,"notification_return_controlled":True,
                 "free_and_diagnostics_controlled":True,"native_pickup_joined":False,
