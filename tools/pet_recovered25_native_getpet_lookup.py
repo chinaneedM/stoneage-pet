@@ -57,12 +57,14 @@ def derive(archive, exe):
     named = defaultdict(set)
     for name, address, kind, storage, section in code_symbols(raw):
         labels[address].add(name)
-        named[name].add((address, section))
+        # COFF may use one or two leading underscores for a source symbol.
+        # Collapse only aliases at the same address; ambiguity still fails closed.
+        named[name.lstrip("_").split("@", 1)[0]].add((address, section))
         if name.startswith("_") and (kind & 0x20 or storage in (2, 3)):
             starts[section].add(address)
 
     def window(name):
-        matches = named[name]
+        matches = named[name.lstrip("_").split("@", 1)[0]]
         if len(matches) != 1:
             raise ValueError(f"missing/ambiguous native boundary {name}")
         address, section = next(iter(matches))
@@ -111,6 +113,10 @@ def derive(archive, exe):
     regs=cpu.context_save()
     native_windows = tuple(window(n) for n in ("_NPC_EventAddPet","_CHAR_getCharPet",
         "_CHAR_CHECKINDEX","_ENEMY_getEnemyNum","_ENEMY_getInt"))
+    # Independently pin these entry points to the accepted native direct-call
+    # receipt; aliases must not admit a different routine.
+    assert tuple(lo for lo, _ in native_windows) == (
+        4897696, 4385296, 4381024, 4629008, 4628736)
     observer.allowed += native_windows + cap.CODE
     # Only string search and controlled RNG are added to the existing source
     # loader adapters. All other unadmitted dependencies fail closed.
