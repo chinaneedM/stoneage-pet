@@ -34,7 +34,10 @@ DISPATCH=4887328
 END_SET=0x4900d0
 
 
-def derive(archive,exe,*,compound=False):
+def derive(archive,exe,*,compound=False,selection=False):
+    if selection:compound=True
+    stack_size=0x40000 if selection else 0x8000
+    stack_top=STACK+stack_size
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_REG_EBP
     from unicorn import Uc,UcError,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -75,6 +78,9 @@ def derive(archive,exe,*,compound=False):
     compound_names=("NPC_ExChangeManEventCheck","NPC_EventBigSmallCheck","NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body")
     compound_windows={name:window(name) for name in compound_names} if compound else {}
     if compound:
+        if selection:
+            compound_windows["NPC_EventFile"]=window("NPC_EventFile")
+            assert compound_windows["NPC_EventFile"][0]==4890000
         compound_windows["strcpysafe"]=window("strcpysafe")
         assert compound_windows["strcpysafe"][0]==4219552
         if len(names["ScanOneByte"])==1:
@@ -109,21 +115,28 @@ def derive(archive,exe,*,compound=False):
                 for label in labels[target]:
                     if label in ("strcpy","strncpy"):
                         compound_tail_jumps[(x.address,target)]=label
+    selection_calls={}
+    if selection:
+        for key in ("NPC_EventFile","NPC_EventFreeIfCheck"):
+            for call in facts[key]["direct_calls"]:
+                for label in call["symbols"]:
+                    if label in ("NPC_Util_GetArgStr","CHAR_setWorkInt","CHAR_getItemIndex","ITEM_CHECKINDEX","ITEM_getInt"):
+                        selection_calls[(call["site"]+5,call["target"])]=label
     cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
     pool_size=(N*cap.CHAR_STRIDE+4095)&~4095
-    cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,0x8000)
+    cpu.mem_map(POOL,pool_size);cpu.mem_map(STACK,stack_size)
     def put(addr,*values):cpu.mem_write(addr,struct.pack("<"+"I"*len(values),*(v&0xffffffff for v in values)))
     def get(addr,n=1):return struct.unpack("<"+"I"*n,cpu.mem_read(addr,4*n))
     def rec(i):return POOL+i*cap.CHAR_STRIDE
     def cstr(addr):
         out=bytearray()
-        for k in range(512 if compound else 64):
+        for k in range(16384 if selection else (512 if compound else 64)):
             b=bytes(cpu.mem_read(addr+k,1))
             if b==b"\0":return bytes(out)
             out+=b
         raise ValueError("unbounded strcmp")
     def reset(end_flags,now_flags,actor=ACTOR):
-        cpu.mem_write(POOL,bytes(pool_size));cpu.mem_write(STACK,bytes(0x8000))
+        cpu.mem_write(POOL,bytes(pool_size));cpu.mem_write(STACK,bytes(stack_size))
         put(0x5ab500,N);put(0x6c63f0,POOL)
         for i in range(N):
             put(rec(i),1);put(rec(i)+4+54*4,1);put(rec(i)+4+8*4,1)
@@ -131,8 +144,8 @@ def derive(archive,exe,*,compound=False):
             for flag in flags:
                 field,mask=fields[flag];addr=rec(actor)+4+4*field
                 put(addr,get(addr)[0]|mask)
-    def replay(entry,args,token=None,*,controlled_adv=False):
-        sp=STACK+0x4000
+    def replay(entry,args,token=None,*,controlled_adv=False,source_projection=None,carried_item=False):
+        sp=STACK+(0x30000 if selection else 0x4000)
         put(sp,STOP,*args)
         if token is not None:cpu.mem_write(TOKEN,token.encode("ascii")+b"\0")
         before=bytes(cpu.mem_read(POOL,N*cap.CHAR_STRIDE))
@@ -161,6 +174,36 @@ def derive(archive,exe,*,compound=False):
                 machine.reg_write(UC_X86_REG_EAX,0)
                 machine.reg_write(UC_X86_REG_ESP,current_sp+4)
                 machine.reg_write(UC_X86_REG_EIP,ret)
+                return
+            selection_call=selection_calls.get((get(current_sp)[0],addr)) if selection else None
+            if selection_call:
+                ret,=get(current_sp);a,b,c,d,e=get(current_sp+4,5)
+                event=dict(kind="controlled_selection_dependency",function=selection_call,call_return=ret)
+                if selection_call=="NPC_Util_GetArgStr":
+                    assert source_projection is not None and a==0
+                    payload=source_projection.encode("ascii")+b"\0"
+                    assert len(payload)<=c<=16384 and STACK<=b and b+len(payload)<=stack_top,(a,b,c,len(payload))
+                    cpu.mem_write(b,payload);v=b
+                elif selection_call=="CHAR_setWorkInt":
+                    # Source selector resets an NPC interaction scratch field.
+                    # Preserve raw words but do not claim real work-field mutation.
+                    assert addr==0x42de30 and c==ACTOR
+                    event.update(field=d,value=e);v=0
+                elif selection_call=="CHAR_getItemIndex":
+                    assert addr==0x42e2e0 and c==ACTOR and 0<=d<256
+                    v=103 if carried_item and d==5 else -1
+                    event.update(slot=d,controlled_index=v)
+                elif selection_call=="ITEM_CHECKINDEX":
+                    assert addr==0x4f71b0
+                    v=int(c==103 and carried_item)
+                else:
+                    # Exact recovered binary ITEM_getInt calling convention is
+                    # observed at this boundary; only fixture item identity.
+                    assert carried_item and 103 in (a,c),(a,b,c,d,e)
+                    v=19624;event["controlled_template_id"]=v
+                trace.append(event)
+                machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
+                machine.reg_write(UC_X86_REG_ESP,current_sp+4);machine.reg_write(UC_X86_REG_EIP,ret)
                 return
             tail=compound_tail_jumps.get((prev,addr)) if compound else None
             if compound and ((get(current_sp)[0],addr) in compound_calls or tail):
@@ -191,11 +234,11 @@ def derive(archive,exe,*,compound=False):
                     else:
                         # The native utility clears its whole local buffer;
                         # bound the actual destination, not the expression size.
-                        assert STACK<=a<=STACK+0x8000 and c<=STACK+0x8000-a, (kind,ret,a,c)
+                        assert STACK<=a<=stack_top and c<=stack_top-a, (kind,ret,a,c)
                         if kind=="strncpy":payload=cstr(b)[:c].ljust(c,b"\0")
                         elif kind=="memcpy":payload=bytes(cpu.mem_read(b,c))
                         else:payload=bytes([b&255])*c
-                    assert STACK<=a and a+len(payload)<=STACK+0x8000
+                    assert STACK<=a and a+len(payload)<=stack_top
                     cpu.mem_write(a,payload);v=a
                 trace.append(dict(kind="controlled_c_library",function=kind,call_return=ret))
                 machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
@@ -228,10 +271,10 @@ def derive(archive,exe,*,compound=False):
             elif addr in {lo for lo,hi in windows}:
                 executed.add(addr)
         def write_hook(machine,access,addr,n,value,_):
-            if not (POOL<=addr and addr+n<=POOL+N*cap.CHAR_STRIDE or STACK<=addr and addr+n<=STACK+0x8000):
+            if not (POOL<=addr and addr+n<=POOL+N*cap.CHAR_STRIDE or STACK<=addr and addr+n<=stack_top):
                 blocked.append(dict(kind="unadmitted_write",address=addr,size=n));machine.emu_stop()
         h=cpu.hook_add(UC_HOOK_CODE,code_hook);m=cpu.hook_add(UC_HOOK_MEM_WRITE,write_hook)
-        try:cpu.emu_start(entry,STOP,count=15000)
+        try:cpu.emu_start(entry,STOP,count=400000 if selection else 15000)
         except UcError as e:blocked.append(dict(kind="cpu_fault",address=cpu.reg_read(UC_X86_REG_EIP),detail=str(e)))
         finally:cpu.hook_del(h);cpu.hook_del(m)
         returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
@@ -241,8 +284,14 @@ def derive(archive,exe,*,compound=False):
         for i in range(0,len(before)-3,4):
             a,b=struct.unpack_from("<I",before,i)[0],struct.unpack_from("<I",after,i)[0]
             if a!=b:changes.append(dict(actor=i//cap.CHAR_STRIDE,offset=i%cap.CHAR_STRIDE,before=a,after=b))
-        return dict(returned=returned,result=cpu.reg_read(UC_X86_REG_EAX) if returned else None,
+        out=dict(returned=returned,result=cpu.reg_read(UC_X86_REG_EAX) if returned else None,
             blocked=blocked,record_changes=changes,trace=trace,executed_entries=sorted(executed))
+        if selection and returned:
+            from tools.stoneage_exchangeman_condition_model import get_arg_field
+            selected=cstr(TOKEN).decode("ascii")
+            out["selected_condition"]=get_arg_field(selected,"EVENT")
+            out["selected_type"]=get_arg_field(selected,"TYPE")
+        return out
     def predicate(kind,flag,op,end_flags,now_flags,actor=ACTOR):
         reset(end_flags,now_flags)
         result=replay(DISPATCH,(0,actor,TOKEN,flag,{"=":0,"!=":3}[op]),kind)
@@ -251,6 +300,42 @@ def derive(archive,exe,*,compound=False):
             fixed_descendant_expected=expected,comparable=result["returned"] and not result["blocked"] and result["result"] in (0,1) and not result["record_changes"])
         result["matches_model"]=result["comparable"] and bool(result["result"])==expected
         return result
+    if selection:
+        from tools.stoneage_exchangeman_condition_model import ItemState
+        quest=(ROOT/".shared-governance/research/recovered/STONEAGE-QUEST29-SPIRIT-KING-EVENT69-SOURCE-R1.json").read_bytes()
+        assert sha1(b"blob "+str(len(quest)).encode()+b"\0"+quest).hexdigest()=="97edf42813e4457efcae3f28b58d15dead8aff03"
+        script,=[x for x in json.loads(quest)["source_event_scripts"] if x["path"]=="king/event69_7"]
+        rows=script["events"]
+        assert len(rows)==16 and all(x["event_no"]==-1 and x["exact_EventEnd_found"] for x in rows)
+        assert rows[12]["condition_literal"]==GATE
+        blocks=["EventNo:-1|TYPE:"+x["type"]+"|EVENT:"+x["condition_literal"]+"|" for x in rows]
+        projection="EventEnd|".join(blocks)+"EventEnd|"
+        # Run actual selector and original compound parser; item identity and
+        # argument loader are explicitly controlled. Source numeric projection
+        # omits dialogue and command payloads, not a native file-loading claim.
+        cases=[]
+        for bits in itertools.product((False,True),repeat=5):
+            ends={f for f,on in zip((4,69,70),bits[:3]) if on}
+            nows={70} if bits[3] else set()
+            state=ExchangeState(end_flags=frozenset(ends),now_flags=frozenset(nows),items=(ItemState(19624),) if bits[4] else ())
+            expected=next(((x["ordinal"],x["type"],v) for x in rows if (v:=evaluate_event_expression(x["condition_literal"],state))!=-1),None)
+            reset(ends,nows)
+            result=replay(compound_windows["NPC_EventFile"][0],(0,ACTOR,TOKEN),source_projection=projection,carried_item=bits[4])
+            if result["returned"]:
+                value=result["result"]
+                actual=next(((x["ordinal"],x["type"],value) for x in rows if x["condition_literal"]==result["selected_condition"] and x["type"]==result["selected_type"]),None)
+                if value==0xffffffff:actual=None
+            else:actual=None
+            result.update(bits=list(bits),model_selection=expected,native_selection=actual)
+            result["matches"]=result["returned"] and not result["blocked"] and not result["record_changes"] and actual==expected and (expected is not None or result["result"]==0xffffffff)
+            cases.append(result)
+        return dict(schema="stoneage.pet.recovered25.helper718_native_ordered_selection.r1",exe_sha256=cap.EXE_SHA,archive_sha256=cap.ARCHIVE_SHA,
+            source_quest_git_blob="97edf42813e4457efcae3f28b58d15dead8aff03",source_block_count=16,
+            selector_source_facts=facts["NPC_EventFile"],cases=cases,matched_count=sum(x["matches"] for x in cases),
+            returned_count=sum(x["returned"] for x in cases),controlled_arg_loader_and_work_fields=True,
+            controlled_inventory_identity=True,source_numeric_projection_only=True,
+            original_file_loading_verified=False,original_item_event_effects_executed=False,
+            full_quest_execution_verified=False,historical_official_deployment_verified=False,official_closures=0,npc_locked=True)
     if compound:
         prior_compound=(ROOT/"evidence/source-screen/recovered25-helper718-native-predicates.json").read_bytes()
         assert sha256(prior_compound).hexdigest()=="5ae58801d1095c69dc87105ff096398efbf6347dc2f1bea3bc35ecd19f093251"
@@ -337,5 +422,6 @@ if __name__=="__main__":
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--compound",action="store_true")
+    p.add_argument("--selection",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,compound=a.compound),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,compound=a.compound,selection=a.selection),sort_keys=True))

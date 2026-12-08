@@ -121,6 +121,8 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/flags/bin/python" -m tools.pet_recovered25_helper718_native_predicates --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-predicates.json
           cmp /tmp/derived/helper718-native-predicates.json evidence/source-screen/recovered25-helper718-native-predicates.json
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/flags/bin/python" -m tools.pet_recovered25_helper718_native_predicates --compound --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-compound.json
+          cmp /tmp/derived/helper718-native-compound.json evidence/source-screen/recovered25-helper718-native-compound.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/flags/bin/python" -m tools.pet_recovered25_helper718_native_predicates --selection --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/helper718-native-ordered-selection.json
       - uses: actions/upload-artifact@v4
         with:
           name: pet-helper718-native-predicates
@@ -131,4 +133,10 @@ jobs:
         with:
           name: pet-helper718-native-compound
           path: /tmp/derived/helper718-native-compound.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-helper718-native-ordered-selection
+          path: /tmp/derived/helper718-native-ordered-selection.json
           if-no-files-found: error
