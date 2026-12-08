@@ -130,6 +130,80 @@ class TestSharedRebirthSession(unittest.TestCase):
                     expected_contract_id="fixture-contract", expected_world_profile="recovered25")
                 self.assertEqual(encode_local_runtime_save(restored), encoded)
 
+    def test_source113_rank5_native_cases_through_save(self):
+        from dataclasses import replace
+        from hashlib import sha256
+        path = ROOT / "evidence/source-screen/recovered25-source113-rebirth.json"
+        raw = path.read_bytes()
+        receipt = json.loads(path.with_name("recovered25-source113-rebirth-receipt.json").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),receipt["raw_sha256"])
+        d = json.loads(raw)
+        self.assertEqual((d["target_template"],d["source_birth_rank"],
+            d["source_birth_allocpoint"],d["source_initnum"]),(113,5,202641947,15))
+        self.assertEqual(len(d["native"]["reports"]),15)
+        self.assertEqual(sum(r["result"] for r in d["native"]["reports"]),5)
+        for f,r in zip(fixtures(),d["native"]["reports"]):
+            with self.subTest(case=f["name"]), TemporaryDirectory() as tmp:
+                before = setup(f)
+                slot = PetSlot(0)
+                if slot in before.player_state.pets:
+                    p = before.player_state.pets[slot]
+                    before.player_state.pets[slot] = replace(p,
+                        template_id=PetTemplateId(113),variant_id=EnemyVariantId(119),
+                        growth=replace(p.growth,pet_rank=5,alloc_point=202641947,variable_ai=-3500))
+                original = encode_local_runtime_save(snapshot(before))
+                after,result,trace = apply(before,f,template_pet_id=113 if f["template_present"] else 114,
+                    initnum=15)
+                self.assertEqual(encode_local_runtime_save(snapshot(before)),original)
+                self.assertEqual(result,r["result"])
+                self.assertEqual(trace,r["side_effect_calls"])
+                self.assertEqual(sorted(k.value for k in after.player_state.pets if k.value),
+                    r["remaining_helper_slots"])
+                self.assertEqual([i.template_id.value for _,i in sorted(after.player_state.inventory.items())],
+                    r["remaining_item_ids"])
+                self.assertEqual(after.world_flags,before.world_flags | ({EVENT_71} if result else set()))
+                if slot in after.player_state.pets:
+                    old = before.player_state.pets[slot]
+                    target = after.player_state.pets[slot]
+                    if result:
+                        w = r["target_field_writes"]
+                        self.assertEqual((target.template_id,target.variant_id,target.skills),
+                            (old.template_id,old.variant_id,old.skills))
+                        g=target.growth
+                        self.assertEqual((g.pet_rank,g.alloc_point,g.internal_vital,g.internal_strength,
+                            g.internal_toughness,g.internal_dexterity),
+                            tuple(w[str(k)] for k in (65,61,13,14,15,16)))
+                        self.assertEqual(g.variable_ai,-3500)
+                        self.assertEqual(target.state["level"],1)
+                        self.assertEqual(target.state["hp"],w["10"])
+                        self.assertEqual(target.state[META]["count"],w["79"])
+                    else:
+                        self.assertEqual(target,old)
+                encoded=encode_local_runtime_save(snapshot(after))
+                store=LocalFilesystemPersistenceStore(Path(tmp))
+                store.save("rank5",encoded)
+                restored=decode_local_runtime_save(store.load("rank5"),
+                    expected_contract_id="fixture-contract",expected_world_profile="recovered25")
+                self.assertEqual(encode_local_runtime_save(restored),encoded)
+
+    def test_rank5_domain_rejects_unverified_inputs(self):
+        from dataclasses import replace
+        f=fixtures()[0]
+        before=setup(f)
+        slot=PetSlot(0)
+        target=before.player_state.pets[slot]
+        for template,packed,initnum in ((113,202641948,15),(114,202641947,15),(113,202641947,16)):
+            before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(template),
+                growth=replace(target.growth,pet_rank=5,alloc_point=packed))
+            with self.assertRaisesRegex(ValueError,"fixture domain"):
+                apply(before,f,template_pet_id=template,initnum=initnum)
+        before.player_state.pets[slot]=replace(target,template_id=PetTemplateId(113),
+            growth=replace(target.growth,pet_rank=5,alloc_point=202641947))
+        helper=before.player_state.pets[PetSlot(1)]
+        before.player_state.pets[PetSlot(1)]=replace(helper,growth=replace(helper.growth,alloc_point=1))
+        with self.assertRaisesRegex(ValueError,"rank5 helper fixture domain"):
+            apply(before,f,template_pet_id=113,initnum=15)
+
     def test_legacy_and_other_profile_refuse(self):
         from dataclasses import replace
         f = fixtures()[0]
