@@ -1,0 +1,82 @@
+{
+  "schema": "stoneage.pet.recovered25.native_getpet_post_compliance.receipt.r1",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 451,
+  "source_head": "d0173ac891a6db9024058cc0610c81557fa8d752",
+  "accepted_merge": "9753933379e45919a1b4dc025782341bc47a565c",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run_id": 48051818262,
+  "job_id": 147427189993,
+  "artifact_id": 16165125650,
+  "zip_bytes": 2570,
+  "zip_sha256": "508c72014ac7be8a523075a9403210ced0ae9a287eff4673f4d5d929c21670cd",
+  "raw_path": "evidence/source-screen/recovered25-native-getpet-post-compliance.json",
+  "raw_bytes": 13169,
+  "raw_sha256": "9e2a2dfc6130892e67c078e3e295f9fce16cf0ddd567eddda698ca8a1615b1fd",
+  "raw_git_blob": "2da20805f2cd80860875cb96bb81421547dac975",
+  "zip_crc_verified": true,
+  "raw_matches_job_log": true,
+  "independent_zip_and_semantic_check": true,
+  "exact_pr_ci": "success",
+  "literal": 1479,
+  "template": 718,
+  "modes": [
+    0,
+    1
+  ],
+  "controlled_handler_return_values": [
+    1,
+    1
+  ],
+  "setter_return_counts": [
+    2,
+    1
+  ],
+  "controlled_status_requests": [
+    [
+      "K0",
+      "W0"
+    ],
+    [
+      "K1",
+      "W1"
+    ]
+  ],
+  "native_setter_deltas": [
+    [
+      {
+        "call_va": 4898786,
+        "target_va": 4405072,
+        "changes": []
+      },
+      {
+        "call_va": 4898750,
+        "target_va": 4381936,
+        "changes": [
+          {
+            "after": 1,
+            "before": 0,
+            "offset": 272
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "call_va": 4898786,
+        "target_va": 4405072,
+        "changes": []
+      }
+    ]
+  ],
+  "prior_three_report_comparisons_passed": true,
+  "native_io_verified": false,
+  "rename_flag_semantics_verified": false,
+  "next_exp_field_semantics_verified": false,
+  "outer_quest_gate_verified": false,
+  "full_quest_execution_verified": false,
+  "historical_official_deployment_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Resolve native setter field crosswalk with original call argument positions and a nonzero sentinel; integrate only verified status effects. Actual predicate and flag verification is independent (PR452)."
+}
