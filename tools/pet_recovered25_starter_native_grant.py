@@ -32,7 +32,10 @@ N=13
 STOP=STACK+0x80
 
 
-def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
+def derive(archive,exe,*,quest_grant=False,quest_refresh=False,quest_post=False):
+    if quest_post:
+        quest_refresh=True
+        import re
     if quest_refresh:
         quest_grant=True
         from tools.pet_recovered25_loyalty_model import visible_loyalty
@@ -186,6 +189,28 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
         events=[];blocked=[];rng=[];adapters={}
         created=[]
         refresh_calls=[]
+        post_calls=[]
+        post_pending={}
+        formatted={}
+        post_sinks={
+            0x4abd84:0x55ae20,0x4abdc8:0x55ae20,0x4abe29:0x55ae20,
+            0x4abdaa:0x4387d0,0x4abdee:0x4387d0,
+            0x4abe4c:0x471f90,0x4abf6b:0x418210,
+        }
+        post_setters={0x4abfbe:0x42dcf0,0x4abfe2:0x433750}
+        if quest_post:
+            for site,target in {**post_sinks,**post_setters}.items():
+                ins=take(site,5)
+                assert ins[0]==0xe8 and site+5+struct.unpack("<i",ins[1:])[0]==target
+        def snapshot_pet():
+            assert len(created)==1
+            return bytes(cpu.mem_read(rec(created[0]),cap.CHAR_STRIDE))
+        def changed_words(before_bytes,after_bytes):
+            assert len(before_bytes)==len(after_bytes) and len(before_bytes)%4==0
+            return [dict(offset=i,before=struct.unpack_from("<i",before_bytes,i)[0],
+                         after=struct.unpack_from("<i",after_bytes,i)[0])
+                    for i in range(0,len(before_bytes),4)
+                    if before_bytes[i:i+4]!=after_bytes[i:i+4]]
         windows=cap.CODE+((GRANT,GRANT_END),PET_ALLOC)
         if quest_grant:
             windows+=lookup_windows
@@ -211,6 +236,67 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
                 refresh_calls.append(args(1)[0])
                 events.append(dict(kind="native_handler_compliance_entry",actor=args(1)[0],
                     fixed_ai=get(rec(args(1)[0])+cap.WORK_OFFSET+36*4)[0]))
+            if quest_post and addr in (site+5 for site in post_setters):
+                entry=post_pending.pop(addr)
+                entry["changes"]=changed_words(entry.pop("before_bytes"),snapshot_pet())
+                entry["native_return_eax"]=struct.unpack("<i",struct.pack("<I",machine.reg_read(UC_X86_REG_EAX)))[0]
+                post_calls.append(entry)
+            if quest_post and get(sp)[0]-5 in post_setters and addr==post_setters[get(sp)[0]-5]:
+                site=get(sp)[0]-5
+                assert site+5 not in post_pending
+                post_pending[site+5]=dict(kind="native_setter_return",call_va=site,target_va=addr,
+                    first_three_stack_args=list(args(3)),before_bytes=snapshot_pet())
+            if quest_post and get(sp)[0]-5 in post_sinks and addr==post_sinks[get(sp)[0]-5]:
+                site=get(sp)[0]-5
+                entry=dict(kind="controlled_external_adapter",call_va=site,target_va=addr)
+                result=0
+                if addr==0x55ae20:
+                    dest,capacity,fmt=args(3)
+                    assert 0<capacity<=4096 and STACK<=dest<=STACK+0x20000-capacity
+                    template=cstr(fmt,256)
+                    assert len(template)<256
+                    parts=re.split(rb"(%%|%[diusxXc])",template)
+                    values=[]
+                    count=0
+                    for part in parts:
+                        if part==b"%%":
+                            values.append(b"%")
+                        elif re.fullmatch(rb"%[diusxXc]",part):
+                            value=get(sp+16+4*count)[0];count+=1
+                            assert count<=12
+                            if part==b"%s":
+                                payload=cstr(value,256)
+                                assert len(payload)<256
+                            elif part==b"%c":
+                                payload=bytes([value&255])
+                            elif part in (b"%u",b"%x",b"%X"):
+                                payload=part.replace(b"u",b"d")%(value&0xffffffff)
+                            else:
+                                payload=b"%d"%value
+                            values.append(payload)
+                        else:
+                            assert b"%" not in part, "unadmitted format conversion"
+                            values.append(part)
+                    payload=b"".join(values)
+                    output=payload[:capacity-1]
+                    cpu.mem_write(dest,output+b"\0")
+                    formatted[dest]=output
+                    result=len(payload)
+                    entry.update(format_sha256=sha256(template).hexdigest(),
+                                 output_sha256=sha256(output).hexdigest(),argument_count=count,
+                                 capacity=capacity,output_length=len(output))
+                elif addr==0x4387d0:
+                    owner,pointer=args(2)
+                    assert owner==OWNER and pointer in formatted
+                    payload=cstr(pointer,256)
+                    assert payload==formatted[pointer] and re.fullmatch(rb"[KW][0-4]",payload)
+                    entry["status_request"]=payload.decode("ascii")
+                    entry["owner"]=owner
+                # Talk and log are explicit no-effect boundaries, not execution
+                # of the original I/O. The caller instructions remain native.
+                entry["controlled_return"]=result
+                post_calls.append(entry)
+                intercept(result);return
             if quest_grant and addr in observer.adapters and observer.adapters[addr][0]=="atoi":
                 observer.hook(machine,addr,size,None)
                 adapters["quest_atoi"]=adapters.get("quest_atoi",0)+1
@@ -270,7 +356,7 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
             cpu.mem_write(TOKEN,b"1479\0")
             put(sp,STOP,0,OWNER,TOKEN,case_index)
             entry=HANDLER
-            endpoint=refresh_end if quest_refresh else GRANT_CALL+5
+            endpoint=STOP if quest_post else (refresh_end if quest_refresh else GRANT_CALL+5)
         else:
             put(sp,STOP,OWNER,index)
             entry=GRANT
@@ -282,6 +368,9 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
         cpu.hook_del(hh)
         returned=cpu.reg_read(UC_X86_REG_EIP)==endpoint
         result=struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0] if returned else None
+        if quest_post and returned:
+            post_native_handler_return=result
+            assert not post_pending
         if quest_refresh and returned:
             assert len(created)==len(refresh_calls)==1 and created==refresh_calls
             result=created[0]
@@ -405,7 +494,28 @@ def derive(archive,exe,*,quest_grant=False,quest_refresh=False):
             status_projection=status_projection,
             before_slots=slots,after_slots=after,changed_records=changed,owned_fields=owned,
             events=events,blocked=blocked,scripted_rng_calls=rng,adapter_counts=adapters))
+        if quest_post:
+            setters=[x for x in post_calls if x["kind"]=="native_setter_return"]
+            assert returned and not blocked and not post_pending
+            assert all(x["call_va"] in post_setters for x in setters)
+            rows[-1].update(post_compliance_calls=post_calls,
+                native_handler_return_under_controlled_sinks=post_native_handler_return,
+                setter_calls_returned=len(setters),
+                status_notice_native_execution_verified=False)
         print(f"finished native grant: enemy={enemy} returned={returned} blocked={blocked}",file=sys.stderr,flush=True)
+    if quest_post:
+        assert len(rows)==2 and any(r["setter_calls_returned"] for r in rows)
+        return dict(schema="stoneage.pet.recovered25.native_getpet_post_compliance.r1",
+            exe_sha256=sha256(raw).hexdigest(),archive_sha256=cap.ARCHIVE_SHA,
+            literal=1479,template=718,handler_entry=HANDLER,modes=[0,1],
+            cases=rows,native_handler_returned_under_controlled_sinks=True,
+            controlled_notice_talk_log_adapters=True,
+            setter_word_deltas_observed=True,
+            rename_flag_semantics_verified=False,next_exp_field_semantics_verified=False,
+            status_notice_executed=False,outer_quest_gate_verified=False,
+            post_grant_item_event_effects_verified=False,full_original_process_started=False,
+            historical_official_deployment_verified=False,original_assets_published=False,
+            official_closures=0,npc_locked=True)
     if quest_refresh:
         assert len(rows)==2
         return dict(schema="stoneage.pet.recovered25.native_getpet_refresh.r1",
@@ -458,5 +568,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--quest-grant",action="store_true")
     p.add_argument("--quest-refresh",action="store_true")
+    p.add_argument("--quest-post",action="store_true")
     a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,quest_grant=a.quest_grant,
-                                           quest_refresh=a.quest_refresh),sort_keys=True))
+                                           quest_refresh=a.quest_refresh,quest_post=a.quest_post),sort_keys=True))
