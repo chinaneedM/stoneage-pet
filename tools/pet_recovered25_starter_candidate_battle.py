@@ -41,7 +41,7 @@ SHARED=ROOT/".shared-governance"
 
 
 def run(archive,exe):
-    prior=evidence("recovered25-starter-new-game-candidate")
+    prior=evidence("recovered25-starter-new-game-candidate-run")
     assert prior["existing_new_game_port"] and not prior["native_starter_grant_equivalence"]
     masters=SourceStarterMasters.load(archive,exe)
     data,setup=exe.parent/"data",exe.parent/"setup.cf"
@@ -148,7 +148,7 @@ def run(archive,exe):
         resumed=c.continue_game("grown")
         assert resumed.player_state.pets[PetSlot(0)]==pet
     return dict(schema="stoneage.pet.recovered25.starter_candidate_battle.r1",
-        prior_candidate_sha256=sha256((ROOT/"evidence/source-screen/recovered25-starter-new-game-candidate.json").read_bytes()).hexdigest(),
+        prior_candidate_sha256=sha256((ROOT/"evidence/source-screen/recovered25-starter-new-game-candidate-run.json").read_bytes()).hexdigest(),
         starter_enemy=initial.variant_id.value,starter_template=initial.template_id.value,
         new_game_executed=True,source_encounter_and_exp=True,initial_save_reload=True,
         battle_results=reports,grown_save_reload=True,controlled_player_level=35,
