@@ -1,0 +1,97 @@
+{
+  "schema": "stoneage.pet.recovered25.wild_to_owned_capture.receipt.r1",
+  "pr": 386,
+  "source_head": "0b1f598a9dc11a1753c5523f79028e36ffe21e4a",
+  "source_tree": "da30fb7943ed480d73cf46d681bb90a8a679baba",
+  "base_head": "6cd25d5fd56fc803c1f7fb28b2751a3e27700880",
+  "base_tree": "7e2357856f782cc245d1ee748c3e583d55dbc52e",
+  "governance_dependency": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+  "run": 47969077134,
+  "job": 147150243721,
+  "artifact": 16126978662,
+  "zip_bytes": 11881,
+  "zip_sha256": "e973143788dc4221ab996df7728218b041978cd94e8d4fbd40a352ffe2a00131",
+  "raw_bytes": 14150,
+  "raw_sha256": "6a1a8116bc798431ea68cd1354df148aca0d0e336947cd8ac76e362848eabbeb",
+  "raw_git_blob": "5dbd3b9d10ca78baf37e53ea9a36d3d99d42f6c4",
+  "prior_blobs": {
+    "recovered25-wild-birth-preflight.json": "095de82f8c0e2f77c5ceb8e13c89e5b52c57928a",
+    "recovered25-wild-birth-replay.json": "ecd3ec6a70abc5302b717f1c14139e76a0e658bc",
+    "recovered25-wild-creation.json": "25e1315a4ebbe59d8aa439bab0c078389a50c58b",
+    "recovered25-wild-creation-return.json": "e44ebf7174fe4556ca814bbf0c6a8c351cbd0e83"
+  },
+  "cases": {
+    "capturable_get17": {
+      "comparison": {
+        "roll": 1,
+        "score": 88.13749694824219
+      },
+      "success": true,
+      "owned_variable_ai": -4000
+    },
+    "capturable_get55": {
+      "comparison": {
+        "roll": 1,
+        "score": 99.0
+      },
+      "success": true,
+      "owned_variable_ai": -4000
+    },
+    "equal_owner_level": {
+      "comparison": {
+        "roll": 1,
+        "score": 54.13750076293945
+      },
+      "success": true,
+      "owned_variable_ai": -4000
+    },
+    "uncapturable_get100": {
+      "comparison": null,
+      "success": false,
+      "owned_variable_ai": null
+    },
+    "full_roster": {
+      "comparison": {
+        "roll": 1,
+        "score": 99.0
+      },
+      "success": false,
+      "owned_variable_ai": null
+    },
+    "score_rejection": {
+      "comparison": {
+        "roll": 1,
+        "score": -12.862503051757812
+      },
+      "success": false,
+      "owned_variable_ai": null
+    }
+  },
+  "crc_verified": true,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "capture_variable_ai_helper_sha256": "a977d4c61afa57c276be8c01c46b40334796e5bacfe3244d109d88e501eebb6a",
+  "case_count": 6,
+  "failed_attempts": [
+    {
+      "head": "e1146b8feafd4d4365c922270464599c916cd8f6",
+      "run": 47877088831,
+      "job": 146831567109,
+      "observation": "Capture reached the original variable loyalty helper outside the admitted runtime window."
+    },
+    {
+      "head": "0ff10267097a9584aa288ad6c96b32d2ee226ab3",
+      "run": 47968852204,
+      "job": 147149471460,
+      "observation": "Native capture still called the helper at equal levels. The expected absence of an update was wrong."
+    }
+  ],
+  "qualification": "Authenticated preserved mixed25 creator and capture code executed to their actual returns in two controlled CPU contexts. The complete created record was transferred in memory with only battle HP overwritten. All three successful captures kept nine tracked fields and changed persistent VARIABLEAI from 0 to -4000 via the original helper. The matched level-one wild record had the same loyalty result with level-one and level-35 owners. Three refusal fixtures preserved the wild record and roster. GET=100 with PETFLG=0 did not reach score evaluation. Score and roll are controlled observations. Actual master loading, native random generation, equipment and drops, full process startup, network delivery and official deployment remain unverified.",
+  "remaining_scope": "Use exact saved setup.cf and its configured enemybase.txt and enemy.txt from the same archive. Consult the existing R39 and HF50 receipts for file identity rather than rescanning catalogues. Confirm exact compiled loader symbols and a representative loaded row against the authenticated executable before replacing controlled master inputs. Keep same-archive survival separate from official deployment.",
+  "prior_loader_input_receipt": {
+    "path": "research/recovered/STONEAGE-PRESERVED-PET-TEMPLATE-SOURCE-R39.json",
+    "git_blob": "e32b4dcb2fade31eafee4787ccdae0645dc6ac83"
+  },
+  "official_closures": 0,
+  "original_assets_published": false
+}
