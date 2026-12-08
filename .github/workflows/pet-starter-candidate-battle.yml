@@ -1,4 +1,4 @@
-name: PET recovered25 starter owned battle growth
+name: PET recovered25 starter owned battle and basic skills
 on:
   pull_request:
     branches: [main]
@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
       - 'tools/pet_recovered25_starter_selection.py'
       - 'tools/pet_recovered25_starter_owned.py'
+      - 'tools/pet_recovered25_owned_basic_skill.py'
       - 'tools/pet_recovered25_rebirth_shared_session.py'
       - '.github/workflows/pet-starter-candidate-battle.yml'
 permissions:
@@ -36,6 +37,7 @@ jobs:
           test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-25-EXP-PROBE-R1.txt)" = "81198c2c52e8eeb0cc4ff48337bb646ff124227c"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json)" = "a25ae72eb2bf8fc8be7d83be9badb3e74f56d37c"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O22-ONE-PET-SKILL-SOURCE-R1.json)" = "4dbe90fbedd2430fefa19be77686017fa0d68587"
       - name: Install archive extractor
         run: sudo apt-get update && sudo apt-get install -y unar binutils
       # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
@@ -115,7 +117,7 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
-      - name: Run source-backed starter candidate through battle growth and save
+      - name: Replay mounted growth and verify independent pet commands
         working-directory: .shared-governance
         run: |
           set -euo pipefail
@@ -123,8 +125,10 @@ jobs:
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_candidate_battle --owned --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-owned-battle.json
+          cmp /tmp/derived/starter-owned-battle.json "$GITHUB_WORKSPACE/evidence/source-screen/recovered25-starter-owned-battle.json"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_candidate_battle --owned --allied-skills --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/starter-owned-allied-skills.json
       - uses: actions/upload-artifact@v4
         with:
-          name: starter-owned-battle-derived
-          path: /tmp/derived/starter-owned-battle.json
+          name: starter-owned-allied-skills-derived
+          path: /tmp/derived/starter-owned-allied-skills.json
           if-no-files-found: error

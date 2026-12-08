@@ -18,6 +18,7 @@ from tools.pet_recovered25_starter_new_game_candidate import (
 )
 from tools.pet_recovered25_starter_selection import Recovered25StarterSelection
 from tools.pet_recovered25_starter_owned import OwnedStarterPlayerFactory, verified_grant_evidence, GRANT_META
+from tools.pet_recovered25_owned_basic_skill import resolve_owned_basic_skill
 from tools.pet_recovered25_rebirth_shared_session import META, read_owned_pet_loyalty
 from tools.pet_recovered25_loyalty_model import visible_loyalty
 from tools.stoneage_battle_round_model import (
@@ -25,6 +26,7 @@ from tools.stoneage_battle_round_model import (
     OrdinaryAttackRolls,
 )
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_enemy_ai_petskill_bridge import NORMAL_ATTACK, NORMAL_GUARD
 from tools.stoneage_pet_growth_model import PetLevelGrowthRolls, RANK_ROLL_RANGES
 from tools.stoneage_singleplayer_domain import MapPosition, PlayerState, PetSlot, HistoricalStaticData
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file
@@ -36,6 +38,7 @@ from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSession
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_recovered25_encounter_runtime import load_recovered25_encounter_runtime, _area
 from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
+from tools.stoneage_recovered25_petskill_runtime import load_recovered25_petskill_runtime
 from tools.stoneage_encount_chain_probe import parse_encount
 from tools.stoneage_tw10_25_encounter_bridge import active_encounter_area
 
@@ -43,7 +46,132 @@ ROOT=Path(__file__).resolve().parents[1]
 SHARED=ROOT/".shared-governance"
 
 
-def run(archive,exe,*,owned=False):
+def run_allied_skills(coordinator, session, skill_runtime, birth_rolls):
+    """Exercise learned commands on a real allied slot in the offline model."""
+    stack = coordinator.stack
+    slot = PetSlot(0)
+    original = session.player_state.pets[slot]
+    definitions = {
+        skill_runtime.skills[skill.template_id].function_name: skill.template_id
+        for skill in original.skills
+    }
+    assert set(definitions) == {NORMAL_ATTACK, NORMAL_GUARD}
+    attack = definitions[NORMAL_ATTACK]
+    guard = definitions[NORMAL_GUARD]
+    group = stack.request_encounter_group(session, group_roll=100)
+    assert (group.area_index, group.group_id) == (21, 89)
+    battle = coordinator.start_group_battle(
+        session, group, entry_count_roll=1, selection_rolls=(0,),
+        birth_rolls=(EnemyBirthRolls(1, (0, 0, 0, 0), birth_rolls),),
+        allied_pet_slots=(slot.value,),
+    )
+    pet, = battle.battle.allied_pets
+    opponent, = battle.spawned_enemies
+    enemy = opponent.participant
+    assert battle.battle.ride_pet is None and (opponent.variant.enemy_id, enemy.level) == (120, 3)
+    pid, eid = pet.participant_id, enemy.participant_id
+    battle = coordinator.begin_persistent_group_battle(battle, slots={"player": 0, pid: 5, eid: 10})
+    elements = ("earth", "water", "fire", "wind")
+    profiles = {
+        "player": BattleCombatProfile(100, 0, 0, 0, 0, 0),
+        pid: BattleCombatProfile(pet.quick, 0, *(original.state[key] for key in elements)),
+        eid: BattleCombatProfile(enemy.quick, 0, *(getattr(opponent.template, key) for key in elements)),
+    }
+    rolls = OrdinaryAttackRolls(
+        dodge_roll_1_10000=10000, critical_roll_1_10000=10000, damage_roll=0,
+        guard_roll_1_100=1, minimum_damage_roll_0_1=0,
+    )
+    wait = BattleCommand(BATTLE_COM_WAIT)
+
+    def resolve(context, pet_command, enemy_command, attacker, attack_rolls):
+        return coordinator.resolve_persistent_attack_wait_round(
+            context, commands={"player": wait, pid: pet_command, eid: enemy_command},
+            initiative_random_subtracts={actor: 0 for actor in profiles},
+            profiles=profiles, attack_rolls={attacker: attack_rolls}, defense_profile="newpower_70pct",
+        )
+
+    # Negative controls distinguish an owned learned skill from a valid
+    # definition elsewhere in the source table and from an invalid target.
+    unlearned = next(key for key in skill_runtime.skills if key > 0 and key not in (attack, guard))
+    for invalid, target, message in (
+        (unlearned, eid, "current learned roster"),
+        (attack, "player", "living enemy target"),
+    ):
+        try:
+            resolve_owned_basic_skill(battle, pet_slot=slot, skill_id=invalid, runtime=skill_runtime, enemy_id=target)
+        except ValueError as error:
+            assert message in str(error)
+        else:
+            raise AssertionError("invalid allied pet command was accepted")
+
+    actor, guard_command = resolve_owned_basic_skill(battle, pet_slot=slot, skill_id=guard, runtime=skill_runtime)
+    assert actor == pid
+    enemy_attack = BattleCommand(BATTLE_COM_ATTACK, command2=5)
+    _, waiting = resolve(battle, wait, enemy_attack, eid, rolls)
+    current, guarding = resolve(battle, guard_command, enemy_attack, eid, rolls)
+    assert waiting.after.hp_by_participant_id[pid] < pet.hp
+    assert guarding.after.hp_by_participant_id[pid] == pet.hp
+    assert guarding.after.last_commands[pid] == guard_command
+    assert guarding.after.hp_by_participant_id["player"] == battle.battle.player.hp
+
+    damage = []
+    # A legitimate full-health opponent must be defeated by the pet alone.
+    pet_rolls = replace(rolls, minimum_damage_roll_0_1=1)
+    for _ in range(enemy.hp):
+        actor, attack_command = resolve_owned_basic_skill(
+            current, pet_slot=slot, skill_id=attack, runtime=skill_runtime, enemy_id=eid,
+        )
+        assert actor == pid
+        current, result = resolve(current, attack_command, wait, pid, pet_rolls)
+        before_hp = result.before.hp_by_participant_id[eid]
+        after_hp = result.after.hp_by_participant_id[eid]
+        assert before_hp > after_hp and result.after.last_commands[pid] == attack_command
+        assert result.after.last_commands["player"] == wait
+        damage.append(before_hp - after_hp)
+        if result.after.result == "victory":
+            break
+    assert result.after.result == "victory" and sum(damage) == enemy.hp
+    award = result.after.pending_exp_by_participant_id[pid]
+    assert award > 0
+    exp = stack.exp_runtime
+    remaining = original.state["exp"] + award
+    level = original.state["level"]
+    while remaining >= exp.threshold(level):
+        remaining -= exp.threshold(level)
+        level += 1
+    growth = (PetLevelGrowthRolls(birth_rolls, RANK_ROLL_RANGES[original.growth.pet_rank][0]),) * (
+        level - original.state["level"]
+    )
+    settled = coordinator.settle_persistent_group_battle_with_recovered25_exp(
+        current, pet_level_growth_rolls_by_slot={slot.value: growth},
+    )
+    pet_after = settled.player_state.pets[slot]
+    assert (pet_after.state["level"], pet_after.state["exp"], pet_after.state["max_exp"]) == (
+        level, remaining, exp.threshold(level),
+    )
+    assert pet_after.skills == original.skills and pet_after.state[META] == original.state[META]
+    coordinator.save_game("allied-victory", settled)
+    assert coordinator.continue_game("allied-victory").player_state.pets[slot] == pet_after
+
+    return dict(
+        schema="stoneage.pet.recovered25.owned_allied_basic_skills.r1",
+        starter_enemy=original.variant_id.value, starter_template=original.template_id.value,
+        allied_pet_slot=slot.value, opponent=opponent.variant.enemy_id, opponent_level=enemy.level,
+        source_callback_skill_ids=definitions,
+        waiting_hp=waiting.after.hp_by_participant_id[pid], guarding_hp=guarding.after.hp_by_participant_id[pid],
+        enemy_starting_hp=enemy.hp, pet_attack_hp_losses=damage, pet_award=award,
+        final_level=level, final_exp=remaining, owner_and_learned_skills_retained=True,
+        unknown_skill_and_allied_target_rejected=True, save_reload=True,
+        controlled_map_placement=True, controlled_profiles_and_rolls=True,
+        full_original_process_started=False, historical_official_deployment_verified=False,
+        stable_encounter_admission=False, native_owned_skill_execution_verified=False,
+        original_assets_published=False, official_closures=0, npc_locked=True,
+    )
+
+
+def run(archive,exe,*,owned=False,allied_skills=False):
+    if allied_skills and not owned:
+        raise ValueError("allied skill validation requires the owned starter")
     if owned:
         verified_grant_evidence()
     owner={"index":1,"key":"local-battle-owner","name":"battle-player"}
@@ -152,6 +280,11 @@ def run(archive,exe,*,owned=False):
         if owned: check_owner(s,"initial_reload")
         # Explicit test placement, not a historical route.
         s=replace(s,player_position=position)
+        if allied_skills:
+            skill_source=json.loads((SHARED/"research/recovered/STONEAGE-O22-ONE-PET-SKILL-SOURCE-R1.json").read_bytes())
+            assert digest(data/"petskill.txt")==skill_source["source_files"]["petskill.txt"]["sha256"]
+            skill_runtime=load_recovered25_petskill_runtime(data_dir=data,setup=setup)
+            return run_allied_skills(c,s,skill_runtime,birth_rolls)
         reports=[]
         for _ in range(8):
             before=s.player_state.pets[PetSlot(0)]
@@ -249,4 +382,5 @@ def run(archive,exe,*,owned=False):
 if __name__=="__main__":
     p=ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--owned",action="store_true")
-    a=p.parse_args();print(json.dumps(run(a.archive,a.exe,owned=a.owned),sort_keys=True))
+    p.add_argument("--allied-skills",action="store_true")
+    a=p.parse_args();print(json.dumps(run(a.archive,a.exe,owned=a.owned,allied_skills=a.allied_skills),sort_keys=True))
