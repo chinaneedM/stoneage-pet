@@ -44,13 +44,13 @@ jobs:
           test "$(git -C .shared-governance hash-object tools/stoneage_recovered25_enemy_exp_binary_preflight.py)" = "917bd1fbde2e9cb8ca9abc92b93e528d4b8227bb"
       - name: Install archive extractor
         run: sudo apt-get update && sudo apt-get install -y unar binutils
-      # Exact existing extraction recipe from governance 46eb236dc5722b808f5d3f8a8ecba273fc924e3f.
+      # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
           mkdir -p /tmp/sa25
           python3 - <<'PY'
-          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          import hashlib,html,json,re,http.cookiejar,urllib.error,urllib.parse,urllib.request
           from pathlib import Path
           ua='Mozilla/5.0'
           expected={
@@ -66,12 +66,22 @@ jobs:
               'https://www.mediafire.com/api/1.5/file/get_info.php',
               data=data,headers={'User-Agent':ua}
             )
-            with op.open(req,timeout=60) as r:
-              info=json.load(r)['response']['file_info']
-            if str(info.get('hash','')).lower()!=expected[key]:
-              raise SystemExit('metadata hash changed')
+            try:
+              with op.open(req,timeout=60) as r:
+                info=json.load(r)['response']['file_info']
+            except urllib.error.HTTPError as error:
+              if error.code not in (500,502,503,504,520,521,522,523,524):
+                raise
+              # Public pages are already recorded in the accepted Scene18 receipt.
+              # The downloaded part and joined archive still must match their pinned hashes.
+              print(f'Metadata API HTTP {error.code}; using recorded public file page for part {suffix}', flush=True)
+              page_url=f'https://www.mediafire.com/file/{key}/'
+            else:
+              if str(info.get('hash','')).lower()!=expected[key]:
+                raise SystemExit('metadata hash changed')
+              page_url=info['links']['normal_download']
             with op.open(
-              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              urllib.request.Request(page_url,headers={'User-Agent':ua}),
               timeout=60
             ) as r:
               page=r.read().decode('utf-8','replace'); ref=r.geturl()
