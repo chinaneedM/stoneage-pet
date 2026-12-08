@@ -1,0 +1,679 @@
+{
+  "accepted_creation_return_sha256": "7ee419e495cd7f7dab73a41da7f01b5250f6eb9d59d6d14a5ab5af9f5384501d",
+  "actual_master_loader_executed": false,
+  "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "battle_injury_overlay_only_on_wild_record": true,
+  "capture_variable_ai_helper_sha256": "a977d4c61afa57c276be8c01c46b40334796e5bacfe3244d109d88e501eebb6a",
+  "case_count": 6,
+  "cases": [
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 32
+      },
+      "capture_comparison": {
+        "roll": 1,
+        "score": 88.13749694824219
+      },
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ],
+        [
+          "create",
+          1,
+          12
+        ],
+        [
+          "find_carried_slot",
+          1
+        ],
+        [
+          "default_template",
+          31010
+        ],
+        [
+          "allocate",
+          2
+        ],
+        [
+          "max_exp_helper",
+          5,
+          1
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ],
+        [
+          "compliance_after",
+          5,
+          1,
+          0,
+          32,
+          0
+        ],
+        [
+          "work_write",
+          5,
+          83,
+          1
+        ],
+        [
+          "attach",
+          1,
+          2,
+          5
+        ],
+        [
+          "owner_string_write",
+          5,
+          3,
+          "OwnerAccount"
+        ],
+        [
+          "owner_string_write",
+          5,
+          4,
+          "OwnerName"
+        ],
+        [
+          "status_request",
+          1,
+          "K2"
+        ],
+        [
+          "status_request",
+          1,
+          "W2"
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ]
+      ],
+      "capture_modifier": 1,
+      "case": "capturable_get17",
+      "entry_work": {
+        "capture_default": 17,
+        "max_hp": 32,
+        "pet_flag": 1,
+        "quick": 6,
+        "tactics": 2
+      },
+      "native_source_sha256": "2cb5320af6887d71ff5e238a3c3ee9f4e8569d8c25b9237647a97a866ad2f6e4",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 303569178,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 1,
+          "strength": 520,
+          "template": 88,
+          "toughness": 540,
+          "variable_ai": -4000,
+          "vital": 400
+        },
+        "fixed_ai": 60,
+        "index": 5,
+        "owner_index": 1,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 35,
+      "prior_case": 4,
+      "record_bytes": 9380,
+      "result": true,
+      "source_fields": {
+        "allocpoint": 303569178,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 1,
+        "strength": 520,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "c31f7a9787be60135529cc91b450ab8443dec7928537ca705babb365403297f6",
+      "variable_ai_updates": [
+        {
+          "after": -4000,
+          "before": 0,
+          "character": 5,
+          "delta": -4000
+        }
+      ],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 29
+      },
+      "capture_comparison": {
+        "roll": 1,
+        "score": 99.0
+      },
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ],
+        [
+          "create",
+          1,
+          12
+        ],
+        [
+          "find_carried_slot",
+          1
+        ],
+        [
+          "default_template",
+          31010
+        ],
+        [
+          "allocate",
+          2
+        ],
+        [
+          "max_exp_helper",
+          5,
+          1
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ],
+        [
+          "compliance_after",
+          5,
+          1,
+          0,
+          29,
+          0
+        ],
+        [
+          "work_write",
+          5,
+          83,
+          1
+        ],
+        [
+          "attach",
+          1,
+          2,
+          5
+        ],
+        [
+          "owner_string_write",
+          5,
+          3,
+          "OwnerAccount"
+        ],
+        [
+          "owner_string_write",
+          5,
+          4,
+          "OwnerName"
+        ],
+        [
+          "status_request",
+          1,
+          "K2"
+        ],
+        [
+          "status_request",
+          1,
+          "W2"
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ]
+      ],
+      "capture_modifier": 1,
+      "case": "capturable_get55",
+      "entry_work": {
+        "capture_default": 55,
+        "max_hp": 29,
+        "pet_flag": 1,
+        "quick": 5,
+        "tactics": 3
+      },
+      "native_source_sha256": "c3563526f8aa9e182f83aca6b4c616134befb722c6ad31063760e964bacb5e55",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 303240213,
+          "dexterity": 500,
+          "level": 1,
+          "modai": -7,
+          "petrank": 4,
+          "strength": 420,
+          "template": 88,
+          "toughness": 440,
+          "variable_ai": -4000,
+          "vital": 400
+        },
+        "fixed_ai": 60,
+        "index": 5,
+        "owner_index": 1,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 35,
+      "prior_case": 16,
+      "record_bytes": 9380,
+      "result": true,
+      "source_fields": {
+        "allocpoint": 303240213,
+        "dexterity": 500,
+        "level": 1,
+        "modai": -7,
+        "petrank": 4,
+        "strength": 420,
+        "template": 88,
+        "toughness": 440,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "679bb3c6a3830c815d7459845a478d97d8f7659c69130637aa504ab005a6cff9",
+      "variable_ai_updates": [
+        {
+          "after": -4000,
+          "before": 0,
+          "character": 5,
+          "delta": -4000
+        }
+      ],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 32
+      },
+      "capture_comparison": {
+        "roll": 1,
+        "score": 54.13750076293945
+      },
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ],
+        [
+          "create",
+          1,
+          12
+        ],
+        [
+          "find_carried_slot",
+          1
+        ],
+        [
+          "default_template",
+          31010
+        ],
+        [
+          "allocate",
+          2
+        ],
+        [
+          "max_exp_helper",
+          5,
+          1
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ],
+        [
+          "compliance_after",
+          5,
+          1,
+          0,
+          32,
+          0
+        ],
+        [
+          "work_write",
+          5,
+          83,
+          1
+        ],
+        [
+          "attach",
+          1,
+          2,
+          5
+        ],
+        [
+          "owner_string_write",
+          5,
+          3,
+          "OwnerAccount"
+        ],
+        [
+          "owner_string_write",
+          5,
+          4,
+          "OwnerName"
+        ],
+        [
+          "status_request",
+          1,
+          "K2"
+        ],
+        [
+          "status_request",
+          1,
+          "W2"
+        ],
+        [
+          "compliance_before",
+          5,
+          1,
+          0
+        ]
+      ],
+      "capture_modifier": 1,
+      "case": "equal_owner_level",
+      "entry_work": {
+        "capture_default": 17,
+        "max_hp": 32,
+        "pet_flag": 1,
+        "quick": 6,
+        "tactics": 2
+      },
+      "native_source_sha256": "2cb5320af6887d71ff5e238a3c3ee9f4e8569d8c25b9237647a97a866ad2f6e4",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5473768,
+        5472764
+      ],
+      "owned": {
+        "birth_fields": {
+          "allocpoint": 303569178,
+          "dexterity": 600,
+          "level": 1,
+          "modai": -7,
+          "petrank": 1,
+          "strength": 520,
+          "template": 88,
+          "toughness": 540,
+          "variable_ai": -4000,
+          "vital": 400
+        },
+        "fixed_ai": 60,
+        "index": 5,
+        "owner_index": 1,
+        "roster": [
+          3,
+          4,
+          5,
+          6,
+          -1
+        ]
+      },
+      "owner_level": 1,
+      "prior_case": 4,
+      "record_bytes": 9380,
+      "result": true,
+      "source_fields": {
+        "allocpoint": 303569178,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 1,
+        "strength": 520,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "c31f7a9787be60135529cc91b450ab8443dec7928537ca705babb365403297f6",
+      "variable_ai_updates": [
+        {
+          "after": -4000,
+          "before": 0,
+          "character": 5,
+          "delta": -4000
+        }
+      ],
+      "wild_in_use_after": 0
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 31
+      },
+      "capture_comparison": null,
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ]
+      ],
+      "capture_modifier": 1,
+      "case": "uncapturable_get100",
+      "entry_work": {
+        "capture_default": 100,
+        "max_hp": 31,
+        "pet_flag": 0,
+        "quick": 6,
+        "tactics": 7
+      },
+      "native_source_sha256": "1f712b97073244f0f9f488eee8efde91ea62d550b4c1f8eb52d0ebdd65c283d9",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5472697,
+        5472764
+      ],
+      "owned": null,
+      "owner_level": 35,
+      "prior_case": 8,
+      "record_bytes": 9380,
+      "result": false,
+      "source_fields": {
+        "allocpoint": 303241498,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 2,
+        "strength": 420,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "44168975e4663f1e1cdcf489529615f0472471c7e3fa83aebcf544fba9a795bf",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 1
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 29
+      },
+      "capture_comparison": {
+        "roll": 1,
+        "score": 99.0
+      },
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ],
+        [
+          "create",
+          1,
+          12
+        ],
+        [
+          "find_carried_slot",
+          1
+        ]
+      ],
+      "capture_modifier": 1,
+      "case": "full_roster",
+      "entry_work": {
+        "capture_default": 55,
+        "max_hp": 29,
+        "pet_flag": 1,
+        "quick": 5,
+        "tactics": 3
+      },
+      "native_source_sha256": "c3563526f8aa9e182f83aca6b4c616134befb722c6ad31063760e964bacb5e55",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5472764
+      ],
+      "owned": null,
+      "owner_level": 35,
+      "prior_case": 16,
+      "record_bytes": 9380,
+      "result": false,
+      "source_fields": {
+        "allocpoint": 303240213,
+        "dexterity": 500,
+        "level": 1,
+        "modai": -7,
+        "petrank": 4,
+        "strength": 420,
+        "template": 88,
+        "toughness": 440,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "679bb3c6a3830c815d7459845a478d97d8f7659c69130637aa504ab005a6cff9",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 1
+    },
+    {
+      "battle_overlay": {
+        "hp_after": 1,
+        "hp_before": 32
+      },
+      "capture_comparison": {
+        "roll": 1,
+        "score": -12.862503051757812
+      },
+      "capture_events": [
+        [
+          "work_write",
+          1,
+          32,
+          0
+        ]
+      ],
+      "capture_modifier": -100,
+      "case": "score_rejection",
+      "entry_work": {
+        "capture_default": 17,
+        "max_hp": 32,
+        "pet_flag": 1,
+        "quick": 6,
+        "tactics": 2
+      },
+      "native_source_sha256": "2cb5320af6887d71ff5e238a3c3ee9f4e8569d8c25b9237647a97a866ad2f6e4",
+      "original_capture_entry_milestones": [
+        5472480,
+        5472654,
+        5474009,
+        5474762,
+        5472697,
+        5472764
+      ],
+      "owned": null,
+      "owner_level": 35,
+      "prior_case": 4,
+      "record_bytes": 9380,
+      "result": false,
+      "source_fields": {
+        "allocpoint": 303569178,
+        "dexterity": 600,
+        "level": 1,
+        "modai": -7,
+        "petrank": 1,
+        "strength": 520,
+        "template": 88,
+        "toughness": 540,
+        "variable_ai": 0,
+        "vital": 400
+      },
+      "transfer_sha256": "c31f7a9787be60135529cc91b450ab8443dec7928537ca705babb365403297f6",
+      "variable_ai_updates": [],
+      "wild_in_use_after": 1
+    }
+  ],
+  "complete_native_record_transfer": true,
+  "equipment_or_drop_cases_verified": false,
+  "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "full_native_capture_entry_executed": true,
+  "full_original_process_started": false,
+  "historical_official_deployment_verified": false,
+  "network_delivery_verified": false,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "schema": "stoneage.pet.recovered25.wild_to_owned_capture.r1",
+  "separate_controlled_cpu_contexts": true
+}
