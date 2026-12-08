@@ -22,7 +22,7 @@ OBJECT_CURSOR = 0x5AB240
 OBJECT_ALLOCATOR = (0x416B80, 0x416CB0)
 
 
-def derive(archive, executable, *, joined_map=False, post_notice=False):
+def derive(archive, executable, *, joined_map=False, post_notice=False, post_getchar=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -43,6 +43,10 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
     assert entries[START][0] == "PET_dropPetFollow"
     admitted = {"PET_dropPetFollow", "CHAR_getWorkInt", "CHAR_getCharPet", "CHAR_CHECKINDEX", "CHAR_getInt",
                 "CHAR_getIntStrict", "CHAR_getDX", "CHAR_getDY", "CHAR_setWorkInt", "CHAR_setCharPet", "CHAR_setInt"}
+    if post_getchar:
+        assert post_notice
+        admitted.add("CHAR_getChar")
+        assert sha256(take(0x42dc30,0xc0)).hexdigest()=="57e2e5b4e4b4cf151a0dfb670e09da802c3baa1784f415f910c09531b7983aa1"
     windows = [(address, min(end for end in starts[section] if end > address))
                for address, (name, section) in entries.items() if name in admitted]
     cs = Cs(CS_ARCH_X86, CS_MODE_32)
@@ -57,6 +61,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
                     if ins.mnemonic == "call" and ins.operands[0].type == X86_OP_IMM}
 
     map_return_sites = {ret for (addr, ret), name in direct_calls.items() if name == "MAP_addNewObj" and addr == MAP_START}
+    getter_return_sites={ret for (addr,ret),name in direct_calls.items() if name=="CHAR_getChar" and addr==0x42dc30}
+    if post_getchar:assert len(getter_return_sites)==4
     assert map_return_sites
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
@@ -85,6 +91,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
         tile = mf.TILES+4*(122*mf.WIDTH+121)
         map_returns, map_writes = [], []
         notices, next_dependencies = [], []
+        getter_reads, pending_getters = [], {}
         if map_mode is not None:
             assert native_object
             admitted_windows.append((MAP_START, MAP_END))
@@ -111,6 +118,15 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
         put(owner+ROSTER, -1, -1, -1, -1, PET if has_pet else -1)
         put(owner+4+4*4, 20, 120, 121, 3)
         put(owner+4+0x57*4, -1)
+        if post_getchar:
+            for actor in (OWNER,PET):
+                for field in range(7):
+                    cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,
+                                  f"actor{actor}-field{field}".encode().ljust(64,b"\0"))
+            for actor,field,value in ((OWNER,2,b"account-alpha"),(OWNER,0,b"name-beta"),
+                                      (PET,3,b"account-alpha"),(PET,4,b"name-beta"),
+                                      (PET,6,b"123456789i240")):
+                cpu.mem_write(POOL+actor*stride+capture.STRINGS_OFFSET+field*64,value.ljust(64,b"\0"))
         before = bytes(cpu.mem_read(POOL, pool_bytes))
         sp = STACK+0xD000
         put(sp, STOP, OWNER, ROSTER_SLOT, -1, -1, -1)
@@ -130,6 +146,19 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
                 raise ValueError(f"native write outside follow fixture at {address:#x}")
 
         def dispatch(machine, address, size, _data):
+            if post_getchar and address in pending_getters:
+                row=pending_getters.pop(address)
+                pointer=machine.reg_read(UC_X86_REG_EAX)
+                assert pointer==POOL+row["actor"]*stride+capture.STRINGS_OFFSET+64*row["field"]
+                row["returned_pointer"]=pointer
+                row["value_hex"]=bytes(cpu.mem_read(pointer,64)).split(b"\0",1)[0].hex()
+                getter_reads.append(row)
+            if post_getchar and address==0x42dc30:
+                cur=machine.reg_read(UC_X86_REG_ESP)
+                ret,source,line,actor,field=get(cur,5)
+                assert ret in getter_return_sites and ret not in pending_getters
+                assert actor in (OWNER,PET) and 0<=field<=6
+                pending_getters[ret]={"return_site":ret,"source_pointer":source,"source_line":line,"actor":actor,"field":field}
             if map_mode is not None and address in map_return_sites:
                 map_returns.append(struct.unpack("<i", struct.pack("<I", machine.reg_read(UC_X86_REG_EAX)))[0])
             if any(lo <= address and address+size <= hi for lo, hi in admitted_windows):
@@ -204,6 +233,15 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
             result.update(controlled_first_notification=notices, next_dependencies=next_dependencies,
                           owner_follow_work=get(owner+work+0x74*4)[0],
                           pet_object_work=get(pet+work+0x46*4)[0])
+        if post_getchar:
+            assert not pending_getters
+            result["native_getter_reads"]=getter_reads
+            if boundary==["LogPet"]:
+                # Capture the stack as observed. Do not infer the LogPet ABI
+                # or execute the logging side effect.
+                cur=cpu.reg_read(UC_X86_REG_ESP)
+                assert STACK<=cur<=STACK+0x10000-52
+                result["log_boundary_raw_words"]=list(get(cur+4,12))
         return result
 
     if post_notice:
@@ -220,6 +258,20 @@ def derive(archive, executable, *, joined_map=False, post_notice=False):
             left, right = (cases[f"{mode}_notice{ret}"] for ret in (0, 1))
             keys = ("writes", "next_dependencies", "native_return", "owner_follow_work", "pet_object_work", "tile_object_ids", "owner_roster")
             compared[mode] = {key: left[key] == right[key] for key in keys}
+        if post_getchar:
+            prior=json.loads((Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-follow-post-notice.json").read_bytes())
+            assert prior["archive_sha256"]==capture.ARCHIVE_SHA and prior["executable_sha256"]==capture.EXE_SHA
+            successful=("empty_notice0","empty_notice1","occupied_notice0","occupied_notice1")
+            failed=("duplicate_no_notification","allocation_failure_no_notification")
+            state_keys=("writes","owner_roster","owner_follow_work","pet_object_work","tile_object_ids","object_flags","pet_floor_and_position","map_writes","native_map_returns")
+            gates={"four_actual_getters_then_log_boundary":all(cases[k]["stopped_before"]=="LogPet" and len(cases[k]["native_getter_reads"])==4 for k in successful),
+                   "prior_state_and_map_writes_identical":all(all(cases[k][q]==prior["cases"][k][q] for q in state_keys) for k in cases),
+                   "failure_never_reaches_getter":all(not cases[k]["native_getter_reads"] and cases[k]["native_return"]==0 for k in failed),
+                   "notification_return_differential":all(all(v.values()) for v in compared.values())}
+            return {"schema":"stoneage.pet.recovered25.native_follow_post_getchar.r1","archive_sha256":capture.ARCHIVE_SHA,
+                    "executable_sha256":capture.EXE_SHA,"window_sha256":window_sha,"cases":cases,"gates":gates,
+                    "notification_return_controlled":True,"original_log_executed":False,"original_notification_executed":False,
+                    "log_abi_unproven":True,"live_world_map_link_created":False,"official_closures":0,"npc_locked":True}
         return {"schema": "stoneage.pet.recovered25.native_follow_post_notice.r1",
                 "archive_sha256": capture.ARCHIVE_SHA, "executable_sha256": capture.EXE_SHA,
                 "window_sha256": window_sha, "cases": cases, "notice_return_differential": compared,
@@ -279,6 +331,9 @@ if __name__ == "__main__":
     parser.add_argument("--exe", type=Path, required=True)
     parser.add_argument("--joined-map", action="store_true")
     parser.add_argument("--post-notice", action="store_true")
+    parser.add_argument("--post-getchar",action="store_true")
     args = parser.parse_args()
-    assert not (args.joined_map and args.post_notice)
-    print(json.dumps(derive(args.archive, args.exe, joined_map=args.joined_map, post_notice=args.post_notice), sort_keys=True))
+    assert sum((args.joined_map,args.post_notice,args.post_getchar))<=1
+    result=derive(args.archive,args.exe,joined_map=args.joined_map,post_notice=args.post_notice or args.post_getchar,post_getchar=args.post_getchar)
+    print(json.dumps(result,sort_keys=True),flush=True)
+    if args.post_getchar:assert all(result["gates"].values()),result["gates"]
