@@ -213,11 +213,10 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
     captured = session.player_state.pets[new_slot]
     origin = session.player_position
     assert (captured.state["level"], captured.state["hp"], captured.state["exp"]) == (1, 11, 0)
-    charm = session.player_state.character.fields["charm"]
-
     def loyalty(current):
         return read_owned_pet_loyalty(current, slot=new_slot, owner=owner,
-            effective_charm=charm, enemybase_runtime=stack.enemybase_runtime)
+            effective_charm=current.player_state.character.fields["charm"],
+            enemybase_runtime=stack.enemybase_runtime)
 
     initial_loyalty = loyalty(session)
     reports = []
@@ -226,6 +225,7 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
         critical_roll_1_10000=10000, damage_roll=0, minimum_damage_roll_0_1=1)
     for _ in range(8):
         before = session.player_state.pets[new_slot]
+        player_before = session.player_state.character.fields
         group = stack.request_encounter_group(session, group_roll=100)
         assert (group.area_index, group.group_id) == (21, 89)
         ctx = coordinator.start_group_battle(session, group, entry_count_roll=1,
@@ -282,7 +282,13 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
                 "internal_vital", "internal_strength", "internal_toughness", "internal_dexterity"))
         assert session.player_state.pets[PetSlot(0)] == initial
         assert session.player_position == origin
-        reports.append(dict(enemy_variant=120, enemy_level=3, full_hp=enemy.hp,
+        player_after = session.player_state.character.fields
+        assert player_after["level"] >= player_before["level"]
+        assert player_after["free_stat_points"] >= player_before["free_stat_points"]
+        reports.append(dict(player_level=player_after["level"], player_exp=player_after["exp"],
+            player_charm=player_after["charm"], player_free_stat_points=player_after["free_stat_points"],
+            player_duel_point_like_state=player_after["duel_point_like_state"],
+            enemy_variant=120, enemy_level=3, full_hp=enemy.hp,
             actual_round_losses=losses, reward=reward, pet_award=award,
             level=level, exp=remainder, next_threshold=exp.threshold(level), levels_gained=gains))
         if gains:
@@ -324,6 +330,8 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
             "name": owner["name"], "level": 1, "exp": 0, "max_exp": masters.exp.threshold(1),
             "hp": 40, "max_hp": 40, "attack": 10, "defense": 10, "quick": 10, "mp": 0, "max_mp": 0,
             "transmigrations": 0, "charm": 50,
+            # Explicit local test-character state, not a historical new-game stat claim.
+            "free_stat_points": 0, "duel_point_like_state": 0,
         })))
 
     starter = OwnedStarterPlayerFactory(
