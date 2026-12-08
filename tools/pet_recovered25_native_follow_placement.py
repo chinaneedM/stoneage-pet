@@ -153,6 +153,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         cpu.reg_write(UC_X86_REG_ESP, sp)
         cpu.reg_write(UC_X86_REG_EFLAGS, 2)
         writes, interactions, boundary = [], Counter(), []
+        tail_fd_calls=[]
 
         def require_fixture_write(_machine, _access, address, size, value, _data):
             if POOL <= address and address+size <= POOL+pool_bytes:
@@ -223,6 +224,18 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                     machine.reg_write(UC_X86_REG_ESP, cur+4)
                     machine.reg_write(UC_X86_REG_EIP, ret)
                     return
+                # Second placement uses the first-free roster slot (0), unlike
+                # the historical isolated slot-4 fixture. Qualify only the
+                # actual source-derived call pair observed in failed CI.
+                if shared_mode and name=="getfdFromCharaIndex" and address==4237840 and ret==4627698:
+                    assert active_slot==0 and get(cur+4)[0]==OWNER
+                    assert not tail_fd_calls
+                    tail_fd_calls.append({**info, "controlled_return": 23,
+                                          "scope": "synthetic descriptor; no socket or original getter"})
+                    machine.reg_write(UC_X86_REG_EAX,23)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
                 if post_log and name=="LogPet" and address==4293136 and ret==4627198:
                     assert not controlled_logs and len(getter_reads)==4
                     words=list(get(cur+4,12))
@@ -283,6 +296,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         if post_log:result["controlled_logs"]=controlled_logs
         if shared_mode:
             result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
+            result["controlled_tail_fd_calls"]=tail_fd_calls
+            result["source_tail_instructions"]=[{"address":ins.address,"mnemonic":ins.mnemonic,"operands":ins.op_str} for ins in cs.disasm(take(4627698,END-4627698),4627698)]
             return cpu,result
         return result
 
