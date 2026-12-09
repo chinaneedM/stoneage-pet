@@ -25,7 +25,7 @@ ROSTER, ITEMS = 0x1CBC, 0x4C0
 NATIVE_NAMES = {
     "CHAR_ItemUse", "ITEM_petFollow", "CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX",
     "CHAR_CHECKITEMINDEX", "CHAR_getInt", "CHAR_getIntStrict", "CHAR_getWorkInt",
-    "CHAR_setWorkInt", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getCharPetElement",
+    "CHAR_setWorkInt", "CHAR_getFlg", "CHAR_getChar", "CHAR_getCharPet", "CHAR_getCharPetElement",
     "CHAR_getItemIndex", "CHAR_CHECKJOINENEMY", "CHAR_getDX", "CHAR_getDY",
     "ITEM_CHECKINDEX", "ITEM_getInt", "ITEM_getChar", "ITEM_getFunctionPointer",
 }
@@ -104,6 +104,9 @@ def observe_dispatch(cpu, take, raw, old_names, callback, item_index,
             put(actor+4+10*4,100,10)
             put(actor+ITEMS,*([-1]*20))
             put(actor+ROSTER,*([-1]*5))
+            for field in range(7):
+                cpu.mem_write(actor+capture.STRINGS_OFFSET+64*field,
+                              f'actor{index}-field{field}'.encode().ljust(64,b'\0'))
         put(owner+work,battle)
         put(owner+work+0x74*4,follower)
         put(owner+ROSTER,*([-1]*4+[TARGET if owned else -1]))
@@ -205,7 +208,8 @@ def observe_dispatch(cpu, take, raw, old_names, callback, item_index,
     }
     cpu.mem_write(item_pool,original_items)
     cpu.mem_write(count_global,original_count)
-    return {"schema":"stoneage.pet.recovered25.native_follow_dispatch.r1",
+    return {"schema":"stoneage.pet.recovered25.native_follow_dispatch.r2",
+            "prior_r1":{"artifact_id":16249532998,"raw_blob":"c388a0d7ff15421b50831319c2e4d1fd0a82af91","raw_sha256":"9aa53034ceec3e1a29d50973a79c00f83d40d7f9fa7b241c83c8ec90258c06ce","returned":1,"stopped_before_CHAR_getChar":7},
             "native_windows":{str(a):w for a,w in windows.items()},
             "item_id":19624,"source_item_native_factory_used":True,
             "cases":cases,"case_counts":{"total":len(cases),
