@@ -372,8 +372,8 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
     return report
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False, quest_reward_training=False, follow_source_route=False):
-    if follow_source_route and (capture or combat_capture or training or allied_training or quest_reward_training):
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False, quest_reward_training=False, follow_source_route=False, follow_source_warp=False):
+    if (follow_source_route or follow_source_warp) and (capture or combat_capture or training or allied_training or quest_reward_training or (follow_source_route and follow_source_warp)):
         raise ValueError('choose one replay mode')
     if allied_training:
         training = True
@@ -418,6 +418,9 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
         path, trigger_steps, (area, group, variant, rolls) = plan_encounter_walk(coordinator, session, candidates)
         print(f"Replaying {len(path)} approach steps before the encounter rolls", file=sys.stderr, flush=True)
 
+        if follow_source_warp:
+            from tools.pet_recovered25_source_map_active_warp import exercise
+            return exercise(coordinator, session, owner, masters.templates, path)
         warps = 0
         collision_kinds = set()
         for command, expected in path:
@@ -651,8 +654,9 @@ if __name__ == "__main__":
     mode.add_argument("--allied-training", action="store_true")
     mode.add_argument("--quest-reward-training", action="store_true")
     mode.add_argument("--follow-source-route", action="store_true")
+    mode.add_argument("--follow-source-warp", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
                          capture=args.capture, combat_capture=args.combat_capture, training=args.training,
                          allied_training=args.allied_training, quest_reward_training=args.quest_reward_training,
-                         follow_source_route=args.follow_source_route), sort_keys=True))
+                         follow_source_route=args.follow_source_route, follow_source_warp=args.follow_source_warp), sort_keys=True))
