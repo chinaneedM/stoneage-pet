@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_native_follow_dispatch.py'
       - 'tools/pet_recovered25_native_item_factory.py'
       - 'tools/pet_recovered25_native_follow_placement.py'
+      - 'tools/pet_recovered25_native_follow_count_lifecycle.py'
       - '.github/workflows/pet-native-follow-dispatch.yml'
 permissions:
   contents: read
@@ -200,4 +201,29 @@ jobs:
         with:
           name: pet-native-follow-dispatch-placement
           path: /tmp/derived/pet-native-follow-dispatch-placement.json
+          if-no-files-found: ignore
+
+      - name: Qualify native follow counter placement reset and manual recall
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_count_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-count-lifecycle.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-count-lifecycle.json').read_bytes()
+          rows=json.loads(raw)['cases']
+          assert len(rows)==24 and sum(bool(c['manual_pickup']) for c in rows)==12
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-count-lifecycle",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-count-lifecycle",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-count-lifecycle
+          path: /tmp/derived/pet-native-follow-count-lifecycle.json
           if-no-files-found: ignore
