@@ -336,6 +336,27 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             aliases=edges.get((a,ret),[])
             if "getreent" in aliases:val=stack+0x200
             elif "fprintf" in aliases:val=0
+            elif real_return and "strlen" in aliases:
+                assert a==5615600 and ret==4219592 and workchar_request
+                assert args[0]==workchar_request[-1]["raw_args"][-1]
+                assert bytes(machine.mem_read(args[0],1))==b"\0"
+                val=0
+            elif real_return and set(aliases)&{"strcpy","strncpy","memcpy"}:
+                # Only a decoded direct edge inside original strcpysafe,
+                # only its empty source and the getter-qualified destination.
+                helper=windows[4219552]
+                assert 4219552<ret<=helper["end"] and workchar_request
+                assert args[:2]==[workchar_ptr,workchar_request[-1]["raw_args"][-1]],args
+                assert bytes(machine.mem_read(args[1],1))==b"\0"
+                assert bytes(machine.mem_read(workchar_ptr,3))==workchar_seed
+                if "memcpy" in aliases:assert args[2] in (0,1),args
+                if "strncpy" in aliases:assert args[2]==1,args
+                if "memcpy" not in aliases or args[2]==1:
+                    assert not workchar_writes
+                    workchar_writes.append({"address":workchar_ptr,"before":97,"after":0,
+                                            "controlled_libc_copy":True,"return_site":ret})
+                    machine.mem_write(workchar_ptr,b"\0")
+                val=workchar_ptr
             elif real_return and "CDsend" in aliases:
                 assert a==4236720 and ret==4611047 and args[0]==-1 and fd_requests and map_returns==[1]
                 # Original caller asks for CDsend even with disconnected fd.
