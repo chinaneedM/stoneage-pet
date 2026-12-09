@@ -1,0 +1,51 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_diagonal.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 597,
+    "head": "f4bca3487a7d69fdd079ce913fef4a6d756ca363",
+    "merge": "b78476cbe702dbcc6035caecacc170258bb1372d",
+    "runs": [
+      {
+        "run": 48352187065,
+        "job": 148475475622
+      },
+      {
+        "run": 48352186627,
+        "job": 148475473631
+      },
+      {
+        "run": 48352186689,
+        "job": 148475474187
+      }
+    ],
+    "conclusion": "all three exact-head checks success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-diagonal-r1.json",
+    "blob": "1dbb8e5b129156a545e695d2754c6fc063e68545",
+    "artifact_id": 16307952904,
+    "zip_bytes": 1110,
+    "zip_sha256": "92caa63c494ff428af81dfbe61110b319f83abcb92af49c3e2697722d25d1835",
+    "member_bytes": 14296,
+    "member_sha256": "2aaab20575fed4eda9e5bfe6d2853db3d6c545a5b1d97f70a8ed66b4b687a3e9"
+  },
+  "verification": "Independent actual ZIP read, SHA256, CRC, exact raw Git hash and all 32 unique direction/mask pairs; matches job-log reconstructed blob.",
+  "findings": {
+    "directions": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "masks_per_direction": 8,
+    "allowed": 4,
+    "blocked": 28,
+    "matches_descendant": 32,
+    "mismatches": 0
+  },
+  "scope": "Original CHAR_walk decision at coordinate setter or blocked notification, controlled MAP_walkAble return per cell; not original native MAP_walkAble body, live world, or complete owner caller.",
+  "next": "Accept full actual local runtime diagnostic #594 if exact-head CI and raw evidence agree; then close bounded stall investigation as expected current reference behavior, with remaining original whole-caller and official deployment qualification retained. No forced movement or automatic pathfinding. Move to material PET integration gap rather than repeat directions or map routes.",
+  "official_closures": 0,
+  "npc_locked": true
+}
