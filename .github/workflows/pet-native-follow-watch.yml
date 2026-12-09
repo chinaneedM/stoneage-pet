@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_native_movement_comparison.py'
       - 'tools/pet_recovered25_native_movement_counter.py'
       - 'tools/pet_recovered25_native_follow_walk_gate.py'
+      - 'tools/pet_recovered25_native_follow_walk_body.py'
       - 'tools/pet_recovered25_native_logout_pickup.py'
       - 'tools/pet_recovered25_native_logout_save_guard.py'
       - 'tools/pet_recovered25_native_logout_save_request.py'
@@ -409,4 +410,26 @@ jobs:
         with:
           name: pet-native-follow-walk-gate
           path: /tmp/derived/pet-native-follow-walk-gate.json
+          if-no-files-found: ignore
+      - name: Execute original CHAR_walk entry and qualify first movement dependency
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-walk-body.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-follow-walk-body.json').read_bytes())
+          assert len(r['cases'])==6
+          for c in r['cases']:
+              print(c['name'],c['returned'],c['eax'],c['boundaries'],c['error'],c['trace_count'],c['follow_counter_after'])
+          assert all(c['returned'] and c['eax']!=0 for c in r['cases'][:2])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-body
+          path: /tmp/derived/pet-native-follow-walk-body.json
           if-no-files-found: ignore
