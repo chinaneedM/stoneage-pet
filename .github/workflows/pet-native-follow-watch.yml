@@ -216,8 +216,32 @@ jobs:
           test "${#files[@]}" = 1
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
           "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_lost_pet_cleanup --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-lost-pet-cleanup.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('/tmp/derived/pet-native-lost-pet-cleanup.json').read_bytes())
+          expected = {'serializer_empty': 0, 'rewrite_denied': 0,
+                      'existing_then_rewrite': 1, 'write_and_close_error': 1}
+          assert set(report['cases']) == set(expected)
+          for label, case in report['cases'].items():
+              cleanup = case['cleanup_probe']
+              before, after = cleanup['before'], cleanup['after']
+              print(label, cleanup['returned'], cleanup['stops'], cleanup['error'],
+                    case['watch_returned'], case['boundaries'], case['error'])
+              assert case['lost_pet_probe']['result'] == expected[label]
+              assert cleanup['returned'] and case['watch_returned']
+              assert not (cleanup['stops'] or cleanup['error'] or case['boundaries'] or case['error'])
+              assert before['pet_active'] == before['object_in_use'] == 1 and before['tile_link']
+              assert after['pet_active'] == after['object_in_use'] == after['tile_link'] == 0
+              assert cleanup['freed_node_requests'] == [before['tile_link']]
+              assert after['owner_follow'] == before['owner_follow']
+              assert after['owner_roster'] == before['owner_roster']
+              assert after['owner_sha256'] == before['owner_sha256']
+              assert after['unrelated_actor_sha256'] == before['unrelated_actor_sha256']
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: pet-native-lost-pet-cleanup
           path: /tmp/derived/pet-native-lost-pet-cleanup.json
-          if-no-files-found: error
+          if-no-files-found: ignore
