@@ -177,8 +177,8 @@ def derive(archive,exe,*,complete=False):
                     allowed.add(address);encounter_fields[field]=value
                     tail_calls.append({"name":"CHAR_setWorkInt","return_site":ret,"args":[src,line,actor,field,value]})
                 if complete and a==4381584:
-                    cur=m.reg_read(ux.UC_X86_REG_ESP);ret,src,line,actor,field=get(cur,5)
-                    assert (a,ret) in edges and actor==2
+                    cur=m.reg_read(ux.UC_X86_REG_ESP);ret,actor,field=get(cur,3)
+                    assert (a,ret) in edges and actor==2,(hex(ret),actor,field)
                     tail_calls.append({"name":"CHAR_getInt","return_site":ret,"field":field,"value_before":get(pet+4+field*4)[0]})
                 return
             cur=m.reg_read(ux.UC_X86_REG_ESP);ret=get(cur)[0]
