@@ -917,3 +917,48 @@ class FollowMovementCandidateTest(unittest.TestCase):
             self.assertEqual(fresh.state.session.player_position,land3)
             self.assertEqual(fresh.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
             self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(a.state.session))
+
+    def test_public_pet_only_warp_refusal_retains_state_and_recovers_save(self):
+        """Unknown pet-only warp must not commit owner movement or an incomplete save."""
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        from dataclasses import replace
+        for landing in (MapPosition(20,30,30), MapPosition(21,12,13)):
+            with self.subTest(landing=landing), TemporaryDirectory() as tmp:
+                c=coordinator(tmp)
+                owner_step=MapPosition(20,119,121)
+                pet_step=MapPosition(20,120,122)
+                c.stack.world_adapter.topology=HistoricalWorldTopology(
+                    maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                    legacy_warps=(LegacyWarpEdge(pet_step,landing),))
+                a=FollowCoordinator(c,setup(default=PetSlot(4)).session,OWNER)
+                original=a.state.session.player_state.pets[PetSlot(4)]
+                item=a.state.session.player_state.inventory[ITEM_SLOT]
+                unrelated=dict(c.occupancy_registry.objects)
+                a.save("previous")
+                old=c.persistence.load("previous")
+                self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+                before=a.state
+                objects=dict(c.occupancy_registry.objects)
+                with self.assertRaisesRegex(ValueError,"follower warp-cell behavior not source-qualified"):
+                    a.walk(destination=owner_step)
+                self.assertIs(a.state,before)
+                self.assertEqual(dict(c.occupancy_registry.objects),objects)
+                self.assertEqual(a.state.follower.walk_count,0)
+                self.assertEqual(a.state.follower.actor,original)
+                with self.assertRaisesRegex(ValueError,"active follower persistence"):
+                    a.save("previous")
+                self.assertEqual(c.persistence.load("previous"),old)
+                # Ordinary qualified collection is still available after the refusal.
+                self.assertEqual(a.prepare_logout("recovered",save=True),{"collected":True,"saved":True})
+                self.assertEqual(dict(c.occupancy_registry.objects),unrelated)
+                self.assertEqual(c.persistence.load("previous"),old)
+                fresh_c=coordinator(tmp)
+                fresh_c.stack.world_adapter.topology=c.topology
+                resumed=FollowCoordinator.continue_game(fresh_c,"recovered",OWNER)
+                self.assertEqual(resumed.state.session.player_position,before.session.player_position)
+                self.assertEqual(resumed.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+                self.assertEqual(resumed.state.session.player_state.inventory[ITEM_SLOT],item)
+                self.assertIsNone(resumed.state.session.player_state.default_pet_slot)
+                self.assertIsNone(resumed.state.follower)
+                self.assertEqual(encode_local_runtime_session(resumed.state.session),
+                                 encode_local_runtime_session(a.state.session))
