@@ -1,0 +1,83 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_lifecycle_descendant_comparison.r1",
+  "scope": "Pinned descendant source observations only, not same-image proof. Original caller addresses derive from already accepted pickup boundary.",
+  "sources": [
+    {
+      "repo": "BismarckDD/stoneage",
+      "commit": "999ffdf1d220ec6666eb65339180689c9caf1876",
+      "path": "server/gmsv/char/pet_event.c",
+      "blob": "6c2976fe7c9444317189f58f3d295b3ccfd6b4b3",
+      "timeout_expression": "6000*6000",
+      "watch_action_order": "action before expiry"
+    },
+    {
+      "repo": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/char/pet_event.c",
+      "blob": "8dbc8ea1a59b00d5d688d188d64b5481fe59eafa",
+      "timeout_expression": "60*60",
+      "watch_action_order": "expiry before action"
+    },
+    {
+      "repo": "iriselia/StoneAge",
+      "commit": "9e6c8ce2cd8ed532a7157773acd1c61582c178b5",
+      "path": "Source/gmsv/char/pet_event.c",
+      "blob": "ad645c471c98e946289829b8051677bf77143313",
+      "timeout_expression": "60*60",
+      "watch_action_order": "expiry before action"
+    }
+  ],
+  "shared_observations": [
+    "eight-argument watch ABI: watching object, moving object, action, x, y, direction, option pointer, option count",
+    "moving object must be a player character; mail pets handled separately",
+    "expired follow can request pickup; failure branch depends on build switches"
+  ],
+  "movement_source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "path": "gmsv/src/char/char_walk.c",
+    "blob": "325b437f63212462df4d9cb33ccb192bbbc95b31",
+    "observations": [
+      "both party follower and direct owner movement use coordinate adjustment toward owner",
+      "successful pet walk increments counter; >1000 resets counter and requests pickup",
+      "stale pet index clears owner follow reference"
+    ]
+  },
+  "logout_source": {
+    "repo": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "path": "gmsv/src/char/char.c",
+    "blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+    "observations": [
+      "implicit pickup precedes conditional save and actor deletion"
+    ]
+  },
+  "exact_binary_prior": {
+    "pickup_boundary_blob": "35bf3c1d84a5c565a84e774dd075d8f80c872e31",
+    "watch": [
+      4656928,
+      4658224,
+      4657672
+    ],
+    "walk": [
+      4612048,
+      4614016,
+      4613021,
+      4613995
+    ],
+    "logout": [
+      4465536,
+      4468912,
+      4466547
+    ],
+    "pickup": 4677264
+  },
+  "unresolved": [
+    "same-image expiry threshold",
+    "same-image movement counter threshold and path",
+    "actual logout/save behavior",
+    "failure/lost pet behavior"
+  ],
+  "official_closures": 0,
+  "npc_locked": true
+}
