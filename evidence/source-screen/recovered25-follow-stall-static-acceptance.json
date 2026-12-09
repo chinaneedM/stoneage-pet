@@ -1,0 +1,48 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_stall_static.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 596,
+    "head": "05db93b6e8a4a3fe9756e5b2d187f5a17ae47cee",
+    "merge": "757a2600124b948102183f9f2c56739212dbc12a",
+    "run": 48351722660,
+    "job": 148473810757,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-follow-stall-static-r1.json",
+    "blob": "1cdcef376232628b0e8c684a92a78ff2d9c16d87",
+    "artifact_id": 16305609904,
+    "zip_bytes": 803,
+    "zip_sha256": "92a76abaac8e11321c9d72bdbda5b2bb6cdf955f9a7034b7a6222c48f47e91d7",
+    "member_bytes": 2930,
+    "member_sha256": "432c6e977f774ff2f22f5bd6a30039e1ca0754e9dd4234ba62c8a90e8a22237d"
+  },
+  "verification": "Independent actual ZIP SHA256, CRC, raw SHA256, parsed semantic checks and job-log Git blob match.",
+  "findings": {
+    "floor": 1000,
+    "origin": [
+      97,
+      46
+    ],
+    "target_object_blocks": 68,
+    "diagonal_y_side_blocks": 35,
+    "unexplained": 0,
+    "obstacles": [
+      [
+        97,
+        47
+      ],
+      [
+        98,
+        47
+      ]
+    ],
+    "map_sha256": "ae6f98ca63de56431d63f5ce6471a0504171434dfe4e7c77e4f9ae98a305a789",
+    "mapset_sha256": "efc0b793c901509e6387697c6b2c2a706bd7b9a2af09f1260b592566299cc7a6"
+  },
+  "limits": "Actual recovered server payload and mapset interpreted by current descendant-derived static model; no native MAP_walkAble execution or dynamic occupancy replay in this focused probe. Prior controlled single-obstacle fixture is an explanation hypothesis, not identical terrain. No production behavior changed.",
+  "next": "Validate #594 full runtime dynamic/static report and #597 independent original native diagonal decision matrix. If original decisions differ, correct only demonstrated discrepancy; otherwise classify direct-tracking stall as source-supported reference limitation and move to material PET acquisition/battle/growth/persistence integration gaps. No repetitive route replay.",
+  "official_closures": 0,
+  "npc_locked": true
+}
