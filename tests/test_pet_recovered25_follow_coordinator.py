@@ -417,3 +417,118 @@ class LocalLogoutPreparationTest(unittest.TestCase):
             b=FollowCoordinator.continue_game(coordinator(tmp),"slot",OWNER)
             self.assertEqual(encode_local_runtime_session(b.state.session),
                              encode_local_runtime_session(a.state.session))
+
+
+class NativeDispatcherPlacementDifferentialTest(unittest.TestCase):
+    """Joined original item evidence versus actual local coordinator outcomes."""
+
+    @classmethod
+    def setUpClass(cls):
+        import hashlib
+        import json
+        raw=(Path(__file__).resolve().parents[1] /
+             "evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest()!="d3379121ad5c399a13bffc006210d4617bce2ac4afdb53dcae788ce4e68d7488":
+            raise AssertionError("immutable joined original evidence mismatch")
+        cls.native=json.loads(raw)
+        if set(cls.native["cases"])!={"battle","empty","empty_slot","not_owned","object_full","occupied","over_level"}:
+            raise AssertionError("joined original case coverage changed")
+
+    def test_seven_joined_cases_against_actual_local_registry_and_inventory(self):
+        from dataclasses import replace
+        reasons={"battle":"drop_request_failed","empty":"drop_request_succeeded",
+                 "occupied":"drop_request_succeeded","object_full":"drop_request_failed",
+                 "not_owned":"invalid_target","over_level":"level_too_high","empty_slot":"invalid_item"}
+        for name,c in self.native["cases"].items():
+            with self.subTest(name=name), TemporaryDirectory() as tmp:
+                fixture=c["fixture"]
+                self.assertTrue(c["returned"])
+                self.assertEqual(c["inventory_slot_before"],c["inventory_slot_after"])
+                self.assertEqual(c["item_pool_count_before"],c["item_pool_count_after"])
+                self.assertFalse(c["item_pool_changed"])
+                self.assertFalse(c["delete_requests"])
+                local=coordinator(tmp)
+                if name!="occupied":
+                    local.occupancy_registry.remove("fixture:other")
+                initial=setup(level=fixture["level"]).session
+                ps=initial.player_state
+                if not fixture["owned"]:
+                    ps=replace(ps,pets={})
+                if not fixture["has_item"]:
+                    ps=replace(ps,inventory={})
+                a=FollowCoordinator(local,replace(initial,player_state=ps),OWNER)
+                prior=a.state
+                objects=dict(local.occupancy_registry.objects)
+                a.save("slot")
+                old=local.persistence.load("slot")
+                decision=a.use_item(item_slot=ITEM_SLOT,target_slot=PetSlot(4),
+                    battle=False,battle_work0=fixture["battle_work0"],loyalty=0,
+                    placement=None if name=="object_full" else Placement(RuntimeObjectId(2),POS),
+                    overable=False)
+                self.assertEqual(decision["reason"],reasons[name])
+                self.assertEqual(bool(decision["follow_requested_at_slots"]),bool(c["native_placement_requests"]))
+                self.assertEqual(decision["placement_blocked_by_battle_work"],name=="battle")
+                self.assertEqual([2 if PetSlot(i) in a.state.session.player_state.pets else -1
+                                  for i in range(5)],c["owner_roster"])
+                self.assertEqual(a.state.follower is not None,c["owner_follow"]==2)
+                ids=local.occupancy_registry.query(POS).object_ids
+                self.assertEqual(set(ids),{PREFIX+"2" if i==2 else "fixture:other" for i in c["tile_chain"]})
+                self.assertEqual(a.state.session.player_state.inventory,ps.inventory)
+                self.assertEqual(local.persistence.load("slot"),old)
+                if c["owner_follow"]!=2:
+                    self.assertIs(a.state,prior)
+                    self.assertEqual(dict(local.occupancy_registry.objects),objects)
+                    continue
+                original=ps.pets[PetSlot(4)]
+                self.assertEqual(a.state.follower.actor,original)
+                self.assertEqual(a.prepare_logout("slot",save=True),{"collected":True,"saved":True})
+                fresh=coordinator(tmp)
+                b=FollowCoordinator.continue_game(fresh,"slot",OWNER)
+                self.assertEqual(b.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+                self.assertEqual(b.state.session.player_state.inventory,ps.inventory)
+                self.assertEqual(fresh.occupancy_registry.objects,objects)
+                self.assertEqual(encode_local_runtime_session(b.state.session),
+                                 encode_local_runtime_session(a.state.session))
+
+    def test_repeated_item_use_pickup_and_save_preserves_item_and_pet(self):
+        from dataclasses import replace
+        with TemporaryDirectory() as tmp:
+            local=coordinator(tmp);initial=setup().session
+            a=FollowCoordinator(local,initial,OWNER)
+            item=initial.player_state.inventory[ITEM_SLOT]
+            pet=initial.player_state.pets[PetSlot(4)]
+            for i in range(3):
+                slot=4 if i==0 else 0
+                self.assertEqual(use(a,slot=slot)["reason"],"drop_request_succeeded")
+                self.assertEqual(a.state.session.player_state.inventory[ITEM_SLOT],item)
+                active=a.state
+                self.assertEqual(use(a,slot=slot)["reason"],"existing_follow")
+                self.assertIs(a.state,active)
+                self.assertTrue(a.pickup())
+                self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(pet,slot=PetSlot(0)))
+                a.save("slot")
+                a=FollowCoordinator.continue_game(coordinator(tmp),"slot",OWNER)
+                self.assertEqual(a.state.session.player_state.inventory[ITEM_SLOT],item)
+            self.assertEqual(len(list(Path(tmp).glob("*.save.json"))),1)
+
+    def test_outer_battle_check_and_placement_gate_are_independent(self):
+        with TemporaryDirectory() as tmp:
+            a=FollowCoordinator(coordinator(tmp),setup().session,OWNER)
+            prior=a.state
+            for outer,work,reason,request in (
+                    (True,0,"battle",False),(True,1,"battle",False),
+                    (False,1,"drop_request_failed",True)):
+                d=a.use_item(item_slot=ITEM_SLOT,target_slot=PetSlot(4),
+                             battle=outer,battle_work0=work,loyalty=0,
+                             placement=Placement(RuntimeObjectId(2),POS),overable=False)
+                self.assertEqual(d["reason"],reason)
+                self.assertEqual(bool(d["follow_requested_at_slots"]),request)
+                self.assertEqual(d["placement_blocked_by_battle_work"],request and work!=0)
+                self.assertIs(a.state,prior)
+            for invalid in (True,1.0,1<<31,-(1<<31)-1):
+                with self.assertRaises(ValueError):
+                    a.use_item(item_slot=ITEM_SLOT,target_slot=PetSlot(4),
+                               battle=False,battle_work0=invalid,loyalty=0,
+                               placement=Placement(RuntimeObjectId(2),POS),overable=False)
+                self.assertIs(a.state,prior)
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")

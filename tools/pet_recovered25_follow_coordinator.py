@@ -52,14 +52,15 @@ class FollowCoordinator:
         self.coordinator._validate_session(self._state.session)
         self.coordinator._validate_occupancy_registry(registry)
 
-    def use_item(self, *, item_slot, target_slot, battle, loyalty, placement, overable):
+    def use_item(self, *, item_slot, target_slot, battle, loyalty, placement, overable, battle_work0=0):
         self._check()
         if type(overable) is not bool:
             raise TypeError("explicit overability boolean required")
         if placement is not None and not isinstance(placement, Placement):
             raise TypeError("explicit placement required")
         new, decision = use_follow_item(self._state, item_slot=item_slot,
-            target_slot=target_slot, battle=battle, loyalty=loyalty, placement=placement)
+            target_slot=target_slot, battle=battle, loyalty=loyalty, placement=placement,
+            battle_work0=battle_work0)
         if new is self._state:
             return decision
         registry = self.coordinator.occupancy_registry

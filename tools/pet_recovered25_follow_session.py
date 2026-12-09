@@ -101,11 +101,16 @@ class FollowSession:
         return self.session
 
 
-def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement):
+def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement, battle_work0=0):
     """Return (state, item decision). None placement is a controlled failure.
 
-    Only the already qualified item 19624 is admitted; the caller supplies the
-    result of map/allocator work. No inventory consumption is claimed.
+    Only item 19624 is admitted; the caller supplies map/allocator work.
+    The original callback's controlled CHAR_CHECKJOINENEMY result (battle)
+    is distinct from the native placement work0 gate (battle_work0).
+    The joined original seven-case report observed no consumption, including
+    two successful placements. Other items and versions are not inferred.
+    Nonzero work0 is the local projection of the native placement gate;
+    the joined report specifically exercises work0=1.
     """
     if not isinstance(state, FollowSession):
         raise TypeError("FollowSession required")
@@ -113,6 +118,8 @@ def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement
         raise TypeError("explicit local slots required")
     if placement is not None and not isinstance(placement, Placement):
         raise TypeError("explicit placement or None required")
+    if type(battle_work0) is not int or not -(1<<31) <= battle_work0 < (1<<31):
+        raise ValueError("signed placement battle work0 required")
     ps = state.session.player_state
     item = ps.inventory.get(item_slot)
     if item is not None and item.template_id.value != ITEM_ID:
@@ -123,7 +130,12 @@ def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement
                                     item_valid=item is not None,
                                     level=pet.state.get("level") if pet is not None else 0,
                                     loyalty=loyalty, target_slot=target_slot.value,
-                                    drop_result=placement is not None)
+                                    drop_result=placement is not None and battle_work0==0)
+    # Do not change the independent pure callback model or pretend to
+    # execute its original code. Annotate the actual local placement gate.
+    decision["placement_battle_work0"] = battle_work0
+    decision["placement_blocked_by_battle_work"] = (
+        battle_work0 != 0 and bool(decision["follow_requested_at_slots"]))
     if decision["reason"] != "drop_request_succeeded":
         return state, decision
     _bound(pet, state.owner)
