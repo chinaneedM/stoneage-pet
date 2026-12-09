@@ -433,3 +433,44 @@ jobs:
           name: pet-native-follow-walk-body
           path: /tmp/derived/pet-native-follow-walk-body.json
           if-no-files-found: ignore
+      - name: Transfer exact derived reports for Git archive verification
+        run: |
+          python3 - <<'PY'
+          # Only derived synthetic reports, never source archive/executable,
+          # environment values, credentials, or user data. Chunk transport
+          # avoids manually transcribing large base64 payloads in agent context.
+          import base64, hashlib
+          from pathlib import Path
+          for name,digest in (
+              ("pet-native-follow-walk-gate","eb6357a6e917006889ec1ace90752b9ff8277c3dcc5440109c7a33d0b3a83f6f"),
+              ("pet-native-follow-walk-body","ce70c902a378e2661efaef34a4f68215a98eba3ccc5c8bd85b7a5f141b4c3390"),
+          ):
+              raw=Path("/tmp/derived",name+".json").read_bytes()
+              assert len(raw)<65536 and hashlib.sha256(raw).hexdigest()==digest
+              encoded=base64.b64encode(raw).decode("ascii")
+              print("PET_ARCHIVE_META",name,len(raw),digest,len(encoded),flush=True)
+              for i in range(0,len(encoded),3072):
+                  print("PET_ARCHIVE_CHUNK",name,i//3072,encoded[i:i+3072],flush=True)
+          PY
+      - name: Execute original coordinate calculation for eight follower directions
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --coordination >/tmp/derived/pet-native-follow-walk-coordination.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-follow-walk-coordination.json').read_bytes())
+          assert len(r['cases'])==18 and len(r['direction_deltas'])==8
+          print("original direction deltas",r["direction_deltas"])
+          for c in r['cases']:
+              print(c['name'],c['returned'],c['eax'],c['coordinate_results'],c['boundaries'],c['error'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-coordination
+          path: /tmp/derived/pet-native-follow-walk-coordination.json
+          if-no-files-found: ignore
