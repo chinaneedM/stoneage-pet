@@ -28,7 +28,7 @@ def exercise_source_actor(coordinator, resumed, owner, templates, loyalty, index
     # The exact Git blob is checked in the workflow before this runs.
     report=json.loads(raw)
     assert report["source_item_native_factory_used"] and report["actual_placement_executed"]
-    assert report["item_id"]==19624 and report["instance_use_argument"]=="80"
+    assert report["item_id"]==19624 and type(report["instance_use_argument"]) is int and report["instance_use_argument"]==80
     assert report["instance_use_callback_symbol"]=="ITEM_petFollow"
     assert all(report["cases"][k]["inventory_slot_before"]==report["cases"][k]["inventory_slot_after"]
                and not report["cases"][k]["item_pool_changed"] for k in ("empty","occupied"))
