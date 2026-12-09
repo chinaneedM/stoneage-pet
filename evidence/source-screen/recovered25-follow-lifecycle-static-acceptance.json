@@ -1,0 +1,117 @@
+{
+  "schema": "stoneage.pet.recovered25.follow_lifecycle_static_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Source-scoped static evidence from the pinned Recovered25 PC executable. Native watch behavior relies on the separately verified R2 fixture. No official deployment, file write, movement or logout execution was proved in this screen.",
+  "source": {
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "prior_watch_blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2",
+    "prior_acceptance": "evidence/source-screen/recovered25-native-follow-lifecycle-acceptance.json"
+  },
+  "acceptance": {
+    "pr": 528,
+    "head": "5e8dfa194db7fcf2b7b86e68f621aa0905c4f6ef",
+    "tree": "99456b1b8aea077e241387a27863880be9f84038",
+    "merge": "ff572178d23d81362b0a3d06720bf91ac38d250d",
+    "run": 48233338583,
+    "job": 148062312043,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 16251156376,
+    "zip_bytes": 17569,
+    "zip_sha256": "fa43651d4a88d5adc8c4ef280043ba5a153e86d7227c752800a9bd926ba7841f",
+    "member": "pet-follow-lifecycle-static.json",
+    "member_bytes": 131133,
+    "member_sha256": "31afbe235f1ac2eac395acc6cf4bd79d20f0cb5a02599f57e22d7cfb86029a77",
+    "blob": "a89d4ef755a623a7bd62dbdd3a1a976cf052bb3e",
+    "path": "evidence/source-screen/recovered25-follow-lifecycle-static-r1.json"
+  },
+  "comparison": {
+    "watch_r2_replay": {
+      "artifact_id": 16251590759,
+      "zip_bytes": 24603,
+      "zip_sha256": "fdfb24a3eb63e588817bb611e8353862e265b749931088ea71abac9f8eccb916",
+      "member_bytes": 222495,
+      "member_sha256": "3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f",
+      "byte_identical_to_archived_r2": true
+    },
+    "descendant_references": [
+      {
+        "repository": "gavinlinasd/StoneAge",
+        "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+        "path": "gmsv/src/char/char.c",
+        "blob": "fcc14db98511e5e0f62e05dec74ce55c6838acfb",
+        "observation": "Follower loss is labelled type 1. Conditional branches include append and read/rewrite variants."
+      },
+      {
+        "repository": "BismarckDD/stoneage",
+        "commit": "999ffdf1d220ec6666eb65339180689c9caf1876",
+        "path": "server/gmsv/char/char.c",
+        "blob": "3e35bf55c66a9155f6af47ce383341ef061ac8aa",
+        "observation": "Follower loss is labelled type 1 and the inspected branch has read/rewrite calls. Its literals and format do not establish the preserved executable's on-disk bytes."
+      },
+      {
+        "repository": "gavinlinasd/StoneAge",
+        "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+        "path": "gmsv/src/char/char_walk.c",
+        "blob": "325b437f63212462df4d9cb33ccb192bbbc95b31",
+        "observation": "Both follow movement routes use a greater-than-1000 counter check, confirming the candidate reading of the independently observed original compare branches."
+      }
+    ]
+  },
+  "findings": {
+    "watcher_lost_pet": {
+      "watcher_return_site": 4657742,
+      "call_site": 4657737,
+      "callee": "CHAR_CharSaveLostPet",
+      "type_argument": 1,
+      "routine_bytes": 896,
+      "routine_instruction_count": 213,
+      "routine_sha256": "43003c2c6f6bfc340fa5b9cb59de07336a9e02051c0d8135da753973505977f9",
+      "static_io_path": [
+        "serialization call",
+        "open",
+        "read",
+        "close",
+        "second open",
+        "output",
+        "close"
+      ],
+      "observation": "The earlier invalid-owner fixture reached this call. The exact original surrounding branches also proceed toward this call after an unsuccessful pickup, while the observed success branch jumps away. The static callee has validation and file-call paths; successful persistence and post-save cleanup remain open."
+    },
+    "movement": {
+      "caller": "CHAR_walkcall",
+      "counter_work_index": 86,
+      "compare_sites": [
+        4612963,
+        4613937
+      ],
+      "pickup_sites": [
+        4613021,
+        4613995
+      ],
+      "condition": "Signed counter > 1000 at both observed comparisons, followed by reset to 0 and a pickup call on each fall-through. The <=1000 jump skips both. The original conditions that reach either branch and live movement remain separate."
+    },
+    "logout": {
+      "caller": "CHAR_logout",
+      "pickup_site": 4466547,
+      "selector": -1,
+      "result": "The original caller requests pickup with selector -1. A complete logout-to-save transition and the effect of failed pickup remain open.",
+      "complementary_native_pickup": {
+        "path": "evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json",
+        "blob": "52453447baff9344c91fa8c35acf6ceacdf2b8a3",
+        "selector_minus_one_successes": 6,
+        "scope": "Four ordinary roundtrip iterations and two allocation-failure retries on the same fixture machine, reported in the prior accepted artifact. The selector resolves the active follower, returns 1, clears the follower reference and restores the pet to the roster. This independently qualifies the called operation; the logout caller did not execute in those cases."
+      }
+    }
+  },
+  "verification": [
+    "Verified both published artifact ZIP SHA-256 digests and all member CRCs, then compared the watch member byte-for-byte with the previously accepted R2 report.",
+    "Independently matched the prior invalid-owner boundary to the original call edge, checked the immediate loss type, checked both signed comparison and reset paths, verified the logout selector, and matched all three original caller window hashes to R2.",
+    "Checked the six archived implicit-selector pickup successes against the exact preserved executable and the static logout argument."
+  ],
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Keep the original watchdog fixture as input and qualify the lost-pet routine's actual returns, file-call sequence and state consequences under controlled file I/O without writing to disk. Verify the two movement guard routes at 1000 and 1001 from fixture state, then qualify original logout save and cleanup ordering. Preserve separate live world and cross-version acceptance gates."
+}
