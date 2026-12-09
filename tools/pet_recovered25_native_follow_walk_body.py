@@ -341,11 +341,23 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 assert args[0]==workchar_request[-1]["raw_args"][-1]
                 assert bytes(machine.mem_read(args[0],1))==b"\0"
                 val=0
-            elif real_return and set(aliases)&{"strcpy","strncpy","memcpy"}:
-                # Only a decoded direct edge inside original strcpysafe,
-                # only its empty source and the getter-qualified destination.
+            elif real_return and (set(aliases)&{"strcpy","strncpy","memcpy"} or
+                                  (a==5615216 and ret==4383101)):
+                # strcpysafe uses a tail jump to libc strcpy for the short
+                # source. The return address therefore belongs to its caller,
+                # not to strcpysafe. Authenticate that exact original jump
+                # and original call, plus destination and empty source.
                 helper=windows[4219552]
-                assert 4219552<ret<=helper["end"] and workchar_request
+                assert workchar_request
+                if a==5615216 and ret==4383101:
+                    ops=list(cs.disasm(take(4219552,helper["end"]-4219552),4219552))
+                    assert any(i.mnemonic=="jmp" and len(i.operands)==1 and
+                               i.op_str==hex(a) for i in ops)
+                    assert (4219552,ret) in edges
+                    assert trace[-2] in {i.address for i in ops if i.mnemonic=="jmp" and i.op_str==hex(a)}
+                    aliases=["strcpy"]
+                else:
+                    assert 4219552<ret<=helper["end"]
                 assert args[:2]==[workchar_ptr,workchar_request[-1]["raw_args"][-1]],args
                 assert bytes(machine.mem_read(args[1],1))==b"\0"
                 assert bytes(machine.mem_read(workchar_ptr,3))==workchar_seed
@@ -506,7 +518,7 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
         return {"schema":"stoneage.pet.recovered25.native_follow_walk_real_return.r1",
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
                 "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
-                "scope":"Original full CHAR_walk return in controlled disconnected pet fixture. Native coordinate/map/counter writes and blocked workchar0 clear; controlled passability, client notification and fd lookup. No actual owner caller/field86 join.",
+                "scope":"Original full CHAR_walk return in controlled disconnected pet fixture. Native coordinate/map/counter writes and original blocked workchar0 setter through bounded libc strlen/empty strcpy seam; controlled passability, client notification and fd lookup. No actual owner caller/field86 join.",
                 "official_closures":0,"npc_locked":True}
     if complete_walk:
         assert len(outcomes)==32
