@@ -140,6 +140,7 @@ def derive(archive,executable,*,return_trial=False):
             if "OBJECT_getType" in aliases and args[0] in (OWNER_OBJECT,PET_OBJECT):v=1
             elif "OBJECT_getIndex" in aliases and args[0] in (OWNER_OBJECT,PET_OBJECT):v=OWNER if args[0]==OWNER_OBJECT else PET
             elif aliases&{"CHAR_sendWatchEvent","getreent","fprintf"}:v=stack+0x200 if "getreent" in aliases else 0
+            elif lost_observer is not None and ret == 4657946 and "LogPet" in aliases:v=0
             else:
                 boundaries.append({"kind":"unadmitted_dependency","address":a,"names":sorted(aliases),"return_site":ret})
                 machine.emu_stop();return
@@ -191,7 +192,8 @@ def derive(archive,executable,*,return_trial=False):
                 raise ValueError("The original watch did not reach the lost-pet boundary cleanly")
             before_save = snapshot()
             save_result = lost_observer(cpu, boundary)
-            extra = {"lost_pet_probe": save_result, "before_lost_pet_save": before_save,
+            extra = {"lost_pet_probe": save_result, "lost_pet_boundary": boundary,
+                     "before_lost_pet_save": before_save,
                      "after_lost_pet_save": snapshot()}
             if save_result["returned"]:
                 boundaries.clear()

@@ -26,7 +26,9 @@ CASES = {
     "missing_then_rewrite": {"readable": False},
     "existing_then_rewrite": {"readable": True},
     "rewrite_denied": {"readable": True, "writable": False},
-    "write_and_close_error": {"readable": True, "io_error": True},
+    "write_error": {"readable": True, "write_error": True},
+    "close_error": {"readable": True, "close_error": True},
+    "write_and_close_error": {"readable": True, "write_error": True, "close_error": True},
 }
 
 
@@ -66,7 +68,8 @@ def observe(archive, executable):
     new_record = b"new fixture record"
     buffer = stack + 0x200
 
-    def probe(cpu, boundary, *, serialized=True, readable=False, writable=True, io_error=False):
+    def probe(cpu, boundary, *, serialized=True, readable=False, writable=True,
+              write_error=False, close_error=False):
         resume_at = boundary["return_site"]
         original_sp = cpu.reg_read(UC_X86_REG_ESP)
         if (boundary["address"], resume_at) != (entry, call["site"] + 5):
@@ -129,7 +132,7 @@ def observe(archive, executable):
             elif label == "sprintf" and ret in (4483431, 4483495):
                 content = new_record if ret == 4483431 else b"fixture-destination"
                 if ret == 4483431:
-                    _, type_argument = words(sp + 36, 2)
+                    type_argument, = words(sp + 40, 1)
                     detail["type_argument"] = type_argument
                     detail["controlled_level"] = 60
                 put(a, content + b"\0")
@@ -161,15 +164,15 @@ def observe(archive, executable):
                 result = buffer + 256
             elif label == "fputs" and b == write_handle:
                 detail["prior_row_matches_fixture"] = stack_string(a) == previous_line
-                result = -1 if io_error else 0
+                result = -1 if write_error else 0
             elif label == "fprintf" and a in (diag_handle, write_handle):
                 detail["operation"] = "write_new_row" if a == write_handle else "diagnostic"
                 if a == write_handle:
                     detail["new_row_matches_fixture"] = stack_string(c) == new_record
-                result = -1 if io_error and a == write_handle else 0
+                result = -1 if write_error and a == write_handle else 0
             elif label == "fclose" and a in (read_handle, write_handle):
                 detail["operation"] = "close_existing" if a == read_handle else "close_rewrite"
-                result = -1 if io_error and a == write_handle else 0
+                result = -1 if close_error and a == write_handle else 0
             else:
                 boundaries.append({"kind": "unadmitted_call", "address": address, "return_site": ret,
                                    "names": aliases})
