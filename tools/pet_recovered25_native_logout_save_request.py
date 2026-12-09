@@ -66,7 +66,12 @@ def derive(archive, executable):
             return struct.unpack("<"+"i"*n,cpu.mem_read(a,n*4))
         def put(a,*v):
             cpu.mem_write(a,struct.pack("<"+"i"*len(v),*v))
-        assert get(pool+3*stride)[0]==0
+        # Placement deliberately seeds actor 3 as an active sentinel. Only
+        # the inactive-index case changes that controlled fixture input.
+        assert get(pool+3*stride)[0]==1
+        if index==3:
+            put(pool+3*stride,0)
+        assert get(pool+3*stride)[0]==int(index!=3)
         before=bytes(cpu.mem_read(pool,4*stride))
         sp,bp=stack+0xD000,stack+0xE000
         put(bp-104,1);put(bp+16,7);put(bp+20,flag)
