@@ -1,0 +1,56 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_caller_target_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Actual original target adjustment blocks and native two-point helper in both source-authenticated caller branches, controlled post-getter frame locals.",
+  "acceptance": {
+    "pr": 565,
+    "head": "6870df5bf55be2bf633a98a89c85b2cb51812bc3",
+    "merge": "b7355a542e21abd3022c074227f055e6e2d1cf69",
+    "run": 48321266344,
+    "job": 148364115079,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-caller-target-r1.json",
+    "artifact_id": 16293443903,
+    "zip_bytes": 2117,
+    "zip_sha256": "dbe9228f5b4534a1d79c22c5f51717533b0324b5a932425dc77c6e4896a23970",
+    "member_bytes": 51873,
+    "member_sha256": "9997bf9641f6f5fd4f7d7f391a58d4c70e68494dcb9216912a7370dcc4f90bea",
+    "blob": "4ee7beb132b9672f799c7710789fe7ccdf6e9a40"
+  },
+  "regression": {
+    "artifact_id": 16293748691,
+    "zip_bytes": 4339,
+    "zip_sha256": "888f6da6666914fbc5cedc91793ac4c7043427fb2b2417f11ab5ba1c4629cfcb",
+    "member_bytes": 27363,
+    "member_sha256": "2e86308fe7995a27894118e1cb7f83579cf8cdb6042cb4cde20a1ea8c909cb04",
+    "blob": "24e893f2db6eb50b4435739e571a22998cfc7a3c",
+    "exact_prior_raw_match": true
+  },
+  "findings": {
+    "cases": 98,
+    "unique_cases": 98,
+    "per_caller": 49,
+    "sites": [
+      4612816,
+      4613601
+    ],
+    "axis_deltas": [
+      -7,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      7
+    ],
+    "hypothesis_matches": 98,
+    "rule": "Adjusted target = initial target minus sign(initial target minus start), independently per axis; native helper uses adjusted coordinate difference. At deltas within [-1,1] on both axes, returns -1.",
+    "controlled_post_getter_locals": true
+  },
+  "verification": "Both ZIPs independently downloaded, API SHA256 and CRC verified. All 98 cases parsed and independently checked for unique site/deltas, returned direction. Raw Git blob recreated losslessly from observed traces and matches independently computed raw Git SHA. Original direction report exact prior raw match.",
+  "next": "Qualify original branch following direction return -1 and nonnegative direction; inspect actual CHAR_walk argument setup and return-dependent counter86 control. Join real native movement where feasible; test adjacency, blocked and successful return separately. No claim of full owner caller entry, original live world, official server or NPC module.",
+  "official_closures": 0,
+  "npc_locked": true
+}
