@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_follow_watch.py'
-      - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'evidence/source-screen/recovered25-follow-lifecycle-descendant-comparison.json'
       - '.github/workflows/pet-native-follow-watch.yml'
 permissions:
@@ -169,15 +168,15 @@ jobs:
           name: pet-native-follow-watch
           path: /tmp/derived/pet-native-follow-watch.json
           if-no-files-found: ignore
-      - name: Screen original follower lifecycle and lost-pet save windows
+      - name: Observe native lost-pet save on the suspended watch fixture
         run: |
           set -euo pipefail
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
-          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_follow_lifecycle_static --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-follow-lifecycle-static.json
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_lost_pet_save --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-lost-pet-save.json
       - uses: actions/upload-artifact@v4
         with:
-          name: pet-follow-lifecycle-static
-          path: /tmp/derived/pet-follow-lifecycle-static.json
+          name: pet-native-lost-pet-save
+          path: /tmp/derived/pet-native-lost-pet-save.json
           if-no-files-found: error
