@@ -218,7 +218,7 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 ret,src,line,actor,field,value=get(cur,6)
                 # This macro also passes original file/line first.
                 assert (a,ret) in edges and ret==4607087 and actor==2 and value==-1,(ret,src,line,actor,field,value)
-                assert 0<=field<86
+                assert field==79
                 work_requests.append({"return_site":ret,"field":field,"value":value,"raw_args":[src,line,actor,field,value]})
             if complete_walk and a==4382944:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
@@ -309,10 +309,19 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 notice_requests.append({"name":"CHAR_sendWatchEvent","return_site":ret,"args":args,
                                         "origin":[121,122],"controlled_return":val})
             elif complete_walk and "CHAR_sendCharaAtWalk" in aliases:
-                assert args==[2,20,121,122,dx] or args[:4]==[2,20,121,122]
+                assert a==4599280 and ret in (4608996,4609201) and map_returns==[1]
+                # Exact caller edge only. The original notification ABI is
+                # not inferred from a descendant prototype. Retain six stack
+                # words and the decoded setup instructions for review; the
+                # notification body itself remains an explicit controlled seam.
+                raw_args=list(get(cur+4,6))
+                from tools.pet_recovered25_native_pickup_boundary import summarize
+                walk_ops=list(cs.disasm(take(WALK,END-WALK),WALK))
+                at=next(i for i,op in enumerate(walk_ops) if op.address==ret-5)
                 val=0
                 notice_requests.append({"name":"CHAR_sendCharaAtWalk","return_site":ret,
-                                        "args":args,"controlled_return":val})
+                                        "args":raw_args,"caller_setup":[summarize(op) for op in walk_ops[max(0,at-20):at+1]],
+                                        "controlled_return":val,"abi_semantics":"raw original caller words only"})
             elif walkable is not None and "MAP_walkAble" in aliases:
                 # No original map supplied: only explicitly controlled passability.
                 # Preserve the raw call and do not claim source map semantics.
