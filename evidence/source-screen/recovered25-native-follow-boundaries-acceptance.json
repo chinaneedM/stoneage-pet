@@ -1,0 +1,80 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_boundaries_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Bounded original movement comparison and post-cleanup implicit pickup on the same machine; preserved Recovered25 source lineage, not official deployment.",
+  "acceptance": {
+    "pr": 534,
+    "head": "063ec98094510ce61eaf82d3c4c80a7b49ca2947",
+    "merge": "b460df2a1f0d56262a15e07ad63e28d983ae8e3b",
+    "run": 48239521011,
+    "job": 148082851899,
+    "related_run": 48239521020,
+    "conclusions": "success for both exact candidate runs; no exact merge push run returned"
+  },
+  "reports": [
+    {
+      "path": "evidence/source-screen/recovered25-native-movement-comparison-r1.json",
+      "blob": "9df1947ae1ec170ba2679ec68f268b219c84dcc1",
+      "artifact_id": 16254480527,
+      "zip_bytes": 790,
+      "zip_sha256": "0a2a10ba21ecc591f10a051864d494c9475ddf3a3ce1e911d421c6d99b3b4158",
+      "member_bytes": 3147,
+      "member_sha256": "d6ed05b8dfbb0c8d112a719f16692b047d60fa7ac0cf299302447b4b91346e3b"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-post-cleanup-pickup-r1.json",
+      "blob": "c862564f554d9ccd51621bb32121f45986664e38",
+      "artifact_id": 16254480532,
+      "zip_bytes": 4844,
+      "zip_sha256": "dee810619e95a4c973750f2b0ed0a5235546d2e99e9f52918d1fbba917aba942",
+      "member_bytes": 69994,
+      "member_sha256": "24d3ef39f240493f1465ad28b20e44e57bf1574abf622e0aeac29a5b7278ebbc"
+    }
+  ],
+  "findings": {
+    "movement": {
+      "sites": 2,
+      "inputs": 7,
+      "cases": 14,
+      "rule": "Signed EAX > 1000 enters original pickup branch; 1000 skips; both paths agree. Counter input controlled at cmp/jle; full walk, increment and reset not executed."
+    },
+    "post_cleanup": {
+      "cases": 4,
+      "return": 0,
+      "owner_follow_before": 2,
+      "owner_follow_after": -1,
+      "sole_actor_write_offset": 8516,
+      "unchanged": "roster, empty map chain, retired object, unrelated actor/map/object bytes; no extra deletion, serial or notice writes",
+      "scope": "Original implicit pickup explicitly invoked only after native watcher returns; owner action trigger not shown."
+    }
+  },
+  "regressions": [
+    {
+      "artifact_id": 16254247037,
+      "blob": "9f6b3aede99b1d5f49a15e399bf9b18c00eb12e7",
+      "member_sha256": "2186affb6a8cf82bac62431d27dd5bd75db7bc71ac839a20b2293dfbdc33f751"
+    },
+    {
+      "artifact_id": 16254261639,
+      "blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2",
+      "member_sha256": "3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f"
+    },
+    {
+      "artifact_id": 16254096725,
+      "blob": "a89d4ef755a623a7bd62dbdd3a1a976cf052bb3e",
+      "member_sha256": "31afbe235f1ac2eac395acc6cf4bd79d20f0cb5a02599f57e22d7cfb86029a77"
+    },
+    {
+      "artifact_id": 16254011837,
+      "blob": "73b2ea099086369883a9a97b1b8d3f1d72db799e",
+      "member_sha256": "4adc8153b4c51c32c963223ee61ebe8015988501e2ed6920d1690266a7646b85"
+    }
+  ],
+  "verification": [
+    "Downloaded six actual ZIPs, CRC and digest verified; four existing reports exact raw blob identity unchanged.",
+    "New post-cleanup report differs from existing cleanup only by four identical appended case observations and top-level schema/scope. Reconstructed transport blobs match independently calculated original raw Git blob hashes exactly."
+  ],
+  "next": "Qualify original movement counter increment/reset and the complete owner-action trigger using a bounded original caller fixture; then qualify original CHAR_logout implicit pickup, conditional save and cleanup order. Descendant source and pinned original static call are leads, not logout execution. Keep actual file persistence and official deployment separate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
