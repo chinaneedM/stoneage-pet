@@ -1,0 +1,71 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_collision_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Native destination enumeration and blocked direction setter with controlled map passability. Stops before coordinate setter for nonblocking scenarios and notification for blocked scenarios; no full movement.",
+  "acceptance": {
+    "pr": 554,
+    "head": "6d2438bbc4bfd9cde03d4a5a7606e242c1ae6571",
+    "merge": "0b7de1a63fc2e228862e45809cdde6a9977d8428",
+    "run": 48312246147,
+    "job": 148332176816,
+    "conclusion": "success",
+    "failed_predecessors": [
+      {
+        "head": "6f3a39613a5b3ac6ddabced5d549722abf2255d6",
+        "run": 48310999197,
+        "cause": "Flag argument observer read wrong stack positions; initial index offset suspicion not verified."
+      },
+      {
+        "head": "68314d880c0a04ba16aaa906014a9dde3e4a887e",
+        "run": 48311499717,
+        "cause": "Native OBJECT_getIndex proved original offset 276, target actor3 correctly seeded; flag observer still misparsed source-location arguments."
+      }
+    ],
+    "correction": "Decode CHAR_getFlg as file,line,actor,flag after return address; observe actual actor3 flag3 return0."
+  },
+  "report": {
+    "artifact_id": 16291700673,
+    "zip_bytes": 3400,
+    "zip_sha256": "76b753bce119116f73bb9a0cda70433416fae156187048474fe2ee76ecb45606",
+    "member_bytes": 52765,
+    "member_sha256": "1ae793f584b8762f3cfcab35daad776eef57104d52ec9e5c6bf1337dfda56dd8",
+    "expected_git_blob": "8ce9f26b7d21efce7a4f7a73fa067bfeda4b2571",
+    "archive_status": "Raw independently downloaded/verified; exact raw Git object/path not yet archived. Transfer deterministic replay report via bounded chunks with pinned hash."
+  },
+  "findings": {
+    "cases": 20,
+    "empty": 4,
+    "inactive": 4,
+    "gold": 4,
+    "nonoverable_character": 4,
+    "terrain": 4,
+    "coordinate_setter_boundaries": 12,
+    "blocked_direction_writes": 8,
+    "object_index_offset": 276,
+    "object_index_width": 4,
+    "flag3_actor3_return": 0,
+    "all_position": [
+      20,
+      121,
+      122
+    ],
+    "all_counter": 1000,
+    "unrelated_actor_object_map_unchanged": true,
+    "nonoverable_and_terrain_notification_boundary": "CHAR_sendWatchEvent",
+    "scope_limit": "No overable character or item fixture, no actual notification or full CHAR_walk return, no coordinate mutation in 12 open cases."
+  },
+  "regressions": [
+    {
+      "artifact_id": 16290936277,
+      "blob": "a298e8757995f99064e796631c9b476694d8a509"
+    },
+    {
+      "artifact_id": 16290121436,
+      "blob": "010f57b9e4f74908331831ccde87270382213b87"
+    }
+  ],
+  "verification": "Three downloaded ZIPs passed expected SHA256 and CRC; raw regressions matched archived Git blobs, all 20 collision cases checked independently.",
+  "next": "Archive raw collision report; join coordinate setters and native MAP_objmove on same machine before releasing local movement guard. Add overable character/item cases only where required by integration.",
+  "official_closures": 0,
+  "npc_locked": true
+}
