@@ -1,0 +1,59 @@
+{
+  "schema": "stoneage.pet.recovered25.native_logout_pickup_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Original CHAR_logout bounded implicit-pickup caller and immediate arithmetic, native placement and pickup on same fixture. Controlled entry and external adapters. Not original full logout, actual file save, or official deployment.",
+  "acceptance": {
+    "pr": 538,
+    "head": "e4da24902586ab9c89e11624ec5bc791b4d37594",
+    "merge": "737c2d9608e52af24cbd2be5755826982f5ad741",
+    "run": 48257517279,
+    "job": 148142808042,
+    "conclusion": "success on exact candidate"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-logout-pickup-r1.json",
+    "blob": "0098c4a2fbf5dd7f8c5316a0f7a86fbbdafebb3d",
+    "artifact_id": 16261202891,
+    "zip_bytes": 7464,
+    "zip_sha256": "3dbf72fbbf1f99c5b8f5e755a77f5c5799b49cbb48b5dbfd12d1e6a93598e5d4",
+    "member_bytes": 33573,
+    "member_sha256": "08b71fbcb15849207d371b6d1c1d3bfd835be1abadf34a92c50a6a67c33820f8"
+  },
+  "findings": {
+    "cases": 4,
+    "successes": 2,
+    "mismatches": 2,
+    "request": [
+      4466552,
+      1,
+      -1
+    ],
+    "matching": "return 1, clear follow reference and pet object, restore roster, preserve unrelated map objects",
+    "mismatching": "return 0, clear follow reference, retain pet object and roster; no assertion about subsequent full logout",
+    "caller_continuation": "All four reach comparison at 4466566 with EAX=200; ESI fixture seed=1",
+    "call_inventory_static": 99,
+    "static_boundaries": {
+      "pet_pickup": 4466547,
+      "pet_cleanup": 4467352,
+      "object_delete": 4467402,
+      "actor_cleanup": [
+        4467413,
+        4467975
+      ],
+      "logout_message": 4467879,
+      "save": 4468066
+    },
+    "static_order_is_not_runtime": true
+  },
+  "regression": {
+    "artifact_id": 16261462239,
+    "blob": "a298e8757995f99064e796631c9b476694d8a509"
+  },
+  "verification": [
+    "Independent ZIP SHA-256 and CRC verified for both actual downloaded artifacts; raw movement report matches archived Git blob.",
+    "Independently checked all four case returns, requests, continuation, and unrelated actor/map invariants; exact raw logout report transported to Git and verified by blob identity."
+  ],
+  "next": "Use exact original logout window and accepted caller fixture to screen conditional paths to CHAR_charSaveFromConnectAndChar versus CHAR_endCharOneArray/CHAR_ObjectDelete and saacproto_ACFMCharLogout_send. Recover branch predicates and actual order; run only needed bounded cases. Keep actual file persistence, network service and original deployment separate. Do not expand into unrelated AutoPk or item systems.",
+  "official_closures": 0,
+  "npc_locked": true
+}
