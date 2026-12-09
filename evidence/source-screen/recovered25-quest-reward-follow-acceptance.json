@@ -1,0 +1,44 @@
+{
+  "schema": "stoneage.pet.recovered25.quest_reward_follow.acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 589,
+    "head": "4de21852dee549253187da298a4a5eee220824b8",
+    "merge": "5de8aecbc4ba534ff8ff6a2b45d350fbe01dbbcf",
+    "runs": [
+      {
+        "id": 48343997770,
+        "job": 148445926417,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-quest-reward-follow-r1.json",
+    "artifact_id": 16302859578,
+    "zip_bytes": 905,
+    "zip_sha256": "7d21ae808dbeddd89867dc1f77bcfbd1e4f37d408daf23dd32a0859e9ba30465",
+    "member_bytes": 2228,
+    "member_sha256": "cc88258904fe52be7bfd2ce980c6aa7f74640af4fda5965d24fe77e9737feb65",
+    "blob": "289475f113266db166208888a864bc571f1fc7eb"
+  },
+  "verification": "Independently downloaded ZIP, verified SHA256 and CRC, parsed all cases; original job-log base64 reconstructed the same exact raw Git blob.",
+  "findings": {
+    "cases": 4,
+    "modes": [
+      0,
+      1
+    ],
+    "reward_template": 718,
+    "reward_item": 19624,
+    "successful_use_and_reload": 2,
+    "missing_item_refusals": 2,
+    "duplicate_reward_refusals": 4,
+    "old_save_unchanged": 4,
+    "separate_item_grant_inserted": false
+  },
+  "scope": "Source-gated local reward projection, controlled flags, allocator outcome, placement and overability. No native quest execution, native item allocation in local replay or active persistence.",
+  "next": "Integrate one uninterrupted local active follower across ordinary recovered route transitions where possible; prioritize remaining material runtime gaps, preserve unknown original behavior and avoid expanding NPC scope.",
+  "official_closures": 0,
+  "npc_locked": true
+}
