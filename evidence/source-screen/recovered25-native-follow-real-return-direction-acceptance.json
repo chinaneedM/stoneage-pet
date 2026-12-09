@@ -1,0 +1,115 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_real_return_direction_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Independent audit and durable archival of two actual original-function reports; controlled recovered25 specimen, not official deployment or complete owner-follow runtime.",
+  "walk": {
+    "pr": 562,
+    "merge": "a623f569404e10ee57e5d592b64375cf10b7d118",
+    "head": "70b906a400ef60fa3f570b107386487d2909e4bb",
+    "runs": [
+      {
+        "id": 48318838123,
+        "conclusion": "success"
+      },
+      {
+        "id": 48318838162,
+        "conclusion": "success"
+      }
+    ],
+    "report": {
+      "path": "evidence/source-screen/recovered25-native-follow-walk-real-return-r1.json",
+      "artifact_id": 16293371831,
+      "zip_bytes": 7320,
+      "zip_sha256": "74a20fb1c328e6937ff213e59e9e44359b6ac8830086ba9cf5f6c94be6761b40",
+      "member": "pet-native-follow-walk-real-return.json",
+      "member_bytes": 137900,
+      "member_sha256": "ec46c35a1746569cc5709dbbc7a3e35f7a2f171cbaea88bac9b952137dcb710c",
+      "blob": "b89e7442f3e4bcfea57927b66053edadfd4fdd10"
+    },
+    "findings": {
+      "full_returns": 16,
+      "return_counts": {
+        "0": 8,
+        "3": 4,
+        "6": 4
+      },
+      "directions": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "normal_count": [
+        17,
+        18
+      ],
+      "blocked_count": [
+        17,
+        17
+      ],
+      "all_follow_counter86": 1000,
+      "blocked_workchar0_hex": [
+        "616200",
+        "006200"
+      ],
+      "note": "Native setter reaches an empty C string; residual bytes after NUL are not erased. Controlled passability, notifications, fd lookup and bounded libc seam; no original owner caller/field86 join."
+    }
+  },
+  "direction": {
+    "pr": 563,
+    "head": "301fdaaa187daa199dc24c81595b55524e63b3dd",
+    "merge": "ddbb47d87a6f29b07620525ccb2cf2dd8f873651",
+    "run": 48319209691,
+    "job": 148356806089,
+    "conclusion": "success",
+    "report": {
+      "path": "evidence/source-screen/recovered25-native-follow-direction-r1.json",
+      "artifact_id": 16292847227,
+      "zip_bytes": 4339,
+      "zip_sha256": "80594f08059ea0fa4cb93130b73b6d147a846517d87be70ec918fc0d63e9e07d",
+      "member": "pet-native-follow-direction.json",
+      "member_bytes": 27363,
+      "member_sha256": "2e86308fe7995a27894118e1cb7f83579cf8cdb6042cb4cde20a1ea8c909cb04",
+      "blob": "24e893f2db6eb50b4435739e571a22998cfc7a3c"
+    },
+    "findings": {
+      "cases": 25,
+      "axis_deltas": [
+        -7,
+        -1,
+        0,
+        1,
+        7
+      ],
+      "sign_table": [
+        [
+          7,
+          0,
+          1
+        ],
+        [
+          6,
+          -1,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      "row_order": "dy negative, zero, positive",
+      "column_order": "dx negative, zero, positive",
+      "helper": 4773424,
+      "caller_sites": [
+        4612816,
+        4613601
+      ],
+      "controlled_points": true
+    }
+  },
+  "verification": "Both downloaded ZIPs matched API SHA256, CRC passed, exact raw member SHA256 and Git blob calculated independently. All 16 return/count cases and all 25 signed-point cases parsed locally; direction blob recreated through lossless transport and exact Git SHA confirmed. Walk blob existed but was absent from accepted main tree; this candidate attaches both exact report objects. No new execution of historical binary in local container.",
+  "next": "Join an original CHAR_walkcall caller to native direction selection and actual CHAR_walk with source-qualified caller target construction, verify successful versus blocked return handling and field86 updates; preserve distinct player/pet/NPC paths and controlled dependencies. Do not infer live server/client or original owner movement from isolated reports. Reuse the accepted helper and walk reports instead of repeating those matrices. NPC remains locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
