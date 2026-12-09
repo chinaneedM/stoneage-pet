@@ -1,0 +1,64 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_map_move_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Native MAP_objmove isolated same-floor link relocation on native placed follower; not complete CHAR_walk, actor/object coordinate mutation, passability, notification or counter join.",
+  "acceptance": {
+    "pr": 556,
+    "head": "03fcb0666ee451ea412a4621e3220d084a4bd2af",
+    "merge": "9355a72261539addc3117bde54014bcc4351eeec",
+    "run": 48312625229,
+    "job": 148333524949,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-map-move-r1.json",
+    "blob": "7f3502f6000d4d4ae7b860eb7640a3593f74f6b2",
+    "artifact_id": 16290536334,
+    "zip_bytes": 1453,
+    "zip_sha256": "c9445c2440404a8efc4a070d8d329c8fe4b9a7a7188fd52495f9f7b50f0dd70e",
+    "member_bytes": 15703,
+    "member_sha256": "ae3f98240e8f66ccb6051dd661fb7c994a7bc8e1eebcf765ef5d3b82cd5c7e24",
+    "transport_chunks": 7
+  },
+  "findings": {
+    "cases": 20,
+    "returned_true": 20,
+    "directions": 8,
+    "empty_source_cases": 16,
+    "occupied_source_cases": 4,
+    "empty_destination_cases": 10,
+    "occupied_destination_cases": 10,
+    "pet_node_reused": true,
+    "source_remaining": [
+      [],
+      [
+        1
+      ]
+    ],
+    "destination_after": [
+      [
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "actor_object_coordinates_unchanged": true,
+    "map_records_unchanged": true,
+    "unrelated_tile_links_preserved": true,
+    "original_map_move_window": {
+      "start": 5198576,
+      "end": 5199424,
+      "sha256": "883a574811452f5d6e21327b1515695a47effe65413674600f73864fd7a97093"
+    },
+    "original_caller_site": 4606124
+  },
+  "verification": [
+    "Independent actual ZIP SHA256/CRC and raw SHA256/Git blob checks; all 20 cases parsed and inspected.",
+    "Exact report transfer from run logs reconstructed as 7 base64 chunks and matches independently downloaded raw Git hash."
+  ],
+  "next": "Join original CHAR_walk actor and object coordinate setters to actual MAP_objmove on same native placed follower. Verify exact write locations and source/target chains; admit only qualified notifications/work state with explicit controlled boundary. Then use actual CHAR_walk return in original caller gate and counter join. Preserve failure semantics and local guard; no NPC work.",
+  "official_closures": 0,
+  "npc_locked": true
+}
