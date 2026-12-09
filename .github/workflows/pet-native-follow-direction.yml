@@ -1,0 +1,172 @@
+name: PET native follower direction
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_follow_direction.py'
+      - '.github/workflows/pet-native-follow-direction.yml'
+permissions:
+  contents: read
+jobs:
+  starter-grant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 46eb236dc5722b808f5d3f8a8ecba273fc924e3f
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            research/recovered
+            research/mechanics
+          persist-credentials: false
+      - name: Verify pinned lineage
+        run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O94-NEW-CHARACTER-PET-GRANT-R1.json)" = "3010363104afdf85a7cb6f9257dd2824af0682a3"
+      - name: Detect archive extractor and bound package setup
+        run: |
+          set -euo pipefail
+          # Prefer runner-provided tools; do not contact apt mirrors on every replay.
+          if command -v objdump >/dev/null && (command -v unar >/dev/null || command -v 7z >/dev/null || command -v 7zz >/dev/null); then
+            echo "Using preinstalled extractor and objdump"
+          else
+            timeout 120s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update
+            timeout 120s sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y unar binutils
+          fi
+          command -v objdump
+          command -v unar || command -v 7z || command -v 7zz
+      # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,time,urllib.error,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            try:
+              with op.open(req,timeout=60) as r:
+                info=json.load(r)['response']['file_info']
+            except urllib.error.HTTPError as error:
+              if error.code not in (500,502,503,504,520,521,522,523,524):
+                raise
+              # Public pages are already recorded in the accepted Scene18 receipt.
+              # The downloaded part and joined archive still must match their pinned hashes.
+              print(f'Metadata API HTTP {error.code}; using recorded public file page for part {suffix}', flush=True)
+              page_url=f'https://www.mediafire.com/file/{key}/'
+            else:
+              if str(info.get('hash','')).lower()!=expected[key]:
+                raise SystemExit('metadata hash changed')
+              page_url=info['links']['normal_download']
+            with op.open(
+              urllib.request.Request(page_url,headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          def recover(key,suffix):
+            for attempt in range(1,4):
+              try:
+                get(key,suffix)
+                return
+              except urllib.error.HTTPError as error:
+                if attempt==3 or error.code not in (429,500,502,503,504,520,521,522,523,524):
+                  raise
+                print(f'Transient HTTP {error.code} on part {suffix}; retry {attempt+1}/3',flush=True)
+              except (TimeoutError,urllib.error.URLError) as error:
+                if attempt==3:
+                  raise
+                print(f'Transient transport failure on part {suffix}: {type(error).__name__}; retry {attempt+1}/3',flush=True)
+              time.sleep(5*attempt)
+          recover('ev7l29fw77891go','001')
+          recover('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          # Independently verify the recovered member; never accept a different
+          # executable just because an alternate extractor exits successfully.
+          ulimit -c 0
+          verify_member() {
+            local -a members
+            mapfile -d '' members < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+            [[ "${#members[@]}" == 1 ]] || return 1
+            [[ "$(sha256sum "${members[0]}" | awk '{print $1}')" == d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00 ]]
+          }
+          recovered=0
+          for extractor in unar 7z 7zz; do
+            command -v "$extractor" >/dev/null || continue
+            rm -rf /tmp/sa25/out
+            mkdir -p /tmp/sa25/out
+            echo "Extracting verified bundle with $extractor"
+            if [[ "$extractor" == unar ]]; then
+              if timeout 180s unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/tmp/sa25/extract.log 2>&1 && verify_member; then recovered=1; break; fi
+            else
+              if timeout 180s "$extractor" x -y -o/tmp/sa25/out /tmp/sa25/bundle.rar >/tmp/sa25/extract.log 2>&1 && verify_member; then recovered=1; break; fi
+            fi
+            echo "::warning::Extractor $extractor failed or exact member verification failed"
+            tail -n 15 /tmp/sa25/extract.log
+          done
+          test "$recovered" = 1
+          verify_member
+          echo "Verified archive and exact executable bytes"
+      - name: Execute original two-point follow direction helper
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          python3 -m venv "$RUNNER_TEMP/item-pool"
+          "$RUNNER_TEMP/item-pool/bin/pip" install capstone==5.0.3 unicorn==2.1.4
+          mkdir -p /tmp/derived
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_direction --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-direction.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-direction.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==25 and len(r['caller_contexts'])==2
+          for c in r['cases']:
+              print(c['delta'],c['return'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-direction",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-direction",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-direction
+          path: /tmp/derived/pet-native-follow-direction.json
+          if-no-files-found: ignore
