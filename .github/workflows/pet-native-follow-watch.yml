@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_native_follow_watch.py'
       - 'tools/pet_recovered25_native_movement_comparison.py'
       - 'tools/pet_recovered25_native_movement_counter.py'
+      - 'tools/pet_recovered25_native_logout_pickup.py'
       - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'tools/pet_recovered25_native_lost_pet_save.py'
@@ -312,4 +313,28 @@ jobs:
         with:
           name: pet-native-movement-counter
           path: /tmp/derived/pet-native-movement-counter.json
+          if-no-files-found: ignore
+      - name: Join original logout implicit pickup and screen remaining calls
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_logout_pickup --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-logout-pickup.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-logout-pickup.json').read_bytes())
+          assert len(r['cases'])==4
+          assert sum(c['pickup']['eax'] for c in r['cases'])==2
+          for c in r['cases']:
+              print(c['map_mode'],c['identity_mismatch'],c['request'],c['pickup']['eax'],c['after'],c['eax_at_next_comparison'])
+          for c in r['call_inventory_static']:
+              print(c['site'],c['names'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-logout-pickup
+          path: /tmp/derived/pet-native-logout-pickup.json
           if-no-files-found: ignore
