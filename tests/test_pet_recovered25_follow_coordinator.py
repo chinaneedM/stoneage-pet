@@ -962,3 +962,73 @@ class FollowMovementCandidateTest(unittest.TestCase):
                 self.assertIsNone(resumed.state.follower)
                 self.assertEqual(encode_local_runtime_session(resumed.state.session),
                                  encode_local_runtime_session(a.state.session))
+
+    def test_single_blocked_cell_can_explain_three_follow_directions_and_recover(self):
+        """Controlled geometric hypothesis, NOT a finding about recovered floor 1000."""
+        import json, hashlib
+        from collections import Counter
+        from dataclasses import replace
+        from types import SimpleNamespace
+        from tools.stoneage_map_collision_model import (
+            ImageCollisionMeta, MapCellImages, StaticCollisionMap,
+            CollisionProfile, ordinary_step_allowed,
+        )
+        raw=(Path(__file__).resolve().parents[1]/
+             "evidence/source-screen/recovered25-source-map-continuous-follow-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "11347b5264f0bfb0792bc877886707bdfbe52e29af0bb72539ff78e18af6a56e")
+        rows=json.loads(raw)["steps"]
+        observed=[r for r in rows if r["status"]=="follower_blocked"]
+        self.assertEqual(len(observed),103)
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp)
+            c.occupancy_registry.remove("fixture:other")
+            origin=MapPosition(20,97,46)
+            owner_start=MapPosition(20,96,47)
+            # All synthetic cells open except the single south cell.
+            cells={(x,y):MapCellImages(1,2 if (x,y)==(97,47) else 1)
+                   for x in range(130) for y in range(130)}
+            cmap=StaticCollisionMap(20,130,130,cells)
+            profile=CollisionProfile({1:ImageCollisionMeta(1,1),2:ImageCollisionMeta(2,0)})
+            route=SimpleNamespace(provider_kind="CONTROLLED_FIXTURE",evidence_class="CONTROLLED_FIXTURE",
+                semantic_profile="CONTROLLED_FIXTURE",exact_recovered25_binary_proof=None)
+            c.stack.collision_router=SimpleNamespace(routed_step_verdict=lambda **kw:SimpleNamespace(
+                route=route,decision=ordinary_step_allowed(cmap,profile,**kw)))
+            a=FollowCoordinator(c,replace(setup().session,player_position=owner_start),OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            a.save("before")
+            old=c.persistence.load("before")
+            self.assertEqual(use(a,pos=origin)["reason"],"drop_request_succeeded")
+            counts=Counter();targets=Counter()
+            f=a.state.follower
+            objects=dict(c.occupancy_registry.objects)
+            for row in observed:
+                target=MapPosition(20,*row["owner"][1:])
+                step=a.walk_with_follower(destination=target)
+                self.assertTrue(step.owner_walk.resolution.moved)
+                self.assertEqual(step.follower_status,"follower_blocked")
+                self.assertEqual(a.state.follower,f)
+                self.assertEqual(dict(c.occupancy_registry.objects),objects)
+                counts[step.collision.reason]+=1
+                targets[(step.follower_target.x,step.follower_target.y)]+=1
+            self.assertEqual(counts,{"object_walkable_mode_0":20,"diagonal_y_side":83})
+            self.assertEqual(targets,{(97,47):20,(96,47):35,(98,47):48})
+            # Retrace actual owner commands; no teleport, no forced pet movement.
+            for row in reversed(observed[:-1]):
+                step=a.walk_with_follower(destination=MapPosition(20,*row["owner"][1:]))
+                self.assertTrue(step.owner_walk.resolution.moved)
+            for target in (owner_start,MapPosition(20,96,46),MapPosition(20,95,46)):
+                step=a.walk_with_follower(destination=target)
+                self.assertTrue(step.owner_walk.resolution.moved)
+            self.assertEqual(step.follower_status,"moved")
+            self.assertEqual(a.state.follower.placement.position,MapPosition(20,96,46))
+            self.assertEqual(a.state.follower.walk_count,1)
+            self.assertEqual(a.state.follower.actor,original)
+            self.assertEqual(a.prepare_logout("after",save=True),{"collected":True,"saved":True})
+            self.assertEqual(c.persistence.load("before"),old)
+            fresh=coordinator(tmp)
+            fresh.occupancy_registry.remove("fixture:other")
+            resumed=FollowCoordinator.continue_game(fresh,"after",OWNER)
+            self.assertEqual(encode_local_runtime_session(resumed.state.session),
+                             encode_local_runtime_session(a.state.session))
+            self.assertEqual(resumed.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
