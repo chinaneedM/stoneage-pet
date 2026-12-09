@@ -1,0 +1,101 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_return_boundary_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Original CHAR_walk state updates after actual same-machine relocation, controlled passability and notifications; stops before fd lookup or workchar write. No full return or counter join.",
+  "acceptance": {
+    "pr": 560,
+    "head": "8f589c7126dc1476ff34e89b30710f35f878bfeb",
+    "merge": "30f86b8bbf8a84621a27bb2f5feb2648f20d19c3",
+    "runs": [
+      {
+        "id": 48316339510,
+        "job": 148346650196,
+        "conclusion": "success"
+      },
+      {
+        "id": 48316339620,
+        "conclusion": "success"
+      }
+    ],
+    "failed_predecessors": [
+      {
+        "head": "e2839a2fd68dd1b065efb6077d054a4e861178b0",
+        "run": 48315635937,
+        "cause": "Work setter observer omitted source-location arguments."
+      },
+      {
+        "head": "0f85e1a8c674d482043ef4b9d351aa74d4040227",
+        "run": 48315963769,
+        "cause": "Movement notification observer assumed descendant ABI."
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-walk-return-boundary-r1.json",
+    "blob": "36885fd4393bf857396b3f305369485d3b130889",
+    "artifact_id": 16292361348,
+    "zip_bytes": 8719,
+    "zip_sha256": "7c1f4e7b5f48794a410c65508d735ae5b6f88b64aa722d95df464fd0971d20f5",
+    "member_bytes": 226885,
+    "member_sha256": "7a9e935898af27716618ae194b62806378d5e1a9a23af55b165c4ca3d4c2b44a",
+    "transport_chunks": 99
+  },
+  "findings": {
+    "cases": 32,
+    "normal": 16,
+    "blocked": 16,
+    "normal_ordinary_counts": [
+      [
+        0,
+        1,
+        8
+      ],
+      [
+        17,
+        18,
+        8
+      ]
+    ],
+    "blocked_ordinary_counts": [
+      [
+        0,
+        0,
+        8
+      ],
+      [
+        17,
+        17,
+        8
+      ]
+    ],
+    "work79_reset": -1,
+    "normal_origin_object_enumeration": [],
+    "all_follow_counter86": 1000,
+    "normal_stop": {
+      "symbol": "getfdFromCharaIndex",
+      "return_site": 4609450,
+      "actor": 2
+    },
+    "blocked_stop": {
+      "symbol": "CHAR_setWorkChar",
+      "return_site": 4606856,
+      "field": 0,
+      "empty_string_requested": true
+    },
+    "full_returns": 0
+  },
+  "regression": [
+    {
+      "artifact_id": 16292456194,
+      "blob": "7ba67d2b71323d7c0cd1080e4e740795603cf0aa"
+    },
+    {
+      "artifact_id": 16290059469,
+      "blob": "7f3502f6000d4d4ae7b860eb7640a3593f74f6b2"
+    }
+  ],
+  "verification": "Three ZIPs independently verified against API SHA256 and CRC, exact raw Git hashes, 32 case outcomes independently parsed; 99 transferred chunks match independently downloaded raw blob.",
+  "next": "Execute original blocked workchar0 clearing on a nonempty seeded field using native getter and bounded string helper, control disconnected-pet fd lookup at exact original call. Verify real CHAR_walk return values before joining caller field86 increment. Do not infer live network notification or owner-follow direction selection.",
+  "official_closures": 0,
+  "npc_locked": true
+}
