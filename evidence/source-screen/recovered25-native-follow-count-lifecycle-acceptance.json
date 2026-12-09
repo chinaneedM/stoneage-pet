@@ -1,0 +1,54 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_count_lifecycle_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 573,
+    "head": "4b182d7b5d6d4be1820acbbe2c5545b05e7972ff",
+    "merge": "7e54dd90f126b7aa4c25c695cbacb57e4ffc6185",
+    "runs": [
+      {
+        "id": 48329090881,
+        "conclusion": "success"
+      },
+      {
+        "id": 48329090943,
+        "conclusion": "success"
+      },
+      {
+        "id": 48329090909,
+        "job": 148392246931,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-count-lifecycle-r1.json",
+    "artifact_id": 16299065160,
+    "zip_bytes": 1058,
+    "zip_sha256": "c7825310d25654d7e7b2ea76f81b47d0f3512ed00e8189aa702baa44bb6b0238",
+    "member_bytes": 7771,
+    "member_sha256": "e050a320bb5fdfac25b61510292f0864386ec8c2e0da253e67dd7f913674f2e2",
+    "blob": "1018a2187bd121bd7fe5e3f2286730bbfeba2d93"
+  },
+  "findings": {
+    "work_field": 86,
+    "actor_offset": 8396,
+    "seeds": [
+      -1,
+      0,
+      17,
+      999,
+      1000,
+      2147483647
+    ],
+    "placement_cases": 24,
+    "success_clears": 12,
+    "failure_preserves": 12,
+    "manual_pickup_clears": 12
+  },
+  "scope": "Original placement and manual pickup in isolated native fixtures; manual pickup count explicitly seeded after placement, not accumulated via native owner walk. Existing map/allocation/notification adapters; no complete original caller, active persistence or official deployment.",
+  "verification": "Actual downloaded ZIP SHA256 matched API, CRC passed, raw SHA256 and Git SHA1 independently calculated, all 24 placement and 12 manual pickup write traces semantically verified. Job-log chunks reconstructed exact raw Git blob. Other exact-head runs passed; no independent byte comparison of their artifacts claimed.",
+  "next": "Use exact accepted initialization in local coordinator, bind successful placement/pickup to report, and exercise normal local command loop from count zero to threshold without reseeding. Keep active-follow save and warp rules separate. Prefer runnable integration over further isolated repeat probes unless materially needed.",
+  "official_closures": 0,
+  "npc_locked": true
+}
