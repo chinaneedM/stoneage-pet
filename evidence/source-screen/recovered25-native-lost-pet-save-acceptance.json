@@ -1,0 +1,128 @@
+{
+  "schema": "stoneage.pet.recovered25.native_lost_pet_save_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Source-bound original invalid-owner watch fixture at elapsed 3600 seconds. The original lost-pet body executed and returned; serializer, formatter, file functions and diagnostic outputs had controlled results. No actual file I/O, deployment proof, or cleanup body execution.",
+  "source": {
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "lost_save_window_sha256": "43003c2c6f6bfc340fa5b9cb59de07336a9e02051c0d8135da753973505977f9",
+    "prior_acceptance": "evidence/source-screen/recovered25-follow-lifecycle-static-acceptance.json",
+    "prior_static_blob": "a89d4ef755a623a7bd62dbdd3a1a976cf052bb3e",
+    "prior_native_watch_blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2"
+  },
+  "acceptance": {
+    "pr": 530,
+    "head": "189b9063154ef1f6d2863ba6ee20712842a63192",
+    "tree": "e56c4eb939e848aa5fb50365e2dc98735bb4a7e1",
+    "merge": "e543c0a22dc4480fc7ea3eb72d71021f686b85d7",
+    "run": 48235376686,
+    "job": 148069032516,
+    "conclusion": "success"
+  },
+  "member": "pet-native-lost-pet-save.json",
+  "artifacts": [
+    {
+      "stage": "initial_save_return",
+      "head": "9e8823e6665fd3b22a322ee73ae00150e2e6ca13",
+      "run": 48234807891,
+      "job": 148067137183,
+      "id": 16251162651,
+      "zip_bytes": 1892,
+      "zip_sha256": "4f2664a7cce4864a636703dd34a2b47fc3fcecc59492558c6366495140a51792",
+      "member_bytes": 22397,
+      "member_sha256": "c8058f76d80e989c659a855cec5c9d2d1a240d561fbb53ce95a18fb2c29971e1",
+      "blob": "6ff148a64894d17c5ecf9c59a53715ad3f462db5",
+      "path": "evidence/source-screen/recovered25-native-lost-pet-save-attempt1.json",
+      "limit": "Five original returns; watcher stopped at LogPet. Initial candidate unintentionally omitted the existing static replay step. It was restored before integration."
+    },
+    {
+      "stage": "separate_io_errors_and_watcher_log",
+      "head": "0b5d3da4bd3c02782ce26c0ced35eebe8cf1a944",
+      "run": 48235112300,
+      "job": 148068154077,
+      "id": 16250938138,
+      "zip_bytes": 2078,
+      "zip_sha256": "afb92bf70433504a4c6dea9eca44bb237ac6dd0a70c15efa48fd7ad93faa6eba",
+      "member_bytes": 33931,
+      "member_sha256": "f5417fa0fa07eabe5e4a990c240778210cc039ebfee3094f213ab1a4ff849f74",
+      "blob": "0c46f4e3aafd15b8ac40e12e10692c021851e598",
+      "path": "evidence/source-screen/recovered25-native-lost-pet-save-attempt2.json",
+      "limit": "Seven original returns; exact diagnostic LogPet call admitted as a controlled dependency, then watcher stopped at CHAR_getUseName."
+    },
+    {
+      "stage": "cleanup_request",
+      "head": "189b9063154ef1f6d2863ba6ee20712842a63192",
+      "run": 48235376686,
+      "job": 148069032516,
+      "id": 16251347895,
+      "zip_bytes": 2183,
+      "zip_sha256": "665e839cb806b8d23ece77538d1e115780f051f878671e14480fc9911f19fb0d",
+      "member_bytes": 36969,
+      "member_sha256": "4adc8153b4c51c32c963223ee61ebe8015988501e2ed6920d1690266a7646b85",
+      "blob": "73b2ea099086369883a9a97b1b8d3f1d72db799e",
+      "path": "evidence/source-screen/recovered25-native-lost-pet-save-r1.json",
+      "limit": "Seven original returns and seven reaches of the same character cleanup request. The cleanup callee was not executed."
+    }
+  ],
+  "archived_baseline_replays": [
+    {
+      "name": "native watch R2",
+      "artifact_id": 16251577564,
+      "zip_bytes": 24603,
+      "zip_sha256": "68846249a33e936c0da856c4805e28f2d538180a42b49145dd711fc6b179a5e9",
+      "member_sha256": "3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f",
+      "byte_identical": true
+    },
+    {
+      "name": "lifecycle static R1",
+      "artifact_id": 16251183135,
+      "zip_bytes": 17569,
+      "zip_sha256": "d2577300bbf0ffc5af84d2a852d1da0510be2909d1ce51b2cb233fbd30e6c9c6",
+      "member_sha256": "31afbe235f1ac2eac395acc6cf4bd79d20f0cb5a02599f57e22d7cfb86029a77",
+      "byte_identical": true
+    }
+  ],
+  "verified_observations": {
+    "caller_arguments": {
+      "pet_index_in_fixture": 2,
+      "loss_type": 1
+    },
+    "return_0": [
+      "serializer_empty",
+      "rewrite_denied"
+    ],
+    "return_1": [
+      "missing_then_rewrite",
+      "existing_then_rewrite",
+      "write_error",
+      "close_error",
+      "write_and_close_error"
+    ],
+    "controlled_file_detail": "Missing history continued to rewrite. With history, a synthetic existing row was passed to output before the synthetic new row. Negative returns from the output calls and/or final close left the original routine's return equal to 1 in the stated cases. Return 1 is not confirmation of durable bytes.",
+    "cleanup_request": {
+      "count": 7,
+      "callee": "CHAR_CharaDelete",
+      "address": 4441616,
+      "call_site": 4657988,
+      "first_argument": 2,
+      "remaining_state": "Actor pool and object table hashes were unchanged across the save routine; watcher snapshots were equal up to entry to the cleanup callee, regardless of return value. No original watch normal return and no post-deletion state was observed."
+    }
+  },
+  "verification": [
+    "Independently verified all three stage archive digests and ZIP CRCs, and independently matched overlapping original observations across the staged reports.",
+    "Checked all seven final rows and separated negative output returns from negative close returns. Independently verified both exact baseline member replays after the corrected workflow regained static coverage."
+  ],
+  "next": "Join the observed watcher cleanup request to the exact CHAR_CharaDelete window and its already-audited CHAR_ObjectDelete edge. Use the same fixture to observe actual actor and map changes after save refusal and save-success return. Keep actual persistence separate. Then verify native movement counter boundary and logout tail.",
+  "cleanup_source_anchor": {
+    "path": "evidence/source-screen/recovered25-native-follow-callers.json",
+    "blob": "6b8522c5f9f62f89b2c67837c6b5a3ba9a89301b",
+    "callee_window": [
+      4441616,
+      4441696
+    ],
+    "callee_window_sha256": "0d2b40171c96085d3ad59f28ee178e012deb0c39c60946f0de6f4c4cc697d4ad",
+    "object_delete_call_site": 4441663
+  },
+  "official_closures": 0,
+  "npc_locked": true
+}
