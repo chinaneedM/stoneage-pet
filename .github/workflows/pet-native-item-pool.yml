@@ -10,6 +10,7 @@ on:
       - 'tools/pet_recovered25_native_pet_follow.py'
       - 'tools/pet_recovered25_native_follow_placement.py'
       - 'tools/pet_recovered25_native_follow_field23_matrix.py'
+      - 'tools/pet_recovered25_native_field23_source_screen.py'
       - 'tools/pet_recovered25_native_map_link_entry.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
       - 'tools/pet_recovered25_native_follow_inverse_screen.py'
@@ -469,4 +470,28 @@ jobs:
         with:
           name: pet-native-follow-field23-matrix
           path: /tmp/derived/pet-native-follow-field23-matrix.json
+          if-no-files-found: ignore
+
+
+      - name: Screen exact original field23 and material lifecycle callers
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_field23_source_screen --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-field23-source-screen.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived/pet-native-field23-source-screen.json')
+          r=json.loads(p.read_bytes())
+          print('windows',len(r['selected_windows']),'unavailable',len(r['unavailable_named_windows']),'KS recv',r['ks_receive_symbols'])
+          print('field23 local witnesses',sum(e['field23_local_stack_store'] is not None for w in r['selected_windows'] for e in w['edges']))
+          assert r['synthetic_boundary_checks']==4 and not r['source_field_name_verified']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-field23-source-screen
+          path: /tmp/derived/pet-native-field23-source-screen.json
           if-no-files-found: ignore
