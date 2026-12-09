@@ -1,0 +1,93 @@
+{
+  "schema": "stoneage.pet.recovered25.post_rebirth_walk_settlement.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 612,
+    "head": "0caafe8e94b49f71b942a7135e1da57373a9614f",
+    "merge": "07834ad1a5f6a5d582a1683331f6152ff98712c6",
+    "run": 48369841952,
+    "job": 148538746499,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-post-rebirth-walk-settlement-r1.json",
+    "blob": "3f727650262a9694ce3c8c9bbaa9d5b5fa35ed55",
+    "artifact_id": 16316039319,
+    "zip_bytes": 686,
+    "zip_sha256": "4638fe90da6b5518863746fb4c6f6fefb1e993e769ab0f9b8fb3cc7b5a53cdcc",
+    "member_bytes": 1042,
+    "member_sha256": "be882a7d7b2f1e49da52023384c6564c61a4f5b83874cd5954a7a465f83f3bb2"
+  },
+  "verification": "Downloaded actual ZIP and independently verified digest, CRC, raw member SHA256 and Git blob. Exact job-log match.",
+  "findings": {
+    "actual_battle_exp_award": 1,
+    "actual_round_damage": [
+      8,
+      8,
+      3
+    ],
+    "actual_save_reload": true,
+    "approach_steps": 114,
+    "area": 21,
+    "collision_providers": [
+      "RECOVERED25_SERVER_COLLISION"
+    ],
+    "continuous_walk_battle_settlement": true,
+    "controlled_battle_rolls": true,
+    "controlled_encounter_rolls": true,
+    "controlled_enemy_wait": true,
+    "controlled_pre_rebirth_exp": true,
+    "direct_encounter_placement": false,
+    "encounter_steps": 2,
+    "end": [
+      100,
+      708,
+      488
+    ],
+    "enemy_hp": 19,
+    "enemy_level": 1,
+    "enemy_variant": 119,
+    "expected_kill_loyalty_delta": 1,
+    "group": 88,
+    "kill_loyalty_delta": 1,
+    "learned_attack_skill": 1,
+    "level_after": 1,
+    "levels_gained": 0,
+    "native_full_process_verified": false,
+    "npc_locked": true,
+    "official_closures": 0,
+    "pet_identity_unchanged": true,
+    "prior_save_unchanged": true,
+    "rebirth_count": 1,
+    "rebirth_identity_preserved": true,
+    "reborn_pet_battle_entry": true,
+    "remaining_exp": 1,
+    "schema": "stoneage.pet.recovered25.post_rebirth_walk_settlement.r1",
+    "start": [
+      1006,
+      15,
+      22
+    ],
+    "template": 2,
+    "terminal_victory": true,
+    "warps": 2
+  },
+  "corrections": [
+    {
+      "failed_run": 48367686577,
+      "cause": "Probe incorrectly assumed higher-level enemy kill +20 VARIABLEAI for equal-level enemy.",
+      "fix": "Use source level-conditioned +1/+20 constants; actual +1 matches."
+    }
+  ],
+  "shared_ko_regression": {
+    "pr": 820,
+    "merge": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+    "run": 48370300072,
+    "tests": 147,
+    "original_pet_ko_pending_head": "43a6d23a844e80084d0cef7d9bd2bded26401c20"
+  },
+  "limits": "Controlled pre-rebirth prerequisites, enemy wait, explicit random rolls; reconstructed runtime, not complete native quest or native AI execution.",
+  "next": "Verify PR609 corrected exact head against original source KO case before acceptance. Continue first natural acquisition/rebirth prerequisites only from qualified new source; no duplicate fixed-victory checks. Preserve source boundaries and module locks.",
+  "official_closures": 0,
+  "npc_locked": true
+}
