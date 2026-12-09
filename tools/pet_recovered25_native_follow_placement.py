@@ -68,10 +68,11 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None, owner_field23_seed=None, player_notice=False):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None, owner_field23_seed=None, player_notice=False, pet_counter_seed=None):
         assert not player_notice or (shared_mode and shared is not None and post_log)
         assert not shared_mode or native_object and post_log and map_mode in ("empty","occupied","empty_failure","occupied_failure")
         assert owner_field23_seed is None or (shared_mode and shared is None and type(owner_field23_seed) is int and -1<=owner_field23_seed<5)
+        assert pet_counter_seed is None or (shared_mode and shared is None and type(pet_counter_seed) is int and -(1<<31)<=pet_counter_seed<(1<<31))
         cpu = shared if shared is not None else Uc(UC_ARCH_X86, UC_MODE_32)
         if shared is None:
             map_image(cpu, raw)
@@ -140,6 +141,9 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 assert 0<=initial_slot<5
                 put(owner+ROSTER,*[PET if i==initial_slot else -1 for i in range(5)])
                 put(pet+work+0x46*4,-1)
+                if pet_counter_seed is not None:
+                    assert work+86*4==8396
+                    put(pet+work+86*4,pet_counter_seed)
                 if owner_field23_seed is not None:
                     put(owner+4+23*4,owner_field23_seed)
                 put(0x5ab4e0,41);put(0x6bf390,123456789)
