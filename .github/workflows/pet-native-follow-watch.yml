@@ -8,6 +8,7 @@ on:
       - 'tools/pet_recovered25_native_movement_counter.py'
       - 'tools/pet_recovered25_native_logout_pickup.py'
       - 'tools/pet_recovered25_native_logout_save_guard.py'
+      - 'tools/pet_recovered25_native_logout_save_request.py'
       - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'tools/pet_recovered25_native_lost_pet_save.py'
@@ -360,4 +361,26 @@ jobs:
         with:
           name: pet-native-logout-save-guard
           path: /tmp/derived/pet-native-logout-save-guard.json
+          if-no-files-found: ignore
+      - name: Observe original logout save request and rejoin
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_logout_save_request --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-logout-save-request.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-logout-save-request.json').read_bytes())
+          assert len(r['cases'])==8
+          assert sum(bool(c['save_requests']) for c in r['cases'])==3
+          for c in r['cases']:
+              print(c['save_flag'],c['connection_index'],c['controlled_save_return'],c['native_checks'],c['save_requests'],c['notification_args'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-logout-save-request
+          path: /tmp/derived/pet-native-logout-save-request.json
           if-no-files-found: ignore
