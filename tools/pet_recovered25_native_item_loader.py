@@ -137,7 +137,7 @@ def read_source(executable, binding):
     return options["topdir"]+"/"+options["itemset6file"], data
 
 
-def derive(archive, executable):
+def derive(archive, executable, *, dispatch_probe=False):
     from unicorn import Uc, UC_ARCH_X86, UC_HOOK_BLOCK, UC_MODE_32
 
     raw = executable.read_bytes()
@@ -226,7 +226,7 @@ def derive(archive, executable):
               "original_item_source_rows_loaded": True, "historical_official_deployment_verified": False,
               "official_closures": 0, "npc_locked": True}
     missing = next(item for item in range(id_limit) if item not in records)
-    factory = observe_factory(archive, executable, loaded_tables=LoadedItemTables(index_bytes, table_bytes, missing))
+    factory = observe_factory(archive, executable, loaded_tables=LoadedItemTables(index_bytes, table_bytes, missing), dispatch_probe=dispatch_probe)
     instance = factory["cases"]["allocated"]
     if (tuple(instance["instance_numeric_prefix"]) != field_values
             or instance["instance_use_callback_symbol"] != source[10].decode("ascii")
