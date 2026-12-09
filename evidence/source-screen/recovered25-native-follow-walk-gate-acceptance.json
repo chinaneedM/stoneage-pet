@@ -1,0 +1,107 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_gate_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Original two follower-walk caller guards; direction and walk return controlled, native-placed follower. Not actual walk body or map motion.",
+  "acceptance": {
+    "pr": 550,
+    "head": "5aa76ecf301af6fd5f595efbbb3188d8f29a8906",
+    "merge": "d4c7d50b17446974923654f4d6c178ac2e3e5b38",
+    "run": 48272056874,
+    "job": 148192135657,
+    "conclusion": "success on exact head"
+  },
+  "raw_report": {
+    "artifact_id": 16266264812,
+    "zip_bytes": 12375,
+    "zip_sha256": "bab8e2a89244c00e33dbcd5581c32f614a5afd128780a676e0a012bafe88c1f6",
+    "member_bytes": 44196,
+    "member_sha256": "eb6357a6e917006889ec1ace90752b9ff8277c3dcc5440109c7a33d0b3a83f6f",
+    "expected_git_blob": "529dd6d91ccb642a36400db734e15eb4b4bbdc81",
+    "archive_status": "raw report independently downloaded and validated; raw Git blob not yet archived. Regenerate with accepted workflow and compare exact member digest; compact receipt not a substitute for raw bytes."
+  },
+  "paths": [
+    {
+      "entry": 4612821,
+      "walk_call": 4612843,
+      "tail": 4612856,
+      "skip": 4612257
+    },
+    {
+      "entry": 4613606,
+      "walk_call": 4613624,
+      "tail": 4613830,
+      "skip": 4613637
+    }
+  ],
+  "cases_per_path": [
+    {
+      "dir": -1,
+      "walk_return": 0,
+      "request": false,
+      "tail": false
+    },
+    {
+      "dir": 0,
+      "walk_return": 0,
+      "request": true,
+      "tail": true
+    },
+    {
+      "dir": 0,
+      "walk_return": 1,
+      "request": true,
+      "tail": false
+    },
+    {
+      "dir": 7,
+      "walk_return": 0,
+      "request": true,
+      "tail": true
+    },
+    {
+      "dir": 7,
+      "walk_return": -1,
+      "request": true,
+      "tail": false
+    }
+  ],
+  "totals": {
+    "cases": 10,
+    "requests": 8,
+    "tail_entries": 4
+  },
+  "walk_static": {
+    "start": 4604320,
+    "end": 4612048,
+    "sha256": "6166f651e5ff78a0e1d5933ac9402791d1820ed2b1dc3527582b50e022444942",
+    "unknown_calls": 6,
+    "material_dependencies": {
+      "MAP_objmove": 1,
+      "MAP_walkAble": 5,
+      "MAP_getTopObj": 4,
+      "OBJECT_setFloor": 1,
+      "OBJECT_setX": 1,
+      "OBJECT_setY": 1,
+      "CHAR_getFunctionPointer": 6
+    },
+    "scope": "static only"
+  },
+  "regressions": [
+    {
+      "artifact_id": 16268405842,
+      "blob": "a298e8757995f99064e796631c9b476694d8a509"
+    },
+    {
+      "artifact_id": 16268301025,
+      "blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2"
+    },
+    {
+      "artifact_id": 16268460648,
+      "blob": "69ae5eb6a485ee1681dfdc00ab4b8a2314fa439d"
+    }
+  ],
+  "verification": "Actual four downloaded ZIP SHA256/CRC verified; three previous raw member blobs exactly match repository; all ten case tuples independently read.",
+  "next": "Finish raw report archive (expected blob pinned above). Execute candidate CHAR_walk body entry and inspect first material unadmitted dependency; admit only source-qualified actor/map operations and then join actual movement return to counter tail. Do not treat controlled passability or partial actor writes as movement success. NPC remains locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
