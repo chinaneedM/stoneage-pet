@@ -1,0 +1,63 @@
+{
+  "schema": "stoneage.pet.recovered25.native_movement_counter_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Original post-successful-walk tails on preserved Recovered25 fixture; native getter/setter, placement and pickup; controlled entry, registers and external adapters, not complete walk or official deployment.",
+  "acceptance": {
+    "pr": 536,
+    "head": "fed0d339ff7fda111b65b43e098f47dba65b65d6",
+    "merge": "b52453e9e3986b05515cb3a49cd24fe935bab528",
+    "run": 48252375586,
+    "job": 148125683774,
+    "conclusion": "success; exact merge push runs absent"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-movement-counter-r1.json",
+    "blob": "a298e8757995f99064e796631c9b476694d8a509",
+    "artifact_id": 16259925304,
+    "zip_bytes": 2916,
+    "zip_sha256": "136e8be0d28bcdfd8242449db112f890fb36918dd6a946167fdd6479f81f8efb",
+    "member_bytes": 35583,
+    "member_sha256": "1982550bc4535499cb1b085acd9cc3ea259dba33f23d0c682e6ef0ddc51f247c"
+  },
+  "findings": {
+    "paths": 2,
+    "cases": 14,
+    "threshold_pickups": 4,
+    "seeds": [
+      -1,
+      0,
+      998,
+      999,
+      1000,
+      1001,
+      2147483647
+    ],
+    "rule": "Signed 32-bit increment; if incremented value >1000 reset to 0 and invoke native pickup. Successful pickup clears follow/object and returns pet to roster; nontrigger cases change only counter.",
+    "overflow": "2147483647 -> -2147483648, no pickup; bounded adversarial fixture, not normal player behavior."
+  },
+  "regressions": [
+    {
+      "artifact_id": 16257849937,
+      "blob": "9df1947ae1ec170ba2679ec68f268b219c84dcc1"
+    },
+    {
+      "artifact_id": 16258044475,
+      "blob": "9f6b3aede99b1d5f49a15e399bf9b18c00eb12e7"
+    },
+    {
+      "artifact_id": 16259481057,
+      "blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2"
+    },
+    {
+      "artifact_id": 16259825587,
+      "blob": "c862564f554d9ccd51621bb32121f45986664e38"
+    }
+  ],
+  "verification": [
+    "Five independently downloaded ZIPs matched API size/digest and passed CRC; four regression members matched accepted raw Git blobs.",
+    "New report exact bytes independently hashed and Git blob matched; no duplicate original resource."
+  ],
+  "next": "Qualify original CHAR_logout implicit pickup and conditional save/cleanup order with bounded native caller fixture. Distinguish stale owner action trigger, full movement, actual file persistence and original deployment. Reuse accepted follow/roster state rather than duplicate the movement tests.",
+  "official_closures": 0,
+  "npc_locked": true
+}
