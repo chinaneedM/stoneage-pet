@@ -147,8 +147,16 @@ class FollowSessionTest(unittest.TestCase):
         self.assertEqual(d["reason"],"invalid_item")
         with self.assertRaisesRegex(ValueError,"source-qualified"):
             drop(setup(item_id=99))
-        with self.assertRaisesRegex(ValueError,"selected default"):
-            drop(setup(default=PetSlot(4)))
+        selected=setup(default=PetSlot(4))
+        unchanged,decision=drop(selected,oid=None)
+        self.assertIs(unchanged,selected)
+        self.assertEqual(decision["reason"],"drop_request_failed")
+        placed,decision=drop(selected)
+        self.assertEqual(decision["reason"],"drop_request_succeeded")
+        self.assertIsNone(placed.session.player_state.default_pet_slot)
+        restored,ok=pickup_follower(placed)
+        self.assertTrue(ok)
+        self.assertIsNone(restored.session.player_state.default_pet_slot)
         with self.assertRaisesRegex(ValueError,"already linked"):
             drop(setup(True),oid=1)
         with self.assertRaisesRegex(ValueError,"owner binding"):
