@@ -215,20 +215,19 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 req["objects"]=[]
             if complete_walk and a==4382256:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
-                ret,actor,field,value=get(cur,4)
-                # Native helper's actual cdecl arguments, only pet action
-                # reset permitted; verify the write against the request.
-                assert (a,ret) in edges and actor==2 and value==-1,(ret,actor,field,value)
+                ret,src,line,actor,field,value=get(cur,6)
+                # This macro also passes original file/line first.
+                assert (a,ret) in edges and ret==4607087 and actor==2 and value==-1,(ret,src,line,actor,field,value)
                 assert 0<=field<86
-                work_requests.append({"return_site":ret,"field":field,"value":value})
+                work_requests.append({"return_site":ret,"field":field,"value":value,"raw_args":[src,line,actor,field,value]})
             if complete_walk and a==4382944:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
-                ret,actor,field,ptr=get(cur,4)
-                # Stop if ABI or string field is not yet established.
-                assert (a,ret) in edges and ret==4606856
-                workchar_request.append({"return_site":ret,"raw_args":[actor,field,ptr]})
+                ret,src,line,actor,field,ptr=get(cur,6)
+                assert (a,ret) in edges and ret==4606856 and actor==2
+                assert bytes(machine.mem_read(ptr,1))==b"\0"
+                workchar_request.append({"return_site":ret,"raw_args":[src,line,actor,field,ptr],"empty_string":True})
                 boundaries.append({"kind":"workchar_setter_boundary","address":a,
-                                   "return_site":ret,"raw_args":[actor,field,ptr]})
+                                   "return_site":ret,"raw_args":[src,line,actor,field,ptr]})
                 machine.emu_stop();return
             if joined_move and a==4606129 and map_requests:
                 assert not map_returns
