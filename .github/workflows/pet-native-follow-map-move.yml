@@ -244,3 +244,29 @@ jobs:
           name: pet-native-follow-walk-return-boundary
           path: /tmp/derived/pet-native-follow-walk-return-boundary.json
           if-no-files-found: ignore
+      - name: Execute full original walk return for disconnected pet
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --real-return >/tmp/derived/pet-native-follow-walk-real-return.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-walk-real-return.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==16 and all(c['returned'] for c in r['cases'])
+          for c in r['cases']:
+              print(c['name'],c['eax'],c['ordinary_after'],c['workchar_after'],c['fd_requests'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-walk-real-return",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-walk-real-return",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-real-return
+          path: /tmp/derived/pet-native-follow-walk-real-return.json
+          if-no-files-found: ignore

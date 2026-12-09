@@ -26,7 +26,8 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False):
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False):
+    assert not real_return or complete_walk
     assert not complete_walk or joined_move
     assert not collision or coordination
     assert not joined_move or collision
@@ -46,6 +47,8 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 admitted |= {"OBJECT_setFloor","OBJECT_setX","OBJECT_setY","MAP_objmove","MAP_getfloorIndex"}
             if complete_walk:
                 admitted |= {"CHAR_setWorkInt","CHAR_setWorkChar"}
+            if real_return:
+                admitted |= {"CHAR_getWorkChar","strcpysafe"}
             if names[a]&admitted:
                 windows[a]={"end":b,"names":sorted(names[a]),"sha256":sha256(take(a,b-a)).hexdigest()}
     edges={}
@@ -82,6 +85,9 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
         cases=tuple((f'{kind}_dir{d}_seed{seed}',2,d,0,int(kind!='terrain'))
                     for d in (0,1,2,7) for kind in ('empty','gold','character','terrain')
                     for seed in (0,17))
+    if real_return:
+        cases=tuple((f'{kind}_dir{d}_seed17',2,d,0,int(kind!='terrain'))
+                    for d in (0,1,2,7) for kind in ('empty','gold','character','terrain'))
     for name,index,direction,mode,walkable in cases:
         cpu,placed=place(native_object=True,map_mode="occupied" if name.startswith("occupiedorigin") else "empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
@@ -163,6 +169,28 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             assert target_before==([1] if kind in ("gold","character") else [])
             assert get(pet_object+280,3)==(121,122,20)
             before_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
+        # Obtain the field0 string pointer from the actual native getter,
+        # then seed a nonempty instruction in the disposable actor fixture.
+        workchar_ptr=None
+        workchar_seed=b"ab\0"
+        if real_return:
+            getter,=[a for a,v in windows.items() if "CHAR_getWorkChar" in v["names"]]
+            isp=stack+0xC000
+            put(isp,stop,5864008,405,2,0)
+            cpu.reg_write(ux.UC_X86_REG_ESP,isp)
+            cpu.reg_write(ux.UC_X86_REG_EFLAGS,2)
+            def getter_guard(m,a,size,_):
+                assert any(lo<=a and a+size<=v["end"] for lo,v in windows.items()),hex(a)
+            def getter_write(m,access,a,size,value,_):
+                assert stack<=a and a+size<=stack+0x10000
+            hs=(cpu.hook_add(UC_HOOK_CODE,getter_guard),cpu.hook_add(UC_HOOK_MEM_WRITE,getter_write))
+            try:cpu.emu_start(getter,stop,count=2000)
+            finally:
+                for hook in hs:cpu.hook_del(hook)
+            assert cpu.reg_read(ux.UC_X86_REG_EIP)==stop and cpu.reg_read(ux.UC_X86_REG_ESP)==isp+4
+            workchar_ptr=cpu.reg_read(ux.UC_X86_REG_EAX)
+            assert pet<=workchar_ptr<=pet+stride-len(workchar_seed)
+            cpu.mem_write(workchar_ptr,workchar_seed)
         before=bytes(cpu.mem_read(pool,4*stride))
         obj_before=bytes(cpu.mem_read(placement.OBJECTS,4096))
         tiles_before=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
@@ -175,7 +203,7 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
         object_requests=[];object_results=[];direction_writes=[];flag_requests=[]
         setters=[];map_requests=[];map_returns=[];joined_writes=[]
         ordinary_writes=[];work_writes=[];work_requests=[];notice_requests=[];other_enumeration=[]
-        workchar_request=[]
+        workchar_request=[];workchar_writes=[];fd_requests=[]
         def resume(machine,cur,ret,val):
             machine.reg_write(ux.UC_X86_REG_EAX,val&0xffffffff)
             machine.reg_write(ux.UC_X86_REG_ESP,cur+4)
@@ -226,9 +254,15 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 assert (a,ret) in edges and ret==4606856 and actor==2
                 assert bytes(machine.mem_read(ptr,1))==b"\0"
                 workchar_request.append({"return_site":ret,"raw_args":[src,line,actor,field,ptr],"empty_string":True})
-                boundaries.append({"kind":"workchar_setter_boundary","address":a,
-                                   "return_site":ret,"raw_args":[src,line,actor,field,ptr]})
-                machine.emu_stop();return
+                if not real_return:
+                    boundaries.append({"kind":"workchar_setter_boundary","address":a,
+                                       "return_site":ret,"raw_args":[src,line,actor,field,ptr]})
+                    machine.emu_stop();return
+                assert field==0 and bytes(machine.mem_read(workchar_ptr,3))==workchar_seed
+            if real_return and a==4606856 and workchar_request:
+                assert bytes(machine.mem_read(workchar_ptr,1))==b"\0"
+                workchar_request[-1]["native_return"]=machine.reg_read(ux.UC_X86_REG_EAX)
+                assert workchar_request[-1]["native_return"]==1
             if joined_move and a==4606129 and map_requests:
                 assert not map_returns
                 val=machine.reg_read(ux.UC_X86_REG_EAX)
@@ -302,6 +336,50 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             aliases=edges.get((a,ret),[])
             if "getreent" in aliases:val=stack+0x200
             elif "fprintf" in aliases:val=0
+            elif real_return and "strlen" in aliases:
+                assert a==5615600 and ret==4219592 and workchar_request
+                assert args[0]==workchar_request[-1]["raw_args"][-1]
+                assert bytes(machine.mem_read(args[0],1))==b"\0"
+                val=0
+            elif real_return and (set(aliases)&{"strcpy","strncpy","memcpy"} or
+                                  (a==5615216 and ret==4383101)):
+                # strcpysafe uses a tail jump to libc strcpy for the short
+                # source. The return address therefore belongs to its caller,
+                # not to strcpysafe. Authenticate that exact original jump
+                # and original call, plus destination and empty source.
+                helper=windows[4219552]
+                assert workchar_request
+                if a==5615216 and ret==4383101:
+                    ops=list(cs.disasm(take(4219552,helper["end"]-4219552),4219552))
+                    assert any(i.mnemonic=="jmp" and len(i.operands)==1 and
+                               i.op_str==hex(a) for i in ops)
+                    assert (4219552,ret) in edges
+                    assert trace[-2] in {i.address for i in ops if i.mnemonic=="jmp" and i.op_str==hex(a)}
+                    aliases=["strcpy"]
+                else:
+                    assert 4219552<ret<=helper["end"]
+                assert args[:2]==[workchar_ptr,workchar_request[-1]["raw_args"][-1]],args
+                assert bytes(machine.mem_read(args[1],1))==b"\0"
+                assert bytes(machine.mem_read(workchar_ptr,3))==workchar_seed
+                if "memcpy" in aliases:assert args[2] in (0,1),args
+                if "strncpy" in aliases:assert args[2]==1,args
+                if "memcpy" not in aliases or args[2]==1:
+                    assert not workchar_writes
+                    workchar_writes.append({"address":workchar_ptr,"before":97,"after":0,
+                                            "controlled_libc_copy":True,"return_site":ret})
+                    machine.mem_write(workchar_ptr,b"\0")
+                val=workchar_ptr
+            elif real_return and "CDsend" in aliases:
+                assert a==4236720 and ret==4611047 and args[0]==-1 and fd_requests and map_returns==[1]
+                # Original caller asks for CDsend even with disconnected fd.
+                # Never execute transport; retain exactly the observed request.
+                val=0
+                notice_requests.append({"name":"CDsend","return_site":ret,
+                                        "raw_stack_words":args,"controlled_return":val})
+            elif real_return and "getfdFromCharaIndex" in aliases:
+                assert a==4237840 and ret==4609450 and args[0]==2 and map_returns==[1]
+                val=-1
+                fd_requests.append({"return_site":ret,"actor":2,"controlled_return":val})
             elif complete_walk and "CHAR_sendWatchEvent" in aliases:
                 assert args[0]==2 and args[1]==1 and args[3:]==[2,1]
                 assert get(args[2],2)==(121,122)
@@ -344,6 +422,10 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             resume(machine,cur,ret,val)
         def write(machine,access,a,size,value,_):
             if stack<=a and a+size<=stack+0x10000:return
+            if real_return and workchar_request and a==workchar_ptr and size==1:
+                assert value==0 and not workchar_writes
+                workchar_writes.append({"address":a,"before":int.from_bytes(machine.mem_read(a,1),"little"),"after":0})
+                return
             if complete_walk and a==ordinary and size==4:
                 assert map_returns==[1] and get(a)[0]==walk_seed and value==walk_seed+1
                 ordinary_writes.append({"before":walk_seed,"after":value})
@@ -397,6 +479,10 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                          "follow_counter_after":get(counter)[0]})
         if coordination:
             outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
+        if real_return:
+            outcomes[-1].update(workchar_seed=workchar_seed.hex(),workchar_ptr=workchar_ptr,
+                workchar_after=bytes(cpu.mem_read(workchar_ptr,3)).hex(),
+                workchar_writes=workchar_writes,fd_requests=fd_requests)
         if complete_walk:
             outcomes[-1].update(ordinary_seed=walk_seed,ordinary_after=get(ordinary)[0],
                 ordinary_writes=ordinary_writes,work_requests=work_requests,work_writes=work_writes,
@@ -413,6 +499,27 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+    if real_return:
+        assert len(outcomes)==16
+        for c in outcomes:
+            assert not c["error"] and c["returned"] and not c["boundaries"],c
+            assert c["unrelated_actor_unchanged"] and c["follow_counter_after"]==1000,c
+            blocked=c["name"].split("_")[0] in ("character","terrain")
+            if blocked:
+                assert c["eax"]!=0 and c["ordinary_after"]==17 and not c["map_requests"],c
+                assert c["final_position"]==[20,121,122] and c["object_pool_unchanged"] and c["tile_map_unchanged"],c
+                assert len(c["workchar_writes"])==1 and c["workchar_after"].startswith("00"),c
+                assert c["workchar_request"][0]["native_return"]==1 and not c["fd_requests"],c
+            else:
+                assert c["eax"]==0 and c["ordinary_after"]==18 and c["map_returns"]==[1],c
+                assert c["workchar_after"]==c["workchar_seed"] and not c["workchar_writes"],c
+                assert len(c["fd_requests"])==1 and c["target_after"]==c["target_before"]+[2],c
+                assert c["source_after"]==[],c
+        return {"schema":"stoneage.pet.recovered25.native_follow_walk_real_return.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
+                "scope":"Original full CHAR_walk return in controlled disconnected pet fixture. Native coordinate/map/counter writes and original blocked workchar0 setter through bounded libc strlen/empty strcpy seam; controlled passability, client notification and fd lookup. No actual owner caller/field86 join.",
+                "official_closures":0,"npc_locked":True}
     if complete_walk:
         assert len(outcomes)==32
         for c in outcomes:
@@ -511,5 +618,6 @@ if __name__=="__main__":
     p.add_argument("--collision",action="store_true")
     p.add_argument("--joined-move",action="store_true")
     p.add_argument("--complete-walk",action="store_true")
+    p.add_argument("--real-return",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk,collision=a.collision or a.joined_move or a.complete_walk,joined_move=a.joined_move or a.complete_walk,complete_walk=a.complete_walk),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk or a.real_return,collision=a.collision or a.joined_move or a.complete_walk or a.real_return,joined_move=a.joined_move or a.complete_walk or a.real_return,complete_walk=a.complete_walk or a.real_return,real_return=a.real_return),sort_keys=True))
