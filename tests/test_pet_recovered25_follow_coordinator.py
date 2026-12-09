@@ -328,3 +328,92 @@ class NativeSelectorArchiveTest(unittest.TestCase):
                 self.assertIsNone(a.state.session.player_state.default_pet_slot)
                 self.assertTrue(a.pickup())
                 self.assertIsNone(a.state.session.player_state.default_pet_slot)
+
+
+class LocalLogoutPreparationTest(unittest.TestCase):
+    """Local composition, not original server execution."""
+    def test_normal_logout_matches_native_pickup_and_reloads(self):
+        import hashlib
+        import json
+        from dataclasses import replace
+        raw=(Path(__file__).resolve().parents[1] /
+             "evidence/source-screen/recovered25-native-logout-pickup-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "08b71fbcb15849207d371b6d1c1d3bfd835be1abadf34a92c50a6a67c33820f8")
+        report=json.loads(raw)
+        for case in report["cases"]:
+            if case["identity_mismatch"]:
+                continue
+            with self.subTest(map_mode=case["map_mode"]), TemporaryDirectory() as tmp:
+                c=coordinator(tmp)
+                occupied=case["map_mode"]=="occupied"
+                if not occupied:
+                    c.occupancy_registry.remove("fixture:other")
+                initial=setup().session
+                original=initial.player_state.pets[PetSlot(4)]
+                a=FollowCoordinator(c,initial,OWNER)
+                a.save("slot")
+                self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+                self.assertEqual(a.prepare_logout("slot",save=True),{"collected":True,"saved":True})
+                self.assertEqual([2 if PetSlot(i) in a.state.session.player_state.pets else -1
+                                  for i in range(5)],case["after"]["roster"])
+                self.assertIsNone(a.state.follower)
+                self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+                self.assertEqual(set(c.occupancy_registry.objects),{"fixture:other"} if occupied else set())
+                fresh=coordinator(tmp)
+                b=FollowCoordinator.continue_game(fresh,"slot",OWNER)
+                self.assertEqual(encode_local_runtime_session(b.state.session),
+                                 encode_local_runtime_session(a.state.session))
+                self.assertEqual(fresh.occupancy_registry.objects,c.occupancy_registry.objects)
+
+    def test_no_save_collects_without_touching_existing_file(self):
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER)
+            a.save("slot");old=c.persistence.load("slot")
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            self.assertEqual(a.prepare_logout("slot",save=False),{"collected":True,"saved":False})
+            self.assertIsNone(a.state.follower)
+            self.assertEqual(c.persistence.load("slot"),old)
+            self.assertEqual(a.prepare_logout("slot",save=True),{"collected":False,"saved":True})
+            self.assertNotEqual(c.persistence.load("slot"),old)
+
+    def test_full_roster_and_invalid_request_preserve_state_and_file(self):
+        from dataclasses import replace
+        from test_pet_recovered25_follow_session import actor
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER)
+            a.save("slot");old=c.persistence.load("slot")
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            # Controlled exception fixture: five other owned pets while a follower exists.
+            ps=replace(a.state.session.player_state,pets={PetSlot(i):actor(i,index=10+i) for i in range(5)})
+            a._state=replace(a.state,session=replace(a.state.session,player_state=ps))
+            prior=a.state;objects=dict(c.occupancy_registry.objects)
+            for flag in (False,True):
+                with self.assertRaisesRegex(ValueError,"pickup failed"):
+                    a.prepare_logout("slot",save=flag)
+            with self.assertRaises(TypeError):
+                a.prepare_logout("slot",save=1)
+            with self.assertRaises(ValueError):
+                a.prepare_logout("",save=True)
+            self.assertIs(a.state,prior)
+            self.assertEqual(dict(c.occupancy_registry.objects),objects)
+            self.assertEqual(c.persistence.load("slot"),old)
+
+    def test_atomic_write_failure_keeps_old_file_and_collected_pet_for_retry(self):
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER)
+            a.save("slot");old=c.persistence.load("slot")
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            with patch("tools.stoneage_local_filesystem_persistence.os.replace",
+                       side_effect=OSError("controlled atomic replace failure")):
+                with self.assertRaisesRegex(OSError,"controlled"):
+                    a.prepare_logout("slot",save=True)
+            self.assertEqual(c.persistence.load("slot"),old)
+            self.assertEqual(len(list(Path(tmp).glob("*.tmp"))),0)
+            self.assertIsNone(a.state.follower)
+            self.assertIn(PetSlot(0),a.state.session.player_state.pets)
+            self.assertEqual(a.prepare_logout("slot",save=True),{"collected":False,"saved":True})
+            b=FollowCoordinator.continue_game(coordinator(tmp),"slot",OWNER)
+            self.assertEqual(encode_local_runtime_session(b.state.session),
+                             encode_local_runtime_session(a.state.session))
