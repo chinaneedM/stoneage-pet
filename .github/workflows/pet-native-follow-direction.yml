@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_follow_direction.py'
+      - 'tools/pet_recovered25_native_follow_warp_static.py'
       - '.github/workflows/pet-native-follow-direction.yml'
 permissions:
   contents: read
@@ -195,4 +196,32 @@ jobs:
         with:
           name: pet-native-follow-direction
           path: /tmp/derived/pet-native-follow-direction.json
+          if-no-files-found: ignore
+
+      - name: Locate original warp follower recursion and map relocation
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_warp_static --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-warp-static.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-warp-static.json').read_bytes()
+          r=json.loads(raw)
+          print("Warp window",r['window'])
+          print("Recursive edges",[(c['edge']['site'],c['nearest_preceding_field116_candidate']) for c in r['recursive_calls']])
+          print("Field116 getter candidates",[c['edge']['site'] for c in r['field116_getter_candidates']])
+          print("Map move edges",[e['site'] for e in r['key_edges'] if 'MAP_objmove' in e['symbols']])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-warp-static",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-warp-static",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-warp-static
+          path: /tmp/derived/pet-native-follow-warp-static.json
           if-no-files-found: ignore
