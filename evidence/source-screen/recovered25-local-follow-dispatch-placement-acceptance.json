@@ -1,0 +1,59 @@
+{
+  "schema": "stoneage.pet.recovered25.local_follow_dispatch_placement_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Bounded local reference integration, original seven-case item19624 outcomes with actual local occupancy, roster, item state and filesystem save/reload. Not historical runtime execution.",
+  "source": {
+    "pr": 547,
+    "merge": "a73b64acce5ab6803fa2cebc44648b5cbbbf4b7f",
+    "path": "evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json",
+    "blob": "eb504889c056fbe566bcf4d56c48ee73b45f4d21",
+    "sha256": "d3379121ad5c399a13bffc006210d4617bce2ac4afdb53dcae788ce4e68d7488",
+    "scope": "preserved mixed25, joined native dispatcher/placement/resume, seven outcomes, no consumption observed; controlled notices and allocation inputs."
+  },
+  "implementation": {
+    "pr": 548,
+    "head": "f47d4b1518a5d0787da12b988d84280d32873618",
+    "merge": "7a475aeb4c41a15df8173fbebe7db7de443fd974",
+    "tree": "59971300d710805c9471707c18cd6991dcaf5263",
+    "parents": [
+      "a73b64acce5ab6803fa2cebc44648b5cbbbf4b7f",
+      "f47d4b1518a5d0787da12b988d84280d32873618"
+    ],
+    "blobs": {
+      "tools/pet_recovered25_follow_session.py": "f8cf6807ab7d7b5c350f52197df46d9f495022a9",
+      "tools/pet_recovered25_follow_coordinator.py": "575ec1b5b43ca2f94030d3baa619f5e6bad0f4c5",
+      "tests/test_pet_recovered25_follow_coordinator.py": "c44a453b39306a34f6e02e74607db2c251b84c3a",
+      ".github/workflows/pet-follow-session.yml": "f1efe19714b140a37dbb4f2c9d2e3246368aac86"
+    },
+    "run": 48271411158,
+    "job": 148189937016,
+    "conclusion": "success on exact candidate",
+    "exact_main_push_run": "unavailable",
+    "governance_pin": "3fa9b19217f4ca4d5d1b7554a4e758210252b46a",
+    "tests": {
+      "callback": 3,
+      "session": 4,
+      "coordinator": 15,
+      "total": 22,
+      "new": 3
+    }
+  },
+  "findings": {
+    "joined_case_projections": 7,
+    "repeated_cycles": 3,
+    "save_files_after_three_overwrites": 1,
+    "outer_callback_battle_and_placement_work0_independent": true,
+    "unchanged_item_and_pet_fields": true,
+    "successful_save_reload": true,
+    "no_placement_and_refusal_nonmutating": true
+  },
+  "limits": [
+    "Local foreign-target refusal is earlier than original valid foreign actor scan; final state and no-placement result agree, call trace not identical.",
+    "Nonzero signed work0 projected from native gate, specifically tested historical work0=1. Outer battle flag is controlled callback CHAR_CHECKJOINENEMY outcome.",
+    "Coordinates, allocator availability, collision and local fixture identities remain explicit inputs. No historical map walk/warp, actual source save body, official closure or broader item consumption inference.",
+    "Normal local inventory preservation is the existing reference behavior, newly source-qualified by seven joined cases. No new-game autosave cadence or full runtime delivery."
+  ],
+  "next": "Close acceptance receipt. Prioritize active follower movement: identify actual original owner walk branches and follower-step invocation/return and compare with accepted post-walk counter tail. Distinguish owner step from pet successful movement, no counter increment on unverified blocked paths. Execute bounded native caller with explicit movement dependencies before wiring active follower motion; do not synthesize coordinates or unlock the existing local movement guard without evidence. If blocked on native map dependencies, select another material PET acquisition/battle/skill/growth integration gap and retain precise boundary.",
+  "official_closures": 0,
+  "npc_locked": true
+}
