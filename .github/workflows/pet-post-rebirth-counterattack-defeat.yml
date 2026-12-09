@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinaneedM/stoneage-rebuild
-          ref: 46eb236dc5722b808f5d3f8a8ecba273fc924e3f
+          ref: 60cc0436c5d707a268dd86b9a141eb7c315d29c5
           path: .shared-governance
           sparse-checkout: |
             tools
@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - name: Verify governance dependency
         run: |
-          test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+          test "$(git -C .shared-governance rev-parse HEAD)" = "60cc0436c5d707a268dd86b9a141eb7c315d29c5"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-25-EXP-PROBE-R1.txt)" = "81198c2c52e8eeb0cc4ff48337bb646ff124227c"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json)" = "a25ae72eb2bf8fc8be7d83be9badb3e74f56d37c"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O22-ONE-PET-SKILL-SOURCE-R1.json)" = "4dbe90fbedd2430fefa19be77686017fa0d68587"
