@@ -1,0 +1,107 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_lifecycle_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Independently accepted observations on the pinned preserved Recovered25 PC carrier. Bounded calls and fixture state only. No same-deployment official identity or original live-world session.",
+  "base_pet_main": "449a01756f74f10b16d5e5874f87c16c347bf582",
+  "evidence_parent_main": "d12b6495ab2bdebe0a4dd3f2fe4f39e9711d8e1e",
+  "evidence_parent_tree": "4b884ccebd2e1037c089e71558d969fcb6ad4789",
+  "source": {
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "factory_receipt": "evidence/source-screen/recovered25-native-item-loader-factory-acceptance.json",
+    "descendant_comparison": "evidence/source-screen/recovered25-follow-lifecycle-descendant-comparison.json"
+  },
+  "dispatch": {
+    "pr": 525,
+    "head": "8039abd9922014b2cc752d3edc01484ff4cfa649",
+    "tree": "ed660cb5166bbe2c99eaaba65b4cad0e4a5b6acc",
+    "merge": "b5ec3a9625602f3622ea27d0410a67bfdaaa5ae8",
+    "successful_pr_runs": [
+      48231263506,
+      48231263532,
+      48231264076
+    ],
+    "execution_job": 148055401807,
+    "artifact": {
+      "id": 16248464888,
+      "zip_bytes": 3664,
+      "zip_sha256": "f6051161634dac93c353f285f3e0aef89f81808a1366ad6c8018a4b053fa873f",
+      "member": "pet-native-follow-dispatch.json",
+      "member_bytes": 35810,
+      "member_sha256": "876153607eca367c0860dd4d3f04806df9af012da553277b90f8a6d8b7643205",
+      "git_report": "evidence/source-screen/recovered25-native-follow-dispatch-r2.json",
+      "git_blob": "ca450a8a02a08f092ee3dd52f7e53ce613e71d32",
+      "previous_raw_blob": "c388a0d7ff15421b50831319c2e4d1fd0a82af91"
+    },
+    "observations": {
+      "item_id": 19624,
+      "use_argument": 80,
+      "callback": "ITEM_petFollow",
+      "normal_returns": 8,
+      "callback_entries": 7,
+      "placement_requests": [
+        "battle",
+        "failed_drop_request",
+        "stale_following",
+        "successful_drop_request"
+      ],
+      "delete_requests": 0,
+      "changed_inventory_slots": 0,
+      "changed_item_pools": 0
+    },
+    "limits": "The battle-work flag case reached a placement request at the dispatcher layer. The placement callee and notices were controlled, so successful placement during battle, actual map mutation, and end-to-end consumption remain open. The stale case reset one actor word."
+  },
+  "watch": {
+    "pr": 526,
+    "head": "37642ffec73f086c46fde0a2a2dc5a38b3392781",
+    "tree": "547ddbc6512323311adee0cc3e1f53e162c0e9fa",
+    "merge": "d12b6495ab2bdebe0a4dd3f2fe4f39e9711d8e1e",
+    "successful_pr_runs": [
+      48231392785,
+      48231392722
+    ],
+    "execution_job": 148055846682,
+    "artifact": {
+      "id": 16250057338,
+      "zip_bytes": 24603,
+      "zip_sha256": "43d91166ae8aac4f98024c1df99845d20f50d276685806e3a4fd17a280cdedeb",
+      "member": "pet-native-follow-watch.json",
+      "member_bytes": 222495,
+      "member_sha256": "3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f",
+      "git_report": "evidence/source-screen/recovered25-native-follow-watch-r2.json",
+      "git_blob": "1fadb1dc88ea3bda33eb08814d6bad85c97929b2",
+      "previous_raw_blob": "8a4674358a15e574b4650dbb1d23b2b3dc4e2221"
+    },
+    "observations": {
+      "normal_returns": 7,
+      "case_count": 8,
+      "valid_player_elapsed_no_pickup": [
+        0,
+        3599
+      ],
+      "valid_player_elapsed_pickup": [
+        3600,
+        3601,
+        35999999,
+        36000000
+      ],
+      "resumed_watch_after_native_pickup": 4,
+      "roster_restored": 4,
+      "invalid_owner_stopped_at": "CHAR_CharSaveLostPet",
+      "nonplayer_elapsed_3600_pickup": false,
+      "static_lifecycle_calls": {
+        "walk_pickup_sites": 2,
+        "logout_pickup_sites": 1
+      }
+    },
+    "limits": "Controlled clock, actor identity, object lookups, notifications and memory-release boundary. Four pickup returns clear the object and follower references and restore the roster in the fixture. Call windows for walk and logout are static; lost-pet save, map lifecycle and persistence consequences remain open."
+  },
+  "verification": [
+    "Both ZIP SHA-256 digests matched GitHub artifact metadata; every ZIP member passed CRC verification.",
+    "Independent report reader checked all 16 cases, both earlier archived R1 Git blob and raw SHA-256 chains, the archived descendant comparison digest, and equal preservation archive and executable hashes across the two R2 reports.",
+    "Candidate Actions are tied to their exact PR heads. The watch merge tree matches a clean integration of the verified candidate trees. Separate exact-main runs are not presumed."
+  ],
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Continue bounded historical verification on the same preserved PC carrier. First resolve the invalid-owner stop at CHAR_CharSaveLostPet and qualify the specific movement and logout call branches from the exact source evidence. For item 19624, seek independent same-build evidence for mutations after real placement or a source-backed lifecycle observation; do not treat the controlled success return as consumption or as live battle placement."
+}
