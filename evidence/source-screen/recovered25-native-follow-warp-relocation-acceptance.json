@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_warp_relocation_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 581,
+    "head": "e82af055fc49b5d60b698b4d27a0440c16dc6eca",
+    "merge": "55dded7f2aee4a5dc470bd66fbef8369d21aea7d",
+    "runs": [
+      {
+        "id": 48335634526,
+        "job": 148415777097,
+        "conclusion": "success"
+      },
+      {
+        "id": 48335634335,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-warp-relocation-r1.json",
+    "artifact_id": 16300527660,
+    "zip_bytes": 1418,
+    "zip_sha256": "d7bc35dedb62113e0f8b346dcae77dd507b06d0140207a6564e732968475371b",
+    "member_bytes": 12620,
+    "member_sha256": "8105e48b66c5c938f664c550e65ab491dd71d46a68440a38bc8e09de91034994",
+    "blob": "9106668fcfc9b6127bd759f38c7f6244bbbb5e22"
+  },
+  "findings": {
+    "cases": 8,
+    "same_floor": 4,
+    "cross_floor": 4,
+    "source_and_destination_occupancy_combinations": 4,
+    "original_coordinate_validation": true,
+    "native_actor_object_setters": true,
+    "native_map_move_return": 1,
+    "stop_before_caller_test": 4458680,
+    "second_map_record_stride": 96,
+    "record_stride_derived_by_actual_validator_reads": true,
+    "actor_position_matches_destination": true,
+    "object_position_matches_destination": true,
+    "pet_node_reused": true,
+    "other_objects_retained": true,
+    "counter_before": 999,
+    "counter_after": 999,
+    "unrelated_state_unchanged": true
+  },
+  "verification": "Independent local Python read actual ZIP, matched API SHA256/size, CRC, raw SHA256 and Git SHA1. Parsed eight unique cases by floor and source/target occupancy flags, exact destinations and object-chain transitions, counter preservation, node reuse and unrelated-state flags. Job-log chunks recovered exact raw blob. Other regressions passed but ZIPs not separately downloaded for this receipt.",
+  "scope": "Original recursive warp entry to actual MAP_objmove return at 4458680, fresh native-placed pet with exact prior recursive ABI. Controlled two-floor map records and external visibility notification. No complete owner call, pet post-move tail or native historical deployment. Does not assert warp failure behavior or final success code.",
+  "next": "Complete original pet warp post-move tail with role/encounter/visibility boundaries explicit; verify final return and count/ownership/coordinates before enabling local warp. Avoid repeating verified map relocation. Source-map local follow integration candidate #582 independent; use source-data and real collision path before module acceptance. Active follower persistence still not authorized by original save evidence. NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
