@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_native_follow_watch.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
+      - 'tools/pet_recovered25_native_lost_pet_save.py'
       - 'evidence/source-screen/recovered25-follow-lifecycle-descendant-comparison.json'
       - '.github/workflows/pet-native-follow-watch.yml'
 permissions:
@@ -180,4 +181,30 @@ jobs:
         with:
           name: pet-follow-lifecycle-static
           path: /tmp/derived/pet-follow-lifecycle-static.json
+          if-no-files-found: error
+      - name: Observe native lost-pet save on the suspended watch fixture
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_lost_pet_save --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-lost-pet-save.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('/tmp/derived/pet-native-lost-pet-save.json').read_bytes())
+          expected = {'serializer_empty': 0, 'rewrite_denied': 0, 'missing_then_rewrite': 1,
+                      'existing_then_rewrite': 1, 'write_error': 1, 'close_error': 1,
+                      'write_and_close_error': 1}
+          assert set(report['cases']) == set(expected)
+          for name, case in report['cases'].items():
+              save = case['lost_pet_probe']
+              print(name, save['result'], save['boundaries'], save['error'], case['boundaries'], case['error'])
+              assert save['returned'] and save['result'] == expected[name]
+              assert save['actor_pool_unchanged'] and save['objects_unchanged']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-lost-pet-save
+          path: /tmp/derived/pet-native-lost-pet-save.json
           if-no-files-found: error

@@ -30,7 +30,7 @@ NATIVE={"PET_Watchfunc","CHAR_getInt","CHAR_getIntStrict","CHAR_getWorkInt",
 SOURCE_COMPARISON=ROOT/"evidence/source-screen/recovered25-follow-lifecycle-descendant-comparison.json"
 
 
-def derive(archive,executable):
+def derive(archive,executable,*,return_trial=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_REG_EBP
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -94,7 +94,7 @@ def derive(archive,executable):
     stride,work=capture.CHAR_STRIDE,capture.WORK_OFFSET
     owner=forward.POOL+OWNER*stride;pet=forward.POOL+PET*stride
     stack=forward.STACK;stack_size=0x10000;stop=forward.STOP
-    def trial(elapsed,*,actor_type=1,owner_work83=OWNER):
+    def trial(elapsed,*,actor_type=1,owner_work83=OWNER,lost_observer=None):
         cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,
                          shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==PET
@@ -140,8 +140,15 @@ def derive(archive,executable):
             if "OBJECT_getType" in aliases and args[0] in (OWNER_OBJECT,PET_OBJECT):v=1
             elif "OBJECT_getIndex" in aliases and args[0] in (OWNER_OBJECT,PET_OBJECT):v=OWNER if args[0]==OWNER_OBJECT else PET
             elif aliases&{"CHAR_sendWatchEvent","getreent","fprintf"}:v=stack+0x200 if "getreent" in aliases else 0
+            elif lost_observer is not None and ret == 4657946 and "LogPet" in aliases:v=0
+            elif lost_observer is not None and ret == 4657954 and "CHAR_getUseName" in aliases and args[0] == PET:
+                v=stack+0x200+192
+            elif lost_observer is not None and aliases&{"print","printf"}:v=0
             else:
-                boundaries.append({"kind":"unadmitted_dependency","address":a,"names":sorted(aliases),"return_site":ret})
+                boundary={"kind":"unadmitted_dependency","address":a,"names":sorted(aliases),"return_site":ret}
+                if lost_observer is not None and "CHAR_CharaDelete" in aliases:
+                    boundary["first_argument"]=args[0]
+                boundaries.append(boundary)
                 machine.emu_stop();return
             controlled.append({"address":a,"names":sorted(aliases),"return_site":ret,"args":args,"return":v})
             machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
@@ -184,13 +191,29 @@ def derive(archive,executable):
                     error=execute(ret)
             except Exception as exc:
                 error=type(exc).__name__+": "+str(exc)
+        extra = {}
+        if lost_observer is not None:
+            boundary, = boundaries
+            if error or boundary["names"] != ["CHAR_CharSaveLostPet"]:
+                raise ValueError("The original watch did not reach the lost-pet boundary cleanly")
+            before_save = snapshot()
+            save_result = lost_observer(cpu, boundary)
+            extra = {"lost_pet_probe": save_result, "lost_pet_boundary": boundary,
+                     "before_lost_pet_save": before_save,
+                     "after_lost_pet_save": snapshot()}
+            if save_result["returned"]:
+                boundaries.clear()
+                error = execute(boundary["return_site"])
+                extra["watch_resumed_after_lost_save"] = True
         return {"elapsed":elapsed,"controlled_mover_kind":actor_type,"controlled_owner_work83":owner_work83,
                 "native_placement_return":placed["native_return"],"before_type_fixture":before_type,
                 "before_watch":before,"clock_value":placed_time+elapsed,"native_calls":calls,
                 "controlled_dependencies":controlled,"watch_actor_writes":writes,"boundaries":boundaries,
                 "pickup_requests":pickup_request,"at_pickup":at_pickup,"native_pickup":inverse,
                 "original_caller_resumed":resumed,"after":snapshot(),"error":error,
-                "watch_returned":cpu.reg_read(UC_X86_REG_EIP)==stop and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and not error and not boundaries}
+                "watch_returned":cpu.reg_read(UC_X86_REG_EIP)==stop and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and not error and not boundaries, **extra}
+    if return_trial:
+        return trial
     cases={str(t):trial(t) for t in (0,3599,3600,3601,35999999,36000000)}
     cases["invalid_owner_after_3600"]=trial(3600,owner_work83=0)
     cases["nonplayer_after_3600"]=trial(3600,actor_type=3)
