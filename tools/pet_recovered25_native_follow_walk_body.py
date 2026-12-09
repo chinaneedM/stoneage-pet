@@ -26,7 +26,7 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable):
+def derive(archive, executable, *, coordination=False):
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn import x86_const as ux
     _,take,names,starts,cs=setup(archive,executable)
@@ -35,7 +35,7 @@ def derive(archive, executable):
     for section in starts.values():
         ordered=sorted(section)
         for a,b in zip(ordered,ordered[1:]):
-            if names[a]&HELPERS:
+            if names[a]&(HELPERS | ({"CHAR_getCoordinationDir"} if coordination else set())):
                 windows[a]={"end":b,"names":sorted(names[a]),"sha256":sha256(take(a,b-a)).hexdigest()}
     edges={}
     for a,w in windows.items():
@@ -50,7 +50,10 @@ def derive(archive, executable):
     owner=pool+placement.OWNER*stride
     stop=stack+0x100
     outcomes=[]
-    for name,index,direction,mode,walkable in CASES:
+    cases=CASES if not coordination else CASES[:2]+tuple(
+        (f"dir{d}_{'open' if p else 'blocked'}",2,d,0,p)
+        for d in range(8) for p in (1,0))
+    for name,index,direction,mode,walkable in cases:
         cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
         def get(a,n=1):return struct.unpack("<"+"i"*n,cpu.mem_read(a,n*4))
@@ -68,6 +71,7 @@ def derive(archive, executable):
         cpu.reg_write(ux.UC_X86_REG_ESP,sp)
         cpu.reg_write(ux.UC_X86_REG_EFLAGS,2)
         entered=[];boundaries=[];queries=[];trace=[]
+        coordinate_requests=[];coordinate_results=[]
         def resume(machine,cur,ret,val):
             machine.reg_write(ux.UC_X86_REG_EAX,val&0xffffffff)
             machine.reg_write(ux.UC_X86_REG_ESP,cur+4)
@@ -79,6 +83,20 @@ def derive(archive, executable):
                 boundaries.append({"kind":"instruction_budget","address":a})
                 machine.emu_stop();return
             trace.append(a)
+            if coordination and a==4605238 and coordinate_requests:
+                req=coordinate_requests[-1]
+                assert not coordinate_results
+                xout,yout=req["out_pointers"]
+                x,y=get(xout)[0],get(yout)[0]
+                assert -1<=x-121<=1 and -1<=y-122<=1 and (x,y)!=(121,122)
+                coordinate_results.append({"x":x,"y":y,"delta":[x-121,y-122]})
+            if coordination and a==4432368:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,d,x,y,scale,xout,yout=get(cur,7)
+                assert ret==4605238 and (d,x,y,scale)==(direction,121,122,1)
+                assert xout!=yout and all(stack<=p<=stack+0x10000-4 for p in (xout,yout))
+                assert not coordinate_requests
+                coordinate_requests.append({"site":ret-5,"args":[d,x,y,scale],"out_pointers":[xout,yout]})
             if any(lo<=a and a+size<=w["end"] for lo,w in windows.items()):
                 if a in windows:entered.append({"address":a,"names":windows[a]["names"]})
                 return
@@ -91,6 +109,10 @@ def derive(archive, executable):
             elif walkable is not None and "MAP_walkAble" in aliases:
                 # No original map supplied: only explicitly controlled passability.
                 # Preserve the raw call and do not claim source map semantics.
+                if coordination:
+                    assert ret==4605367 and coordinate_results
+                    xy=coordinate_results[-1]
+                    assert args[:4]==[index,20,xy["x"],xy["y"]],args
                 val=walkable
             else:
                 boundaries.append({"kind":"unadmitted_dependency","address":a,"return_site":ret,
@@ -124,7 +146,24 @@ def derive(archive, executable):
                          "object_pool_unchanged":obj_before==bytes(cpu.mem_read(placement.OBJECTS,4096)),
                          "tile_map_unchanged":tiles_before==bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES)),
                          "follow_counter_after":get(counter)[0]})
+        if coordination:
+            outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
     assert all(c["returned"] and c["eax"]!=0 and c["actor_pool_unchanged"] for c in outcomes[:2])
+    if coordination:
+        directions={}
+        for c in outcomes[2:]:
+            assert len(c["coordinate_requests"])==len(c["coordinate_results"])==1,c
+            xy=c["coordinate_results"][0]["delta"]
+            d=c["direction"]
+            assert d not in directions or directions[d]==xy
+            directions[d]=xy
+            assert len([q for q in c["controlled"] if "MAP_walkAble" in q["names"]])==1,c
+        assert len({tuple(v) for v in directions.values()})==8
+        return {"schema":"stoneage.pet.recovered25.native_follow_walk_coordination.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "walk_sha256":WALK_SHA,"helper_windows":windows,"direction_deltas":directions,
+                "cases":outcomes,"scope":"Actual original coordinate helper and direction getters, controlled MAP_walkAble at exact caller, stop at first unqualified dependency/write. No actual world movement inferred.",
+                "official_closures":0,"npc_locked":True}
     return {"schema":"stoneage.pet.recovered25.native_follow_walk_body.r1","archive_sha256":capture.ARCHIVE_SHA,
             "executable_sha256":capture.EXE_SHA,"walk_sha256":WALK_SHA,"helper_windows":windows,
             "cases":outcomes,"scope":"Native CHAR_walk entry and admitted original getters on native-placed follower. Explicit controlled passability and diagnostics. First unadmitted dependency/write retained. No actual movement acceptance or counter mutation inferred.",
@@ -135,5 +174,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
+    p.add_argument("--coordination",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination),sort_keys=True))
