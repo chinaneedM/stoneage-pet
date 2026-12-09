@@ -1,0 +1,51 @@
+{
+  "schema": "stoneage.pet.recovered25.source_map_continuous_follow.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 591,
+    "head": "2123888fac460c081973631ed5bbc7c054f9603b",
+    "merge": "211bbd08c1f101918b5f65304f878e12aa226bdf",
+    "run": 48346973650,
+    "job": 148456640001,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-source-map-continuous-follow-r1.json",
+    "artifact_id": 16308130530,
+    "zip_bytes": 1393,
+    "zip_sha256": "98e34110599d9ed7644ded2f6e643dca802edac6d75aa729dcd7dbde81a2ac7a",
+    "member_bytes": 17055,
+    "member_sha256": "11347b5264f0bfb0792bc877886707bdfbe52e29af0bb72539ff78e18af6a56e",
+    "blob": "9e76ca01d9df0d6c2428e564d232ae054493a6fc"
+  },
+  "verification": "Independent actual ZIP readback matched API SHA256, CRC passed, parsed all rows; original job-log base64 reconstructs exact same Git blob.",
+  "findings": {
+    "route_steps": 114,
+    "first_active_index": 5,
+    "active_commands": 109,
+    "warped": 2,
+    "adjacent": 2,
+    "moved": 2,
+    "follower_blocked": 103,
+    "first_blocked_index": 10,
+    "first_blocked_owner": [
+      1000,
+      96,
+      48
+    ],
+    "blocked_pet_position": [
+      1000,
+      97,
+      46
+    ],
+    "all_blocked_at_same_pet_position": true,
+    "complete_owner_route": true,
+    "normal_continuous_pet_tracking_verified": false,
+    "actual_save_reload_after_collection": true,
+    "original_save_unchanged": true
+  },
+  "scope": "One controlled grant/placement. Both owner warps execute, but ordinary pet tracking stalls for 103 commands. Route completion means owner completed commands and follower remained active, not successful pet tracking. Exact collision reason absent in report. No native owner execution, original active save or official deployment.",
+  "next": "Diagnose first blocked step (pet 1000/97/46 -> 1000/97/47) via actual source collision router, terrain/dynamic distinction and source caller semantics. Preserve all 103 blocks; no speculative pathfinding/teleport or repeated full route without distinct diagnostic outcome. Correct only demonstrated discrepancy. Retain normal collection save boundary.",
+  "official_closures": 0,
+  "npc_locked": true
+}
