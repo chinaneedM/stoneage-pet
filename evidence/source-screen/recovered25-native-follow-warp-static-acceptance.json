@@ -1,0 +1,49 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_warp_static_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 577,
+    "head": "f5586e8536d55941f3dcdc1fea4266cc8ce79d7c",
+    "merge": "1029b94eddbf16b2b12e65582fb1bfcbb07f2b26",
+    "run": 48332727351,
+    "job": 148405322030,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-warp-static-r1.json",
+    "artifact_id": 16299202758,
+    "zip_bytes": 11934,
+    "zip_sha256": "7f9b3e2a9610f11f0fffb3ca0614588292760dbd3b477f5ca08ce459bf75e902",
+    "member_bytes": 74191,
+    "member_sha256": "51b67f265e5991b178b05e5038a202da519a51f024c13ecb041042c9204ea05e",
+    "blob": "fc8a428821b9c18ae6fb773223ea10334b95c955"
+  },
+  "findings": {
+    "window": [
+      4458288,
+      4460064
+    ],
+    "window_sha256": "4775bb25e669ec53f884fc673fec47b3f132d1adda916f0afd3dcd630d6dc510",
+    "instructions": 449,
+    "field116_argument_setup": 4459215,
+    "getter_call": 4459242,
+    "negative_index_branch": 4459252,
+    "actor_index_check_call": 4459274,
+    "valid_actor_branch": 4459281,
+    "recursive_call": 4459867,
+    "recursive_target": 4458288,
+    "recursive_return": 4459872,
+    "skip_join": 4459287,
+    "map_move_call": 4458675,
+    "recursive_frame_destination": [
+      20,
+      24,
+      28
+    ]
+  },
+  "verification": "Actual ZIP independently checked in local container: SHA256 matches API, CRC passes, raw byte count/SHA256/Git blob identity independently calculated. Exact source instructions read: field116 at stack+12, owner from ebp+16, original index in ebx, signed <=-1 skips check, original CHECKINDEX branch targets recursive argument assembly, same floor/x/y frame displacements forwarded. Original map move edge also recorded. No dynamic branch or actual relocation claim; other regression artifacts not independently compared in this unit.",
+  "scope": "Original preserved executable static bounded disassembly, not historical official server or complete warp behavior. Descendant comparison only informs hypothesis; original bytes establish actual call sites. No local warp unlock.",
+  "next": "Replay original field116 getter and index-check branch on native placed actor fixture, stop at recursive call/skip join, authenticate actual forwarded args. Then join original relocation and qualify map failure/warp destination semantics before enabling local active follower warp. No NPC work.",
+  "official_closures": 0,
+  "npc_locked": true
+}
