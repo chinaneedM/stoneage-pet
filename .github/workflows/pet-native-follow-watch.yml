@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_native_movement_comparison.py'
       - 'tools/pet_recovered25_native_movement_counter.py'
       - 'tools/pet_recovered25_native_logout_pickup.py'
+      - 'tools/pet_recovered25_native_logout_save_guard.py'
       - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'tools/pet_recovered25_native_lost_pet_save.py'
@@ -337,4 +338,26 @@ jobs:
         with:
           name: pet-native-logout-pickup
           path: /tmp/derived/pet-native-logout-pickup.json
+          if-no-files-found: ignore
+      - name: Observe original conditional save decision
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_logout_save_guard --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-logout-save-guard.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-logout-save-guard.json').read_bytes())
+          for key in ('leave_to_notify','save_caller_window','static_graph','guards','predicate','cases','stop_reason'):
+              print(key,r.get(key))
+          assert len(r['cases'])==2 and not r.get('stop_reason')
+          assert {c['first_boundary']['site'] for c in r['cases']}=={4467219,4467991}
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-logout-save-guard
+          path: /tmp/derived/pet-native-logout-save-guard.json
           if-no-files-found: ignore
