@@ -1,0 +1,99 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_coordination_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Original CHAR_walk coordinate helper, actual original direction getters and controlled passability responses. Native placed follower. Stop at first unadmitted dependency. No movement, original map passability, notification or official deployment claim.",
+  "acceptance": {
+    "pr": 552,
+    "head": "9b91b79812d450dceaa716501d4f566a19bceae6",
+    "merge": "91bb110a21db4f34fd5c9dbe0188555f016baa52",
+    "run": 48309759983,
+    "job": 148323488483,
+    "conclusion": "success",
+    "failed_predecessor": {
+      "head": "a20efacc7ef13b033e203254f00ac068cc31365f",
+      "run": 48309480016,
+      "reason": "Test assumed single map query and single return site; corrected to exact five known sites and permitted target and orthogonal side queries."
+    }
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-walk-coordination-r1.json",
+    "blob": "010f57b9e4f74908331831ccde87270382213b87",
+    "artifact_id": 16287042805,
+    "zip_bytes": 2648,
+    "zip_sha256": "a7f11a63a6e9323a294ae40705cd88c53bdbc313bfb5b7c52b7ac41d4c41f5d1",
+    "member_bytes": 32830,
+    "member_sha256": "36cd2124ee75b032fe6fdeb2a875d6526f0f465d2762f1693ce6ec2156bf1e0b",
+    "archive_transport": {
+      "run": 48310999197,
+      "job": 148327818778,
+      "chunks": 15,
+      "scope": "Prior coordinate report transfer succeeded; new collision step failed independently."
+    }
+  },
+  "findings": {
+    "cases": 18,
+    "invalid_actor_returns": 2,
+    "invalid_actor_return": 1,
+    "delta_by_direction": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "open_cardinal_query_count": 1,
+    "open_diagonal_query_count": 3,
+    "blocked_target_query_count": 1,
+    "open_boundary": {
+      "symbol": "CHAR_getSameCoordinateObjects",
+      "site": 4605431
+    },
+    "blocked_boundary": {
+      "symbol": "CHAR_setInt",
+      "site": 4607365,
+      "field": 7
+    },
+    "all_actor_object_map_unchanged": true,
+    "all_follow_counter_unchanged": 1000,
+    "scope_limit": "All-open or all-blocked passability seeds only; side-only blocking not independently run. No actual coordinate writes."
+  },
+  "regression": {
+    "artifact_id": 16287357766,
+    "blob": "a298e8757995f99064e796631c9b476694d8a509",
+    "sha256": "1982550bc4535499cb1b085acd9cc3ea259dba33f23d0c682e6ef0ddc51f247c"
+  },
+  "verification": [
+    "Actual downloaded coordination and counter ZIP SHA-256 and CRC checked; exact raw blob identities independently computed.",
+    "Deterministic report transfer in #554 first candidate passed, all 15 chunks reconstructed to exact Git blob; later collision failure not accepted."
+  ],
+  "next": "Resolve #554 collision fixture actor-index layout by native OBJECT_getIndex read on placed pet. Then verify actual target enumeration, blocking and direction setter, followed by native coordinate setters and actual MAP_objmove in an isolated map. Keep local movement guard until actual successful original movement evidence and counter join.",
+  "official_closures": 0,
+  "npc_locked": true
+}
