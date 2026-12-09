@@ -22,7 +22,7 @@ SELECTOR, KS_RECV, KS_SITE = 4625408, 4281152, 4281250
 POOL, STACK, OWNER, PET, ROSTER = 0x2A000000, 0x2B000000, 1, 2, 0x1CBC
 STOP = STACK + 0x100
 ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
-ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
+ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
 def derive(archive, executable):
@@ -90,7 +90,9 @@ def derive(archive, executable):
     pet = POOL + PET*stride
     pool_bytes = 4*stride
 
-    def trial(slot, flag, seed, owned):
+    assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
+
+    def trial(slot, seed, owned, battle):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -108,11 +110,11 @@ def derive(archive, executable):
         put(owner,1)
         put(pet,1)
         put(pet+4,1)
-        put(owner+work,0)
+        put(owner+work,battle)
         put(owner+4+FIELD*4,seed)
         put(owner+ROSTER,*[PET if owned and i==slot else -1 for i in range(5)])
         sp = STACK+0xD000
-        put(sp,STOP,OWNER,slot,flag,-1,-1)
+        put(sp,STOP,OWNER,slot,-1,-1,-1)
         cpu.reg_write(UC_X86_REG_ESP,sp)
         cpu.reg_write(UC_X86_REG_EFLAGS,2)
         accesses, writes, boundary = [], [], []
@@ -155,7 +157,7 @@ def derive(archive, executable):
         returned=eip==STOP and not boundary and error is None
         field23=[a for a in accesses if set(a["names"]) & ACCESSORS and
                  a["stack_args"][2]==OWNER and a["stack_args"][3]==FIELD]
-        return {"slot":slot,"flag":flag,"seed":seed,"owned":owned,"returned":returned,
+        return {"slot":slot,"seed":seed,"owned":owned,"battle_work0":battle,"returned":returned,
                 "eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0],
                 "eip":eip,"error":error,"boundary":boundary,"field23_accessor_calls":field23,
                 "admitted_calls":accesses,"writes":writes,
@@ -165,17 +167,21 @@ def derive(archive, executable):
 
     cases={}
     for slot in range(5):
-        for flag in (0,1):
-            for seed in (-1,slot):
-                key=f"owned:{slot}:{flag}:{seed}"
-                cases[key]=trial(slot,flag,seed,True)
-    for slot in (-1,0,5):
-        for flag in (0,1):
-            cases[f"missing:{slot}:{flag}"]=trial(slot,flag,-1,False)
-    assert len(cases)==26
-    return {"schema":"stoneage.pet.recovered25.native_battle_pet_selector.r1",
+        for seed in (-1,slot,(slot+1)%5):
+            cases[f"owned:{slot}:{seed}"]=trial(slot,seed,True,0)
+    for seed in (-1,0,4):
+        cases[f"clear:{seed}"]=trial(-1,seed,False,0)
+    for slot in range(5):
+        cases[f"missing:{slot}"]=trial(slot,4,False,0)
+    for slot in (-2,5,6):
+        cases[f"invalid:{slot}"]=trial(slot,4,False,0)
+    for slot in (-1,0,1,2,3,4):
+        cases[f"battle:{slot}"]=trial(slot,4,slot>=0,1)
+    assert len(cases)==32
+    return {"schema":"stoneage.pet.recovered25.native_battle_pet_selector.r2",
             "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
             "matrix_sha256":MATRIX_SHA,"receiver":receiver,"selector":selector,"cases":cases,
+            "prior_r1":{"cases":26,"normal_returns":2,"unadmitted_CHECKPETINDEX":24,"raw_sha256":"4da41e0d45089f6ba614bb772e3816f51ec4100a052ad32fd5889b96f71db67f","raw_blob":"0f2f842b53ddd04aabd01700d3443ebbc02be893","artifact_id":16249715859,"extra_flag_dimension_superseded":True},
             "case_counts":{"total":len(cases),"returned":sum(c["returned"] for c in cases.values()),
                            "field23_accessor":sum(bool(c["field23_accessor_calls"]) for c in cases.values())},
             "source_field_name_verified":False,"live_protocol_delivery":False,"official_closures":0,"npc_locked":True,
