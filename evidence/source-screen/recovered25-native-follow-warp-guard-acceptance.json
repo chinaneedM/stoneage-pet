@@ -1,0 +1,65 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_warp_guard_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 579,
+    "head": "dfa19f84ceffb28cf68f1a1a68396357bcaaf05b",
+    "merge": "4e085ad28184685f6f481daae3684f278c6f9cf4",
+    "runs": [
+      {
+        "id": 48333653227,
+        "job": 148408636595,
+        "conclusion": "success"
+      },
+      {
+        "id": 48333653317,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "artifact_id": 16299662494,
+    "zip_bytes": 1291,
+    "zip_sha256": "d699e4ef2f1ec45719a1201ed199aa5c5cc910459e8548dd22f997d89d0056bf",
+    "member_bytes": 10549,
+    "member_sha256": "3144f42c14dc09690fdcd1dd5d20059eaf496324875201c97e713cab4300a61e",
+    "blob": "2878151b6c1c47f9dd236f3f205a0dfbabbe3ed0",
+    "path": "evidence/source-screen/recovered25-native-follow-warp-guard-r1.json"
+  },
+  "findings": {
+    "seeds": [
+      -2,
+      -1,
+      0,
+      2,
+      3,
+      4,
+      2147483647
+    ],
+    "destinations": [
+      [
+        20,
+        124,
+        125
+      ],
+      [
+        21,
+        12,
+        13
+      ]
+    ],
+    "cases": 14,
+    "recursive_entries": 2,
+    "skip_join": 12,
+    "valid_index": 2,
+    "entry": 4458288,
+    "callsite": 4459867,
+    "return_site": 4459872,
+    "skip_site": 4459287,
+    "actor_object_map_unchanged": true
+  },
+  "verification": "Actual ZIP downloaded independently; API SHA256, CRC, member SHA256, computed Git blob checked, all fourteen cases parsed. For valid actor exact args [5852632,3648,2,floor,x,y]. Job chunks reproduced exact blob. Original getter and CHECKINDEX executed with controlled frame and index; diagnostics controlled. No original warp entry or relocation executed.",
+  "next": "Execute recursive warp entry on existing native pet state with controlled external notification and coordinate dependencies; require actual actor/object/map state relocation before local unlock.",
+  "official_closures": 0,
+  "npc_locked": true
+}

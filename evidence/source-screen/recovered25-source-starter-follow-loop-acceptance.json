@@ -1,0 +1,38 @@
+{
+  "schema": "stoneage.pet.recovered25.source_starter_follow_loop_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 576,
+    "head": "301eaa929f80cc87b9f8d4b2155f9d89d182b52a",
+    "merge": "d2fb5fa14d206aa1d248c14a88850cc286c48823",
+    "runs": [
+      {
+        "id": 48332260348,
+        "job": 148403655498,
+        "conclusion": "success"
+      },
+      {
+        "id": 48332260402,
+        "job": 148403656358,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "artifact_id": 16300451190,
+    "zip_bytes": 735,
+    "zip_sha256": "1b9b4b496cbdb421c3381c189d17d1a49421f807514aa834b35417c84d4f8f70",
+    "member_bytes": 3510,
+    "member_sha256": "858a1bcede68e6ea1082aacf91d663e9ae3e8f7b51e36cd4c7240ed373a7e0f4",
+    "blob": "6770fa2fb1583358fdc8377f3ed9501302c8eb1e",
+    "path": "evidence/source-screen/recovered25-source-starter-follow-loop-r1.json"
+  },
+  "scope": "Six source-derived starter actor cases, four templates, eighteen local public steps, manual pickup, owner/growth/status/skills/loyalty/item retention, actual save/reload. Controlled item grant, position and static passability; actual topology bounds. Prior starter and quest reports reproduced in default mode and separate starter battle/encounter skill run passed. No historical complete world execution.",
+  "correction": {
+    "failed_run": 48331574905,
+    "reason": "Original argument was integer 80, not string; corrected exact type comparison."
+  },
+  "next": "Integrate actual source map collision provider and source-qualified item grant where possible. Keep distinct from active-follow warp and persistence.",
+  "official_closures": 0,
+  "npc_locked": true
+}
