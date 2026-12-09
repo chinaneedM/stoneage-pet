@@ -1,0 +1,95 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_joined_move_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Native CHAR_walk on native-placed follower, actual actor and map object coordinate setters and MAP_objmove with controlled map passability. Stops before ordinary walk-count setter or blocked notice. Not full walk return, historical map input, actual client notification, or follow-counter join.",
+  "acceptance": {
+    "pr": 558,
+    "head": "5659fada636a07d8fb7fe163d994289512927e23",
+    "merge": "5dd172889c97667a69971db799c7ef76a235ffa1",
+    "tree": "d11542dade719801702d3321ac2af806fdb4bb4c",
+    "runs": [
+      {
+        "id": 48314324869,
+        "job": 148339533997,
+        "conclusion": "success"
+      },
+      {
+        "id": 48314324792,
+        "job": 148339534330,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-walk-joined-move-r1.json",
+    "blob": "7ba67d2b71323d7c0cd1080e4e740795603cf0aa",
+    "artifact_id": 16290933732,
+    "zip_bytes": 4693,
+    "zip_sha256": "58da9c7361858048c4bbbabc514a10d3e0be41d8f55f6814bbe98c638d0be0d9",
+    "member_bytes": 88120,
+    "member_sha256": "80c769ad2026c0cd8abc1ca78746efaaafad3d9308d752cdd39cbe7845ad9259",
+    "transport_chunks": 39
+  },
+  "findings": {
+    "cases": 22,
+    "actual_joined_relocations": 18,
+    "blocked": 4,
+    "empty": 8,
+    "gold": 8,
+    "occupied_origin": 2,
+    "nonoverable_character": 2,
+    "terrain": 2,
+    "all_eight_directions": true,
+    "actor_setter_order": [
+      5,
+      6,
+      4,
+      7
+    ],
+    "actor_fields": [
+      "x",
+      "y",
+      "floor",
+      "direction"
+    ],
+    "object_position_matches_actor": true,
+    "map_move_returns": 18,
+    "map_move_return": 1,
+    "source_target_other_objects_preserved": true,
+    "blocked_position_unchanged": true,
+    "all_follow_counter_field86_unchanged": 1000,
+    "next_success_boundary": {
+      "function": "CHAR_setInt",
+      "return_site": 4606201,
+      "field": 41,
+      "value": 1,
+      "interpretation": "ordinary walk-count candidate from descendant CHAR_WALKCOUNT and original getter/setter; native write not executed"
+    },
+    "next_blocked_boundary": {
+      "function": "CHAR_sendWatchEvent",
+      "return_site": 4606813
+    },
+    "limits": [
+      "Controlled passability, fixture map, and admitted actor types. No overable-character/item or cross-floor cases.",
+      "The walk-count interpretation is supported by descendant source and exact original setter request, not yet a verified original increment or full function return."
+    ]
+  },
+  "regressions": {
+    "map_move": {
+      "artifact_id": 16290723857,
+      "zip_sha256": "e398437c3a8d6b67b5cf985b7fcacfca2e3da7ef214fd4cc0ed2a050456f3c5d",
+      "raw_blob": "7f3502f6000d4d4ae7b860eb7640a3593f74f6b2"
+    },
+    "collision": {
+      "raw_blob": "8ce9f26b7d21efce7a4f7a73fa067bfeda4b2571",
+      "raw_sha256": "1ae793f584b8762f3cfcab35daad776eef57104d52ec9e5c6bf1337dfda56dd8"
+    }
+  },
+  "verification": [
+    "Downloaded two actual ZIPs, verified metadata SHA256 and CRC, computed raw hashes independently.",
+    "All 22 case outcomes parsed independently; 18 actual map returns and matching actor/object coordinates with correct chains, 4 blocked cases unchanged coordinates/chains; follow-counter and other actors unchanged. Exact archive chunks match Git blob hashes."
+  ],
+  "next": "Execute original field41 ordinary walk-count setter (seed 0 and nonzero), after-move source-cell object enumeration/callback checks, and original blocked/normal return on same machine with only explicitly controlled notification boundaries. Then join actual CHAR_walk return through original caller into accepted field86 counter tail, including threshold pickup on moved coordinates (update hard-coded pickup fixture origin only under verified same-floor movement). Keep local active movement guard until owner-to-follower direction selection and return/counter integration are source-qualified.",
+  "official_closures": 0,
+  "npc_locked": true
+}
