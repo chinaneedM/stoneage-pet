@@ -26,8 +26,9 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable, *, coordination=False, collision=False):
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False):
     assert not collision or coordination
+    assert not joined_move or collision
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
     from unicorn import x86_const as ux
     _,take,names,starts,cs=setup(archive,executable)
@@ -40,6 +41,8 @@ def derive(archive, executable, *, coordination=False, collision=False):
             if collision:
                 admitted |= {"CHAR_getSameCoordinateObjects","MAP_getTopObj","OBJECT_getType",
                              "OBJECT_getIndex","CHECKOBJECT","CHECKOBJECTUSE","CHAR_setInt"}
+            if joined_move:
+                admitted |= {"OBJECT_setFloor","OBJECT_setX","OBJECT_setY","MAP_objmove","MAP_getfloorIndex"}
             if names[a]&admitted:
                 windows[a]={"end":b,"names":sorted(names[a]),"sha256":sha256(take(a,b-a)).hexdigest()}
     edges={}
@@ -61,8 +64,18 @@ def derive(archive, executable, *, coordination=False, collision=False):
     if collision:
         cases=tuple((f'{kind}_dir{d}',2,d,0,int(kind!='terrain'))
                     for d in (0,1,2,7) for kind in ('empty','inactive','gold','character','terrain'))
+    if joined_move:
+        # Exact original relocation window and independently accepted report.
+        raw_move=(Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-follow-map-move-r1.json").read_bytes()
+        assert sha256(raw_move).hexdigest()=="ae3f98240e8f66ccb6051dd661fb7c994a7bc8e1eebcf765ef5d3b82cd5c7e24"
+        move_report=json.loads(raw_move)
+        assert move_report["windows"]["5198576"]==windows[5198576]
+        cases=tuple((f'{kind}_dir{d}',2,d,0,int(kind!='terrain'))
+                    for d in range(8) for kind in ('empty','gold'))+tuple(
+                    (f'{kind}_dir{d}',2,d,0,int(kind!='terrain'))
+                    for d in (0,7) for kind in ('occupiedorigin','character','terrain'))
     for name,index,direction,mode,walkable in cases:
-        cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,shared_mode=True,initial_slot=4)
+        cpu,placed=place(native_object=True,map_mode="occupied" if name.startswith("occupiedorigin") else "empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
         def get(a,n=1):return struct.unpack("<"+"i"*n,cpu.mem_read(a,n*4))
         def put(a,*v):cpu.mem_write(a,struct.pack("<"+"i"*len(v),*v))
@@ -123,6 +136,22 @@ def derive(archive, executable, *, coordination=False, collision=False):
             if kind!="inactive":expected_objects=[1]
             if kind=="character":
                 put(pool+3*stride,1)
+        dx,dy=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))[direction if 0<=direction<8 else 0]
+        source=mf.TILES+4*(122*mf.WIDTH+121)
+        target=mf.TILES+4*((122+dy)*mf.WIDTH+121+dx)
+        pet_object=placement.OBJECTS+2*placement.OBJECT_STRIDE
+        def tile_chain(address):
+            node=get(address)[0];seen=set();out=[]
+            while node:
+                assert node in (mf.OLD,mf.NEW) and node not in seen
+                seen.add(node);oid,node=get(node,2);out.append(oid)
+            return out
+        if joined_move:
+            source_before,target_before=tile_chain(source),tile_chain(target)
+            assert source_before==([1,2] if kind=="occupiedorigin" else [2])
+            assert target_before==([1] if kind in ("gold","character") else [])
+            assert get(pet_object+280,3)==(121,122,20)
+            before_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
         before=bytes(cpu.mem_read(pool,4*stride))
         obj_before=bytes(cpu.mem_read(placement.OBJECTS,4096))
         tiles_before=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
@@ -133,6 +162,7 @@ def derive(archive, executable, *, coordination=False, collision=False):
         entered=[];boundaries=[];queries=[];trace=[]
         coordinate_requests=[];coordinate_results=[]
         object_requests=[];object_results=[];direction_writes=[];flag_requests=[]
+        setters=[];map_requests=[];map_returns=[];joined_writes=[]
         def resume(machine,cur,ret,val):
             machine.reg_write(ux.UC_X86_REG_EAX,val&0xffffffff)
             machine.reg_write(ux.UC_X86_REG_ESP,cur+4)
@@ -165,6 +195,26 @@ def derive(archive, executable, *, coordination=False, collision=False):
                 actual=list(get(req["buffer"],n)) if n else []
                 assert actual==expected_objects,(actual,expected_objects)
                 object_results.append(actual)
+            if joined_move and a==4606129 and map_requests:
+                assert not map_returns
+                val=machine.reg_read(ux.UC_X86_REG_EAX)
+                assert val==1
+                map_returns.append(val)
+                assert get(pet+20,3)==(20,121+dx,122+dy)
+                assert get(pet_object+280,3)==(121+dx,122+dy,20)
+                assert tile_chain(source)==[i for i in source_before if i!=2]
+                assert tile_chain(target)==target_before+[2]
+            if joined_move and a==5198576:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,*args=get(cur,10)
+                assert ret==4606129 and args[2:]==[2,20,121,122,20,121+dx,122+dy],args
+                assert not map_requests
+                map_requests.append({"return_site":ret,"args":args})
+            if joined_move and a in (4288048,4288128,4288208):
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,oid,value=get(cur,3)
+                expected={4288048:(4605994,20),4288128:(4606028,121+dx),4288208:(4606062,122+dy)}
+                assert oid==2 and (ret,value)==expected[a],(a,ret,oid,value)
             if collision and a==4415760:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
                 ret,buf,cap,floor,x,y=get(cur,6)
@@ -185,7 +235,14 @@ def derive(archive, executable, *, coordination=False, collision=False):
             if collision and a==4381936:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
                 ret,src,line,actor,field,value=get(cur,6)
-                if (actor,field,value)!=(2,7,direction):
+                permitted=(actor,field,value)==(2,7,direction)
+                if joined_move and kind not in ("terrain","character"):
+                    expected={4605782:(2,5,121+dx),4605829:(2,6,122+dy),4605881:(2,4,20),4605933:(2,7,direction)}
+                    if ret in expected:
+                        assert (actor,field,value)==expected[ret]
+                        setters.append({"return_site":ret,"field":field,"value":value})
+                        permitted=True
+                if not permitted:
                     boundaries.append({"kind":"coordinate_or_other_setter_boundary","address":a,
                                        "return_site":ret,"raw_args":[src,line,actor,field,value]})
                     machine.emu_stop();return
@@ -220,6 +277,19 @@ def derive(archive, executable, *, coordination=False, collision=False):
             resume(machine,cur,ret,val)
         def write(machine,access,a,size,value,_):
             if stack<=a and a+size<=stack+0x10000:return
+            if joined_move and size==4:
+                if a in (pet+20,pet+24,pet+28) and kind not in ("terrain","character"):
+                    assert value=={pet+20:20,pet+24:121+dx,pet+28:122+dy}[a]
+                    joined_writes.append({"address":a,"before":get(a)[0],"after":value})
+                    return
+                if a in (pet_object+280,pet_object+284,pet_object+288):
+                    assert value=={pet_object+280:121+dx,pet_object+284:122+dy,pet_object+288:20}[a]
+                    joined_writes.append({"address":a,"before":get(a)[0],"after":value})
+                    return
+                if a in (source,target,mf.OLD+4,mf.NEW+4):
+                    assert map_requests and value in (0,mf.OLD,mf.NEW)
+                    joined_writes.append({"address":a,"before":get(a)[0],"after":value})
+                    return
             if collision and a==pet+4+7*4 and size==4:
                 assert value==direction
                 direction_writes.append({"before":get(a)[0],"after":value})
@@ -250,12 +320,39 @@ def derive(archive, executable, *, coordination=False, collision=False):
                          "follow_counter_after":get(counter)[0]})
         if coordination:
             outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
+        if joined_move:
+            outcomes[-1].update(setters=setters,map_requests=map_requests,map_returns=map_returns,
+                joined_writes=joined_writes,source_before=source_before,target_before=target_before,
+                source_after=tile_chain(source),target_after=tile_chain(target),
+                object_position=list(get(pet_object+280,3)))
         if collision:
             outcomes[-1].update(object_requests=object_requests,object_results=object_results,
                 direction_writes=direction_writes,flag_requests=flag_requests,index_observation=index_observation,
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+    if joined_move:
+        assert len(outcomes)==22
+        for c in outcomes:
+            assert not c["error"],c
+            assert c["unrelated_actor_unchanged"] and c["follow_counter_after"]==1000,c
+            kind=c["name"].split("_")[0]
+            if kind in ("terrain","character"):
+                assert not c["map_requests"] and not c["setters"] and c["final_position"]==[20,121,122],c
+                assert c["object_pool_unchanged"] and c["tile_map_unchanged"] and c["direction_writes"],c
+            else:
+                xy=c["coordinate_results"][0]
+                assert c["map_returns"]==[1] and [q["field"] for q in c["setters"]]==[5,6,4,7],c
+                assert c["final_position"]==[20,xy["x"],xy["y"]],c
+                assert c["object_position"]==[xy["x"],xy["y"],20],c
+                assert c["source_after"]==[i for i in c["source_before"] if i!=2],c
+                assert c["target_after"]==c["target_before"]+[2],c
+                assert c["boundaries"][0]["kind"]=="coordinate_or_other_setter_boundary",c
+        return {"schema":"stoneage.pet.recovered25.native_follow_walk_joined_move.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
+                "scope":"Actual original CHAR_walk coordinate and map object setters plus original MAP_objmove on same machine. Controlled passability, stops before next unqualified setter or notice. No full walk return or counter mutation.",
+                "official_closures":0,"npc_locked":True}
     if collision:
         assert len(outcomes)==20
         for c in outcomes:
@@ -310,5 +407,6 @@ if __name__=="__main__":
     p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--coordination",action="store_true")
     p.add_argument("--collision",action="store_true")
+    p.add_argument("--joined-move",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision,collision=a.collision),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move,collision=a.collision or a.joined_move,joined_move=a.joined_move),sort_keys=True))
