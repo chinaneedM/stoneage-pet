@@ -1,0 +1,81 @@
+{
+  "schema": "stoneage.pet.recovered25.native_logout_save_guard_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Exact preserved PC binary logout save flag branch. Native original predicate and caller instruction replay to first dependency; EDI directly seeded. Static graph is not execution trace.",
+  "acceptance": {
+    "pr": 540,
+    "head": "9730d2875f32dcbbcd78447dcdc25208d3e497b3",
+    "merge": "514dfeea09fbfada1ba9c8f7e1b3392102c3fd23",
+    "run": 48264436437,
+    "job": 148166145601,
+    "conclusion": "success; intervening #539 archive paths disjoint"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-logout-save-guard-r1.json",
+    "blob": "c9474bacb1af65d4addd874b396a135d8fce4e61",
+    "artifact_id": 16264136593,
+    "zip_bytes": 2701,
+    "zip_sha256": "36f4337871e53a1468baaaa4864e7b6917d1c43cf00ba6f360ab04d9d9b49dc4",
+    "member_bytes": 7597,
+    "member_sha256": "73cfd0a60a8c49e9b5238f5eda7d36da5ed8118d1de5ab123fec2d33bcf40d12"
+  },
+  "findings": {
+    "source_load": {
+      "site": 4467194,
+      "operand": "edi, dword ptr [ebp + 0x14]",
+      "scope": "static exact instruction; consistent with fourth stack argument"
+    },
+    "predicate": {
+      "site": 4467197,
+      "operand": "edi, edi",
+      "branch": 4467199
+    },
+    "cases": [
+      {
+        "seed": 0,
+        "first_boundary": 4467219,
+        "symbol": "ADDRESSBOOK_notifyLoginLogout"
+      },
+      {
+        "seed": 1,
+        "first_boundary": 4467991,
+        "symbol": "CONNECT_getCharaindex"
+      }
+    ],
+    "static_save_validation": [
+      {
+        "site": 4468018,
+        "symbol": "CHAR_CHECKINDEX",
+        "zero_branch": 4467205
+      },
+      {
+        "site": 4468034,
+        "symbol": "CHAR_getCharPointer",
+        "zero_branch": 4467205
+      },
+      {
+        "site": 4468066,
+        "symbol": "CHAR_charSaveFromConnectAndChar",
+        "third_argument": 1
+      }
+    ],
+    "static_return_path": "save caller rejoins notification at 4467205; direct control flow can reach object delete after save and can bypass save; no observed original save execution or cleanup."
+  },
+  "regressions": [
+    {
+      "artifact_id": 16263567981,
+      "blob": "0098c4a2fbf5dd7f8c5316a0f7a86fbbdafebb3d"
+    },
+    {
+      "artifact_id": 16263493527,
+      "blob": "a298e8757995f99064e796631c9b476694d8a509"
+    }
+  ],
+  "verification": [
+    "Independent SHA-256 and ZIP CRC checked for all three downloads. Both prior report members exactly match accepted Git blobs.",
+    "Independent check of two original branch observations and static graph; newly created Git object matches local exact raw Git hash."
+  ],
+  "next": "Execute the original save caller block with fourth stack argument, controlled connection lookup, native actor validity and pointer checks where feasible, and capture the save request and rejoin for disabled/valid/invalid cases. Stop before external persistence and unrelated logout branches. Then integrate successful pickup plus bounded save preparation into the existing local follow coordinator, retaining explicit failure and active movement guards. No need to expand unrelated native calls.",
+  "official_closures": 0,
+  "npc_locked": true
+}
