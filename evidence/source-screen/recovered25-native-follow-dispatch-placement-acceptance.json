@@ -1,0 +1,104 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_dispatch_placement_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Preserved mixed25 original PC binary. Native source-loaded and allocated item 19624, original CHAR_ItemUse/ITEM_petFollow and native PET_dropPetFollow on same machine, resume from exact original return address. Controlled external formatting, notification, diagnostic and map node allocation; not original running server, actual client notification or official deployment.",
+  "acceptance": {
+    "pr": 546,
+    "head": "f3737a798678b564e8cd6a44557cc74f141ba905",
+    "merge": "70bb55d742bca8cb6dd110fb00c89a0d03e077e9",
+    "tree": "723fca0b0c718e5b949838f3b6538df0f76623c0",
+    "runs": [
+      {
+        "id": 48269469993,
+        "job": 148183289166,
+        "conclusion": "success"
+      },
+      {
+        "id": 48269469977,
+        "job": 148183289360,
+        "conclusion": "success"
+      }
+    ],
+    "failed_predecessors": [
+      {
+        "head": "c1a1b0bce7003b96286d4fb8187893977f63a133",
+        "run": 48268307596,
+        "job": 148179282936,
+        "artifact": 16266995657,
+        "zip_sha256": "4483b5d06acf0dd35e5e64cd7b23f9b6639030fb4427200295645fa80d254fa9",
+        "reason": "Player-owner path stopped at snprintf (ret 4627612), after roster/map mutation but before following reference; five refusal/no-placement cases returned."
+      },
+      {
+        "head": "3b353d90951b89776faf9ab6104354669b201e5e",
+        "run": 48269104621,
+        "job": 148182020834,
+        "reason": "Diagnostic-only traceback confirmed stopped callee gate; no gates weakened."
+      }
+    ],
+    "correction": "Optional exact player-owner formatter/notification adapter; verified original format K%d and output K4, exact call sites 4627607/4627637. Old placement path and controlled dispatcher default retained."
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json",
+    "blob": "eb504889c056fbe566bcf4d56c48ee73b45f4d21",
+    "artifact_id": 16266997310,
+    "zip_bytes": 3259,
+    "zip_sha256": "17242d006b184bfd82068b300f2040bc84805d84106a4914922fce52d2020b9a",
+    "member_bytes": 38259,
+    "member_sha256": "d3379121ad5c399a13bffc006210d4617bce2ac4afdb53dcae788ce4e68d7488"
+  },
+  "findings": {
+    "item_id": 19624,
+    "level_limit": 80,
+    "total": 7,
+    "returned": 7,
+    "actual_placement_calls": 4,
+    "successful_placement": 2,
+    "native_placement_refusal": 2,
+    "no_placement_call": 3,
+    "inventory_slot_unchanged": 7,
+    "item_pool_bytes_unchanged": 7,
+    "item_pool_count_unchanged": 7,
+    "delete_requests": 0,
+    "successful_roster": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "successful_follow": 2,
+    "successful_pet_object": 2,
+    "empty_tile": [
+      2
+    ],
+    "occupied_tile": [
+      1,
+      2
+    ],
+    "player_status_format_hex": "4b2564",
+    "player_status_payload_hex": "4b34",
+    "battle": "Dispatcher reaches native placement; placement refuses without roster/map change. Distinguish real work0 from controlled CHAR_CHECKJOINENEMY return.",
+    "failed_allocator": "Native object pool full; no placement or ownership change.",
+    "scope_limit": "No observed consumption in these seven cases only; no inference about other item IDs, versions, full live map or network effects."
+  },
+  "regression": {
+    "artifact_id": 16266097207,
+    "zip_sha256": "6ac930917318294c2395a55d9ed6d6fd66261666bf4ea03bc21454218df320c6",
+    "raw_blob": "ca450a8a02a08f092ee3dd52f7e53ce613e71d32",
+    "raw_sha256": "876153607eca367c0860dd4d3f04806df9af012da553277b90f8a6d8b7643205"
+  },
+  "descendant_crosscheck": {
+    "repository": "gavinlinasd/StoneAge",
+    "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "path": "gmsv/src/char/pet.c",
+    "blob": "3bbe4cb566939d7fabb45a50edb7f8060bf77f0f",
+    "scope": "K%d player-only status request preceding follow assignment, later source context only; exact binary independently confirmed."
+  },
+  "verification": [
+    "Two actual ZIPs checked against metadata SHA256 and CRC; previous dispatcher report raw Git blob byte-identical.",
+    "Independent semantic check of all seven returned cases, two placement returns, three no-call cases, no item slot/pool/count/delete differences, map preservation and actual format bytes. New raw blob matched independent local Git hash."
+  ],
+  "next": "Accept exact archive candidate. Integrate the seven joined cases into existing local FollowCoordinator use_item and prepare_logout/save/reload differential; qualify no consumption for item19624 only and distinguish outer battle refusal from exact work0 placement gate, keeping existing pure callback model intact where its input is controlled CHAR_CHECKJOINENEMY. Add actual local item inventory preservation and repeated use tests, avoid duplicating prior native placement matrices. Then pursue active-follow movement/warp or material PET integration gap. Keep full live original, actual source disk save and cross-version scope open.",
+  "official_closures": 0,
+  "npc_locked": true
+}
