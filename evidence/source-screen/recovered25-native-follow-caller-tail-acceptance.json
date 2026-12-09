@@ -1,0 +1,63 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_caller_tail_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Actual native CHAR_walk results fed to original caller return instructions on same disposable state, with controlled caller frame and counter seeds; separate direction -1 path. Pickup entry observed, not executed.",
+  "acceptance": {
+    "pr": 567,
+    "head": "af69b2bcaaddf8c1ae43d0628c411f3035ab9c40",
+    "merge": "d5698bf4bf0e130478c90568d57f8b4588d46693",
+    "runs": [
+      {
+        "id": 48322555070,
+        "conclusion": "success"
+      },
+      {
+        "id": 48322555150,
+        "job": 148368763474,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-caller-tail-r1.json",
+    "artifact_id": 16293519755,
+    "zip_bytes": 2169,
+    "zip_sha256": "241a7fe118bdbe48c9b109c62c6254937cd0064fc3e1c3c656729c3fed064ab4",
+    "member_bytes": 62278,
+    "member_sha256": "4515cfca669af96400a358f26d31f5f5269b7abada6ac639b414b7b40dcd7dd9",
+    "blob": "c865847d539e351a0a68f69dda1eb45cc0483861"
+  },
+  "regressions": [
+    {
+      "artifact_id": 16294469332,
+      "zip_sha256": "9d89fd9043b4295e33e7b5695e3b621755bd95a65bbc111dc50fe1e8cfe99d78",
+      "member_bytes": 137900,
+      "member_sha256": "ec46c35a1746569cc5709dbbc7a3e35f7a2f171cbaea88bac9b952137dcb710c",
+      "blob": "b89e7442f3e4bcfea57927b66053edadfd4fdd10"
+    },
+    {
+      "artifact_id": 16293624734,
+      "zip_sha256": "58c7b194eeaf06e8343722eae6bb0bf215653e462bc912f67f14b1e57da05780",
+      "member_bytes": 226885,
+      "member_sha256": "7a9e935898af27716618ae194b62806378d5e1a9a23af55b165c4ca3d4c2b44a",
+      "blob": "36885fd4393bf857396b3f305369485d3b130889"
+    }
+  ],
+  "findings": {
+    "cases": 68,
+    "successful_return": 32,
+    "character_blocked_return3": 16,
+    "terrain_blocked_return6": 16,
+    "direction_minus_one": 4,
+    "increment_999_to_1000": 16,
+    "increment_1000_to_1001_then_reset": 16,
+    "pickup_entries": 16,
+    "pickup_actor": 2,
+    "pickup_owner": 1,
+    "pickup_counter_at_entry": 0
+  },
+  "verification": "Independent local Python downloaded ZIP SHA256 equals API digest, CRC clean; raw member SHA256 and Git SHA1 calculated. All 68 semantic checks for field86 reads/writes, thresholds and pickup actor/owner passed. Lossless compressed byte transport recreated exact raw blob. Both earlier reports exact raw Git hashes matched; no local new historical binary execution.",
+  "next": "Check existing original pickup implementation and accepted inverse reports for same-state reuse at counter threshold; join original pickup entry after actual native movement and counter tail if source-qualified, without fabricating successful pickup. Preserve third direction path/field116 as separate data-flow question; four direct CHAR_walk sites are not interchangeable. No repetition of accepted direction/counter matrices absent material regression.",
+  "official_closures": 0,
+  "npc_locked": true
+}
