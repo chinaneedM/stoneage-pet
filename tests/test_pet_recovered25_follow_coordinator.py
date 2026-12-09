@@ -541,7 +541,7 @@ class FollowMovementCandidateTest(unittest.TestCase):
         from tools.pet_recovered25_follow_session import follow_step_target
         root=Path(__file__).resolve().parents[1]/"evidence/source-screen"
         raw=(root/"recovered25-native-follow-caller-target-r1.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),"9997bf9641f6f5fd4f7f391a58d4c70e68494dcb9216912a7370dcc4f90bea")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"9997bf9641f6f5fd4f7d7f391a58d4c70e68494dcb9216912a7370dcc4f90bea")
         rows=json.loads(raw)["cases"]; self.assertEqual(len(rows),98)
         dirs=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
         for row in rows:
@@ -594,3 +594,61 @@ class FollowMovementCandidateTest(unittest.TestCase):
             self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,POS)
             with self.assertRaisesRegex(ValueError,"persistence"):
                 a.save("active")
+
+    def test_all_eight_relocated_native_pickups_and_full_roster_refusal(self):
+        import json,hashlib
+        from dataclasses import replace
+        from test_pet_recovered25_follow_session import actor
+        root=Path(__file__).resolve().parents[1]/"evidence/source-screen"
+        raw=(root/"recovered25-native-follow-threshold-pickup-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"663376d091eb4f2491e4a7452e1ba0eb4f52e812e8e90158cb5fb24b1f5485ef")
+        cases=json.loads(raw)["cases"]
+        self.assertEqual(len(cases),8)
+        for row in cases:
+            with self.subTest(name=row["walk_case"]), TemporaryDirectory() as tmp:
+                c=coordinator(tmp)
+                dest=MapPosition(*row["moved_position"])
+                dx,dy=dest.x-POS.x,dest.y-POS.y
+                owner_destination=MapPosition(20,dest.x+dx,dest.y+dy)
+                a=FollowCoordinator(c,replace(setup().session,player_position=dest),OWNER)
+                original=a.state.session.player_state.pets[PetSlot(4)]
+                use(a)
+                if row["walk_case"].startswith("gold"):
+                    c.occupancy_registry.register_gold(object_id="fixture:gold",position=dest,provenance="controlled-test")
+                a._state=replace(a.state,follower=replace(a.state.follower,walk_count=1000))
+                observed=a.walk_with_follower(destination=owner_destination)
+                self.assertEqual(observed.follower_target,dest)
+                self.assertEqual(observed.counter_after,row["counter_after"])
+                self.assertEqual(observed.recalled,row["pickup"]["returned"])
+                self.assertEqual([2 if PetSlot(i) in a.state.session.player_state.pets else -1 for i in range(5)],row["pickup"]["roster_after"])
+                self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+                self.assertIsNone(a.state.follower)
+                self.assertNotIn(PREFIX+"2",c.occupancy_registry.objects)
+                self.assertEqual(c.occupancy_registry.query(dest).object_ids,("fixture:gold",) if row["pickup"]["tile_chain"] else ())
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER);use(a)
+            f=a.state.follower
+            full={PetSlot(i):actor(i,index=i+10) for i in range(5)}
+            ps=replace(a.state.session.player_state,pets=full)
+            a._state=replace(a.state,session=replace(a.state.session,player_state=ps),follower=replace(f,walk_count=1000))
+            result=a.walk_with_follower(destination=MapPosition(20,119,121))
+            self.assertEqual((result.follower_status,result.counter_after,result.recalled),("recall_refused",0,False))
+            self.assertEqual(a.state.session.player_state.pets,full)
+            self.assertEqual(a.state.follower.actor,f.actor)
+            self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,MapPosition(20,120,122))
+            self.assertFalse(a.pickup())
+            with self.assertRaisesRegex(ValueError,"persistence"):a.save("full")
+
+    def test_owner_and_follower_warp_guards_are_atomic(self):
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        for source,destination in ((MapPosition(20,119,121),MapPosition(20,119,121)),
+                                   (MapPosition(20,120,122),MapPosition(20,119,121))):
+            with self.subTest(source=source),TemporaryDirectory() as tmp:
+                c=coordinator(tmp)
+                c.stack.world_adapter.topology=HistoricalWorldTopology(maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                    legacy_warps=(LegacyWarpEdge(source,MapPosition(21,12,12)),))
+                a=FollowCoordinator(c,setup().session,OWNER);use(a)
+                state=a.state; objects=dict(c.occupancy_registry.objects)
+                with self.assertRaisesRegex(ValueError,"warp"):a.walk_with_follower(destination=destination)
+                self.assertIs(a.state,state)
+                self.assertEqual(dict(c.occupancy_registry.objects),objects)
