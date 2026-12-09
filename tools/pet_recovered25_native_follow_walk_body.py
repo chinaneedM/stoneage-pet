@@ -26,7 +26,8 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable, *, coordination=False, collision=False, joined_move=False):
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False):
+    assert not complete_walk or joined_move
     assert not collision or coordination
     assert not joined_move or collision
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
@@ -43,6 +44,8 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                              "OBJECT_getIndex","CHECKOBJECT","CHECKOBJECTUSE","CHAR_setInt"}
             if joined_move:
                 admitted |= {"OBJECT_setFloor","OBJECT_setX","OBJECT_setY","MAP_objmove","MAP_getfloorIndex"}
+            if complete_walk:
+                admitted |= {"CHAR_setWorkInt","CHAR_setWorkChar"}
             if names[a]&admitted:
                 windows[a]={"end":b,"names":sorted(names[a]),"sha256":sha256(take(a,b-a)).hexdigest()}
     edges={}
@@ -74,6 +77,11 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                     for d in range(8) for kind in ('empty','gold'))+tuple(
                     (f'{kind}_dir{d}',2,d,0,int(kind!='terrain'))
                     for d in (0,7) for kind in ('occupiedorigin','character','terrain'))
+    if complete_walk:
+        # Reuse the successful movement matrix, vary ordinary count seed.
+        cases=tuple((f'{kind}_dir{d}_seed{seed}',2,d,0,int(kind!='terrain'))
+                    for d in (0,1,2,7) for kind in ('empty','gold','character','terrain')
+                    for seed in (0,17))
     for name,index,direction,mode,walkable in cases:
         cpu,placed=place(native_object=True,map_mode="occupied" if name.startswith("occupiedorigin") else "empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
@@ -85,6 +93,9 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
         counter=pet+capture.WORK_OFFSET+86*4
         put(counter,1000)
         kind=name.split("_")[0] if collision else None
+        walk_seed=int(name.rsplit("seed",1)[1]) if complete_walk else 0
+        ordinary=pet+4+41*4
+        if complete_walk:put(ordinary,walk_seed)
         expected_objects=[]
         index_observation=None
         if collision and kind in ("inactive","gold","character"):
@@ -163,6 +174,8 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
         coordinate_requests=[];coordinate_results=[]
         object_requests=[];object_results=[];direction_writes=[];flag_requests=[]
         setters=[];map_requests=[];map_returns=[];joined_writes=[]
+        ordinary_writes=[];work_writes=[];work_requests=[];notice_requests=[];other_enumeration=[]
+        workchar_request=[]
         def resume(machine,cur,ret,val):
             machine.reg_write(ux.UC_X86_REG_EAX,val&0xffffffff)
             machine.reg_write(ux.UC_X86_REG_ESP,cur+4)
@@ -195,6 +208,28 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 actual=list(get(req["buffer"],n)) if n else []
                 assert actual==expected_objects,(actual,expected_objects)
                 object_results.append(actual)
+            if complete_walk and a==4606357 and other_enumeration:
+                req=other_enumeration[-1]
+                count=machine.reg_read(ux.UC_X86_REG_EAX)
+                assert count==0,(count,req)
+                req["objects"]=[]
+            if complete_walk and a==4382256:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,actor,field,value=get(cur,4)
+                # Native helper's actual cdecl arguments, only pet action
+                # reset permitted; verify the write against the request.
+                assert (a,ret) in edges and actor==2 and value==-1,(ret,actor,field,value)
+                assert 0<=field<86
+                work_requests.append({"return_site":ret,"field":field,"value":value})
+            if complete_walk and a==4382944:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,actor,field,ptr=get(cur,4)
+                # Stop if ABI or string field is not yet established.
+                assert (a,ret) in edges and ret==4606856
+                workchar_request.append({"return_site":ret,"raw_args":[actor,field,ptr]})
+                boundaries.append({"kind":"workchar_setter_boundary","address":a,
+                                   "return_site":ret,"raw_args":[actor,field,ptr]})
+                machine.emu_stop();return
             if joined_move and a==4606129 and map_requests:
                 assert not map_returns
                 val=machine.reg_read(ux.UC_X86_REG_EAX)
@@ -218,11 +253,20 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             if collision and a==4415760:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
                 ret,buf,cap,floor,x,y=get(cur,6)
-                assert ret==4605436 and cap==128 and coordinate_results
-                xy=coordinate_results[-1]
-                assert (floor,x,y)==(20,xy["x"],xy["y"])
-                assert stack<=buf<=stack+0x10000-512
-                object_requests.append({"site":ret-5,"buffer":buf,"capacity":cap,"position":[floor,x,y]})
+                if complete_walk and ret==4606357:
+                    assert cap==128 and (floor,x,y)==(20,121,122)
+                    assert stack<=buf<=stack+0x10000-512
+                    other_enumeration.append({"return_site":ret,"position":[floor,x,y],"buffer":buf})
+                else:
+                    assert ret==4605436 and cap==128 and coordinate_results
+                    xy=coordinate_results[-1]
+                    assert (floor,x,y)==(20,xy["x"],xy["y"])
+                    assert stack<=buf<=stack+0x10000-512
+                    object_requests.append({"site":ret-5,"buffer":buf,"capacity":cap,"position":[floor,x,y]})
+                # The original helper itself continues below.
+                xy=None
+                if not complete_walk or ret==4605436:
+                    xy=coordinate_results[-1]
             if collision and flag_requests and a==flag_requests[-1]["return_site"] and "eax" not in flag_requests[-1]:
                 flag_requests[-1]["eax"]=machine.reg_read(ux.UC_X86_REG_EAX)
             if collision and a==4383120:
@@ -242,6 +286,10 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                         assert (actor,field,value)==expected[ret]
                         setters.append({"return_site":ret,"field":field,"value":value})
                         permitted=True
+                if complete_walk and ret==4606201:
+                    assert map_returns==[1] and (actor,field,value)==(2,41,walk_seed+1)
+                    permitted=True
+                    setters.append({"return_site":ret,"field":field,"value":value})
                 if not permitted:
                     boundaries.append({"kind":"coordinate_or_other_setter_boundary","address":a,
                                        "return_site":ret,"raw_args":[src,line,actor,field,value]})
@@ -255,6 +303,17 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             aliases=edges.get((a,ret),[])
             if "getreent" in aliases:val=stack+0x200
             elif "fprintf" in aliases:val=0
+            elif complete_walk and "CHAR_sendWatchEvent" in aliases:
+                assert args[0]==2 and args[1]==1 and args[3:]==[2,1]
+                assert get(args[2],2)==(121,122)
+                val=0
+                notice_requests.append({"name":"CHAR_sendWatchEvent","return_site":ret,"args":args,
+                                        "origin":[121,122],"controlled_return":val})
+            elif complete_walk and "CHAR_sendCharaAtWalk" in aliases:
+                assert args==[2,20,121,122,dx] or args[:4]==[2,20,121,122]
+                val=0
+                notice_requests.append({"name":"CHAR_sendCharaAtWalk","return_site":ret,
+                                        "args":args,"controlled_return":val})
             elif walkable is not None and "MAP_walkAble" in aliases:
                 # No original map supplied: only explicitly controlled passability.
                 # Preserve the raw call and do not claim source map semantics.
@@ -277,6 +336,16 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             resume(machine,cur,ret,val)
         def write(machine,access,a,size,value,_):
             if stack<=a and a+size<=stack+0x10000:return
+            if complete_walk and a==ordinary and size==4:
+                assert map_returns==[1] and get(a)[0]==walk_seed and value==walk_seed+1
+                ordinary_writes.append({"before":walk_seed,"after":value})
+                return
+            if complete_walk and size==4 and work_requests:
+                req=work_requests[-1]
+                if a==pet+capture.WORK_OFFSET+4*req["field"]:
+                    assert value&0xffffffff==0xffffffff
+                    work_writes.append({"field":req["field"],"before":get(a)[0],"after":-1})
+                    return
             if joined_move and size==4:
                 if a in (pet+20,pet+24,pet+28) and kind not in ("terrain","character"):
                     assert value=={pet+20:20,pet+24:121+dx,pet+28:122+dy}[a]
@@ -320,6 +389,11 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                          "follow_counter_after":get(counter)[0]})
         if coordination:
             outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
+        if complete_walk:
+            outcomes[-1].update(ordinary_seed=walk_seed,ordinary_after=get(ordinary)[0],
+                ordinary_writes=ordinary_writes,work_requests=work_requests,work_writes=work_writes,
+                notice_requests=notice_requests,other_enumeration=other_enumeration,
+                workchar_request=workchar_request)
         if joined_move:
             outcomes[-1].update(setters=setters,map_requests=map_requests,map_returns=map_returns,
                 joined_writes=joined_writes,source_before=source_before,target_before=target_before,
@@ -331,6 +405,26 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+    if complete_walk:
+        assert len(outcomes)==32
+        for c in outcomes:
+            assert not c["error"],c
+            assert c["unrelated_actor_unchanged"] and c["follow_counter_after"]==1000,c
+            blocked=c["name"].split("_")[0] in ("terrain","character")
+            if blocked:
+                assert c["ordinary_after"]==c["ordinary_seed"] and not c["ordinary_writes"],c
+                assert c["final_position"]==[20,121,122] and not c["map_requests"],c
+                assert c["notice_requests"] and c["workchar_request"],c
+            else:
+                assert c["map_returns"]==[1] and c["ordinary_after"]==c["ordinary_seed"]+1,c
+                assert len(c["ordinary_writes"])==1 and c["other_enumeration"] and c["other_enumeration"][0]["objects"]==[],c
+                assert c["source_after"]==[] and c["target_after"]==c["target_before"]+[2],c
+                assert c["returned"] or c["boundaries"],c
+        return {"schema":"stoneage.pet.recovered25.native_follow_walk_return_boundary.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
+                "scope":"Original native ordinary walk count increment, post-move origin enumeration and bounded notification requests. Controlled map passability, stop at unqualified dependency including blocked path work-character setter. Full walk return only if observed, no field86 mutation.",
+                "official_closures":0,"npc_locked":True}
     if joined_move:
         assert len(outcomes)==22
         for c in outcomes:
@@ -408,5 +502,6 @@ if __name__=="__main__":
     p.add_argument("--coordination",action="store_true")
     p.add_argument("--collision",action="store_true")
     p.add_argument("--joined-move",action="store_true")
+    p.add_argument("--complete-walk",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move,collision=a.collision or a.joined_move,joined_move=a.joined_move),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk,collision=a.collision or a.joined_move or a.complete_walk,joined_move=a.joined_move or a.complete_walk,complete_walk=a.complete_walk),sort_keys=True))
