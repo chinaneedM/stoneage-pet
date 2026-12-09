@@ -70,7 +70,16 @@ def exercise(coordinator, session, owner, templates, path):
         before, occupancy = follow.state, dict(reg.objects)
         assert before.follower is not None and before.follower.actor == actor
         counter = before.follower.walk_count
-        if expected.floor_id != before.session.player_position.floor_id:
+        preview = coordinator.walk_one_cell_with_runtime_collision(before.session, destination=command)
+        assert follow.state == before and dict(reg.objects) == occupancy
+        if not preview.resolution.moved or preview.collision_provider_kind != PROVIDER:
+            stop = {"index": index,
+                    "reason": "owner_blocked" if not preview.resolution.moved else "non_server_collision_provider",
+                    "command": xyz(command), "owner": xyz(before.session.player_position),
+                    "pet": xyz(before.follower.placement.position)}
+            break
+        assert preview.session.player_position == expected
+        if preview.resolution.warp_triggered:
             try:
                 follow.walk_with_follower(destination=command, follower_map_objmove_ok=False)
             except ValueError as exc:
@@ -111,10 +120,7 @@ def exercise(coordinator, session, owner, templates, path):
         rows.append({"index": index, "owner": xyz(expected), "pet": xyz(f.placement.position),
                      "status": detail.follower_status, "provider": step.collision_provider_kind,
                      "counter": f.walk_count})
-        if step.collision_provider_kind != PROVIDER:
-            stop = {"index": index, "reason": "non_server_collision_provider", "command": xyz(command),
-                    "owner": xyz(expected), "pet": xyz(f.placement.position)}
-            break
+        assert step.collision_provider_kind == PROVIDER
     assert rows and rows[0]["status"] == "warped"
     assert follow.prepare_logout("continuous-after", save=True) == {"collected": True, "saved": True}
     assert dict(reg.objects) == prior
