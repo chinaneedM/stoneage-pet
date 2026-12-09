@@ -65,6 +65,8 @@ def exercise(coordinator, session, owner, templates, path):
                              placement=Placement(RuntimeObjectId(2), placement), overable=False)
     assert result["reason"] == "drop_request_succeeded"
     rows, stop = [], None
+    first_block = None
+    blocked_reasons = {}
     for index in range(start, len(path)):
         command, expected = path[index]
         before, occupancy = follow.state, dict(reg.objects)
@@ -117,6 +119,34 @@ def exercise(coordinator, session, owner, templates, path):
             assert f.walk_count == counter + 1
         else:
             assert f.walk_count == counter
+        if detail.follower_status == "follower_blocked":
+            target = detail.follower_target
+            origin = before.follower.placement.position
+            check = resolve_runtime_collision_with_occupancy(router=router, origin=origin,
+                    destination=target, destination_occupants=reg.query(target).occupants)
+            assert not check.decision.allowed and check.decision == detail.collision
+            reason = check.decision.reason
+            blocked_reasons[reason] = blocked_reasons.get(reason, 0) + 1
+            if first_block is None:
+                neighbours = []
+                for dx, dy in DIRECTIONS:
+                    p = MapPosition(origin.floor_id, origin.x + dx, origin.y + dy)
+                    if not topo.is_valid_position(p):
+                        continue
+                    q = reg.query(p)
+                    v = resolve_runtime_collision_with_occupancy(router=router, origin=origin,
+                            destination=p, destination_occupants=q.occupants)
+                    neighbours.append({"position": xyz(p), "provider": v.static.route.provider_kind,
+                        "static_allowed": v.static_allowed, "static_reason": v.static.decision.reason,
+                        "dynamic_allowed": v.dynamic_allowed, "dynamic_reason": v.dynamic.reason,
+                        "allowed": v.decision.allowed, "objects": list(q.object_ids),
+                        "warp_cell": topo.active_warp_at(p) is not None})
+                first_block = {"index": index, "origin": xyz(origin), "owner": xyz(expected),
+                    "target": xyz(target), "static_allowed": check.static_allowed,
+                    "static_reason": check.static.decision.reason, "dynamic_allowed": check.dynamic_allowed,
+                    "dynamic_reason": check.dynamic.reason, "provider": check.static.route.provider_kind,
+                    "objects": list(reg.query(target).object_ids), "neighbours": neighbours}
+                assert follow.state.follower == before.follower and dict(reg.objects) == occupancy
         rows.append({"index": index, "owner": xyz(expected), "pet": xyz(f.placement.position),
                      "status": detail.follower_status, "provider": step.collision_provider_kind,
                      "counter": f.walk_count})
@@ -131,11 +161,13 @@ def exercise(coordinator, session, owner, templates, path):
     assert fresh.state.session.player_state.inventory[item_slot] == item
     assert read_owned_pet_loyalty(fresh.state.session, slot=slot, owner=owner, effective_charm=50, enemybase_runtime=templates) == loyalty
     assert coordinator.persistence.load("continuous-before") == old
-    return {"schema": "stoneage.pet.recovered25.source_map_continuous_follow.r1",
+    return {"schema": "stoneage.pet.recovered25.source_map_continuous_follow.r2",
             "source_item_report_sha256": sha256(raw).hexdigest(), "route_steps": len(path),
             "start_index": start, "initial_placement": xyz(placement), "steps": rows, "stop": stop,
             "complete_route": stop is None and len(rows) == len(path) - start,
             "warp_count": sum(row["status"] == "warped" for row in rows),
+            "first_block_diagnostic": first_block, "blocked_reasons": blocked_reasons,
+            "normal_tracking_verified": stop is None and not blocked_reasons and not any(row["status"] == "follower_bounds" for row in rows),
             "controlled_grant_placement_overability": True, "single_placement": True,
             "actual_save_reload_after_collection": True, "original_save_unchanged": True,
             "native_owner_call_executed": False, "active_follower_save_supported": False,
