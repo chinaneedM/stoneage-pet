@@ -1,0 +1,63 @@
+{
+  "schema": "stoneage.pet.recovered25.local_logout_preparation_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Local offline reference preparation for normal owned follower pickup and optional filesystem save; not original full logout, source disk format, or application shutdown.",
+  "source_evidence": [
+    {
+      "path": "evidence/source-screen/recovered25-native-logout-pickup-r1.json",
+      "blob": "0098c4a2fbf5dd7f8c5316a0f7a86fbbdafebb3d",
+      "scope": "two matching cases with native placement and pickup; mismatches retained separately"
+    },
+    {
+      "path": "evidence/source-screen/recovered25-native-logout-save-guard-r1.json",
+      "blob": "c9474bacb1af65d4addd874b396a135d8fce4e61",
+      "scope": "native zero/nonzero guard boundary; no original save body"
+    }
+  ],
+  "implementation": {
+    "pr": 543,
+    "head": "e528c268a55fade31b610cbce6120e3d1b9bce58",
+    "merge": "1ddb0dc2ed98308d81af0a2fc7c15812bc89d2ef",
+    "tree": "8271bb1f25579fe88e4e9d4a22868f06404ca195",
+    "path": "tools/pet_recovered25_follow_coordinator.py",
+    "blob": "26b6a95e1ebbb91da003ccf7b41b4cb1d2bbddbe",
+    "test_path": "tests/test_pet_recovered25_follow_coordinator.py",
+    "test_blob": "a7750fa7d53e84e93cd818d25f6840266a21cd0b",
+    "workflow_blob": "d23cc6e7a6e43469450e4fc4df6d7ac4c1e9a9de",
+    "governance_pin": "3fa9b19217f4ca4d5d1b7554a4e758210252b46a",
+    "run": 48266560632,
+    "job": 148173361983,
+    "conclusion": "success on exact candidate",
+    "test_counts": {
+      "item": 3,
+      "session": 4,
+      "coordinator": 12,
+      "total": 19,
+      "new_logout_tests": 4
+    }
+  },
+  "behavior": [
+    "Two matching native pickup scenarios reproduced through actual local occupancy and save/reload; entire PetActor state preserved, slot changed to first free, unrelated objects preserved.",
+    "No-save collects without replacing previous file; no-follower save works.",
+    "Full roster or malformed save request refuses incomplete logout; prior state/file preserved.",
+    "Injected failure at os.replace preserves previous file and removes temporary file; collected pet remains in memory and successful retry restores identical session."
+  ],
+  "limits": [
+    "Local refusal and retry are safety policies, not original mismatched-owner behavior.",
+    "Actual local filesystem storage is not original server disk format or crash/power-loss certification.",
+    "Only logout preparation; no player removal, complete application shutdown, auto-save cadence, or active follower movement."
+  ],
+  "parallel_native_candidate": {
+    "pr": 542,
+    "first_head": "e963290825217f3413a55c7c21256b4ed38b1b00",
+    "first_run": 48266346255,
+    "first_conclusion": "failure",
+    "cause": "Existing fixture deliberately sets actor 3 active as unrelated sentinel; probe incorrectly assumed inactive.",
+    "corrected_head": "8a22fabfd4e21cddf920de0e3fcc8cfc3f301673",
+    "corrected_run": 48266707528,
+    "status_at_receipt": "pending; do not infer pass"
+  },
+  "next": "Verify corrected original save-request caller, archive only after independent artifact checks. Then move PET work to material remaining active-follow and acquisition/skill/growth integration blockers; keep full original save body and cross-version qualification explicit, do not repeatedly expand notification helpers. Reuse local logout preparation and do not change automatic save policy or new-game design.",
+  "official_closures": 0,
+  "npc_locked": true
+}
