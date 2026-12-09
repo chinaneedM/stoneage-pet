@@ -1,0 +1,70 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_walk_body_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Native CHAR_walk entry and original actor checks, stops before coordinate helper in valid cases. No actual movement.",
+  "acceptance": {
+    "pr": 551,
+    "head": "ca1925349866588b89f330289c5cab16cf645725",
+    "merge": "725bc5470e72b00b698a7bdf11b6a8977c5b408a",
+    "runs": [
+      {
+        "id": 48273406685,
+        "job": 148196806597,
+        "conclusion": "success"
+      },
+      {
+        "id": 48273406716,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-walk-body-r1.json",
+    "blob": "19e8a5e7a6adecda477497bcec6902cf14227ba4",
+    "artifact_id": 16268027640,
+    "zip_bytes": 1700,
+    "zip_sha256": "7dfbafd4f15ae8ef448463b4433cf7efd0e1ea594d6740ec797c4d222e7c04f4",
+    "member_bytes": 8081,
+    "member_sha256": "ce70c902a378e2661efaef34a4f68215a98eba3ccc5c8bd85b7a5f141b4c3390",
+    "archive_transport": {
+      "run": 48309480016,
+      "job": 148322531179,
+      "chunks": 4
+    }
+  },
+  "findings": {
+    "invalid_index_cases": 2,
+    "invalid_return_eax": 1,
+    "valid_cases_stopping_at_coordinate_helper": 4,
+    "coordinate_helper": 4432368,
+    "return_site": 4605238,
+    "direction_seeds": [
+      0,
+      7
+    ],
+    "initial_position": [
+      121,
+      122
+    ],
+    "scale": 1,
+    "all_actor_object_and_map_unchanged": true,
+    "all_follow_counters_unchanged": 1000
+  },
+  "regressions": [
+    {
+      "artifact_id": 16266594866,
+      "blob": "529dd6d91ccb642a36400db734e15eb4b4bbdc81"
+    },
+    {
+      "artifact_id": 16269150170,
+      "blob": "a298e8757995f99064e796631c9b476694d8a509"
+    }
+  ],
+  "verification": [
+    "Three actual ZIP SHA256 values and CRC checked; raw report and both previous raw hashes independently verified.",
+    "Exact old gate and body member bytes regenerated, pinned SHA256 checked in transfer step, reconstructed base64 chunks and Git blobs verified. Later coordination step failure is separate."
+  ],
+  "next": "Verify #552 eight-direction coordinate helper replay with exact original map-passability caller sites. Distinguish cardinal/diagonal queries; admit same-coordinate object read and actual map move only after evidence. Keep active movement guard and NPC lock.",
+  "official_closures": 0,
+  "npc_locked": true
+}
