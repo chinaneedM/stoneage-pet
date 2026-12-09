@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_follow_map_move.py'
+      - 'tools/pet_recovered25_native_follow_walk_body.py'
       - '.github/workflows/pet-native-follow-map-move.yml'
       - 'tools/pet_recovered25_native_follow_placement.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
@@ -171,4 +172,49 @@ jobs:
         with:
           name: pet-native-follow-map-move
           path: /tmp/derived/pet-native-follow-map-move.json
+          if-no-files-found: ignore
+      - name: Reproduce exact accepted collision report for archive
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --collision >/tmp/derived/pet-native-follow-walk-collision.json
+          python3 - <<'PY'
+          import hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-walk-collision.json').read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          assert len(raw)==52765 and digest=="1ae793f584b8762f3cfcab35daad776eef57104d52ec9e5c6bf1337dfda56dd8"
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-walk-collision",len(raw),digest,len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-walk-collision",i//3072,data[i:i+3072])
+          PY
+      - name: Join original actor coordinates and actual map object relocation
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --joined-move >/tmp/derived/pet-native-follow-walk-joined-move.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-walk-joined-move.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==22
+          assert sum(bool(c['map_returns']) for c in r['cases'])==18
+          for c in r['cases']:
+              print(c['name'],c['final_position'],c['object_position'],c['map_returns'],c['source_after'],c['target_after'],c['boundaries'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-walk-joined-move",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-walk-joined-move",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-joined-move
+          path: /tmp/derived/pet-native-follow-walk-joined-move.json
           if-no-files-found: ignore
