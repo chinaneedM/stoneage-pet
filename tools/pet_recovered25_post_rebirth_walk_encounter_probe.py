@@ -34,7 +34,7 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 ROOT=Path(__file__).resolve().parents[1]
 SLOT=PetSlot(0)
 
-def derive(archive,exe,client_map,client_adrn):
+def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
     verified_grant_evidence()
     masters=SourceStarterMasters.load(archive,exe,additional_status_templates=(718,))
     profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -99,7 +99,7 @@ def derive(archive,exe,client_map,client_adrn):
         assert session.player_position==trigger_steps[-1]
         assert c.persistence.load("reborn")==old_save
         assert session.world_flags==loaded.world_flags
-        return {"schema":"stoneage.pet.recovered25.post_rebirth_walk_encounter.r1",
+        report={"schema":"stoneage.pet.recovered25.post_rebirth_walk_encounter.r1",
             "template":pet.template_id.value,"rebirth_count":pet.state[META]["count"],
             "start":[start.floor_id,start.x,start.y],
             "end":[session.player_position.floor_id,session.player_position.x,session.player_position.y],
@@ -108,9 +108,67 @@ def derive(archive,exe,client_map,client_adrn):
             "reborn_pet_battle_entry":True,"pet_identity_unchanged":True,"prior_save_unchanged":True,
             "direct_encounter_placement":False,"controlled_encounter_rolls":True,"controlled_pre_rebirth_exp":True,
             "native_full_process_verified":False,"official_closures":0,"npc_locked":True}
+        if not settle_battle:
+            return report
+        runtime=stack.petskill_runtime
+        skill,=(item.template_id for item in pet.skills if runtime.skills[item.template_id].function_name==NORMAL_ATTACK)
+        enemy=spawn.participant
+        assert enemy.hp==enemy.max_hp
+        actor,eid=ally.participant_id,enemy.participant_id
+        ctx=c.begin_persistent_group_battle(ctx,slots={"player":0,actor:5,eid:10})
+        profiles={"player":BattleCombatProfile(ctx.battle.player.quick,0,0,0,0,0),
+                  actor:BattleCombatProfile(ally.quick,0,*(pet.state[k] for k in ("earth","water","fire","wind"))),
+                  eid:BattleCombatProfile(enemy.quick,0,*(getattr(spawn.template,k) for k in ("earth","water","fire","wind")))}
+        rolls=OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+            damage_roll=0,minimum_damage_roll_0_1=1)
+        wait=BattleCommand(BATTLE_COM_WAIT)
+        damage=[]
+        for _ in range(enemy.hp):
+            resolved,command=resolve_owned_basic_skill(ctx,pet_slot=SLOT,skill_id=skill,runtime=runtime,enemy_id=eid)
+            assert resolved==actor
+            ctx,result=c.resolve_persistent_attack_wait_round(ctx,commands={"player":wait,actor:command,eid:wait},
+                profiles=profiles,initiative_random_subtracts=dict.fromkeys(profiles,0),
+                attack_rolls={actor:rolls},defense_profile="newpower_70pct")
+            loss=result.before.hp_by_participant_id[eid]-result.after.hp_by_participant_id[eid]
+            assert loss>0
+            damage.append(loss)
+            if result.after.result=="victory": break
+        assert result.after.result=="victory" and sum(damage)==enemy.hp
+        award=result.after.pending_exp_by_participant_id[actor]
+        assert award==stack.enemy_exp_runtime.spawn_reward(spawn)==enemy.reward_exp
+        assert result.after.pending_exp_by_participant_id["player"]==0
+        ai_delta=result.after.pending_pet_variable_ai_by_participant_id[actor]
+        assert ai_delta==20
+        level=pet.state["level"]; remainder=award
+        while remainder>=masters.exp.threshold(level):
+            remainder-=masters.exp.threshold(level);level+=1
+        gains=level-pet.state["level"]
+        assert award>0
+        after=c.settle_persistent_group_battle_with_recovered25_exp(ctx,pet_level_growth_rolls_by_slot={
+            0:tuple(PetLevelGrowthRolls(DRAWS,RANK_ROLL_RANGES[pet.growth.pet_rank][0]) for _ in range(gains))})
+        grown=after.player_state.pets[SLOT]
+        assert (grown.state["level"],grown.state["exp"],grown.state["max_exp"])==(level,remainder,masters.exp.threshold(level))
+        assert (grown.template_id,grown.variant_id,grown.skills,grown.state[META])==(pet.template_id,pet.variant_id,pet.skills,pet.state[META])
+        assert (grown.growth.pet_rank,grown.growth.alloc_point)==(pet.growth.pet_rank,pet.growth.alloc_point)
+        assert grown.growth.variable_ai==min(10000,pet.growth.variable_ai+ai_delta+500*gains)
+        assert all((getattr(grown.growth,k)>getattr(pet.growth,k) if gains else getattr(grown.growth,k)==getattr(pet.growth,k)) for k in ("internal_vital","internal_strength","internal_toughness","internal_dexterity"))
+        assert after.player_state.character==session.player_state.character and after.player_position==session.player_position
+        assert after.world_flags==session.world_flags and set(after.player_state.pets)=={SLOT}
+        c.save_game("walked-rebirth-battle",after)
+        resumed=c.continue_game("walked-rebirth-battle")
+        assert encode_local_runtime_session(resumed)==encode_local_runtime_session(after)
+        assert c.persistence.load("reborn")==old_save
+        report.update(schema="stoneage.pet.recovered25.post_rebirth_walk_settlement.r1",
+            enemy_hp=enemy.hp,actual_round_damage=damage,actual_battle_exp_award=award,
+            learned_attack_skill=skill,level_after=level,remaining_exp=remainder,levels_gained=gains,
+            rebirth_identity_preserved=True,actual_save_reload=True,prior_save_unchanged=True,
+            controlled_battle_rolls=True,controlled_enemy_wait=True,
+            terminal_victory=True,continuous_walk_battle_settlement=True)
+        return report
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for key in ("archive","exe","client-map","client-adrn"):p.add_argument("--"+key,type=Path,required=True)
+    p.add_argument("--settle-battle",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn,settle_battle=a.settle_battle),sort_keys=True))
