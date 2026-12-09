@@ -1,0 +1,58 @@
+{
+  "schema": "stoneage.pet.recovered25.source_map_continuous_follow_diagnostic.acceptance.r2",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 594,
+    "head": "c5612c578886061e67363402008b97545e37db59",
+    "merge": "bccda7a15c5a806fe2ed697d52d41960080c6f62",
+    "run": 48349677707,
+    "job": 148466432587,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-source-map-continuous-follow-diagnostic-r2.json",
+    "blob": "cde44c71148d418cd5b9908b7a30f88455c989b5",
+    "artifact_id": 16308328828,
+    "zip_bytes": 1715,
+    "zip_sha256": "9612c6f15f42ed1dfdce507ab97656e8432da8e7de0fdb5350ea8049a3d0c58f",
+    "member_bytes": 19484,
+    "member_sha256": "c85cdf8eec2bba3fbae87c3ad46c17fca0b7efdeef2b42ab92138b9086c37d3e"
+  },
+  "verification": "Downloaded ZIP SHA256 matches API, CRC passes, raw SHA256 and Git blob match job-log reconstruction; all 109 rows and diagnostic parsed.",
+  "findings": {
+    "route_steps": 114,
+    "active_commands": 109,
+    "warp_count": 2,
+    "static_object_blocks": 68,
+    "static_diagonal_y_side_blocks": 35,
+    "first_block_index": 10,
+    "first_block_origin": [
+      1000,
+      97,
+      46
+    ],
+    "first_block_target": [
+      1000,
+      97,
+      47
+    ],
+    "first_block_objects": [],
+    "first_block_dynamic_not_evaluated_due_to_static_denial": true,
+    "complete_owner_route": true,
+    "normal_tracking_verified": false,
+    "actual_save_reload_after_collection": true,
+    "original_save_unchanged": true
+  },
+  "cross_checks": {
+    "static_map_archive_pr": 598,
+    "native_diagonal_probe_pr": 597,
+    "native_diagonal_archive_pr": 599,
+    "native_diagonal_archive_at_recording": "candidate, not accepted",
+    "controlled_recovery_pr": 595
+  },
+  "disposition": "Close bounded local stall diagnosis: original recovered map plus native diagonal decision evidence explain all 103 denials in current reference. No production fix indicated by these results; keep direct tracking behavior. Future automatic pathfinding requires separate owner-approved redesign. Do not claim uninterrupted normal tracking or entire original binary/client execution.",
+  "remaining_limits": "Original native MAP_walkAble implementation and full native owner call not executed on actual world; no active follower persistence or historical official deployment claim. Controlled grant/placement/overability.",
+  "next": "After independent evidence CI, move to a material missing PET lifecycle integration, especially ordinary acquisition-to-owned command/persistence or source-supported rebirth eligibility. Do not repeat already closed route/collision matrices. Retain NPC module lock and separate original and new game mechanics.",
+  "official_closures": 0,
+  "npc_locked": true
+}
