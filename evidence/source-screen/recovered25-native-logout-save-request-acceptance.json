@@ -1,0 +1,85 @@
+{
+  "schema": "stoneage.pet.recovered25.native_logout_save_request_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Bounded original post-leave-time save caller; native placement and pickup fixture with controlled re-entry, stack save flag, native index and pointer checks. Connection lookup and save return controlled, original save body not executed.",
+  "acceptance": {
+    "pr": 542,
+    "head": "8a22fabfd4e21cddf920de0e3fcc8cfc3f301673",
+    "merge": "837558b51572cd3e97773b2179523ab2761c7156",
+    "run": 48266707528,
+    "job": 148173864142,
+    "conclusion": "success on corrected exact head; #543 local changes disjoint",
+    "failed_predecessor": {
+      "head": "e963290825217f3413a55c7c21256b4ed38b1b00",
+      "run": 48266346255,
+      "job": 148172646995,
+      "reason": "Probe assumed actor3 inactive but placement intentionally initialized active sentinel; corrected only inactive test case input."
+    }
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-logout-save-request-r1.json",
+    "blob": "69ae5eb6a485ee1681dfdc00ab4b8a2314fa439d",
+    "artifact_id": 16265557059,
+    "zip_bytes": 1150,
+    "zip_sha256": "3e7abc967dfd803eaf2b5f3633d60e47ffe154ec0e8f6d2b6ff69fdb1ac51e84",
+    "member_bytes": 5184,
+    "member_sha256": "43fa7019a7af848333ebf14c1ee971c935991968787d172527cc508dcc013e30"
+  },
+  "findings": {
+    "cases": 8,
+    "save_requests": 3,
+    "zero_flag_skips_validation_and_save": 2,
+    "invalid_or_inactive_index_skips_save": 3,
+    "nonzero_valid_index_sends_save_request": 3,
+    "native_actor_validity_and_pointer_executed": true,
+    "request_args": [
+      7,
+      704652452,
+      1
+    ],
+    "args_scope": "Controlled connection descriptor 7 and native pointer in fixture memory, not portable live addresses",
+    "all_rejoin_notification": [
+      1,
+      0
+    ],
+    "controlled_save_returns": [
+      0,
+      1
+    ],
+    "actor_pool_unchanged_in_all_cases": true,
+    "restored_roster": [
+      2,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "regressions": [
+    {
+      "artifact_id": 16265512080,
+      "blob": "c9474bacb1af65d4addd874b396a135d8fce4e61"
+    },
+    {
+      "artifact_id": 16265980378,
+      "blob": "0098c4a2fbf5dd7f8c5316a0f7a86fbbdafebb3d"
+    },
+    {
+      "artifact_id": 16266015833,
+      "blob": "a298e8757995f99064e796631c9b476694d8a509"
+    }
+  ],
+  "verification": [
+    "Four independently downloaded ZIPs matched API SHA-256 and passed CRC. All three prior report raw Git blobs identical.",
+    "Independently checked eight cases, three requests, roster, actor pool, notification rejoin; new raw Git blob independently verified."
+  ],
+  "local_reference": {
+    "pr": 543,
+    "merge": "1ddb0dc2ed98308d81af0a2fc7c15812bc89d2ef",
+    "run": 48266560632,
+    "scope": "Separate actual filesystem save/reload on normal bound pickup; local failure/refusal policies not original mismatch behavior."
+  },
+  "next": "Accept both pending receipts. Stop expanding bounded logout request helpers unless a material dependency arises. Revisit remaining PET active follower movement/warp and actual item-use/inventory/growth/battle integration, select highest-impact executable gap. Keep complete original logout, original save body and source-disk persistence OPEN. Do not touch NPC or new-game auto-save policy.",
+  "official_closures": 0,
+  "npc_locked": true
+}
