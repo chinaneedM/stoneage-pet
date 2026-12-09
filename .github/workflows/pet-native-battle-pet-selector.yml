@@ -158,21 +158,25 @@ jobs:
           print('native selector',r['case_counts'])
           for k,v in r['cases'].items():
               print(k,v['returned'],v['eax'],v['owner_field23_after'],v['boundary'],v['error'])
-          assert r['case_counts']['total']==26 and r['source_field_name_verified'] is False
+          assert r['case_counts']['total']==32 and r['source_field_name_verified'] is False
           PY
+          cat /tmp/derived/pet-native-battle-pet-selector.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pet-native-battle-pet-selector
           path: /tmp/derived/pet-native-battle-pet-selector.json
           if-no-files-found: ignore
-      - name: Preserve prior screen byte-exact for durable archival
+      - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
           set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-field23-source-screen.json)" = ede5793c7dc3e6171b222a2dc45c3406534687d5
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
+          git fetch --no-tags --depth=1 origin dfe58f972b8f38de5ef20efc7981d43e962a207e
+          git show dfe58f972b8f38de5ef20efc7981d43e962a207e:tools/pet_recovered25_native_battle_pet_selector.py >tools/_pet_selector_prior_r1.py
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
-          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_field23_source_screen --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-field23-source-screen.json
-          test "$(sha256sum /tmp/derived/pet-native-field23-source-screen.json | awk '{print $1}')" = 9947849ba686023cd7ea0cc3da8ddcefd0ec6edb21ff1ec7d97a346c3a6919e1
-          cat /tmp/derived/pet-native-field23-source-screen.json
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools._pet_selector_prior_r1 --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-battle-pet-selector-r1.json
+          test "$(sha256sum /tmp/derived/pet-native-battle-pet-selector-r1.json | awk '{print $1}')" = 4da41e0d45089f6ba614bb772e3816f51ec4100a052ad32fd5889b96f71db67f
+          cat /tmp/derived/pet-native-battle-pet-selector-r1.json
