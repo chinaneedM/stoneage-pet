@@ -1,0 +1,71 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_threshold_pickup_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Actual original relocation, counter-tail threshold and original pickup at relocated coordinates in one disposable machine. Controlled caller frame, seed, passability and notification/formatting/allocator/logging boundaries. Pickup called separately at qualified entry using observed original arguments; not uninterrupted original caller stack or complete owner movement.",
+  "acceptance": {
+    "pr": 569,
+    "head": "5a4042a470a56b23c0a8839a897b89e29e493435",
+    "merge": "4f6c5fddb7b0db29682687f509d58ea3d2b7d42a",
+    "runs": [
+      {
+        "id": 48325349492,
+        "job": 148378798379,
+        "conclusion": "success"
+      },
+      {
+        "id": 48325349552,
+        "conclusion": "success"
+      },
+      {
+        "id": 48325349658,
+        "conclusion": "success"
+      }
+    ],
+    "failed_predecessor": {
+      "head": "40bda79278a8fec7b0ae084c2550f89dcb668e1a",
+      "run": 48324308478,
+      "job": 148375099723,
+      "cause": "Fixed-zero LogPet fourth argument assertion in the legacy pickup fixture; corrected moved_shared path to verify against seeded actor field8. Actual fourth word 80 in all eight cases; first three pointer and fifth constant checks preserved. Original log body not executed."
+    }
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-threshold-pickup-r1.json",
+    "artifact_id": 16296837774,
+    "zip_bytes": 7651,
+    "zip_sha256": "74cbf5309f697f8183d1e390835f693656274aa88f19ed99ae42dc91ab1ebbb0",
+    "member": "pet-native-follow-threshold-pickup.json",
+    "member_bytes": 153830,
+    "member_sha256": "663376d091eb4f2491e4a7452e1ba0eb4f52e812e8e90158cb5fb24b1f5485ef",
+    "blob": "118c2a5d7a221d1c06c92dcd3844e5d8fe66f93b"
+  },
+  "findings": {
+    "cases": 8,
+    "directions": [
+      0,
+      1,
+      2,
+      7
+    ],
+    "empty_target": 4,
+    "gold_target": 4,
+    "successful_original_pickups": 8,
+    "roster_after": [
+      2,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "counter_after": 0,
+    "follow_and_object_refs_after": -1,
+    "original_tile_empty": true,
+    "moved_object_removed": true,
+    "gold_preserved": true,
+    "unrelated_state_preserved": true,
+    "log_fourth_word": 80
+  },
+  "verification": "Independent local Python read actual ZIP, matched API SHA256 and size, verified CRC and exact member SHA256/Git SHA1, parsed all eight results, verified native pickup success, counter, roster, object and map removal, retained gold and unrelated-state flags; lossless zlib transport to Git blob matched exact locally computed SHA1. Other exact-head CI jobs passed; no independent new ZIP-byte regression comparison claimed for those artifacts.",
+  "next": "Implement bounded direct-owner same-floor follow movement in existing PET local coordinator using the accepted source-backed direction/counter/recall logic and shared collision/occupancy, preserving unresolved warp, party, actual original caller entry and active persistence boundaries. Test normal movement, adjacency, blocked movement, gold and threshold pickup; retain original source reports and local composition separately. Avoid additional isolated probes unless material runtime discrepancy. NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
