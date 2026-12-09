@@ -8,6 +8,7 @@ on:
       - 'tools/pet_recovered25_starter_selection.py'
       - 'tools/pet_recovered25_starter_walk_encounter.py'
       - 'tools/pet_recovered25_source_map_follow_loop.py'
+      - 'tools/pet_recovered25_source_map_active_warp.py'
       - 'tools/pet_recovered25_starter_owned.py'
       - 'tools/pet_recovered25_owned_basic_skill.py'
       - 'tools/pet_recovered25_rebirth_shared_session.py'
@@ -191,4 +192,34 @@ jobs:
         with:
           name: source-map-follow-loop
           path: /tmp/derived/source-map-follow-loop.json
+          if-no-files-found: ignore
+
+      - name: Run active follower across actual recovered map Warp
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          client_map="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          client_adrn="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$client_map"; test -n "$client_adrn"
+          test "$(git -C "$GITHUB_WORKSPACE" hash-object evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json)" = "eb504889c056fbe566bcf4d56c48ee73b45f4d21"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --follow-source-warp --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" >/tmp/derived/source-map-active-warp.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/source-map-active-warp.json').read_bytes()
+          r=json.loads(raw)
+          assert r['cross_floor_cases'] and not r['native_owner_call_executed'] and not r['active_follower_save_supported']
+          assert all(c['origin'][0]!=c['destination'][0] and c['provider']=='RECOVERED25_SERVER_COLLISION' and c['controlled_failure_atomic'] and c['actual_save_reload'] and c['counter_before']==c['counter_after'] for c in r['cross_floor_cases'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META source-map-active-warp",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK source-map-active-warp",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-map-active-warp
+          path: /tmp/derived/source-map-active-warp.json
           if-no-files-found: ignore
