@@ -44,6 +44,7 @@ jobs:
           test "$(git -C .shared-governance hash-object tools/stoneage_runtime_occupancy_registry.py)" = "a0a94098a8ebae2cf4e82cc14e45676107f17c5b"
           test "$(git -C .shared-governance hash-object tools/stoneage_local_runtime_save.py)" = "78b55a66b30cd4cb3f16d603a86e19dc5f5da2e3"
           test "$(git hash-object evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json)" = "52453447baff9344c91fa8c35acf6ceacdf2b8a3"
+          test "$(git hash-object evidence/source-screen/recovered25-native-logout-pickup-r1.json)" = "0098c4a2fbf5dd7f8c5316a0f7a86fbbdafebb3d"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_item_model.py' -v
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_session.py' -v
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_coordinator.py' -v

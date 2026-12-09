@@ -109,6 +109,27 @@ class FollowCoordinator:
         self._check()
         self.coordinator.save_game(key, self._state.session_for_save())
 
+    def prepare_logout(self, key, *, save):
+        """Collect an owned follower, optionally persist the complete local state.
+
+        Only normal bound pickup is supported. A failed pickup refuses logout
+        preparation rather than serializing an incomplete roster; this is a
+        local safety boundary, not the original mismatch behavior. Save errors
+        propagate; a collected pet stays owned in memory for a retry. Does not
+        close the session, remove the player, or claim original disk semantics.
+        """
+        if type(save) is not bool:
+            raise TypeError("explicit local save boolean required")
+        if save and (not isinstance(key, str) or not key.strip()):
+            raise ValueError("non-empty local save key required")
+        self._check()
+        collected = self._state.follower is not None
+        if collected and not self.pickup():
+            raise ValueError("follower pickup failed; refuse incomplete logout")
+        if save:
+            self.save(key)
+        return {"collected": collected, "saved": save}
+
     @classmethod
     def continue_game(cls, coordinator, key, owner):
         # Use a freshly constructed coordinator at the caller's session boundary.
