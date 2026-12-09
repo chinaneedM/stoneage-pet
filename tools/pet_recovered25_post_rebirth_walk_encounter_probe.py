@@ -90,12 +90,12 @@ def derive(archive,exe,client_map,client_adrn):
         session,request=_walk_to_ordinary_encounter(c,session,trigger_steps,rolls,area,group,variant.enemy_id,variant.choose_level(0))
         assert session.player_state.pets[SLOT]==pet
         assert request.area_index==area.index and request.group_id==group
-        ctx=c.start_group_battle(session,request,entry_count_roll=1,selection_rolls=(rolls.enemy_roll,),
-            birth_rolls=(birth,),allied_pet_slots=(0,))
+        ctx=c.start_group_battle(session,request,entry_count_roll=1,selection_rolls=(rolls.enemy_roll,)*100,
+            birth_rolls=(EnemyBirthRolls(0,(0,0,0,0),DRAWS),),allied_pet_slots=(0,))
         spawn,=ctx.spawned_enemies
         ally,=ctx.battle.allied_pets
         assert ally.source_pet_slot==0 and ally.hp==pet.state["hp"]
-        assert spawn.variant.enemy_id==variant.enemy_id
+        assert (spawn.variant.enemy_id,spawn.birth.level)==(variant.enemy_id,variant.choose_level(0))
         assert session.player_position==trigger_steps[-1]
         assert c.persistence.load("reborn")==old_save
         assert session.world_flags==loaded.world_flags
