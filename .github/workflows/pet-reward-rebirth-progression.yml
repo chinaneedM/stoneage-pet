@@ -114,6 +114,7 @@ jobs:
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
       - name: Join source-born pets, controlled EXP, rebirth and save
+        working-directory: .shared-governance
         run: |
           set -euo pipefail
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
