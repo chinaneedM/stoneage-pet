@@ -32,7 +32,7 @@ CASES = {
 }
 
 
-def observe(archive, executable):
+def observe(archive, executable, *, cleanup_observer=None, selected_cases=CASES):
     from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -212,9 +212,13 @@ def observe(archive, executable):
         }
 
     cases = {}
-    for label, settings in CASES.items():
-        cases[label] = archive_runner(3600, owner_work83=0,
-                                      lost_observer=lambda cpu, boundary: probe(cpu, boundary, **settings))
+    for label in selected_cases:
+        settings = CASES[label]
+        cases[label] = archive_runner(
+            3600, owner_work83=0,
+            lost_observer=lambda cpu, boundary: probe(cpu, boundary, **settings),
+            cleanup_observer=cleanup_observer,
+        )
     return {
         "schema": "stoneage.pet.recovered25.native_lost_pet_save.r1",
         "archive_sha256": original["archive_sha256"],
