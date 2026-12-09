@@ -97,12 +97,19 @@
       "caller": "CHAR_logout",
       "pickup_site": 4466547,
       "selector": -1,
-      "result": "The original caller requests pickup with selector -1. A complete logout-to-save transition and the effect of failed pickup remain open."
+      "result": "The original caller requests pickup with selector -1. A complete logout-to-save transition and the effect of failed pickup remain open.",
+      "complementary_native_pickup": {
+        "path": "evidence/source-screen/recovered25-native-follow-pickup-roundtrip.json",
+        "blob": "52453447baff9344c91fa8c35acf6ceacdf2b8a3",
+        "selector_minus_one_successes": 6,
+        "scope": "Four ordinary roundtrip iterations and two allocation-failure retries on the same fixture machine, reported in the prior accepted artifact. The selector resolves the active follower, returns 1, clears the follower reference and restores the pet to the roster. This independently qualifies the called operation; the logout caller did not execute in those cases."
+      }
     }
   },
   "verification": [
     "Verified both published artifact ZIP SHA-256 digests and all member CRCs, then compared the watch member byte-for-byte with the previously accepted R2 report.",
-    "Independently matched the prior invalid-owner boundary to the original call edge, checked the immediate loss type, checked both signed comparison and reset paths, verified the logout selector, and matched all three original caller window hashes to R2."
+    "Independently matched the prior invalid-owner boundary to the original call edge, checked the immediate loss type, checked both signed comparison and reset paths, verified the logout selector, and matched all three original caller window hashes to R2.",
+    "Checked the six archived implicit-selector pickup successes against the exact preserved executable and the static logout argument."
   ],
   "official_closures": 0,
   "npc_locked": true,
