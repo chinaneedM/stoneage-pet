@@ -275,7 +275,9 @@ def apply_candidate(session, *, masters, literal, owner, gate_admitted, roll_fac
     return replace(session,player_state=replace(state,pets={**state.pets,pet.slot:pet})),pet
 
 
-def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_source_gate=False,completion_quest_file=None):
+def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_source_gate=False,completion_quest_file=None,reward_follow=False):
+    if reward_follow and completion_quest_file is None:
+        raise ValueError('reward follow requires the exact completion quest source')
     if source_gate_aware or ordered_source_gate or completion_quest_file is not None:
         source_status_aware=True
     audit=evidence("recovered25-helper-npc-source-audit")
@@ -319,6 +321,9 @@ def run(archive,exe,*,source_status_aware=False,source_gate_aware=False,ordered_
             witness=verify_completion_source(completion_quest_file)
             stable=initial.world_flags|frozenset({"unrelated-local-flag"})
             ready=replace(initial,world_flags=stable|fixture_flags({4,69},{70}))
+            if reward_follow:
+                from tools.pet_recovered25_quest_reward_follow import exercise
+                return exercise(coordinator,ready,masters,owner,roll,witness,starter,calls)
             cases=[]
             for mode,requested,full in ((m,r,f) for m in (0,1) for r,f in ((True,False),(False,False),(True,True))):
                 inventory=dict(ready.player_state.inventory)
@@ -547,5 +552,6 @@ if __name__=="__main__":
     p.add_argument("--source-gate",action="store_true")
     p.add_argument("--ordered-source-gate",action="store_true")
     p.add_argument("--completion-quest-file",type=Path)
+    p.add_argument("--reward-follow",action="store_true")
     a=p.parse_args()
-    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate,ordered_source_gate=a.ordered_source_gate,completion_quest_file=a.completion_quest_file),sort_keys=True))
+    print(json.dumps(run(a.archive,a.exe,source_status_aware=a.source_status,source_gate_aware=a.source_gate,ordered_source_gate=a.ordered_source_gate,completion_quest_file=a.completion_quest_file,reward_follow=a.reward_follow),sort_keys=True))

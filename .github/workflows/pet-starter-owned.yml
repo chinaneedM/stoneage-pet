@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_starter_follow_loop.py'
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
       - 'tools/pet_recovered25_quest_grant_candidate.py'
+      - 'tools/pet_recovered25_quest_reward_follow.py'
       - 'tools/pet_recovered25_starter_selection.py'
       - '.github/workflows/pet-starter-owned.yml'
 permissions:
@@ -194,4 +195,33 @@ jobs:
         with:
           name: source-starter-follow-loop
           path: /tmp/derived/source-starter-follow-loop.json
+          if-no-files-found: ignore
+
+      - name: Join source reward item to actual local follow and persistence
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          mapfile -d '' quest < <(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/npc/king/event69_7' -print0)
+          test "${#files[@]}" = 1; test "${#quest[@]}" = 1
+          test "$(git -C "$GITHUB_WORKSPACE" hash-object evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json)" = "eb504889c056fbe566bcf4d56c48ee73b45f4d21"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_quest_grant_candidate --completion-quest-file "${quest[0]}" --reward-follow --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/quest-reward-follow.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/quest-reward-follow.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==4 and not r['separate_item_grant_inserted']
+          assert sum(c['collected_and_reloaded'] for c in r['cases'])==2
+          assert all(c['repeat_reward_refused'] and c['old_save_unchanged'] and c['starter_reward_loyalty_unchanged'] for c in r['cases'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META quest-reward-follow",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK quest-reward-follow",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quest-reward-follow
+          path: /tmp/derived/quest-reward-follow.json
           if-no-files-found: ignore
