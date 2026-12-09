@@ -6,12 +6,14 @@ must not bypass it with the roster-only session while a follower exists.
 Object allocation, placement coordinates and overability remain explicit
 inputs, not a claim of original engine allocation/collision rules.
 """
+from dataclasses import dataclass, replace
 from tools.pet_recovered25_follow_session import (
-    FollowSession, Placement, pickup_follower, use_follow_item,
+    FollowSession, Placement, follow_step_target, pickup_follower, use_follow_item,
 )
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator
 from tools.stoneage_runtime_occupancy_registry import LiveRuntimeObject
 from tools.stoneage_map_collision_model import CHARACTER
+from tools.stoneage_runtime_dynamic_occupancy import resolve_runtime_collision_with_occupancy
 
 PREFIX = "pet-follow:"
 PROVENANCE = "recovered25:bounded-local-follow-placement"
@@ -19,6 +21,16 @@ PROVENANCE = "recovered25:bounded-local-follow-placement"
 
 def _key(placement):
     return PREFIX + str(placement.object_id.value)
+
+
+@dataclass(frozen=True)
+class FollowWalkResult:
+    owner_walk: object
+    follower_status: str
+    follower_target: object = None
+    collision: object = None
+    counter_after: int | None = None
+    recalled: bool = False
 
 
 class FollowCoordinator:
@@ -105,6 +117,90 @@ class FollowCoordinator:
         self._state = replace(self._state, session=result.session)
         self._check()
         return result
+
+
+    def walk_with_follower(self, *, destination, map_objmove_ok=True,
+                           follower_map_objmove_ok=True):
+        """Bounded local direct-owner step; separate from original caller execution.
+
+        Only same-floor ordinary motion. Shared collision/router and transient
+        occupancy remain authoritative; warp and active persistence stay locked.
+        A zero-initialized local counter is a reconstruction choice, not a
+        claim about original placement initialization. No party path inferred.
+        """
+        self._check()
+        if type(map_objmove_ok) is not bool or type(follower_map_objmove_ok) is not bool:
+            raise TypeError("explicit map move outcomes required")
+        state=self._state
+        owner_walk=self.coordinator.walk_one_cell_with_runtime_collision(
+            state.session,destination=destination,map_objmove_ok=map_objmove_ok)
+        f=state.follower
+        if f is None:
+            self._state=replace(state,session=owner_walk.session)
+            self._check()
+            return FollowWalkResult(owner_walk,"absent")
+        if not owner_walk.resolution.moved:
+            return FollowWalkResult(owner_walk,"owner_blocked",counter_after=f.walk_count)
+        pos=owner_walk.session.player_position
+        if (owner_walk.resolution.warp_triggered or pos!=destination
+                or pos.floor_id!=f.placement.position.floor_id):
+            raise ValueError("active follower warp not source-qualified")
+        new=replace(state,session=owner_walk.session)
+        origin=f.placement.position
+        target=follow_step_target(origin,pos)
+        if target is None:
+            self._state=new
+            self._check()
+            return FollowWalkResult(owner_walk,"adjacent",counter_after=f.walk_count)
+        topo=self.coordinator.topology
+        if not topo.is_valid_position(target):
+            self._state=new
+            self._check()
+            return FollowWalkResult(owner_walk,"follower_bounds",target,counter_after=f.walk_count)
+        if topo.active_warp_at(target) is not None:
+            raise ValueError("follower warp-cell behavior not source-qualified")
+        reg=self.coordinator.occupancy_registry
+        old_obj=self._object
+        query=reg.query(target)
+        layered=resolve_runtime_collision_with_occupancy(
+            router=self.coordinator.stack.collision_router,origin=origin,
+            destination=target,destination_occupants=query.occupants)
+        if not layered.decision.allowed or not follower_map_objmove_ok:
+            self._state=new
+            self._check()
+            return FollowWalkResult(owner_walk,"follower_blocked",target,
+                                    layered.decision,f.walk_count)
+        oid=f.placement.object_id
+        tiles=dict(state.tile_objects)
+        tiles[origin]=tuple(v for v in tiles[origin] if v!=oid)
+        tiles[target]=tiles.get(target,())+(oid,)
+        count=f.walk_count+1
+        threshold=count>1000
+        new=replace(new,tile_objects=tiles,follower=replace(f,
+                    placement=replace(f.placement,position=target),
+                    walk_count=0 if threshold else count))
+        recalled=False
+        if threshold:
+            new,recalled=pickup_follower(new)
+        # Compute and validate the value projection before mutating the registry.
+        self.coordinator._validate_session(new.session)
+        try:
+            if recalled:
+                if reg.remove(old_obj.object_id)!=old_obj:
+                    raise ValueError("follower removal mismatch")
+                self._object=None
+            else:
+                self._object=reg.move(old_obj.object_id,target)
+            self._state=new
+            self._check()
+        except Exception:
+            reg.upsert(old_obj)
+            self._object=old_obj
+            self._state=state
+            raise
+        return FollowWalkResult(owner_walk,
+                    "recalled" if recalled else "recall_refused" if threshold else "moved",
+                    target,layered.decision,0 if threshold else count,recalled)
 
     def save(self, key):
         self._check()

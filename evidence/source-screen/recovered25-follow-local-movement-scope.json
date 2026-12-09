@@ -1,0 +1,14 @@
+{
+  "schema": "stoneage.pet.recovered25.local_follow_movement_scope.r1",
+  "status": "candidate_pending_CI",
+  "source": {
+    "target_report_blob": "4ee7beb132b9672f799c7710789fe7ccdf6e9a40",
+    "counter_report_blob": "c865847d539e351a0a68f69dda1eb45cc0483861",
+    "threshold_pickup_merge": "4f6c5fddb7b0db29682687f509d58ea3d2b7d42a",
+    "threshold_report_blob": "118c2a5d7a221d1c06c92dcd3844e5d8fe66f93b"
+  },
+  "scope": "Separate opt-in direct-owner same-floor ordinary walk path using shared collision, occupancy and save guards; local counter initialized at zero as reconstruction choice. Native owner caller, party/warp, active persistence and original deployment not claimed.",
+  "next": "Run existing local follow suites and added matrix/registry/counter/persistence tests; verify actual source-backed local behavior before removing legacy guard. Add explicit warp and full-roster threshold regression if material. NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}

@@ -55,6 +55,26 @@ class Placement:
 class Follower:
     actor: PetActor
     placement: Placement
+    # Local transient initialization only; historical placement reset and
+    # active-follow save format are not asserted by the movement evidence.
+    walk_count: int = 0
+
+    def __post_init__(self):
+        if type(self.walk_count) is not int or not 0 <= self.walk_count <= 1000:
+            raise ValueError("bounded local follower count required")
+
+
+def follow_step_target(origin, owner):
+    """One-cell target derived from the accepted native direction matrix."""
+    if not isinstance(origin, MapPosition) or not isinstance(owner, MapPosition):
+        raise TypeError("explicit map positions required")
+    if origin.floor_id != owner.floor_id:
+        raise ValueError("cross-floor follow not qualified")
+    def sign(v): return (v > 0) - (v < 0)
+    dx,dy=owner.x-origin.x,owner.y-origin.y
+    sx,sy=sign(dx-sign(dx)),sign(dy-sign(dy))
+    if sx==sy==0:return None
+    return MapPosition(origin.floor_id,origin.x+sx,origin.y+sy)
 
 
 @dataclass(frozen=True)

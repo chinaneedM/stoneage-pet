@@ -532,3 +532,65 @@ class NativeDispatcherPlacementDifferentialTest(unittest.TestCase):
                                placement=Placement(RuntimeObjectId(2),POS),overable=False)
                 self.assertIs(a.state,prior)
             self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+
+    
+class FollowMovementCandidateTest(unittest.TestCase):
+    def test_native_target_matrix_and_count_boundary(self):
+        import json,hashlib
+        from dataclasses import replace
+        from tools.pet_recovered25_follow_session import follow_step_target
+        root=Path(__file__).resolve().parents[1]/"evidence/source-screen"
+        raw=(root/"recovered25-native-follow-caller-target-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"9997bf9641f6f5fd4f7f391a58d4c70e68494dcb9216912a7370dcc4f90bea")
+        rows=json.loads(raw)["cases"]; self.assertEqual(len(rows),98)
+        dirs=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
+        for row in rows:
+            start=MapPosition(20,*row["start"])
+            target=follow_step_target(start,MapPosition(20,*row["initial_target"]))
+            if row["return"]==-1:self.assertIsNone(target)
+            else:
+                dx,dy=dirs[row["return"]]
+                self.assertEqual(target,MapPosition(20,start.x+dx,start.y+dy))
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp); a=FollowCoordinator(c,setup().session,OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            use(a)
+            a._state=replace(a.state,follower=replace(a.state.follower,walk_count=999))
+            # A distinct gold object is retained through movement and recall.
+            target=MapPosition(20,120,122)
+            gold=c.occupancy_registry.register_gold(object_id="fixture:gold",position=target,provenance="controlled-test")
+            step=a.walk_with_follower(destination=MapPosition(20,119,121))
+            self.assertEqual((step.follower_status,step.counter_after),("moved",1000))
+            self.assertEqual(a.state.follower.placement.position,target)
+            self.assertEqual(set(c.occupancy_registry.query(target).object_ids),{"fixture:gold",PREFIX+"2"})
+            step=a.walk_with_follower(destination=MapPosition(20,118,121))
+            self.assertEqual((step.follower_status,step.counter_after,step.recalled),("recalled",0,True))
+            self.assertIsNone(a.state.follower)
+            self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+            self.assertEqual(c.occupancy_registry.objects["fixture:gold"],gold)
+            self.assertNotIn(PREFIX+"2",c.occupancy_registry.objects)
+            a.save("threshold")
+            fresh=coordinator(tmp); restored=FollowCoordinator.continue_game(fresh,"threshold",OWNER)
+            self.assertEqual(encode_local_runtime_session(restored.state.session),encode_local_runtime_session(a.state.session))
+
+    def test_adjacency_owner_block_and_follower_block(self):
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp); a=FollowCoordinator(c,setup().session,OWNER);use(a)
+            initial=a.state
+            blocked=a.walk_with_follower(destination=POS)
+            self.assertEqual(blocked.follower_status,"owner_blocked")
+            self.assertIs(a.state,initial)
+            near=a.walk_with_follower(destination=MapPosition(20,121,121))
+            self.assertEqual((near.follower_status,near.counter_after),("adjacent",0))
+            self.assertEqual(a.state.follower.placement.position,POS)
+            a.walk_with_follower(destination=MapPosition(20,120,121))
+            c.occupancy_registry.register_character(object_id="fixture:block-pet",position=MapPosition(20,120,122),overable=False,provenance="controlled-test")
+            failed=a.walk_with_follower(destination=MapPosition(20,119,121))
+            self.assertEqual((failed.follower_status,failed.counter_after),("follower_blocked",0))
+            self.assertEqual(a.state.follower.placement.position,POS)
+            c.occupancy_registry.remove("fixture:block-pet")
+            failed=a.walk_with_follower(destination=MapPosition(20,118,121),follower_map_objmove_ok=False)
+            self.assertEqual((failed.follower_status,failed.counter_after),("follower_blocked",0))
+            self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,POS)
+            with self.assertRaisesRegex(ValueError,"persistence"):
+                a.save("active")
