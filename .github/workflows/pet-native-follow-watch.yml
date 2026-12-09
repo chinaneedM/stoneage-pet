@@ -474,3 +474,38 @@ jobs:
           name: pet-native-follow-walk-coordination
           path: /tmp/derived/pet-native-follow-walk-coordination.json
           if-no-files-found: ignore
+      - name: Transfer exact accepted coordinate report
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          from pathlib import Path
+          name="pet-native-follow-walk-coordination"
+          raw=Path("/tmp/derived",name+".json").read_bytes()
+          digest="36cd2124ee75b032fe6fdeb2a875d6526f0f465d2762f1693ce6ec2156bf1e0b"
+          assert hashlib.sha256(raw).hexdigest()==digest and len(raw)==32830
+          data=base64.b64encode(raw).decode("ascii")
+          print("PET_ARCHIVE_META",name,len(raw),digest,len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK",name,i//3072,data[i:i+3072])
+          PY
+      - name: Execute original follower target object enumeration and direction update
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --collision >/tmp/derived/pet-native-follow-walk-collision.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-follow-walk-collision.json').read_bytes())
+          assert len(r['cases'])==20
+          for c in r['cases']:
+              print(c['name'],c['object_results'],c['flag_requests'],c['direction_writes'],c['boundaries'],c['error'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-collision
+          path: /tmp/derived/pet-native-follow-walk-collision.json
+          if-no-files-found: ignore
