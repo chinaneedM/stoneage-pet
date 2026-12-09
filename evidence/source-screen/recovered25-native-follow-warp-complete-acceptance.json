@@ -1,0 +1,57 @@
+{
+  "schema": "stoneage.pet.recovered25.native_follow_warp_complete_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "acceptance": {
+    "pr": 584,
+    "head": "0c15527fd39ee2b6f3a69219be552cb16b189e7c",
+    "merge": "c618f2f33f6c950c9b8cd99ef306a830efb35356",
+    "run": 48339905611,
+    "job": 148431153063,
+    "conclusion": "success",
+    "failed_predecessor": {
+      "run": 48339396991,
+      "job": 148429308590,
+      "reason": "Trace instrumentation misread CHAR_getInt as file/line macro ABI; corrected two-argument actor/field read."
+    }
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-native-follow-warp-complete-r1.json",
+    "artifact_id": 16301478536,
+    "zip_bytes": 1869,
+    "zip_sha256": "180d81d308818f66cb299f968e00d9fed5589fcf05a7b567a7a574b1d9ae6497",
+    "member_bytes": 22731,
+    "member_sha256": "020fcee1ceb690e6a39131dbc75fd209e6426cf7507e9d275f9dc112c20594f1",
+    "blob": "9d792eded13cf6616549dec332863062a051879c"
+  },
+  "findings": {
+    "cases": 8,
+    "same_floor": 4,
+    "cross_floor": 4,
+    "all_native_returns": 1,
+    "role_seed": 3,
+    "encounter_fields": [
+      83,
+      84
+    ],
+    "controlled_missing_inputs": [
+      -1,
+      -1
+    ],
+    "controlled_valid_inputs": [
+      7,
+      13
+    ],
+    "missing_no_writes": 4,
+    "valid_updates": 4,
+    "counter_before": 999,
+    "counter_after": 999,
+    "actor_object_positions_match": true,
+    "node_reused": true,
+    "unrelated_state_unchanged": true
+  },
+  "verification": "Downloaded actual ZIP; local Python matched size/API SHA256, CRC, raw SHA256 and Git blob; parsed all eight rows, unique destination/occupancy combinations, actual return, coordinates, counter and source/destination tile chain retention. CI compared previous relocation report byte-for-byte. Job log recovered identical blob.",
+  "scope": "Complete native pet warp entry through return, controlled actor role, source/target map fixture, encounter min/max and visibility inputs. Not uninterrupted native owner warp; no native failure semantics or historical live deployment. Local candidate #585 remains gated on its own tests, public entry remains locked.",
+  "next": "Validate candidate #585, then integrate successful bounded same/cross-floor player warp into public local walk after source receipt and local checks; retain failed map move atomic refusal, separate active follower persistence, do not infer encounter algorithm or party behavior.",
+  "official_closures": 0,
+  "npc_locked": true
+}
