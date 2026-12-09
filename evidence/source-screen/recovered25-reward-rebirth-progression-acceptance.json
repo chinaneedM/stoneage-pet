@@ -1,0 +1,42 @@
+{
+  "schema": "stoneage.pet.recovered25.reward_rebirth_progression.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 601,
+    "head": "4814c5f1bc853ba2d6608c26fb9e4319dccb1814",
+    "merge": "851e78a9f6442ebd12e7b70d00c5a903f853c83b",
+    "run": 48355454356,
+    "job": 148487281974,
+    "conclusion": "success",
+    "prior_failed_run": 48355089180,
+    "prior_failure": "relative governance topology path; corrected workflow working directory"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-reward-rebirth-progression-r1.json",
+    "blob": "fea44bdae519955fe4b474290987fa8e19a9a78b",
+    "artifact_id": 16309057371,
+    "zip_bytes": 551,
+    "zip_sha256": "436cc8c8082df097bc42c3c93aa2ec2dddf20cf01a46406e92a7d513af4813a7",
+    "member_bytes": 736,
+    "member_sha256": "d0a4f42742c5145ce980505650800186cb753635d38eb1e7fa72cc303287373c"
+  },
+  "verification": "Actual ZIP SHA256 and CRC, raw SHA256, parsed report and log Git blob match.",
+  "findings": {
+    "target_template": 2,
+    "helper_template": 718,
+    "target_levels": 129,
+    "helper_levels": 78,
+    "target_award_sum": 525610000,
+    "helper_award_sum": 5108207,
+    "helper78_refused": true,
+    "helper79_consumed": true,
+    "first_rebirth": true,
+    "post_rebirth_level": 2,
+    "actual_save_reload": true,
+    "prior_save_unchanged": true
+  },
+  "limits": "Controlled source gate, controlled EXP awards and level rolls, existing shared growth arithmetic and explicit test projection (not actual battle settlement in this probe). No natural full-level combat, original full NPC dialogue or complete native compliance, no direct level overrides.",
+  "next": "Prioritize missing acquisition of helper401 distinct from 718, verify pet talk/alternate source paths only where materially linked. Integrate post-rebirth actual allied battle/skill and growth settlement, not repetitive controlled arithmetic. Keep second rebirth and original eligibility explicitly gated; NPC module remains locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
