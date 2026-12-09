@@ -227,7 +227,7 @@ def observe_dispatch(cpu, take, raw, old_names, callback, item_index,
                 context=cpu.context_save()
                 snapshot=bytes(cpu.mem_read(STACK,STACK_SIZE))
                 same_machine, placed=placement_runner(shared=cpu,shared_mode=True,native_object=True,
-                                                      map_mode=map_mode,notice_return=0)
+                                                      map_mode=map_mode,notice_return=0,player_notice=True)
                 assert same_machine is cpu
                 placement_results.append(placed)
                 assert placed["native_return"] in (0,1) and placed["stopped_before"] is None

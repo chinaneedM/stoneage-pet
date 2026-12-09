@@ -68,7 +68,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     pool_bytes = 4*stride
 
-    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None, owner_field23_seed=None):
+    def trial(*, battle=0, has_pet=True, object_result=None, native_object=False, map_link=True, object_full=False, map_mode=None, notice_return=None, shared=None, shared_mode=False, initial_slot=ROSTER_SLOT, observer=None, owner_field23_seed=None, player_notice=False):
+        assert not player_notice or (shared_mode and shared is not None and post_log)
         assert not shared_mode or native_object and post_log and map_mode in ("empty","occupied","empty_failure","occupied_failure")
         assert owner_field23_seed is None or (shared_mode and shared is None and type(owner_field23_seed) is int and -1<=owner_field23_seed<5)
         cpu = shared if shared is not None else Uc(UC_ARCH_X86, UC_MODE_32)
@@ -157,6 +158,7 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
         cpu.reg_write(UC_X86_REG_EFLAGS, 2)
         writes, interactions, boundary = [], Counter(), []
         tail_fd_calls=[];tail_ks_calls=[];field23_reads=[]
+        player_formats=[];player_notices=[]
 
         def require_fixture_write(_machine, _access, address, size, value, _data):
             if POOL <= address and address+size <= POOL+pool_bytes:
@@ -226,6 +228,38 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 assert STACK <= cur <= STACK+0x10000-24
                 info = {"symbol": name, "address": address, "return_site": ret,
                         "raw_stack_words": list(get(cur+4, 5))}
+                # Exact newly observed player-owner status path. Only literal
+                # ASCII with one/two decimal conversions is admitted, and the
+                # actual format, values and bounded output are retained.
+                if player_notice and name=="snprintf" and address==5615136 and ret==4627612:
+                    import re
+                    dest,capacity,fmt,slot,extra=get(cur+4,5)
+                    assert capacity==128 and fmt==5864330 and slot==active_slot
+                    assert STACK<=dest<=STACK+0x10000-capacity and not player_formats
+                    template=take(fmt,128).split(b"\0",1)[0]
+                    assert re.fullmatch(rb"[A-Za-z0-9 ,:;|_+\-]*(?:%d[A-Za-z0-9 ,:;|_+\-]*){1,2}",template),template.hex()
+                    values=(slot,) if template.count(b"%d")==1 else (slot,extra)
+                    payload=template%values
+                    clipped=payload[:capacity-1]
+                    cpu.mem_write(dest,clipped+b"\0")
+                    player_formats.append({"site":ret-5,"format_hex":template.hex(),"args":list(values),
+                                           "capacity":capacity,"destination":dest,"payload_hex":clipped.hex()})
+                    machine.reg_write(UC_X86_REG_EAX,len(payload))
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
+                if player_notice and name=="CHAR_sendStatusString" and len(player_formats)==1 and not player_notices:
+                    # direct_calls authenticated this caller edge from original
+                    # placement window; require actual formatted stack payload.
+                    actor,ptr=get(cur+4,2)
+                    assert actor==OWNER and ptr==player_formats[0]["destination"]
+                    assert bytes(cpu.mem_read(ptr,128)).split(b"\0",1)[0].hex()==player_formats[0]["payload_hex"]
+                    player_notices.append({"site":ret-5,"raw_args":[actor,ptr],
+                                           "payload_hex":player_formats[0]["payload_hex"],"controlled_return":notice_return})
+                    machine.reg_write(UC_X86_REG_EAX,notice_return)
+                    machine.reg_write(UC_X86_REG_ESP,cur+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                    return
                 if name == "CHAR_sendCToArroundCharacter" and not notices:
                     notices.append({**info, "controlled_return": notice_return})
                     machine.reg_write(UC_X86_REG_EAX, notice_return)
@@ -314,6 +348,8 @@ def derive(archive, executable, *, joined_map=False, post_notice=False, post_get
                 assert STACK<=cur<=STACK+0x10000-52
                 result["log_boundary_raw_words"]=list(get(cur+4,12))
         if post_log:result["controlled_logs"]=controlled_logs
+        if player_notice:
+            result.update(player_formats=player_formats,player_notices=player_notices)
         if shared_mode:
             result.update(allocated_objects=allocated_objects,active_roster_slot=active_slot,initial_snapshot=initial_snapshot)
             result["controlled_tail_fd_calls"]=tail_fd_calls
