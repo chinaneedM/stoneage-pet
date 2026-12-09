@@ -164,6 +164,32 @@ jobs:
           for i in range(0,len(data),3072):
               print("PET_ARCHIVE_CHUNK pet-native-follow-direction",i//3072,data[i:i+3072])
           PY
+      - name: Execute original caller target adjustment and direction join
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_direction --caller-target --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-caller-target.json
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-caller-target.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==98
+          assert len({(c['site'],*c['delta']) for c in r['cases']})==98
+          print("Hypothesis matches:",r['hypothesis_matches'])
+          print("Report bytes and SHA256:",len(raw),hashlib.sha256(raw).hexdigest())
+          for c in r['cases']:
+              if not c['hypothesis_match']:
+                  print("Hypothesis counterexample:",c['site'],c['delta'],c['actual_target'],c['hypothesis_target'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-caller-target
+          path: /tmp/derived/pet-native-follow-caller-target.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
