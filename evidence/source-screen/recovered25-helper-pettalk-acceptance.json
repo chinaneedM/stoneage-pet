@@ -1,0 +1,35 @@
+{
+  "schema": "stoneage.pet.recovered25.helper_pettalk.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 603,
+    "head": "04a88bd1bf5bbb59b8e913b80852d79adba442e9",
+    "merge": "b61cd0cc937c02439caf63ea9a4c2e19e7da682a",
+    "run": 48358004554,
+    "job": 148496454902,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-helper-pettalk-r1.json",
+    "blob": "fc01f860ccce8f6070dc104b5f77dc5d805ca742",
+    "artifact_id": 16308949378,
+    "zip_bytes": 12000,
+    "zip_sha256": "f64434f5cc56ce03b5b5d4afd208d96e58005cd860bd9f4daf37b507f49dd8d7",
+    "member_bytes": 43887,
+    "member_sha256": "195fd383d1803dcf1c697b5a9ff6cf37327730a015fdfcb9b549a7d54e863122"
+  },
+  "verification": "Independent actual ZIP hash/CRC and raw SHA256/Git hash match job-log reconstruction.",
+  "findings": {
+    "native_windows": 18,
+    "unresolved_windows": 0,
+    "direct_grant_candidate_edges": 0,
+    "pettempno_consumer": "LoadPetTalk",
+    "indirect_event_dispatch": "PetTalk_RunEvent -> Action_RunDoEventAction",
+    "indirect_grant_edge_previously_pinned": "Action_RunDoEventAction -> NPC_ActionAddPet",
+    "helper401_acquisition_verified": false
+  },
+  "limits": "Static named-window field references and direct edges only. No claim of absence of indirect grants, original task execution or historical availability.",
+  "next": "Resolve the source-backed EventRun action identifiers in ptalk01.arg and ptalk06.arg and their actual dispatch configuration, matching the native Action_RunDoEventAction argument grammar and NPC_ActionAddPet edge before promoting any acquisition. No repeated full NPC census. In parallel qualify actual post-rebirth battle settlement.",
+  "official_closures": 0,
+  "npc_locked": true
+}
