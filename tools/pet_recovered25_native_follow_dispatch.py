@@ -240,6 +240,9 @@ def observe_dispatch(cpu, take, raw, old_names, callback, item_index,
                 assert len(pending)==1
         except Exception as exc:
             error=type(exc).__name__+": "+str(exc)
+            if joined:
+                import traceback
+                error += "\n"+traceback.format_exc()
         eip=cpu.reg_read(UC_X86_REG_EIP)
         returned=eip==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and error is None and not boundaries
         result={"fixture":{"level":level,"owned":owned,"battle_work0":battle,"existing_follower":follower,
