@@ -44,7 +44,7 @@ class LoadedItemTables:
     source_missing_id: int
 
 
-def derive(archive, executable, *, loaded_tables=None):
+def derive(archive, executable, *, loaded_tables=None, dispatch_probe=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -232,6 +232,12 @@ def derive(archive, executable, *, loaded_tables=None):
             observed["follow_item_use"] = observe_follow(
                 cpu, take, names, use_callback, result, argument_pointer, observed["instance_use_argument"],
             )
+            if dispatch_probe:
+                from tools.pet_recovered25_native_follow_dispatch import observe_dispatch
+                observed["follow_dispatch"] = observe_dispatch(
+                    cpu, take, raw, names, use_callback, result, argument_pointer,
+                    observed["instance_use_argument"], POOL, stride, len(occupied), count,
+                )
         return observed
 
     allocated = observe((0, 1, 0, 1), ITEM_ID)
