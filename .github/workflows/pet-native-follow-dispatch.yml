@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_follow_dispatch.py'
+      - 'tools/pet_recovered25_native_item_factory.py'
+      - 'tools/pet_recovered25_native_follow_placement.py'
       - '.github/workflows/pet-native-follow-dispatch.yml'
 permissions:
   contents: read
@@ -167,4 +169,35 @@ jobs:
         with:
           name: pet-native-follow-dispatch
           path: /tmp/derived/pet-native-follow-dispatch.json
+          if-no-files-found: ignore
+      - name: Join native source-item dispatcher to actual placement and resume
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_dispatch --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --joined >/tmp/derived/pet-native-follow-dispatch-placement.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-follow-dispatch-placement.json').read_bytes())
+          for name,c in r['cases'].items():
+              print(name,c['returned'],c['error'],c['boundaries'],c['owner_roster'],c['owner_follow'],c['pet_object'],c['tile_chain'],c['inventory_slot_before'],c['inventory_slot_after'],c['item_pool_changed'],c['delete_requests'])
+          assert len(r['cases'])==7 and r['source_item_native_factory_used'] and r['actual_placement_executed']
+          for name,c in r['cases'].items():
+              assert c['returned'] and not (c['error'] or c['boundaries']), name
+              assert c['inventory_slot_before']==c['inventory_slot_after'] and not c['item_pool_changed'] and not c['delete_requests'], name
+              if name in ('empty','occupied'):
+                  p,=c['native_placement_results']
+                  assert p['native_return']==1 and c['owner_roster']==[-1]*5 and c['owner_follow']==2 and c['pet_object']==2
+                  assert c['tile_chain']==([1,2] if name=='occupied' else [2])
+              else:
+                  assert c['owner_follow']==-1 and c['pet_object']==-1 and not c['tile_chain']
+                  assert all(p['native_return']==0 for p in c['native_placement_results'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-dispatch-placement
+          path: /tmp/derived/pet-native-follow-dispatch-placement.json
           if-no-files-found: ignore
