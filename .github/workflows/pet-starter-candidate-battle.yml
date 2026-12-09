@@ -234,23 +234,27 @@ jobs:
           client_adrn="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$client_map"; test -n "$client_adrn"
           test "$(git -C "$GITHUB_WORKSPACE" hash-object evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json)" = "eb504889c056fbe566bcf4d56c48ee73b45f4d21"
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --follow-source-continuous --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" >/tmp/derived/source-map-continuous-follow.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --follow-source-continuous --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" >/tmp/derived/source-map-continuous-follow-diagnostic.json
           python3 - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
-          raw=Path('/tmp/derived/source-map-continuous-follow.json').read_bytes()
+          raw=Path('/tmp/derived/source-map-continuous-follow-diagnostic.json').read_bytes()
           r=json.loads(raw)
           assert r['single_placement'] and r['warp_count']>=1 and r['actual_save_reload_after_collection']
           assert r['complete_route'] == (r['stop'] is None and len(r['steps'])==r['route_steps']-r['start_index'])
           assert not r['active_follower_save_supported'] and not r['native_owner_call_executed']
+          assert sum(r['blocked_reasons'].values()) == sum(s['status']=='follower_blocked' for s in r['steps'])
+          assert (r['first_block_diagnostic'] is not None) == bool(r['blocked_reasons'])
+          if r['blocked_reasons']:
+              assert not r['normal_tracking_verified']
           data=base64.b64encode(raw).decode('ascii')
-          print("PET_ARCHIVE_META source-map-continuous-follow",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          print("PET_ARCHIVE_META source-map-continuous-follow-diagnostic",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
           for i in range(0,len(data),3072):
-              print("PET_ARCHIVE_CHUNK source-map-continuous-follow",i//3072,data[i:i+3072])
+              print("PET_ARCHIVE_CHUNK source-map-continuous-follow-diagnostic",i//3072,data[i:i+3072])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: source-map-continuous-follow
-          path: /tmp/derived/source-map-continuous-follow.json
+          name: source-map-continuous-follow-diagnostic
+          path: /tmp/derived/source-map-continuous-follow-diagnostic.json
           if-no-files-found: ignore
