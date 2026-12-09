@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_native_follow_direction.py'
       - 'tools/pet_recovered25_native_follow_warp_static.py'
+      - 'tools/pet_recovered25_native_follow_warp_guard.py'
       - '.github/workflows/pet-native-follow-direction.yml'
 permissions:
   contents: read
@@ -224,4 +225,30 @@ jobs:
         with:
           name: pet-native-follow-warp-static
           path: /tmp/derived/pet-native-follow-warp-static.json
+          if-no-files-found: ignore
+
+      - name: Execute native follower warp index guard and recursive ABI
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_warp_guard --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-warp-guard.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-warp-guard.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==14 and sum(bool(c['recursive']) for c in r['cases'])==2
+          assert all(c['actor_object_map_unchanged'] for c in r['cases'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META pet-native-follow-warp-guard",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK pet-native-follow-warp-guard",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-warp-guard
+          path: /tmp/derived/pet-native-follow-warp-guard.json
           if-no-files-found: ignore
