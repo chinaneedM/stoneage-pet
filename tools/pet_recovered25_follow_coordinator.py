@@ -103,21 +103,15 @@ class FollowCoordinator:
         return True
 
     def walk(self, *, destination, map_objmove_ok=True):
-        self._check()
-        result = self.coordinator.walk_one_cell_with_runtime_collision(
-            self._state.session, destination=destination, map_objmove_ok=map_objmove_ok)
-        # The underlying ordinary step is an isolated value projection. A blocked
-        # step can be returned, but committing movement with active follower
-        # would require source-qualified movement/warp/lifetime behavior.
-        if self._state.follower is not None:
-            if result.session.player_position != self._state.session.player_position:
-                raise ValueError("active follower movement not source-qualified")
-            return result
-        from dataclasses import replace
-        self._state = replace(self._state, session=result.session)
-        self._check()
-        return result
+        """Ordinary local movement now uses the qualified follower path.
 
+        Keep the existing LocalRuntimeWalkResult API, but return the committed
+        session including any automatic pickup. The detailed follower outcome
+        is available through walk_with_follower; unsupported active warps
+        still fail closed.
+        """
+        result=self.walk_with_follower(destination=destination,map_objmove_ok=map_objmove_ok)
+        return replace(result.owner_walk,session=self._state.session)
 
     def walk_with_follower(self, *, destination, map_objmove_ok=True,
                            follower_map_objmove_ok=True):

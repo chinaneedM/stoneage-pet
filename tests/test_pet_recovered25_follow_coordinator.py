@@ -57,8 +57,11 @@ class FollowCoordinatorTest(unittest.TestCase):
             self.assertFalse(blocked.resolution.moved)
             self.assertEqual(blocked.collision.reason,"non_overable_character")
             self.assertIn(PREFIX+"2",blocked.live_occupancy_object_ids)
-            with self.assertRaisesRegex(ValueError,"movement not source-qualified"):
-                a.walk(destination=OTHER_POS)
+            stepped=a.walk(destination=OTHER_POS)
+            self.assertTrue(stepped.resolution.moved)
+            self.assertEqual(stepped.session,a.state.session)
+            self.assertEqual(a.state.follower.placement.position,POS)
+            self.assertEqual(a.state.follower.walk_count,0)
             with self.assertRaisesRegex(ValueError,"persistence"):
                 a.save("slot")
             self.assertEqual(c.persistence.load("slot"),old)
@@ -110,10 +113,12 @@ class FollowCoordinatorTest(unittest.TestCase):
                 use(a,overable=1)
             self.assertEqual(use(a,overable=True)["reason"],"drop_request_succeeded")
             self.assertTrue(c.occupancy_registry.objects[PREFIX+"2"].overable)
-            with self.assertRaisesRegex(ValueError,"movement not source-qualified"):
-                a.walk(destination=POS)
+            stepped=a.walk(destination=POS)
+            self.assertTrue(stepped.resolution.moved)
+            self.assertEqual(stepped.session,a.state.session)
+            self.assertEqual(a.state.follower.walk_count,0)
             self.assertTrue(a.pickup())
-            self.assertTrue(a.walk(destination=POS).resolution.moved)
+            self.assertTrue(a.walk(destination=OTHER_POS).resolution.moved)
 
 
 class NativeField23ArchiveTest(unittest.TestCase):
@@ -652,3 +657,39 @@ class FollowMovementCandidateTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"warp"):a.walk_with_follower(destination=destination)
                 self.assertIs(a.state,state)
                 self.assertEqual(dict(c.occupancy_registry.objects),objects)
+
+    def test_public_walk_uses_active_follow_and_returns_committed_roster(self):
+        from dataclasses import replace
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            use(a)
+            a._state=replace(a.state,follower=replace(a.state.follower,walk_count=999))
+            first=a.walk(destination=MapPosition(20,119,121))
+            self.assertTrue(first.resolution.moved)
+            self.assertEqual(first.session,a.state.session)
+            self.assertEqual(a.state.follower.placement.position,MapPosition(20,120,122))
+            self.assertEqual(a.state.follower.walk_count,1000)
+            second=a.walk(destination=MapPosition(20,118,121))
+            self.assertTrue(second.resolution.moved)
+            self.assertEqual(second.session,a.state.session)
+            self.assertIsNone(a.state.follower)
+            self.assertEqual(second.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+            self.assertNotIn(PREFIX+"2",c.occupancy_registry.objects)
+            a.save("public")
+            fresh=FollowCoordinator.continue_game(coordinator(tmp),"public",OWNER)
+            self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(second.session))
+
+    def test_public_walk_keeps_warp_guard_and_blocked_owner_unchanged(self):
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);c.stack.world_adapter.topology=HistoricalWorldTopology(
+                maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                legacy_warps=(LegacyWarpEdge(MapPosition(20,119,121),MapPosition(21,12,12)),))
+            a=FollowCoordinator(c,setup().session,OWNER);use(a)
+            old=a.state;objects=dict(c.occupancy_registry.objects)
+            self.assertFalse(a.walk(destination=POS).resolution.moved)
+            self.assertIs(a.state,old)
+            with self.assertRaisesRegex(ValueError,"warp"):a.walk(destination=MapPosition(20,119,121))
+            self.assertIs(a.state,old)
+            self.assertEqual(dict(c.occupancy_registry.objects),objects)

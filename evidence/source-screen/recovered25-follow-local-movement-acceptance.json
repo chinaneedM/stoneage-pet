@@ -1,0 +1,39 @@
+{
+  "schema": "stoneage.pet.recovered25.local_follow_movement_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "accepted": {
+    "pr": 571,
+    "head": "49f5afcd3c42a69a14e5fb334c1f88d68516b7d1",
+    "merge": "ad20468d1f4954121d344bd9a1aad26806f6fc72",
+    "tree": "d312db745485646a9960a7807a22a74efe8256d8",
+    "runs": [
+      {
+        "id": 48327987604,
+        "conclusion": "success"
+      },
+      {
+        "id": 48327987751,
+        "job": 148388251258,
+        "conclusion": "success"
+      }
+    ],
+    "tests": {
+      "item_model": 3,
+      "session": 4,
+      "coordinator": 19,
+      "total": 26,
+      "native_direction_differentials": 98,
+      "native_relocated_pickup_differentials": 8
+    }
+  },
+  "scope": "Accepted explicit walk_with_follower local direct-owner same-floor ordinary path. Shared collision/occupancy, blocked/adjacent, threshold recall, full roster, actual local save/reload and warp refusal. Not uninterrupted original caller, party or active follower persistence. Local zero initialization pending nonzero-seed native validation.",
+  "correction": {
+    "failed_run": 48327532618,
+    "job": 148386643031,
+    "reason": "SHA256 transcription missing d7; exact Git blob and other checks preserved.",
+    "correct_sha256": "9997bf9641f6f5fd4f7d7f391a58d4c70e68494dcb9216912a7370dcc4f90bea"
+  },
+  "next": "Make ordinary walk entry use accepted bounded path rather than leaving gameplay caller on obsolete guard; retain result API and committed roster semantics, block unresolved warps. New candidate changes in this PR separately gated.",
+  "official_closures": 0,
+  "npc_locked": true
+}
