@@ -49,7 +49,13 @@
       "changed_inventory_slots": 0,
       "changed_item_pools": 0
     },
-    "limits": "The battle-work flag case reached a placement request at the dispatcher layer. The placement callee and notices were controlled, so successful placement during battle, actual map mutation, and end-to-end consumption remain open. The stale case reset one actor word."
+    "limits": "The battle-work flag case reached a placement request at the dispatcher layer. The placement callee and notices were controlled, so successful placement during battle, actual map mutation, and end-to-end consumption remain open. The stale case reset one actor word.",
+    "battle_crosscheck": {
+      "placement_report": "evidence/source-screen/recovered25-native-follow-placement.json",
+      "placement_blob": "83ceb1d4545c21ee5e34aef607d8d8a59c44b8eb",
+      "prior_callback_probe": "evidence/source-screen/recovered25-native-item-loader-factory.json",
+      "findings": "Matching archive and executable fingerprints. In the independent native placement fixture, work0=1 returned 0, kept the original roster and produced no character writes. In the previous callback fixture, the positive CHAR_CHECKJOINENEMY result had been controlled. Work0=1 in the new dispatcher fixture did not reproduce that forced return, so the observed request and the isolated placement guard are compatible. A combined original dispatcher-to-placement execution was not observed."
+    }
   },
   "watch": {
     "pr": 526,
@@ -99,7 +105,8 @@
   "verification": [
     "Both ZIP SHA-256 digests matched GitHub artifact metadata; every ZIP member passed CRC verification.",
     "Independent report reader checked all 16 cases, both earlier archived R1 Git blob and raw SHA-256 chains, the archived descendant comparison digest, and equal preservation archive and executable hashes across the two R2 reports.",
-    "Candidate Actions are tied to their exact PR heads. The watch merge tree matches a clean integration of the verified candidate trees. Separate exact-main runs are not presumed."
+    "Candidate Actions are tied to their exact PR heads. The watch merge tree matches a clean integration of the verified candidate trees. Separate exact-main runs are not presumed.",
+    "The existing shared-dependency follow regression passed all 15 local tests using the seven exact governance blobs and prior pickup report specified by its workflow. These are local reference tests."
   ],
   "official_closures": 0,
   "npc_locked": true,
