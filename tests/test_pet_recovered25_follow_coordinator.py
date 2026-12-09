@@ -693,3 +693,96 @@ class FollowMovementCandidateTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"warp"):a.walk(destination=MapPosition(20,119,121))
             self.assertIs(a.state,old)
             self.assertEqual(dict(c.occupancy_registry.objects),objects)
+
+    def test_original_count_reset_evidence_and_unseeded_1001_step_public_loop(self):
+        import hashlib,json
+        from dataclasses import replace
+        raw=(Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-follow-count-lifecycle-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"e050a320bb5fdfac25b61510292f0864386ec8c2e0da253e67dd7f913674f2e2")
+        evidence=json.loads(raw); self.assertEqual((evidence["work_field"],evidence["actor_offset"]),(86,8396))
+        self.assertEqual(len(evidence["cases"]),24)
+        for row in evidence["cases"]:
+            if row["mode"].endswith("_failure"):
+                self.assertEqual(row["placement_count_after"],row["seed"])
+                self.assertEqual(row["placement_count_writes"],[])
+                self.assertIsNone(row["manual_pickup"])
+            else:
+                self.assertEqual(row["placement_count_writes"],[[2,8396,row["seed"],0]])
+                self.assertEqual(row["manual_pickup"]["counter_after"],0)
+                self.assertEqual(row["manual_pickup"]["writes"],[{"actor":2,"offset":8396,"before":row["seed"],"after":0}])
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp)
+            c.stack.world_adapter.topology=HistoricalWorldTopology(maps={20:HistoricalMapDefinition(20,1200,130)})
+            a=FollowCoordinator(c,replace(setup(default=PetSlot(4)).session,player_position=MapPosition(20,122,122)),OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            item=a.state.session.player_state.inventory[ITEM_SLOT]
+            unrelated=c.occupancy_registry.objects["fixture:other"]
+            a.save("before")
+            old_file=c.persistence.load("before")
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            self.assertEqual(a.state.follower.walk_count,0)
+            self.assertIsNone(a.state.session.player_state.default_pet_slot)
+            self.assertEqual(len(a.state.tile_objects),1)
+            for n in range(1,1002):
+                step=a.walk(destination=MapPosition(20,122+n,122))
+                self.assertTrue(step.resolution.moved)
+                self.assertEqual(step.session,a.state.session)
+                self.assertEqual(step.session.player_state.inventory[ITEM_SLOT],item)
+                if n<=1000:
+                    self.assertEqual(a.state.follower.walk_count,n)
+                    self.assertEqual(a.state.follower.placement.position,MapPosition(20,121+n,122))
+                    self.assertEqual(a.state.tile_objects,{MapPosition(20,121+n,122):(RuntimeObjectId(2),)})
+                    self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,MapPosition(20,121+n,122))
+                    self.assertEqual(len(a.state.session.player_state.pets),0)
+                else:
+                    self.assertIsNone(a.state.follower)
+                    self.assertEqual(a.state.tile_objects,{})
+                    self.assertNotIn(PREFIX+"2",c.occupancy_registry.objects)
+                    self.assertEqual(step.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+            self.assertEqual(c.persistence.load("before"),old_file)
+            self.assertEqual(c.occupancy_registry.objects,{"fixture:other":unrelated})
+            a.save("completed")
+            # Reopen with the identical topology, not the default 130x130 fixture.
+            fresh_coordinator=coordinator(tmp)
+            fresh_coordinator.stack.world_adapter.topology=c.topology
+            fresh=FollowCoordinator.continue_game(fresh_coordinator,"completed",OWNER)
+            self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(a.state.session))
+
+    def test_manual_recall_replacement_count_reset_without_seeding(self):
+        from dataclasses import replace
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp)
+            a=FollowCoordinator(c,replace(setup().session,player_position=MapPosition(20,122,122)),OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            for x in (123,124,125):
+                step=a.walk(destination=MapPosition(20,x,122))
+                self.assertTrue(step.resolution.moved)
+            self.assertEqual(a.state.follower.walk_count,3)
+            before=a.state
+            self.assertEqual(use(a,slot=4)["reason"],"existing_follow")
+            self.assertIs(a.state,before)
+            self.assertTrue(a.pickup())
+            self.assertEqual(a.state.tile_objects,{})
+            self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+            self.assertEqual(use(a,oid=None,slot=0)["reason"],"drop_request_failed")
+            self.assertIsNone(a.state.follower)
+            self.assertEqual(use(a,slot=0,pos=MapPosition(20,124,122))["reason"],"drop_request_succeeded")
+            self.assertEqual(a.state.follower.walk_count,0)
+            self.assertTrue(a.walk(destination=MapPosition(20,126,122)).resolution.moved)
+            self.assertEqual(a.state.follower.walk_count,1)
+            self.assertEqual(a.prepare_logout("replaced",save=True),{"collected":True,"saved":True})
+            self.assertEqual(a.state.tile_objects,{})
+            resumed=FollowCoordinator.continue_game(coordinator(tmp),"replaced",OWNER)
+            self.assertEqual(resumed.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+
+    def test_detailed_recall_result_returns_committed_roster(self):
+        from dataclasses import replace
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);a=FollowCoordinator(c,setup().session,OWNER);use(a)
+            a._state=replace(a.state,follower=replace(a.state.follower,walk_count=1000))
+            result=a.walk_with_follower(destination=MapPosition(20,119,121))
+            self.assertTrue(result.recalled)
+            self.assertEqual(result.owner_walk.session,a.state.session)
+            self.assertIn(PetSlot(0),result.owner_walk.session.player_state.pets)
+            self.assertEqual(a.state.tile_objects,{})
