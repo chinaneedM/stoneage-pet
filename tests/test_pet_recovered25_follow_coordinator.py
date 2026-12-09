@@ -161,12 +161,10 @@ class NativeField23ArchiveTest(unittest.TestCase):
 
 
 class AllSlotFollowRuntimeTest(unittest.TestCase):
-    """Exercise actual local coordinator on every slot; keep name uncertainty.
+    """Cross-check local coordinator with exact native selection semantics.
 
-    Native field23 seed is NOT interpreted as local default selection. Only
-    the independently observed placement outcome and roster/map transition
-    from the seed=-1 native fixture are compared. The other local default
-    cases exercise adapter guards, not authenticated historical behavior.
+    Field23 functional meaning is established by native selector R2; original
+    constant spelling and live protocol delivery remain unqualified.
     """
     def test_all_five_slots_against_native_placement_and_retry(self):
         import hashlib
@@ -213,7 +211,7 @@ class AllSlotFollowRuntimeTest(unittest.TestCase):
                 self.assertEqual(encode_local_runtime_session(a.state.session),
                                  encode_local_runtime_session(b.state.session))
 
-    def test_local_selection_preservation_and_guard_on_all_slot_pairs(self):
+    def test_local_selection_clear_or_preserve_on_all_slot_pairs(self):
         from dataclasses import replace
         from test_pet_recovered25_follow_session import actor as make_actor
         for target in range(5):
@@ -236,10 +234,21 @@ class AllSlotFollowRuntimeTest(unittest.TestCase):
                     self.assertIs(a.state, before)
                     self.assertEqual(dict(c.occupancy_registry.objects), objects)
                     if default == target:
-                        with self.assertRaisesRegex(ValueError, "selected default"):
-                            use(a, slot=target)
+                        with self.assertRaisesRegex(ValueError, "outside topology"):
+                            use(a, slot=target, pos=MapPosition(20,200,200))
                         self.assertIs(a.state, before)
                         self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                        self.assertEqual(use(a, slot=target)["reason"], "drop_request_succeeded")
+                        self.assertIsNone(a.state.session.player_state.default_pet_slot)
+                        self.assertFalse(a.state.session.player_state.pets)
+                        self.assertTrue(a.pickup())
+                        self.assertIsNone(a.state.session.player_state.default_pet_slot)
+                        self.assertEqual(a.state.session.player_state.pets[PetSlot(0)], replace(follower, slot=PetSlot(0)))
+                        self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                        a.save("selected")
+                        b=FollowCoordinator.continue_game(coordinator(tmp),"selected",OWNER)
+                        self.assertIsNone(b.state.session.player_state.default_pet_slot)
+                        self.assertEqual(encode_local_runtime_session(a.state.session),encode_local_runtime_session(b.state.session))
                         continue
                     self.assertEqual(use(a, slot=target)["reason"], "drop_request_succeeded")
                     self.assertEqual(a.state.session.player_state.default_pet_slot,
@@ -255,3 +264,67 @@ class AllSlotFollowRuntimeTest(unittest.TestCase):
                     self.assertEqual(a.state.session.player_state.default_pet_slot,
                                      PetSlot(default))
                     self.assertEqual(dict(c.occupancy_registry.objects), objects)
+
+
+class NativeSelectorArchiveTest(unittest.TestCase):
+    def test_functional_field23_mapping(self):
+        import hashlib
+        import json
+        from collections import Counter
+        base=Path(__file__).resolve().parents[1]/"evidence/source-screen"
+        r1=(base/"recovered25-native-battle-pet-selector-r1.json").read_bytes()
+        r2=(base/"recovered25-native-battle-pet-selector-r2.json").read_bytes()
+        self.assertEqual(hashlib.sha256(r1).hexdigest(),"4da41e0d45089f6ba614bb772e3816f51ec4100a052ad32fd5889b96f71db67f")
+        self.assertEqual(hashlib.sha256(r2).hexdigest(),"346facc18662f5b616873cbccd9b711e589ac51730716f08e0bc81d825ab3a58")
+        old,j=json.loads(r1),json.loads(r2)
+        self.assertEqual(old["case_counts"],{"total":26,"returned":2,"field23_accessor":2})
+        self.assertEqual(j["case_counts"],{"total":32,"returned":29,"field23_accessor":18})
+        self.assertIs(j["source_field_name_verified"],False)
+        self.assertIs(j["live_protocol_delivery"],False)
+        self.assertEqual(j["selector"]["positive_ebp_refs"],[8,12])
+        self.assertTrue(any(c["site"]==4281250 and c["target"]==4625408
+                            for c in j["receiver"]["calls"]))
+        counts=Counter()
+        for key,c in j["cases"].items():
+            with self.subTest(case=key):
+                group=key.split(":")[0]
+                counts[group]+=1
+                slot,seed=c["slot"],c["seed"]
+                if group in ("owned","clear"):
+                    want=slot if group=="owned" else -1
+                    self.assertTrue(c["returned"])
+                    self.assertEqual(c["owner_field23_after"],want)
+                    self.assertEqual(c["writes"],[[1,96,seed,want]])
+                    self.assertEqual(len(c["field23_accessor_calls"]),1)
+                    self.assertEqual(c["field23_accessor_calls"][0]["stack_args"][2:],[1,23,want])
+                else:
+                    self.assertEqual(c["owner_field23_after"],seed)
+                    self.assertFalse(c["writes"])
+                    self.assertFalse(c["field23_accessor_calls"])
+                    self.assertEqual(c["returned"],group!="invalid")
+                    if group=="invalid":
+                        self.assertEqual(c["boundary"][0]["names"],["getreent"])
+        self.assertEqual(counts,{"owned":15,"clear":3,"missing":5,"battle":6,"invalid":3})
+
+    def test_matching_selected_follow_success_and_failure_against_exact_matrix(self):
+        import json
+        from dataclasses import replace
+        base=Path(__file__).resolve().parents[1]/"evidence/source-screen"
+        matrix=json.loads((base/"recovered25-native-follow-field23-matrix.json").read_bytes())["cases"]
+        for slot in range(5):
+            with self.subTest(slot=slot), TemporaryDirectory() as tmp:
+                initial=setup().session
+                p=initial.player_state
+                actor=replace(p.pets[PetSlot(4)],slot=PetSlot(slot))
+                p=replace(p,pets={actor.slot:actor},default_pet_slot=actor.slot)
+                a=FollowCoordinator(coordinator(tmp),replace(initial,player_state=p),OWNER)
+                before=a.state
+                self.assertEqual(use(a,oid=None,slot=slot)["reason"],"drop_request_failed")
+                self.assertIs(a.state,before)
+                self.assertEqual(a.state.session.player_state.default_pet_slot.value,
+                                 matrix[f"empty_failure:slot{slot}:field{slot}"]["owner_field23_after"])
+                self.assertEqual(use(a,slot=slot)["reason"],"drop_request_succeeded")
+                self.assertEqual(matrix[f"empty:slot{slot}:field{slot}"]["owner_field23_after"],-1)
+                self.assertIsNone(a.state.session.player_state.default_pet_slot)
+                self.assertTrue(a.pickup())
+                self.assertIsNone(a.state.session.player_state.default_pet_slot)
