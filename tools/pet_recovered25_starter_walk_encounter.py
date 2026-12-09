@@ -372,7 +372,9 @@ def train_captured(coordinator, session, *, owner, initial, new_slot, growth_rol
     return report
 
 
-def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False, quest_reward_training=False):
+def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=False, training=False, allied_training=False, quest_reward_training=False, follow_source_route=False):
+    if follow_source_route and (capture or combat_capture or training or allied_training or quest_reward_training):
+        raise ValueError('choose one replay mode')
     if allied_training:
         training = True
     if training:
@@ -428,6 +430,9 @@ def run(archive, exe, client_map, client_adrn, *, capture=False, combat_capture=
             collision_kinds.add(step.walk.collision_provider_kind)
             session = step.walk.session
         assert warps > 0 and session.player_position == trigger_steps[0]
+        if follow_source_route:
+            from tools.pet_recovered25_source_map_follow_loop import exercise
+            return exercise(coordinator,session,owner,masters.templates,len(path),warps)
         session, request = _walk_to_ordinary_encounter(
             coordinator, session, trigger_steps, rolls, area, group, variant.enemy_id, variant.choose_level(0),
         )
@@ -645,7 +650,9 @@ if __name__ == "__main__":
     mode.add_argument("--training", action="store_true")
     mode.add_argument("--allied-training", action="store_true")
     mode.add_argument("--quest-reward-training", action="store_true")
+    mode.add_argument("--follow-source-route", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.archive, args.exe, args.client_map, args.client_adrn,
                          capture=args.capture, combat_capture=args.combat_capture, training=args.training,
-                         allied_training=args.allied_training, quest_reward_training=args.quest_reward_training), sort_keys=True))
+                         allied_training=args.allied_training, quest_reward_training=args.quest_reward_training,
+                         follow_source_route=args.follow_source_route), sort_keys=True))

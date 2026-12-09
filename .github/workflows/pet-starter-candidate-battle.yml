@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
       - 'tools/pet_recovered25_starter_selection.py'
       - 'tools/pet_recovered25_starter_walk_encounter.py'
+      - 'tools/pet_recovered25_source_map_follow_loop.py'
       - 'tools/pet_recovered25_starter_owned.py'
       - 'tools/pet_recovered25_owned_basic_skill.py'
       - 'tools/pet_recovered25_rebirth_shared_session.py'
@@ -161,3 +162,33 @@ jobs:
             /tmp/derived/starter-fresh-captured-allied-training.json
             /tmp/derived/quest-reward-allied-training.json
           if-no-files-found: error
+
+      - name: Run source-derived pet on actual recovered map collision and occupancy
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          client_map="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          client_adrn="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$client_map"; test -n "$client_adrn"
+          test "$(git -C "$GITHUB_WORKSPACE" hash-object evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json)" = "eb504889c056fbe566bcf4d56c48ee73b45f4d21"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_starter_walk_encounter --follow-source-route --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" >/tmp/derived/source-map-follow-loop.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/source-map-follow-loop.json').read_bytes()
+          r=json.loads(raw)
+          assert sum(c['pet_moved'] for c in r['steps'])==3 and r['actual_save_reload'] and r['original_source_collision_router_used'] and not r['controlled_static_collision']
+          assert all(c['owner_static']['provider']=='RECOVERED25_SERVER_COLLISION' and (not c['pet_moved'] or c['pet_static']['provider']=='RECOVERED25_SERVER_COLLISION') for c in r['steps'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META source-map-follow-loop",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK source-map-follow-loop",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-map-follow-loop
+          path: /tmp/derived/source-map-follow-loop.json
+          if-no-files-found: ignore

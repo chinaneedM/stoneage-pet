@@ -1,0 +1,26 @@
+{
+  "schema": "stoneage.pet.recovered25.source_map_follow_loop_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "accepted_candidate_run": {
+    "pr": 582,
+    "head": "42e0ecfa9d5bdc63aa6559bf0e418b002dff8ad5",
+    "run": 48339105511,
+    "job": 148428267945,
+    "conclusion": "success",
+    "status": "verified_candidate_not_combined_main"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-source-map-follow-loop-r1.json",
+    "artifact_id": 16303642094,
+    "zip_bytes": 831,
+    "zip_sha256": "e6649ba71171180b6d2f3a86853477eca53332741750bf32feadb89ae61cb000",
+    "member_bytes": 3153,
+    "member_sha256": "4ae971685cc438533f09842c26a2b19b81cf730d3500e04313d3d5f980cd03d7",
+    "blob": "174ca36d1fd485ecaaed71c8ef81920ce92657d4"
+  },
+  "verification": "Actual downloaded ZIP matched API SHA256, CRC and member digest. Job-log base64 reconstructed exact Git blob. Parsed six ordinary owner steps, three pet movements, counter 0,0,0,1,2,3; all observed owner/pet move provider labels RECOVERED25_SERVER_COLLISION; actual filesystem reload, unchanged original save, pet/loyalty/item preservation reported.",
+  "scope": "Later recovered server mapset, floor 100. 114 initial owner steps and two warps without active follower. Controlled item grant, placement and overability; no native historical client execution, active follower warp or source item acquisition claim.",
+  "next": "Revalidate on combined main including #587 before merging #582; then compare actual map warp with active follower and preserve active-state persistence as open until supported.",
+  "official_closures": 0,
+  "npc_locked": true
+}
