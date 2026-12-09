@@ -135,7 +135,8 @@ def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacenc
     return results
 
 
-def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False, caller_tail=False, recall_join=False):
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False, caller_tail=False, recall_join=False, diagonal_probe=False):
+    assert not diagonal_probe or (collision and coordination and not joined_move)
     assert not recall_join or real_return and not caller_tail
     assert not caller_tail or real_return
     assert not real_return or complete_walk
@@ -206,6 +207,9 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
     if real_return:
         cases=tuple((f'{kind}_dir{d}_seed17',2,d,0,int(kind!='terrain'))
                     for d in (0,1,2,7) for kind in ('empty','gold','character','terrain'))
+    if diagonal_probe:
+        cases=tuple((f'empty_dir{d}_mask{mask}',2,d,0,mask)
+                    for d in (1,3,5,7) for mask in range(8))
     for name,index,direction,mode,walkable in cases:
         cpu,placed=place(native_object=True,map_mode="occupied" if name.startswith("occupiedorigin") else "empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
@@ -531,7 +535,14 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                     permitted={(xy["x"],xy["y"]),(xy["x"],122),(121,xy["y"])}
                     permitted.discard((121,122))
                     assert args[:2]==[index,20] and tuple(args[2:4]) in permitted,args
-                val=walkable
+                if diagonal_probe:
+                    # Bits 0/1/2 independently control destination, x-side, y-side.
+                    q=(args[2],args[3])
+                    xy=coordinate_results[-1]
+                    cells=((xy['x'],xy['y']),(xy['x'],122),(121,xy['y']))
+                    val=(walkable >> cells.index(q)) & 1
+                else:
+                    val=walkable
             else:
                 boundaries.append({"kind":"unadmitted_dependency","address":a,"return_site":ret,
                                    "names":aliases or sorted(names.get(a,())),"raw_args":args})
@@ -639,6 +650,29 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             tail_outcomes.append({"walk_case":name,"tails":replay_caller_tail(cpu,take,names,cs,windows,outcomes[-1]["eax"])})
             if len(outcomes)==1:
                 tail_outcomes.append({"walk_case":None,"tails":replay_caller_tail(cpu,take,names,cs,windows,-1,adjacency=True)})
+    if diagonal_probe:
+        assert len(outcomes)==32
+        result=[]
+        for c in outcomes:
+            assert not c['error'] and c['object_pool_unchanged'] and c['tile_map_unchanged'],c
+            assert c['unrelated_actor_unchanged'] and c['final_position']==[20,121,122],c
+            assert c['follow_counter_after']==1000 and len(c['boundaries'])==1,c
+            b=c['boundaries'][0]
+            allowed=b['kind']=='coordinate_or_other_setter_boundary'
+            if not allowed:
+                assert b['names']==['CHAR_sendWatchEvent'] and c['direction_writes'],c
+            checks=[{'position':q['raw_args'][2:4],'return':q['return'],'return_site':q['return_site']}
+                    for q in c['controlled'] if 'MAP_walkAble' in q['names']]
+            assert checks,c
+            mask=c['controlled_passability']
+            result.append({'direction':c['direction'],'mask':mask,'queries':checks,
+                           'native_coordinate_setter_reached':allowed,'descendant_expected':mask==7,
+                           'matches_descendant':allowed==(mask==7),'boundary':b})
+        return {'schema':'stoneage.pet.recovered25.native_follow_diagonal_probe.r1',
+                'archive_sha256':capture.ARCHIVE_SHA,'executable_sha256':capture.EXE_SHA,
+                'walk_sha256':WALK_SHA,'cases':result,
+                'scope':'Native CHAR_walk decision before coordinate setter or blocked notification. Independent controlled passability for destination and two side cells; no actual terrain or movement execution.',
+                'official_closures':0,'npc_locked':True}
     if real_return:
         assert len(outcomes)==16
         for c in outcomes:
