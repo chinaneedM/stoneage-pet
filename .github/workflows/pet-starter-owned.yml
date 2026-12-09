@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_starter_owned.py'
+      - 'tools/pet_recovered25_starter_follow_loop.py'
       - 'tools/pet_recovered25_starter_new_game_candidate.py'
       - 'tools/pet_recovered25_quest_grant_candidate.py'
       - 'tools/pet_recovered25_starter_selection.py'
@@ -168,3 +169,29 @@ jobs:
           name: pet-quest-reward-completion-candidate
           path: /tmp/derived/quest-reward-completion-candidate.json
           if-no-files-found: error
+
+      - name: Join actual source starter actors to local follow and save loop
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          test "$(git -C "$GITHUB_WORKSPACE" hash-object evidence/source-screen/recovered25-native-follow-dispatch-placement-r1.json)" = "eb504889c056fbe566bcf4d56c48ee73b45f4d21"
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_starter_owned --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --follow-loop >/tmp/derived/source-starter-follow-loop.json
+          python3 - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/source-starter-follow-loop.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==6 and all(c['successful_steps']==3 and c['save_reload'] and c['unchanged_growth_skill_status'] and c['unchanged_owner_loyalty'] for c in r['cases'])
+          data=base64.b64encode(raw).decode('ascii')
+          print("PET_ARCHIVE_META source-starter-follow-loop",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          for i in range(0,len(data),3072):
+              print("PET_ARCHIVE_CHUNK source-starter-follow-loop",i//3072,data[i:i+3072])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-starter-follow-loop
+          path: /tmp/derived/source-starter-follow-loop.json
+          if-no-files-found: ignore

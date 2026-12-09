@@ -106,7 +106,7 @@ class OwnedStarterPlayerFactory:
         return replace(bound,pets={pet.slot:replace(pet,state=MappingProxyType(fields))})
 
 
-def run(archive,exe):
+def run(archive,exe,*,follow_loop=False):
     witnesses=verified_grant_evidence()
     statuses=evidence("recovered25-starter-status-fields")
     status_cases=[c for c in statuses['cases'] if c['status_projection'] is not None]
@@ -121,6 +121,7 @@ def run(archive,exe):
             "hp":40,"max_hp":40,"attack":10,"defense":10,"quick":10,"mp":0,"max_mp":0,
             "transmigrations":0,"charm":50})))
     cases=[]
+    follow_cases=[]
     with TemporaryDirectory() as tmp:
         for i,witness in enumerate(witnesses):
             enemy=witness["enemy"]
@@ -180,11 +181,20 @@ def run(archive,exe):
                 pass
             else:
                 raise AssertionError("existing pet owner reset accepted")
+            if follow_loop:
+                from tools.pet_recovered25_starter_follow_loop import exercise_source_actor
+                follow_cases.append(exercise_source_actor(coordinator,resumed,owner,masters.templates,loyalty,i))
             cases.append(dict(enemy=enemy,template=n["template"],raw_roll=raw,
                 exact_native_numeric_match=True,owner_bound=True,rebirth_count=0,
                 hp=pet.state["hp"],grant_fixed_ai=0,current_projected_loyalty=loyalty,
                 source_status_matches=True,skill_slots_match=True,
                 save_reload=True,wrong_owner_rejected=True,rebinding_rejected=True))
+    if follow_loop:
+        assert len(follow_cases)==6
+        return dict(schema="stoneage.pet.recovered25.source_starter_follow_loop.r1",cases=follow_cases,
+            source_birth_status_skill_and_loyalty_checked=True,source_item_identity_from_native_report=True,
+            controlled_item_grant_placement_and_static_collision=True,verified_topology_bounds=True,
+            original_complete_world_executed=False,official_closures=0,npc_locked=True)
     return dict(schema="stoneage.pet.recovered25.starter_owned_offline.r1",
         native_owned_fields_sha256=sha256((ROOT/"evidence/source-screen/recovered25-starter-owned-fields.json").read_bytes()).hexdigest(),
         cases=cases,numeric_birth_and_owner_projection_verified=True,
@@ -199,4 +209,5 @@ def run(archive,exe):
 
 if __name__=="__main__":
     p=ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(run(a.archive,a.exe),sort_keys=True))
+    p.add_argument('--follow-loop',action='store_true')
+    a=p.parse_args();print(json.dumps(run(a.archive,a.exe,follow_loop=a.follow_loop),sort_keys=True))
