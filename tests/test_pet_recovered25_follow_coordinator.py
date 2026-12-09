@@ -158,3 +158,100 @@ class NativeField23ArchiveTest(unittest.TestCase):
                     self.assertFalse(c["character_pool_changed"])
                 counts["hit" if hit else "other" if ok else "failure"] += 1
         self.assertEqual(counts, {"hit": 5, "other": 25, "failure": 30})
+
+
+class AllSlotFollowRuntimeTest(unittest.TestCase):
+    """Exercise actual local coordinator on every slot; keep name uncertainty.
+
+    Native field23 seed is NOT interpreted as local default selection. Only
+    the independently observed placement outcome and roster/map transition
+    from the seed=-1 native fixture are compared. The other local default
+    cases exercise adapter guards, not authenticated historical behavior.
+    """
+    def test_all_five_slots_against_native_placement_and_retry(self):
+        import hashlib
+        import json
+        from dataclasses import replace
+        raw = (Path(__file__).resolve().parents[1] /
+               "evidence/source-screen/recovered25-native-follow-field23-matrix.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "2edc08b8527818d27c6e6c00f8cb6b235a06327df5a78da693bfbae496ce8f1a")
+        cases = json.loads(raw)["cases"]
+        for slot in range(5):
+            with self.subTest(slot=slot), TemporaryDirectory() as tmp:
+                original = setup().session
+                p = original.player_state
+                actor = replace(p.pets[PetSlot(4)], slot=PetSlot(slot))
+                session = replace(original, player_state=replace(p, pets={actor.slot: actor}))
+                c = coordinator(tmp)
+                a = FollowCoordinator(c, session, OWNER)
+                before = a.state
+                objects = dict(c.occupancy_registry.objects)
+                fail = cases[f"empty_failure:slot{slot}:field-1"]
+                result = use(a, oid=None, slot=slot)
+                self.assertEqual(result["reason"], "drop_request_failed")
+                self.assertEqual(fail["native_return"], 0)
+                self.assertEqual(fail["owner_roster"], [2 if i==slot else -1 for i in range(5)])
+                self.assertIs(a.state, before)
+                self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                ok = cases[f"empty:slot{slot}:field-1"]
+                result = use(a, slot=slot)
+                self.assertEqual(result["reason"], "drop_request_succeeded")
+                self.assertEqual(ok["native_return"], 1)
+                self.assertEqual(ok["owner_roster"], [-1]*5)
+                self.assertFalse(a.state.session.player_state.pets)
+                self.assertEqual(a.state.follower.actor, actor)
+                self.assertIn(PREFIX+"2", c.occupancy_registry.query(POS).object_ids)
+                self.assertEqual(ok["tile_object_ids"], [2])
+                self.assertTrue(a.pickup())
+                self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],
+                                 replace(actor, slot=PetSlot(0)))
+                self.assertTrue(a.walk(destination=POS).resolution.moved)
+                a.save("slot")
+                b = FollowCoordinator.continue_game(coordinator(tmp), "slot", OWNER)
+                self.assertEqual(encode_local_runtime_session(a.state.session),
+                                 encode_local_runtime_session(b.state.session))
+
+    def test_local_selection_preservation_and_guard_on_all_slot_pairs(self):
+        from dataclasses import replace
+        from test_pet_recovered25_follow_session import actor as make_actor
+        for target in range(5):
+            for default in range(5):
+                with self.subTest(target=target, default=default), TemporaryDirectory() as tmp:
+                    original = setup().session
+                    p = original.player_state
+                    follower = replace(p.pets[PetSlot(4)], slot=PetSlot(target))
+                    pets = {follower.slot: follower}
+                    if default != target:
+                        pets[PetSlot(default)] = make_actor(default, index=10+default)
+                    session = replace(original, player_state=replace(p, pets=pets,
+                                      default_pet_slot=PetSlot(default)))
+                    c = coordinator(tmp)
+                    a = FollowCoordinator(c, session, OWNER)
+                    before = a.state
+                    objects = dict(c.occupancy_registry.objects)
+                    self.assertEqual(use(a, oid=None, slot=target)["reason"],
+                                     "drop_request_failed")
+                    self.assertIs(a.state, before)
+                    self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                    if default == target:
+                        with self.assertRaisesRegex(ValueError, "selected default"):
+                            use(a, slot=target)
+                        self.assertIs(a.state, before)
+                        self.assertEqual(dict(c.occupancy_registry.objects), objects)
+                        continue
+                    self.assertEqual(use(a, slot=target)["reason"], "drop_request_succeeded")
+                    self.assertEqual(a.state.session.player_state.default_pet_slot,
+                                     PetSlot(default))
+                    self.assertEqual(a.state.session.player_state.pets,
+                                     {PetSlot(default): pets[PetSlot(default)]})
+                    self.assertTrue(a.pickup())
+                    free = next(PetSlot(i) for i in range(5) if i != default)
+                    self.assertEqual(a.state.session.player_state.pets[free],
+                                     replace(follower, slot=free))
+                    self.assertEqual(a.state.session.player_state.pets[PetSlot(default)],
+                                     pets[PetSlot(default)])
+                    self.assertEqual(a.state.session.player_state.default_pet_slot,
+                                     PetSlot(default))
+                    self.assertEqual(dict(c.occupancy_registry.objects), objects)
