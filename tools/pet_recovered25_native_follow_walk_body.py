@@ -26,8 +26,9 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable, *, coordination=False):
-    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+def derive(archive, executable, *, coordination=False, collision=False):
+    assert not collision or coordination
+    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
     from unicorn import x86_const as ux
     _,take,names,starts,cs=setup(archive,executable)
     assert "CHAR_walk" in names[WALK] and sha256(take(WALK,END-WALK)).hexdigest()==WALK_SHA
@@ -35,7 +36,11 @@ def derive(archive, executable, *, coordination=False):
     for section in starts.values():
         ordered=sorted(section)
         for a,b in zip(ordered,ordered[1:]):
-            if names[a]&(HELPERS | ({"CHAR_getCoordinationDir"} if coordination else set())):
+            admitted=HELPERS | ({"CHAR_getCoordinationDir"} if coordination else set())
+            if collision:
+                admitted |= {"CHAR_getSameCoordinateObjects","MAP_getTopObj","OBJECT_getType",
+                             "OBJECT_getIndex","CHECKOBJECT","CHECKOBJECTUSE","CHAR_setInt"}
+            if names[a]&admitted:
                 windows[a]={"end":b,"names":sorted(names[a]),"sha256":sha256(take(a,b-a)).hexdigest()}
     edges={}
     for a,w in windows.items():
@@ -53,6 +58,9 @@ def derive(archive, executable, *, coordination=False):
     cases=CASES if not coordination else CASES[:2]+tuple(
         (f"dir{d}_{'open' if p else 'blocked'}",2,d,0,p)
         for d in range(8) for p in (1,0))
+    if collision:
+        cases=tuple((f'{kind}_dir{d}',2,d,0,int(kind!='terrain'))
+                    for d in (0,1,2,7) for kind in ('empty','inactive','gold','character','terrain'))
     for name,index,direction,mode,walkable in cases:
         cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==2
@@ -63,6 +71,58 @@ def derive(archive, executable, *, coordination=False):
         put(pet+4+8*4,80);put(pet+4+10*4,100,10)
         counter=pet+capture.WORK_OFFSET+86*4
         put(counter,1000)
+        kind=name.split("_")[0] if collision else None
+        expected_objects=[]
+        index_observation=None
+        if collision and kind in ("inactive","gold","character"):
+            # Recover the current original object's actor index field from
+            # the native-placed object, not a descendant structure layout.
+            getter,= [a for a,v in windows.items() if "OBJECT_getIndex" in v["names"]]
+            def read_index(oid):
+                record=placement.OBJECTS+oid*placement.OBJECT_STRIDE
+                read_fields=[]
+                isp=stack+0xC000
+                put(isp,stop,oid)
+                cpu.reg_write(ux.UC_X86_REG_ESP,isp)
+                cpu.reg_write(ux.UC_X86_REG_EFLAGS,2)
+                def read(m,access,addr,size,value,_):
+                    if record<=addr and addr+size<=record+placement.OBJECT_STRIDE:
+                        read_fields.append({"offset":addr-record,"size":size,
+                            "value":int.from_bytes(m.mem_read(addr,size),"little")})
+                def guard(m,addr,size,_):
+                    assert any(lo<=addr and addr+size<=v["end"] for lo,v in windows.items()),hex(addr)
+                def writes(m,access,addr,size,value,_):
+                    assert stack<=addr and addr+size<=stack+0x10000
+                hooks=(cpu.hook_add(UC_HOOK_MEM_READ,read),cpu.hook_add(UC_HOOK_CODE,guard),
+                       cpu.hook_add(UC_HOOK_MEM_WRITE,writes))
+                try:cpu.emu_start(getter,stop,count=2000)
+                finally:
+                    for hook in hooks:cpu.hook_del(hook)
+                assert cpu.reg_read(ux.UC_X86_REG_EIP)==stop
+                return cpu.reg_read(ux.UC_X86_REG_EAX),read_fields
+            original_index,reads=read_index(2)
+            assert original_index==2,reads
+            matches={(row["offset"],row["size"]) for row in reads
+                     if row["value"]==original_index and row["size"]==4}
+            offset,width=tuple(matches)[0] if len(matches)==1 else (None,None)
+            assert offset is not None and offset not in (0,280,284,288),reads
+            index_observation={"original_object":2,"index":original_index,"reads":reads,
+                               "qualified_offset":offset,"width":width}
+            dx,dy=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))[direction]
+            target=mf.TILES+4*((122+dy)*mf.WIDTH+121+dx)
+            assert get(target)[0]==0
+            obj=placement.OBJECTS+placement.OBJECT_STRIDE
+            put(obj,{"inactive":0,"gold":3,"character":1}[kind])
+            put(obj+280,121+dx,122+dy,mf.FLOOR)
+            put(obj+offset,3)
+            if kind=="character":
+                actor_index,seed_reads=read_index(1)
+                assert actor_index==3,seed_reads
+                index_observation.update(target_index=actor_index,target_reads=seed_reads)
+            put(mf.OLD,1,0);put(target,mf.OLD)
+            if kind!="inactive":expected_objects=[1]
+            if kind=="character":
+                put(pool+3*stride,1)
         before=bytes(cpu.mem_read(pool,4*stride))
         obj_before=bytes(cpu.mem_read(placement.OBJECTS,4096))
         tiles_before=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
@@ -72,6 +132,7 @@ def derive(archive, executable, *, coordination=False):
         cpu.reg_write(ux.UC_X86_REG_EFLAGS,2)
         entered=[];boundaries=[];queries=[];trace=[]
         coordinate_requests=[];coordinate_results=[]
+        object_requests=[];object_results=[];direction_writes=[];flag_requests=[]
         def resume(machine,cur,ret,val):
             machine.reg_write(ux.UC_X86_REG_EAX,val&0xffffffff)
             machine.reg_write(ux.UC_X86_REG_ESP,cur+4)
@@ -97,6 +158,37 @@ def derive(archive, executable, *, coordination=False):
                 assert xout!=yout and all(stack<=p<=stack+0x10000-4 for p in (xout,yout))
                 assert not coordinate_requests
                 coordinate_requests.append({"site":ret-5,"args":[d,x,y,scale],"out_pointers":[xout,yout]})
+            if collision and a==4605436 and object_requests:
+                req=object_requests[-1]
+                n=machine.reg_read(ux.UC_X86_REG_EAX)
+                assert n<=128
+                actual=list(get(req["buffer"],n)) if n else []
+                assert actual==expected_objects,(actual,expected_objects)
+                object_results.append(actual)
+            if collision and a==4415760:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,buf,cap,floor,x,y=get(cur,6)
+                assert ret==4605436 and cap==128 and coordinate_results
+                xy=coordinate_results[-1]
+                assert (floor,x,y)==(20,xy["x"],xy["y"])
+                assert stack<=buf<=stack+0x10000-512
+                object_requests.append({"site":ret-5,"buffer":buf,"capacity":cap,"position":[floor,x,y]})
+            if collision and flag_requests and a==flag_requests[-1]["return_site"] and "eax" not in flag_requests[-1]:
+                flag_requests[-1]["eax"]=machine.reg_read(ux.UC_X86_REG_EAX)
+            if collision and a==4383120:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,src,line,actor,flag=get(cur,5)
+                assert actor in (2,3) and 0<=flag<32,(ret,src,line,actor,flag)
+                if actor==3:
+                    flag_requests.append({"site":ret-5,"return_site":ret,"actor":actor,
+                                          "flag":flag,"raw_args":[src,line,actor,flag]})
+            if collision and a==4381936:
+                cur=machine.reg_read(ux.UC_X86_REG_ESP)
+                ret,src,line,actor,field,value=get(cur,6)
+                if (actor,field,value)!=(2,7,direction):
+                    boundaries.append({"kind":"coordinate_or_other_setter_boundary","address":a,
+                                       "return_site":ret,"raw_args":[src,line,actor,field,value]})
+                    machine.emu_stop();return
             if any(lo<=a and a+size<=w["end"] for lo,w in windows.items()):
                 if a in windows:entered.append({"address":a,"names":windows[a]["names"]})
                 return
@@ -128,6 +220,10 @@ def derive(archive, executable, *, coordination=False):
             resume(machine,cur,ret,val)
         def write(machine,access,a,size,value,_):
             if stack<=a and a+size<=stack+0x10000:return
+            if collision and a==pet+4+7*4 and size==4:
+                assert value==direction
+                direction_writes.append({"before":get(a)[0],"after":value})
+                return
             # Stop before admitting any actor/object mutation. The emulation
             # fixture is disposable: a write hook is not a rollback guarantee.
             boundaries.append({"kind":"unadmitted_write","address":a,"size":size,
@@ -154,6 +250,33 @@ def derive(archive, executable, *, coordination=False):
                          "follow_counter_after":get(counter)[0]})
         if coordination:
             outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
+        if collision:
+            outcomes[-1].update(object_requests=object_requests,object_results=object_results,
+                direction_writes=direction_writes,flag_requests=flag_requests,index_observation=index_observation,
+                final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
+                unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
+                    and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+    if collision:
+        assert len(outcomes)==20
+        for c in outcomes:
+            assert not c["error"] and c["object_pool_unchanged"] and c["tile_map_unchanged"],c
+            assert c["unrelated_actor_unchanged"] and c["final_position"]==[20,121,122]
+            assert c["follow_counter_after"]==1000
+            kind=c["name"].split("_")[0]
+            if kind=="terrain":
+                assert not c["object_results"] and c["direction_writes"],c
+            else:
+                assert c["object_results"]==([[1]] if kind in ("gold","character") else [[]]),c
+            if kind in ("empty","inactive","gold"):
+                assert c["boundaries"][0]["kind"]=="coordinate_or_other_setter_boundary",c
+            if kind=="character":
+                assert len(c["flag_requests"])==1 and c["flag_requests"][0]["eax"]==0,c
+                assert c["direction_writes"] and c["boundaries"][0]["names"]==["CHAR_sendWatchEvent"],c
+        return {"schema":"stoneage.pet.recovered25.native_follow_walk_collision.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
+                "scope":"Native target-object enumeration, type/flag reads and direction setter with controlled map passability and synthetic map nodes. Stops before coordinates or unqualified dependencies. No actual movement.",
+                "official_closures":0,"npc_locked":True}
     assert all(c["returned"] and c["eax"]!=0 and c["actor_pool_unchanged"] for c in outcomes[:2])
     if coordination:
         directions={}
@@ -186,5 +309,6 @@ if __name__=="__main__":
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
     p.add_argument("--coordination",action="store_true")
+    p.add_argument("--collision",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision,collision=a.collision),sort_keys=True))
