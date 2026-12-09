@@ -98,7 +98,9 @@ class FollowCoordinator:
         if removed != self._object:
             raise ValueError("follower removal mismatch")
         self._object = None
-        self._state = new
+        # The coordinator owns only its transient follower links. Vacated
+        # empty cells are not live objects and must not accumulate in memory.
+        self._state = replace(new,tile_objects={p:ids for p,ids in new.tile_objects.items() if ids})
         self._check()
         return True
 
@@ -119,8 +121,8 @@ class FollowCoordinator:
 
         Only same-floor ordinary motion. Shared collision/router and transient
         occupancy remain authoritative; warp and active persistence stay locked.
-        A zero-initialized local counter is a reconstruction choice, not a
-        claim about original placement initialization. No party path inferred.
+        Original field86 placement and manual pickup resets are source-backed
+        by PR #573. No party path inferred; active persistence remains separate.
         """
         self._check()
         if type(map_objmove_ok) is not bool or type(follower_map_objmove_ok) is not bool:
@@ -132,9 +134,9 @@ class FollowCoordinator:
         if f is None:
             self._state=replace(state,session=owner_walk.session)
             self._check()
-            return FollowWalkResult(owner_walk,"absent")
+            return FollowWalkResult(replace(owner_walk,session=self._state.session),"absent")
         if not owner_walk.resolution.moved:
-            return FollowWalkResult(owner_walk,"owner_blocked",counter_after=f.walk_count)
+            return FollowWalkResult(replace(owner_walk,session=self._state.session),"owner_blocked",counter_after=f.walk_count)
         pos=owner_walk.session.player_position
         if (owner_walk.resolution.warp_triggered or pos!=destination
                 or pos.floor_id!=f.placement.position.floor_id):
@@ -145,12 +147,12 @@ class FollowCoordinator:
         if target is None:
             self._state=new
             self._check()
-            return FollowWalkResult(owner_walk,"adjacent",counter_after=f.walk_count)
+            return FollowWalkResult(replace(owner_walk,session=self._state.session),"adjacent",counter_after=f.walk_count)
         topo=self.coordinator.topology
         if not topo.is_valid_position(target):
             self._state=new
             self._check()
-            return FollowWalkResult(owner_walk,"follower_bounds",target,counter_after=f.walk_count)
+            return FollowWalkResult(replace(owner_walk,session=self._state.session),"follower_bounds",target,counter_after=f.walk_count)
         if topo.active_warp_at(target) is not None:
             raise ValueError("follower warp-cell behavior not source-qualified")
         reg=self.coordinator.occupancy_registry
@@ -162,11 +164,13 @@ class FollowCoordinator:
         if not layered.decision.allowed or not follower_map_objmove_ok:
             self._state=new
             self._check()
-            return FollowWalkResult(owner_walk,"follower_blocked",target,
+            return FollowWalkResult(replace(owner_walk,session=self._state.session),"follower_blocked",target,
                                     layered.decision,f.walk_count)
         oid=f.placement.object_id
         tiles=dict(state.tile_objects)
-        tiles[origin]=tuple(v for v in tiles[origin] if v!=oid)
+        remaining=tuple(v for v in tiles[origin] if v!=oid)
+        if remaining:tiles[origin]=remaining
+        else:del tiles[origin]
         tiles[target]=tiles.get(target,())+(oid,)
         count=f.walk_count+1
         threshold=count>1000
@@ -176,6 +180,8 @@ class FollowCoordinator:
         recalled=False
         if threshold:
             new,recalled=pickup_follower(new)
+            if recalled:
+                new=replace(new,tile_objects={p:ids for p,ids in new.tile_objects.items() if ids})
         # Compute and validate the value projection before mutating the registry.
         self.coordinator._validate_session(new.session)
         try:
@@ -192,7 +198,7 @@ class FollowCoordinator:
             self._object=old_obj
             self._state=state
             raise
-        return FollowWalkResult(owner_walk,
+        return FollowWalkResult(replace(owner_walk,session=self._state.session),
                     "recalled" if recalled else "recall_refused" if threshold else "moved",
                     target,layered.decision,0 if threshold else count,recalled)
 

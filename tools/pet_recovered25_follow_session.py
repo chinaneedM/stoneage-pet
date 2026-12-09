@@ -55,8 +55,8 @@ class Placement:
 class Follower:
     actor: PetActor
     placement: Placement
-    # Local transient initialization only; historical placement reset and
-    # active-follow save format are not asserted by the movement evidence.
+    # Recovered25 original field86: successful placement and pickup reset to
+    # zero (native count lifecycle, PR #573). Keep transient; no active save.
     walk_count: int = 0
 
     def __post_init__(self):
