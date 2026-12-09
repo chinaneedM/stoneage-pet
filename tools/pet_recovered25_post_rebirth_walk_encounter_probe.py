@@ -138,7 +138,9 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
         assert award==stack.enemy_exp_runtime.spawn_reward(spawn)==enemy.reward_exp
         assert result.after.pending_exp_by_participant_id["player"]==0
         ai_delta=result.after.pending_pet_variable_ai_by_participant_id[actor]
-        assert ai_delta==20
+        from tools.stoneage_battle_core_model import PET_HIGHER_ENEMY_KILL_VARIABLE_AI_DELTA, PET_KILL_VARIABLE_AI_DELTA
+        expected_ai_delta=(PET_HIGHER_ENEMY_KILL_VARIABLE_AI_DELTA if enemy.level>ally.level else PET_KILL_VARIABLE_AI_DELTA)
+        assert ai_delta==expected_ai_delta
         level=pet.state["level"]; remainder=award
         while remainder>=masters.exp.threshold(level):
             remainder-=masters.exp.threshold(level);level+=1
@@ -163,6 +165,7 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
             learned_attack_skill=skill,level_after=level,remaining_exp=remainder,levels_gained=gains,
             rebirth_identity_preserved=True,actual_save_reload=True,prior_save_unchanged=True,
             controlled_battle_rolls=True,controlled_enemy_wait=True,
+            kill_loyalty_delta=ai_delta,expected_kill_loyalty_delta=expected_ai_delta,
             terminal_victory=True,continuous_walk_battle_settlement=True)
         return report
 
