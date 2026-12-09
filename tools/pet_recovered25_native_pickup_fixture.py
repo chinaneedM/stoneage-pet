@@ -234,10 +234,24 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
                 assert not controlled_logs and len(talk_calls)==1
                 assert STACK<=cur<=STACK+STACK_SIZE-52
                 words=list(get(cur+4,12))
-                assert words[:5]==[rec(OWNER)+strings,rec(OWNER)+strings+128,rec(PET)+strings,0,5868689]
+                # Existing fixtures seed zero here. A moved follower carries
+                # nonzero actor data (including level). Keep the other four
+                # exact pointer/constant checks, and verify the fourth word
+                # against the explicitly seeded original actor field8.
+                # The hypothesis must pass on original execution; do not
+                # silently accept an arbitrary logging argument.
+                expected_word=get(rec(PET)+4+8*4)[0] if moved_shared else 0
+                expected_words=[rec(OWNER)+strings,rec(OWNER)+strings+128,rec(PET)+strings,expected_word,5868689]
+                assert words[:5]==expected_words,{"actual":words,"expected_prefix":expected_words,"moved_shared":moved_shared,"position":[px,py]}
+                if moved_shared:
+                    callops,_,_=decoded_edges(cs,take(PICKUP[0],PICKUP[1]-PICKUP[0]),PICKUP[0],set(names))
+                    ci=next(i for i,op in enumerate(callops) if op.address==ret-5)
+                    from tools.pet_recovered25_native_pickup_boundary import summarize
+                    controlled_log_setup=[summarize(op) for op in callops[max(0,ci-48):ci+1]]
                 # Capture full stack words; only the observed leading five
                 # are qualified here, not an inferred complete LogPet ABI.
                 controlled_logs.append({"site":ret-5,"raw_stack_words":words,"controlled_return":status_return})
+                if moved_shared:controlled_logs[-1].update(expected_prefix=expected_words,caller_setup=controlled_log_setup)
                 label,value="controlled_pickup_log",status_return
             elif post_log and addr==4661136 and ret==4678791 and "CHAR_talkToCli" in aliases:
                 assert full and not writes and not delete_calls and args[:4]==[OWNER,-1,5868712,4]
