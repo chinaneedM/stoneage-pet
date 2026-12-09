@@ -173,10 +173,15 @@ def derive(archive, executable, *, coordination=False, collision=False):
                 assert (floor,x,y)==(20,xy["x"],xy["y"])
                 assert stack<=buf<=stack+0x10000-512
                 object_requests.append({"site":ret-5,"buffer":buf,"capacity":cap,"position":[floor,x,y]})
+            if collision and flag_requests and a==flag_requests[-1]["return_site"] and "eax" not in flag_requests[-1]:
+                flag_requests[-1]["eax"]=machine.reg_read(ux.UC_X86_REG_EAX)
             if collision and a==4383120:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
-                ret,actor,flag=get(cur,3)
-                if actor==3:flag_requests.append({"site":ret-5,"actor":actor,"flag":flag})
+                ret,src,line,actor,flag=get(cur,5)
+                assert actor in (2,3) and 0<=flag<32,(ret,src,line,actor,flag)
+                if actor==3:
+                    flag_requests.append({"site":ret-5,"return_site":ret,"actor":actor,
+                                          "flag":flag,"raw_args":[src,line,actor,flag]})
             if collision and a==4381936:
                 cur=machine.reg_read(ux.UC_X86_REG_ESP)
                 ret,src,line,actor,field,value=get(cur,6)
@@ -265,7 +270,8 @@ def derive(archive, executable, *, coordination=False, collision=False):
             if kind in ("empty","inactive","gold"):
                 assert c["boundaries"][0]["kind"]=="coordinate_or_other_setter_boundary",c
             if kind=="character":
-                assert c["flag_requests"],c
+                assert len(c["flag_requests"])==1 and c["flag_requests"][0]["eax"]==0,c
+                assert c["direction_writes"] and c["boundaries"][0]["names"]==["CHAR_sendWatchEvent"],c
         return {"schema":"stoneage.pet.recovered25.native_follow_walk_collision.r1",
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
                 "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
