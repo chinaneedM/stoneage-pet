@@ -270,3 +270,29 @@ jobs:
           name: pet-native-follow-walk-real-return
           path: /tmp/derived/pet-native-follow-walk-real-return.json
           if-no-files-found: ignore
+
+      - name: Join actual native walk return to original follow counter tail
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --caller-tail >/tmp/derived/pet-native-follow-caller-tail.json
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-caller-tail.json').read_bytes()
+          r=json.loads(raw)
+          rows=[c for group in r['cases'] for c in group['tails']]
+          assert len(rows)==68
+          assert sum(bool(c['pickup_boundary']) for c in rows)==16
+          assert sum(c['entry']=='direction_minus_one' for c in rows)==4
+          print("Caller tails",len(rows),"pickup boundaries",sum(bool(c['pickup_boundary']) for c in rows))
+          print("Report bytes",len(raw),"SHA256",hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-caller-tail
+          path: /tmp/derived/pet-native-follow-caller-tail.json
+          if-no-files-found: ignore

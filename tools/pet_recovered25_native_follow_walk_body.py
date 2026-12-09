@@ -26,7 +26,110 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False):
+def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacency=False):
+    """Resume authenticated original caller instructions on the same actor state.
+
+    Actual CHAR_walk return is captured by the existing native fixture. The
+    caller frame/registers and seed are controlled; this is not a direct
+    execution of the original caller's entire entry or its CALL instruction.
+    The pickup body is an explicit stop, not a simulated success.
+    """
+    from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
+    from unicorn import x86_const as ux
+    pool,stack,stride=placement.POOL,placement.STACK,capture.CHAR_STRIDE
+    pet=pool+placement.PET*stride
+    counter=pet+capture.WORK_OFFSET+86*4
+    def get(a,n=1):return struct.unpack("<"+"i"*n,bytes(cpu.mem_read(a,n*4)))
+    def put(a,*v):cpu.mem_write(a,struct.pack("<"+"i"*len(v),*v))
+    raw=(Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-follow-watch-r2.json").read_bytes()
+    assert sha256(raw).hexdigest()=="3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f"
+    watch=json.loads(raw)["walk_static"]
+    lo,hi=watch["start"],watch["end"]
+    body=take(lo,hi-lo)
+    assert sha256(body).hexdigest()==watch["sha256"]
+    ops,end,edge_list=decoded_edges(cs,body,lo,set(names))
+    assert end==hi
+    by={x.address:x for x in ops}
+    edges={(e["target"],e["site"]+5) for e in edge_list if e["kind"]=="call"}
+    native={a:w for a,w in windows.items() if set(w["names"]) & {
+        "CHAR_getWorkInt","CHAR_setWorkInt","CHAR_CHECKINDEX"}}
+    assert {4382144,4382256}<=set(native)
+    assert "CHAR_pickupFollowPet" in names[4677264]
+    old=get(counter)[0]
+    results=[]
+    for start,walk_return_site,exit_site,pickup_ret in (
+        (4612821,4612848,4612257,4613026),(4613606,4613629,4613637,4614000)):
+        assert by[start].mnemonic=="cmp" and by[walk_return_site].mnemonic=="test"
+        assert (4677264,pickup_ret) in edges
+        allowed={i.address for i in ops if
+            (start<=i.address<=4613026 if start==4612821 else
+             start<=i.address<=4613631 or 4613830<=i.address<=4614000)}
+        for seed in (999,1000):
+            put(counter,seed)
+            before=bytes(cpu.mem_read(pool,4*stride))
+            obj=bytes(cpu.mem_read(placement.OBJECTS,4096))
+            tiles=bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))
+            sp=stack+0xC000
+            cpu.mem_write(sp,b"\0"*32)
+            for reg,val in ((ux.UC_X86_REG_ESP,sp),(ux.UC_X86_REG_EBP,stack+0xD000),
+                (ux.UC_X86_REG_EBX,placement.PET),(ux.UC_X86_REG_EDI,placement.OWNER),
+                (ux.UC_X86_REG_ESI,placement.OWNER),(ux.UC_X86_REG_EAX,actual_return&0xffffffff),
+                (ux.UC_X86_REG_EFLAGS,2)):
+                cpu.reg_write(reg,val)
+            trace=[];requests=[];writes=[];pickup=[]
+            def guard(m,a,size,_):
+                if a==exit_site:m.emu_stop();return
+                assert len(trace)<1000
+                trace.append(a)
+                if a==4677264:
+                    cur=m.reg_read(ux.UC_X86_REG_ESP)
+                    ret,owner,actor=get(cur,3)
+                    assert (ret,owner,actor)==(pickup_ret,placement.OWNER,placement.PET)
+                    assert (a,ret) in edges and not pickup
+                    pickup.append({"return_site":ret,"owner":owner,"actor":actor,"counter":get(counter)[0]})
+                    m.emu_stop();return
+                if a in (4382144,4382256):
+                    cur=m.reg_read(ux.UC_X86_REG_ESP)
+                    ret,src,line,actor,field=get(cur,5)
+                    assert (a,ret) in edges and src==5864008 and actor==placement.PET and field==86
+                    req={"address":a,"return_site":ret,"line":line,"actor":actor,"field":field}
+                    if a==4382256:req["value"]=get(cur+20)[0]
+                    requests.append(req)
+                assert a in allowed or any(lo<=a and a+size<=w["end"] for lo,w in native.items()),(hex(a),start)
+            def write(m,access,a,size,value,_):
+                if stack<=a and a+size<=stack+0x10000:return
+                assert a==counter and size==4 and requests and requests[-1]["address"]==4382256
+                assert value&0xffffffff==requests[-1]["value"]
+                writes.append({"before":get(counter)[0],"after":value})
+            hooks=(cpu.hook_add(UC_HOOK_CODE,guard),cpu.hook_add(UC_HOOK_MEM_WRITE,write))
+            try:cpu.emu_start(start if adjacency else walk_return_site,0,count=2000)
+            finally:
+                for hook in hooks:cpu.hook_del(hook)
+            endpoint=cpu.reg_read(ux.UC_X86_REG_EIP)
+            success=not adjacency and actual_return==0
+            expected=seed+1 if success else seed
+            if success and expected>1000:
+                assert endpoint==4677264 and get(counter)[0]==0 and len(pickup)==1
+                assert [x["after"] for x in writes]==[1001,0]
+            else:
+                assert endpoint==exit_site and not pickup and get(counter)[0]==expected
+                assert [x["after"] for x in writes]==([expected] if success else [])
+            if success:assert len(requests)==(4 if expected>1000 else 3)
+            else:assert not requests
+            assert bytes(cpu.mem_read(placement.OBJECTS,4096))==obj
+            assert bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))==tiles
+            final=get(counter)[0]
+            put(counter,seed)
+            assert bytes(cpu.mem_read(pool,4*stride))==before
+            results.append({"caller":start,"entry":"direction_minus_one" if adjacency else "post_actual_walk_return",
+                "actual_walk_return":None if adjacency else actual_return,"seed":seed,"counter_after":final,
+                "endpoint":endpoint,"requests":requests,"writes":writes,"pickup_boundary":pickup,"trace":trace})
+    put(counter,old)
+    return results
+
+
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False, caller_tail=False):
+    assert not caller_tail or real_return
     assert not real_return or complete_walk
     assert not complete_walk or joined_move
     assert not collision or coordination
@@ -64,6 +167,7 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
     owner=pool+placement.OWNER*stride
     stop=stack+0x100
     outcomes=[]
+    tail_outcomes=[]
     cases=CASES if not coordination else CASES[:2]+tuple(
         (f"dir{d}_{'open' if p else 'blocked'}",2,d,0,p)
         for d in range(8) for p in (1,0))
@@ -499,6 +603,11 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+        if caller_tail:
+            assert returned and not boundaries and error is None
+            tail_outcomes.append({"walk_case":name,"tails":replay_caller_tail(cpu,take,names,cs,windows,outcomes[-1]["eax"])})
+            if len(outcomes)==1:
+                tail_outcomes.append({"walk_case":None,"tails":replay_caller_tail(cpu,take,names,cs,windows,-1,adjacency=True)})
     if real_return:
         assert len(outcomes)==16
         for c in outcomes:
@@ -515,6 +624,12 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 assert c["workchar_after"]==c["workchar_seed"] and not c["workchar_writes"],c
                 assert len(c["fd_requests"])==1 and c["target_after"]==c["target_before"]+[2],c
                 assert c["source_after"]==[],c
+        if caller_tail:
+            assert len(tail_outcomes)==17 and sum(len(x["tails"]) for x in tail_outcomes)==68
+            return {"schema":"stoneage.pet.recovered25.native_follow_caller_tail.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "cases":tail_outcomes,"scope":"Actual native CHAR_walk results fed to authenticated original caller return branches on the same disposable actor/map state; controlled caller registers/frame and counter seeds; separate direction -1 path; original pickup entry only. Not full original caller entry or direct caller CALL integration.",
+                    "official_closures":0,"npc_locked":True}
         return {"schema":"stoneage.pet.recovered25.native_follow_walk_real_return.r1",
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
                 "walk_sha256":WALK_SHA,"helper_windows":windows,"cases":outcomes,
@@ -619,5 +734,7 @@ if __name__=="__main__":
     p.add_argument("--joined-move",action="store_true")
     p.add_argument("--complete-walk",action="store_true")
     p.add_argument("--real-return",action="store_true")
+    p.add_argument("--caller-tail",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk or a.real_return,collision=a.collision or a.joined_move or a.complete_walk or a.real_return,joined_move=a.joined_move or a.complete_walk or a.real_return,complete_walk=a.complete_walk or a.real_return,real_return=a.real_return),sort_keys=True))
+    if a.caller_tail:a.real_return=True
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk or a.real_return,collision=a.collision or a.joined_move or a.complete_walk or a.real_return,joined_move=a.joined_move or a.complete_walk or a.real_return,complete_walk=a.complete_walk or a.real_return,real_return=a.real_return,caller_tail=a.caller_tail),sort_keys=True))
