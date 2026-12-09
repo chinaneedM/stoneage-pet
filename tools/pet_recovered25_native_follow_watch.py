@@ -94,7 +94,7 @@ def derive(archive,executable):
     stride,work=capture.CHAR_STRIDE,capture.WORK_OFFSET
     owner=forward.POOL+OWNER*stride;pet=forward.POOL+PET*stride
     stack=forward.STACK;stack_size=0x10000;stop=forward.STOP
-    def trial(elapsed,*,actor_type=1):
+    def trial(elapsed,*,actor_type=1,owner_work83=OWNER):
         cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,
                          shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==PET
@@ -112,6 +112,9 @@ def derive(archive,executable):
         # Native placement fixture did not initialize character kinds. This
         # explicit environmental fixture is separate from native ownership.
         put(owner+4+54*4,actor_type);put(pet+4+54*4,3)
+        # R1 observed exact watch read of pet work83 and invalid index 0.
+        # Explicit fixture owner binding; do not claim native placement wrote it.
+        put(pet+work+83*4,owner_work83)
         placed_time=get(pet+160)[0]
         assert placed_time==123456789
         put(CLOCK,placed_time+elapsed)
@@ -181,16 +184,18 @@ def derive(archive,executable):
                     error=execute(ret)
             except Exception as exc:
                 error=type(exc).__name__+": "+str(exc)
-        return {"elapsed":elapsed,"controlled_mover_kind":actor_type,
+        return {"elapsed":elapsed,"controlled_mover_kind":actor_type,"controlled_owner_work83":owner_work83,
                 "native_placement_return":placed["native_return"],"before_type_fixture":before_type,
                 "before_watch":before,"clock_value":placed_time+elapsed,"native_calls":calls,
                 "controlled_dependencies":controlled,"watch_actor_writes":writes,"boundaries":boundaries,
                 "pickup_requests":pickup_request,"at_pickup":at_pickup,"native_pickup":inverse,
                 "original_caller_resumed":resumed,"after":snapshot(),"error":error,
                 "watch_returned":cpu.reg_read(UC_X86_REG_EIP)==stop and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and not error and not boundaries}
-    cases={str(t):trial(t) for t in (0,3599,3600,3601,35999999,36000000,36000001)}
+    cases={str(t):trial(t) for t in (0,3599,3600,3601,35999999,36000000)}
+    cases["invalid_owner_after_3600"]=trial(3600,owner_work83=0)
     cases["nonplayer_after_3600"]=trial(3600,actor_type=3)
-    return {"schema":"stoneage.pet.recovered25.native_follow_watch.r1",
+    return {"schema":"stoneage.pet.recovered25.native_follow_watch.r2",
+            "prior_r1":{"artifact_id":16250156871,"raw_blob":"8a4674358a15e574b4650dbb1d23b2b3dc4e2221","raw_sha256":"97e7130d9d03bf4f0d56cd574f1865e1d67067b435bbc1b8a5067c3ac722bb7f","normal_returns":3,"invalid_owner_work83":0},
             "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
             "descendant_comparison_sha256":sha256(SOURCE_COMPARISON.read_bytes()).hexdigest(),
             "watch_static":watch,"walk_static":walk,"logout_static":logout,"cases":cases,
