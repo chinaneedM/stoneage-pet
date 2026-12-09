@@ -1,0 +1,40 @@
+{
+  "schema": "stoneage.pet.recovered25.post_rebirth_battle.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 607,
+    "head": "9f7c03a55aa624d5c563a5bb7e4968a42c05e309",
+    "merge": "b10f541071287a7e36b8bd8c8adde01601c55d40",
+    "run": 48360917656,
+    "job": 148506902732,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-post-rebirth-battle-r1.json",
+    "blob": "12015a27d83abd7144072b1c9cddf18edb979940",
+    "artifact_id": 16312353846,
+    "zip_bytes": 571,
+    "zip_sha256": "ee0831f4abb797917eaeed89ccf20dd97bee212d025dbda0c54680fa6ff5d68f",
+    "member_bytes": 744,
+    "member_sha256": "86cd78476caed04a2ba0cdce94bf6cb0e455e415b03ec2ff6b323bce28cf9b13"
+  },
+  "verification": "Actual ZIP downloaded; SHA256 matches GitHub digest; CRC passed; member SHA256 matches job log; raw Git blob computed independently.",
+  "findings": {
+    "template": 2,
+    "rebirth_count": 1,
+    "enemy_variant": 120,
+    "enemy_level": 3,
+    "rounds": 6,
+    "total_damage": 30,
+    "experience": 3,
+    "level_after": 2,
+    "remaining_exp": 1,
+    "rebirth_identity_preserved": true,
+    "actual_save_reload": true,
+    "prior_save_unchanged": true
+  },
+  "limits": "Recovered25 reconstructed local runtime, not original native full process. Controlled pre-rebirth EXP, encounter placement, group/birth and combat rolls; enemy waits; no natural route replay or natural second rebirth. No official acquisition promotion. Exact main push CI not established.",
+  "next": "Integrate a source-admitted return from rebirth to a reachable natural encounter if existing path/runtime evidence permits; prioritize genuine battle counterattack and survivor/defeat behavior for the reborn pet, reusing the accepted source encounter and settlement. Do not repeat the fixed enemy-wait victory probe. Helper401 acquisition remains blocked until a concrete external event binding or independently sourced grant is found; retain second natural rebirth gap. PET active, NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
