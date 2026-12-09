@@ -742,7 +742,10 @@ class FollowMovementCandidateTest(unittest.TestCase):
             self.assertEqual(c.persistence.load("before"),old_file)
             self.assertEqual(c.occupancy_registry.objects,{"fixture:other":unrelated})
             a.save("completed")
-            fresh=FollowCoordinator.continue_game(coordinator(tmp),"completed",OWNER)
+            # Reopen with the identical topology, not the default 130x130 fixture.
+            fresh_coordinator=coordinator(tmp)
+            fresh_coordinator.stack.world_adapter.topology=c.topology
+            fresh=FollowCoordinator.continue_game(fresh_coordinator,"completed",OWNER)
             self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(a.state.session))
 
     def test_manual_recall_replacement_count_reset_without_seeding(self):
