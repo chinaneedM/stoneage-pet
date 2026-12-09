@@ -19,6 +19,8 @@ CLEANUP = (4441616, 4441696, "0d2b40171c96085d3ad59f28ee178e012deb0c39c60946f0de
 CASES = ("serializer_empty", "rewrite_denied", "existing_then_rewrite", "write_and_close_error")
 NATIVE = {
     "CHAR_CharaDelete", "CHAR_ObjectDelete", "endObjectOne", "MAP_removeObj",
+    "CHAR_endCharOneArray", "CHAR_endCharData", "CHAR_getCharPointer",
+    "CHAR_removeHaveItem", "CHAR_removeHavePoolItem",
     "CHAR_CHECKINDEX", "CHAR_getInt", "CHAR_getIntStrict", "CHAR_getWorkInt",
     "OBJECT_getType", "OBJECT_getIndex", "OBJECT_getFloor", "OBJECT_getX", "OBJECT_getY",
     "CHECKOBJECT", "CHECKOBJECTUSE",
@@ -122,6 +124,10 @@ def observe(archive, executable):
                 freed.append(first)
                 result = 0
             elif "CHAR_sendCDArroundChar_Main" in aliases and words(sp+4, 4) == (20, 121, 122, 2):
+                result = 0
+            elif "ITEM_endExistItemsOne" in aliases and first in (0, 0xFFFFFFFF):
+                # Item table access remains controlled. The fixture's untouched
+                # inventory words are zero, not attributed to an original pet.
                 result = 0
             elif "getreent" in aliases:
                 result = stack+0x200
