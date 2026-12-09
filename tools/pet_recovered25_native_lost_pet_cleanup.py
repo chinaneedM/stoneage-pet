@@ -27,7 +27,7 @@ NATIVE = {
 }
 
 
-def observe(archive, executable):
+def observe(archive, executable, *, post_cleanup_pickup=False):
     from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
@@ -175,7 +175,7 @@ def observe(archive, executable):
                 "calls": calls, "writes": writes, "controlled": controlled, "stops": stops, "error": error,
                 "freed_node_requests": freed, "before": before, "after": snapshot()}
 
-    result = save.observe(archive, executable, cleanup_observer=cleanup, selected_cases=CASES)
+    result = save.observe(archive, executable, cleanup_observer=cleanup, selected_cases=CASES, post_cleanup_pickup=post_cleanup_pickup)
     for label, case in result["cases"].items():
         old = previous["cases"][label]
         if (case["lost_pet_probe"], case["before_lost_pet_save"], case["after_lost_pet_save"],
@@ -184,6 +184,8 @@ def observe(archive, executable):
             raise ValueError(f"Original save or caller boundary diverged for {label}")
     result.update(schema="stoneage.pet.recovered25.native_lost_pet_cleanup.r1", baseline_sha256=BASELINE_SHA,
                   cleanup_windows=fingerprints, scope="Original watch, save and admitted cleanup bodies run on one isolated fixture per case. File functions, notices, logs and release notifications are controlled; no live world or actual persistence.")
+    if post_cleanup_pickup:
+        result.update(schema="stoneage.pet.recovered25.native_post_cleanup_pickup.r1", scope="Original watcher and cleanup followed by an explicitly invoked original implicit pickup on the same actor/map fixture. The automatic owner-action trigger, actual file persistence and live deployment remain unverified.")
     return result
 
 
@@ -191,5 +193,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--exe", type=Path, required=True)
+    parser.add_argument("--post-cleanup-pickup", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(observe(args.archive, args.exe), sort_keys=True))
+    print(json.dumps(observe(args.archive, args.exe, post_cleanup_pickup=args.post_cleanup_pickup), sort_keys=True))

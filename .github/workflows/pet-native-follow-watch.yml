@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_follow_watch.py'
+      - 'tools/pet_recovered25_native_movement_comparison.py'
+      - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'tools/pet_recovered25_native_lost_pet_save.py'
       - 'tools/pet_recovered25_native_lost_pet_cleanup.py'
@@ -244,4 +246,46 @@ jobs:
         with:
           name: pet-native-lost-pet-cleanup
           path: /tmp/derived/pet-native-lost-pet-cleanup.json
+          if-no-files-found: ignore
+
+      - name: Replay original movement comparison boundaries
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_movement_comparison --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-movement-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-native-movement-comparison
+          path: /tmp/derived/pet-native-movement-comparison.json
+          if-no-files-found: error
+      - name: Invoke original implicit pickup after completed watcher cleanup
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_lost_pet_cleanup --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --post-cleanup-pickup >/tmp/derived/pet-native-post-cleanup-pickup.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-post-cleanup-pickup.json').read_bytes())
+          assert len(r['cases'])==4
+          for label, c in r['cases'].items():
+              p=c['post_cleanup_pickup']
+              print(label,p['returned'],p['eax'],p['follower_after'],p['writes'],p['stops'],p['error'])
+              assert c['watch_returned'] and c['cleanup_probe']['returned']
+              assert p['returned'] and not (p['stops'] or p['error'])
+              assert p['initial_follower']==2 and p['follower_after']==-1 and p['eax']==0
+              assert p['initial_roster']==p['roster_after']
+              assert p['initial_tile_chain']==p['tile_chain']==[] and p['object_type_after']==0
+              assert not (p['map_writes'] or p['object_writes'] or p['delete_calls'] or p['map_calls'] or p['serial_writes'])
+              assert p['unrelated_records_unchanged'] and p['unrelated_map_unchanged'] and p['unrelated_node_bytes_unchanged'] and p['unrelated_object_bytes_unchanged'] and p['map_records_unchanged']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-post-cleanup-pickup
+          path: /tmp/derived/pet-native-post-cleanup-pickup.json
           if-no-files-found: ignore

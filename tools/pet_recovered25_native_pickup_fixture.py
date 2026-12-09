@@ -67,7 +67,9 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
     sentinel=mf.NODES+0x300
 
     def trial(*, actor=OWNER, selector=PET, follower=PET, full=False, mismatch=False,
-              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41, status_return=0, shared=None):
+              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41, status_return=0, shared=None, stale_after_cleanup=False):
+        if stale_after_cleanup and (shared is None or selector != -1):
+            raise ValueError("Stale cleanup mode requires the existing machine and implicit pickup")
         target_obj=2
         actor_count=ACTORS if shared is None else 4
         cpu = shared if shared is not None else Uc(UC_ARCH_X86,UC_MODE_32)
@@ -139,7 +141,10 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             roster=list(get(rec(OWNER)+ROSTER,5));follower=get(rec(OWNER)+work+0x74*4)[0]
             target_obj=get(rec(PET)+work+0x46*4)[0]
             assert follower==PET and 0<=target_obj<4 and target_obj!=1
-            assert get(objbase+target_obj*objstride)[0]!=0
+            if stale_after_cleanup:
+                assert get(rec(PET))[0] == 0 and get(objbase+target_obj*objstride)[0] == 0 and get(tile)[0] == 0
+            else:
+                assert get(objbase+target_obj*objstride)[0]!=0
             assert get(objbase+target_obj*objstride+280,3)==(121,122,mf.FLOOR)
             assert get(rec(PET)+20,3)==(mf.FLOOR,121,122)
             assert PET not in roster and -1 in roster
@@ -338,7 +343,7 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             result.update(identity_variant=identity_variant,notice_return=notice_return,
                           serial_before=serial_seed.decode("ascii"),serial_after=cstring(rec(PET)+strings+384).decode("ascii"),
                           serial_counter_before=serial_counter,serial_counter_after=get(0x5ab4e0)[0],serial_writes=serial_writes,serial_adapters=serial_adapters,
-                          initial_tile_chain=[1,target_obj] if occupied else [target_obj],tile_chain=chain,
+                          initial_tile_chain=[] if stale_after_cleanup else [1,target_obj] if occupied else [target_obj],tile_chain=chain,
                           object_type_after=get(objbase+target_obj*objstride)[0],map_calls=map_calls,delete_calls=delete_calls,
                           object_writes=obj_writes,map_writes=map_writes,freed=freed,
                           unrelated_map_unchanged=initial_map[:4*tile_index]==final_map[:4*tile_index] and initial_map[4*(tile_index+1):]==final_map[4*(tile_index+1):],

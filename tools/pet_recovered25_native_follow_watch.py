@@ -94,7 +94,7 @@ def derive(archive,executable,*,return_trial=False):
     stride,work=capture.CHAR_STRIDE,capture.WORK_OFFSET
     owner=forward.POOL+OWNER*stride;pet=forward.POOL+PET*stride
     stack=forward.STACK;stack_size=0x10000;stop=forward.STOP
-    def trial(elapsed,*,actor_type=1,owner_work83=OWNER,lost_observer=None,cleanup_observer=None):
+    def trial(elapsed,*,actor_type=1,owner_work83=OWNER,lost_observer=None,cleanup_observer=None,post_cleanup_pickup=False):
         cpu,placed=place(native_object=True,map_mode="empty",notice_return=0,
                          shared_mode=True,initial_slot=4)
         assert placed["native_return"]==1 and placed["owner_follow_work"]==PET
@@ -215,13 +215,18 @@ def derive(archive,executable,*,return_trial=False):
                         boundaries.clear()
                         error = execute(cleanup_boundary["return_site"])
                         extra["watch_resumed_after_cleanup"] = True
-        return {"elapsed":elapsed,"controlled_mover_kind":actor_type,"controlled_owner_work83":owner_work83,
+        result = {"elapsed":elapsed,"controlled_mover_kind":actor_type,"controlled_owner_work83":owner_work83,
                 "native_placement_return":placed["native_return"],"before_type_fixture":before_type,
                 "before_watch":before,"clock_value":placed_time+elapsed,"native_calls":calls,
                 "controlled_dependencies":controlled,"watch_actor_writes":writes,"boundaries":boundaries,
                 "pickup_requests":pickup_request,"at_pickup":at_pickup,"native_pickup":inverse,
                 "original_caller_resumed":resumed,"after":snapshot(),"error":error,
                 "watch_returned":cpu.reg_read(UC_X86_REG_EIP)==stop and cpu.reg_read(UC_X86_REG_ESP)==sp+4 and not error and not boundaries, **extra}
+        if post_cleanup_pickup:
+            if not result["watch_returned"] or not result.get("cleanup_probe", {}).get("returned"):
+                raise ValueError("Post-cleanup pickup requires an actual returned original watcher")
+            result["post_cleanup_pickup"] = collect(shared=cpu, selector=-1, stale_after_cleanup=True)
+        return result
     if return_trial:
         return trial
     cases={str(t):trial(t) for t in (0,3599,3600,3601,35999999,36000000)}
