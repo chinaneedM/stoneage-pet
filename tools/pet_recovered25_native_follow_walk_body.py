@@ -28,7 +28,7 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
 
 def derive(archive, executable, *, coordination=False, collision=False):
     assert not collision or coordination
-    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
     from unicorn import x86_const as ux
     _,take,names,starts,cs=setup(archive,executable)
     assert "CHAR_walk" in names[WALK] and sha256(take(WALK,END-WALK)).hexdigest()==WALK_SHA
@@ -73,13 +73,52 @@ def derive(archive, executable, *, coordination=False, collision=False):
         put(counter,1000)
         kind=name.split("_")[0] if collision else None
         expected_objects=[]
+        index_observation=None
         if collision and kind in ("inactive","gold","character"):
+            # Recover the current original object's actor index field from
+            # the native-placed object, not a descendant structure layout.
+            getter,= [a for a,v in windows.items() if "OBJECT_getIndex" in v["names"]]
+            def read_index(oid):
+                record=placement.OBJECTS+oid*placement.OBJECT_STRIDE
+                read_fields=[]
+                isp=stack+0xC000
+                put(isp,stop,oid)
+                cpu.reg_write(ux.UC_X86_REG_ESP,isp)
+                cpu.reg_write(ux.UC_X86_REG_EFLAGS,2)
+                def read(m,access,addr,size,value,_):
+                    if record<=addr and addr+size<=record+placement.OBJECT_STRIDE:
+                        read_fields.append({"offset":addr-record,"size":size,
+                            "value":int.from_bytes(m.mem_read(addr,size),"little")})
+                def guard(m,addr,size,_):
+                    assert any(lo<=addr and addr+size<=v["end"] for lo,v in windows.items()),hex(addr)
+                def writes(m,access,addr,size,value,_):
+                    assert stack<=addr and addr+size<=stack+0x10000
+                hooks=(cpu.hook_add(UC_HOOK_MEM_READ,read),cpu.hook_add(UC_HOOK_CODE,guard),
+                       cpu.hook_add(UC_HOOK_MEM_WRITE,writes))
+                try:cpu.emu_start(getter,stop,count=2000)
+                finally:
+                    for hook in hooks:cpu.hook_del(hook)
+                assert cpu.reg_read(ux.UC_X86_REG_EIP)==stop
+                return cpu.reg_read(ux.UC_X86_REG_EAX),read_fields
+            original_index,reads=read_index(2)
+            assert original_index==2,reads
+            matches={(row["offset"],row["size"]) for row in reads
+                     if row["value"]==original_index and row["size"]==4}
+            offset,width=tuple(matches)[0] if len(matches)==1 else (None,None)
+            assert offset is not None and offset not in (0,280,284,288),reads
+            index_observation={"original_object":2,"index":original_index,"reads":reads,
+                               "qualified_offset":offset,"width":width}
             dx,dy=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))[direction]
             target=mf.TILES+4*((122+dy)*mf.WIDTH+121+dx)
             assert get(target)[0]==0
             obj=placement.OBJECTS+placement.OBJECT_STRIDE
             put(obj,{"inactive":0,"gold":3,"character":1}[kind])
-            put(obj+276,3,121+dx,122+dy,mf.FLOOR)
+            put(obj+280,121+dx,122+dy,mf.FLOOR)
+            put(obj+offset,3)
+            if kind=="character":
+                actor_index,seed_reads=read_index(1)
+                assert actor_index==3,seed_reads
+                index_observation.update(target_index=actor_index,target_reads=seed_reads)
             put(mf.OLD,1,0);put(target,mf.OLD)
             if kind!="inactive":expected_objects=[1]
             if kind=="character":
@@ -208,7 +247,7 @@ def derive(archive, executable, *, coordination=False, collision=False):
             outcomes[-1].update(coordinate_requests=coordinate_requests,coordinate_results=coordinate_results)
         if collision:
             outcomes[-1].update(object_requests=object_requests,object_results=object_results,
-                direction_writes=direction_writes,flag_requests=flag_requests,
+                direction_writes=direction_writes,flag_requests=flag_requests,index_observation=index_observation,
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
