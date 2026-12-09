@@ -26,7 +26,7 @@ CASES=(("invalid_index",-1,0,0,None),("out_of_range",4,0,0,None),
        ("dir0_blocked",2,0,0,0),("dir7_blocked",2,7,0,0))
 
 
-def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacency=False):
+def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacency=False, retain_threshold=None):
     """Resume authenticated original caller instructions on the same actor state.
 
     Actual CHAR_walk return is captured by the existing native fixture. The
@@ -59,12 +59,13 @@ def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacenc
     results=[]
     for start,walk_return_site,exit_site,pickup_ret in (
         (4612821,4612848,4612257,4613026),(4613606,4613629,4613637,4614000)):
+        if retain_threshold is not None and start!=retain_threshold:continue
         assert by[start].mnemonic=="cmp" and by[walk_return_site].mnemonic=="test"
         assert (4677264,pickup_ret) in edges
         allowed={i.address for i in ops if
             (start<=i.address<=4613026 if start==4612821 else
              start<=i.address<=4613631 or 4613830<=i.address<=4614000)}
-        for seed in (999,1000):
+        for seed in ((1000,) if retain_threshold is not None else (999,1000)):
             put(counter,seed)
             before=bytes(cpu.mem_read(pool,4*stride))
             obj=bytes(cpu.mem_read(placement.OBJECTS,4096))
@@ -119,16 +120,23 @@ def replay_caller_tail(cpu, take, names, cs, windows, actual_return, *, adjacenc
             assert bytes(cpu.mem_read(placement.OBJECTS,4096))==obj
             assert bytes(cpu.mem_read(mf.TILES,mf.TILE_BYTES))==tiles
             final=get(counter)[0]
-            put(counter,seed)
-            assert bytes(cpu.mem_read(pool,4*stride))==before
+            if retain_threshold is None:
+                put(counter,seed)
+                assert bytes(cpu.mem_read(pool,4*stride))==before
+            else:
+                assert not adjacency and success and final==0 and pickup
+                after=bytes(cpu.mem_read(pool,4*stride));offset=counter-pool
+                assert before[:offset]==after[:offset] and before[offset+4:]==after[offset+4:]
             results.append({"caller":start,"entry":"direction_minus_one" if adjacency else "post_actual_walk_return",
                 "actual_walk_return":None if adjacency else actual_return,"seed":seed,"counter_after":final,
                 "endpoint":endpoint,"requests":requests,"writes":writes,"pickup_boundary":pickup,"trace":trace})
-    put(counter,old)
+    if retain_threshold is None:put(counter,old)
+    else:assert len(results)==1 and get(counter)[0]==0
     return results
 
 
-def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False, caller_tail=False):
+def derive(archive, executable, *, coordination=False, collision=False, joined_move=False, complete_walk=False, real_return=False, caller_tail=False, recall_join=False):
+    assert not recall_join or real_return and not caller_tail
     assert not caller_tail or real_return
     assert not real_return or complete_walk
     assert not complete_walk or joined_move
@@ -168,6 +176,12 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
     stop=stack+0x100
     outcomes=[]
     tail_outcomes=[]
+    recall_outcomes=[]
+    if recall_join:
+        from tools import pet_recovered25_native_pickup_fixture as pickup
+        baseline=Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-pickup-roster-map-join.json"
+        assert sha256(baseline.read_bytes()).hexdigest()=="0c69ce90c9daec4ad58a66fa98cfaad67b8c4dcf4efa60ab9ff3d0b283db47d7"
+        collect=pickup.native_pickup(archive,executable,joined=True,post_status=True,post_talk=True,post_log=True,baseline=baseline,return_runner=True)
     cases=CASES if not coordination else CASES[:2]+tuple(
         (f"dir{d}_{'open' if p else 'blocked'}",2,d,0,p)
         for d in range(8) for p in (1,0))
@@ -603,6 +617,23 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 final_position=list(get(pet+20,3)),final_direction=get(pet+32)[0],
                 unrelated_actor_unchanged=before[:2*stride]==bytes(cpu.mem_read(pool,2*stride))
                     and before[3*stride:]==bytes(cpu.mem_read(pool+3*stride,stride)))
+        if recall_join and returned and outcomes[-1]["eax"]==0:
+            branch=4612821 if kind=="empty" else 4613606
+            identity=bytes(cpu.mem_read(pet+capture.STRINGS_OFFSET+384,64))
+            recall_tail=replay_caller_tail(cpu,take,names,cs,windows,0,retain_threshold=branch)[0]
+            assert get(counter)[0]==0 and recall_tail["pickup_boundary"]
+            req=recall_tail["pickup_boundary"][0]
+            assert req["actor"]==2 and req["owner"]==1
+            # The pickup adapter uses the already relocated actor/object and tile;
+            # no reseeding of roster, position, counter or map is permitted.
+            inverse=collect(shared=cpu,actor=req["owner"],selector=req["actor"],moved_shared=True)
+            assert inverse["returned"] and inverse["eax"]==1 and not inverse["error"],inverse
+            assert inverse["roster_after"]==[2,-1,-1,-1,-1] and inverse["follower_after"]==inverse["pet_object_after"]==-1
+            assert inverse["map_calls"]==[[20,121+dx,122+dy,2]] and inverse["object_type_after"]==0
+            assert inverse["tile_chain"]==([1] if kind=="gold" else []) and tile_chain(source)==[]
+            assert get(counter)[0]==0 and bytes(cpu.mem_read(pet+capture.STRINGS_OFFSET+384,64))==identity
+            assert all(inverse[k] for k in ("unrelated_records_unchanged","unrelated_map_unchanged","unrelated_node_bytes_unchanged","map_records_unchanged","unrelated_object_bytes_unchanged"))
+            recall_outcomes.append({"walk_case":name,"walk_return":0,"moved_position":[20,121+dx,122+dy],"tail":recall_tail,"pickup":inverse,"counter_after":get(counter)[0],"origin_chain_after":tile_chain(source),"same_machine":True})
         if caller_tail:
             assert returned and not boundaries and error is None
             tail_outcomes.append({"walk_case":name,"tails":replay_caller_tail(cpu,take,names,cs,windows,outcomes[-1]["eax"])})
@@ -624,6 +655,9 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
                 assert c["workchar_after"]==c["workchar_seed"] and not c["workchar_writes"],c
                 assert len(c["fd_requests"])==1 and c["target_after"]==c["target_before"]+[2],c
                 assert c["source_after"]==[],c
+        if recall_join:
+            assert len(recall_outcomes)==8
+            return {"schema":"stoneage.pet.recovered25.native_follow_threshold_pickup.r1","archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,"cases":recall_outcomes,"scope":"Same machine native relocation, original counter tail and original pickup entry/return at actual moved coordinates; controlled frame and seed, passability, notification, formatting, allocator/logging boundaries. Original complete owner caller and direct pickup CALL stack continuation not executed.","official_closures":0,"npc_locked":True}
         if caller_tail:
             assert len(tail_outcomes)==17 and sum(len(x["tails"]) for x in tail_outcomes)==68
             return {"schema":"stoneage.pet.recovered25.native_follow_caller_tail.r1",
@@ -735,6 +769,7 @@ if __name__=="__main__":
     p.add_argument("--complete-walk",action="store_true")
     p.add_argument("--real-return",action="store_true")
     p.add_argument("--caller-tail",action="store_true")
+    p.add_argument("--recall-join",action="store_true")
     a=p.parse_args()
-    if a.caller_tail:a.real_return=True
-    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk or a.real_return,collision=a.collision or a.joined_move or a.complete_walk or a.real_return,joined_move=a.joined_move or a.complete_walk or a.real_return,complete_walk=a.complete_walk or a.real_return,real_return=a.real_return,caller_tail=a.caller_tail),sort_keys=True))
+    if a.caller_tail or a.recall_join:a.real_return=True
+    print(json.dumps(derive(a.archive,a.exe,coordination=a.coordination or a.collision or a.joined_move or a.complete_walk or a.real_return,collision=a.collision or a.joined_move or a.complete_walk or a.real_return,joined_move=a.joined_move or a.complete_walk or a.real_return,complete_walk=a.complete_walk or a.real_return,real_return=a.real_return,caller_tail=a.caller_tail,recall_join=a.recall_join),sort_keys=True))

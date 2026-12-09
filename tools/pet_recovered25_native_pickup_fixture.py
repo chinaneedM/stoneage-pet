@@ -67,9 +67,13 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
     sentinel=mf.NODES+0x300
 
     def trial(*, actor=OWNER, selector=PET, follower=PET, full=False, mismatch=False,
-              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41, status_return=0, shared=None, stale_after_cleanup=False):
+              inactive_pet=False, other_slot=False, empty_roster=False, identity_variant=None, occupied=False, notice_return=0, serial_seed=b"123456789i240", serial_counter=41, status_return=0, shared=None, stale_after_cleanup=False, moved_shared=False):
         if stale_after_cleanup and (shared is None or selector != -1):
             raise ValueError("Stale cleanup mode requires the existing machine and implicit pickup")
+        assert not moved_shared or (shared is not None and not stale_after_cleanup and joined and post_log)
+        px,py=121,122
+        tile_index=py*mf.WIDTH+px
+        tile=mf.TILES+4*tile_index
         target_obj=2
         actor_count=ACTORS if shared is None else 4
         cpu = shared if shared is not None else Uc(UC_ARCH_X86,UC_MODE_32)
@@ -145,8 +149,15 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
                 assert get(rec(PET))[0] == 0 and get(objbase+target_obj*objstride)[0] == 0 and get(tile)[0] == 0
             else:
                 assert get(objbase+target_obj*objstride)[0]!=0
-            assert get(objbase+target_obj*objstride+280,3)==(121,122,mf.FLOOR)
-            assert get(rec(PET)+20,3)==(mf.FLOOR,121,122)
+            if moved_shared:
+                floor,px,py=get(rec(PET)+20,3)
+                assert floor==mf.FLOOR and 0<=px<mf.WIDTH and 0<=py<mf.HEIGHT and (px,py)!=(121,122)
+                assert max(abs(px-121),abs(py-122))==1
+                tile_index=py*mf.WIDTH+px
+                tile=mf.TILES+4*tile_index
+                assert get(mf.TILES+4*(122*mf.WIDTH+121))[0]==0
+            assert get(objbase+target_obj*objstride+280,3)==(px,py,mf.FLOOR)
+            assert get(rec(PET)+20,3)==(mf.FLOOR,px,py)
             assert PET not in roster and -1 in roster
             occupied=get(tile)[0]==mf.OLD
             serial_seed=bytes(cpu.mem_read(rec(PET)+strings+384,64)).split(b'\0',1)[0]
@@ -155,6 +166,12 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             initial_nodes=bytes(cpu.mem_read(mf.NODES,0x1000))
             initial_records=bytes(cpu.mem_read(mf.LOOKUP,0x2000))
             initial_objects=bytes(cpu.mem_read(objbase,4096))
+        if moved_shared:
+            node=get(tile)[0]; initial_chain=[]; seen=set()
+            while node:
+                assert node in (mf.OLD,mf.NEW) and node not in seen
+                seen.add(node);oid,node=get(node,2);initial_chain.append(oid)
+            assert initial_chain==([1,target_obj] if occupied else [target_obj])
         before = bytes(cpu.mem_read(POOL,actor_count*stride))
         sp = STACK+0xD000
         put(sp,STOP,actor,selector)
@@ -208,7 +225,7 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
             elif "fprintf" in aliases:
                 label,value="fprintf",0
             elif joined and "CHAR_sendCDArroundChar_Main" in aliases and addr==4436560:
-                assert args[:4]==[mf.FLOOR,121,122,target_obj]
+                assert args[:4]==[mf.FLOOR,px,py,target_obj]
                 label,value="controlled_delete_notification",notice_return
             elif joined and "freeMemory" in aliases:
                 assert args[0]==mf.NEW and not freed
@@ -217,10 +234,24 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
                 assert not controlled_logs and len(talk_calls)==1
                 assert STACK<=cur<=STACK+STACK_SIZE-52
                 words=list(get(cur+4,12))
-                assert words[:5]==[rec(OWNER)+strings,rec(OWNER)+strings+128,rec(PET)+strings,0,5868689]
+                # Existing fixtures seed zero here. A moved follower carries
+                # nonzero actor data (including level). Keep the other four
+                # exact pointer/constant checks, and verify the fourth word
+                # against the explicitly seeded original actor field8.
+                # The hypothesis must pass on original execution; do not
+                # silently accept an arbitrary logging argument.
+                expected_word=get(rec(PET)+4+8*4)[0] if moved_shared else 0
+                expected_words=[rec(OWNER)+strings,rec(OWNER)+strings+128,rec(PET)+strings,expected_word,5868689]
+                assert words[:5]==expected_words,{"actual":words,"expected_prefix":expected_words,"moved_shared":moved_shared,"position":[px,py]}
+                if moved_shared:
+                    callops,_,_=decoded_edges(cs,take(PICKUP[0],PICKUP[1]-PICKUP[0]),PICKUP[0],set(names))
+                    ci=next(i for i,op in enumerate(callops) if op.address==ret-5)
+                    from tools.pet_recovered25_native_pickup_boundary import summarize
+                    controlled_log_setup=[summarize(op) for op in callops[max(0,ci-48):ci+1]]
                 # Capture full stack words; only the observed leading five
                 # are qualified here, not an inferred complete LogPet ABI.
                 controlled_logs.append({"site":ret-5,"raw_stack_words":words,"controlled_return":status_return})
+                if moved_shared:controlled_logs[-1].update(expected_prefix=expected_words,caller_setup=controlled_log_setup)
                 label,value="controlled_pickup_log",status_return
             elif post_log and addr==4661136 and ret==4678791 and "CHAR_talkToCli" in aliases:
                 assert full and not writes and not delete_calls and args[:4]==[OWNER,-1,5868712,4]
@@ -350,6 +381,8 @@ def native_pickup(archive, executable, *, joined=False, post_status=False, basel
                           unrelated_node_bytes_unchanged=all(initial_nodes[i:i+4]==final_nodes[i:i+4] for i in range(0,0x1000,4) if i not in (mf.OLD-mf.NODES+4,mf.NEW-mf.NODES+4)),
                           map_records_unchanged=initial_records==bytes(cpu.mem_read(mf.LOOKUP,0x2000)),
                           unrelated_object_bytes_unchanged=all(initial_objects[i:i+4]==final_objects[i:i+4] for i in range(0,4096,4) if i!=target_obj*objstride))
+        if moved_shared:
+            result.update(moved_shared_position=[mf.FLOOR,px,py],actual_initial_tile_chain=initial_chain)
         if post_status:
             result.update(status_formats=status_formats,status_calls=status_calls,status_return=status_return)
         if post_talk:

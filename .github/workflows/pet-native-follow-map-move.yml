@@ -7,6 +7,7 @@ on:
       - 'tools/pet_recovered25_native_follow_walk_body.py'
       - '.github/workflows/pet-native-follow-map-move.yml'
       - 'tools/pet_recovered25_native_follow_placement.py'
+      - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_native_map_link_fixture.py'
 permissions:
   contents: read
@@ -295,4 +296,27 @@ jobs:
         with:
           name: pet-native-follow-caller-tail
           path: /tmp/derived/pet-native-follow-caller-tail.json
+          if-no-files-found: ignore
+
+      - name: Join original threshold recall at actual relocated position
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_body --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --recall-join >/tmp/derived/pet-native-follow-threshold-pickup.json
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-follow-threshold-pickup.json').read_bytes()
+          r=json.loads(raw)
+          assert len(r['cases'])==8
+          assert all(c['same_machine'] and c['pickup']['eax']==1 and c['counter_after']==0 for c in r['cases'])
+          print("Native moved recall cases",len(r['cases']),"bytes",len(raw),"SHA256",hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-threshold-pickup
+          path: /tmp/derived/pet-native-follow-threshold-pickup.json
           if-no-files-found: ignore
