@@ -336,6 +336,13 @@ def derive(archive, executable, *, coordination=False, collision=False, joined_m
             aliases=edges.get((a,ret),[])
             if "getreent" in aliases:val=stack+0x200
             elif "fprintf" in aliases:val=0
+            elif real_return and "CDsend" in aliases:
+                assert a==4236720 and ret==4611047 and args[0]==-1 and fd_requests and map_returns==[1]
+                # Original caller asks for CDsend even with disconnected fd.
+                # Never execute transport; retain exactly the observed request.
+                val=0
+                notice_requests.append({"name":"CDsend","return_site":ret,
+                                        "raw_stack_words":args,"controlled_return":val})
             elif real_return and "getfdFromCharaIndex" in aliases:
                 assert a==4237840 and ret==4609450 and args[0]==2 and map_returns==[1]
                 val=-1
