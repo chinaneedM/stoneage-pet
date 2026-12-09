@@ -116,7 +116,7 @@ class FollowCoordinator:
         return replace(result.owner_walk,session=self._state.session)
 
     def walk_with_follower(self, *, destination, map_objmove_ok=True,
-                           follower_map_objmove_ok=True):
+                           follower_map_objmove_ok=True, candidate_warp=False):
         """Bounded local direct-owner step; separate from original caller execution.
 
         Only same-floor ordinary motion. Shared collision/router and transient
@@ -125,7 +125,7 @@ class FollowCoordinator:
         by PR #573. No party path inferred; active persistence remains separate.
         """
         self._check()
-        if type(map_objmove_ok) is not bool or type(follower_map_objmove_ok) is not bool:
+        if any(type(v) is not bool for v in (map_objmove_ok,follower_map_objmove_ok,candidate_warp)):
             raise TypeError("explicit map move outcomes required")
         state=self._state
         owner_walk=self.coordinator.walk_one_cell_with_runtime_collision(
@@ -138,8 +138,16 @@ class FollowCoordinator:
         if not owner_walk.resolution.moved:
             return FollowWalkResult(replace(owner_walk,session=self._state.session),"owner_blocked",counter_after=f.walk_count)
         pos=owner_walk.session.player_position
-        if (owner_walk.resolution.warp_triggered or pos!=destination
-                or pos.floor_id!=f.placement.position.floor_id):
+        if owner_walk.resolution.warp_triggered:
+            if not candidate_warp:
+                raise ValueError("active follower warp not source-qualified")
+            # Candidate only: original guard and map relocation have been
+            # verified; full native return remains a separate acceptance gate.
+            # Failed relocation refuses the entire local transaction rather
+            # than projecting original partial-failure semantics.
+            return self._candidate_follow_warp(state,owner_walk,
+                       follower_map_objmove_ok=follower_map_objmove_ok)
+        if pos!=destination or pos.floor_id!=f.placement.position.floor_id:
             raise ValueError("active follower warp not source-qualified")
         new=replace(state,session=owner_walk.session)
         origin=f.placement.position
@@ -201,6 +209,46 @@ class FollowCoordinator:
         return FollowWalkResult(replace(owner_walk,session=self._state.session),
                     "recalled" if recalled else "recall_refused" if threshold else "moved",
                     target,layered.decision,0 if threshold else count,recalled)
+
+    def _candidate_follow_warp(self, state, owner_walk, *, follower_map_objmove_ok):
+        """Bounded opt-in success projection, not original failure behavior.
+
+        The native recursive warp forwards the same final floor/x/y, not an
+        ordinary follower step. Original map relocation preserves field86 and
+        unrelated objects even on occupied destinations. Shared owner entry
+        collision stays authoritative; no ordinary collision at warp landing.
+        """
+        resolution=owner_walk.resolution
+        f=state.follower
+        origin=f.placement.position
+        target=owner_walk.session.player_position
+        topo=self.coordinator.topology
+        edge=topo.active_warp_at(resolution.entered_position)
+        if (not resolution.moved or not resolution.warp_triggered or edge is None
+                or edge.destination!=target or resolution.final_position!=target
+                or not topo.is_valid_position(target) or not topo.is_valid_position(origin)
+                or origin.floor_id!=state.session.player_position.floor_id
+                or resolution.map_objmove_ok is not True or not follower_map_objmove_ok):
+            raise ValueError("candidate follower warp relocation refused; no state committed")
+        oid=f.placement.object_id
+        tiles=dict(state.tile_objects)
+        remaining=tuple(v for v in tiles[origin] if v!=oid)
+        if remaining:tiles[origin]=remaining
+        else:del tiles[origin]
+        tiles[target]=tiles.get(target,())+(oid,)
+        new=replace(state,session=owner_walk.session,tile_objects=tiles,
+                    follower=replace(f,placement=replace(f.placement,position=target)))
+        self.coordinator._validate_session(new.session)
+        reg=self.coordinator.occupancy_registry;old=self._object
+        try:
+            self._object=reg.move(old.object_id,target)
+            self._state=new
+            self._check()
+        except Exception:
+            reg.upsert(old);self._object=old;self._state=state
+            raise
+        return FollowWalkResult(replace(owner_walk,session=new.session),"warp_candidate",
+                                target,None,f.walk_count,False)
 
     def save(self, key):
         self._check()
