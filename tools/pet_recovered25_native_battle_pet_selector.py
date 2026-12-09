@@ -1,0 +1,198 @@
+"""Exact native KS receive -> PET_SelectBattleEntryPet semantic probe.
+
+Static local operands and a bounded original CPU replay are separate. Unknown
+dependencies stop the fixture; they are never silently replaced by stubs.
+Neither the numeric field name nor live protocol delivery is assumed.
+"""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import struct
+
+from tools import stoneage_capture_roster_source as capture
+from tools.pet_recovered25_wild_birth_preflight import code_symbols, describe_operand
+from tools.pet_recovered25_wild_birth_replay import map_image
+
+ROOT = Path(__file__).resolve().parents[1]
+MATRIX = ROOT / "evidence/source-screen/recovered25-native-follow-field23-matrix.json"
+MATRIX_SHA = "2edc08b8527818d27c6e6c00f8cb6b235a06327df5a78da693bfbae496ce8f1a"
+SELECTOR, KS_RECV, KS_SITE = 4625408, 4281152, 4281250
+POOL, STACK, OWNER, PET, ROSTER = 0x2A000000, 0x2B000000, 1, 2, 0x1CBC
+STOP = STACK + 0x100
+ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
+ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
+
+
+def derive(archive, executable):
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import UC_X86_REG_ESP, UC_X86_REG_EAX, UC_X86_REG_EIP, UC_X86_REG_EFLAGS
+    matrix_raw = MATRIX.read_bytes()
+    assert sha256(matrix_raw).hexdigest() == MATRIX_SHA
+    matrix = json.loads(matrix_raw)
+    assert all(matrix["gates"].values()) and matrix["source_field_name_verified"] is False
+    raw = executable.read_bytes()
+    capture.verify_archive(archive, json.loads(capture.REPORT.read_bytes())["source_member"], raw)
+    _, take, *_ = capture.original_image(raw, capture.SYMBOLS)
+    names, sections, starts = defaultdict(set), {}, defaultdict(set)
+    for name, address, kind, storage, section in code_symbols(raw):
+        if name == ".text":
+            continue
+        names[address].add(name.lstrip("_"))
+        sections[address] = section
+        if name.startswith("_") and (kind & 32 or storage in (2, 3)):
+            starts[section].add(address)
+    assert "PET_SelectBattleEntryPet" in names[SELECTOR]
+    assert "lssproto_KS_recv" in names[KS_RECV]
+    cs = Cs(CS_ARCH_X86, CS_MODE_32)
+    cs.detail = True
+
+    def window(lo):
+        hi = min(a for a in starts[sections[lo]] if a > lo)
+        assert 0 < hi-lo <= 65536
+        body = take(lo, hi-lo)
+        ins = list(cs.disasm(body, lo))
+        assert ins and ins[-1].address + ins[-1].size == hi, ("incomplete", lo, hi)
+        return hi, body, ins
+
+    def row(i):
+        return {"site":i.address,"mnemonic":i.mnemonic,
+                "operands":[describe_operand(o,i) for o in i.operands],
+                "instruction_sha256":sha256(bytes(i.bytes)).hexdigest()}
+
+    def static(lo):
+        hi, body, ins = window(lo)
+        edges = []
+        for pos, i in enumerate(ins):
+            if i.mnemonic != "call" or not i.operands or i.operands[0].type != X86_OP_IMM:
+                continue
+            a = i.operands[0].imm
+            edges.append({"site":i.address,"return_site":i.address+i.size,"target":a,
+                          "names":sorted(names[a]),"preceding":[row(k) for k in ins[max(0,pos-12):pos]],
+                          "following":[row(k) for k in ins[pos+1:pos+4]]})
+        refs = sorted({o.mem.disp for i in ins for o in i.operands if
+                       o.type == X86_OP_MEM and o.mem.base == X86_REG_EBP and not o.mem.index and o.mem.disp >= 8})
+        return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
+                "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
+
+    receiver, selector = static(KS_RECV), static(SELECTOR)
+    assert any(e["site"] == KS_SITE and e["target"] == SELECTOR for e in receiver["calls"])
+    windows = [(SELECTOR, selector["end"])]
+    admitted_entries = {a for a,n in names.items() if n & ADMITTED}
+    for a in sorted(admitted_entries):
+        hi, _, _ = window(a)
+        windows.append((a, hi))
+    stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
+    owner = POOL + OWNER*stride
+    pet = POOL + PET*stride
+    pool_bytes = 4*stride
+
+    assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
+
+    def trial(slot, seed, owned, battle):
+        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+        map_image(cpu, raw)
+        cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
+        cpu.mem_map(STACK, 0x10000)
+
+        def put(a,*v):
+            cpu.mem_write(a,struct.pack(f"<{len(v)}i",*v))
+
+        def get(a,n=1):
+            return struct.unpack(f"<{n}i",cpu.mem_read(a,4*n))
+
+        # Explicit isolated owner/pet fixture, not a native character grant.
+        put(0x5AB500,4)
+        put(0x6C63F0,POOL)
+        put(owner,1)
+        put(pet,1)
+        put(pet+4,1)
+        put(owner+work,battle)
+        put(owner+4+FIELD*4,seed)
+        put(owner+ROSTER,*[PET if owned and i==slot else -1 for i in range(5)])
+        sp = STACK+0xD000
+        put(sp,STOP,OWNER,slot,-1,-1,-1)
+        cpu.reg_write(UC_X86_REG_ESP,sp)
+        cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        accesses, writes, boundary = [], [], []
+        before = bytes(cpu.mem_read(POOL,pool_bytes))
+
+        def dispatch(machine,address,size,_):
+            if address == STOP:
+                machine.emu_stop()
+                return
+            if address in admitted_entries:
+                cur=machine.reg_read(UC_X86_REG_ESP)
+                ret,*args=get(cur,6)
+                accesses.append({"target":address,"names":sorted(names[address]),
+                                 "return_site":ret,"stack_args":args})
+            if not any(lo <= address and address+size <= hi for lo,hi in windows):
+                boundary.append({"kind":"unadmitted_code","address":address,
+                    "names":sorted(names[address]),"return_site":get(machine.reg_read(UC_X86_REG_ESP))[0]})
+                machine.emu_stop()
+
+        def write(machine,access,address,size,value,_):
+            if POOL <= address and address+size <= POOL+pool_bytes:
+                actor, offset=divmod(address-POOL,stride)
+                if actor in (OWNER,PET) and size==4:
+                    signed=struct.unpack("<i",struct.pack("<I",value&0xffffffff))[0]
+                    writes.append([actor,offset,get(address)[0],signed])
+                    return
+            if STACK <= address and address+size <= STACK+0x10000:
+                return
+            boundary.append({"kind":"unadmitted_write","address":address,"size":size})
+            raise RuntimeError("fixture write boundary")
+
+        cpu.hook_add(UC_HOOK_CODE,dispatch)
+        cpu.hook_add(UC_HOOK_MEM_WRITE,write)
+        error=None
+        try:
+            cpu.emu_start(SELECTOR,STOP,count=20000)
+        except Exception as exc:
+            error=type(exc).__name__+": "+str(exc)
+        eip=cpu.reg_read(UC_X86_REG_EIP)
+        returned=eip==STOP and not boundary and error is None
+        field23=[a for a in accesses if set(a["names"]) & ACCESSORS and
+                 a["stack_args"][2]==OWNER and a["stack_args"][3]==FIELD]
+        return {"slot":slot,"seed":seed,"owned":owned,"battle_work0":battle,"returned":returned,
+                "eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0],
+                "eip":eip,"error":error,"boundary":boundary,"field23_accessor_calls":field23,
+                "admitted_calls":accesses,"writes":writes,
+                "owner_field23_after":get(owner+4+FIELD*4)[0],
+                "owner_roster":list(get(owner+ROSTER,5)),
+                "pool_changed":before!=bytes(cpu.mem_read(POOL,pool_bytes))}
+
+    cases={}
+    for slot in range(5):
+        for seed in (-1,slot,(slot+1)%5):
+            cases[f"owned:{slot}:{seed}"]=trial(slot,seed,True,0)
+    for seed in (-1,0,4):
+        cases[f"clear:{seed}"]=trial(-1,seed,False,0)
+    for slot in range(5):
+        cases[f"missing:{slot}"]=trial(slot,4,False,0)
+    for slot in (-2,5,6):
+        cases[f"invalid:{slot}"]=trial(slot,4,False,0)
+    for slot in (-1,0,1,2,3,4):
+        cases[f"battle:{slot}"]=trial(slot,4,slot>=0,1)
+    assert len(cases)==32
+    return {"schema":"stoneage.pet.recovered25.native_battle_pet_selector.r2",
+            "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+            "matrix_sha256":MATRIX_SHA,"receiver":receiver,"selector":selector,"cases":cases,
+            "prior_r1":{"cases":26,"normal_returns":2,"unadmitted_CHECKPETINDEX":24,"raw_sha256":"4da41e0d45089f6ba614bb772e3816f51ec4100a052ad32fd5889b96f71db67f","raw_blob":"0f2f842b53ddd04aabd01700d3443ebbc02be893","artifact_id":16249715859,"extra_flag_dimension_superseded":True},
+            "case_counts":{"total":len(cases),"returned":sum(c["returned"] for c in cases.values()),
+                           "field23_accessor":sum(bool(c["field23_accessor_calls"]) for c in cases.values())},
+            "source_field_name_verified":False,"live_protocol_delivery":False,"official_closures":0,"npc_locked":True,
+            "scope":"Exact native named selector window and original helper execution on isolated fixtures; no external calls stubbed; incomplete cases retained. Numeric field meaning requires review of actual results."}
+
+
+FIELD=23
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--exe",type=Path,required=True)
+    a=p.parse_args()
+    print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
