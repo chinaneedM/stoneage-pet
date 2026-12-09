@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_native_follow_watch.py'
       - 'tools/pet_recovered25_native_movement_comparison.py'
       - 'tools/pet_recovered25_native_movement_counter.py'
+      - 'tools/pet_recovered25_native_follow_walk_gate.py'
       - 'tools/pet_recovered25_native_logout_pickup.py'
       - 'tools/pet_recovered25_native_logout_save_guard.py'
       - 'tools/pet_recovered25_native_logout_save_request.py'
@@ -383,4 +384,29 @@ jobs:
         with:
           name: pet-native-logout-save-request
           path: /tmp/derived/pet-native-logout-save-request.json
+          if-no-files-found: ignore
+      - name: Observe original follower walk request and counter entry gate
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_follow_walk_gate --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-follow-walk-gate.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-follow-walk-gate.json').read_bytes())
+          assert len(r['cases'])==10
+          assert sum(c['enters_counter_tail'] for c in r['cases'])==4
+          assert sum(bool(c['walk_requests']) for c in r['cases'])==8
+          for c in r['cases']:
+              print(c['entry'],c['direction_seed'],c['walk_return_seed'],c['walk_requests'],c['boundary'],c['enters_counter_tail'])
+          print('walk static dependencies',r['walk_callee_static']['direct_call_counts'])
+          print('unknown direct/indirect calls',len(r['walk_callee_static']['unknown_calls']))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-follow-walk-gate
+          path: /tmp/derived/pet-native-follow-walk-gate.json
           if-no-files-found: ignore
