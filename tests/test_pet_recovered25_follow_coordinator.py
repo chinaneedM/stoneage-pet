@@ -654,7 +654,7 @@ class FollowMovementCandidateTest(unittest.TestCase):
                     legacy_warps=(LegacyWarpEdge(source,MapPosition(21,12,12)),))
                 a=FollowCoordinator(c,setup().session,OWNER);use(a)
                 state=a.state; objects=dict(c.occupancy_registry.objects)
-                with self.assertRaisesRegex(ValueError,"warp"):a.walk_with_follower(destination=destination)
+                with self.assertRaisesRegex(ValueError,"warp"):a.walk_with_follower(destination=destination,allow_warp=False)
                 self.assertIs(a.state,state)
                 self.assertEqual(dict(c.occupancy_registry.objects),objects)
 
@@ -680,7 +680,7 @@ class FollowMovementCandidateTest(unittest.TestCase):
             fresh=FollowCoordinator.continue_game(coordinator(tmp),"public",OWNER)
             self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(second.session))
 
-    def test_public_walk_keeps_warp_guard_and_blocked_owner_unchanged(self):
+    def test_public_walk_enables_warp_and_keeps_blocked_owner_unchanged(self):
         from tools.stoneage_singleplayer_world import LegacyWarpEdge
         with TemporaryDirectory() as tmp:
             c=coordinator(tmp);c.stack.world_adapter.topology=HistoricalWorldTopology(
@@ -690,9 +690,15 @@ class FollowMovementCandidateTest(unittest.TestCase):
             old=a.state;objects=dict(c.occupancy_registry.objects)
             self.assertFalse(a.walk(destination=POS).resolution.moved)
             self.assertIs(a.state,old)
-            with self.assertRaisesRegex(ValueError,"warp"):a.walk(destination=MapPosition(20,119,121))
-            self.assertIs(a.state,old)
-            self.assertEqual(dict(c.occupancy_registry.objects),objects)
+            moved=a.walk(destination=MapPosition(20,119,121))
+            target=MapPosition(21,12,12)
+            self.assertTrue(moved.resolution.warp_triggered)
+            self.assertEqual(moved.session,a.state.session)
+            self.assertEqual(a.state.session.player_position,target)
+            self.assertEqual(a.state.follower.placement.position,target)
+            self.assertEqual(a.state.follower.walk_count,0)
+            self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,target)
+            self.assertEqual(c.occupancy_registry.objects["fixture:other"],objects["fixture:other"])
 
     def test_original_count_reset_evidence_and_unseeded_1001_step_public_loop(self):
         import hashlib,json
@@ -786,3 +792,128 @@ class FollowMovementCandidateTest(unittest.TestCase):
             self.assertEqual(result.owner_walk.session,a.state.session)
             self.assertIn(PetSlot(0),result.owner_walk.session.player_state.pets)
             self.assertEqual(a.state.tile_objects,{})
+
+
+    def test_allow_warp_matches_original_relocation_report(self):
+        import hashlib,json
+        from dataclasses import replace
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        raw=(Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-follow-warp-complete-r1.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"020fcee1ceb690e6a39131dbc75fd209e6426cf7507e9d275f9dc112c20594f1")
+        report=json.loads(raw)
+        self.assertEqual(len(report["cases"]),8)
+        for row in report["cases"]:
+            self.assertEqual(row["full_native_return"],1)
+            self.assertEqual(row["native_encounter_work_fields"],{"83":7,"84":13} if row["occupied_target"] else {})
+            with self.subTest(args=row["entry_args"],source=row["occupied_source"],target=row["occupied_target"]),TemporaryDirectory() as tmp:
+                c=coordinator(tmp)
+                target=MapPosition(*row["actor_position"])
+                entered=MapPosition(20,119,121)
+                c.stack.world_adapter.topology=HistoricalWorldTopology(
+                    maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                    legacy_warps=(LegacyWarpEdge(entered,target),))
+                if not row["occupied_source"]:c.occupancy_registry.remove("fixture:other")
+                if row["occupied_target"]:
+                    c.occupancy_registry.register_gold(object_id="fixture:gold",position=target,provenance="controlled-test")
+                unrelated=dict(c.occupancy_registry.objects)
+                a=FollowCoordinator(c,setup().session,OWNER)
+                original=a.state.session.player_state.pets[PetSlot(4)]
+                a.save("before");old_file=c.persistence.load("before")
+                self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+                a._state=replace(a.state,follower=replace(a.state.follower,walk_count=999))
+                old=a.state
+                with self.assertRaisesRegex(ValueError,"warp"):a.walk_with_follower(destination=entered,allow_warp=False)
+                self.assertIs(a.state,old)
+                result=a.walk_with_follower(destination=entered)
+                self.assertTrue(result.owner_walk.resolution.warp_triggered)
+                self.assertTrue(result.owner_walk.resolution.encounter_suppressed)
+                self.assertEqual(result.owner_walk.session,a.state.session)
+                self.assertEqual(result.follower_status,"warped")
+                self.assertEqual(a.state.session.player_position,target)
+                self.assertEqual(result.follower_target,target)
+                self.assertEqual(a.state.follower.placement.position,target)
+                self.assertEqual(result.counter_after,row["counter_after"])
+                self.assertEqual(a.state.follower.actor,original)
+                self.assertEqual(a.state.tile_objects,{target:(RuntimeObjectId(2),)})
+                self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,target)
+                self.assertEqual({k:v for k,v in c.occupancy_registry.objects.items() if k!=PREFIX+"2"},unrelated)
+                self.assertEqual(c.persistence.load("before"),old_file)
+                with self.assertRaisesRegex(ValueError,"persistence"):a.save("active")
+                self.assertTrue(a.pickup())
+                self.assertEqual(dict(c.occupancy_registry.objects),unrelated)
+                self.assertEqual(a.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+                a.save("after")
+                fresh_c=coordinator(tmp);fresh_c.stack.world_adapter.topology=c.topology
+                fresh=FollowCoordinator.continue_game(fresh_c,"after",OWNER)
+                self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(a.state.session))
+
+    def test_allow_warp_failure_is_atomic_and_owner_entry_collision_retained(self):
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp);entered=MapPosition(20,119,121);target=MapPosition(21,12,13)
+            c.stack.world_adapter.topology=HistoricalWorldTopology(
+                maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                legacy_warps=(LegacyWarpEdge(entered,target),))
+            a=FollowCoordinator(c,setup().session,OWNER);use(a)
+            old=a.state;objects=dict(c.occupancy_registry.objects)
+            for owner_ok,pet_ok in ((False,True),(True,False),(False,False)):
+                with self.assertRaisesRegex(ValueError,"warp"):
+                    a.walk_with_follower(destination=entered,allow_warp=True,map_objmove_ok=owner_ok,
+                                         follower_map_objmove_ok=pet_ok)
+                self.assertIs(a.state,old);self.assertEqual(dict(c.occupancy_registry.objects),objects)
+            c.occupancy_registry.register_character(object_id="fixture:block",position=entered,
+                                                     overable=False,provenance="controlled-test")
+            blocked=a.walk_with_follower(destination=entered,allow_warp=True)
+            self.assertEqual(blocked.follower_status,"owner_blocked")
+            self.assertIs(a.state,old)
+            c.occupancy_registry.remove("fixture:block")
+            # Warp landing is not an ordinary walk entry; retain the
+            # destination character even when its overlap flag is false.
+            c.occupancy_registry.register_character(object_id="fixture:landing",position=target,
+                                                     overable=False,provenance="controlled-test")
+            result=a.walk_with_follower(destination=entered,allow_warp=True)
+            self.assertEqual(result.follower_status,"warped")
+            self.assertEqual(set(c.occupancy_registry.query(target).object_ids),{"fixture:landing",PREFIX+"2"})
+            self.assertEqual(a.state.follower.walk_count,0)
+            # The owner can walk away from the co-located follower; the
+            # original adjacency rule applies again, not an extra warp step.
+            step=a.walk(destination=MapPosition(21,13,13))
+            self.assertTrue(step.resolution.moved)
+            self.assertEqual(a.state.follower.placement.position,target)
+            self.assertEqual(a.state.follower.walk_count,0)
+
+    def test_public_warp_same_floor_back_and_cross_floor_repeat_then_save(self):
+        from tools.stoneage_singleplayer_world import LegacyWarpEdge
+        from dataclasses import replace
+        with TemporaryDirectory() as tmp:
+            c=coordinator(tmp)
+            enter1=MapPosition(20,119,121);land1=MapPosition(20,30,30)
+            enter2=MapPosition(20,31,30);land2=MapPosition(21,12,13)
+            enter3=MapPosition(21,13,13);land3=MapPosition(20,120,121)
+            c.stack.world_adapter.topology=HistoricalWorldTopology(
+                maps={20:HistoricalMapDefinition(20,130,130),21:HistoricalMapDefinition(21,130,130)},
+                legacy_warps=(LegacyWarpEdge(enter1,land1),LegacyWarpEdge(enter2,land2),LegacyWarpEdge(enter3,land3)))
+            a=FollowCoordinator(c,setup(default=PetSlot(4)).session,OWNER)
+            original=a.state.session.player_state.pets[PetSlot(4)]
+            unrelated=c.occupancy_registry.objects["fixture:other"]
+            self.assertEqual(use(a)["reason"],"drop_request_succeeded")
+            a._state=replace(a.state,follower=replace(a.state.follower,walk_count=999))
+            for entered,landing in ((enter1,land1),(enter2,land2),(enter3,land3)):
+                step=a.walk(destination=entered)
+                self.assertTrue(step.resolution.warp_triggered)
+                self.assertTrue(step.resolution.encounter_suppressed)
+                self.assertEqual(step.session,a.state.session)
+                self.assertEqual(a.state.session.player_position,landing)
+                self.assertEqual(a.state.follower.placement.position,landing)
+                self.assertEqual(a.state.follower.walk_count,999)
+                self.assertEqual(a.state.tile_objects,{landing:(RuntimeObjectId(2),)})
+                self.assertEqual(c.occupancy_registry.objects[PREFIX+"2"].position,landing)
+                self.assertEqual(c.occupancy_registry.objects["fixture:other"],unrelated)
+            self.assertIsNone(a.state.session.player_state.default_pet_slot)
+            self.assertEqual(a.prepare_logout("warp-public",save=True),{"collected":True,"saved":True})
+            self.assertEqual(a.state.tile_objects,{})
+            fresh_c=coordinator(tmp);fresh_c.stack.world_adapter.topology=c.topology
+            fresh=FollowCoordinator.continue_game(fresh_c,"warp-public",OWNER)
+            self.assertEqual(fresh.state.session.player_position,land3)
+            self.assertEqual(fresh.state.session.player_state.pets[PetSlot(0)],replace(original,slot=PetSlot(0)))
+            self.assertEqual(encode_local_runtime_session(fresh.state.session),encode_local_runtime_session(a.state.session))

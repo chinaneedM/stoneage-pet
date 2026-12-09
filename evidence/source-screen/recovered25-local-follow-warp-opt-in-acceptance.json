@@ -1,0 +1,31 @@
+{
+  "schema": "stoneage.pet.recovered25.local_follow_warp_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "accepted_opt_in": {
+    "pr": 585,
+    "head": "5368c1e3c92c7fb1bb64b5b01cd471e6351fd311",
+    "merge": "50a143b7eb27c7086739b810d2d241beae70d674",
+    "runs": [
+      {
+        "id": 48340284690,
+        "job": 148432514598,
+        "conclusion": "success"
+      },
+      {
+        "id": 48340284747,
+        "conclusion": "success"
+      }
+    ],
+    "tests": 33,
+    "native_relocation_differentials": 8
+  },
+  "public_activation": {
+    "status": "candidate_pending_CI_and_archive",
+    "native_full_return_pr": 584,
+    "raw_blob": "9d792eded13cf6616549dec332863062a051879c",
+    "archive_pr": 586,
+    "scope": "Default public player-walk entry now delegates bounded successful warp projection. Same/cross-floor, repeated warp, count preservation, unrelated occupancy, manual/exit pickup and save/reload. Local failed map move atomic refusal, no active save or pet-only warp semantics, no native uninterrupted owner call. Encounter work fields retained only as native evidence; not new persistent pet fields."
+  },
+  "official_closures": 0,
+  "npc_locked": true
+}

@@ -51,6 +51,8 @@ jobs:
           test "$(git hash-object evidence/source-screen/recovered25-native-follow-caller-tail-r1.json)" = "c865847d539e351a0a68f69dda1eb45cc0483861"
           test "$(git hash-object evidence/source-screen/recovered25-native-follow-threshold-pickup-r1.json)" = "118c2a5d7a221d1c06c92dcd3844e5d8fe66f93b"
           test "$(git hash-object evidence/source-screen/recovered25-native-follow-count-lifecycle-r1.json)" = "1018a2187bd121bd7fe5e3f2286730bbfeba2d93"
+          test "$(git hash-object evidence/source-screen/recovered25-native-follow-warp-relocation-r1.json)" = "9106668fcfc9b6127bd759f38c7f6244bbbb5e22"
+          test "$(git hash-object evidence/source-screen/recovered25-native-follow-warp-complete-r1.json)" = "9d792eded13cf6616549dec332863062a051879c"
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_item_model.py' -v
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_session.py' -v
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m unittest discover -s tests -p 'test_pet_recovered25_follow_coordinator.py' -v
