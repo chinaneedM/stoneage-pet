@@ -46,30 +46,58 @@ def exercise(coordinator,session,owner,templates,approach_steps,approach_warps):
         return {"provider":layered.static.route.provider_kind,
                 "evidence_class":layered.static.route.evidence_class,
                 "semantic_profile":layered.static.route.semantic_profile}
+    # Arrival is selected for encounters, not for continuous follower
+    # motion. Search a bounded connected neighbourhood using real ordinary
+    # collision. Do not relax passability or teleport to a favourable cell.
+    from collections import deque,Counter
+    from functools import lru_cache
+    arrival=start
+    legal=lru_cache(maxsize=8192)(legal)
+    examined=Counter()
     def search(o,f,steps):
-        if len(steps)==3:return steps
+        if sum(x[1] is not None for x in steps)==3:return steps
+        if len(steps)>=7:return None
+        seen={(o,f)}|{(x[0],x[1]) for x in steps if x[1] is not None}
         for dx,dy in DIRECTIONS:
             target=pos_from(o,dx,dy)
             if target==f:continue
             oc=legal(o,target)
             if not oc:continue
             ft=follow_step_target(f,target)
-            if ft is None or ft==target:continue
-            fc=legal(f,ft)
-            if not fc:continue
-            next_steps=steps+[(target,ft,oc,fc)]
-            result=search(target,ft,next_steps)
+            if ft==target:continue
+            fc=legal(f,ft) if ft is not None else None
+            if ft is not None and not fc:continue
+            if (target,ft or f) in seen:continue
+            result=search(target,ft or f,steps+[(target,ft,oc,fc)])
             if result:return result
         return None
-    selected=None
-    for dx,dy in DIRECTIONS:
-        f=pos_from(start,dx,dy)
-        if reg.query(f).objects or legal(start,f) is None:continue
-        steps=search(start,f,[])
-        if steps:
-            selected=f,steps;break
-    assert selected is not None,"No actual collision-qualified 3-step follow path at source arrival"
-    placement,steps=selected
+    # Try candidate placements behind each reachable owner position. The
+    # initial placement is controlled, never a claim about drop targeting.
+    queue=deque([(arrival,())]); visited={arrival}; selected=None
+    while queue and examined["owner_cells"]<256:
+        o,approach=queue.popleft()
+        examined["owner_cells"]+=1
+        for dx,dy in DIRECTIONS:
+            f=pos_from(o,dx,dy)
+            if reg.query(f).objects or legal(o,f) is None:continue
+            examined["placements"]+=1
+            steps=search(o,f,[])
+            if steps:
+                selected=o,approach,f,steps;break
+        if selected:break
+        if len(approach)>=16:continue
+        for dx,dy in DIRECTIONS:
+            q=pos_from(o,dx,dy)
+            if q in visited or legal(o,q) is None:continue
+            visited.add(q);queue.append((q,approach+(q,)))
+    assert selected is not None,("No actual collision-qualified 3-step follow path within bounded connected arrival neighbourhood",arrival,dict(examined))
+    start,additional_approach,placement,steps=selected
+    for target in additional_approach:
+        result=coordinator.walk_one_cell_with_runtime_collision(session,destination=target)
+        assert result.resolution.moved and not result.resolution.warp_triggered
+        assert result.collision_provider_kind==PROVIDER and result.session.player_position==target
+        session=result.session
+    assert session.player_position==start
     slot=PetSlot(0);item_slot=InventorySlot(0)
     assert item_slot not in session.player_state.inventory
     original=session.player_state.pets[slot]
@@ -85,16 +113,20 @@ def exercise(coordinator,session,owner,templates,approach_steps,approach_warps):
                         placement=Placement(RuntimeObjectId(2),placement),overable=False)
     assert decision["reason"]=="drop_request_succeeded" and a.state.follower.actor==original
     observed=[]
-    for n,(target,ft,oc,fc) in enumerate(steps,1):
+    count=0; current=placement
+    for target,ft,oc,fc in steps:
         result=a.walk(destination=target)
         assert result.resolution.moved and not result.resolution.warp_triggered
         assert result.collision_provider_kind==PROVIDER and result.session==a.state.session
-        assert a.state.follower.walk_count==n and a.state.follower.placement.position==ft
-        assert a.state.follower.actor==original and a.state.tile_objects=={ft:(RuntimeObjectId(2),)}
-        assert reg.objects[PREFIX+"2"].position==ft
+        if ft is not None:
+            count+=1;current=ft
+        assert a.state.follower.walk_count==count and a.state.follower.placement.position==current
+        assert a.state.follower.actor==original and a.state.tile_objects=={current:(RuntimeObjectId(2),)}
+        assert reg.objects[PREFIX+"2"].position==current
         assert {k:v for k,v in reg.objects.items() if k!=PREFIX+"2"}==initial_registry
-        observed.append({"owner":[target.floor_id,target.x,target.y],"pet":[ft.floor_id,ft.x,ft.y],
-                         "owner_static":oc,"pet_static":fc,"counter":n})
+        observed.append({"owner":[target.floor_id,target.x,target.y],"pet":[current.floor_id,current.x,current.y],
+                         "owner_static":oc,"pet_static":fc,"counter":count,"pet_moved":ft is not None})
+    assert count==3
     assert a.pickup() and a.state.follower is None and a.state.tile_objects=={}
     assert dict(reg.objects)==initial_registry
     assert a.state.session.player_state.pets[slot]==original
@@ -110,7 +142,8 @@ def exercise(coordinator,session,owner,templates,approach_steps,approach_warps):
     return {"schema":"stoneage.pet.recovered25.source_map_follow_loop.r1",
             "source_item_report_sha256":sha256(source).hexdigest(),"source_actor_template":original.template_id.value,
             "source_actor_variant":original.variant_id.value,"approach_steps_without_active_follower":approach_steps,
-            "approach_warps_without_active_follower":approach_warps,"start":[start.floor_id,start.x,start.y],
+            "approach_warps_without_active_follower":approach_warps,"additional_approach_steps":len(additional_approach),
+            "encounter_arrival":[arrival.floor_id,arrival.x,arrival.y],"searched":dict(examined),"start":[start.floor_id,start.x,start.y],
             "placement":[placement.floor_id,placement.x,placement.y],"steps":observed,
             "original_source_collision_router_used":True,"controlled_static_collision":False,
             "controlled_item_grant_and_placement":True,"controlled_overability":True,

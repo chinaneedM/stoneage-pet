@@ -179,8 +179,8 @@ jobs:
           from pathlib import Path
           raw=Path('/tmp/derived/source-map-follow-loop.json').read_bytes()
           r=json.loads(raw)
-          assert len(r['steps'])==3 and r['actual_save_reload'] and r['original_source_collision_router_used'] and not r['controlled_static_collision']
-          assert all(c['owner_static']['provider']==c['pet_static']['provider']=='RECOVERED25_SERVER_COLLISION' for c in r['steps'])
+          assert sum(c['pet_moved'] for c in r['steps'])==3 and r['actual_save_reload'] and r['original_source_collision_router_used'] and not r['controlled_static_collision']
+          assert all(c['owner_static']['provider']=='RECOVERED25_SERVER_COLLISION' and (not c['pet_moved'] or c['pet_static']['provider']=='RECOVERED25_SERVER_COLLISION') for c in r['steps'])
           data=base64.b64encode(raw).decode('ascii')
           print("PET_ARCHIVE_META source-map-follow-loop",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
           for i in range(0,len(data),3072):
