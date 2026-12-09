@@ -1,0 +1,119 @@
+{
+  "schema": "stoneage.pet.recovered25.native_lost_pet_cleanup_acceptance.r1",
+  "recorded_at": "2026-12-09",
+  "scope": "Archival execution in the isolated Recovered25 PC fixture. The original watcher, save function, character and object cleanup and map unlink execute in the same machine for each case. File, serialization, notifications, logging, node deallocation and item release functions have controlled outcomes; no official deployment or actual disk persistence is asserted.",
+  "original_source": {
+    "executable_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "prior_acceptance": "evidence/source-screen/recovered25-native-lost-pet-save-acceptance.json",
+    "prior_acceptance_blob": "06ff0d4451e57a0139e11a800e783915ea76742b",
+    "prior_save_blob": "73b2ea099086369883a9a97b1b8d3f1d72db799e",
+    "cleanup_window_sha256": "0d2b40171c96085d3ad59f28ee178e012deb0c39c60946f0de6f4c4cc697d4ad"
+  },
+  "acceptance": {
+    "pr": 532,
+    "head": "c692a16af2d809c3b8a46b6a7ca496c66726d6a2",
+    "tree": "339ffad3b1931bcd6493b670c11180efbabdcc8f",
+    "merge": "3b3d9f1d27853fb989e801e76e50f9b3d635499c",
+    "run": 48237137838,
+    "job": 148074903864,
+    "conclusion": "success"
+  },
+  "artifact_member": "pet-native-lost-pet-cleanup.json",
+  "variants": [
+    {
+      "stage": "map_removal_before_actor_retirement",
+      "head": "7fdd56044db5a77f67a0a4c354757ac0868bed6d",
+      "run": 48236667646,
+      "job": 148073341513,
+      "artifact_id": 16252444727,
+      "zip_bytes": 3493,
+      "zip_sha256": "0093abc53dab41f29977490c1765f49e8134ed201d15af7c45f65299c3905164",
+      "member_bytes": 32146,
+      "member_sha256": "ae4deeac735ef47dacdeb926d89b1007bb0e0d1980b9cd047ba1413602b897eb",
+      "blob": "d1b83237a4c73517bccb2266667aa711748cade4",
+      "path": "evidence/source-screen/recovered25-native-lost-pet-cleanup-attempt1.json",
+      "scope": "Four completed map unlink and object invalidation paths, stopping on the original tail transfer into CHAR_endCharOneArray."
+    },
+    {
+      "stage": "complete_actor_and_map_cleanup",
+      "head": "c692a16af2d809c3b8a46b6a7ca496c66726d6a2",
+      "run": 48237137838,
+      "job": 148074903864,
+      "artifact_id": 16252687068,
+      "zip_bytes": 4389,
+      "zip_sha256": "1c00fd82275dc3d42234dc33181855ccc814d364d8725251337f2543dab8bea9",
+      "member_bytes": 64677,
+      "member_sha256": "2186affb6a8cf82bac62431d27dd5bd75db7bc71ac839a20b2293dfbdc33f751",
+      "blob": "9f6b3aede99b1d5f49a15e399bf9b18c00eb12e7",
+      "path": "evidence/source-screen/recovered25-native-lost-pet-cleanup-r1.json",
+      "scope": "Four complete native cleanups and watcher returns, with all four case results enforced by the final workflow."
+    }
+  ],
+  "previous_complete_observation": {
+    "head": "176efb19d169b15fee4b8699e02d19b38a55bab1",
+    "run": 48236885557,
+    "job": 148074068207,
+    "id": 16251879067,
+    "zip_bytes": 4389,
+    "zip_sha256": "53d092fee2a2a2bb2602543e9bd09cc9c9cf3413bab86ecb6d229560694032bc",
+    "member_bytes": 64677,
+    "member_sha256": "2186affb6a8cf82bac62431d27dd5bd75db7bc71ac839a20b2293dfbdc33f751",
+    "byte_identical_to_final": true
+  },
+  "findings": {
+    "cases": {
+      "serializer_empty": 0,
+      "rewrite_denied": 0,
+      "existing_then_rewrite": 1,
+      "write_and_close_error": 1
+    },
+    "watcher_returns": 4,
+    "cleanup_calls": [
+      "CHAR_CharaDelete",
+      "CHAR_ObjectDelete",
+      "endObjectOne",
+      "MAP_removeObj",
+      "CHAR_endCharOneArray"
+    ],
+    "map_state": "All four cases set the one-node tile's head to zero and clear the object use word. The free call for that node was observed and controlled.",
+    "actor_state": "All four cases change the pet active word from 1 to 0 at actor offset 0. Fifty synthetic item slots are written to -1 before the active word clears, with exactly fifty controlled release calls. This count describes fixture calls and does not establish pet inventory, actual item release, or an original live-world object pool.",
+    "remaining_references": "The separate owner character record, its five roster slots and its follow reference remain unchanged. The deactivated pet's raw object index also remains unchanged. The invalid owner link was a deliberate fixture input. The unrelated character record hash remains unchanged."
+  },
+  "complementary_stale_reference_observation": {
+    "path": "evidence/source-screen/recovered25-native-pickup-post-log.json",
+    "blob": "d10f6b536b5e65bac4fb5049456c293d6c10707b",
+    "case": "stale_implicit",
+    "scope": "Earlier original pickup fixture: inactive/stale target 8 at the owner's follow field. Implicit pickup returned 0 and cleared that field from 8 to -1 without touching roster or map. This supports a later stale-reference repair path in a different fixture; it does not supply an observed post-cleanup trigger for pet 2 in the current cases."
+  },
+  "regressions": [
+    {
+      "name": "native watch R2",
+      "artifact_id": 16252607459,
+      "zip_sha256": "271a643de37c59eb81d11ef12de737130f684b46ca1d6db1140a90928b374b9f",
+      "member_sha256": "3adddce5e0dfaa0cba50c27a48d465581cd8df75a0b5e442ff9e27c206c9a60f",
+      "byte_identical": true
+    },
+    {
+      "name": "lifecycle static R1",
+      "artifact_id": 16252338862,
+      "zip_sha256": "8e48316882e8e7e59a0f227723a1e536387fbadb99cc372a4618cd6a2bb0cbca",
+      "member_sha256": "31afbe235f1ac2eac395acc6cf4bd79d20f0cb5a02599f57e22d7cfb86029a77",
+      "byte_identical": true
+    },
+    {
+      "name": "lost-pet save R1",
+      "artifact_id": 16252069025,
+      "zip_sha256": "0a5bed6323b39e5ca57c174b153f67356c53337baddeaf23cd91573dbc6b4658",
+      "member_sha256": "4adc8153b4c51c32c963223ee61ebe8015988501e2ed6920d1690266a7646b85",
+      "byte_identical": true
+    }
+  ],
+  "verification": [
+    "Independently verified ZIP hashes, CRC checks and raw report hashes for both variants and the three final regression replays.",
+    "Checked the bounded attempt against the complete report for all four overlapping save cases, original cleanup call prefixes and identical tile/object writes. Verified that each complete path returns normally and matches the unaffected owner and third actor hashes."
+  ],
+  "next": "Verify the original movement counter boundary at 1000 and 1001 and, where the same fixture allows, show the next original owner action that clears the stale follow reference after the observed cleanup. Then qualify logout save and cleanup order. Keep actual file persistence and official deployment as separate evidence gaps.",
+  "official_closures": 0,
+  "npc_locked": true
+}
