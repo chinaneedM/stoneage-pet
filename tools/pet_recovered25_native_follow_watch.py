@@ -141,8 +141,14 @@ def derive(archive,executable,*,return_trial=False):
             elif "OBJECT_getIndex" in aliases and args[0] in (OWNER_OBJECT,PET_OBJECT):v=OWNER if args[0]==OWNER_OBJECT else PET
             elif aliases&{"CHAR_sendWatchEvent","getreent","fprintf"}:v=stack+0x200 if "getreent" in aliases else 0
             elif lost_observer is not None and ret == 4657946 and "LogPet" in aliases:v=0
+            elif lost_observer is not None and ret == 4657954 and "CHAR_getUseName" in aliases and args[0] == PET:
+                v=stack+0x200+192
+            elif lost_observer is not None and aliases&{"print","printf"}:v=0
             else:
-                boundaries.append({"kind":"unadmitted_dependency","address":a,"names":sorted(aliases),"return_site":ret})
+                boundary={"kind":"unadmitted_dependency","address":a,"names":sorted(aliases),"return_site":ret}
+                if lost_observer is not None and "CHAR_CharaDelete" in aliases:
+                    boundary["first_argument"]=args[0]
+                boundaries.append(boundary)
                 machine.emu_stop();return
             controlled.append({"address":a,"names":sorted(aliases),"return_site":ret,"args":args,"return":v})
             machine.reg_write(UC_X86_REG_EAX,v&0xffffffff)
