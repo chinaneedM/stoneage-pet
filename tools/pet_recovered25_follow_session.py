@@ -2,8 +2,9 @@
 
 Reuses the shared PetActor/session and source-qualified item decision. External
 placement (object ID, tile and success) is supplied, not a native allocator.
-No historical save-while-following, selected-default transition, item consumption,
-movement or logout execution is inferred. The wrapper is not yet the coordinator.
+The selected-default clear on successful placement is qualified by the exact
+native selector R2 and field23 placement matrix; no historical active-follow
+save, item consumption, movement or logout execution is inferred.
 """
 from dataclasses import dataclass, replace
 from types import MappingProxyType
@@ -125,11 +126,7 @@ def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement
                                     drop_result=placement is not None)
     if decision["reason"] != "drop_request_succeeded":
         return state, decision
-    # Fail closed at unresolved selection/identity boundaries rather than
-    # pretending a convenient rule is the source game's behavior.
     _bound(pet, state.owner)
-    if ps.default_pet_slot == target_slot:
-        raise ValueError("selected default pet placement not source-qualified")
     if placement.position.floor_id != state.session.player_position.floor_id:
         raise ValueError("cross-floor placement not source-qualified")
     if any(placement.object_id in ids for ids in state.tile_objects.values()):
@@ -138,7 +135,12 @@ def use_follow_item(state, *, item_slot, target_slot, battle, loyalty, placement
     actor = pets.pop(target_slot)
     tiles = dict(state.tile_objects)
     tiles[placement.position] = tiles.get(placement.position, ()) + (placement.object_id,)
-    session = replace(state.session, player_state=replace(ps, pets=pets))
+    # Exact PET_SelectBattleEntryPet establishes numeric field23 as the
+    # selected battle roster slot; PET_dropPetFollow resets it only on a
+    # successful placement of that slot. Do not infer notification delivery.
+    selected = None if ps.default_pet_slot == target_slot else ps.default_pet_slot
+    session = replace(state.session, player_state=replace(ps, pets=pets,
+                                                           default_pet_slot=selected))
     return replace(state, session=session, tile_objects=tiles,
                    follower=Follower(actor, placement)), decision
 
