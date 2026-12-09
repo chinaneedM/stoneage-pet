@@ -118,7 +118,7 @@ def derive(archive,exe,client_map,client_adrn):
         def advance(current, commands, actors):
             return c.resolve_persistent_attack_wait_round(
                 current,commands=commands,profiles=profiles,
-                initiative_random_subtracts=dict.fromkeys(profiles,0),
+                initiative_random_subtracts=dict.fromkeys(commands,0),
                 attack_rolls={pid:rolls for pid in actors},defense_profile="newpower_70pct")
         enemy_at_pet=BattleCommand(BATTLE_COM_ATTACK,command2=5)
         enemy_at_owner=BattleCommand(BATTLE_COM_ATTACK,command2=0)
