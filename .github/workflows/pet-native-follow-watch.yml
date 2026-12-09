@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_native_follow_watch.py'
       - 'tools/pet_recovered25_native_movement_comparison.py'
+      - 'tools/pet_recovered25_native_movement_counter.py'
       - 'tools/pet_recovered25_native_pickup_fixture.py'
       - 'tools/pet_recovered25_follow_lifecycle_static.py'
       - 'tools/pet_recovered25_native_lost_pet_save.py'
@@ -288,4 +289,27 @@ jobs:
         with:
           name: pet-native-post-cleanup-pickup
           path: /tmp/derived/pet-native-post-cleanup-pickup.json
+          if-no-files-found: ignore
+
+      - name: Execute original post-walk counter increment and reset
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_movement_counter --archive /tmp/sa25/bundle.rar --exe "${files[0]}" >/tmp/derived/pet-native-movement-counter.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-movement-counter.json').read_bytes())
+          assert len(r['cases'])==14
+          assert sum(bool(c['requests']) for c in r['cases'])==4
+          for c in r['cases']:
+              print(c['start'],c['seed'],c['writes'],c['requests'],c['after'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-movement-counter
+          path: /tmp/derived/pet-native-movement-counter.json
           if-no-files-found: ignore
