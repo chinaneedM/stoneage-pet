@@ -110,9 +110,15 @@ def derive(archive, executable, *, coordination=False):
                 # No original map supplied: only explicitly controlled passability.
                 # Preserve the raw call and do not claim source map semantics.
                 if coordination:
-                    assert ret==4605367 and coordinate_results
+                    # Five original direct MAP_walkAble sites exist. Diagonal
+                    # motion can query adjacent cardinal cells in addition to
+                    # the destination; preserve the exact executed order.
+                    assert ret in (4605367,4607315,4607771,4607836,4607895)
+                    assert coordinate_results
                     xy=coordinate_results[-1]
-                    assert args[:4]==[index,20,xy["x"],xy["y"]],args
+                    permitted={(xy["x"],xy["y"]),(xy["x"],122),(121,xy["y"])}
+                    permitted.discard((121,122))
+                    assert args[:2]==[index,20] and tuple(args[2:4]) in permitted,args
                 val=walkable
             else:
                 boundaries.append({"kind":"unadmitted_dependency","address":a,"return_site":ret,
@@ -157,7 +163,12 @@ def derive(archive, executable, *, coordination=False):
             d=c["direction"]
             assert d not in directions or directions[d]==xy
             directions[d]=xy
-            assert len([q for q in c["controlled"] if "MAP_walkAble" in q["names"]])==1,c
+            map_queries=[q for q in c["controlled"] if "MAP_walkAble" in q["names"]]
+            assert map_queries,c
+            assert all(q["return"]==c["controlled_passability"] for q in map_queries)
+            if c["controlled_passability"]:
+                dest=c["coordinate_results"][0]
+                assert [dest["x"],dest["y"]] in [q["raw_args"][2:4] for q in map_queries],c
         assert len({tuple(v) for v in directions.values()})==8
         return {"schema":"stoneage.pet.recovered25.native_follow_walk_coordination.r1",
                 "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
