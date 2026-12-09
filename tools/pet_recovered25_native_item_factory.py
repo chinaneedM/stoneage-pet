@@ -234,7 +234,8 @@ def derive(archive, executable, *, loaded_tables=None, dispatch_probe=False):
             )
             if dispatch_probe:
                 from tools.pet_recovered25_native_follow_dispatch import observe_dispatch
-                observed["follow_dispatch"] = observe_dispatch(
+                probe = dispatch_probe if callable(dispatch_probe) else observe_dispatch
+                observed["follow_dispatch"] = probe(
                     cpu, take, raw, names, use_callback, result, argument_pointer,
                     observed["instance_use_argument"], POOL, stride, len(occupied), count,
                 )
