@@ -1,4 +1,4 @@
-name: PET reborn walk through source enemy AI
+name: PET reborn walk through source enemy escape
 on:
   pull_request:
     branches: [main]
@@ -123,27 +123,27 @@ jobs:
           client_adrn="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$client_map"; test -n "$client_adrn"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_post_rebirth_walk_encounter_probe --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" --settle-battle --source-ai >/tmp/derived/post-rebirth-walk-source-ai.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_post_rebirth_walk_encounter_probe --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --client-map "$client_map" --client-adrn "$client_adrn" --settle-battle --source-escape >/tmp/derived/post-rebirth-walk-source-escape.json
           python3 - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
-          raw=Path('/tmp/derived/post-rebirth-walk-source-ai.json').read_bytes()
+          raw=Path('/tmp/derived/post-rebirth-walk-source-escape.json').read_bytes()
           r=json.loads(raw)
           assert r['rebirth_count']==1 and r['approach_steps']>0 and r['warps']>0
           assert r['reborn_pet_battle_entry'] and r['pet_identity_unchanged'] and r['prior_save_unchanged']
           assert not r['direct_encounter_placement'] and r['controlled_encounter_rolls']
-          assert r['terminal_victory'] and r['continuous_walk_battle_settlement'] and r['actual_save_reload']
-          assert sum(r['actual_round_damage'])==r['enemy_hp'] and r['actual_battle_exp_award']>0
-          assert r['rebirth_identity_preserved'] and not r['controlled_enemy_wait']
-          assert r['source_configured_enemy_ai'] and r['ai_rounds'][0]['hp_loss']>0 and not r['native_ai_verified']
+          assert r['terminal_victory'] and r['enemy_exit_verified'] and r['zero_exp_loyalty_profit']
+          assert r['actual_save_reload'] and r['owner_target_damage']>0 and r['pet_target_slot_verified']
+          assert r['source_configured_enemy_ai'] and r['escape_weight']==1 and not r['native_ai_verified']
+          assert r['failure_verified']==(r['first_escape_probability']<=100)
           print(json.dumps(r,sort_keys=True))
           data=base64.b64encode(raw).decode('ascii')
-          print("PET_ARCHIVE_META post-rebirth-walk-source-ai",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
+          print("PET_ARCHIVE_META post-rebirth-walk-source-escape",len(raw),hashlib.sha256(raw).hexdigest(),len(data))
           for i in range(0,len(data),3072):
-              print("PET_ARCHIVE_CHUNK post-rebirth-walk-source-ai",i//3072,data[i:i+3072])
+              print("PET_ARCHIVE_CHUNK post-rebirth-walk-source-escape",i//3072,data[i:i+3072])
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: post-rebirth-walk-source-ai
-          path: /tmp/derived/post-rebirth-walk-source-ai.json
+          name: post-rebirth-walk-source-escape
+          path: /tmp/derived/post-rebirth-walk-source-escape.json
           if-no-files-found: error
