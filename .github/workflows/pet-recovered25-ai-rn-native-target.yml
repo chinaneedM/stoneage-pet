@@ -136,7 +136,7 @@ jobs:
           assert r['libc_adapters_enabled'] and not r['no_external_stubs']
           assert not r['target_selection_verified'] or (r['case_count']==30 and r['matching_cases']==30 and r['source_profile_match_count']>0)
           assert not r['rn_gate_relaxed'] and not r['native_normal_ai_caller_verified']
-          print(json.dumps({k:v for k,v in r.items() if k not in ('cases','admitted_import_thunks','wide_rand_probes','skill_boundary_probes')},sort_keys=True))
+          print(json.dumps({k:v for k,v in r.items() if k not in ('cases','admitted_import_thunks','wide_rand_probes','skill_boundary_probes','calibrated_cases','fpu_precision_probes')},sort_keys=True))
           def compact(v):
               return {k:v[k] for k in ('returned','eax','command','target','raw_draws_used','boundary','error','entry_reads')}
           print('PROBE_SUMMARY',json.dumps({k:compact(v) for k,v in r['wide_rand_probes'].items()},sort_keys=True))
@@ -145,6 +145,11 @@ jobs:
           print('RAND_IMPORT',json.dumps([v for v in r['admitted_import_thunks'].values() if v['name']=='rand'],sort_keys=True))
           assert len(r['wide_rand_probes'])==(8 if r['source_profile_match_count'] else 7)
           assert set(r['skill_boundary_probes'])=={'0','6'}
+          assert r['calibrated_case_count']==(23 if r['source_profile_match_count'] else 20)
+          assert len(r['fpu_precision_probes'])==16
+          assert not r['calibrated_interior_verified'] or (r['calibrated_matching_cases']==23 and r['source_profile_match_count']>0)
+          print('CALIBRATED_SUMMARY',json.dumps({k:{q:v[q] for q in ('returned','eax','command','target','raw_draws_used','boundary','error')} for k,v in r['calibrated_cases'].items()},sort_keys=True))
+          print('FPU_SUMMARY',json.dumps({k:{q:v[q] for q in ('returned','eax','command','target','raw_draws_used','fp_before','fp_after','boundary','error')} for k,v in r['fpu_precision_probes'].items()},sort_keys=True))
           print('CASE_SUMMARY',json.dumps({k:{q:v[q] for q in ('returned','eax','command','target','raw_draws_used','boundary','error')} for k,v in r['cases'].items()},sort_keys=True))
           print('PET_ARCHIVE_META ai-rn-native-target',len(raw),hashlib.sha256(raw).hexdigest())
           PY
