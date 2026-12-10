@@ -1,0 +1,73 @@
+{
+  "schema": "stoneage.pet.recovered25.native_loaded_skill_use.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 641,
+  "head": "46ac7faef362bd7a7012ed5adef49fc387f83797",
+  "merge": "6fdfe10a1712a3dbfecab261656faca1ec77a378",
+  "run": 48590003523,
+  "job": 149306957921,
+  "loader_regression_run": 48590003565,
+  "artifact": 16424334037,
+  "zip_bytes": 22706,
+  "zip_sha256": "22db667cc68ad37dd473ebd0378315f921221350e848c5eb23788a0363c89650",
+  "member_bytes": 330908,
+  "member_sha256": "01fa7b56273ea8345ac5e338ac0f6b02cdff627ff37df94d6693669980e37da8",
+  "member_blob": "b7e8b0763b82f4e19629f049b3b366a0245f64be",
+  "member_path": "evidence/source-screen/recovered25-native-loaded-skill-use-r1.json",
+  "verification": "Actual downloaded ZIP CRC and SHA256, raw member SHA256/Git SHA1 independently computed; exact report reconstructed from 74 ordered CI transport chunks, remote tree path size/blob read back.",
+  "prior_runs": [
+    {
+      "head": "260217e4411634f602c6bb30c08afcc731a5404e",
+      "run": 48588844118,
+      "status": "failed_before_dispatch",
+      "reason": "uniform COFF underscore naming assumption"
+    },
+    {
+      "head": "697ec7b00688974cfa0c81665673c74a81e3fb4a",
+      "run": 48589190155,
+      "artifact": 16425837236,
+      "zip_sha256": "b522d29124055ea212e96696a52db10eb9f68bf5d157d0ed3cca733a562102be",
+      "member_bytes": 61834,
+      "member_sha256": "8a16e077d3cd35f7f6d064c41749a37c7162d3453b7f9be3e8fa71f10cb0df4d",
+      "member_blob_calculated": "2e4f561ac7ba629e7c0d7819868f3c18d0c27b9b",
+      "status": "verified_report_only",
+      "raw_member_permanent_archive": false
+    }
+  ],
+  "findings": {
+    "matrix": 42,
+    "matrix_matches": 42,
+    "basic_successes": 18,
+    "invalid_id_refusals": 18,
+    "magic_entry_stops": 6,
+    "owner_cases": 16,
+    "owner_matches": 16,
+    "catalogue_definitions": 147,
+    "catalogue_entry_predictions_matched": 136,
+    "defined_id_refusals": [
+      502,
+      580,
+      582,
+      614,
+      622,
+      633,
+      634,
+      642,
+      643,
+      647
+    ],
+    "additional_character_getter_stop": {
+      "id": 600,
+      "site": 5575579,
+      "field": 1
+    },
+    "sixth_int_prefix_match": 147,
+    "e_prefix_count": 30,
+    "other_prefix_count": 117,
+    "semantic_meaning": "only source prefix correlation established"
+  },
+  "limits": "Direct native Use in controlled character/strcmp fixtures; 136 includes callback entry stops rather than completed bodies. No default runtime change, full AI caller or complete skills acceptance. Source numeric labels must be audited independently: owner branch reads offset12, not proof of previously assumed COST or ILLEGAL semantics.",
+  "next": "Audit actual native callback registry and hash/name matching for 10 defined-but-refused IDs; distinguish unregistered callbacks from hash collision/loader inconsistency. ID600 field1 branch with explicit source image getter differential. Then original normal AI caller success/refusal behavior and source-bound skill round integration. Retain no auto fallback.",
+  "official_closures": 0,
+  "npc_locked": true
+}
