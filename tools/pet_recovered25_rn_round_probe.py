@@ -8,7 +8,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
-from types import SimpleNamespace
+from types import SimpleNamespace,MappingProxyType
 import json
 from test_stoneage_local_runtime_session_coordinator import _FakeStack,_battle_player_state
 from tools.pet_recovered25_rn_round import BoundBasicAI
@@ -16,7 +16,7 @@ from tools.pet_recovered25_rn_selector import DENOM,parse_candidate
 from tools.stoneage_encount_chain_probe import configured_file,setup_values,parse_group
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file,LocalRuntimeSessionState
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator,InMemoryLocalPersistenceStore
-from tools.stoneage_singleplayer_domain import HistoricalStaticData,MapPosition
+from tools.stoneage_singleplayer_domain import HistoricalStaticData,MapPosition,PetActor,PetSlot,EnemyVariantId,PetTemplateId
 from tools.stoneage_tw10_25_encounter_bridge import GroupBridge
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
@@ -131,6 +131,54 @@ def derive(data,setup,exe):
     reject(lambda:bound.derive(coordinator,badctx,draws={pid:(0,)}),"changed source variant")
     reject(lambda:bound.derive(coordinator,replace(ctx,world_profile="tw10"),draws={pid:(0,)}),"recovered25")
     assert ctx.persistent_battle_state.turn==0
+    # Two visible opponents in the real persistent battle state. The allied
+    # pet's stats are controlled; the enemy row, template, birth and EXP are
+    # the exact source-bound candidate. Select separate targets, not a
+    # mutation of the resolved enemy command.
+    dual=[]
+    for selector in (1,2,3):
+        choices=[v for v in bound.variants.values() if v.create_max>0 and
+            bound.templates[v.tempno].size_class in (0,1) and
+            parse_candidate(v.tactics_option).target_selection==selector and
+            parse_candidate(v.tactics_option).attack_weight>0]
+        if not choices:continue
+        v=min(choices,key=lambda v:v.enemy_id);opt=parse_candidate(v.tactics_option)
+        g=GroupBridge.from_group({"GROUP_ID":7,"ENEMY_ID1":v.enemy_id,"CREATE_PROB1":100})
+        stack.encounter_runtime=SimpleNamespace(encounter_areas=(area,),groups={7:g},enemies={v.enemy_id:v},
+          static_data=HistoricalStaticData(encounter_areas=(area,),encounter_groups={7:g},enemy_variants={v.enemy_id:v}))
+        player=_battle_player_state()
+        slot=PetSlot(0)
+        pet=PetActor(slot=slot,variant_id=EnemyVariantId(v.enemy_id),template_id=PetTemplateId(v.tempno),
+          runtime_object_id=None,state=MappingProxyType({"name":"controlled-ally","level":5,"hp":40,"max_hp":40,
+          "attack":20,"defense":20,"quick":30,"ai":79,"exp":0,"max_exp":500}),skills=(),growth=None)
+        player.pets[slot]=pet
+        session=LocalRuntimeSessionState(contract_id=profile.contract_id,world_profile=profile.runtime_world_profile,
+            hometown_ordinal=1,player_position=MapPosition(1,0,0),player_state=player,world_flags=frozenset({"dual-target"}))
+        req=stack.request_encounter_group(session,group_roll=0)
+        b=coordinator.start_group_battle(session,req,entry_count_roll=1,selection_rolls=(0,),
+            birth_rolls=(EnemyBirthRolls(0,(0,0,0,0),(0,1,2,3,0,1,2,3,0,1)),),allied_pet_slots=(0,))
+        spawn,=b.spawned_enemies;pid=spawn.participant.participant_id
+        b=coordinator.begin_persistent_group_battle(b,slots={"player":0,"pet:0":5,pid:10})
+        rngs=[((0,0) if selector==1 else (0,0,0),0),
+              ((0,DENOM//2) if selector==1 else (0,0,DENOM//2),5)]
+        if selector!=1 and opt.enemy_attack_ai_random_override:
+            rngs.append(((0,DENOM-1),0 if selector==2 else 5))
+        for draws,want in rngs:
+            cmd,trace,opponents=bound.derive(coordinator,b,draws={pid:draws})
+            assert opponents=={"player","pet:0"} and cmd[pid].command2==want
+            prof={"player":BattleCombatProfile(50,0,0,0,0,0),"pet:0":BattleCombatProfile(30,0,0,0,0,0),
+                  pid:BattleCombatProfile(spawn.participant.quick,0,spawn.template.earth,spawn.template.water,spawn.template.fire,spawn.template.wind)}
+            rolls=OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+              damage_roll=0,guard_roll_1_100=1,minimum_damage_roll_0_1=1)
+            result_ctx,res,_=bound.round(coordinator,b,draws={pid:draws},
+                player_commands={"player":BattleCommand(BATTLE_COM_WAIT),"pet:0":BattleCommand(BATTLE_COM_WAIT)},
+                initiative_random_subtracts={"player":0,"pet:0":0,pid:0},profiles=prof,
+                attack_rolls={pid:rolls},defense_profile="newpower_70pct")
+            assert res.after.turn==1 and res.after.last_commands[pid].command2==want
+            assert result_ctx.persistent_battle_state==res.after and b.persistent_battle_state.turn==0
+            dual.append({"selector":selector,"enemy":v.enemy_id,"target":want,"raw_draws":draws,
+              "player_hp":res.after.hp_by_participant_id.get("player"),"pet_hp":res.after.hp_by_participant_id.get("pet:0")})
+    assert len(dual)>=2 and {x["target"] for x in dual}=={0,5}
     from tools.stoneage_enemy_ai_model import parse_normal_enemy_ai_options
     absent=Counter()
     for row in bound.source_rows.values():
@@ -149,7 +197,7 @@ def derive(data,setup,exe):
         "spawn_preflight_blocked":blocked,"round_preflight_blocked":round_preflight_blocked,
         "implicit_exp_source_variants":implicit_exp_variants,"command_endpoint_checks":dict(checks),"round_cases":dict(round_checks),
         "distinct_profile_action_rounds":len(executed_profiles),"round_examples":examples,
-        "negative_checks":5,"absent_rn_hp_partition":dict(absent),"controlled_encounter_envelope":True,
+        "negative_checks":5,"dual_target_round_cases":dual,"absent_rn_hp_partition":dict(absent),"controlled_encounter_envelope":True,
         "shared_runtime_round_engine":True,"production_coordinator_changed":False,
         "full_original_game_verified":False,"official_closures":0,"npc_locked":True}
 
