@@ -1,0 +1,54 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_rn_native_preflight.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 622,
+    "head": "3ec2dddd891630370ee9d05d65823f9bc776d995",
+    "merge": "ab3efa62d42946eb9c63a55bfa3f6a87e0715cc6",
+    "run": 48563759269,
+    "job": 149212784909,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-ai-rn-native-preflight-r1.json",
+    "blob": "31dca1ca787810ad247c7ebf00b80fbc6887632c",
+    "artifact_id": 16414925213,
+    "zip_bytes": 1578,
+    "zip_sha256": "0aaccce75df8cf6508534e089b5166889b509263bb2b9a334d36d07d177e62b0",
+    "member_bytes": 4689,
+    "member_sha256": "f83447caa61cbb6cab20b7c607a9a9fb272e6f86f4b11615bfdfaba47c201051"
+  },
+  "verification": "Downloaded actual ZIP, independently verified CRC, both SHA256 and Git blob; candidate tree exact match.",
+  "findings": {
+    "positive_controls": [
+      "at",
+      "es",
+      "gu",
+      "ma",
+      "rn",
+      "tn",
+      "wa"
+    ],
+    "rn_reader_site": 5535351,
+    "rn_literal": 5937941,
+    "normal_ai_window": {
+      "bytes": 4432,
+      "end": 5538656,
+      "instructions": 1071,
+      "sha256": "6b6d77f2984f72194e8a546bdeb24139f7c4cf5a1640130f4dea32f361da9ada",
+      "start": 5534224
+    },
+    "extension_helper_symbols": [
+      {
+        "address": 5533952,
+        "names": [
+          "GetSubdueAttribute"
+        ]
+      }
+    ]
+  },
+  "limits": "Static call proximity and literal evidence only. Does not resolve actual empty parameter parsing, RNG branch or original CPU execution. Do not relax gate.",
+  "next": "Bounded native option-reader and delimiter helper replay with rn absent/empty/0/2/3 and first actual source profiles; distinguish parser return and conversion. Then trace actual caller branch and target selection. Separate empty skill slot fallback evidence.",
+  "official_closures": 0,
+  "npc_locked": true
+}
