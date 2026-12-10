@@ -100,70 +100,27 @@ def registry_continuation(cpu,obs,window,skills,records,ptr,stride):
     # role check, special image and registry search. Not original assets.
     static=[{"site":i.address,"mnemonic":i.mnemonic,"operands":i.op_str}
             for i in ins if i.mnemonic!="nop"]
-    # Find compiled table via first three actual initialized name/function
-    # pairs in the loaded image. Scan around known actual name pointer
-    # references using exact COFF data symbol if present; alternatively
-    # the absolute operands of the Use/loader function.
-    candidates=set()
-    for address,names in obs.names.items():
-        if any(n.lstrip("_")=="PETSKILL_functbl" for n in names):
-            candidates.add(address)
-    for i in ins:
-        for op in i.operands:
-            if op.type==X86_OP_MEM and not op.mem.base and not op.mem.index:
-                candidates.add(op.mem.disp & 0xffffffff)
-            elif op.type==X86_OP_IMM and 0x400000<=op.imm<0x2000000:
-                candidates.add(op.imm)
-    # The loader's table start may appear as an indexed operand.
-    lo,hi=window("_PETSKILL_initPetskill")
-    for i in cs.disasm(bytes(cpu.mem_read(lo,hi-lo)),lo):
-        for op in i.operands:
-            if op.type==X86_OP_MEM and not op.mem.base:
-                candidates.add(op.mem.disp & 0xffffffff)
-            elif op.type==X86_OP_IMM and 0x400000<=op.imm<0x2000000:
-                candidates.add(op.imm)
+    # First diagnostic run 48591967874 exposed exact indexed operands.
+    # Require the native loop bound, scaling and all three member displacements.
+    ops={i.address:(i.mnemonic,i.op_str) for i in ins}
+    witness={5575457:("cmp","esi, 0x3c"),5575468:("shl","ebx, 4"),
+             5575471:("cmp","dword ptr [ebx + 0x58f908], edi"),
+             5575482:("mov","ecx, dword ptr [ebx + 0x58f900]"),
+             5575504:("mov","edx, dword ptr [ebx + 0x58f904]")}
+    assert all(ops.get(k)==v for k,v in witness.items()),"native registry operand drift"
+    table=0x58f900;step=16;count=61
     def words(a,n):return struct.unpack("<"+"I"*n,bytes(cpu.mem_read(a,4*n)))
-    cbnames=list(basic)
-    found=set()
-    for a in candidates:
-        for delta in (0,-4,-8,-12):
-            for step in (12,16):
-                b=a+delta
-                try:
-                    if all(words(b+j*step,2)[1]==basic[n][0] and
-                           obs.cstr(words(b+j*step,1)[0],128)==n.encode("ascii")
-                           for j,n in enumerate(cbnames)):
-                        found.add((b,step))
-                except Exception:pass
     report={"schema":"stoneage.pet.recovered25.native_skill_registry_audit.r1",
-        "registry_candidates":sorted(found),"native_use_static":static,
-        "registry_verified":False,"production_skill_gate_relaxed":False,
-        "official_closures":0,"npc_locked":True}
-    if len(found)!=1:
-        report["stop"]="native registry start or stride unresolved";return report
-    table,step=next(iter(found))
-    # Establish length from original instructions: compare loop bound
-    # around native hash/strcmp path, and loader hash-init path.
-    # Read consecutive native entries, require valid function-name
-    # and COFF callback pointer identities. Stop at first non-entry.
-    import re
-    entries=[];stop_reason=None
-    for j in range(512):
-        at=table+j*step
-        try:
-            p,fn,h=words(at,3)
-            name=obs.cstr(p,128).decode("ascii","strict")
-            if not re.fullmatch(r"PETSKILL_[A-Za-z0-9_]+",name):
-                stop_reason={"index":j,"reason":"non_callback_name"};break
-            symbols=sorted(n.lstrip("_") for n in obs.names[fn] if n!=".text")
-            if not symbols:
-                stop_reason={"index":j,"reason":"no_callback_symbol"};break
-            entries.append({"index":j,"name":name,"function_va":fn,"symbols":symbols,"hash":h})
-        except Exception as e:
-            stop_reason={"index":j,"reason":type(e).__name__};break
-    report.update(registry_base=table,registry_stride=step,registry_entries=entries,
-                  registry_stop=stop_reason)
-    if not entries or len(entries)>=512:return report
+        "registry_candidates":[[table,step]],"native_use_static":static,
+        "registry_count_from_loop":count,"registry_verified":False,
+        "production_skill_gate_relaxed":False,"official_closures":0,"npc_locked":True}
+    entries=[]
+    for j in range(count):
+        p,fn,h,status=words(table+j*step,4)
+        name=obs.cstr(p,128).decode("ascii","strict")
+        symbols=sorted(n.lstrip("_") for n in obs.names[fn] if n!=".text")
+        entries.append({"index":j,"name":name,"function_va":fn,"symbols":symbols,"hash":h,"status_word":status})
+    report.update(registry_base=table,registry_stride=step,registry_entries=entries)
     # Verify actual native hash for every registry name and source
     # definition by executing hashpjw, not a guessed host algorithm.
     def hash_native(p):
@@ -220,7 +177,7 @@ def registry_continuation(cpu,obs,window,skills,records,ptr,stride):
         audit[str(sid)]={"outcome":outcome,"expected":want,"matches":outcome==want}
     report.update(special_cases=cases,registry_dispatch_audit=audit,
                   registry_dispatch_match_count=sum(v["matches"] for v in audit.values()),
-                  registry_verified=not bad_hash and len(entries)>3)
+                  registry_verified=not bad_hash and len(entries)==count)
     return report
 
 def derive(archive,exe,data,setup):
