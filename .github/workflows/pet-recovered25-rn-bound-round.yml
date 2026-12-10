@@ -140,6 +140,7 @@ jobs:
           assert r['source_bound_candidates']==293 and r['group_referenced_candidates']==279
           assert r['candidate_spawned_count']+len(r['spawn_preflight_blocked'])==293
           assert r['negative_checks']==5 and r['shared_runtime_round_engine']
+          assert len(r['same_source_guard_sequence'])==3
           assert not r['production_coordinator_changed'] and not r['full_original_game_verified']
           print(json.dumps(r,sort_keys=True))
           print('PET_ARCHIVE_META rn-bound-round',len(raw),hashlib.sha256(raw).hexdigest())

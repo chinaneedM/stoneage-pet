@@ -93,7 +93,10 @@ class BoundBasicAI:
         if (state.carried_commands_by_participant_id or context.attack_magic_overlay is not None
             or state.ride_pet_runtime is not None or state.session.ride_pet is not None
             or any(getattr(state,name) is not None for name in (
-                "nocast_overlay","setmagicpet_overlay","combined_overlay","vary_overlay","becomefox_overlay"))):
+                "nocast_overlay","setmagicpet_overlay","combined_overlay"))
+            or any(getattr(state,name) is not None
+                   and getattr(state,name).runtime_by_participant_id
+                   for name in ("vary_overlay","becomefox_overlay"))):
             raise ValueError("carried commands, ride or overlay outside basic scope")
         inactive=set(state.ultimate_exited_participant_ids)|set(state.battle_exited_participant_ids)
         def alive(p):

@@ -56,6 +56,7 @@ def derive(data,setup,exe):
     coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
     checks=Counter(); round_checks=Counter(); examples={}; blocked={}; executed_profiles=set()
     first=None
+    sequence=[]
     round_preflight_blocked={}; implicit_exp_variants=0
     for eid,variant in sorted(bound.variants.items()):
         template=bound.templates[variant.tempno]
@@ -117,6 +118,24 @@ def derive(data,setup,exe):
             events=[e for e in result.round.events if e.participant_id==pid]
             assert len(events)==1 and ctx.persistent_battle_state==state
             round_checks[kind]+=1
+            if kind=="guard" and not sequence:
+                assert result.after.vary_overlay is not None and not result.after.vary_overlay.runtime_by_participant_id
+                assert result.after.becomefox_overlay is None or not result.after.becomefox_overlay.runtime_by_participant_id
+                current=updated
+                before=dict(state.hp_by_participant_id)
+                for turn in (1,2,3):
+                    if turn==1:
+                        rr=result
+                    else:
+                        current,rr,_=bound.round(coordinator,current,draws={pid:rng},
+                            player_commands={"player":BattleCommand(BATTLE_COM_WAIT)},
+                            initiative_random_subtracts={"player":0,pid:0},profiles=profile_map,
+                            attack_rolls={},defense_profile="newpower_70pct")
+                    assert rr.after.turn==turn and dict(rr.after.hp_by_participant_id)==before
+                    ev,=[ev for ev in rr.round.events if ev.participant_id==pid]
+                    assert ev.result=="guard" and rr.after.last_commands[pid].command1==BATTLE_COM_GUARD
+                    sequence.append({"turn":turn,"enemy":eid,"event":ev.result})
+                assert ctx.persistent_battle_state.turn==0
             examples.setdefault(kind,{"enemy":eid,"template":variant.tempno,"event":events[0].result,
                 "after_player_hp":result.after.hp_by_participant_id.get("player"),"phase":result.after.phase})
         assert cursor==opt.total_weight
@@ -179,6 +198,7 @@ def derive(data,setup,exe):
             dual.append({"selector":selector,"enemy":v.enemy_id,"target":want,"raw_draws":draws,
               "player_hp":res.after.hp_by_participant_id.get("player"),"pet_hp":res.after.hp_by_participant_id.get("pet:0")})
     assert len(dual)>=2 and {x["target"] for x in dual}=={0,5}
+    assert len(sequence)==3
     from tools.stoneage_enemy_ai_model import parse_normal_enemy_ai_options
     absent=Counter()
     for row in bound.source_rows.values():
@@ -197,7 +217,7 @@ def derive(data,setup,exe):
         "spawn_preflight_blocked":blocked,"round_preflight_blocked":round_preflight_blocked,
         "implicit_exp_source_variants":implicit_exp_variants,"command_endpoint_checks":dict(checks),"round_cases":dict(round_checks),
         "distinct_profile_action_rounds":len(executed_profiles),"round_examples":examples,
-        "negative_checks":5,"dual_target_round_cases":dual,"absent_rn_hp_partition":dict(absent),"controlled_encounter_envelope":True,
+        "negative_checks":5,"same_source_guard_sequence":sequence,"dual_target_round_cases":dual,"absent_rn_hp_partition":dict(absent),"controlled_encounter_envelope":True,
         "shared_runtime_round_engine":True,"production_coordinator_changed":False,
         "full_original_game_verified":False,"official_closures":0,"npc_locked":True}
 
