@@ -62,7 +62,8 @@ def derive(archive,exe):
     lo,hi=window("BATTLE_AllCharaCWaitSet")
     FIX=0x26000000;SP=FIX+0xf000;STOP=FIX+0x100;BATTLE=FIX+0x6000
     cases={};matches={}
-    for charge in (False,True):
+    for prior_command in (0,1,2,4,1004,1005,1006,1008,1009,1010,1011):
+        charge=prior_command in (1005,1009,1010)
         for initial in (0,1,2,3,4):
             c=Uc(UC_ARCH_X86,UC_MODE_32);map_image(c,raw);c.mem_map(FIX,0x10000)
             c.mem_write(33752080,struct.pack("<I",1));c.mem_write(33757840,struct.pack("<I",BATTLE))
@@ -71,7 +72,7 @@ def derive(archive,exe):
                 for slot in range(10):
                     a=s+1 if slot==0 else -1
                     c.mem_write(BATTLE+s*372+172+36*slot,struct.pack("<i8I",a,*([0]*8)))
-            work={1:{0:initial,3:4,4:7},2:{0:initial,3:2,4:9}}
+            work={1:{0:initial,3:prior_command,4:7},2:{0:initial,3:prior_command,4:9}}
             original={a:dict(v) for a,v in work.items()}
             writes=[];calls=[];boundary=[]
             c.mem_write(SP,struct.pack("<2I",STOP,0));c.reg_write(UC_X86_REG_ESP,SP);c.reg_write(UC_X86_REG_EFLAGS,2)
@@ -88,9 +89,10 @@ def derive(archive,exe):
                         actor=struct.unpack("<i",struct.pack("<I",args[2]))[0]
                         if actor not in (-1,1,2):raise ValueError("unexpected actor")
                         value=int(actor in work)
-                    elif "BATTLE_IsCharge" in labels:
-                        if args[0] not in work:raise ValueError("unexpected charge actor")
-                        value=int(charge)
+                    elif "CHAR_getWorkInt" in labels:
+                        if ret!=5336857 or args[2] not in work or args[3]!=3:
+                            raise ValueError("unexpected reset command getter")
+                        value=work[args[2]][3]
                     elif "CHAR_setWorkInt" in labels:
                         actor,field,val=args[2:5]
                         if actor not in work or field not in (0,3):raise ValueError("unexpected reset setter")
@@ -112,7 +114,7 @@ def derive(archive,exe):
             # both actors reset to C_WAIT=2, target is not touched.
             expected={a:{**v,0:2,3:v[3] if charge else 0} for a,v in original.items()}
             wanted=[[a,k,value] for a in (1,2) for k,value in ([(0,2)] if charge else [(3,0),(0,2)])]
-            key=f"{int(charge)}:{initial}"
+            key=f"{prior_command}:{initial}"
             ok=returned and work==expected and writes==wanted
             cases[key]={"returned":returned,"initial":original,"final":work,"writes":writes,
                        "expected":expected,"expected_writes":wanted,"boundary":boundary,"error":err,
@@ -120,6 +122,7 @@ def derive(archive,exe):
             if not ok:cases[key]["calls"]=calls
             matches[key]=ok
     report.update(reset_cases=cases,reset_matches=matches,reset_matching_count=sum(matches.values()),
+                  preserved_command_ids=[1005,1009,1010],
                   reset_execution_verified=all(matches.values()))
     return report
 if __name__=="__main__":
