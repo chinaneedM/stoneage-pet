@@ -1,0 +1,108 @@
+{
+  "schema": "stoneage.pet.recovered25.post_rebirth_walk_source_ai.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 615,
+    "head": "e5d2110e973d53e4b9cc7ca1bdb88c6e2893f07d",
+    "merge": "27b26401283d9d2684ea022571944e4861b717b0",
+    "run": 48557283619,
+    "job": 149189836659,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-post-rebirth-walk-source-ai-r1.json",
+    "blob": "4a60b17276c8db97aa9dfb9bf8f0ff62928a5718",
+    "artifact_id": 16411043557,
+    "zip_bytes": 825,
+    "zip_sha256": "654eccf4ebcaddba1f6f7f60df1ad73fad80aa478ef1cba8e6ea787e4ff8ebb3",
+    "member_bytes": 1485,
+    "member_sha256": "faec20642bbd80e1782b418918542670a2124a831d9249276b49f2847ee21bab"
+  },
+  "verification": "Actual ZIP, CRC, raw member hash and Git blob independently verified. Job log and candidate blob match.",
+  "findings": {
+    "actual_battle_exp_award": 1,
+    "actual_round_damage": [
+      8,
+      8,
+      3
+    ],
+    "actual_save_reload": true,
+    "ai_rounds": [
+      {
+        "hp_loss": 1,
+        "target_slot": 5
+      },
+      {
+        "hp_loss": 1,
+        "target_slot": 5
+      },
+      {
+        "hp_loss": 1,
+        "target_slot": 5
+      },
+      {
+        "hp_loss": 0,
+        "target_slot": 5
+      }
+    ],
+    "approach_steps": 114,
+    "area": 21,
+    "attack_weight": 20,
+    "collision_providers": [
+      "RECOVERED25_SERVER_COLLISION"
+    ],
+    "continuous_walk_battle_settlement": true,
+    "controlled_ai_rolls": true,
+    "controlled_battle_rolls": true,
+    "controlled_encounter_rolls": true,
+    "controlled_enemy_wait": false,
+    "controlled_pre_rebirth_exp": true,
+    "direct_encounter_placement": false,
+    "encounter_steps": 2,
+    "end": [
+      100,
+      708,
+      488
+    ],
+    "enemy_hp": 19,
+    "enemy_level": 1,
+    "enemy_variant": 119,
+    "expected_kill_loyalty_delta": 1,
+    "group": 88,
+    "kill_loyalty_delta": 1,
+    "learned_attack_skill": 1,
+    "level_after": 1,
+    "levels_gained": 0,
+    "native_ai_verified": false,
+    "native_full_process_verified": false,
+    "npc_locked": true,
+    "official_closures": 0,
+    "owner_hp_after": 40,
+    "pet_hp_after": 31,
+    "pet_identity_unchanged": true,
+    "prior_save_unchanged": true,
+    "rebirth_count": 1,
+    "rebirth_identity_preserved": true,
+    "reborn_pet_battle_entry": true,
+    "remaining_exp": 1,
+    "schema": "stoneage.pet.recovered25.post_rebirth_walk_source_ai.r1",
+    "source_configured_enemy_ai": true,
+    "start": [
+      1006,
+      15,
+      22
+    ],
+    "tactics": 1,
+    "tactics_option": "at:20;1;1|gu:0|es:1|wa:0;0;0;0;0;0;0;",
+    "target_scope": 1,
+    "target_selection": 1,
+    "template": 2,
+    "terminal_victory": true,
+    "total_weight": 21,
+    "warps": 2
+  },
+  "limits": "Recovered common AI runtime, controlled source-valid RNG and pre-rebirth conditions. Attack interval only, selected pet target; source escape weight1 not executed. No native binary execution.",
+  "next": "Exercise actual variant119 remaining source escape mode at mode_roll20, including failure/success gates and terminal no-profit save/reload where admitted. Check owner-target alternative, no repeated fixed attack proof. Helper401 source gate remains.",
+  "official_closures": 0,
+  "npc_locked": true
+}
