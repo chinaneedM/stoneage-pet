@@ -1,0 +1,48 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_rn_native_caller_prefix.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 629,
+    "head": "92edc5dc2f4b02e3a12f2190a06ba93a47a6f51c",
+    "merge": "1facd208cd908a0cc3f4b0ff580ac8b9ede93f30",
+    "run": 48571921067,
+    "job": 149241955398,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-ai-rn-native-caller-prefix-r1.json",
+    "blob": "fccf65b9754cc1c62e22893989a69a33b7fb7d4b",
+    "artifact_id": 16418040942,
+    "zip_bytes": 3227,
+    "zip_sha256": "db4e66c49c9baf10baf0b653b57d2a45b3c920db1fdf6e2b3b6708122c2d2a62",
+    "member_bytes": 104948,
+    "member_sha256": "3f8efb2050b19cdd276eabdc093a19ca7cffad128f3029619375629b04aaef81"
+  },
+  "verification": "Actual downloaded ZIP CRC and SHA256, member SHA256 and Git blob independently calculated in local container; candidate tree verified. Receipt is canonical for hashes.",
+  "findings": {
+    "cases": 9,
+    "prefix_reached": 9,
+    "full_returns": 0,
+    "missing_rn": {
+      "reader_return": 0,
+      "conversion_calls": 0
+    },
+    "present_rn": {
+      "original_local_before": 1,
+      "empty_after": 0,
+      "explicit_zero_after": 0,
+      "two_after": 2,
+      "three_after": 3,
+      "write_site": 5535460
+    },
+    "source_examples": [
+      1,
+      1859
+    ],
+    "stop_before_tn": true
+  },
+  "limits": "Isolated work-string adapter, original parser/tokenizer and caller instruction prefix with explicit standard C adapters including atoi. Full caller return, real character accessor, actual action condition, random mode and target selection not executed. No runtime gate changed.",
+  "next": "Use bounded actual caller target scan with controlled battle entries, fixed actor field fixtures and explicit rand import draws. Cover rn absent/empty/0/2/3, HP max/min, target scope, no fake whole AI result. Then reconcile production common versus recovered25 extended profile and skill failures.",
+  "official_closures": 0,
+  "npc_locked": true
+}
