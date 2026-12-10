@@ -397,9 +397,9 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
     # No assumption about the historic process' actual startup control word.
     fp_probes={}
     for label,cw in (("default",None),("extended",0x037f),("double",0x027f),("single",0x007f)):
-        for raw in (1073741824,2147483520,2147483646,2147483647):
-            fp_probes[f"{label}:{raw}"]=run("normal_ai","at:1;1;1","rn",
-                                            draws=(0,raw),wide_rand=True,fpcw=cw)
+        for raw_draw in (1073741824,2147483520,2147483646,2147483647):
+            fp_probes[f"{label}:{raw_draw}"]=run("normal_ai","at:1;1;1","rn",
+                                            draws=(0,raw_draw),wide_rand=True,fpcw=cw)
     # Independent skill-selector branch: do not stub PETSKILL_Use. The
     # original caller may reach that function or stop earlier; preserve it.
     skill_boundary={}
