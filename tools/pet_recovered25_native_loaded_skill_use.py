@@ -16,7 +16,12 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     use=window("_PETSKILL_Use");lookup=window("_PETSKILL_getPetskillArray");hashfn=window("_hashpjw")
     assert use==(5575248,5575760) and lookup==(5575088,5575136)
     basic={n:window("_"+n) for n in ("PETSKILL_None","PETSKILL_NormalAttack","PETSKILL_NormalGuard")}
-    fixtures={window("_"+n)[0]:n for n in ("CHAR_getPetSkill","CHAR_getInt","CHAR_setWorkInt","CHAR_getWorkInt","CHAR_CHECKINDEX","strcmp")}
+    # Exact direct-call addresses from the accepted original Use preflight.
+    # COFF symbol decoration is not uniform across imported and C functions.
+    fixtures={4386976:"CHAR_getPetSkill",4381584:"CHAR_getInt",4382256:"CHAR_setWorkInt",
+              4382144:"CHAR_getWorkInt",4381024:"CHAR_CHECKINDEX",5615552:"strcmp"}
+    for address,name in fixtures.items():
+        assert name in {n.lstrip("_") for n in obs.names[address]},(address,name,sorted(obs.names[address]))
     assert stride==408 and len(records)==147
     STOP=STACK+0x80;SP=STACK+0x1e000
     allowed=[use,lookup,hashfn,*basic.values()]
