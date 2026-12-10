@@ -17,7 +17,7 @@ from tools.pet_recovered25_wild_birth_replay import map_image
 from tools.stoneage_recovered25_petskill_runtime import load_recovered25_petskill_runtime,_active_petskill_path
 from tools.pet_recovered25_zero_skill_native import EXPECTED
 
-def derive(archive,exe,data,setup):
+def derive(archive,exe,data,setup,*,continuation=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_BLOCK
@@ -137,6 +137,8 @@ def derive(archive,exe,data,setup):
         if not returned or ret!=want:mismatches.append({"id":sid,"expected":want,"actual":results[str(sid)]})
     report.update(lookup_matrix_cases=len(results),lookup_results=results,lookup_mismatches=mismatches,
                   lookup_matrix_verified=not mismatches)
+    if continuation is not None and report["lookup_matrix_verified"]:
+        report["continuation"]=continuation(cpu,obs,window,skills,records,ptr,stride)
     return report
 
 if __name__=="__main__":
