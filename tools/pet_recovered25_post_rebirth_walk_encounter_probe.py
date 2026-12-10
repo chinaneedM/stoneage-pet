@@ -34,7 +34,7 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 ROOT=Path(__file__).resolve().parents[1]
 SLOT=PetSlot(0)
 
-def derive(archive,exe,client_map,client_adrn,*,settle_battle=False,source_ai=False):
+def derive(archive,exe,client_map,client_adrn,*,settle_battle=False,source_ai=False,source_escape=False):
     verified_grant_evidence()
     masters=SourceStarterMasters.load(archive,exe,additional_status_templates=(718,))
     profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -109,7 +109,7 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False,source_ai=Fa
             "direct_encounter_placement":False,"controlled_encounter_rolls":True,"controlled_pre_rebirth_exp":True,
             "native_full_process_verified":False,"official_closures":0,"npc_locked":True}
         if not settle_battle:
-            assert not source_ai
+            assert not source_ai and not source_escape
             return report
         runtime=stack.petskill_runtime
         skill,=(item.template_id for item in pet.skills if runtime.skills[item.template_id].function_name==NORMAL_ATTACK)
@@ -123,6 +123,77 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False,source_ai=Fa
         rolls=OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
             damage_roll=0,minimum_damage_roll_0_1=1)
         wait=BattleCommand(BATTLE_COM_WAIT)
+        if source_escape:
+            assert not source_ai
+            from tools.stoneage_enemy_ai_model import parse_normal_enemy_ai_options
+            from tools.stoneage_battle_round_model import BATTLE_COM_ATTACK, BATTLE_COM_ESCAPE, OrdinaryEscapeRolls
+            from tools.stoneage_battle_core_model import BattleEscapeInputs, resolve_battle_escape_attempt
+            options=parse_normal_enemy_ai_options(str(spawn.variant.tactics_option))
+            assert spawn.variant.tactics==1 and options.attack_weight==20 and options.escape_weight==1
+            assert options.total_weight==21 and options.target_scope==1 and options.target_selection==1
+            baseline=ctx.persistent_battle_state
+            for draw,target in ((0,0),(1,5)):
+                cmd=c.build_persistent_enemy_attack_guard_commands(ctx,mode_rolls_by_enemy_id={eid:0},target_rolls_by_enemy_id={eid:draw})
+                assert cmd[eid].command1==BATTLE_COM_ATTACK and cmd[eid].command2==target
+            # Actual owner-target attack from the same initial state.
+            _,owner_hit=c.resolve_persistent_attack_guard_wait_round_with_enemy_ai(
+                ctx,player_side_commands={"player":wait,actor:wait},enemy_mode_rolls={eid:0},enemy_target_rolls={eid:0},
+                profiles=profiles,initiative_random_subtracts=dict.fromkeys(profiles,0),attack_rolls={eid:rolls},defense_profile="newpower_70pct")
+            owner_loss=owner_hit.before.hp_by_participant_id["player"]-owner_hit.after.hp_by_participant_id["player"]
+            assert owner_loss>0 and owner_hit.after.hp_by_participant_id[actor]==pet.state["hp"]
+            assert ctx.persistent_battle_state==baseline
+            cmd=c.build_persistent_enemy_common_commands(ctx,mode_rolls_by_enemy_id={eid:20},allow_escape=True)
+            assert cmd[eid].command1==BATTLE_COM_ESCAPE
+            assert spawn.template.rare is not None
+            rare=int(spawn.template.rare)
+            abio={"player":False,actor:False}
+            def expected(count,roll):
+                return resolve_battle_escape_attempt(BattleEscapeInputs(
+                    actor_level=enemy.level,actor_kind="enemy",actor_rare=rare,
+                    stored_escape_count_before=count,opponent_levels=(ctx.battle.player.level,ally.level),
+                    opponent_abio_flags=(False,False)),roll_1_100=roll)
+            def attempt(current,roll):
+                updated,res=c.resolve_persistent_attack_guard_escape_wait_round_with_enemy_ai(
+                    current,player_side_commands={"player":wait,actor:wait},enemy_mode_rolls={eid:20},
+                    enemy_target_rolls=None,enemy_escape_rolls={eid:OrdinaryEscapeRolls(escape_roll_1_100=roll)},
+                    opponent_abio_by_participant_id=abio,initiative_random_subtracts=dict.fromkeys(profiles,0),
+                    profiles=profiles,attack_rolls={},defense_profile="newpower_70pct")
+                event,=(event for event in res.round.events if event.participant_id==eid)
+                assert event.escape_resolution is not None
+                count=current.persistent_battle_state.escape_count_by_participant_id[eid]
+                assert event.escape_resolution==expected(count,roll)
+                return updated,res,event.escape_resolution
+            probability=expected(0,1).probability
+            failure=None
+            current=ctx
+            if probability<=100:
+                assert probability>1
+                current,failed,failure=attempt(ctx,probability)
+                assert not failure.exits_battle and failed.after.phase=="active"
+                assert failed.after.escape_count_by_participant_id[eid]==1
+                assert failed.after.hp_by_participant_id==baseline.hp_by_participant_id
+            current,terminal,success=attempt(current,1)
+            assert success.exits_battle and terminal.after.result=="victory"
+            assert eid not in terminal.after.slots and eid not in terminal.after.hp_by_participant_id
+            assert all(terminal.after.pending_exp_by_participant_id[pid]==0 for pid in ("player",actor))
+            assert terminal.after.pending_pet_variable_ai_by_participant_id[actor]==0
+            after=c.settle_persistent_group_battle_with_recovered25_exp(current)
+            assert after.player_state.pets[SLOT]==pet
+            assert after.player_state.character==session.player_state.character
+            assert after.player_position==session.player_position and after.world_flags==session.world_flags
+            c.save_game("walked-rebirth-enemy-escape",after)
+            assert encode_local_runtime_session(c.continue_game("walked-rebirth-enemy-escape"))==encode_local_runtime_session(after)
+            assert c.persistence.load("reborn")==old_save
+            report.update(schema="stoneage.pet.recovered25.post_rebirth_walk_source_escape.r1",
+                tactics_option=str(spawn.variant.tactics_option),rare=rare,attack_weight=20,escape_weight=1,
+                owner_target_damage=owner_loss,pet_target_slot_verified=True,owner_target_slot_verified=True,
+                first_escape_probability=probability,failure_verified=failure is not None,
+                failure_boundary_roll=None if failure is None else probability,
+                success_probability=success.probability,success_stored_escape_count=success.stored_escape_count_after,
+                enemy_exit_verified=True,terminal_victory=True,zero_exp_loyalty_profit=True,
+                actual_save_reload=True,source_configured_enemy_ai=True,controlled_ai_rolls=True,
+                controlled_abio_inputs=True,native_ai_verified=False)
+            return report
         damage=[]
         ai_rounds=[]
         if source_ai:
@@ -239,5 +310,6 @@ if __name__=="__main__":
     for key in ("archive","exe","client-map","client-adrn"):p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--settle-battle",action="store_true")
     p.add_argument("--source-ai",action="store_true")
+    p.add_argument("--source-escape",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn,settle_battle=a.settle_battle,source_ai=a.source_ai),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn,settle_battle=a.settle_battle,source_ai=a.source_ai,source_escape=a.source_escape),sort_keys=True))
