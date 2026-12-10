@@ -111,6 +111,22 @@ class BoundSkillReadinessAI:
         self.slots = MappingProxyType(slots)
         self.cases = MappingProxyType(cases)
 
+    def command_for_selection(self, spawn, choice, *, prior_target):
+        d = choice.decision
+        if d is None or d.kind != "skill":
+            raise ValueError("selected action outside ordinary skill-only seam")
+        eid, slot = spawn.variant.enemy_id, d.skill_slot
+        if (eid, slot) not in self.slots:
+            raise ValueError("unqualified weighted source slot")
+        sid = self.slots[eid, slot]
+        if spawn.template.skill_slot_ids[slot] != sid:
+            raise ValueError("actual spawned template skill drift")
+        if sid in REFUSALS:
+            cmd = BattleCommand(BATTLE_COM_NONE, command2=prior_target, input_complete=False)
+        else:
+            cmd = BattleCommand(BASIC[sid], command2=d.target_slot, input_complete=True)
+        return cmd, sid
+
     def derive(self, coordinator, context, *, draws, prior_targets):
         if not isinstance(coordinator, LocalRuntimeSessionCoordinator) or not isinstance(context, LocalRuntimeBattleContext):
             raise TypeError("actual coordinator and context required")
@@ -167,19 +183,7 @@ class BoundSkillReadinessAI:
                 raise ValueError("prior target differs from preceding reconstructed command")
             choice = select_recovered25(spawn.variant.tactics_option, targets,
                                         raw_draws=draws[pid], profile=PROFILE)
-            d = choice.decision
-            if d is None or d.kind != "skill":
-                raise ValueError("selected action outside ordinary skill-only seam")
-            eid, slot = spawn.variant.enemy_id, d.skill_slot
-            if (eid, slot) not in self.slots:
-                raise ValueError("unqualified weighted source slot")
-            sid = self.slots[eid, slot]
-            if spawn.template.skill_slot_ids[slot] != sid:
-                raise ValueError("actual spawned template skill drift")
-            if sid in REFUSALS:
-                cmd = BattleCommand(BATTLE_COM_NONE, command2=prior_targets[pid], input_complete=False)
-            else:
-                cmd = BattleCommand(BASIC[sid], command2=d.target_slot, input_complete=True)
+            cmd, sid = self.command_for_selection(spawn, choice, prior_target=prior_targets[pid])
             commands[pid] = cmd
             traces[pid] = (sid, choice)
         return commands, traces, {p.participant_id for p in allies}
