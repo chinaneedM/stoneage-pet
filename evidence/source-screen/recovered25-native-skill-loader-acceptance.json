@@ -1,0 +1,39 @@
+{
+  "schema": "stoneage.pet.recovered25.native_skill_loader.acceptance.r1",
+  "date": "2026-12-10",
+  "pr": 639,
+  "head": "f0f494297de99bf4a2c38bf5e4d82092f325becd",
+  "merge": "b45742221b23c213cf1d3f224f2bd4ba03dad20c",
+  "run": 48587360681,
+  "job": 149297457666,
+  "artifact": 16425516001,
+  "zip_bytes": 3314,
+  "zip_sha256": "cd8b4b2dd80a59192c7bdefa28d7b246218b8b49a7c7aaa663341725245cc557",
+  "member_bytes": 11944,
+  "member_sha256": "dbc4de3d2ec1aab9ae177922f93353143dc106c4cc0c48670d8d826c615cc107",
+  "member_blob": "734a01f35b0890015a8ab3b11df30c26a960c868",
+  "member_path": "evidence/source-screen/recovered25-native-skill-loader-r1.json",
+  "verification": "Actual downloaded ZIP CRC and member hashes checked; exact report reconstructed and remote blob read back.",
+  "findings": {
+    "original_loader_returned": true,
+    "stream_bytes": 30224,
+    "defined": 147,
+    "index_slots": 653,
+    "gaps": 506,
+    "stride": 408,
+    "known_numeric_fields_all_match": true,
+    "callback_offset": 152,
+    "callback_matches": 147,
+    "sixth_integer_counts": {
+      "0": 117,
+      "1": 30
+    },
+    "sixth_integer_meaning": "UNRESOLVED",
+    "lookup_cases": 657,
+    "lookup_matches": 657
+  },
+  "limitations": "Native loader under controlled read-only stream/libc/allocator adapters. No original live process, PETSKILL_Use dispatch or default game runtime gate change.",
+  "next": "Reuse actual loaded memory including native initialized callback hashes for PETSKILL_Use: negative, zero, positive basic and absent IDs, actor role, original work writes and exact full-return/refusal outcomes. Then original BATTLE_ai_normal caller and shared round integration, no premature closure.",
+  "official_closures": 0,
+  "npc_locked": true
+}

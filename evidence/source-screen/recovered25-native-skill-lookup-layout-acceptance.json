@@ -1,0 +1,31 @@
+{
+  "schema": "stoneage.pet.recovered25.native_skill_lookup_layout.acceptance.r1",
+  "date": "2026-12-10",
+  "scope": "Original lookup executes under controlled empty table. No loader or Use dispatch admission.",
+  "head": "edf549748f2d88be1dcf8db381c031e470a69f4c",
+  "pr": 638,
+  "run": 48586763527,
+  "job": 149295304043,
+  "artifact": 16424950843,
+  "zip_bytes": 683,
+  "zip_sha256": "030e4d43578ed5b485a0adea1da20f6042e0e23706b823ada8b7222bd09b1ffd",
+  "member_bytes": 1450,
+  "member_sha256": "331d0598e70b6069f526bc6300eb85f0ae5fcda3ecdd4a2a905cae2a7665587c",
+  "member_blob": "bf06b7a8f249432a992398d530a187a12bd3f8f7",
+  "member_path": "evidence/source-screen/recovered25-native-skill-lookup-layout-r1.json",
+  "verified": "Actual downloaded ZIP CRC, SHA256 and member Git SHA1 match; archived file read back by exact blob.",
+  "findings": {
+    "stride_bytes": 408,
+    "observed_record_read_offsets": [
+      0,
+      408,
+      816
+    ],
+    "negative_and_count_boundary_no_table_read": true,
+    "empty_fixture_returns_minus_one": true,
+    "rejected_candidate_stride": 404
+  },
+  "next": "PR639 original loader consumes exact skill file; then use actual loaded memory for native skill Use tests. PR638 candidate projection rejected, retain history rather than merge it.",
+  "official_closures": 0,
+  "npc_locked": true
+}
