@@ -117,7 +117,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install bounded static decoder
-        run: python -m pip install capstone==5.0.3 unicorn==2.1.2
+        run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
       - name: Replay native option-reader and tokenizer in isolated fixtures
         working-directory: .shared-governance
         run: |
@@ -126,19 +126,19 @@ jobs:
           test "${#files[@]}" = 1
           server="$(dirname "${files[0]}")"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_ai_rn_native_parser --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --enemy "$server/data/enemy.txt" >/tmp/derived/ai-rn-native-parser.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_ai_rn_native_parser --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --enemy "$server/data/enemy.txt" --libc-adapters >/tmp/derived/ai-rn-native-parser-r2.json
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
-          raw=Path('/tmp/derived/ai-rn-native-parser.json').read_bytes()
+          raw=Path('/tmp/derived/ai-rn-native-parser-r2.json').read_bytes()
           r=json.loads(raw)
-          assert r['case_count']==16 and r['no_external_stubs']
+          assert r['case_count']==16 and r['libc_adapters_enabled'] and not r['no_external_stubs']
           assert not r['rn_gate_relaxed'] and not r['native_normal_ai_caller_verified']
           print(json.dumps(r,sort_keys=True))
           print('PET_ARCHIVE_META ai-rn-native-parser',len(raw),hashlib.sha256(raw).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: ai-rn-native-parser
-          path: /tmp/derived/ai-rn-native-parser.json
+          name: ai-rn-native-parser-r2
+          path: /tmp/derived/ai-rn-native-parser-r2.json
           if-no-files-found: error
