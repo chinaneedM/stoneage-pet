@@ -19,6 +19,8 @@ from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSession
 from tools.stoneage_singleplayer_domain import HistoricalStaticData,MapPosition
 from tools.stoneage_tw10_25_encounter_bridge import GroupBridge
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
 from tools.stoneage_battle_round_model import (BattleCommand,BattleCombatProfile,OrdinaryAttackRolls,
     OrdinaryEscapeRolls,BATTLE_COM_WAIT,BATTLE_COM_ATTACK,BATTLE_COM_GUARD,BATTLE_COM_ESCAPE)
 ROOT=Path(__file__).resolve().parents[1]
@@ -33,7 +35,7 @@ def reject(fn,needle):
         if needle not in str(exc):raise
     else:raise AssertionError("expected refusal: "+needle)
 
-def derive(data,setup):
+def derive(data,setup,exe):
     bound=BoundBasicAI(data=data,setup=setup)
     profile=load_runtime_bootstrap_file(SHARED/"game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     gp=configured_file(data,setup_values(setup),"groupfile",["group*.txt"])
@@ -45,12 +47,16 @@ def derive(data,setup):
     for row in groups:gs.setdefault(row["id"],row)
     referenced={eid for row in gs.values() for eid,w in zip(row["enemyids"],row["enemyprobs"]) if eid>=0 and w>0}
     assert len(referenced&set(bound.variants))==279
-    stack=_FakeStack(profile)
+    class SourceSpawnStack(_FakeStack):
+        spawn_group_enemies=Recovered25LocalRuntimeStack.spawn_group_enemies
+    stack=SourceSpawnStack(profile)
+    stack.enemy_exp_runtime=load_recovered25_enemy_exp_runtime(exe)
     area=stack.encounter_runtime.encounter_areas[0]
     stack.enemybase_runtime=SimpleNamespace(templates=bound.templates)
     coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
     checks=Counter(); round_checks=Counter(); examples={}; blocked={}; executed_profiles=set()
     first=None
+    round_preflight_blocked={}; implicit_exp_variants=0
     for eid,variant in sorted(bound.variants.items()):
         template=bound.templates[variant.tempno]
         if variant.create_max<1 or template.size_class not in (0,1):
@@ -68,6 +74,9 @@ def derive(data,setup):
             birth_rolls=(EnemyBirthRolls(0,(0,0,0,0),(0,1,2,3,0,1,2,3,0,1)),))
         spawn,=ctx.spawned_enemies;pid=spawn.participant.participant_id
         assert spawn.variant==variant and spawn.template==template
+        if variant.exp_override==-1 and variant.duel_point<=0:
+            assert spawn.participant.reward_exp==stack.enemy_exp_runtime.spawn_reward(spawn)>0
+            implicit_exp_variants+=1
         ctx=coordinator.begin_persistent_group_battle(ctx,slots={"player":0,pid:10})
         state=ctx.persistent_battle_state
         if first is None:first=(ctx,pid)
@@ -86,6 +95,9 @@ def derive(data,setup):
                 assert tuple(x[1] for x in traces[pid].draws)==rng
                 checks[kind]+=1
             cursor+=weight
+            if spawn.participant.reward_exp is None or spawn.participant.reward_exp<0:
+                round_preflight_blocked[str(eid)]={"raw_exp":variant.exp_override,"duelpoint":variant.duel_point,"reward_exp":spawn.participant.reward_exp}
+                continue
             key=(variant.tactics_option,kind)
             if key in executed_profiles:continue
             executed_profiles.add(key)
@@ -134,12 +146,13 @@ def derive(data,setup):
     assert absent["rows"]==76
     return {"schema":"stoneage.pet.recovered25.rn_bound_round.r1","source_bound_candidates":len(bound.variants),
         "group_referenced_candidates":279,"candidate_spawned_count":len(bound.variants)-len(blocked),
-        "spawn_preflight_blocked":blocked,"command_endpoint_checks":dict(checks),"round_cases":dict(round_checks),
+        "spawn_preflight_blocked":blocked,"round_preflight_blocked":round_preflight_blocked,
+        "implicit_exp_source_variants":implicit_exp_variants,"command_endpoint_checks":dict(checks),"round_cases":dict(round_checks),
         "distinct_profile_action_rounds":len(executed_profiles),"round_examples":examples,
         "negative_checks":5,"absent_rn_hp_partition":dict(absent),"controlled_encounter_envelope":True,
         "shared_runtime_round_engine":True,"production_coordinator_changed":False,
         "full_original_game_verified":False,"official_closures":0,"npc_locked":True}
 
 if __name__=="__main__":
-    p=ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--setup",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.data,a.setup),sort_keys=True))
+    p=ArgumentParser();p.add_argument("--data",type=Path,required=True);p.add_argument("--setup",type=Path,required=True);p.add_argument("--exe",type=Path,required=True)
+    a=p.parse_args();print(json.dumps(derive(a.data,a.setup,a.exe),sort_keys=True))
