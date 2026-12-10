@@ -32,7 +32,7 @@ ALLOWED={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
     "atoi","strtol","_strtol_r","strtol_r","getreent","_getreent",
     "isalpha","isdigit","isspace","__ctype_ptr__"}
 
-def derive(archive,exe,enemy_path):
+def derive(archive,exe,enemy_path,*,libc_adapters=False):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_EFLAGS
     raw=exe.read_bytes()
@@ -62,6 +62,28 @@ def derive(archive,exe,enemy_path):
         if later and 0<min(later)-address<=65536:
             admitted[address]=min(later)
     assert reader in admitted and tokenizer in admitted
+    import_entries={}
+    if libc_adapters:
+        import pefile
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+        from capstone.x86_const import X86_OP_MEM
+        pe=pefile.PE(data=raw)
+        iat={int(v.address):(v.name or b"").decode("ascii","replace").lstrip("_")
+             for lib in getattr(pe,"DIRECTORY_ENTRY_IMPORT",[]) for v in lib.imports}
+        _,take,*_=capture.original_image(raw,capture.SYMBOLS)
+        cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+        primitives={"memset","strlen","strstr","strcpy","strncpy","memcpy","memmove","strchr","strcmp","strncmp"}
+        for address,labels in names.items():
+            eligible=labels&primitives
+            if not eligible:continue
+            first=next(cs.disasm(take(address,16),address,count=1),None)
+            if first is None or first.mnemonic!="jmp" or len(first.operands)!=1:continue
+            op=first.operands[0]
+            if op.type!=X86_OP_MEM or op.mem.base or op.mem.index:continue
+            name=iat.get(op.mem.disp)
+            if name in eligible:
+                import_entries[address]={"name":name,"iat":op.mem.disp,
+                    "thunk_sha256":sha256(bytes(first.bytes)).hexdigest()}
     def run(kind,text,tag,index=1):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
         cpu.mem_map(SCRATCH,SIZE)
@@ -73,10 +95,54 @@ def derive(archive,exe,enemy_path):
         args=(TEXT,TAG,OUTPUT,256) if kind=="reader" else (TEXT,TAG,index,OUTPUT,256,FILE,1)
         cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
-        calls=[];boundary=[]
+        calls=[];boundary=[];adapter_calls=[]
+        def cstr(address,limit=4096):
+            out=bytearray()
+            for i in range(limit):
+                ch=bytes(cpu.mem_read(address+i,1))
+                if ch==b"\0":return bytes(out)
+                out.extend(ch)
+            raise ValueError("unterminated bounded C string")
+        def put(address,data):
+            if not SCRATCH<=address<=SCRATCH+SIZE or address+len(data)>SCRATCH+SIZE or len(data)>4096:
+                raise ValueError("adapter write outside isolated scratch")
+            cpu.mem_write(address,data)
+        def external(machine,address):
+            name=import_entries[address]["name"]
+            sp=machine.reg_read(UC_X86_REG_ESP)
+            ret,a,b,n=struct.unpack("<IIII",bytes(machine.mem_read(sp,16)))
+            if not any(lo<=ret<hi for lo,hi in admitted.items()):
+                raise ValueError("external return outside original admitted helper")
+            if name in {"memset","memcpy","memmove","strncpy","strncmp"} and n>4096:
+                raise ValueError("adapter count exceeds fixture bounds")
+            if name=="memset":
+                put(a,bytes([b&255])*n);value=a
+            elif name=="strlen":value=len(cstr(a))
+            elif name=="strstr":
+                offset=cstr(a).find(cstr(b));value=0 if offset<0 else a+offset
+            elif name=="strchr":
+                offset=(cstr(a)+b"\0").find(bytes([b&255]));value=0 if offset<0 else a+offset
+            elif name=="strcpy":put(a,cstr(b)+b"\0");value=a
+            elif name=="strncpy":put(a,cstr(b)[:n].ljust(n,b"\0"));value=a
+            elif name in {"memcpy","memmove"}:put(a,bytes(cpu.mem_read(b,n)));value=a
+            elif name in {"strcmp","strncmp"}:
+                left,right=cstr(a),cstr(b)
+                if name=="strncmp":left,right=left[:n],right[:n]
+                value=(left>right)-(left<right)
+            else:raise ValueError("unadmitted libc primitive")
+            adapter_calls.append({"name":name,"thunk":address,"return_site":ret})
+            machine.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+            machine.reg_write(UC_X86_REG_ESP,sp+4)
+            machine.reg_write(UC_X86_REG_EIP,ret)
         def dispatch(machine,address,size,_):
             if address==STOP:
                 machine.emu_stop();return
+            if address in import_entries:
+                try:external(machine,address)
+                except Exception as exc:
+                    boundary.append({"kind":"adapter_rejected","address":address,"error":str(exc)})
+                    machine.emu_stop()
+                return
             if address in admitted:
                 calls.append({"address":address,"names":sorted(names[address])})
             if not any(lo<=address and address+size<=hi for lo,hi in admitted.items()):
@@ -97,7 +163,7 @@ def derive(archive,exe,enemy_path):
         value=buf[:zero].decode("ascii","replace") if zero>=0 else None
         return {"kind":kind,"text":text,"tag":tag,"index":index,"returned":returned,
             "eax":eax,"output":value,"reader_pointer_matches":eax==OUTPUT if kind=="reader" else None,
-            "boundary":boundary,"error":error,
+            "boundary":boundary,"error":error,"external_adapter_calls":adapter_calls,
             "executed_helpers":sorted({n for call in calls for n in call["names"]})}
     cases={}
     for name,opt in {"absent":"at:20;1;1|gu:0","empty":"at:20;1;1|rn:|gu:0",
@@ -117,14 +183,17 @@ def derive(archive,exe,enemy_path):
         source_ids[label]=row["id"]
         cases["source:"+label]=run("reader",row["tactics_option"],"rn")
     assert set(source_ids)=={"empty","nonempty"}
-    return {"schema":"stoneage.pet.recovered25.ai_rn_native_parser.r1",
+    return {"schema":"stoneage.pet.recovered25.ai_rn_native_parser.r2" if libc_adapters else "stoneage.pet.recovered25.ai_rn_native_parser.r1",
         "source_enemy_sha256":sha256(enemy_path.read_bytes()).hexdigest(),
         "exe_sha256":sha256(raw).hexdigest(),"reader_entry":reader,"tokenizer_entry":tokenizer,
         "cases":cases,"case_count":len(cases),"normal_returns":sum(x["returned"] for x in cases.values()),
-        "source_sample_ids":source_ids,"no_external_stubs":True,
+        "source_sample_ids":source_ids,"no_external_stubs":not libc_adapters,
+        "libc_adapters_enabled":libc_adapters,"admitted_import_thunks":import_entries,
+        "original_parser_and_tokenizer_instructions":True,
         "native_normal_ai_caller_verified":False,"rn_gate_relaxed":False,
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("archive","exe","enemy"):p.add_argument("--"+k,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.enemy),sort_keys=True))
+    p.add_argument("--libc-adapters",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.enemy,libc_adapters=a.libc_adapters),sort_keys=True))
