@@ -136,8 +136,14 @@ jobs:
           assert r['original_loader_returned'] and r['lookup_matrix_verified'] and r['lookup_matrix_cases']==657
           c=r['continuation']
           assert c['case_count']==42 and not c['production_skill_gate_relaxed']
-          print(json.dumps({k:v for k,v in c.items() if k!='cases'},sort_keys=True))
-          print('DISPATCH_SUMMARY',json.dumps({k:{x:v[x] for x in ('returned','eax','work_writes','callbacks','boundary','error','calls')} for k,v in c['cases'].items()},sort_keys=True))
+          assert len(c['owner_cases'])==16 and len(c['catalogue_cases'])==147
+          print(json.dumps({k:v for k,v in c.items() if k not in ('cases','owner_cases','catalogue_cases','matrix_matches','owner_matches','catalogue_matches')},sort_keys=True))
+          for group,match in (('cases','matrix_matches'),('owner_cases','owner_matches'),('catalogue_cases','catalogue_matches')):
+              print('MISMATCHES',group,json.dumps({k:c[group][k] for k,v in c[match].items() if not v},sort_keys=True))
+          import base64
+          enc=base64.b64encode(raw).decode('ascii')
+          for idx,i in enumerate(range(0,len(enc),6000)):
+              print('PET_REPORT_B64',idx,enc[i:i+6000])
           print('PET_ARCHIVE_META native-loaded-skill-use',len(raw),hashlib.sha256(raw).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
