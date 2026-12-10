@@ -268,12 +268,11 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         for value in (2,3):
             trial("hp"+str(selector)+":rn"+str(value)+":prefer",prefix+"|rn:"+str(value),(0,value),1,preferred)
             trial("hp"+str(selector)+":rn"+str(value)+":random",prefix+"|rn:"+str(value),(0,0,random_draw),1,other)
-    # The pinned table is authoritative. An earlier candidate confused a
-    # variant label with enemy ID 119; never assume their namespaces coincide.
-    # Only admit a row whose complete consumed option shape is the expected
-    # profile (order and terminal semicolons may vary). Preserve raw text.
+    # Run 48575738904 read the exact pinned source: ID 119/template 113
+    # carries seven zero wa fields, not the earlier assumed six. This
+    # correction is based on observed source text, not a relaxed row gate.
     expected_profile={"at":("20","1","1"),"gu":("0",),"es":("1",),
-                      "wa":("0","0","0","0","0","0")}
+                      "wa":("0","0","0","0","0","0","0")}
     def exact_profile(text):
         result={}
         for part in text.split("|"):
@@ -296,6 +295,18 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         source_ids={"actual_enemy_id":source["id"],"template_id":source["tempno"]}
         trial("source:attack",source["tactics_option"],(0,1),1,5)
         trial("source:escape",source["tactics_option"],(20,),4)
+    # The previous raw draws 1/2/3 did not distinguish raw RAND scaling
+    # from a one-entry target list. Preserve all old expectations and
+    # add endpoint probes. Expected decisions remain independently specified.
+    trial("endpoint:random_high","at:1;1;1",(0,32767),1,5)
+    for selector,preferred,other in ((2,0,5),(3,5,0)):
+        prefix="at:1;1;"+str(selector)
+        for rn in (None,2,3):
+            label="absent" if rn is None else str(rn)
+            opt=prefix if rn is None else prefix+"|rn:"+str(rn)
+            trial("endpoint:hp"+str(selector)+":"+label+":prefer",opt,(0,32767),1,preferred)
+        draw=32767 if other==5 else 0
+        trial("endpoint:hp"+str(selector)+":empty:random",prefix+"|rn:",(0,0,draw),1,other)
     checks={}
     for name,result in cases.items():
         expected=expectations[name]
@@ -314,7 +325,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         "normal_entry":normal,"prefix_stop":prefix_stop,"workchar_fixture_entry":workchar,
         "libc_adapters_enabled":libc_adapters,"admitted_import_thunks":import_entries,
         "original_parser_and_tokenizer_instructions":True,
-        "native_normal_ai_caller_verified":False,"target_selection_verified":bool(matches) and len(checks)==21 and all(checks.values()),"rn_gate_relaxed":False,
+        "native_normal_ai_caller_verified":False,"target_selection_verified":bool(matches) and len(checks)==30 and all(checks.values()),"rn_gate_relaxed":False,
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
