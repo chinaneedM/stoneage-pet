@@ -1,0 +1,83 @@
+{
+  "schema": "stoneage.pet.recovered25.native_outer_ai_readiness.acceptance.r1",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_base": "70a3b340b0e066b3c0d288ff7727990c29cdb2aa",
+  "reports": [
+    {
+      "pr": 650,
+      "head": "143f627b6926049e67c9eb4b0cd3d4a335819c92",
+      "merge": "522d41dcd8f48e01b4c5aad4b5e936b7f6b92bbd",
+      "run": 48597253193,
+      "job": 149333218970,
+      "artifact": 16429669086,
+      "path": "recovered25-native-outer-ai-commit-r1.json",
+      "blob": "ca1eaa2ccad284775a9df3aa37899de50826bd1c",
+      "member_bytes": 231265,
+      "sha256": "cf6214d4cbced5f5d119a5dd617912e63e46343680afd092b72c71b751ec7417",
+      "zip_sha256": "be9342c7149490525178793534a176886dc04c149a6b084c51a7f2b8344023e6",
+      "result": "234/234"
+    },
+    {
+      "pr": 651,
+      "head": "0ca64f70a57f8bcfb0a4ba252c621779841a286c",
+      "run": 48597828792,
+      "job": 149335312960,
+      "artifact": 16428533366,
+      "path": "recovered25-native-battle-readiness-initial-r1.json",
+      "blob": "25be6d69000162973df313bd513117a620d651ac",
+      "member_bytes": 375556,
+      "sha256": "8bb478ed610e838ccadcfd8b919a28dac3a6f70aacf715d29ed0764fab2952bc",
+      "zip_sha256": "2b3c866e41d5993ada133bcefd23b25f8803461211c9100fa5b901da35656432",
+      "result": "diagnostic_stop_inline_charge_getter"
+    },
+    {
+      "pr": 651,
+      "head": "0865398943125e3794b7098a6844608ae584eced",
+      "merge": "70a3b340b0e066b3c0d288ff7727990c29cdb2aa",
+      "run": 48598392252,
+      "job": 149337367425,
+      "artifact": 16428463780,
+      "path": "recovered25-native-battle-readiness-r1.json",
+      "blob": "b1c4336e2e738d380f6c64635609d5e6081d81a1",
+      "member_bytes": 396921,
+      "sha256": "43d3d464d1086338116d7279f74c2d748aaecb6c82a195002fef0bc9978116b0",
+      "zip_sha256": "6ff28b2afe53623603dbb83b7a88cde9c75e9c6793e5b7ef7671efb28c852320",
+      "result": "55/55"
+    }
+  ],
+  "verification": "Actual three downloaded ZIPs CRC, SHA256, member SHA256 and Git blob independently computed in container. Exact member bytes reconstructed from 52/84/89 CI transport chunks; read back remote tree path/size/blob.",
+  "regression": {
+    "target_run": 48597252902,
+    "skill_run": 48597252975,
+    "target_member_sha256": "71b866ed4a1232f6edbcf2f3460bd04029e1e0012efa49cc7298afd2fe8519e4",
+    "skill_member_sha256": "90512a1c18ccc0fa47ba03c74c8ea456cf37d479144eadadafcdb59e6b9f2ec1",
+    "byte_identical": true
+  },
+  "findings": {
+    "outer_cases": 234,
+    "outer_matches": 234,
+    "committed": 138,
+    "refusal_preserved": 96,
+    "source_cases": 144,
+    "immobile_cases": 10,
+    "reset_cases": 55,
+    "reset_matches": 55,
+    "noncharging_command_reset": 0,
+    "mode_after_reset": 2,
+    "ready_mode": 3,
+    "preserved_command_ids": [
+      1005,
+      1009,
+      1010
+    ],
+    "reset_target_untouched": true,
+    "original_action_mode_getter_site": 5401449,
+    "ready_compare_site": 5401454,
+    "skip_branch_site": 5401457
+  },
+  "limits": "Native reset and one/all/normal/Use execute on controlled battle-layout and character/RNG fixtures, not full original battle creation or whole loop. BATTLE_Battling standalone symbol not recovered; actual BATTLE_Command mode comparison statically verified, no dynamic full turn proof. No default shared coordinator or skill gate changed. Source 144 cases are 36 slots expanded across two functions/sides, not 144 distinct variants.",
+  "next": "Source-bound persistent-round integration for basic skill ID0/1/2 and refusal(-1/580) with distinct command readiness: successful None input_complete true; refused after normal reset NONE input_complete false. Use actual shared low-level round state (public attack-wait coordinator currently rejects ordinary NONE). Verify event distinctions, HP, both targets, prior-state and no automatic fallback, carry exclusions. Keep unrelated skill or rn cases gated. Verify original battle-loop action skip if necessary with bounded native prefix/branch before claiming full source equivalence.",
+  "official_closures": 0,
+  "npc_locked": true
+}
