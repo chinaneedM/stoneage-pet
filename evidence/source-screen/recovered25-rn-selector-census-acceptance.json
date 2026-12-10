@@ -1,0 +1,42 @@
+{
+  "schema": "stoneage.pet.recovered25.rn_selector_census.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 633,
+    "head": "546f84fa349b67f5bb7585a497deac3a0ce288cf",
+    "merge": "db806fa1e17b7f05008e3b4becaffcbe2e27229a",
+    "run": 48581389981,
+    "job": 149275779935,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-rn-selector-census-r1.json",
+    "blob": "ecf190da521aff895e21fd5d82af1f96f9154b62",
+    "artifact_id": 16422387580,
+    "zip_bytes": 1526,
+    "zip_sha256": "d4445008904739f0a94f2b19253a30df2345aef58d6932b4b8eca7b788c8c8ff",
+    "member_bytes": 3496,
+    "member_sha256": "459c4ec70eaf2f0b721fdec7701498585c74731b7068f26162430345faebc778"
+  },
+  "verification": "Actual ZIP independently read locally, CRC, SHA256 and member Git blob computed; log text recreated exact blob and candidate Git path checked.",
+  "findings": {
+    "native_observation_regression": 23,
+    "selector_unit_tests": 7,
+    "common_model_unit_tests": 9,
+    "source_rows": 2087,
+    "rn_rows": 546,
+    "distinct_rn_profiles": 114,
+    "reference_model_scenarios": 3937,
+    "basic_candidate": 293,
+    "basic_positive_group_referenced": 279,
+    "skill_execution_open": 151,
+    "skill_binding_open": 84,
+    "selector_scope_syntax_open": 17,
+    "zero_weight": 1,
+    "absent_rn_hp_rows": 76
+  },
+  "limits": "Candidate selector only. The shared coordinator is unchanged. Original target scope ALL and selectors 1/2/3 only; integer reference RNG with 53-bit-or-better precision, not historical generator startup. Candidate count is source variants, not pets, no official closure or full combat execution. The current shared encounter variant loader omits action-condition provenance; do not enable runtime based on variant ID alone. No admission of skill intent as executed skill.",
+  "next": "Build a source-hash-bound basic command adapter joining loaded enemy ID, template ID, exact tactics and option text plus source action condition. Use actual candidate set and explicit raw draws including absent-rn HP defaults; verify battle-context command and actual round integration against shared governance. Preserve shared common version behavior and current skill gates. In parallel only if safe, trace native PETSKILL_Use empty-slot lookup.",
+  "official_closures": 0,
+  "npc_locked": true
+}
