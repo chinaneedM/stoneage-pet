@@ -1,0 +1,48 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_rn_native_parser_r2.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 627,
+    "head": "965f447493fcd917207d2deeed384a9923f3819f",
+    "merge": "96c19e30ecda1bf4aefe52155cd79008b242d3b8",
+    "run": 48570258191,
+    "job": 149236042095,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-ai-rn-native-parser-r2.json",
+    "blob": "595aa1c8ad7dc12eea4206da6e6d6901b0c15e96",
+    "artifact_id": 16415219346,
+    "zip_bytes": 1840,
+    "zip_sha256": "c07fd3a4655e9824a7516465af2c2c451d332c12da114a974f34b21ec101420c",
+    "member_bytes": 19865,
+    "member_sha256": "eba6c6bb6b1d198410828da0ecf5265bb61be887de5b270a0147cdb8aed74f31"
+  },
+  "verification": "Downloaded actual ZIP; CRC and both SHA256 and member Git blob independently checked in local container. Candidate tree blob checked against actual member.",
+  "findings": {
+    "cases": 16,
+    "normal_returns": 16,
+    "absent": {
+      "pointer": false,
+      "output": ""
+    },
+    "empty": {
+      "pointer": true,
+      "output": ""
+    },
+    "empty_tokenizer": {
+      "return": 1,
+      "output": ""
+    },
+    "source_sample_ids": {
+      "empty": 1,
+      "nonempty": 1859
+    },
+    "original_parser_and_tokenizer_instructions": true,
+    "external_standard_c_adapters": true
+  },
+  "limits": "Original helper instructions executed with verified PE import-thunk standard C adapters in isolated fixtures. No full normal AI caller, atoi call, RNG, or target selection verified. No gate relaxed.",
+  "next": "Trace original caller's rn parse/atoi and target decision, preserving absent default versus explicit empty zero. Then narrow runtime profile admission using evidence, not blanket strip. Empty skill branch remains separate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
