@@ -1,0 +1,92 @@
+{
+  "schema": "stoneage.pet.recovered25.native_skill_registry_and_source_census.acceptance.r1",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_base": "73a07a5cd299fe34e8f70e9149b158768e80389d",
+  "reports": [
+    {
+      "pr": 643,
+      "head": "846a816ee1d39d5b5aaec6208e30afa37e338241",
+      "run": 48591967874,
+      "job": 149314072674,
+      "artifact": 16427451716,
+      "path": "recovered25-native-skill-registry-initial-r1.json",
+      "blob": "9bc0139d000c8879b48705705d5398f07a6bd198",
+      "member_bytes": 21894,
+      "sha256": "e10ce544f52c4c82728657d87e4a22c2df3ccce9b7f15b53f86ffa8c981700c5",
+      "zip_sha256": "fd5c1e8068da15f9aa894c85b58ea66aa22acd01bb63d54a5fe710b3eb43dfd2",
+      "result": "diagnostic_stop_first_pair_assumption_rejected"
+    },
+    {
+      "pr": 643,
+      "head": "4794361731ea9b5d66b3af019ecdf7208c7edd55",
+      "merge": "da80e3c68bc76d6a47a8bc61ec0798802a4156e8",
+      "run": 48592385480,
+      "job": 149315572455,
+      "artifact": 16428365167,
+      "path": "recovered25-native-skill-registry-audit-r1.json",
+      "blob": "16ae7cd495f9daace8e7f5f46892591bb4f091a7",
+      "member_bytes": 137977,
+      "sha256": "65789eada03539d383bf431c1ee3a8082209e7b8aed452a22ee54a60c64190ef",
+      "zip_sha256": "22b157b0f62e6264bfd802cf7bc582a30118d147b06e22d0fd75c3eabaff18a9",
+      "result": "verified_bounded_registry_and_dispatch"
+    },
+    {
+      "pr": 644,
+      "head": "a3bb99934f571f837d0cffd42cc6a3c84b5c61bc",
+      "merge": "73a07a5cd299fe34e8f70e9149b158768e80389d",
+      "run": 48592255673,
+      "job": 149315098181,
+      "artifact": 16426428443,
+      "path": "recovered25-skill-exception-source-census-r1.json",
+      "blob": "186632465709cf57681e721dc7deef860e442883",
+      "member_bytes": 6721,
+      "sha256": "2a8bd878832a6728d3427d214d182097af4c3f9b4e5d1e9163b0acff97477955",
+      "zip_sha256": "df025aa582f503e88ff28cac6df05e1bff96d8d78be87f8430868ab85e393cab",
+      "result": "verified_source_census"
+    }
+  ],
+  "verification": "All three actual ZIPs independently read; CRC, SHA256 and Git member blob checked. Exact Git blobs reconstructed from ordered CI chunks or exact log member, all three tree paths and sizes read back.",
+  "findings": {
+    "registry_positions": 61,
+    "registry_stride": 16,
+    "registry_hash_matches": 61,
+    "source_definitions": 147,
+    "registered_definitions": 137,
+    "unregistered_definitions": [
+      502,
+      580,
+      582,
+      614,
+      622,
+      633,
+      634,
+      642,
+      643,
+      647
+    ],
+    "dispatch_classification_matches": 147,
+    "skill600_image101428_refusal": true,
+    "skill600_other_test_images_callback_entry": true,
+    "skill600_role_image_probes": 12,
+    "unregistered_role_refusals": 30,
+    "weighted_unregistered_ids": [
+      580,
+      582,
+      633,
+      634
+    ],
+    "positive_group_referenced_unregistered_id": 580,
+    "positive_group_referenced_id580_variants": 2,
+    "skill600_template_slots": 4,
+    "skill600_enemy_variants": 0,
+    "zero_weighted_variants": 40,
+    "zero_group_referenced_variants": 17,
+    "negative_one_weighted_variants": 143,
+    "negative_one_group_referenced_variants": 8
+  },
+  "limits": "Only this recovered25 specimen. Registry and call entry/refusal under controlled character fixtures; no unsupported callback implementation, no global historical absence, no complete skill effect or AI caller acceptance. No production gate relaxed.",
+  "next": "Use actual loaded native skill table/registry with the original normal enemy AI caller, source-bound zero/negative/unregistered/positive basic slots; observe actual return, output command, work writes and failed-call behavior. Prioritize positively referenced variants rather than unreferenced definitions. Preserve distinction between successful None and refusal; then integrate bounded real persistent rounds.",
+  "official_closures": 0,
+  "npc_locked": true
+}
