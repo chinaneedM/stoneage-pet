@@ -124,7 +124,13 @@ class BoundSkillReadinessAI:
         if (state.carried_commands_by_participant_id or context.attack_magic_overlay is not None
             or state.ride_pet_runtime is not None or state.session.ride_pet is not None
             or any(getattr(state, name) is not None for name in
-                ("nocast_overlay", "setmagicpet_overlay", "combined_overlay", "vary_overlay", "becomefox_overlay"))):
+                ("nocast_overlay", "setmagicpet_overlay", "combined_overlay"))
+            # The shared round engine materializes empty Vary/BecomeFox
+            # containers after a normal round. Only actual runtime entries
+            # are outside the bounded ordinary seam.
+            or any(getattr(state, name) is not None
+                   and getattr(state, name).runtime_by_participant_id
+                   for name in ("vary_overlay", "becomefox_overlay"))):
             raise ValueError("carried commands, ride or overlay outside ordinary skill scope")
         if any(any(getattr(runtime.status, name) for name in
                    ("poison", "paralysis", "sleep", "stone", "drunk", "confusion"))
