@@ -126,6 +126,11 @@ class BoundSkillReadinessAI:
             or any(getattr(state, name) is not None for name in
                 ("nocast_overlay", "setmagicpet_overlay", "combined_overlay", "vary_overlay", "becomefox_overlay"))):
             raise ValueError("carried commands, ride or overlay outside ordinary skill scope")
+        if any(any(getattr(runtime.status, name) for name in
+                   ("poison", "paralysis", "sleep", "stone", "drunk", "confusion"))
+               for runtime in state.base_status_runtime_by_participant_id.values()):
+            raise ValueError("active status outside ordinary skill readiness scope")
+        prior_commands = state.last_commands or {}
         inactive = set(state.ultimate_exited_participant_ids) | set(state.battle_exited_participant_ids)
         def alive(p):
             return p.participant_id not in inactive and state.hp_by_participant_id.get(p.participant_id, 0) > 0
@@ -150,7 +155,9 @@ class BoundSkillReadinessAI:
                 raise ValueError("missing spawned identity")
             spawn = spawned[pid]
             self.verify_spawn(spawn, actor)
-            if pid in state.last_commands and prior_targets[pid] != state.last_commands[pid].command2:
+            if state.turn > 0 and pid not in prior_commands:
+                raise ValueError("missing preceding reconstructed command")
+            if pid in prior_commands and prior_targets[pid] != prior_commands[pid].command2:
                 raise ValueError("prior target differs from preceding reconstructed command")
             choice = select_recovered25(spawn.variant.tactics_option, targets,
                                         raw_draws=draws[pid], profile=PROFILE)

@@ -1,7 +1,7 @@
 name: PET recovered25 source-bound skill readiness round
 on:
   push:
-    branches: ['pet/source-bound-basic-skill-readiness-candidate-20261211']
+    branches: ['pet/source-bound-basic-skill-readiness-candidate*-20261211']
   pull_request:
     branches: [main]
     paths:
@@ -138,7 +138,10 @@ jobs:
           r=json.loads(raw)
           assert r['qualified_source_slots']==36
           assert r['actual_spawn_rounds']==2*(36-len(r['blocked_source_slots']))
-          assert len(r['negative_checks'])==4
+          assert len(r['negative_checks'])==13
+          assert len(r['same_variant_sequence'])==8
+          assert r['hp_differentials']==r['skill_round_counts'].get('1',0)
+          assert set(r['skill_round_counts'])=={'-1','0','1','2','580'}
           assert not r['production_coordinator_changed'] and not r['original_full_round_executed']
           print(json.dumps(r,sort_keys=True))
           print('PET_ARCHIVE_META bound-skill-readiness',len(raw),hashlib.sha256(raw).hexdigest())
