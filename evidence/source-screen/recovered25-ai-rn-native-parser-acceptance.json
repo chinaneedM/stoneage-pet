@@ -1,0 +1,32 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_rn_native_parser.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 625,
+    "head": "9e715dc37dc26b01800ba2558e91377eb349bab3",
+    "merge": "d90e8bcbc1b4b527192d4da9250386dbf06f95ac",
+    "run": 48567243913,
+    "job": 149225273444,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-ai-rn-native-parser-r1.json",
+    "blob": "86b3550f02848a4ffc3a8546e648914b05904612",
+    "artifact_id": 16414363990,
+    "zip_bytes": 932,
+    "zip_sha256": "ebbbb8cb1f5a3090fd94fd4893e54f82745348c693a294ff0513e7d27a27a9c7",
+    "member_bytes": 5815,
+    "member_sha256": "5e83cf90bce2ad46afa2115e7b17801aacc6b29ae543d57dae8d6b235f5f4c7a"
+  },
+  "verification": "Actual downloaded ZIP CRC and SHA256; member SHA256 and Git blob verified independently.",
+  "findings": {
+    "cases": 16,
+    "normal_returns": 0,
+    "reader_external_boundary": 29566492,
+    "tokenizer_external_boundary": 29566872
+  },
+  "limits": "CI success confirms boundary capture only. Zero successful semantic cases. External library entry is not admitted; no native parser rule or compile gate resolved.",
+  "next": "Resolve external import ABI from actual thunk and admit bounded standard C primitive adapters explicitly, without replacing option parser/tokenizer. Preserve no-adapter baseline, report all remaining gates.",
+  "official_closures": 0,
+  "npc_locked": true
+}
