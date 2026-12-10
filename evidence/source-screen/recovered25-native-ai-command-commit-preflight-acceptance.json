@@ -1,0 +1,65 @@
+{
+  "schema": "stoneage.pet.recovered25.native_ai_command_commit_preflight.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 648,
+  "head": "f0fc19fad12567735fbb92b5989cfc970ddff36d",
+  "merge": "223db0f6e00f49033f3f197759c48b32d4736fbc",
+  "run": 48595565119,
+  "job": 149327110732,
+  "artifact": 16429333718,
+  "zip_bytes": 5564,
+  "zip_sha256": "232d7cd81c754c00440a58f5206cb52a9d00198c8ab4c42110407147f84f70dc",
+  "member_bytes": 51499,
+  "member_sha256": "820957c205e6985e8ff85591025cd255ab0c5457fc6503ac894784d86fc0aa3f",
+  "member_blob": "dd306801a692ad2fcf1d261eca5840d3fa0fdd85",
+  "member_path": "evidence/source-screen/recovered25-native-ai-command-commit-preflight-r1.json",
+  "verification": "Actual ZIP CRC and hashes independently verified, exact report recovered via 12 ordered transport chunks and tree path/size checked.",
+  "findings": {
+    "one": {
+      "start": 5533568,
+      "end": 5533952,
+      "sha256": "b71b9aef0f3a1003a415b01d418188598bffa062f1194d3263321027608ea71d",
+      "indirect_call": 5533787,
+      "return_test": [
+        5533789,
+        5533791
+      ],
+      "setters": [
+        5533832,
+        5533881,
+        5533944
+      ]
+    },
+    "all": {
+      "start": 5532096,
+      "end": 5533568,
+      "sha256": "22f4bd846111c477d2f0adc2a0ebc230a6ee680eedc388b8a84b55cc55201b30",
+      "indirect_call": 5532922,
+      "return_saved": 5532930,
+      "can_move_call": 5532939,
+      "return_test": [
+        5532473,
+        5532475
+      ],
+      "commit_setters": [
+        5532542,
+        5532604,
+        5532645
+      ]
+    },
+    "battle_array_pointer": 33757840,
+    "battle_array_count": 33752080,
+    "battle_stride": 1096,
+    "side_stride": 372,
+    "side_type_offset": 160,
+    "side_flag_offset": 164,
+    "entry_base_offset": 172,
+    "entry_stride": 36,
+    "tactics_table_base": 5829056,
+    "character_work_tactics_field": 84
+  },
+  "limits": "Static original instructions, not executed outer function. Do not equate return true from outer with committed actor action. Existing shared persistent model requires explicit commands; do not synthesize attack, wait, or None for failed call. Full turn readiness remains unknown.",
+  "next": "Extend loaded native AI harness with actual BATTLE_ai_one and BATTLE_ai_all outer functions; allocate controlled battle array using verified layout, preserve actual tactics function table pointer, track original normal result, owner-side offsets, command setter traces, preexisting work mode/command, no-move override and failure return. Verify both sides and original source examples; separate eventual battle-round readiness before runtime integration.",
+  "official_closures": 0,
+  "npc_locked": true
+}
