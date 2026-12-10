@@ -268,11 +268,34 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         for value in (2,3):
             trial("hp"+str(selector)+":rn"+str(value)+":prefer",prefix+"|rn:"+str(value),(0,value),1,preferred)
             trial("hp"+str(selector)+":rn"+str(value)+":random",prefix+"|rn:"+str(value),(0,0,random_draw),1,other)
-    source=next(row for row in rows if row["id"]==119)
-    assert source["tactics_option"]=="at:20;1;1|gu:0|es:1|wa:0;0;0;0;0;0;"
-    trial("source119:attack",source["tactics_option"],(0,1),1,5)
-    trial("source119:escape",source["tactics_option"],(20,),4)
-    source_ids={"actual_variant":119}
+    # The pinned table is authoritative. An earlier candidate confused a
+    # variant label with enemy ID 119; never assume their namespaces coincide.
+    # Only admit a row whose complete consumed option shape is the expected
+    # profile (order and terminal semicolons may vary). Preserve raw text.
+    expected_profile={"at":("20","1","1"),"gu":("0",),"es":("1",),
+                      "wa":("0","0","0","0","0","0")}
+    def exact_profile(text):
+        result={}
+        for part in text.split("|"):
+            if not part.strip():
+                continue
+            tag, sep, payload=part.strip().partition(":")
+            if not sep or tag in result:
+                return False
+            result[tag]=tuple(payload.rstrip(";").split(";"))
+        return result==expected_profile
+    id119=[{"id":row["id"],"tempno":row["tempno"],
+            "tactics_option":row["tactics_option"],
+            "act_condition_nonempty":row["act_condition_nonempty"]}
+           for row in rows if row["id"]==119]
+    matches=[row for row in rows if not row["act_condition_nonempty"]
+             and exact_profile(row["tactics_option"])]
+    source_ids={}
+    if matches:
+        source=min(matches,key=lambda row:(row["id"],row["tempno"],row["tactics_option"]))
+        source_ids={"actual_enemy_id":source["id"],"template_id":source["tempno"]}
+        trial("source:attack",source["tactics_option"],(0,1),1,5)
+        trial("source:escape",source["tactics_option"],(20,),4)
     checks={}
     for name,result in cases.items():
         expected=expectations[name]
@@ -285,12 +308,13 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         "source_enemy_sha256":sha256(enemy_path.read_bytes()).hexdigest(),
         "exe_sha256":sha256(raw).hexdigest(),"reader_entry":reader,"tokenizer_entry":tokenizer,
         "cases":cases,"case_count":len(cases),"normal_returns":sum(x["returned"] for x in cases.values()),
-        "source_sample_ids":source_ids,"no_external_stubs":False,
+        "source_sample_ids":source_ids,"source_profile_match_count":len(matches),
+        "enemy_id_119_diagnostic":id119,"no_external_stubs":False,
         "prefix_reached_count":sum(x["prefix_reached"] for x in cases.values()),
         "normal_entry":normal,"prefix_stop":prefix_stop,"workchar_fixture_entry":workchar,
         "libc_adapters_enabled":libc_adapters,"admitted_import_thunks":import_entries,
         "original_parser_and_tokenizer_instructions":True,
-        "native_normal_ai_caller_verified":False,"target_selection_verified":all(checks.values()),"rn_gate_relaxed":False,
+        "native_normal_ai_caller_verified":False,"target_selection_verified":bool(matches) and len(checks)==21 and all(checks.values()),"rn_gate_relaxed":False,
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
