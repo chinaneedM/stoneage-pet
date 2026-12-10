@@ -1,0 +1,52 @@
+{
+  "schema": "stoneage.pet.recovered25.native_ai_skill_caller.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 646,
+  "head": "7c285a78b21bcfcabf674c6262a9e48c85f3921b",
+  "merge": "178e77d4b50b913347c55ad2c80faf07d4426553",
+  "run": 48594319511,
+  "job": 149322546257,
+  "regression_run": 48594319413,
+  "regression_job": 149322546109,
+  "regression_member_sha256": "71b866ed4a1232f6edbcf2f3460bd04029e1e0012efa49cc7298afd2fe8519e4",
+  "artifact": 16428561129,
+  "zip_bytes": 19055,
+  "zip_sha256": "c738e13b09b142dcd59c02790da61ab5035361ad006b0a9ac3d8e432cfa2e309",
+  "member_bytes": 1024736,
+  "member_sha256": "90512a1c18ccc0fa47ba03c74c8ea456cf37d479144eadadafcdb59e6b9f2ec1",
+  "member_blob": "658a038f612ed1f34c2478df01ea71a730b3d8aa",
+  "member_path": "evidence/source-screen/recovered25-native-ai-skill-caller-r1.json",
+  "verification": "Actual downloaded ZIP independently CRC/SHA256/Git SHA1 checked; 228 ordered CI transport chunks reconstructed identical member; exact tree path and size read back.",
+  "findings": {
+    "cases": 56,
+    "complete_success": 33,
+    "complete_refusal": 23,
+    "mismatches": 0,
+    "source_group_referenced_slots": 36,
+    "source_cases_by_skill": {
+      "0": 17,
+      "1": 2,
+      "2": 2,
+      "580": 2,
+      "-1": 13
+    },
+    "unregistered_positive_group_examples": [
+      2249,
+      2253
+    ],
+    "refusal_output_command": 1,
+    "refusal_ai_return": 0,
+    "refusal_skill_work_writes": 0,
+    "source_eligible_slots": {
+      "0": 44,
+      "1": 251,
+      "2": 173,
+      "580": 16,
+      "-1": 259
+    }
+  },
+  "limits": "Native BATTLE_ai_normal and PETSKILL_Use execute with actual loaded native skill master/registry, controlled RNG and character accessors. No BATTLE_ai_all/one or round lifecycle acceptance yet. A stale output attack command when AI returns false must not be treated as automatic attack. No production gate relaxation.",
+  "next": "Original higher BATTLE_ai_all/one dispatch and command-commit branch; verify whether failure skips setter writes, how prior state is retained, and whether later turn readiness handles no command. Then source-bound persistent round integration for successful None and basic skill. Do not invent fallback.",
+  "official_closures": 0,
+  "npc_locked": true
+}
