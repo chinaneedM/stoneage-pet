@@ -39,11 +39,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 try:
                     if not any(lo<ret<=hi for lo,hi in allowed):raise ValueError("unadmitted caller")
                     if name=="CHAR_getPetSkill":
-                        if ret!=5575292 or not (args[:2]==[actor,slot] or args[2:4]==[actor,slot]):
+                        if ret!=5575292 or args[2:4]!=[actor,slot]:
                             raise ValueError("unexpected skill getter")
                         value=sid
                     elif name=="CHAR_getInt":
-                        if ret not in (5575369,5575579) or args[0]!=actor:raise ValueError("unexpected role getter")
+                        if ret!=5575369 or args[:2]!=[actor,54]:raise ValueError("unexpected role getter")
                         value=role
                     elif name=="CHAR_setWorkInt":
                         if args[2]!=actor or args[3] not in (0,3,4):raise ValueError("unexpected setter")
@@ -55,7 +55,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     elif name=="CHAR_getWorkInt":
                         # Explicit fixtures only for recorded native call sites.
                         if ret not in (5575656,5575724):raise ValueError("unadmitted work getter")
-                        if args[2] not in (actor,8):raise ValueError("unadmitted work actor")
+                        if (ret,args[2],args[3]) not in ((5575656,actor,83),(5575724,8,0)):
+                            raise ValueError("unadmitted work actor/field")
                         value=8 if args[2]==actor else work_mode
                     elif name=="CHAR_CHECKINDEX":
                         if ret!=5575683 or args[2]!=8:raise ValueError("unadmitted master check")
@@ -84,6 +85,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         for h in hooks:cpu.hook_del(h)
         return {"skill_id":sid,"role":role,"target":target,"actor":actor,"slot":slot,
           "returned":ret,"eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"work_writes":writes,
+          "master_valid_fixture":master_valid,"master_work_mode_fixture":work_mode,
           "callbacks":visited,"calls":calls,"table_reads":reads,"boundary":boundary,"error":error}
     missing=next(i for i in range(3,653) if i not in skills)
     cases={}
@@ -91,6 +93,39 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         for role in (1,2,3):
             for target in (0,5):
                 cases[f"{sid}:{role}:{target}"]=run(sid,role,target)
+    # Original results independently predicted from the existing fixed-source
+    # role and command contracts; preserve mismatches rather than relabel them.
+    def is_basic(v,sid,target):
+        return (v["returned"] and v["eax"]==1 and
+          v["callbacks"]==[skills[sid].function_name] and
+          v["work_writes"]==[[3,sid],[4,target],[0,3]])
+    def is_refused(v):
+        return v["returned"] and v["eax"]==0 and not v["callbacks"] and not v["work_writes"]
+    def entered(v,expected):
+        return (not v["returned"] and v["error"] is None and len(v["boundary"])==1 and
+                v["boundary"][0]["kind"]=="unadmitted_code" and
+                expected in {n.lstrip("_") for n in v["boundary"][0]["names"]})
+    matrix={}
+    for name,v in cases.items():
+        sid=v["skill_id"]
+        matrix[name]=(is_basic(v,sid,v["target"]) if sid in (0,1,2) else
+                      entered(v,skills[sid].function_name) if sid==301 else is_refused(v))
+    owner_cases={};owner_matches={}
+    for sid in (0,1,2,301):
+        for label,valid,mode in (("invalid_master",False,3),("master_none",True,0),
+                                 ("master_mode1",True,1),("master_mode2",True,2)):
+            v=run(sid,3,5,master_valid=valid,work_mode=mode)
+            key=f"{sid}:{label}";owner_cases[key]=v
+            owner_matches[key]=is_refused(v) if not valid or mode==0 else (
+                entered(v,skills[sid].function_name) if sid==301 else is_basic(v,sid,5))
+    # One per original definition for the enemy actor type. This proves
+    # callback identity at the boundary, not arbitrary callback-body execution.
+    catalogue={};catalogue_matches={}
+    for sid,s in sorted(skills.items()):
+        v=run(sid,2,5)
+        catalogue[str(sid)]=v
+        catalogue_matches[str(sid)]=(is_basic(v,sid,5) if sid in (0,1,2) else
+            entered(v,s.function_name))
     # Six integer columns: compare extra value to original source terminal
     # field, without publishing the original row text.
     source=obs.content
@@ -109,7 +144,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
       "case_count":len(cases),"returned_count":sum(v["returned"] for v in cases.values()),
       "success_count":sum(v["returned"] and v["eax"]==1 for v in cases.values()),
       "refusal_count":sum(v["returned"] and v["eax"]==0 for v in cases.values()),
-      "cases":cases,"sixth_int_source_prefix_comparison":{"/".join(k):v for k,v in prefix.items()},
+      "cases":cases,"matrix_matches":matrix,"matrix_matching_count":sum(matrix.values()),
+      "owner_cases":owner_cases,"owner_matches":owner_matches,"owner_matching_count":sum(owner_matches.values()),
+      "catalogue_cases":catalogue,"catalogue_matches":catalogue_matches,
+      "catalogue_matching_count":sum(catalogue_matches.values()),
+      "sixth_int_source_prefix_comparison":{"/".join(k):v for k,v in prefix.items()},
       "sixth_int_terminal_token_type":{"/".join(k):v for k,v in terminal.items()},
       "sixth_int_prefix_mismatch_ids":mismatches,
       "full_original_ai_caller_verified":False,"production_skill_gate_relaxed":False}
