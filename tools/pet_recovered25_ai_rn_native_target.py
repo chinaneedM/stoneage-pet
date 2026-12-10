@@ -34,7 +34,7 @@ ALLOWED={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
     "isalpha","isdigit","isspace","__ctype_ptr__"}
 
 def derive(archive,exe,enemy_path,*,libc_adapters=True):
-    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_HOOK_MEM_READ
     from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_EFLAGS
     raw=exe.read_bytes()
     static=static_preflight(archive,exe)
@@ -87,6 +87,8 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         pe=pefile.PE(data=raw)
         iat={int(v.address):(v.name or b"").decode("ascii","replace").lstrip("_")
              for lib in getattr(pe,"DIRECTORY_ENTRY_IMPORT",[]) for v in lib.imports}
+        iat_dll={int(v.address):lib.dll.decode("ascii","replace")
+                 for lib in getattr(pe,"DIRECTORY_ENTRY_IMPORT",[]) for v in lib.imports}
         _,take,*_=capture.original_image(raw,capture.SYMBOLS)
         cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
         primitives={"memset","strlen","strstr","strcpy","strncpy","memcpy","memmove","strchr","strcmp","strncmp","atoi","rand"}
@@ -100,8 +102,28 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
             name=iat.get(op.mem.disp)
             if name in eligible:
                 import_entries[address]={"name":name,"iat":op.mem.disp,
-                    "thunk_sha256":sha256(bytes(first.bytes)).hexdigest()}
-    def run(kind,text,tag,index=1,*,draws=()):
+                    "thunk_sha256":sha256(bytes(first.bytes)).hexdigest(),"dll":iat_dll[op.mem.disp]}
+    # Static numeric operand evidence at the actual RAND call windows.
+    # No raw executable instructions or disassembly are published.
+    rng_windows=[]
+    if libc_adapters:
+        for site in (5535758,5537126,5537451,5537955):
+            window=list(cs.disasm(take(site,96),site))
+            numeric=[]
+            for insn in window:
+                for op in insn.operands:
+                    if op.type!=X86_OP_MEM or op.mem.base or op.mem.index or op.size not in (4,8):continue
+                    try:
+                        data=take(op.mem.disp,op.size)
+                        if len(data)!=op.size:continue
+                        if insn.mnemonic.startswith(("fld","fdiv","fmul","fadd","fsub")):
+                            value=struct.unpack("<f" if op.size==4 else "<d",data)[0]
+                            if __import__("math").isfinite(value):
+                                numeric.append({"site":insn.address,"operation":insn.mnemonic,
+                                                "address":op.mem.disp,"width":op.size,"float":value})
+                    except (ValueError,AssertionError,struct.error):pass
+            rng_windows.append({"return_site":site,"numeric_operands":numeric})
+    def run(kind,text,tag,index=1,*,draws=(),wide_rand=False):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
         cpu.mem_map(SCRATCH,SIZE)
         cpu.mem_write(TEXT,text.encode("ascii")+b"\0")
@@ -116,7 +138,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         args=(2,1,FILE+0x100,OUTPUT)
         cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
-        calls=[];boundary=[];adapter_calls=[];fixture_calls=[];rn_conversions=[];rn_writes=[];rn_reader_returns=[];prefix_reached=False;rand_calls=[]
+        calls=[];boundary=[];adapter_calls=[];fixture_calls=[];rn_conversions=[];rn_writes=[];rn_reader_returns=[];prefix_reached=False;rand_calls=[];entry_reads=[]
         def cstr(address,limit=4096):
             out=bytearray()
             for i in range(limit):
@@ -142,7 +164,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
             elif name=="rand":
                 if len(rand_calls)>=len(draws):raise ValueError("controlled RAND draw exhausted")
                 value=draws[len(rand_calls)]
-                if not 0<=value<=32767:raise ValueError("raw rand outside fixture domain")
+                if not 0<=value<=(2147483647 if wide_rand else 32767):raise ValueError("raw rand outside declared fixture domain")
                 rand_calls.append({"return_site":ret,"raw":value})
             elif name=="atoi":
                 import re
@@ -231,7 +253,13 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
                 return
             boundary.append({"kind":"unadmitted_write","address":address,"size":size})
             raise RuntimeError("outside isolated fixture")
+        def read_entry(machine,access,address,size,value,_):
+            ip=machine.reg_read(UC_X86_REG_EIP)
+            if normal<=ip<static["normal_ai_window"]["end"] and len(entry_reads)<100:
+                entry_reads.append({"site":ip,"offset":address-entry_base,"size":size,
+                                    "value":int.from_bytes(bytes(machine.mem_read(address,size)),"little",signed=True)})
         cpu.hook_add(UC_HOOK_CODE,dispatch);cpu.hook_add(UC_HOOK_MEM_WRITE,write)
+        cpu.hook_add(UC_HOOK_MEM_READ,read_entry,begin=entry_base,end=entry_base+0x5ff)
         error=None
         try:cpu.emu_start(function,STOP,count=200000)
         except Exception as exc:error=type(exc).__name__+": "+str(exc)
@@ -243,6 +271,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         command,target=struct.unpack("<ii",bytes(cpu.mem_read(OUTPUT,8)))
         return {"kind":kind,"text":text,"tag":tag,"index":index,"returned":returned,
             "command":command,"target":target,"raw_draws_requested":list(draws),"raw_draws_used":rand_calls,
+            "wide_rand_probe":wide_rand,"entry_reads":entry_reads,
             "eax":eax,"output":value,"reader_pointer_matches":eax==OUTPUT if kind=="reader" else None,
             "boundary":boundary,"error":error,"external_adapter_calls":adapter_calls,
             "prefix_reached":prefix_reached,"workchar_fixture_calls":fixture_calls,
@@ -307,6 +336,30 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
             trial("endpoint:hp"+str(selector)+":"+label+":prefer",opt,(0,32767),1,preferred)
         draw=32767 if other==5 else 0
         trial("endpoint:hp"+str(selector)+":empty:random",prefix+"|rn:",(0,0,draw),1,other)
+    # Wide draws are diagnostic inputs in signed-int range, not a claim
+    # that the historical runtime's RAND_MAX or distribution is proven.
+    # Retain all prior predictions and outcomes unchanged.
+    wide={}
+    for label,option,draws in (
+        ("random_mid","at:1;1;1",(0,1073741824)),
+        ("random_high","at:1;1;1",(0,2147483647)),
+        ("hpmax_prefer","at:1;1;2",(0,2147483647)),
+        ("hpmin_prefer","at:1;1;3",(0,2147483647)),
+        ("hpmax_empty_high","at:1;1;2|rn:",(0,0,2147483647)),
+        ("hpmin_rn3_high","at:1;1;3|rn:3",(0,2147483647)),
+        ("hpmin_rn3_random","at:1;1;3|rn:3",(0,0,2147483647)),
+    ):
+        wide[label]=run("normal_ai",option,"rn",draws=draws,wide_rand=True)
+    if matches:
+        wide["source_escape_high"]=run("normal_ai",source["tactics_option"],"rn",
+                                          draws=(2147483647,),wide_rand=True)
+    # Independent skill-selector branch: do not stub PETSKILL_Use. The
+    # original caller may reach that function or stop earlier; preserve it.
+    skill_boundary={}
+    for slot in (0,6):
+        weights=["0"]*7;weights[slot]="1"
+        skill_boundary[str(slot)]=run("normal_ai","at:0;1;1|wa:"+";".join(weights),
+                                    "rn",draws=(0,0))
     checks={}
     for name,result in cases.items():
         expected=expectations[name]
@@ -316,6 +369,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
     return {"schema":"stoneage.pet.recovered25.ai_rn_native_target.r1",
         "expectations":expectations,"case_matches":checks,"matching_cases":sum(checks.values()),
         "entry_stride_fixture":entry_stride,"fixture_hp":actor_hp,
+        "rng_numeric_windows":rng_windows,"wide_rand_probes":wide,"skill_boundary_probes":skill_boundary,
         "source_enemy_sha256":sha256(enemy_path.read_bytes()).hexdigest(),
         "exe_sha256":sha256(raw).hexdigest(),"reader_entry":reader,"tokenizer_entry":tokenizer,
         "cases":cases,"case_count":len(cases),"normal_returns":sum(x["returned"] for x in cases.values()),
