@@ -1,5 +1,7 @@
 name: PET recovered25 source-bound skill readiness round
 on:
+  push:
+    branches: ['pet/source-bound-basic-skill-readiness-candidate-20261211']
   pull_request:
     branches: [main]
     paths:
