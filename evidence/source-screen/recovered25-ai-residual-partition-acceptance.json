@@ -1,0 +1,201 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_residual_partition.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 621,
+    "head": "6d00a9223decf9ede18ffff5352e8d41a54c07c1",
+    "merge": "fa1d9aab3a0c0c2627d72bfc72699ee2d5339054",
+    "run": 48563408932,
+    "job": 149211540478,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-ai-residual-partition-r1.json",
+    "blob": "7b9275d7ecd50ba09a791e558399d906387ee22f",
+    "artifact_id": 16414685078,
+    "zip_bytes": 850,
+    "zip_sha256": "72abd7fe6fff4297172ca08d51b04e090122d9d9bee30ceacafc8a33ea950d58",
+    "member_bytes": 2214,
+    "member_sha256": "8b6ba94352c78bad88e08ad04e2c25494f9e26ac5d5897020b062f19f05fc957"
+  },
+  "verification": "Downloaded actual ZIP, independently verified CRC, SHA256 both layers and Git blob; candidate tree exact match.",
+  "findings": {
+    "missing_positive_group_variant_ids": [
+      1879,
+      1880,
+      1881,
+      1882,
+      1975,
+      1976,
+      1977,
+      1978,
+      2029,
+      2730,
+      2731,
+      2732
+    ],
+    "missing_skill_slot_branch_counts": {
+      "empty_skill_slot": 319
+    },
+    "missing_skill_slot_examples": {
+      "empty_skill_slot": [
+        {
+          "enemy_id": 563,
+          "skill_id": 0,
+          "slot": 0,
+          "template": 531
+        },
+        {
+          "enemy_id": 564,
+          "skill_id": -1,
+          "slot": 0,
+          "template": 601
+        },
+        {
+          "enemy_id": 564,
+          "skill_id": -1,
+          "slot": 1,
+          "template": 601
+        },
+        {
+          "enemy_id": 565,
+          "skill_id": -1,
+          "slot": 0,
+          "template": 602
+        },
+        {
+          "enemy_id": 565,
+          "skill_id": -1,
+          "slot": 1,
+          "template": 602
+        },
+        {
+          "enemy_id": 566,
+          "skill_id": -1,
+          "slot": 0,
+          "template": 603
+        },
+        {
+          "enemy_id": 566,
+          "skill_id": -1,
+          "slot": 1,
+          "template": 603
+        },
+        {
+          "enemy_id": 567,
+          "skill_id": -1,
+          "slot": 0,
+          "template": 604
+        }
+      ]
+    },
+    "native_ai_verified": false,
+    "nonempty_action_condition_enemy_ids": [
+      1874
+    ],
+    "npc_locked": true,
+    "official_closures": 0,
+    "overlapping_group_reference_counts": {
+      "empty_skill_slot": 24,
+      "empty_tactics_option": 0,
+      "no_positive_weight": 0,
+      "rn_empty": 368,
+      "rn_nonempty": 3
+    },
+    "overlapping_issue_counts": {
+      "empty_skill_slot": 181,
+      "empty_tactics_option": 1,
+      "no_positive_weight": 1,
+      "rn_empty": 537,
+      "rn_nonempty": 9
+    },
+    "primary_disjoint_counts": {
+      "common_selector_and_binding_admitted": 1445,
+      "empty_skill_slot": 94,
+      "empty_tactics_option": 1,
+      "no_positive_weight": 1,
+      "rn_empty": 537,
+      "rn_nonempty": 9
+    },
+    "primary_examples": {
+      "common_selector_and_binding_admitted": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "empty_skill_slot": [
+        563,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        572
+      ],
+      "empty_tactics_option": [
+        2394
+      ],
+      "no_positive_weight": [
+        1802
+      ],
+      "rn_empty": [
+        1,
+        2,
+        3,
+        4,
+        315,
+        318,
+        564,
+        571
+      ],
+      "rn_nonempty": [
+        1859,
+        1861,
+        1863,
+        1867,
+        1908,
+        2172,
+        2173,
+        2174
+      ]
+    },
+    "primary_positive_group_reference_counts": {
+      "common_selector_and_binding_admitted": 906,
+      "empty_skill_slot": 13,
+      "empty_tactics_option": 0,
+      "no_positive_weight": 0,
+      "rn_empty": 368,
+      "rn_nonempty": 3
+    },
+    "rn_common_weight_counterfactual": {
+      "rn_empty:no_positive_weight": 1,
+      "rn_empty:positive_common_weights": 536,
+      "rn_nonempty:positive_common_weights": 9
+    },
+    "rn_gate_relaxed": false,
+    "rn_parsed_values": {
+      "0": 537,
+      "2": 2,
+      "3": 7
+    },
+    "runtime_rules_changed": false,
+    "schema": "stoneage.pet.recovered25.ai_residual_partition.r1",
+    "source_enemy_rows": 2087
+  },
+  "prior_failure": {
+    "run": 48562315071,
+    "job": 149207692357,
+    "cause": "Ubuntu latest apt package unar missing before script",
+    "fix": "ubuntu-24.04 pinned; original source checks unchanged"
+  },
+  "limits": "Disjoint primary classification and overlapping issues; positive group reference not natural reachability. No native behavior or compile macro conclusion, no gate relaxed.",
+  "next": "PR622 exact original normal AI native option reader preflight. Investigate source empty slot handling separately, notably 24 positively group referenced overlapping variants. No duplicate census or arbitrary skill fallback.",
+  "official_closures": 0,
+  "npc_locked": true
+}
