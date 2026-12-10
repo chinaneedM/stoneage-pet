@@ -1,0 +1,80 @@
+{
+  "schema": "stoneage.pet.recovered25.post_rebirth_walk_source_escape.acceptance.r1",
+  "recorded_at": "2026-12-10",
+  "acceptance": {
+    "pr": 617,
+    "head": "6364f9be0843c9eb6f8820522b3f4fbdfb28e362",
+    "merge": "af89c26b74d333fcea0fdac9ddf91fcbed075665",
+    "run": 48558958514,
+    "job": 149195733253,
+    "conclusion": "success"
+  },
+  "report": {
+    "path": "evidence/source-screen/recovered25-post-rebirth-walk-source-escape-r1.json",
+    "blob": "d1b25ea995496cf51f67894f1cab429c5f9a0b02",
+    "artifact_id": 16412356742,
+    "zip_bytes": 763,
+    "zip_sha256": "f3f8e6192c889f731fb595080c531f39b2feecccba10b339595d0f6b2cf9583c",
+    "member_bytes": 1221,
+    "member_sha256": "aa8417092aa480b93339a3958478597b1a8c38bf23ffca8b294c16138098e805"
+  },
+  "verification": "Actual downloaded ZIP SHA256 and CRC checked locally; raw member SHA256 and Git blob independently computed. Candidate tree blob matches.",
+  "findings": {
+    "actual_save_reload": true,
+    "approach_steps": 114,
+    "area": 21,
+    "attack_weight": 20,
+    "collision_providers": [
+      "RECOVERED25_SERVER_COLLISION"
+    ],
+    "controlled_abio_inputs": true,
+    "controlled_ai_rolls": true,
+    "controlled_encounter_rolls": true,
+    "controlled_pre_rebirth_exp": true,
+    "direct_encounter_placement": false,
+    "encounter_steps": 2,
+    "end": [
+      100,
+      708,
+      488
+    ],
+    "enemy_exit_verified": true,
+    "enemy_level": 1,
+    "enemy_variant": 119,
+    "escape_weight": 1,
+    "failure_boundary_roll": 60,
+    "failure_verified": true,
+    "first_escape_probability": 60,
+    "group": 88,
+    "native_ai_verified": false,
+    "native_full_process_verified": false,
+    "npc_locked": true,
+    "official_closures": 0,
+    "owner_target_damage": 1,
+    "owner_target_slot_verified": true,
+    "pet_identity_unchanged": true,
+    "pet_target_slot_verified": true,
+    "prior_save_unchanged": true,
+    "rare": 0,
+    "rebirth_count": 1,
+    "reborn_pet_battle_entry": true,
+    "schema": "stoneage.pet.recovered25.post_rebirth_walk_source_escape.r1",
+    "source_configured_enemy_ai": true,
+    "start": [
+      1006,
+      15,
+      22
+    ],
+    "success_probability": 90,
+    "success_stored_escape_count": 2,
+    "tactics_option": "at:20;1;1|gu:0|es:1|wa:0;0;0;0;0;0;0;",
+    "template": 2,
+    "terminal_victory": true,
+    "warps": 2,
+    "zero_exp_loyalty_profit": true
+  },
+  "limits": "Variant119 both configured action weights and both opposing targets exercised across independent controlled branches. No native binary execution or complete natural quest. Escape roll/ABIO explicit; not universal escape probabilities.",
+  "next": "Stop re-testing variant119 attack/escape. Audit existing catalog-wide AI configuration coverage and select only unclosed behavior classes. Preserve helper401 acquisition gate and NPC lock.",
+  "official_closures": 0,
+  "npc_locked": true
+}
