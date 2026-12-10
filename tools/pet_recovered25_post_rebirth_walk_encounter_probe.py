@@ -34,7 +34,7 @@ from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersisten
 ROOT=Path(__file__).resolve().parents[1]
 SLOT=PetSlot(0)
 
-def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
+def derive(archive,exe,client_map,client_adrn,*,settle_battle=False,source_ai=False):
     verified_grant_evidence()
     masters=SourceStarterMasters.load(archive,exe,additional_status_templates=(718,))
     profile=load_runtime_bootstrap_file(ROOT/".shared-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
@@ -109,6 +109,7 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
             "direct_encounter_placement":False,"controlled_encounter_rolls":True,"controlled_pre_rebirth_exp":True,
             "native_full_process_verified":False,"official_closures":0,"npc_locked":True}
         if not settle_battle:
+            assert not source_ai
             return report
         runtime=stack.petskill_runtime
         skill,=(item.template_id for item in pet.skills if runtime.skills[item.template_id].function_name==NORMAL_ATTACK)
@@ -123,12 +124,63 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
             damage_roll=0,minimum_damage_roll_0_1=1)
         wait=BattleCommand(BATTLE_COM_WAIT)
         damage=[]
+        ai_rounds=[]
+        if source_ai:
+            from tools.stoneage_enemy_ai_model import parse_normal_enemy_ai_options, SELECT_RANDOM, TARGET_PET, TARGET_PLAYER, TARGET_ALL
+            from tools.stoneage_battle_round_model import BATTLE_COM_ATTACK
+            options=parse_normal_enemy_ai_options(str(spawn.variant.tactics_option))
+            assert spawn.variant.tactics==1 and options.attack_weight>0
+            assert options.enemy_attack_ai_random_override is None
+            # Exercise both first and last valid attack weight rolls, and
+            # reject the first out-of-range roll before any state mutation.
+            def target_draw(state):
+                if options.target_selection!=SELECT_RANDOM: return None
+                # Player occupies 0, pet 5. Prefer the pet only when legal
+                # under the actual source scope; no forced target command.
+                return {eid:1 if options.target_scope==TARGET_ALL else 0}
+            draws=target_draw(ctx.persistent_battle_state)
+            first=c.build_persistent_enemy_attack_guard_commands(ctx,mode_rolls_by_enemy_id={eid:0},target_rolls_by_enemy_id=draws)
+            last=c.build_persistent_enemy_attack_guard_commands(ctx,mode_rolls_by_enemy_id={eid:options.attack_weight-1},target_rolls_by_enemy_id=draws)
+            assert first==last and first[eid].command1==BATTLE_COM_ATTACK
+            before=ctx.persistent_battle_state
+            try:
+                c.build_persistent_enemy_attack_guard_commands(ctx,mode_rolls_by_enemy_id={eid:options.total_weight},target_rolls_by_enemy_id=draws)
+            except ValueError as exc:
+                assert 'mode_roll must be' in str(exc)
+            else:
+                raise AssertionError('out-of-range AI roll accepted')
+            assert ctx.persistent_battle_state==before
+            # A genuine enemy action before the pet attacks. Then use the
+            # same source AI seam during each later round, not a WAIT enemy.
+            ctx,opening=c.resolve_persistent_attack_guard_wait_round_with_enemy_ai(
+                ctx,player_side_commands={'player':wait,actor:wait},enemy_mode_rolls={eid:0},enemy_target_rolls=draws,
+                profiles=profiles,initiative_random_subtracts=dict.fromkeys(profiles,0),
+                attack_rolls={eid:rolls},defense_profile='newpower_70pct')
+            assert opening.after.last_commands[eid]==first[eid]
+            target_id='player' if first[eid].command2==0 else actor
+            assert first[eid].command2 in (0,5)
+            assert opening.after.hp_by_participant_id[target_id]<opening.before.hp_by_participant_id[target_id]
+            assert all(opening.after.hp_by_participant_id[pid]>0 for pid in profiles)
+            ai_rounds.append({'target_slot':first[eid].command2,'hp_loss':opening.before.hp_by_participant_id[target_id]-opening.after.hp_by_participant_id[target_id]})
         for _ in range(enemy.hp):
             resolved,command=resolve_owned_basic_skill(ctx,pet_slot=SLOT,skill_id=skill,runtime=runtime,enemy_id=eid)
             assert resolved==actor
-            ctx,result=c.resolve_persistent_attack_wait_round(ctx,commands={"player":wait,actor:command,eid:wait},
-                profiles=profiles,initiative_random_subtracts=dict.fromkeys(profiles,0),
-                attack_rolls={actor:rolls},defense_profile="newpower_70pct")
+            if source_ai:
+                draws=target_draw(ctx.persistent_battle_state)
+                selected=c.build_persistent_enemy_attack_guard_commands(ctx,mode_rolls_by_enemy_id={eid:0},target_rolls_by_enemy_id=draws)
+                ctx,result=c.resolve_persistent_attack_guard_wait_round_with_enemy_ai(
+                    ctx,player_side_commands={"player":wait,actor:command},
+                    enemy_mode_rolls={eid:0},enemy_target_rolls=draws,profiles=profiles,
+                    initiative_random_subtracts=dict.fromkeys(profiles,0),
+                    attack_rolls={actor:rolls,eid:rolls},defense_profile="newpower_70pct")
+                assert result.after.last_commands[eid]==selected[eid]
+                target_id="player" if selected[eid].command2==0 else actor
+                ai_rounds.append({"target_slot":selected[eid].command2,"hp_loss":result.before.hp_by_participant_id[target_id]-result.after.hp_by_participant_id[target_id]})
+                assert result.after.hp_by_participant_id[actor]>0 and result.after.hp_by_participant_id["player"]>0
+            else:
+                ctx,result=c.resolve_persistent_attack_wait_round(ctx,commands={"player":wait,actor:command,eid:wait},
+                    profiles=profiles,initiative_random_subtracts=dict.fromkeys(profiles,0),
+                    attack_rolls={actor:rolls},defense_profile="newpower_70pct")
             loss=result.before.hp_by_participant_id[eid]-result.after.hp_by_participant_id[eid]
             assert loss>0
             damage.append(loss)
@@ -154,7 +206,12 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
         assert (grown.growth.pet_rank,grown.growth.alloc_point)==(pet.growth.pet_rank,pet.growth.alloc_point)
         assert grown.growth.variable_ai==min(10000,pet.growth.variable_ai+ai_delta+500*gains)
         assert all((getattr(grown.growth,k)>getattr(pet.growth,k) if gains else getattr(grown.growth,k)==getattr(pet.growth,k)) for k in ("internal_vital","internal_strength","internal_toughness","internal_dexterity"))
-        assert after.player_state.character==session.player_state.character and after.player_position==session.player_position
+        if source_ai:
+            assert after.player_state.character.fields['hp']==result.after.hp_by_participant_id['player']
+            assert {k:v for k,v in after.player_state.character.fields.items() if k!='hp'}=={k:v for k,v in session.player_state.character.fields.items() if k!='hp'}
+        else:
+            assert after.player_state.character==session.player_state.character
+        assert after.player_position==session.player_position
         assert after.world_flags==session.world_flags and set(after.player_state.pets)=={SLOT}
         c.save_game("walked-rebirth-battle",after)
         resumed=c.continue_game("walked-rebirth-battle")
@@ -164,14 +221,23 @@ def derive(archive,exe,client_map,client_adrn,*,settle_battle=False):
             enemy_hp=enemy.hp,actual_round_damage=damage,actual_battle_exp_award=award,
             learned_attack_skill=skill,level_after=level,remaining_exp=remainder,levels_gained=gains,
             rebirth_identity_preserved=True,actual_save_reload=True,prior_save_unchanged=True,
-            controlled_battle_rolls=True,controlled_enemy_wait=True,
+            controlled_battle_rolls=True,controlled_enemy_wait=not source_ai,
             kill_loyalty_delta=ai_delta,expected_kill_loyalty_delta=expected_ai_delta,
             terminal_victory=True,continuous_walk_battle_settlement=True)
+        if source_ai:
+            report.update(schema="stoneage.pet.recovered25.post_rebirth_walk_source_ai.r1",
+                tactics=spawn.variant.tactics,tactics_option=str(spawn.variant.tactics_option),
+                attack_weight=options.attack_weight,total_weight=options.total_weight,
+                target_scope=options.target_scope,target_selection=options.target_selection,
+                ai_rounds=ai_rounds,source_configured_enemy_ai=True,
+                controlled_ai_rolls=True,native_ai_verified=False,
+                owner_hp_after=after.player_state.character.fields["hp"],pet_hp_after=grown.state["hp"])
         return report
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for key in ("archive","exe","client-map","client-adrn"):p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--settle-battle",action="store_true")
+    p.add_argument("--source-ai",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn,settle_battle=a.settle_battle),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,a.client_map,a.client_adrn,settle_battle=a.settle_battle,source_ai=a.source_ai),sort_keys=True))
