@@ -1,0 +1,52 @@
+{
+  "schema": "stoneage.pet.recovered25.rn_round_zero_skill.acceptance.r1",
+  "date": "2026-12-10",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_base": "f5bd7d97178518fad683388bd0548d4b31db1118",
+  "reports": [
+    {
+      "pr": 635,
+      "head": "45c7d1631415f3da1a3de6ac56ab179f23b00398",
+      "run": 48583687309,
+      "job": 149284069544,
+      "artifact": 16424080221,
+      "path": "recovered25-rn-bound-round-intermediate-r1.json",
+      "blob": "e55017f671538b72e3486a72065022e552fbc8ec",
+      "member_bytes": 1105,
+      "sha256": "0272a72c115d74966fcd5e84febb47949801fb436333d62dbee5815aefbd6095",
+      "zip_sha256": "6ace2504f59adfe7d6c0b16888ab44319aaaea6720f6336aa1c0348b8d82cd76"
+    },
+    {
+      "pr": 635,
+      "head": "19db2b6bde7732830c38cbd291c5551a49196cfc",
+      "merge": "f5bd7d97178518fad683388bd0548d4b31db1118",
+      "run": 48584366417,
+      "job": 149286501800,
+      "artifact": 16423852353,
+      "path": "recovered25-rn-bound-round-r1.json",
+      "blob": "73d5282a9f10814f27712aee5dfece8b01d710ea",
+      "member_bytes": 1332,
+      "sha256": "44de584b927bde58f8d63461d6bc6b4a082ccb52962f87bebe5f43d2b7b4d6be",
+      "zip_sha256": "aeb652b69c8191ba7c9cfe15ed25c5d56132d378c1d7d356468e05d8e3e1d71f"
+    },
+    {
+      "pr": 636,
+      "head": "3391473d461d7d83ce81c1d789b7d4bbc261c69d",
+      "merge": "9116bbd1a5f75c494db3db606e9dd10b142c43ab",
+      "run": 48584186728,
+      "job": 149285879151,
+      "artifact": 16423937003,
+      "path": "recovered25-zero-skill-native-preflight-r1.json",
+      "blob": "1e0ce4fcbab53d687a36e36cfc3bed4ddc798d1e",
+      "member_bytes": 6075,
+      "sha256": "fc2c00f7302c517478fe612480f083d34e79f17078b38f9bfa299557484764d1",
+      "zip_sha256": "37271ed51f3e1766d2efa50a9b71ddc7f44a6a6cdfde88a66f26d0d35741d640"
+    }
+  ],
+  "verification": "Re-read actual local ZIP bytes this turn: CRC, SHA256, member SHA256 and Git blob match. All three source-screen candidate paths independently read back by exact Git blob.",
+  "round_scope": "293 source variants, 1436 command endpoints, 61 persistent rounds under controlled encounter envelope; 240 implicit EXP variants. Shared default coordinator unchanged. Initial invalid negative EXP fixture run 48583107112 preserved; corrected by existing source EXP runtime.",
+  "skill_scope": "Defined ID0 PETSKILL_None, negative -1 absent. Three direct native callback returns with controlled setter calls. Full native lookup/dispatch and turn integration open.",
+  "next": "Original PETSKILL_getPetskillArray and PETSKILL_Use under controlled table and character fixtures; distinguish negative, zero, positive IDs, observe dispatch/refusal and raw work writes. No premature gate relaxation.",
+  "official_closures": 0,
+  "npc_locked": true
+}
