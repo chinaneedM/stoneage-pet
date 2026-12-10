@@ -1,0 +1,45 @@
+name: PET recovered25 basic skill readiness round
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_basic_skill_readiness_round_probe.py'
+      - '.github/workflows/pet-recovered25-basic-skill-readiness-round.yml'
+permissions:
+  contents: read
+jobs:
+  readiness-round:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 60cc0436c5d707a268dd86b9a141eb7c315d29c5
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - name: Verify exact shared round and state
+        run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "60cc0436c5d707a268dd86b9a141eb7c315d29c5"
+          test "$(git -C .shared-governance hash-object tools/stoneage_battle_round_model.py)" = "25384ef535df23290268f7747a90995038017d26"
+          test "$(git -C .shared-governance hash-object tools/stoneage_battle_state_model.py)" = "6334551e49d396353427bff6739920fe05283797"
+      - name: Replay accepted evidence through shared persistent rounds
+        run: |
+          cd .shared-governance
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests"
+          python3 -m tools.pet_recovered25_basic_skill_readiness_round_probe | tee "$GITHUB_WORKSPACE/readiness-round.json"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovered25-basic-skill-readiness-round
+          path: readiness-round.json
+          if-no-files-found: error
