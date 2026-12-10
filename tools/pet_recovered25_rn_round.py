@@ -90,8 +90,11 @@ class BoundBasicAI:
         state=context.persistent_battle_state
         if state is None or state.phase!="active":
             raise ValueError("active persistent battle required")
-        if state.carried_commands_by_participant_id or context.attack_magic_overlay is not None:
-            raise ValueError("carried commands or overlay outside basic scope")
+        if (state.carried_commands_by_participant_id or context.attack_magic_overlay is not None
+            or state.ride_pet_runtime is not None or state.session.ride_pet is not None
+            or any(getattr(state,name) is not None for name in (
+                "nocast_overlay","setmagicpet_overlay","combined_overlay","vary_overlay","becomefox_overlay"))):
+            raise ValueError("carried commands, ride or overlay outside basic scope")
         inactive=set(state.ultimate_exited_participant_ids)|set(state.battle_exited_participant_ids)
         def alive(p):
             return p.participant_id not in inactive and state.hp_by_participant_id.get(p.participant_id,0)>0
