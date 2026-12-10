@@ -1,0 +1,3136 @@
+{
+  "schema": "stoneage.pet.recovered25.ai_rn_target_diagnostic.r1",
+  "recorded_at": "2026-12-10",
+  "source": {
+    "governance_head": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+    "governance_tree": "29a6bded092c14277cc8bd4fddb6f8a05901b8a4",
+    "pet_base": "054f31ddb549903dfce2a85c2e65502a18eda365",
+    "pet_base_tree": "686d4fef59f67908423cab308dca4b820a233b5e",
+    "enemy_sha256": "cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6",
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "descendant_rand_reference": {
+      "repo": "gavinlinasd/StoneAge",
+      "commit": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "path": "gmsv/src/include/util.h",
+      "blob": "efa86b1c4494dce91927ac45d11d33007de98e72",
+      "lines": [
+        77,
+        78
+      ],
+      "scope": "comparison only"
+    }
+  },
+  "runs": [
+    {
+      "head": "ac31e8cb8e6ca40b02790fcf54199d4340bf5fcc",
+      "run": 48573064060,
+      "job": 149246073571,
+      "status": "failure",
+      "reason": "Incorrect six-field wa assertion before report."
+    },
+    {
+      "head": "6a18861df54e81263759d7e5b0bea2a2923278a5",
+      "run": 48575738904,
+      "job": 149255630205,
+      "status": "success_report_only",
+      "artifact": 16418093641,
+      "zip_bytes": 5078,
+      "zip_sha256": "b7bd58376955c9ff4633408e3ce71e141b7c35a0fff486fc60f4ca8e075af362",
+      "member_bytes": 196896,
+      "member_sha256": "af4928bad4dca7be8b17af3a8681fe48b4eba9f3bfae13b048fd4651c1c43944",
+      "member_git_blob_calculated": "b6220f4059da10181bd3d6b1da19b39959bcf2b9",
+      "cases": 19,
+      "returns": 13,
+      "matches": 7
+    },
+    {
+      "head": "34b5c1ff74d542b35b12e778622c4e21916b6bc1",
+      "run": 48576381335,
+      "job": 149257904682,
+      "status": "success_report_only",
+      "artifact": 16418583742,
+      "zip_bytes": 7109,
+      "zip_sha256": "a2dc0b0d812df686b64f65334d77fbcc5d8ce88a8bb776b42fffbadb1152ff5b",
+      "member_bytes": 326658,
+      "member_sha256": "fb5e75de0e6a3e62243cf20c6e0a091f536a576b1efbb89389017b6d536ae513",
+      "member_git_blob_calculated": "8299c715768e5b9eee4f04b269f0aac5ec4be2c3",
+      "cases": 30,
+      "returns": 17,
+      "matches": 8
+    },
+    {
+      "head": "baf6575f6270f82a2f0775d1c59f45592ba6e1de",
+      "run": 48578234548,
+      "job": 149264459974,
+      "status": "success_report_only",
+      "artifact": 16420177859,
+      "zip_bytes": 9514,
+      "zip_sha256": "ea8136bcbf685bda07b84570f7ab0d24fa268181edefe3b96db897c027209a7d",
+      "member_bytes": 463437,
+      "member_sha256": "c145d53908a4c4dbc65ddcb5c25511a3836d8d510900989a1ec4de151722d97b",
+      "member_git_blob_calculated": "056f523b6b63e085a3a22fb4b210e48d25dc7c05",
+      "cases": 30,
+      "returns": 17,
+      "matches": 8,
+      "wide_probes": 8,
+      "skill_probes": 2
+    },
+    {
+      "head": "59405d547b344e37a95ee6e0db312114bf0ca156",
+      "run": 48579095359,
+      "job": 149267557493,
+      "status": "failure",
+      "reason": "Diagnostic loop variable shadowed PE bytes before FPU differential; no new report. Corrected candidate ed2e27dfe6968d7c21549eed72c4a9f9e72eae54."
+    }
+  ],
+  "verification": "All three actual report ZIPs independently downloaded, CRC checked, member SHA256 and hypothetical Git blob calculated from raw member bytes in local container. Compact semantic receipt extracted from exact job logs with independent checks on material findings. Full raw member bytes are NOT claimed permanently archived in this receipt.",
+  "source_profile_matches": 36,
+  "actual_source": {
+    "actual_enemy_id": 119,
+    "template_id": 113
+  },
+  "raw_source_119": [
+    {
+      "act_condition_nonempty": false,
+      "id": 119,
+      "tactics_option": "at:20;1;1|gu:0|es:1|wa:0;0;0;0;0;0;0;",
+      "tempno": 113
+    }
+  ],
+  "rand_import": [
+    {
+      "dll": "cygwin1.dll",
+      "iat": 33760052,
+      "name": "rand",
+      "thunk_sha256": "691684966b35c932981dfc09ac26ee1e3b23c4c90ec737e889758c16191f055f"
+    }
+  ],
+  "rng_numeric_windows": [
+    {
+      "numeric_operands": [
+        {
+          "address": 5937972,
+          "float": 4.656612873077393e-10,
+          "operation": "fmul",
+          "site": 5535800,
+          "width": 4
+        }
+      ],
+      "return_site": 5535758
+    },
+    {
+      "numeric_operands": [
+        {
+          "address": 5937984,
+          "float": 4.656612873077393e-10,
+          "operation": "fmul",
+          "site": 5537166,
+          "width": 8
+        }
+      ],
+      "return_site": 5537126
+    },
+    {
+      "numeric_operands": [
+        {
+          "address": 5937984,
+          "float": 4.656612873077393e-10,
+          "operation": "fmul",
+          "site": 5537466,
+          "width": 8
+        }
+      ],
+      "return_site": 5537451
+    },
+    {
+      "numeric_operands": [
+        {
+          "address": 5937972,
+          "float": 4.656612873077393e-10,
+          "operation": "fmul",
+          "site": 5537970,
+          "width": 4
+        }
+      ],
+      "return_site": 5537955
+    }
+  ],
+  "old_case_results": {
+    "endpoint:hp2:2:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp2:3:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp2:absent:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp2:empty:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "endpoint:hp3:2:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp3:3:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp3:absent:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 32767,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "endpoint:hp3:empty:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "endpoint:random_high": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "escape": {
+      "boundary": [],
+      "command": 4,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        }
+      ],
+      "returned": true,
+      "target": -1515870811
+    },
+    "guard": {
+      "boundary": [],
+      "command": 2,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        }
+      ],
+      "returned": true,
+      "target": -1515870811
+    },
+    "hp2:absent:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp2:absent:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 1,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp2:empty": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 1,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp2:rn2:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 2,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp2:rn2:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 1,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp2:rn3:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 3,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 3,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp2:rn3:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 1,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp2:zero": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 1,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp3:absent:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp3:absent:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp3:empty": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp3:rn2:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 2,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp3:rn2:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp3:rn3:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 3,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 3,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "hp3:rn3:random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp3:zero": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 0,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "source:attack": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "source:escape": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 0,
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 20,
+          "return_site": 5535758
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    }
+  },
+  "wide_probe_results": {
+    "hpmax_empty_high": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": -1
+    },
+    "hpmax_prefer": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537126
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hpmin_prefer": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537126
+        }
+      ],
+      "returned": true,
+      "target": 5
+    },
+    "hpmin_rn3_high": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537126
+        }
+      ],
+      "returned": true,
+      "target": 5
+    },
+    "hpmin_rn3_random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537126
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537451
+        }
+      ],
+      "returned": true,
+      "target": -1
+    },
+    "random_high": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 2147483647,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": -1
+    },
+    "random_mid": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1073741824,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 5
+    },
+    "source_escape_high": {
+      "boundary": [],
+      "command": 4,
+      "eax": 1,
+      "entry_reads": [],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 2147483647,
+          "return_site": 5535758
+        }
+      ],
+      "returned": true,
+      "target": -1515870811
+    }
+  },
+  "entry_scan": {
+    "endpoint:random_high": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 32767,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "hp2:absent:prefer": {
+      "boundary": [
+        {
+          "address": 5615664,
+          "error": "controlled RAND draw exhausted",
+          "kind": "adapter_rejected"
+        }
+      ],
+      "command": 0,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 0,
+          "site": 5536473,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 180,
+          "site": 5536505,
+          "size": 4,
+          "value": 3
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537126
+        }
+      ],
+      "returned": false,
+      "target": -1515870811
+    },
+    "random": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    },
+    "source:attack": {
+      "boundary": [],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 1,
+          "return_site": 5537955
+        }
+      ],
+      "returned": true,
+      "target": 0
+    }
+  },
+  "skill_boundary_results": {
+    "0": {
+      "boundary": [
+        {
+          "address": 5575248,
+          "kind": "unadmitted_code",
+          "names": [
+            "PETSKILL_Use"
+          ]
+        }
+      ],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537955
+        }
+      ],
+      "returned": false,
+      "target": 0
+    },
+    "6": {
+      "boundary": [
+        {
+          "address": 5575248,
+          "kind": "unadmitted_code",
+          "names": [
+            "PETSKILL_Use"
+          ]
+        }
+      ],
+      "command": 1,
+      "eax": 1,
+      "entry_reads": [
+        {
+          "offset": 0,
+          "site": 5536233,
+          "size": 4,
+          "value": 2
+        },
+        {
+          "offset": 36,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 72,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 108,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 144,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 180,
+          "site": 5536233,
+          "size": 4,
+          "value": 3
+        },
+        {
+          "offset": 216,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 252,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 288,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        },
+        {
+          "offset": 324,
+          "site": 5536233,
+          "size": 4,
+          "value": -1
+        }
+      ],
+      "error": null,
+      "raw_draws_used": [
+        {
+          "raw": 0,
+          "return_site": 5535758
+        },
+        {
+          "raw": 0,
+          "return_site": 5537955
+        }
+      ],
+      "returned": false,
+      "target": 0
+    }
+  },
+  "findings": {
+    "target_scan": "Original code read ten entries at 36-byte stride; slots 0 and 5 were both valid, and HP getters read 40 and 20.",
+    "random": "The exact PE uses cygwin1.dll rand and four multiplier operands equal to 2^-31; 32767 was not sufficient for a meaningful upper draw. Midpoint 1073741824 selected slot 5. Extreme 2147483647 returned -1 for random selection, not established as historical runtime defect until FPU precision differential.",
+    "skill": "Skill slot 0 and 6 reached original PETSKILL_Use at 5575248, stopped before function body; no empty-skill behavior claimed."
+  },
+  "target_selection_verified": false,
+  "rn_gate_relaxed": false,
+  "native_full_battle_verified": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Implement a distinct source-qualified recovered25 extended AI selector only after original boundary contract and fixture scope are explicit; preserve common model and exact draw semantics. Native PETSKILL_Use/empty skill array lookup remains independent. Do not admit all 546 rn rows solely from isolated two-target interior test. Full raw report archive gap remains explicit.",
+  "calibrated_followup": {
+    "head": "ed2e27dfe6968d7c21549eed72c4a9f9e72eae54",
+    "merge": "c167d8f9e3868329b5366bb35b25766ae1fd3698",
+    "run": 48579432511,
+    "job": 149268776402,
+    "artifact": 16419544544,
+    "zip_bytes": 15246,
+    "zip_sha256": "b1dce12a89f8cfba61a14632d4eed0556ef58c13989416b1e08979a36e2fa108",
+    "member_bytes": 881081,
+    "member_sha256": "71b866ed4a1232f6edbcf2f3460bd04029e1e0012efa49cc7298afd2fe8519e4",
+    "member_git_blob_calculated": "6422c792ee46d40f30d1fc37931b48a442fe1b88",
+    "verification": "Independent actual ZIP CRC, hashes, JSON semantic checks and Git blob calculation. Full raw member not archived by this receipt.",
+    "calibrated_interior_cases": 23,
+    "calibrated_interior_matches": 23,
+    "calibrated_results": {
+      "escape": {
+        "boundary": [],
+        "command": 4,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      },
+      "guard": {
+        "boundary": [],
+        "command": 2,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      },
+      "hp2:absent:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:absent:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:empty:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:three:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:three:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:two:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:two:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:zero:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:absent:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:absent:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:empty:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:three:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:three:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:two:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:two:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:zero:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "random_high": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "random_low": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "source_attack_high": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "source_attack_low": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "source_escape_interior": {
+        "boundary": [],
+        "command": 4,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 2100000000,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      }
+    },
+    "fpu_results": {
+      "default:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "default:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "default:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "default:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "double:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "single:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      }
+    },
+    "numeric_windows": [
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5535759
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5535765
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5535771
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5535784
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fmul",
+            "site": 5535800
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5535814
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5535820
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5535826
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937972,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5535800,
+            "width": 4
+          }
+        ],
+        "return_site": 5535758
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537127
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537133
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5537139
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537152
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fmul",
+            "site": 5537166
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537172
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5537178
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537184
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937984,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537166,
+            "width": 8
+          }
+        ],
+        "return_site": 5537126
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537452
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537458
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537464
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fmul",
+            "site": 5537466
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5537472
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537497
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5537503
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537509
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937984,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537466,
+            "width": 8
+          }
+        ],
+        "return_site": 5537451
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537956
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537962
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537968
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fmul",
+            "site": 5537970
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5538036
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fstp",
+            "site": 5538042
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937972,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537970,
+            "width": 4
+          }
+        ],
+        "return_site": 5537955
+      }
+    ],
+    "old_30_expected_matches": 8,
+    "conclusion": "Interior RAND decisions match the pinned descendant formula under isolated fixtures. Endpoint -1 reproduced with initial control word 0 or 0x007f, not with 0x027f or 0x037f. Original process startup precision remains unknown; not an established historical game defect.",
+    "production_gate_relaxed": false
+  }
+}
