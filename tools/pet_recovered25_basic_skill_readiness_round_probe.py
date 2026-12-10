@@ -6,6 +6,7 @@ The original outer and reset executions were separate; this composes their
 bounded observations in the reconstructed engine, not a native full turn.
 """
 from collections import Counter
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ from pathlib import Path
 from test_stoneage_battle_state_model import participant, session, profile
 from tools.stoneage_battle_round_model import (
     BattleCommand, OrdinaryAttackRolls, BATTLE_COM_NONE, BATTLE_COM_ATTACK,
-    BATTLE_COM_GUARD, BATTLE_COM_WAIT,
+    BATTLE_COM_GUARD, BATTLE_COM_WAIT, BATTLE_COM_S_EARTHROUND1,
 )
 from tools.stoneage_battle_state_model import (
     ACTIVE, begin_persistent_battle, resolve_persistent_ordinary_round,
@@ -119,13 +120,74 @@ def run_round(state, command):
     )
 
 
+def negative_gates(expectations, outer):
+    """Mutated receipts must fail closed; a real carried command must not enter."""
+    k = "control:1:0:high"
+    bad_key = "control:-1:0:low"
+    good = outer["one:1:" + k]
+    refused = outer["one:1:" + bad_key]
+    checked = []
+
+    def reject(label, expected, observed):
+        try:
+            replay_command(expected, observed, prior_target=5)
+        except ValueError:
+            checked.append(label)
+        else:
+            raise AssertionError("unexpected acceptance: " + label)
+
+    reject("unsupported_callback", dict(expectations[k], skill_id=301), good)
+    reject("wrong_slot", dict(expectations[k], slot=3), good)
+    reject("wrong_target", dict(expectations[k], expected_target=0), good)
+    for label, field, value in (("unmatched", "matched", False),):
+        bad = deepcopy(good)
+        bad[field] = value
+        reject(label, expectations[k], bad)
+    bad = deepcopy(good)
+    bad["actual"]["outer"]["side"] = 0
+    reject("wrong_side", expectations[k], bad)
+    bad = deepcopy(good)
+    bad["actual"]["final_work"]["0"] = 2
+    reject("not_ready", expectations[k], bad)
+    bad = deepcopy(refused)
+    bad["actual"]["outer_work_writes"] = [{"field": 3, "value": 1}]
+    reject("refusal_write", expectations[bad_key], bad)
+    bad = deepcopy(refused)
+    bad["actual"]["final_work"]["3"] = 1
+    reject("refusal_mutation", expectations[bad_key], bad)
+
+    state = fixture(expectations[k])
+    cmds = {"player": BattleCommand(BATTLE_COM_S_EARTHROUND1, command2=10, command3=50),
+            "pet:0": BattleCommand(BATTLE_COM_WAIT), "enemy": BattleCommand(BATTLE_COM_WAIT)}
+    carried = resolve_persistent_ordinary_round(
+        state, commands=cmds, initiative_random_subtracts={k: 0 for k in cmds},
+        profiles={k: profile() for k in cmds}, attack_rolls={},
+        defense_profile="newpower_70pct",
+    ).after
+    assert "player" in carried.carried_commands_by_participant_id
+    try:
+        run_round(carried, BattleCommand(BATTLE_COM_NONE, input_complete=False))
+    except ValueError as exc:
+        assert "without carried commands" in str(exc)
+        checked.append("actual_carried_command")
+    else:
+        raise AssertionError("carried command improperly admitted")
+    assert len(checked) == 9
+    return checked
+
+
 def derive():
     expectations, outer = verified_reports()
+    negative = negative_gates(expectations, outer)
     counts, events, targets = Counter(), Counter(), Counter()
     for key, expected in sorted(expectations.items()):
         for fn in ("one", "all"):
             command = replay_command(expected, outer[f"{fn}:1:{key}"], prior_target=9)
             state = fixture(expected)
+            if expected["source_bound"]:
+                actor, = state.session.enemies
+                assert actor.source_variant_id == expected["enemy"]
+                assert actor.source_template_id == expected["template"]
             before = dict(state.hp_by_participant_id)
             result = run_round(state, command)
             event, = [e for e in result.round.events if e.participant_id == "enemy"]
@@ -171,6 +233,7 @@ def derive():
     return {"schema": "stoneage.pet.recovered25.basic_skill_readiness_round_probe.r1",
             "case_counts": dict(counts), "skill_case_counts": dict(events),
             "attack_targets": dict(targets), "sequential_composition": True,
+            "negative_gates": negative,
             "original_full_round_executed": False, "production_skill_gate_relaxed": False,
             "official_closures": 0, "npc_locked": True}
 
