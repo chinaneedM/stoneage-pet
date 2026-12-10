@@ -132,9 +132,9 @@ jobs:
           from pathlib import Path
           raw=Path('/tmp/derived/ai-rn-native-target.json').read_bytes()
           r=json.loads(raw)
-          assert r['case_count']==(21 if r['source_profile_match_count'] else 19)
+          assert r['case_count']==(30 if r['source_profile_match_count'] else 28)
           assert r['libc_adapters_enabled'] and not r['no_external_stubs']
-          assert not r['target_selection_verified'] or (r['case_count']==21 and r['matching_cases']==21 and r['source_profile_match_count']>0)
+          assert not r['target_selection_verified'] or (r['case_count']==30 and r['matching_cases']==30 and r['source_profile_match_count']>0)
           assert not r['rn_gate_relaxed'] and not r['native_normal_ai_caller_verified']
           print(json.dumps({k:v for k,v in r.items() if k not in ('cases','admitted_import_thunks')},sort_keys=True))
           print('CASE_SUMMARY',json.dumps({k:{q:v[q] for q in ('returned','eax','command','target','raw_draws_used','boundary','error')} for k,v in r['cases'].items()},sort_keys=True))
