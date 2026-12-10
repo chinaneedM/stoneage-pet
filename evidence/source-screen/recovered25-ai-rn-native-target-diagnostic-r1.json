@@ -1984,5 +1984,1153 @@
   "native_full_battle_verified": false,
   "official_closures": 0,
   "npc_locked": true,
-  "next": "PR631 corrected 23 interior calibrated cases and 16 FPU precision probes, then validate genuine empty skill behavior through original PETSKILL_Use/lookup. Keep full original report archive gap explicit."
+  "next": "Implement a distinct source-qualified recovered25 extended AI selector only after original boundary contract and fixture scope are explicit; preserve common model and exact draw semantics. Native PETSKILL_Use/empty skill array lookup remains independent. Do not admit all 546 rn rows solely from isolated two-target interior test. Full raw report archive gap remains explicit.",
+  "calibrated_followup": {
+    "head": "ed2e27dfe6968d7c21549eed72c4a9f9e72eae54",
+    "merge": "c167d8f9e3868329b5366bb35b25766ae1fd3698",
+    "run": 48579432511,
+    "job": 149268776402,
+    "artifact": 16419544544,
+    "zip_bytes": 15246,
+    "zip_sha256": "b1dce12a89f8cfba61a14632d4eed0556ef58c13989416b1e08979a36e2fa108",
+    "member_bytes": 881081,
+    "member_sha256": "71b866ed4a1232f6edbcf2f3460bd04029e1e0012efa49cc7298afd2fe8519e4",
+    "member_git_blob_calculated": "6422c792ee46d40f30d1fc37931b48a442fe1b88",
+    "verification": "Independent actual ZIP CRC, hashes, JSON semantic checks and Git blob calculation. Full raw member not archived by this receipt.",
+    "calibrated_interior_cases": 23,
+    "calibrated_interior_matches": 23,
+    "calibrated_results": {
+      "escape": {
+        "boundary": [],
+        "command": 4,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      },
+      "guard": {
+        "boundary": [],
+        "command": 2,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      },
+      "hp2:absent:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:absent:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:empty:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:three:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:three:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:two:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp2:two:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp2:zero:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:absent:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:absent:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:empty:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:three:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:three:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:two:prefer": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "hp3:two:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 0,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "hp3:zero:random": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537126
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537451
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "random_high": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "random_low": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "source_attack_high": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1610612736,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "source_attack_low": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 536870912,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 0
+      },
+      "source_escape_interior": {
+        "boundary": [],
+        "command": 4,
+        "eax": 1,
+        "error": null,
+        "raw_draws_used": [
+          {
+            "raw": 2100000000,
+            "return_site": 5535758
+          }
+        ],
+        "returned": true,
+        "target": -1515870811
+      }
+    },
+    "fpu_results": {
+      "default:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "default:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "default:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "default:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 0,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 0,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "double:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "double:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 639,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 639,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "extended:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 895,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 895,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:1073741824": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 1073741824,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:2147483520": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483520,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": 5
+      },
+      "single:2147483646": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483646,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      },
+      "single:2147483647": {
+        "boundary": [],
+        "command": 1,
+        "eax": 1,
+        "error": null,
+        "fp_after": {
+          "control": 127,
+          "status": 0
+        },
+        "fp_before": {
+          "control": 127,
+          "status": 0
+        },
+        "raw_draws_used": [
+          {
+            "raw": 0,
+            "return_site": 5535758
+          },
+          {
+            "raw": 2147483647,
+            "return_site": 5537955
+          }
+        ],
+        "returned": true,
+        "target": -1
+      }
+    },
+    "numeric_windows": [
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5535759
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5535765
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5535771
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5535784
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fmul",
+            "site": 5535800
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5535814
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5535820
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5535826
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937972,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5535800,
+            "width": 4
+          }
+        ],
+        "return_site": 5535758
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537127
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537133
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5537139
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537152
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fmul",
+            "site": 5537166
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537172
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5537178
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537184
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937984,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537166,
+            "width": 8
+          }
+        ],
+        "return_site": 5537126
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537452
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537458
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537464
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fmul",
+            "site": 5537466
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fnstcw",
+            "site": 5537472
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537497
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fistp",
+            "site": 5537503
+          },
+          {
+            "operand_widths": [
+              2
+            ],
+            "operation": "fldcw",
+            "site": 5537509
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937984,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537466,
+            "width": 8
+          }
+        ],
+        "return_site": 5537451
+      },
+      {
+        "floating_operations": [
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5537956
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fld",
+            "site": 5537962
+          },
+          {
+            "operand_widths": [
+              10
+            ],
+            "operation": "fmulp",
+            "site": 5537968
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fmul",
+            "site": 5537970
+          },
+          {
+            "operand_widths": [
+              4
+            ],
+            "operation": "fild",
+            "site": 5538036
+          },
+          {
+            "operand_widths": [
+              8
+            ],
+            "operation": "fstp",
+            "site": 5538042
+          }
+        ],
+        "numeric_operands": [
+          {
+            "address": 5937972,
+            "float": 4.656612873077393e-10,
+            "operation": "fmul",
+            "site": 5537970,
+            "width": 4
+          }
+        ],
+        "return_site": 5537955
+      }
+    ],
+    "old_30_expected_matches": 8,
+    "conclusion": "Interior RAND decisions match the pinned descendant formula under isolated fixtures. Endpoint -1 reproduced with initial control word 0 or 0x007f, not with 0x027f or 0x037f. Original process startup precision remains unknown; not an established historical game defect.",
+    "production_gate_relaxed": false
+  }
 }
