@@ -131,7 +131,7 @@ jobs:
           test "${#files[@]}" = 1
           server="$(dirname "${files[0]}")"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_rn_round_probe --data "$server/data" --setup "$server/setup.cf" >/tmp/derived/rn-bound-round.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_rn_round_probe --data "$server/data" --setup "$server/setup.cf" --exe "${files[0]}" >/tmp/derived/rn-bound-round.json
           python3 - <<'PY'
           import hashlib,json
           from pathlib import Path
