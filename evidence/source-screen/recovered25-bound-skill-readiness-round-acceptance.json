@@ -1,0 +1,47 @@
+{
+  "schema": "stoneage.pet.recovered25.bound_skill_readiness_round.acceptance.r2",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_merge": "27b88d4bc7a228986e63843b7a4b20181a527f29",
+  "pr": 655,
+  "head": "e7598dbbc6797f723ce3d6880f49eb7170d0ae73",
+  "run": 48603272138,
+  "job": 149355163063,
+  "independent_push_run": 48603247346,
+  "artifact": 16433041659,
+  "zip_bytes": 676,
+  "zip_sha256": "b42dd40b1096fc0565cee9b404675a76cca79362fd35f61ee7ba8133f49b5d4d",
+  "member": "bound-skill-readiness.json",
+  "member_path": "evidence/source-screen/recovered25-bound-skill-readiness-round-r2.json",
+  "member_bytes": 1675,
+  "member_sha256": "620eecbcd561394c8835ce62e7d3d4d958d50d3cb7a1898850219557791149f6",
+  "member_blob": "a1d0fabbed3ed9cc4f311aa2ae59c5a4873d7d7a",
+  "verification": "Actual ZIP downloaded, CRC and SHA256 independently checked; both exact-head runs success. Accepted code blobs match main.",
+  "diagnostic_stops": [
+    {
+      "run": 48601473881,
+      "job": 149348955310,
+      "head": "c9e4697e8b5ee5dfad96bcd8d6855fb43b73daea",
+      "failure": "initial state.last_commands=None cannot be iterated"
+    },
+    {
+      "run": 48602690715,
+      "job": 149353195740,
+      "head": "e679bce6999b1d2f9b6400fb07667095902fa577",
+      "failure": "empty Vary/BecomeFox containers falsely rejected after first round"
+    }
+  ],
+  "result": {
+    "actual_source_variants": 27,
+    "weighted_slots": 36,
+    "spawn_rounds": 72,
+    "blocked_slots": 0,
+    "consecutive_same_variant_rounds": 8,
+    "damage_differentials": 4,
+    "negative_checks": 13
+  },
+  "scope": "Original source table and receipts pinned; controlled encounter envelope, shared reconstructed round engine. No original full round, no production shared gate relaxation, no new species closures.",
+  "next": "PR656 actual basic RN continuous guard regression (same inert-container bug discovered in previously accepted adapter), then unify actual weighted basic and bounded skill choices within a single source-qualified round path; test mixed actions and actors, no widening unsupported callbacks or statuses. Keep source/version boundary.",
+  "official_closures": 0,
+  "npc_locked": true
+}
