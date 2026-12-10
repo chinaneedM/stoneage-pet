@@ -91,6 +91,13 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             fixture_entries[entry(label)]=label
         loaded_cpu,skill_cases=loaded_skill_session
         loaded_cpu.mem_map(SCRATCH,SIZE)
+        if any("outer" in c for c in skill_cases.values()):
+            for label,lo,hi in (("BATTLE_ai_all",5532096,5533568),("BATTLE_ai_one",5533568,5533952)):
+                assert entry(label)==lo
+                admitted[lo]=hi
+            for label in ("BATTLE_IsCharge","BATTLE_CanMoveCheck"):
+                fixture_entries[entry(label)]=label
+            assert struct.unpack("<I",bytes(loaded_cpu.mem_read(5829056+4,4)))[0]==normal
     import_entries={}
     if libc_adapters:
         import pefile
@@ -137,7 +144,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             rng_windows.append({"return_site":site,"numeric_operands":numeric,
                 "floating_operations":[{"site":i.address,"operation":i.mnemonic,
                     "operand_widths":[op.size for op in i.operands]} for i in window if i.mnemonic.startswith("f")]})
-    def run(kind,text,tag,index=1,*,draws=(),wide_rand=False,fpcw=None,skill_id=None,skill_slot=None):
+    def run(kind,text,tag,index=1,*,draws=(),wide_rand=False,fpcw=None,skill_id=None,skill_slot=None,outer=None):
         if loaded_skill_session is None:
             cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
             cpu.mem_map(SCRATCH,SIZE)
@@ -145,6 +152,8 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             cpu=loaded_cpu
             cpu.mem_write(SCRATCH,bytes(SIZE))
         work={};skill_trace=[];use_returns=[]
+        outer_trace=[];normal_calls=[];saved_globals={}
+        active_entry_base=entry_base
         cpu.mem_write(TEXT,text.encode("ascii")+b"\0")
         cpu.mem_write(TAG,tag.encode("ascii")+b"\0")
         cpu.mem_write(OUTPUT,b"\xA5"*256)
@@ -155,6 +164,26 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             cpu.mem_write(entry_base+entry_stride*slot,struct.pack("<i8I",actor,*([0]*8)))
         function=normal
         args=(2,1,FILE+0x100,OUTPUT)
+        if outer is not None:
+            assert loaded_skill_session is not None
+            side=outer["side"]
+            assert side in (0,1) and outer["function"] in ("one","all")
+            battle=SCRATCH+0x6000
+            # Actual layout from PR648; host fixture only, no native creation claim.
+            for s in (0,1):
+                off=battle+s*372
+                cpu.mem_write(off+160,struct.pack("<II",1 if s==side else 0,
+                    int(outer.get("surprise",False) and s==side)))
+                for slot in range(10):
+                    actor=({0:1}.get(slot,-1) if s==side else {0:2,5:3}.get(slot,-1))
+                    cpu.mem_write(off+172+36*slot,struct.pack("<i8I",actor,*([0]*8)))
+            for address,value in ((33752080,1),(33757840,battle)):
+                saved_globals[address]=bytes(cpu.mem_read(address,4))
+                cpu.mem_write(address,struct.pack("<I",value))
+            active_entry_base=battle+(side^1)*372+172
+            function=entry("BATTLE_ai_"+outer["function"])
+            args=(1,0,side,2) if outer["function"]=="one" else (0,side,2)
+            work.update({int(k):v for k,v in outer["initial_work"].items()})
         cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         if fpcw is not None:cpu.reg_write(UC_X86_REG_FPCW,fpcw)
@@ -225,9 +254,27 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
                     ret,*argv=struct.unpack("<IIIII",bytes(machine.mem_read(sp,20)))
                     in_normal=normal<ret<static["normal_ai_window"]["end"]
                     in_skill=loaded_skill_session is not None and any(entry(n)<ret<admitted[entry(n)] for n in skill_functions)
-                    if not (in_normal or in_skill):
-                        raise ValueError("fixture call outside original normal AI or admitted skill")
-                    if loaded_skill_session is not None and name=="CHAR_getPetSkill":
+                    in_outer=outer is not None and function<ret<admitted[function]
+                    if not (in_normal or in_skill or in_outer):
+                        raise ValueError("fixture call outside original normal AI or admitted skill/outer")
+                    if in_outer:
+                        if name=="CHAR_getWorkInt" and ret in (5532390,5533738) and argv[2:]==[1,84]:
+                            result=1
+                        elif name=="CHAR_CHECKINDEX" and ret==5532346:
+                            actor=struct.unpack("<i",struct.pack("<I",argv[2]))[0]
+                            if actor not in (-1,1):raise ValueError("unexpected outer actor")
+                            result=int(actor==1)
+                        elif name=="BATTLE_IsCharge" and ret==5532415 and argv[0]==1:
+                            result=int(outer.get("charge",False))
+                        elif name=="BATTLE_CanMoveCheck" and ret==5532944 and argv[0]==1:
+                            result=int(outer.get("can_move",True))
+                        elif name=="CHAR_setWorkInt" and ret in (5532547,5532609,5532650,5532854,5533837,5533886,5533949) and argv[2]==1 and argv[3] in (0,3,4):
+                            value=struct.unpack("<I",bytes(machine.mem_read(sp+20,4)))[0]
+                            work[argv[3]]=value
+                            outer_trace.append({"field":argv[3],"value":value,"return_site":ret})
+                            result=1
+                        else:raise ValueError("unadmitted outer fixture call: "+name)
+                    elif loaded_skill_session is not None and name=="CHAR_getPetSkill":
                         if not in_skill or ret!=5575292 or argv[2:]!=[1,skill_slot]:
                             raise ValueError("unexpected native skill-slot getter")
                         result=skill_id
@@ -278,6 +325,18 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
                     boundary.append({"kind":"adapter_rejected","address":address,"error":str(exc)})
                     machine.emu_stop()
                 return
+            if outer is not None and address==normal:
+                sp=machine.reg_read(UC_X86_REG_ESP)
+                ret,turn,actor,pent,pout=struct.unpack("<5I",bytes(machine.mem_read(sp,20)))
+                if ret not in (5532924,5533789) or actor!=1 or pent!=active_entry_base or turn!=2:
+                    boundary.append({"kind":"outer_normal_abi_mismatch","arguments":[ret,turn,actor,pent,pout]})
+                    machine.emu_stop();return
+                normal_calls.append({"return_site":ret,"actor":actor,"target_entries":pent,"output":pout})
+            if outer is not None:
+                for v in normal_calls:
+                    if v["return_site"]==address and "eax" not in v:
+                        v["eax"]=machine.reg_read(UC_X86_REG_EAX)
+                        v["command"],v["target"]=struct.unpack("<ii",bytes(machine.mem_read(v["output"],8)))
             if loaded_skill_session is not None and address==entry("PETSKILL_Use"):
                 sp=machine.reg_read(UC_X86_REG_ESP)
                 ret,actor,slot,target,data=struct.unpack("<5I",bytes(machine.mem_read(sp,20)))
@@ -303,14 +362,15 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
         def read_entry(machine,access,address,size,value,_):
             ip=machine.reg_read(UC_X86_REG_EIP)
             if normal<=ip<static["normal_ai_window"]["end"] and len(entry_reads)<100:
-                entry_reads.append({"site":ip,"offset":address-entry_base,"size":size,
+                entry_reads.append({"site":ip,"offset":address-active_entry_base,"size":size,
                                     "value":int.from_bytes(bytes(machine.mem_read(address,size)),"little",signed=True)})
         hooks=[cpu.hook_add(UC_HOOK_CODE,dispatch),cpu.hook_add(UC_HOOK_MEM_WRITE,write),
-               cpu.hook_add(UC_HOOK_MEM_READ,read_entry,begin=entry_base,end=entry_base+0x5ff)]
+               cpu.hook_add(UC_HOOK_MEM_READ,read_entry,begin=active_entry_base,end=active_entry_base+0x5ff)]
         error=None
         try:cpu.emu_start(function,STOP,count=200000)
         except Exception as exc:error=type(exc).__name__+": "+str(exc)
         for h in hooks:cpu.hook_del(h)
+        for address,original in saved_globals.items():cpu.mem_write(address,original)
         eax=cpu.reg_read(UC_X86_REG_EAX)
         returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None
         buf=bytes(cpu.mem_read(OUTPUT,256))
@@ -329,12 +389,15 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             "executed_helpers":sorted({n for call in calls for n in call["names"]})}
         if loaded_skill_session is not None:
             result.update(skill_id=skill_id,skill_slot=skill_slot,skill_work_writes=skill_trace,use_calls=use_returns)
+        if outer is not None:
+            result.update(outer=outer,outer_work_writes=outer_trace,normal_calls=normal_calls,
+                          final_work=work)
         return result
     if loaded_skill_session is not None:
         outcomes={}
         for key,case in skill_cases.items():
             outcomes[key]=run("normal_ai",case["option"],"rn",draws=case["draws"],
-                wide_rand=True,fpcw=0x037f,skill_id=case["skill_id"],skill_slot=case["slot"])
+                wide_rand=True,fpcw=0x037f,skill_id=case["skill_id"],skill_slot=case["slot"],outer=case.get("outer"))
         return {"schema":"stoneage.pet.recovered25.native_ai_skill_caller.r1","cases":outcomes,
                 "expectations":skill_cases,"actual_native_loaded_table":True,
                 "full_original_battle_verified":False,"production_skill_gate_relaxed":False}
