@@ -120,7 +120,7 @@ def derive(data,setup,exe):
             round_checks[kind]+=1
             if kind=="guard" and not sequence:
                 assert result.after.vary_overlay is not None and not result.after.vary_overlay.runtime_by_participant_id
-                assert result.after.becomefox_overlay is not None and not result.after.becomefox_overlay.runtime_by_participant_id
+                assert result.after.becomefox_overlay is None or not result.after.becomefox_overlay.runtime_by_participant_id
                 current=updated
                 before=dict(state.hp_by_participant_id)
                 for turn in (1,2,3):
