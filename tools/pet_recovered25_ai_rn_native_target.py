@@ -35,7 +35,7 @@ ALLOWED={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
 
 def derive(archive,exe,enemy_path,*,libc_adapters=True):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_HOOK_MEM_READ
-    from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_EFLAGS
+    from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW,UC_X86_REG_FPSW
     raw=exe.read_bytes()
     static=static_preflight(archive,exe)
     assert static["positive_controls_present"] and static["rn_reader_candidate"]
@@ -122,8 +122,10 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
                                 numeric.append({"site":insn.address,"operation":insn.mnemonic,
                                                 "address":op.mem.disp,"width":op.size,"float":value})
                     except (ValueError,AssertionError,struct.error):pass
-            rng_windows.append({"return_site":site,"numeric_operands":numeric})
-    def run(kind,text,tag,index=1,*,draws=(),wide_rand=False):
+            rng_windows.append({"return_site":site,"numeric_operands":numeric,
+                "floating_operations":[{"site":i.address,"operation":i.mnemonic,
+                    "operand_widths":[op.size for op in i.operands]} for i in window if i.mnemonic.startswith("f")]})
+    def run(kind,text,tag,index=1,*,draws=(),wide_rand=False,fpcw=None):
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
         cpu.mem_map(SCRATCH,SIZE)
         cpu.mem_write(TEXT,text.encode("ascii")+b"\0")
@@ -138,6 +140,8 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         args=(2,1,FILE+0x100,OUTPUT)
         cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        if fpcw is not None:cpu.reg_write(UC_X86_REG_FPCW,fpcw)
+        fp_before={"control":cpu.reg_read(UC_X86_REG_FPCW),"status":cpu.reg_read(UC_X86_REG_FPSW)}
         calls=[];boundary=[];adapter_calls=[];fixture_calls=[];rn_conversions=[];rn_writes=[];rn_reader_returns=[];prefix_reached=False;rand_calls=[];entry_reads=[]
         def cstr(address,limit=4096):
             out=bytearray()
@@ -272,6 +276,8 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         return {"kind":kind,"text":text,"tag":tag,"index":index,"returned":returned,
             "command":command,"target":target,"raw_draws_requested":list(draws),"raw_draws_used":rand_calls,
             "wide_rand_probe":wide_rand,"entry_reads":entry_reads,
+            "requested_fpcw":fpcw,"fp_before":fp_before,
+            "fp_after":{"control":cpu.reg_read(UC_X86_REG_FPCW),"status":cpu.reg_read(UC_X86_REG_FPSW)},
             "eax":eax,"output":value,"reader_pointer_matches":eax==OUTPUT if kind=="reader" else None,
             "boundary":boundary,"error":error,"external_adapter_calls":adapter_calls,
             "prefix_reached":prefix_reached,"workchar_fixture_calls":fixture_calls,
@@ -353,6 +359,47 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
     if matches:
         wide["source_escape_high"]=run("normal_ai",source["tactics_option"],"rn",
                                           draws=(2147483647,),wide_rand=True)
+    # Calibrated *interior* raw draws follow the verified multiplier 2^-31
+    # and the pinned descendant RAND expression (util.h lines 77-78).
+    # Do not use the anomalous extreme endpoint as a normal random bucket.
+    # Old 30 expectations and all negative observations remain separate.
+    calibrated={}
+    cal_expected={}
+    HIGH=1610612736 # 3/4 of 2^31, exactly representable
+    LOW=536870912  # 1/4 of 2^31, exactly representable
+    def cal(name,option,draws,command,target=None):
+        calibrated[name]=run("normal_ai",option,"rn",draws=draws,wide_rand=True)
+        cal_expected[name]={"command":command,"target":target,"raw_draw_count":len(draws)}
+    cal("guard","gu:1",(0,),2)
+    cal("escape","es:1",(0,),4)
+    cal("random_low","at:1;1;1",(0,LOW),1,0)
+    cal("random_high","at:1;1;1",(0,HIGH),1,5)
+    for selector,preferred,other in ((2,0,5),(3,5,0)):
+        opt="at:1;1;"+str(selector)
+        other_draw=HIGH if other==5 else LOW
+        for label,rn in (("absent",None),("two",2),("three",3)):
+            arg=opt if rn is None else opt+"|rn:"+str(rn)
+            cal(f"hp{selector}:{label}:prefer",arg,(0,HIGH),1,preferred)
+            cal(f"hp{selector}:{label}:random",arg,(0,0,other_draw),1,other)
+        for label,rn in (("empty",""),("zero","0")):
+            # Even a high *interior* draw in a one-value interval is zero.
+            cal(f"hp{selector}:{label}:random",opt+"|rn:"+rn,(0,HIGH,other_draw),1,other)
+    if matches:
+        cal("source_attack_low",source["tactics_option"],(0,LOW),1,0)
+        cal("source_attack_high",source["tactics_option"],(0,HIGH),1,5)
+        cal("source_escape_interior",source["tactics_option"],(2100000000,),4)
+    def match_case(v,e):
+        return (v["returned"] and v["eax"]==1 and v["command"]==e["command"]
+                and (e["target"] is None or v["target"]==e["target"])
+                and len(v["raw_draws_used"])==e["raw_draw_count"])
+    cal_matches={k:match_case(v,cal_expected[k]) for k,v in calibrated.items()}
+    # Distinguish initial emulator FPU state from source-imposed precision.
+    # No assumption about the historic process' actual startup control word.
+    fp_probes={}
+    for label,cw in (("default",None),("extended",0x037f),("double",0x027f),("single",0x007f)):
+        for raw in (1073741824,2147483520,2147483646,2147483647):
+            fp_probes[f"{label}:{raw}"]=run("normal_ai","at:1;1;1","rn",
+                                            draws=(0,raw),wide_rand=True,fpcw=cw)
     # Independent skill-selector branch: do not stub PETSKILL_Use. The
     # original caller may reach that function or stop earlier; preserve it.
     skill_boundary={}
@@ -370,6 +417,10 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True):
         "expectations":expectations,"case_matches":checks,"matching_cases":sum(checks.values()),
         "entry_stride_fixture":entry_stride,"fixture_hp":actor_hp,
         "rng_numeric_windows":rng_windows,"wide_rand_probes":wide,"skill_boundary_probes":skill_boundary,
+        "calibrated_cases":calibrated,"calibrated_expectations":cal_expected,"calibrated_matches":cal_matches,
+        "calibrated_matching_cases":sum(cal_matches.values()),"calibrated_case_count":len(calibrated),
+        "calibrated_interior_verified":bool(matches) and len(cal_matches)==23 and all(cal_matches.values()),
+        "fpu_precision_probes":fp_probes,
         "source_enemy_sha256":sha256(enemy_path.read_bytes()).hexdigest(),
         "exe_sha256":sha256(raw).hexdigest(),"reader_entry":reader,"tokenizer_entry":tokenizer,
         "cases":cases,"case_count":len(cases),"normal_returns":sum(x["returned"] for x in cases.values()),
