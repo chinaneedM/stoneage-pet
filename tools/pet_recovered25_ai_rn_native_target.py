@@ -1,0 +1,299 @@
+"""Execute original normal AI target decisions on isolated battle-entry fixtures.
+
+Original AI instructions and option helpers execute unchanged. Character
+accessor results are explicitly fixture-supplied and recorded, with controlled
+named rand import draws. Unrecognized fields or call sites stop the case.
+This is not an original game session or full battle execution.
+"""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import struct
+from tools import stoneage_capture_roster_source as capture
+from tools.pet_recovered25_wild_birth_preflight import code_symbols
+from tools.pet_recovered25_wild_birth_replay import map_image
+from tools.pet_recovered25_ai_rn_native_preflight import derive as static_preflight
+from tools.stoneage_encount_chain_probe import parse_enemy, parse_tactics_option
+
+SCRATCH=0x26000000
+SIZE=0x10000
+STOP=SCRATCH+0x100
+TEXT=SCRATCH+0x1000
+TAG=SCRATCH+0x2000
+OUTPUT=SCRATCH+0x3000
+FILE=SCRATCH+0x4000
+SP=SCRATCH+0xf000
+# Only actual text/token helpers and their C string primitives; unknown
+# executable targets fail closed. No fake return values or external stubs.
+ALLOWED={"NPC_Util_GetStrFromStrWithDelim","getStringFromIndexWithDelim_body",
+    "ScanOneByte","strcpysafe","strncpysafe","memset","strlen","strstr",
+    "strcpy","strncpy","memcpy","memmove","strchr","strcmp","strncmp",
+    "atoi","strtol","_strtol_r","strtol_r","getreent","_getreent",
+    "isalpha","isdigit","isspace","__ctype_ptr__"}
+
+def derive(archive,exe,enemy_path,*,libc_adapters=True):
+    from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_EFLAGS
+    raw=exe.read_bytes()
+    static=static_preflight(archive,exe)
+    assert static["positive_controls_present"] and static["rn_reader_candidate"]
+    assert static["normal_ai_window"]["sha256"]=="6b6d77f2984f72194e8a546bdeb24139f7c4cf5a1640130f4dea32f361da9ada"
+    assert sha256(enemy_path.read_bytes()).hexdigest()=="cc7418d3b6726f1c458fef9e44a24696d05f076b67c62a56ed2293e26ae63bb6"
+    _,rows,bad,_,_=parse_enemy(enemy_path)
+    assert not bad and len(rows)==2087
+    names=defaultdict(set);starts=defaultdict(set);sections={}
+    for name,address,kind,storage,section in code_symbols(raw):
+        if name==".text":continue
+        names[address].add(name.lstrip("_"));sections[address]=section
+        if name.startswith("_") and (kind&32 or storage in (2,3)):
+            starts[section].add(address)
+    def entry(name):
+        matches=[a for a,n in names.items() if name in n]
+        assert len(matches)==1,(name,matches)
+        return matches[0]
+    reader=entry("NPC_Util_GetStrFromStrWithDelim")
+    tokenizer=entry("getStringFromIndexWithDelim_body")
+    assert reader==4780992
+    admitted={}
+    for address,labels in names.items():
+        if not labels&ALLOWED:continue
+        later=[v for v in starts[sections[address]] if v>address]
+        if later and 0<min(later)-address<=65536:
+            admitted[address]=min(later)
+    assert reader in admitted and tokenizer in admitted
+    normal=entry("BATTLE_ai_normal")
+    workchar=entry("CHAR_getWorkChar")
+    fixture_entries={entry(name):name for name in ("CHAR_getWorkChar","CHAR_CHECKINDEX","CHAR_getFlg","CHAR_getWorkInt","CHAR_getInt")}
+    # Descendant BATTLE_ENTRY: six scalar ints + three getitem ints, 10 slots.
+    # Source-native target scan is observed through actual accessor arguments.
+    entry_stride=36
+    actor_hp={2:40,3:20}
+    entry_base=FILE+0x100
+    empty_string=TAG+0x800
+    prefix_stop=5535490
+    rn_reader_site=5535351
+    assert normal==5534224 and static["normal_ai_window"]["end"]==5538656
+    assert normal<rn_reader_site<prefix_stop
+    assert any(x["site"]==rn_reader_site and x["target"]==reader for x in static["option_reader_calls"])
+    assert any(x["site"]==prefix_stop and "tn" in x["tags"] for x in static["direct_literal_refs"])
+    admitted[normal]=static["normal_ai_window"]["end"]
+    import_entries={}
+    if libc_adapters:
+        import pefile
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+        from capstone.x86_const import X86_OP_MEM
+        pe=pefile.PE(data=raw)
+        iat={int(v.address):(v.name or b"").decode("ascii","replace").lstrip("_")
+             for lib in getattr(pe,"DIRECTORY_ENTRY_IMPORT",[]) for v in lib.imports}
+        _,take,*_=capture.original_image(raw,capture.SYMBOLS)
+        cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+        primitives={"memset","strlen","strstr","strcpy","strncpy","memcpy","memmove","strchr","strcmp","strncmp","atoi","rand"}
+        for address,labels in names.items():
+            eligible=labels&primitives
+            if not eligible:continue
+            first=next(cs.disasm(take(address,16),address,count=1),None)
+            if first is None or first.mnemonic!="jmp" or len(first.operands)!=1:continue
+            op=first.operands[0]
+            if op.type!=X86_OP_MEM or op.mem.base or op.mem.index:continue
+            name=iat.get(op.mem.disp)
+            if name in eligible:
+                import_entries[address]={"name":name,"iat":op.mem.disp,
+                    "thunk_sha256":sha256(bytes(first.bytes)).hexdigest()}
+    def run(kind,text,tag,index=1,*,draws=()):
+        cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
+        cpu.mem_map(SCRATCH,SIZE)
+        cpu.mem_write(TEXT,text.encode("ascii")+b"\0")
+        cpu.mem_write(TAG,tag.encode("ascii")+b"\0")
+        cpu.mem_write(OUTPUT,b"\xA5"*256)
+        cpu.mem_write(FILE,b"isolated-ai-target-fixture\0")
+        cpu.mem_write(empty_string,b"\0")
+        for slot in range(10):
+            actor={0:2,5:3}.get(slot,-1)
+            cpu.mem_write(entry_base+entry_stride*slot,struct.pack("<i8I",actor,*([0]*8)))
+        function=normal
+        args=(2,1,FILE+0x100,OUTPUT)
+        cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
+        cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        calls=[];boundary=[];adapter_calls=[];fixture_calls=[];rn_conversions=[];rn_writes=[];rn_reader_returns=[];prefix_reached=False;rand_calls=[]
+        def cstr(address,limit=4096):
+            out=bytearray()
+            for i in range(limit):
+                ch=bytes(cpu.mem_read(address+i,1))
+                if ch==b"\0":return bytes(out)
+                out.extend(ch)
+            raise ValueError("unterminated bounded C string")
+        def put(address,data):
+            if not SCRATCH<=address<=SCRATCH+SIZE or address+len(data)>SCRATCH+SIZE or len(data)>4096:
+                raise ValueError("adapter write outside isolated scratch")
+            cpu.mem_write(address,data)
+        def external(machine,address):
+            name=import_entries[address]["name"]
+            sp=machine.reg_read(UC_X86_REG_ESP)
+            ret,a,b,n=struct.unpack("<IIII",bytes(machine.mem_read(sp,16)))
+            if not any(lo<=ret<hi for lo,hi in admitted.items()):
+                raise ValueError("external return outside original admitted helper")
+            if name in {"memset","memcpy","memmove","strncpy","strncmp"} and n>4096:
+                raise ValueError("adapter count exceeds fixture bounds")
+            if name=="memset":
+                put(a,bytes([b&255])*n);value=a
+            elif name=="strlen":value=len(cstr(a))
+            elif name=="rand":
+                if len(rand_calls)>=len(draws):raise ValueError("controlled RAND draw exhausted")
+                value=draws[len(rand_calls)]
+                if not 0<=value<=32767:raise ValueError("raw rand outside fixture domain")
+                rand_calls.append({"return_site":ret,"raw":value})
+            elif name=="atoi":
+                import re
+                token=cstr(a).decode("ascii","strict")
+                match=re.match(r"^\s*([+-]?\d+)",token)
+                value=int(match.group(1)) if match else 0
+                if rn_reader_site<ret<prefix_stop:
+                    rn_conversions.append({"input":token,"value":value,"return_site":ret})
+            elif name=="strstr":
+                offset=cstr(a).find(cstr(b));value=0 if offset<0 else a+offset
+            elif name=="strchr":
+                offset=(cstr(a)+b"\0").find(bytes([b&255]));value=0 if offset<0 else a+offset
+            elif name=="strcpy":put(a,cstr(b)+b"\0");value=a
+            elif name=="strncpy":put(a,cstr(b)[:n].ljust(n,b"\0"));value=a
+            elif name in {"memcpy","memmove"}:put(a,bytes(cpu.mem_read(b,n)));value=a
+            elif name in {"strcmp","strncmp"}:
+                left,right=cstr(a),cstr(b)
+                if name=="strncmp":left,right=left[:n],right[:n]
+                value=(left>right)-(left<right)
+            else:raise ValueError("unadmitted libc primitive")
+            adapter_calls.append({"name":name,"thunk":address,"return_site":ret})
+            machine.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+            machine.reg_write(UC_X86_REG_ESP,sp+4)
+            machine.reg_write(UC_X86_REG_EIP,ret)
+        def dispatch(machine,address,size,_):
+            nonlocal prefix_reached
+            if address==prefix_stop:
+                prefix_reached=True
+            if address==STOP:
+                machine.emu_stop();return
+            if address==rn_reader_site+5:
+                rn_reader_returns.append(machine.reg_read(UC_X86_REG_EAX))
+            if address in fixture_entries:
+                try:
+                    name=fixture_entries[address]
+                    sp=machine.reg_read(UC_X86_REG_ESP)
+                    ret,*argv=struct.unpack("<IIIII",bytes(machine.mem_read(sp,20)))
+                    if not normal<ret<static["normal_ai_window"]["end"]:
+                        raise ValueError("fixture call outside original normal AI")
+                    if name=="CHAR_getInt":
+                        actor,field=argv[:2]
+                        if actor not in actor_hp or field!=10:raise ValueError("unexpected HP getter arguments")
+                        result=actor_hp[actor]
+                    else:
+                        actor=struct.unpack("<i",struct.pack("<I",argv[2]))[0]
+                        field=argv[3]
+                        if name=="CHAR_getWorkChar":
+                            if actor!=1:raise ValueError("unexpected work string actor")
+                            result=TEXT if ret<prefix_stop else empty_string
+                        elif name=="CHAR_CHECKINDEX":
+                            if actor not in (-1,2,3):raise ValueError("unexpected target entry actor")
+                            result=int(actor in actor_hp)
+                        elif name=="CHAR_getFlg":
+                            if actor not in actor_hp or field!=8:raise ValueError("unexpected death flag arguments")
+                            result=0
+                        elif name=="CHAR_getWorkInt":
+                            if actor not in actor_hp or field!=0:raise ValueError("unexpected battle-mode getter arguments")
+                            result=3
+                        else:raise ValueError("unadmitted fixture")
+                    fixture_calls.append({"name":name,"return_site":ret,"arguments":argv,"value":result})
+                    machine.reg_write(UC_X86_REG_EAX,result&0xffffffff)
+                    machine.reg_write(UC_X86_REG_ESP,sp+4)
+                    machine.reg_write(UC_X86_REG_EIP,ret)
+                except Exception as exc:
+                    boundary.append({"kind":"fixture_rejected","address":address,"error":str(exc),"arguments":argv if "argv" in locals() else None})
+                    machine.emu_stop()
+                return
+            if address in import_entries:
+                try:external(machine,address)
+                except Exception as exc:
+                    boundary.append({"kind":"adapter_rejected","address":address,"error":str(exc)})
+                    machine.emu_stop()
+                return
+            if address in admitted:
+                calls.append({"address":address,"names":sorted(names[address])})
+            if not any(lo<=address and address+size<=hi for lo,hi in admitted.items()):
+                boundary.append({"kind":"unadmitted_code","address":address,"names":sorted(names[address])})
+                machine.emu_stop()
+        def write(machine,access,address,size,value,_):
+            if SCRATCH<=address and address+size<=SCRATCH+SIZE:
+                ip=machine.reg_read(UC_X86_REG_EIP)
+                if rn_reader_site<ip<prefix_stop and size==4:
+                    rn_writes.append({"site":ip,"address":address,
+                        "before":struct.unpack("<I",bytes(machine.mem_read(address,4)))[0],
+                        "after":value&0xffffffff})
+                return
+            boundary.append({"kind":"unadmitted_write","address":address,"size":size})
+            raise RuntimeError("outside isolated fixture")
+        cpu.hook_add(UC_HOOK_CODE,dispatch);cpu.hook_add(UC_HOOK_MEM_WRITE,write)
+        error=None
+        try:cpu.emu_start(function,STOP,count=200000)
+        except Exception as exc:error=type(exc).__name__+": "+str(exc)
+        eax=cpu.reg_read(UC_X86_REG_EAX)
+        returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None
+        buf=bytes(cpu.mem_read(OUTPUT,256))
+        zero=buf.find(b"\0")
+        value=buf[:zero].decode("ascii","replace") if zero>=0 else None
+        command,target=struct.unpack("<ii",bytes(cpu.mem_read(OUTPUT,8)))
+        return {"kind":kind,"text":text,"tag":tag,"index":index,"returned":returned,
+            "command":command,"target":target,"raw_draws_requested":list(draws),"raw_draws_used":rand_calls,
+            "eax":eax,"output":value,"reader_pointer_matches":eax==OUTPUT if kind=="reader" else None,
+            "boundary":boundary,"error":error,"external_adapter_calls":adapter_calls,
+            "prefix_reached":prefix_reached,"workchar_fixture_calls":fixture_calls,
+            "rn_reader_returns":rn_reader_returns,"rn_conversions":rn_conversions,"rn_caller_stack_writes":rn_writes,
+            "executed_helpers":sorted({n for call in calls for n in call["names"]})}
+    cases={}
+    expectations={}
+    def trial(name,option,draws,command,target=None):
+        cases[name]=run("normal_ai",option,"rn",draws=draws)
+        expectations[name]={"command":command,"target":target,"raw_draw_count":len(draws)}
+    # at selector 2=max HP, 3=min HP. Raw RAND sequences are chosen
+    # explicitly to exercise the weighted action and override intervals.
+    trial("guard","gu:1",(0,),2)
+    trial("escape","es:1",(0,),4)
+    trial("random","at:1;1;1",(0,1),1,5)
+    for selector,preferred,other in ((2,0,5),(3,5,0)):
+        prefix="at:1;1;"+str(selector)
+        random_draw=int(other==5)
+        trial("hp"+str(selector)+":absent:prefer",prefix,(0,1),1,preferred)
+        trial("hp"+str(selector)+":absent:random",prefix,(0,0,random_draw),1,other)
+        for label,rn in (("empty",""),("zero","0")):
+            trial("hp"+str(selector)+":"+label,prefix+"|rn:"+rn,(0,0,random_draw),1,other)
+        for value in (2,3):
+            trial("hp"+str(selector)+":rn"+str(value)+":prefer",prefix+"|rn:"+str(value),(0,value),1,preferred)
+            trial("hp"+str(selector)+":rn"+str(value)+":random",prefix+"|rn:"+str(value),(0,0,random_draw),1,other)
+    source=next(row for row in rows if row["id"]==119)
+    assert source["tactics_option"]=="at:20;1;1|gu:0|es:1|wa:0;0;0;0;0;0;"
+    trial("source119:attack",source["tactics_option"],(0,1),1,5)
+    trial("source119:escape",source["tactics_option"],(20,),4)
+    source_ids={"actual_variant":119}
+    checks={}
+    for name,result in cases.items():
+        expected=expectations[name]
+        checks[name]=bool(result["returned"] and result["eax"]==1 and result["command"]==expected["command"]
+                          and (expected["target"] is None or result["target"]==expected["target"])
+                          and len(result["raw_draws_used"])==expected["raw_draw_count"])
+    return {"schema":"stoneage.pet.recovered25.ai_rn_native_target.r1",
+        "expectations":expectations,"case_matches":checks,"matching_cases":sum(checks.values()),
+        "entry_stride_fixture":entry_stride,"fixture_hp":actor_hp,
+        "source_enemy_sha256":sha256(enemy_path.read_bytes()).hexdigest(),
+        "exe_sha256":sha256(raw).hexdigest(),"reader_entry":reader,"tokenizer_entry":tokenizer,
+        "cases":cases,"case_count":len(cases),"normal_returns":sum(x["returned"] for x in cases.values()),
+        "source_sample_ids":source_ids,"no_external_stubs":False,
+        "prefix_reached_count":sum(x["prefix_reached"] for x in cases.values()),
+        "normal_entry":normal,"prefix_stop":prefix_stop,"workchar_fixture_entry":workchar,
+        "libc_adapters_enabled":libc_adapters,"admitted_import_thunks":import_entries,
+        "original_parser_and_tokenizer_instructions":True,
+        "native_normal_ai_caller_verified":False,"target_selection_verified":all(checks.values()),"rn_gate_relaxed":False,
+        "official_closures":0,"npc_locked":True}
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ("archive","exe","enemy"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--libc-adapters",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.enemy,libc_adapters=a.libc_adapters),sort_keys=True))
