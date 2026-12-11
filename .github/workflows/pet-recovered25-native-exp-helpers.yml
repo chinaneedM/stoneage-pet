@@ -1,0 +1,56 @@
+name: PET native EXP helper record and table probe
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_exp_helpers.py'
+      - '.github/workflows/pet-recovered25-native-exp-helpers.yml'
+permissions:
+  contents: read
+jobs:
+  helpers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            research/recovered
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y unar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
+      - name: Execute original AddMaxExp and raw level-table getter
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_exp_helpers --work /tmp/sa25-exp-helpers >/tmp/derived/native-exp-helpers.json
+          python - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-exp-helpers.json').read_bytes();r=json.loads(raw)
+          for v in r['addition_cases']:print('EXP_ADD_CASE',json.dumps(v,sort_keys=True))
+          for v in r['table_cases']:print('EXP_TABLE_CASE',json.dumps(v,sort_keys=True))
+          print('EXP_HELPER_META',len(raw),hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(raw),3000):print('EXP_HELPER_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())
+          assert r['source']['member_verified'] and r['npc_locked']
+          assert len(r['addition_cases'])==21==r['addition_matches']
+          assert len(r['table_cases'])==13+sum(v['mode']=='accepted_report_samples' for v in r['table_cases'])==r['table_matches']
+          print('EXP_HELPER_MATCHES',r['addition_matches'],r['table_matches'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-exp-helpers
+          path: /tmp/derived/native-exp-helpers.json
+          if-no-files-found: error
