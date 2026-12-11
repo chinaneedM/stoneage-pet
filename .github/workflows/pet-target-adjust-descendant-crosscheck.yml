@@ -1,0 +1,65 @@
+name: PET target adjustment descendant crosscheck
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_target_adjust_descendant_crosscheck.py'
+      - '.github/workflows/pet-target-adjust-descendant-crosscheck.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 60cc0436c5d707a268dd86b9a141eb7c315d29c5
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gavinlinasd/StoneAge
+          ref: 1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56
+          path: .source-gavin
+          sparse-checkout: gmsv/src/battle
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: BismarckDD/stoneage
+          ref: 999ffdf1d220ec6666eb65339180689c9caf1876
+          path: .source-bismarck
+          sparse-checkout: server/gmsv/battle
+          persist-credentials: false
+      - name: Compile exact target helper functions and compare actual slot model
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "60cc0436c5d707a268dd86b9a141eb7c315d29c5"
+          test "$(git -C .source-gavin rev-parse HEAD)" = "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56"
+          test "$(git -C .source-bismarck rev-parse HEAD)" = "999ffdf1d220ec6666eb65339180689c9caf1876"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_target_adjust_descendant_crosscheck --gavin .source-gavin/gmsv/src/battle/battle.c --bismarck .source-bismarck/server/gmsv/battle/battle.c >/tmp/derived/target-adjust-descendant.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          b=Path('/tmp/derived/target-adjust-descendant.json').read_bytes();d=json.loads(b)
+          assert d['passed']==104 and not d['native_recovered25_verified'] and d['npc_locked']
+          print('DESCENDANT_TARGET_PASS',d['passed'],len(b),hashlib.sha256(b).hexdigest())
+          print('DESCENDANT_TARGET_REPORT',json.dumps(d,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: target-adjust-descendant
+          path: /tmp/derived/target-adjust-descendant.json
+          if-no-files-found: error
