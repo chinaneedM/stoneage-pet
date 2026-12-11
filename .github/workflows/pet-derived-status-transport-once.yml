@@ -1,0 +1,55 @@
+name: PET exact derived status report transport
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pet-derived-status-transport-once.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-status-tick-prefix
+          run-id: 48731186184
+          github-token: ${{ github.token }}
+          path: /tmp/derived-r5
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-status-tick-prefix
+          run-id: 48732363385
+          github-token: ${{ github.token }}
+          path: /tmp/derived-r6
+      - name: Verify and transport exact derived reports only
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, zipfile
+          from pathlib import Path
+          specs=(
+              ('r5',379326,'fc556ed0df8fd5f6a26d054ec8e5bbec6dd00918a25e18b098da8f842329b6fa','stoneage.pet.recovered25.native_status_tick_prefix.r5'),
+              ('r6',632693,'031c0ad78a4dd4521b3bab2f64b7aa88804e6a7802de83e2557757488887b511','stoneage.pet.recovered25.native_status_tick_prefix.r6'),
+          )
+          for key,size,digest,schema in specs:
+              p=Path('/tmp/derived-'+key)/'native-status-tick-prefix.json'
+              assert list(p.parent.iterdir())==[p]
+              raw=p.read_bytes()
+              assert len(raw)==size and hashlib.sha256(raw).hexdigest()==digest
+              d=json.loads(raw)
+              assert d['continuation']['schema']==schema
+              assert d['original_loader_returned'] and d['lookup_matrix_verified']
+              assert d['continuation']['official_closures']==0 and d['continuation']['npc_locked']
+              out=io.BytesIO()
+              with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_LZMA) as z:
+                  z.writestr(zipfile.ZipInfo(p.name,date_time=(1980,1,1,0,0,0)),raw,compress_type=zipfile.ZIP_LZMA)
+              packed=out.getvalue()
+              with zipfile.ZipFile(io.BytesIO(packed)) as z:
+                  assert z.namelist()==[p.name] and z.testzip() is None and z.read(p.name)==raw
+              code=base64.b64encode(packed).decode('ascii')
+              print('PET_ARCHIVE_TRANSPORT_META',key,len(packed),hashlib.sha256(packed).hexdigest(),hashlib.sha1(b'blob '+str(len(packed)).encode()+b'\0'+packed).hexdigest())
+              for i in range(0,len(code),2000):
+                  print('PET_ARCHIVE_TRANSPORT_CHUNK',key,i//2000,code[i:i+2000])
+          PY
