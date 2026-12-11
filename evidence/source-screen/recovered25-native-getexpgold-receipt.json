@@ -1,0 +1,150 @@
+{
+  "schema": "stoneage.pet.native_getexpgold.receipt.r1",
+  "date": "2026-12-11",
+  "status": "ENTRY_EXP_FRONTIER_AND_RAW_BAG_LOOKUP_VERIFIED_PENDING_FINAL_GATE",
+  "pr": 723,
+  "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "prior_pet_merge": {
+    "pr": 722,
+    "merge": "7515b47ba670cf0a611f670db89436929c7812b3",
+    "tree": "7df2ad58b05f3db9a1f1df8edbbdeda6dd6745d2",
+    "exact_head": "e4c61f23c2dadda155ef5cd91d38b777ca52d0e1",
+    "runs": [
+      48781219203,
+      48781219081,
+      48781219101,
+      48781219109
+    ],
+    "tree_matches_candidate": true
+  },
+  "baseline": {
+    "head": "b1fcb578e9a8411a12cae4fa43302d89aebf6e64",
+    "run": 48781717128,
+    "job": 149971567485,
+    "artifact_id": 16520842411,
+    "zip_bytes": 8563,
+    "zip_sha256": "1bb4cd503bc300998d9d1f4294b9c81e5c67bbb6a5751c4a95964e0cad53c3cf",
+    "member": "native-getexpgold.json",
+    "member_bytes": 62911,
+    "member_sha256": "89dbbd567308957a4f7ade870acf823d6c1eb86ebe45f6b17f30a72e54f6256f",
+    "member_crc32": "03b7e888",
+    "member_git_blob": "b9d62f417841a0bdb722d1d382f01141d4deafb9",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r1.json",
+    "download_verified": true,
+    "function": {
+      "start": 5370832,
+      "end": 5373952,
+      "body_sha256": "7eded4450e31a5262cb7ef93407e643c1aa3f214602f4088fdc708580a05222c"
+    },
+    "cases": 15,
+    "returns": 10,
+    "invalid_battle_return7": 2,
+    "invalid_parameter_return3": 5,
+    "dead_pet_enemy_return0": 3,
+    "live_exp_boundary": 5,
+    "first_exp_call_site": 5372708,
+    "first_exp_target": 5368144
+  },
+  "scope": "Known actor checks/flags/types and controlled stack memset, exact native early guard execution. No writes in all 15; dead/pet/enemy early return leaves pending buffer untouched, no cleanup claim. Live cases stop at GetExp before bag lookup; first_empty hypothesis not applied.",
+  "reuse": {
+    "descendant_same_item_capacity_blob": "5675d8490a8705a385d6f17a34183ba5895890c9",
+    "native_pool_receipt": "a118e0a736416f42e91acb57c2f702a182095c8d",
+    "shared_runtime": {
+      "path": "tools/stoneage_singleplayer_runtime.py",
+      "blob": "85999f3bc0d5801ba19f8b3f1c1b626504edb13e",
+      "finding": "Existing terminal runtime calls settle_player_battle_drops and stages resulting InventoryItem entries; uses 20-slot normalized pool, alive/nonultimate gate. Exact Recovered25 slot range, source item binding and transport/cleanup still need direct qualification; no change before evidence."
+    },
+    "native_inventory_record": {
+      "receipt_blob": "f963bcc26ebcf43169c9d9dbc11e8adbd7d9f4c1",
+      "report_blob": "19096cdc218bf71bb489c8d785a253a83f21a832",
+      "report_sha256": "6811d8b92247031bc333ad8b69fc91b312b8139f1577155043bcacb1ef1cf582",
+      "slot_offsets": "1216..1292 stride4",
+      "prior_native_attachment_cases": [
+        null,
+        5,
+        8,
+        19
+      ],
+      "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
+    }
+  },
+  "next": "Final exact-head integrity/entry/bag gates. Native raw bag slots 5..19, equipment 0..4 excluded; shared payout currently scans 0..19. Qualify logical versus raw inventory slot semantics and independently reproduce differential before source-scoped adapter; no global historical capacity assumption. Continue native GetExp field183, gold config/cap and leveling dependencies before full GetExpGold join. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true,
+  "exp_stage": {
+    "head": "46ea40a3be6fc50f19211a8284ddbf44506b9893",
+    "run": 48782189028,
+    "job": 149973201624,
+    "integrity_run": 48782188795,
+    "artifact_id": 16521327053,
+    "zip_bytes": 11604,
+    "zip_sha256": "a39eca87a0b93e46daf60326715e75f6a0747ec2b2ce1c5956659171b5087f73",
+    "member": "native-getexpgold.json",
+    "member_bytes": 86643,
+    "member_sha256": "abc013de2b5645acce13621411c467c763529df7c8cc78c72061dc90e7acf368",
+    "member_crc32": "c72f4808",
+    "member_git_blob": "52b13968bea0f4954bce2682263397dd6339dcf7",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r2.json",
+    "download_verified": true,
+    "baseline_cases_replayed": 15,
+    "guard_returns": 10,
+    "live_entered_native_exp": 5,
+    "exp_function": {
+      "start": 5368144,
+      "end": 5369536,
+      "body_sha256": "a1e2f8cd726a3ee639a942c8c1ed78a1eeb1782cb7a576364ad261022df36df4"
+    },
+    "first_unqualified_getworkint": {
+      "site": 5368268,
+      "field": 183
+    },
+    "scope": "Actual native GetExp body enters all five live cases, stops at numeric field183. Static call windows identify gold getter/cap, pending EXP77, level threshold and equipment access before AddMaxExp. No fabricated EXP/gold/level result."
+  },
+  "bag_lookup": {
+    "head": "fb6d79b45f786ef11d32396b23908566d62692e6",
+    "run": 48783024781,
+    "job": 149976109308,
+    "artifact_id": 16520233524,
+    "zip_bytes": 1388,
+    "zip_sha256": "f7311554502de6be55ad08d48fb8b400821c23d18a76c3d3ddd53b758890ceb6",
+    "member": "native-bag-lookup.json",
+    "member_bytes": 3417,
+    "member_sha256": "d20395e7a69435bb3342fe7529a1fcbff9b18b7a1bfcf64b7c77e131eba43343",
+    "member_crc32": "c6b0f911",
+    "member_git_blob": "7a4b68f3ab407066117c538449663688111e88a6",
+    "report_path": "evidence/source-screen/recovered25-native-bag-lookup-r1.json",
+    "download_verified": true,
+    "matches": 7,
+    "actual_raw_search_slots": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "equipment_slots_excluded": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "empty_return": -1,
+    "all_character_records_unchanged": true,
+    "function": {
+      "start": 4668352,
+      "end": 4668480,
+      "body_sha256": "34565ca5ce5263eeb4751aca362e8693a81803ab34262d2eb649e8f5389e27bb"
+    }
+  }
+}
