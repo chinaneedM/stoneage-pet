@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_target_adjust --exact-member-work /tmp/sa25-member >/tmp/derived/native-target-adjust.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_target_adjust --exact-member-work /tmp/sa25-member --follow-attack >/tmp/derived/native-target-adjust.json
           python3 - <<'PY'
           import hashlib,json
           from pathlib import Path
@@ -66,6 +66,12 @@ jobs:
           print('ATTACK_PREFIX',json.dumps(c['attack_prefix'],sort_keys=True))
           print('PET_ARCHIVE_META native-target-adjust',len(raw),hashlib.sha256(raw).hexdigest())
           assert len(c['cases'])==22 and c['matches']==22
+          assert len(c['caller_cases'])==10 and all(v['handoff_matches'] for v in c['caller_cases'])
+          print('ATTACK_SUMMARY',len(c['attack_caller_cases']),c['attack_caller_matches'],len(c['attack_direct_cases']),c['attack_direct_matches'])
+          for v in c['attack_caller_cases']:print('ATTACK_CALLER',json.dumps(v,sort_keys=True))
+          for v in c['attack_direct_cases']:print('ATTACK_DIRECT',json.dumps(v,sort_keys=True))
+          assert len(c['attack_caller_cases'])==c['attack_caller_matches']==6
+          assert len(c['attack_direct_cases'])==c['attack_direct_matches']==14
           PY
       - uses: actions/upload-artifact@v4
         if: always()
