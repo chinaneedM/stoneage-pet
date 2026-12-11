@@ -1,0 +1,182 @@
+{
+  "schema": "stoneage.pet.native_item_overflow.receipt.r1",
+  "date": "2026-12-11",
+  "status": "SHARED_ACCEPTED_PET_FINAL_REPIN_PENDING",
+  "pr": 722,
+  "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "baseline": {
+    "head": "08c86523d46c3094c97362ec3bedf8095ecf29ca",
+    "run": 48776502600,
+    "job": 149953625142,
+    "regression_run": 48776502477,
+    "artifact_id": 16519860601,
+    "zip_bytes": 3067,
+    "zip_sha256": "7a8fdfe645c6ab3cfadd002b214ecb8f1d07a3423610c410b36dbf3826e9de8f",
+    "member": "native-overflow.json",
+    "member_bytes": 73947,
+    "member_sha256": "fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006",
+    "member_crc32": "26828521",
+    "member_git_blob": "29e2a50e01a6a6f516eafaf71abb758d4bb5df8f",
+    "report_path": "evidence/source-screen/recovered25-native-item-overflow-probe-r1.json",
+    "download_verified": true,
+    "retained_rows": 89,
+    "cases": 16,
+    "returned": 0,
+    "full_first_boundary": 8,
+    "sparse_first_empty_slot_write": 8,
+    "stop_return_site": 5383354
+  },
+  "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
+  "next": "Final PET #722 exact head checks with accepted shared main pin; confirm complete unchanged native archive and differential. Merge only on successful checks and unchanged base. Then exact Recovered25 GetExpGold inventory delivery seam, preserve historical descendant prior receipts and native item helpers; no repeated descendant tests or speculative production widening.",
+  "official_closures": 0,
+  "npc_locked": true,
+  "attempts": [
+    {
+      "head": "7e1c7089687644b4b8f814830588c2679f7782a6",
+      "run": 48777980886,
+      "job": 149958717201,
+      "conclusion": "failure",
+      "cause": "Second CLI invocation tried to extract into existing /tmp/sa25-member/member; no stage2 result. Reuse one acquired exact member and instantiate separate native emulators for baseline and stage2; preserve all baseline comparisons."
+    },
+    {
+      "head": "62bf040e838cad4f503647144cb2fd8690f5b261",
+      "run": 48779387668,
+      "job": 149963507612,
+      "conclusion": "failure",
+      "cause": "Second persistent round included dead first enemy in command/initiative roster; shared API requires exact living actors. Filter by positive HP for these no-exit fixtures; retain actual first kill and both death-ID assertions."
+    },
+    {
+      "head": "1e6eba733fc0b5eb1763590420e6409f071ec442",
+      "run": 48779560338,
+      "job": 149964105034,
+      "conclusion": "failure",
+      "cause": "Actual shared-model defect after first ordinary enemy death: persistent revivable IDs include first dead enemy, while ordinary round projects living entries only absent ReLife. Resolver rejects unknown revivable identity. Shared PR824 filters per-round revivable projection only; persistent history/processed deaths retained."
+    }
+  ],
+  "stage2": {
+    "head": "9ab7ccfd8ac74472eab028387a188d522db5f380",
+    "run": 48778175973,
+    "job": 149959394197,
+    "artifact_id": 16518313888,
+    "zip_bytes": 3323,
+    "zip_sha256": "233afec198cb92b25ab7dc94eb6bcfb7221bc6026f37ee25872c6d893fbbe6e6",
+    "member": "native-overflow.json",
+    "member_bytes": 76382,
+    "member_sha256": "92449dfb7c8294210ff9be364547d7ee7536afc922edcecbbe1cfb2e55b218f3",
+    "member_crc32": "584f17c3",
+    "member_git_blob": "1057c4f41f9971de57b57b3787b44819eca96995",
+    "report_path": "evidence/source-screen/recovered25-native-item-overflow-probe-r2.json",
+    "download_verified": true,
+    "baseline_probe_rows_replayed": 16,
+    "cases": 16,
+    "returned": 0,
+    "discard_call_count": 8,
+    "discard_return_site": 5384686,
+    "slot_rng_call_count": 8,
+    "slot_rng_return_site": 5383431
+  },
+  "native_release_dependency": {
+    "path": "evidence/source-screen/recovered25-native-item-pool.json",
+    "blob": "72d7a661e3564861ffeb55a08dea75e5ba9f2e46",
+    "body_sha256": "d91a76101e239bb135f9e8a3e89c5a850da1079326515221b9416d5464998435",
+    "stride": 1924,
+    "previous_scope": "Native release unreferenced with controlled zero player count. Stage3 uses explicit 10-record accessor fixture and permits only known item flag, owner and counter writes; no claim of live original player or real ownership."
+  },
+  "shared_scope_review": {
+    "model": "tools/stoneage_battle_core_model.py",
+    "blob": "747494952b257edebdce956370697186c6d8efb5",
+    "persistent_model_blob": "ded376874ccdfe74bb361507d0bbdad65065cdf9",
+    "finding": "Current persistent buffers start empty and store compact item tuples; allocation appends or replaces, no sparse slot generation in reviewed ordinary path. Sparse native test is meaningful evidence, but not by itself a reachable model defect. Existing later-source payout and ticket receipts fe8be8a51ab084dad8f70b6e267801ab4d954bf4 and 1b9867fe7e732be3a08d609632ec6338dacfc136 already cover descendant native delivery/overflow; do not repeat."
+  },
+  "stage3": {
+    "head": "d7278b4a511c31701fa1cae0a06dfdb5665e4042",
+    "run": 48778781381,
+    "job": 149961430770,
+    "artifact_id": 16519899266,
+    "zip_bytes": 37562,
+    "zip_sha256": "0a56fe9126c7732b5c7c67a0a28839a1d6bbacabee047e8b77a0062a4c04f043",
+    "member": "native-overflow.json",
+    "member_bytes": 760656,
+    "member_sha256": "4ff4c9c8f671bc21e447268910415e1b2414955f9adbbc33b197dc275c853a5b",
+    "member_crc32": "f484a342",
+    "member_git_blob": "6afb082f88159dce134b504223fca5819e607135",
+    "report_path": "evidence/source-screen/recovered25-native-item-overflow-probe-r3.json",
+    "download_verified": true,
+    "prior_rows_replayed": 89,
+    "probe_rows_replayed": [
+      16,
+      16
+    ],
+    "cases": 19,
+    "returns": 19,
+    "repeats": 19,
+    "actual_native_release_count": 27,
+    "slot_raw_probe_mapping": {
+      "0": 0,
+      "1073741824": 1,
+      "2147483647": 2
+    },
+    "full_and_sparse_all_final_count": 3
+  },
+  "shared_candidate": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "pr": 824,
+    "baseline": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+    "head": "349543a6729e4e4216362ddc5fd8ff877f37179b",
+    "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
+    "status": "ACCEPTED",
+    "production_dependency_activated": false,
+    "regression": {
+      "run": 48779868093,
+      "job": 149965181524,
+      "conclusion": "success",
+      "tests": [
+        48,
+        25,
+        76
+      ],
+      "new_test": "test_two_ordinary_kills_keep_revivable_history_and_overflow_once"
+    },
+    "independent_differential": "success",
+    "integration": {
+      "merge": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+      "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
+      "tree_matches_candidate": true,
+      "latest_exact_head_workflows_success": 37,
+      "superseded_cancelled_push_runs": [
+        48779861661,
+        48779861415,
+        48779861367,
+        48779861374
+      ],
+      "successful_same_workflow_pr_runs": [
+        48779868193,
+        48779868006,
+        48779868149,
+        48779868105
+      ],
+      "independent_pet_run": 48779936401
+    }
+  },
+  "differential": {
+    "head": "a9aa2b53280d7af684d9bbf2fc022d9aa4daa818",
+    "shared_candidate": "349543a6729e4e4216362ddc5fd8ff877f37179b",
+    "run": 48779936401,
+    "job": 149965416010,
+    "artifact_id": 16519549868,
+    "zip_bytes": 913,
+    "zip_sha256": "6ce1ff4ad05279ad631293de08543c5a83efa2508aec107aa64f941af389ba3e",
+    "member": "overflow-differential.json",
+    "member_bytes": 6762,
+    "member_sha256": "2779733c16a0eedd17d4296fb3e39093c3f1c46b44ddf7f2bc4e74d65b21aeeb",
+    "member_crc32": "05fcd623",
+    "member_git_blob": "ad967ee33fd66c2b9d989ee83fbb842fbcccf424",
+    "report_path": "evidence/source-screen/recovered25-native-overflow-persistent-differential.json",
+    "download_verified": true,
+    "full_core_matches": 11,
+    "post_sparse_fill_core_matches": 8,
+    "persistent_two_kill_matches": 7,
+    "legacy_path_matches": 7,
+    "release_count": 27
+  }
+}

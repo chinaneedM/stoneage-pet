@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, follow=False, items=False, overflow=False, overflow_stage2=False, overflow_stage3=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -33,6 +33,7 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                "BATTLE_PetDefaultExit")
     if extended:requested+=("Pet_Check_Die","BATTLE_getRidePet","CHAR_setMaxExp")
     if follow:requested+=("CHAR_PetAddVariableAi",)
+    if overflow_stage3:requested+=("ITEM_endExistItemsOne",)
     for label in requested:
         addrs=byname[label]
         if len(addrs)!=1:continue
@@ -53,13 +54,19 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                         "calls":calls,"call_windows":details,
                         "prefix":[[v.address,v.mnemonic,v.op_str] for v in ins[:70]] if label=="BATTLE_AddExpItem" else []}
     assert windows["BATTLE_AddExpItem"]["start"]==5381872
+    if overflow_stage3:
+        assert windows["ITEM_endExistItemsOne"]["start"]==5206688 and windows["ITEM_endExistItemsOne"]["end"]==5207136
+        assert windows["ITEM_endExistItemsOne"]["sha256"]=="d91a76101e239bb135f9e8a3e89c5a850da1079326515221b9416d5464998435"
     if follow:assert windows["CHAR_PetAddVariableAi"]["start"]==4411200
     execute=("BATTLE_AddExpItem","BATTLE_No2Index","BATTLE_Index2No")
     if extended:execute+=("Pet_Check_Die","BATTLE_getRidePet","CHAR_setMaxExp")
     if pve:execute+=("BATTLE_NormalDeadExtra",)
     assert all(v in windows for v in execute)
     FIX=0x26000000;SIZE=0x40000;SP=FIX+0x30000;STOP=FIX+0x100;BATTLE=FIX+0x1000;LIST=FIX+0x10000
-    cpu.mem_map(FIX,SIZE);cpu.reg_write(UC_X86_REG_FPCW,0x037f);saved=cpu.context_save()
+    cpu.mem_map(FIX,SIZE)
+    ITEM_POOL=0x27000000;ITEM_SIZE=0x80000;ITEM_STRIDE=1924;ITEM_COUNT=204
+    if overflow_stage3:cpu.mem_map(ITEM_POOL,ITEM_SIZE)
+    cpu.reg_write(UC_X86_REG_FPCW,0x037f);saved=cpu.context_save()
     pack=lambda n:struct.pack("<I",n&0xffffffff)
     def read(a):return struct.unpack("<I",bytes(cpu.mem_read(a,4)))[0]
     def signed(v):return struct.unpack("<i",pack(v))[0]
@@ -132,6 +139,25 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                 scenarios.append((key,0,side*10,0,0));extra[key]=(1,20)
                 pve_cases[key]=(side,1,0);follow_cases[key]=0
                 item_cases[key]={"slots":[0,5],"count":2,"raw_rng":raw_rng}
+    if overflow:
+        # Full and sparse owner buffers; record native behavior, not a presumed replacement rule.
+        for side in (0,1):
+            for slot in (0,5):
+                for initial in ([201,202,203],[201,-1,203]):
+                    for raw_rng in (0,0x7fffffff):
+                        label='full' if -1 not in initial else 'sparse'
+                        key=f"overflow_side{side}_slot{slot}_{label}_rng{raw_rng}"
+                        scenarios.append((key,0,side*10+slot,0,0))
+                        extra[key]=(1 if slot==0 else 3,20)
+                        pve_cases[key]=(side,1,slot);follow_cases[key]=0
+                        item_cases[key]={"slots":[slot],"count":2,"raw_rng":raw_rng,"initial_loot":initial}
+    if overflow_stage3:
+        # Separate overflow decision and replacement-slot raw inputs.
+        for raw_slot in (0,0x40000000,0x7fffffff):
+            key=f"overflow_slot_probe_pet_side0_rng{raw_slot}"
+            scenarios.append((key,0,5,0,0));extra[key]=(3,20)
+            pve_cases[key]=(0,1,5);follow_cases[key]=0
+            item_cases[key]={"slots":[5],"count":1,"raw_rng":0x7fffffff,"initial_loot":[201,202,203],"slot_rng":raw_slot}
     rows=[]
     for key,idx,recipient,hp,flag in scenarios:
         cpu.context_restore(saved);cpu.mem_write(FIX,bytes(SIZE))
@@ -150,6 +176,8 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                 cpu.mem_write(addr,struct.pack("<i8I",who,0,0,0,0xffffffff,0xffffffff,0xffffffff,0,0))
         put(LIST,recipient);put(LIST+4,-1)
         item_inventory={};item_detaches=[];item_rng=[]
+        stage3_case=bool(overflow_stage3 and item_case and "initial_loot" in item_case)
+        release_return=None;release_index=None;release_events=[];release_writes=[];live_ids=[]
         if item_case:
             for side in (0,1):
                 for slot in range(10):
@@ -158,6 +186,16 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             for i,slot in enumerate(item_case["slots"]):put(LIST+4*i,player_side*10+slot)
             put(LIST+4*len(item_case["slots"]),-1)
             item_inventory={5+i:101+i for i in range(item_case["count"])}
+            if "initial_loot" in item_case:
+                addr=BATTLE+player_side*372+172
+                for offset,value in zip((24,28,32),item_case["initial_loot"]):put(addr+offset,value)
+        if stage3_case:
+            live_ids=sorted(set(item_inventory.values())|{i for i in item_case["initial_loot"] if i>=0})
+            cpu.mem_write(ITEM_POOL,bytes(ITEM_SIZE))
+            put(6403648,ITEM_POOL);put(6403664,ITEM_COUNT);put(6403632,len(live_ids))
+            for i in live_ids:put(ITEM_POOL+i*ITEM_STRIDE,1)
+        def item_pool_state():
+            return {"count":read(6403632),"records":{str(i):[read(ITEM_POOL+i*ITEM_STRIDE),signed(read(ITEM_POOL+i*ITEM_STRIDE+1872))] for i in live_ids}}
         def loot_buffer(slot):
             addr=BATTLE+player_side*372+172+36*slot
             return [signed(read(addr+offset)) for offset in (24,28,32)]
@@ -201,7 +239,7 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
         def stop(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,n,_):
-            nonlocal returned,native_setmax_return
+            nonlocal returned,native_setmax_return,release_return,release_index
             if addr==STOP:returned=True;m.emu_stop();return
             if len(trace)>=30000:stop(m,"trace_limit");return
             trace.append(addr)
@@ -210,6 +248,15 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             if native_setmax_return is not None and addr==native_setmax_return:
                 native_setmax_return=None
             if native_setmax_return is not None and any(lo<=addr<hi for lo,hi in native_setter_windows):return
+            if stage3_case:
+                if release_return is not None and addr==release_return:
+                    release_events[-1]["after"]=item_pool_state();release_return=None;release_index=None
+                if addr==windows["ITEM_endExistItemsOne"]["start"]:
+                    stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);item=signed(read(stk+4))
+                    if release_return is not None or ret not in (5384686,5384723) or item not in live_ids or read(ITEM_POOL+item*ITEM_STRIDE)!=1 or item in item_inventory.values() or item in loot_buffer(0):
+                        stop(m,"unqualified_release",return_site=ret,item=item);return
+                    release_return=ret;release_index=item;release_events.append({"site":ret,"item":item,"before":item_pool_state()})
+                if release_return is not None and windows["ITEM_endExistItemsOne"]["start"]<=addr<windows["ITEM_endExistItemsOne"]["end"]:return
             if any(windows[x]["start"]<=addr<windows[x]["end"] for x in execute):return
             if is_follow and windows["CHAR_PetAddVariableAi"]["start"]<=addr<windows["CHAR_PetAddVariableAi"]["end"]:return
             stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -243,6 +290,16 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                 item_inventory[field]=-1;value=1
             elif item_case and "rand" in labels and ret==5383253:
                 value=item_case["raw_rng"];item_rng.append(value)
+            elif overflow_stage2 and item_case and "initial_loot" in item_case and "rand" in labels and ret==5383354:
+                value=item_case["raw_rng"];item_rng.append(value)
+            elif stage3_case and "rand" in labels and ret==5383431:
+                value=item_case.get("slot_rng",item_case["raw_rng"]);item_rng.append(value)
+            elif stage3_case and "getFdnum" in labels and ret==5383526:
+                value=10
+            elif stage3_case and release_return is not None and "CHAR_getPlayerMaxNum" in labels and ret==5206712:
+                value=10
+            elif stage3_case and "CHAR_getItemIndex" in labels and ret in (5383634,5206954) and who in fixed and 0<=field<20:
+                value=item_inventory.get(field,-1) if who==8 else -1
             elif is_ext and "CHAR_getItemIndex" in labels and who in fixed:value=-1
             elif is_ext and "ITEM_CHECKINDEX" in labels and who==-1:value=0
             elif is_pve and "memset" in labels and FIX<=args[0] and args[0]+args[2]<=FIX+SIZE and args[1]==0 and 0<=args[2]<=512:
@@ -252,6 +309,11 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             calls.append({"function":site[0],"site":ret,"names":sorted(labels),"args":args,"value":value})
             m.reg_write(UC_X86_REG_EAX,value&0xffffffff);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret)
         def write(m,access,a,n,v,_):
+            if stage3_case and release_return is not None and n==4:
+                if a==6403632 or a in (ITEM_POOL+release_index*ITEM_STRIDE,ITEM_POOL+release_index*ITEM_STRIDE+1872):
+                    release_writes.append([a if a==6403632 else a-ITEM_POOL,read(a),v]);return
+            if stage3_case and (ITEM_POOL<=a<ITEM_POOL+ITEM_SIZE or a==6403632):
+                stop(m,"unqualified_item_pool_write",address=a,size=n,value=v);return
             if is_pve and POOL<=a<POOL+10*STRIDE:
                 who,offset=divmod(a-POOL,STRIDE)
                 if native_setmax_return is not None and who==8 and offset==4+58*4 and n==4:
@@ -279,6 +341,8 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             import copy
             snapshot=copy.deepcopy((fixed,work,flags))
             item_before_repeat=(dict(item_inventory),loot_buffer(0),loot_buffer(5),len(item_detaches),len(item_rng)) if item_case else None
+            item_pool_before_repeat=item_pool_state() if stage3_case else None
+            release_count_before_repeat=len(release_events)
             first_mutations=len(mutations);first_writes=len(writes)
             first_call_count=len(calls)
             # Same battle and character state; only reset stack/registers.
@@ -298,6 +362,7 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                     "new_calls":calls[first_call_count:],"executed_count":len(trace)-first_trace_len}
             if item_case:
                 repeat["item_state_equal"]=item_before_repeat==(dict(item_inventory),loot_buffer(0),loot_buffer(5),len(item_detaches),len(item_rng))
+            if stage3_case:repeat["item_pool_equal"]=item_pool_before_repeat==item_pool_state() and release_count_before_repeat==len(release_events)
             returned=first_returned
         rows.append({"key":key,"battle_index":idx,"recipient_slot":recipient,"enemy_hp":hp,"controlled_flag":flag,
                      "returned":returned,"return_value":first_ret,
@@ -327,6 +392,7 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                 "owner_loot":loot_buffer(0),"pet_loot":loot_buffer(5),
                 "owner_pending_exp":work[7][77],"pet_pending_exp":work[9][77],
                 "owner_kill_count":fixed[7][45],"pet_kill_count":fixed[9][45]})
+            if stage3_case:rows[-1].update({"item_pool_after":item_pool_state(),"release_events":release_events,"release_writes":release_writes})
     assert all(v["executed_count"]>0 for v in rows)
     assert not any(v["error"] for v in rows),[(v["key"],v["error"]) for v in rows if v["error"]]
     assert all(v["returned"] or v["boundary"] for v in rows)
@@ -338,13 +404,16 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--overflow",action="store_true");p.add_argument("--overflow-stage2",action="store_true");p.add_argument("--overflow-stage3",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
+    if a.overflow_stage3:a.overflow_stage2=True
+    if a.overflow_stage2:a.overflow=True
+    if a.overflow:a.items=True
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,overflow=a.overflow,overflow_stage2=a.overflow_stage2,overflow_stage3=a.overflow_stage3,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
     if a.pve or a.follow or a.items:
@@ -363,4 +432,34 @@ if __name__=="__main__":
            "retained_rows":77,"cases":r["cases"][77:],
            "scope":"Original AddExpItem with controlled external inventory accessor, item validity, owner field, fd bound, detach and raw CRT RNG. Native routing writes and reward/death body, no inventory delivery, overflow or full game. NPC locked.",
            "official_closures":0,"npc_locked":True}
+    if a.overflow:
+        prior_raw=Path("evidence/source-screen/recovered25-native-item-routing-r1.json").read_bytes()
+        prior=json.loads(prior_raw)
+        assert json.loads(json.dumps(r["cases"][:12],sort_keys=True))==prior["cases"]
+        r={"schema":"stoneage.pet.recovered25.native_item_overflow_probe.r1","source":r["source"],
+           "exe_sha256":r["exe_sha256"],"prior_item_sha256":hashlib.sha256(prior_raw).hexdigest(),
+           "retained_rows":89,"cases":r["cases"][12:],
+           "scope":"Full/sparse owner battle loot buffers, two drops, both sides and recipient types; native return or first unqualified external boundary. No assumed replacement/discard, final inventory delivery, or production admission.",
+           "official_closures":0,"npc_locked":True}
+    if a.overflow_stage2:
+        prior_raw=Path("evidence/source-screen/recovered25-native-item-overflow-probe-r1.json").read_bytes()
+        assert hashlib.sha256(prior_raw).hexdigest()=="fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006"
+        prior=json.loads(prior_raw)
+        baseline=derive(a.work,extended=True,pve=True,follow=True,items=True,overflow=True,cached=cached)
+        assert json.loads(json.dumps(baseline["cases"][89:],sort_keys=True))==prior["cases"]
+        assert [v["key"] for v in r["cases"][:16]]==[v["key"] for v in prior["cases"]]
+        r["baseline_probe_rows_replayed"]=16
+        r["schema"]="stoneage.pet.recovered25.native_item_overflow_probe.r2"
+        r["prior_probe_sha256"]=hashlib.sha256(prior_raw).hexdigest()
+        r["controlled_overflow_rng_return_site"]=5383354
+        r["scope"]="Add only exact observed overflow rand return site under controlled raw input; stop at any later unknown external boundary. No final inventory delivery or production admission."
+    if a.overflow_stage3:
+        prior_raw=Path("evidence/source-screen/recovered25-native-item-overflow-probe-r2.json").read_bytes()
+        assert hashlib.sha256(prior_raw).hexdigest()=="92449dfb7c8294210ff9be364547d7ee7536afc922edcecbbe1cfb2e55b218f3"
+        baseline2=derive(a.work,extended=True,pve=True,follow=True,items=True,overflow=True,overflow_stage2=True,cached=cached)
+        assert json.loads(json.dumps(baseline2["cases"][89:],sort_keys=True))==json.loads(prior_raw)["cases"]
+        r["schema"]="stoneage.pet.recovered25.native_item_overflow_probe.r3"
+        r["prior_probe_r2_sha256"]=hashlib.sha256(prior_raw).hexdigest()
+        r["stage2_probe_rows_replayed"]=16
+        r["scope"]="Exact original AddExpItem plus previously verified native item release body with controlled inventory/character accessors and RNG; full/sparse fixtures, separate slot RNG. Stop at unknown calls/writes; not production admission or final delivery."
     print(json.dumps(r,sort_keys=True))
