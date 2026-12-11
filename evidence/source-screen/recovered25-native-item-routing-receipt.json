@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_item_routing.receipt.r1",
   "date": "2026-12-11",
-  "status": "NATIVE_VERIFIED_PERSISTENT_DIFFERENTIAL_PENDING",
+  "status": "NATIVE_AND_SHARED_DIFFERENTIAL_VERIFIED_PENDING_FINAL_ARCHIVE",
   "pr": 721,
   "native": {
     "head": "b4348e45c5e7238d7c263d7e05ec3f23156f8998",
@@ -28,7 +28,7 @@
     "scope": "No-risk ordinary reward, empty three-slot buffers, 1/2/3 items, both sides, direct owner or paired pet and mixed recipient list. Native owner buffer writes, controlled inventory detachment and raw CRT RNG; not final delivery, overflow, owner validation or combo driver."
   },
   "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
-  "next": "Verify exact-head native and persistent differential; archive evidence, merge only after gates. Then test filled-buffer replacement/discard, final delivery and bounded whole-scan integration. PET ACTIVE NPC LOCKED.",
+  "next": "After final archive acceptance, continue exact native full buffer replacement/discard, with legacy source and prior shared drop receipt as hypotheses. Avoid duplicating already verified later-source payout work. No final inventory delivery or whole-scan pet admission until matching original evidence. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
   "npc_locked": true,
   "attempts": [
@@ -39,5 +39,27 @@
       "conclusion": "failure",
       "cause": "Mixed modern combo fixture HP30 took damage359 and produced ultimate_kind2, not the ordinary-death native reward fixture. Use HP359 maxHP1000 to exercise exact lethal normal branch; retain explicit no-ultimate assertion and all reward comparisons."
     }
-  ]
+  ],
+  "differential": {
+    "head": "c8fe57db49aac2174eda7a98288f97522919d2f5",
+    "run": 48774695838,
+    "job": 149947441286,
+    "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+    "artifact": {
+      "id": 16518360568,
+      "zip_bytes": 718,
+      "zip_sha256": "533a22014eab26dd240c4faaa24a0d503cb20a87f4bfa1f236104ce0451b3205",
+      "member": "item-differential.json",
+      "member_bytes": 4838,
+      "member_sha256": "88a38aac53888b83b468a2747aa4b5eaeb4ba67e5098814d5f2e4309c3d08ff4",
+      "member_crc32": "92880f73",
+      "member_git_blob": "d5bc35f2f8f189ab7d49a6978abd6a700a40a899",
+      "download_verified": true,
+      "report_path": "evidence/source-screen/recovered25-native-item-persistent-differential.json"
+    },
+    "core_matches": 12,
+    "persistent_matches": 6,
+    "persistent_legacy_path": 6,
+    "scope": "Both-side 12 pure allocation/profit comparisons and 6 actual side0 canonical slot5 persistent rounds. Two mixed modern combo controls use HP359 maxHP1000 and normal death; only downstream reward comparison, not recovered25 native combo driver proof. No production widening."
+  }
 }
