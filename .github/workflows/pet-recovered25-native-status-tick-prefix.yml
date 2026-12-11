@@ -136,6 +136,9 @@ jobs:
           assert r['original_loader_returned'] and r['lookup_matrix_verified'] and r['lookup_matrix_cases']==657
           c=r['continuation']
           assert c['case_count']==12 and len(c['cases'])==12
+          assert c['exact_ordered_write_prefix_verified'] and c['returned_count']==8
+          assert c['expiration_format_boundary_cases']==4
+          assert c['barrier_self_restore_verified'] and c['barrier_cross_counter_restore_verified']
           assert not c['native_status_tick_verified'] and not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
           print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory')},sort_keys=True))

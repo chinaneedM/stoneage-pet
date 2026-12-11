@@ -122,7 +122,34 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         ("paralysis2_barrier1",{42:2,49:1}),("paralysis2_barrier2",{42:2,49:2}),
         ("barrier2_weaken1",{49:2,47:1}),("barrier2_weaken2",{49:2,47:2}),
         ("stone2_barrier2",{44:2,49:2}),("sleep2_barrier2",{43:2,49:2}))]
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r1",
+    # Strict known-prefix acceptance: do not confuse a successful bounded
+    # workflow with a returned native expiration path.
+    expected={
+        "none":[],
+        "barrier1":[(3,0),(49,0)],
+        "barrier2":[(3,0),(49,1),(49,2)],
+        "barrier3":[(3,0),(49,2),(49,3)],
+        "paralysis1":[(3,0),(42,0)],
+        "paralysis2":[(3,0),(42,1)],
+        "paralysis2_barrier1":[(3,0),(42,1),(42,2),(49,0)],
+        "paralysis2_barrier2":[(3,0),(42,1),(42,2),(49,1),(49,2)],
+        "barrier2_weaken1":[(3,0),(47,0),(47,1)],
+        "barrier2_weaken2":[(3,0),(47,1),(47,2),(47,2),(49,1),(49,2),(49,2)],
+        "stone2_barrier2":[(3,0),(44,1),(44,2),(49,1),(49,2)],
+        "sleep2_barrier2":[(3,0),(43,1),(43,2),(49,1),(49,2)]}
+    stopped={"barrier1","paralysis1","paralysis2_barrier1","barrier2_weaken1"}
+    for v in cases:
+        assert [(w["field"],w["value"]) for w in v["writes"]]==expected[v["key"]]
+        assert v["error"] is None and v["returned"]==(v["key"] not in stopped)
+        if v["key"] in stopped:
+            assert len(v["boundary"])==1 and v["boundary"][0]["address"]==5615616
+        else:assert not v["boundary"]
+        for w in v["writes"]:
+            assert w["site"] in (5386558,5386740,5386824,5386908)
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r2",
+        "exact_ordered_write_prefix_verified":True,
+        "native_returned_nonexpiration_cases":8,"expiration_format_boundary_cases":4,
+        "barrier_self_restore_verified":True,"barrier_cross_counter_restore_verified":True,
         "case_count":len(cases),"returned_count":sum(v["returned"] for v in cases),
         "cases":cases,"inventory":inventory,"prolog":prolog,"status_fields":list(fields),
         "native_status_tick_verified":False,"active_status_ai_continuation_verified":False,
