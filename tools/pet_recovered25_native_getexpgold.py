@@ -13,7 +13,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(work, *, exp_stage=False, field_stage=False, cached=None):
+def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, cached=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_OP_REG,X86_REG_EAX
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -89,6 +89,13 @@ def derive(work, *, exp_stage=False, field_stage=False, cached=None):
                 # No guessing if this preserved build uses a different getter.
                 if len(loads)==1 and len(meaningful)==2 and meaningful[-1].mnemonic=="ret":
                     gold_config=loads[0].operands[1].mem.disp&0xffffffff
+                if gold_stage:
+                    assert field_contract[key]["body_sha256"]=="2af70545b2bd5fa472a6b90824ad8a3231eec6a2089e05692f18cbe69fc5a81f"
+                    assert len(loads)==1 and not hc and meaningful[-1].mnemonic=="ret"
+                    gold_config=loads[0].operands[1].mem.disp&0xffffffff
+                    assert gold_config==0x61d088
+            if gold_stage and key=="CHAR_getMaxHaveGold":
+                assert field_contract[key]["body_sha256"]=="f24478c1d14a7f5f4fa70f247dde2c57d035661f79e37a08eca45476ca8835b6" and not hc
         sites.update(helper_sites)
     FIX=0x26000000;SIZE=0x60000;BATTLE=FIX+0x1000;POOL=FIX+0x10000
     STRIDE=0x24a4;WORK=0x1f74;STACK=FIX+0x30000;SP=FIX+0x58000;STOP=FIX+0x100
@@ -115,6 +122,13 @@ def derive(work, *, exp_stage=False, field_stage=False, cached=None):
             key=f"field_bonus{bonus}_gold{gold}_factor{factor}"
             scenarios.append((key,0,0,0,1,False,100,[101],5))
             field_controls[key]=(bonus,gold,factor)
+    gold_controls={}
+    if gold_stage:
+        for bonus,gold,factor,field79 in ((0,0,-1,0),(0,0,101,0),(0,0,100,0),
+                (0,1000001,0,0),(0,2800001,0,1),(0,1000001,0,1),(25,0,1,0)):
+            key=f"gold_bonus{bonus}_gold{gold}_factor{factor}_f79_{field79}"
+            scenarios.append((key,0,0,0,1,False,100,[101],5))
+            field_controls[key]=(bonus,gold,factor);gold_controls[key]=field79
     rows=[]
     for key,bidx,side,num,typ,dead,exp,items,first_empty in scenarios:
         cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw);cpu.mem_map(FIX,SIZE)
@@ -143,6 +157,7 @@ def derive(work, *, exp_stage=False, field_stage=False, cached=None):
         if stage_live:
             workfields[actor][183]=bonus
             fixed[actor][9]=gold
+            if gold_stage:fixed[actor][79]=gold_controls.get(key,0)
             if gold_config is not None:
                 config_before=signed(read(gold_config));put(gold_config,factor)
         flags={(actor,1):1,(actor,8):int(dead)}
@@ -229,6 +244,7 @@ def derive(work, *, exp_stage=False, field_stage=False, cached=None):
         if stage_live:rows[-1].update({"controlled_field183":bonus,"controlled_gold9":gold,
             "controlled_gold_factor":factor if gold_config is not None else None,
             "image_config_before":config_before,"native_helper_events":helper_events})
+        if stage_live and gold_stage:rows[-1]["controlled_field79"]=fixed[actor][79]
     result={"schema":"stoneage.pet.recovered25.native_getexpgold_entry_probe.r1","source":source,"exe_sha256":sha,
             "function":{"start":start,"end":end,"body_sha256":hashlib.sha256(body).hexdigest(),"call_windows":windows},
             "cases":rows,"scope":"Exact native GetExpGold entry with controlled known numeric actor accessors and zero stack memset. Unknown payout dependencies intentionally stop. Bag hypotheses are not applied. No full inventory delivery, original deployment or production admission.",
@@ -242,10 +258,14 @@ def derive(work, *, exp_stage=False, field_stage=False, cached=None):
         result["field_helper_contracts"]=field_contract
         result["controlled_gold_config_address"]=gold_config
         result["scope"]="Exact native GetExpGold/GetExp and bounded read-only original gold helpers, controlled numeric work183/gold9 and qualified config getter if simple. Stop at unknown writes, level, EXP setter or other dependencies. No actual saved gold or EXP mutation inferred."
+    if gold_stage:
+        result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r4"
+        result["scope"]="Exact native GetExpGold/GetExp and previously observed actual gold config clamp and record-based cap functions. Explicit numeric 183/9/79 and config controls; stop at first unknown call/write, no full EXP/payout claim."
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");a=p.parse_args()
+    if a.gold_stage:a.field_stage=True
     if a.field_stage:a.exp_stage=True
     cached=acquire(a.work)
     if a.exp_stage:
@@ -273,4 +293,16 @@ if __name__=="__main__":
         stage["prior_exp_stage_sha256"]=hashlib.sha256(prior2_raw).hexdigest()
         stage["prior_exp_stage_cases_replayed"]=15
         result=stage
+    if a.gold_stage:
+        prior3_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r3.json").read_bytes()
+        assert hashlib.sha256(prior3_raw).hexdigest()=="074d71ce0f73df140ed46fd033baa8f4232512fe9456d1ab7706edac134b718b"
+        prior3=json.loads(prior3_raw)
+        assert result["cases"]==prior3["cases"] and result["field_helper_contracts"]==prior3["field_helper_contracts"]
+        stage4=derive(a.work,exp_stage=True,field_stage=True,gold_stage=True,cached=cached)
+        assert stage4["cases"][:10]==result["cases"][:10]
+        for k in ("prior_report_sha256","prior_cases_replayed","prior_exp_stage_sha256","prior_exp_stage_cases_replayed"):
+            stage4[k]=result[k]
+        stage4["prior_field_stage_sha256"]=hashlib.sha256(prior3_raw).hexdigest()
+        stage4["prior_field_stage_cases_replayed"]=21
+        result=stage4
     print(json.dumps(result,sort_keys=True))

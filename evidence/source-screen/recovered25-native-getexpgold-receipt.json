@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "ENTRY_EXP_FRONTIER_AND_RAW_BAG_LOOKUP_VERIFIED_PENDING_FINAL_GATE",
+  "status": "NATIVE_EXP_FIELD_FRONTIER_VERIFIED_GOLD_HELPERS_PENDING",
   "pr": 723,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
@@ -68,7 +68,7 @@
       "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Final exact-head integrity/entry/bag gates. Native raw bag slots 5..19, equipment 0..4 excluded; shared payout currently scans 0..19. Qualify logical versus raw inventory slot semantics and independently reproduce differential before source-scoped adapter; no global historical capacity assumption. Continue native GetExp field183, gold config/cap and leveling dependencies before full GetExpGold join. PET ACTIVE NPC LOCKED.",
+  "next": "Gold-stage exact helper execution with discovered config address and verified body hashes, field79 record layout and negative/upper config controls; retain 15+15+21 previous rows. Independently finish shared #825 raw carried adapter gates; no shared production pin to candidate. Continue actual CHAR_GetLevelExp and AddMaxExp, no speculative results.",
   "official_closures": 0,
   "npc_locked": true,
   "exp_stage": {
@@ -146,5 +146,56 @@
       "end": 4668480,
       "body_sha256": "34565ca5ce5263eeb4751aca362e8693a81803ab34262d2eb649e8f5389e27bb"
     }
+  },
+  "entry_acceptance": {
+    "pr": 723,
+    "merge": "ff7d40612b82332bdcccd58edf7d204b52d9f76d",
+    "tree": "213d95d966dc17734e628144cc58c45c7846dd22",
+    "exact_head": "5bf0473b66ed2a0687fef71584237609d15e137a",
+    "runs": [
+      48783379225,
+      48783379231,
+      48783379350
+    ]
+  },
+  "field_stage": {
+    "pr": 724,
+    "head": "3532f000b407ae3d3555c22372a5e3b6ba50a832",
+    "run": 48789126239,
+    "job": 149997195524,
+    "artifact_id": 16523254584,
+    "zip_bytes": 13482,
+    "zip_sha256": "dd9f79470c2301a455f17cc40047bb277a2987bf386ec36c5cc168b84325f5cc",
+    "member": "native-getexpgold.json",
+    "member_bytes": 106894,
+    "member_sha256": "074d71ce0f73df140ed46fd033baa8f4232512fe9456d1ab7706edac134b718b",
+    "member_crc32": "4b3940fd",
+    "member_git_blob": "e67e3c52374a5210119db490b1aaebe896e0daf8",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r3.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15
+    ],
+    "cases": 21,
+    "early_guard_returns": 10,
+    "live_exp_fields_reached": 11,
+    "stop": "getBattleGold return site 5368389; simple getter admission correctly refused actual clamp",
+    "gold_config_static": {
+      "address": 6410376,
+      "body_sha256": "2af70545b2bd5fa472a6b90824ad8a3231eec6a2089e05692f18cbe69fc5a81f",
+      "observed_clamp_bounds": [
+        0,
+        100
+      ]
+    },
+    "max_gold_static": {
+      "body_sha256": "f24478c1d14a7f5f4fa70f247dde2c57d035661f79e37a08eca45476ca8835b6",
+      "record_offset": 320,
+      "field79": 79,
+      "base": 1000000,
+      "multiplier": 1800000
+    },
+    "scope": "Field183 zero/negative/positive reads and second positive read, pending EXP77, fixed gold9 and level8. Actual helper bodies decoded; no gold clamp/cap execution yet. Six new controls including positive/negative input. No bonus computation or mutation claim."
   }
 }
