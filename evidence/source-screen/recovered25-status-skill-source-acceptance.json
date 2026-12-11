@@ -1,0 +1,49 @@
+{
+  "schema": "stoneage.pet.recovered25.status_skill_source.acceptance.r1",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_merge": "4a517d5f6c1cc9c09bbf302b01b0036e44937c8b",
+  "pr": 668,
+  "head": "7c7cd780ae414262df795e8cdd7d493efd2e4f8a",
+  "run": 48701979358,
+  "job": 149703567143,
+  "artifact": 16481948890,
+  "source_bundle_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "probe_blob": "f8b4c82cb9ee8d97a29980f8ffae8325de74b838",
+  "zip_path": "evidence/source-screen/recovered25-status-skill-source-r1.zip",
+  "zip_bytes": 4530,
+  "zip_sha256": "523156744958fdadd2671c771c19d2cabcacf4fbbb7be2a90d3e35c52f478025",
+  "zip_blob": "75f214dcad9e61819200e531c8146a49e3f13c22",
+  "member": "status-skill-source.json",
+  "member_bytes": 90274,
+  "member_crc32": "819a14c5",
+  "member_sha256": "402526c5e9f891e6afd44c26db554d4990a125b2fa5b1c7946250c24e986d8bd",
+  "verification": "Downloaded actual ZIP; byte count, SHA256 and CRC match, independent local semantic validation of all 320 rows: unique 80 enemy/slot keys and 73 variants; each key has exactly both targets and both status rolls; invariant source skill/setup fields, positive damage, high command3 turn bits, strict RNG comparison, successful duration and bounded counters, zero failure counters. Source bundle and shared dependency hash checks passed in original CI; original bundle not reacquired locally. Created remote ZIP blob matches locally computed Git SHA.",
+  "result": {
+    "source_slots": 80,
+    "source_variants": 73,
+    "reconstructed_first_rounds": 320,
+    "controlled_successes": 160,
+    "controlled_failures": 160,
+    "skill_slots": {
+      "60": 20,
+      "61": 4,
+      "80": 17,
+      "90": 25,
+      "100": 8,
+      "110": 6
+    },
+    "probability_min": 72,
+    "probability_max": 80,
+    "negative_checks": [
+      "missing_eligible_status_rng"
+    ]
+  },
+  "limits": "Controlled target envelope, combat profile and RNG; not official probabilities, native callback execution, original geography or active-status AI continuation. No widening of unified admission.",
+  "native_callback_setup_verified": false,
+  "active_status_ai_continuation_verified": false,
+  "new_admissions": 0,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Recover native PETSKILL_StatusChange callback setup effects against pinned recovered25 executable, including source skill argument and target handling, then validate active-status continuation with the existing shared round engine before any admission. Use representative rule families and actual exceptions, not repeated per-entity research."
+}
