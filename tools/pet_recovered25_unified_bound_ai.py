@@ -10,6 +10,7 @@ from dataclasses import replace
 from types import MappingProxyType
 from tools.pet_recovered25_bound_skill_readiness import BoundSkillReadinessAI
 from tools.pet_recovered25_rn_round import BoundBasicAI
+from tools.pet_recovered25_direct_outer_commit import direct_commit
 from tools.stoneage_battle_round_model import (
     BattleCommand, BATTLE_COM_ATTACK, BATTLE_COM_GUARD, BATTLE_COM_WAIT,
     BATTLE_COM_ESCAPE, OrdinaryEscapeContext, OrdinaryEscapeRolls,
@@ -33,14 +34,12 @@ class UnifiedBoundAI(BoundSkillReadinessAI):
             raise ValueError("unqualified or empty AI decision")
         if d.kind == "skill":
             return super().command_for_selection(spawn, choice, prior_target=prior_target)
-        if d.kind == "attack":
-            return BattleCommand(BATTLE_COM_ATTACK, command2=d.target_slot), None
-        if d.kind == "guard":
-            # Preserve the earlier reconstructed basic adapter representation;
-            # original raw target retention for direct no-target modes is open.
-            return BattleCommand(BATTLE_COM_GUARD), None
-        if d.kind == "escape":
-            return BattleCommand(BATTLE_COM_ESCAPE), None
+        if d.kind in ("attack","guard","escape"):
+            # This adapter executes the ordinary enemy GROUP wrapper only,
+            # with active statuses excluded by the inherited admission gate.
+            cmd,target,_=direct_commit(d.kind,d.target_slot if d.kind=="attack" else None,
+                prior_target=prior_target,side=1,wrapper="all",can_move=True)
+            return BattleCommand(cmd,command2=target),None
         raise ValueError("unqualified AI mode")
 
     def round(self, coordinator, context, *, draws, prior_targets, player_commands,
