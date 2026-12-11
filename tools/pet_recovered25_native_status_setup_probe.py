@@ -74,11 +74,15 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     # Controlled external atof adapter returns the parsed C-double via a
     # bounded x87 load+ret. All original caller arithmetic is executed.
     cpu.mem_write(TRAMP,b"\xdd\x05"+struct.pack("<I",FLOAT)+b"\xc3")
+    initial_cpu=cpu.context_save()
+    initial_stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
     def initial(profile,field):
         return 100+field if profile==0 else 200+2*field
     def run(sid,target,profile):
         actor=7;slot=6
+        cpu.context_restore(initial_cpu)
+        cpu.mem_write(STACK,initial_stack)
         cpu.mem_write(SP,struct.pack("<5I",STOP,actor,slot,target,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
         cpu.reg_write(UC_X86_REG_EAX,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
@@ -143,8 +147,12 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             if name=="memset":payload=bytes([args[1]&255])*n
                             elif name=="memcpy":payload=bytes(m.mem_read(args[1],n))
                             else:
-                                raw=bytes(m.mem_read(args[1],n))
-                                payload=raw.split(b"\0",1)[0].ljust(n,b"\0")
+                                raw=bytearray()
+                                for j in range(n):
+                                    byte=bytes(m.mem_read(args[1]+j,1))[0]
+                                    if not byte:break
+                                    raw.append(byte)
+                                payload=bytes(raw).ljust(n,b"\0")
                         if not STACK<=args[0] or args[0]+len(payload)>STACK+0x20000:
                             raise ValueError("copy destination outside stack")
                         m.mem_write(args[0],payload);value=args[0]
