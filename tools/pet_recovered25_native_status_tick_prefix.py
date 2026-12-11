@@ -34,7 +34,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             refs.append({"site":ins.address,"return":ins.address+ins.size,"target":target,"names":names})
         inventory[name]=refs
     allowed_names={"CHAR_getWorkInt","CHAR_setWorkInt","CHAR_getInt","CHAR_CHECKINDEX",
-        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset"}
+        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset","sprintf","strncat"}
     fixtures={}
     for target in set(sites.values()):
         names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
@@ -46,13 +46,13 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
-    def run(key,initial):
+    def run(key,initial,*,allow_expiry_output=False):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
         cpu.mem_write(SP,struct.pack("<2I",STOP,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
         cpu.reg_write(UC_X86_REG_EAX,actor);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         work={1:0,3:1,4:5,**initial}
-        boundary=[];reads=[];writes=[];calls=[]
+        boundary=[];reads=[];writes=[];calls=[];output=[]
         def reject(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,size,_):
@@ -63,8 +63,35 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 name=fixtures[addr]
                 if sites.get(ret)!=addr:
                     reject(m,"unadmitted_call_site",site=ret,name=name);return
+                if name in ("sprintf","strncat") and not allow_expiry_output:
+                    reject(m,"unadmitted_code",address=addr,names=sorted(obs.names.get(addr,())))
+                    return
                 try:
-                    if name=="memset":
+                    if name=="sprintf":
+                        dst,format_ptr,defno,status=args[:4]
+                        fmt=obs.cstr(format_ptr,64)
+                        output.append({"name":name,"site":ret,"format_hex":fmt.hex(),
+                            "destination":dst,"defno":defno,"status":status})
+                        # Admit only the previously verified BadStatusString
+                        # protocol, with exactly controlled slot 0, expiry 0.
+                        if format_ptr!=0x5a7012 or fmt!=b"BM|%X|%X|" or defno!=0 or status!=0:
+                            raise ValueError("unadmitted status output format")
+                        if not STACK<=dst or dst+8>STACK+0x20000:
+                            raise ValueError("unadmitted output stack range")
+                        payload=b"BM|0|0|"
+                        m.mem_write(dst,payload+b"\0");value=len(payload)
+                    elif name=="strncat":
+                        dst,src,count=args[:3]
+                        # The real global protocol buffer is not mutated in
+                        # this controlled sink. Record exact append bytes.
+                        if dst!=0x2030440 or count!=0x400 or not STACK<=src<STACK+0x20000:
+                            raise ValueError("unadmitted append sink")
+                        payload=obs.cstr(src,64)
+                        if payload!=b"BM|0|0|":raise ValueError("unadmitted append payload")
+                        output.append({"name":name,"site":ret,"destination":dst,
+                            "payload_hex":payload.hex(),"mode":"controlled_sink"})
+                        value=dst
+                    elif name=="memset":
                         dst,byte,count=args[:3]
                         if addr!=5615456 or count>4096 or not STACK<=dst or dst+count>STACK+0x20000:
                             raise ValueError("unadmitted stack memset")
@@ -115,7 +142,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             for x in hooks:cpu.hook_del(x)
         return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
-            "final_work":work,"boundary":boundary,"error":error}
+            "final_work":work,"boundary":boundary,"error":error,"output":output}
     cases=[run(k,v) for k,v in (
         ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
         ("paralysis1",{42:1}),("paralysis2",{42:2}),
@@ -146,7 +173,17 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         else:assert not v["boundary"]
         for w in v["writes"]:
             assert w["site"] in (5386558,5386740,5386824,5386908)
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r2",
+    expiry_cases=[run(k,v,allow_expiry_output=True) for k,v in (
+        ("barrier1",{49:1}),("paralysis1",{42:1}),
+        ("paralysis2_barrier1",{42:2,49:1}),
+        ("barrier2_weaken1",{49:2,47:1}),
+        ("barrier1_weaken1",{49:1,47:1}),
+        ("barrier1_weaken2",{49:1,47:2}),
+        ("paralysis1_barrier2",{42:1,49:2}))]
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r3",
+        "expiry_output_cases":expiry_cases,
+        "expiry_output_returned_count":sum(v["returned"] for v in expiry_cases),
+        "expiry_output_controlled_sink":True,
         "exact_ordered_write_prefix_verified":True,
         "native_returned_nonexpiration_cases":8,"expiration_format_boundary_cases":4,
         "barrier_self_restore_verified":True,"barrier_cross_counter_restore_verified":True,
