@@ -1,0 +1,96 @@
+{
+  "schema": "stoneage.pet.recovered25.native_attack_finish.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 713,
+  "accepted_head": "18bddc7354629907c1fbc6615ff32d286f2491c6",
+  "merge": "8f35725168896547c4d0f0f5a16f50589e7690f6",
+  "run": 48755484886,
+  "job": 149881712879,
+  "artifact": {
+    "id": 16507610037,
+    "zip_bytes": 45259,
+    "zip_sha256": "c4a828e8ac72f4742f7d728ee20a85c1fbf903d7c45a3811439b30e5df2528b7",
+    "member": "native-attack-seq.json",
+    "member_bytes": 759232,
+    "member_sha256": "95a28bc8270cda9d5b0b4056f7e0ffaccd8d2b9a21a0a6f8a5ed7c8929b310b6",
+    "member_crc32": "611ce2de",
+    "member_git_blob": "3b105654e47b8d74c4c53ff79762f9a04b7cc30c",
+    "raw_report_path": "evidence/source-screen/recovered25-native-attack-seq-r8.json",
+    "download_verified": true
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "range_bytes": 606047,
+    "full_archive_verified_this_run": false
+  },
+  "findings": {
+    "retained_cases": 27,
+    "retained_exact": true,
+    "new_full_attack_returns": 14,
+    "ultimate_sub_matches": 14,
+    "prior_nine_exact_sha256": "72ac490001c1cdbad6148bf998a1b1b8413f23ec4cfed6a0d4cfbe3070ed0d3f",
+    "direct_ultimate_maxhp189_damage247": 2,
+    "direct_below_maxhp190_damage247": 0,
+    "accum_620": 1,
+    "accum_619": 0,
+    "critical_death_roll49": 1,
+    "critical_death_roll50": 0,
+    "abio_bit64": 1,
+    "packet_format": "r%X|f%X|d%X|p%X|",
+    "packet_flags": {
+      "ordinary_live": 2,
+      "ordinary_dead": 3,
+      "dodge": 32,
+      "guard_live": 10,
+      "critical_live": 4,
+      "critical_dead": 5,
+      "critical_ultimate": 69,
+      "direct_ultimate": 131,
+      "accumulated_or_abio_ultimate": 67
+    },
+    "record_bit_ultimate_at": 5463367,
+    "attack_return_not_alive_predicate": true
+  },
+  "attempts": [
+    {
+      "head": "2604b09ad7c64e0da537d48380eaeebaebc8d010",
+      "run": 48753962688,
+      "result": "Nine native DamageSub classifications match, one full return, eight stop at ItemCrushCheck."
+    },
+    {
+      "head": "7de29b9954fb4a1a9eec2b36876e597bace7cacc",
+      "run": 48754258656,
+      "result": "Equipment check body stops at unbound memset(-1,20)."
+    },
+    {
+      "head": "edbc54cd0613e9786862a5f49fe29cac12adf5ee",
+      "run": 48754466350,
+      "result": "9/9 complete and independently verified."
+    },
+    {
+      "head": "19266e46fbdb1e9b0147ca087196d5fe09266d68",
+      "run": 48754986642,
+      "result": "14/14 native return; observer assertion incorrectly equated return=1 with survival for critical/guard. Corrected exact expected flags and return."
+    }
+  ],
+  "scope": "Native Attack body returns under non-ride, no equipment, neutral, controlled no extra status-attack option; checked accessor and CRT formatting/copy/RNG fixtures. Battle output and record ultimate flag verified, not whole BATTLE_Command caller, death penalties or full battle. No production admission.",
+  "persistent_audit": {
+    "pr": 714,
+    "head": "d44788c0c90b55e99e14ef1efec3aa70e787882b",
+    "merge": "6f8994efcd57659ba0c9a00d1f6c9e0d9e6127d1",
+    "run": 48755612816,
+    "job": 149882150324,
+    "report_path": "evidence/source-screen/recovered25-persistent-overkill-audit.json",
+    "report_bytes": 2216,
+    "report_sha256": "8da82b6edebfd2013138d190ac4fa1a7ee3868c013f3e5858b025c59e4ac22c2",
+    "report_blob": "2c202d76833279d116532d398830b92b54f781f8",
+    "shared_ref": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+    "matched": 2,
+    "discrepancies": 3,
+    "root_candidate": "Ordinary round hp_damage_applied=max(0,before-after) loses overkill after HP clamp; source-proven ordinary nonride nonreaction path needs preclamp applied damage, distinct from actual HP lost. Audit CI passing means discrepancy detection executed, not production correctness.",
+    "scope": "Actual persistent pet attack control 247 damage, targets 248/247/100 HP, accumulator 0/472/473; native R6 baseline and R8 exact threshold verification. Other six callsites require independent path-specific analysis; no blind global replacement."
+  },
+  "next": "Fix shared ordinary nonride damage applied vs HP lost in governance with narrow native-qualified regression; keep ride/reaction/combo/other routes unmodified until audited. Verify persistent accumulator 147/619/0, cumulative ultimate exit and exact native threshold cases. Pin shared dependency only after governance acceptance and PET regression. Continue actual ordinary caller return into persistent round and death accounting. PET active, NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
