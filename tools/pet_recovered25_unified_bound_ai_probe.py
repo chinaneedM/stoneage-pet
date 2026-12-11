@@ -212,7 +212,13 @@ def derive(data, setup, exe):
                     attack_rolls={pid:rolls} if cmd==BATTLE_COM_ATTACK else {},
                     defense_profile="newpower_70pct",escape_contexts=ec,escape_rolls=er)
                 assert result.after.turn==state.turn+1 and result.after.last_commands[pid]==submission
-                assert getattr(result.after.base_status_runtime_by_participant_id[pid].status,name)==max(0,expected-1)
+                if cmd==BATTLE_COM_ESCAPE:
+                    # Successful departure removes the actor's runtime
+                    # instead of persisting an inactive zero counter.
+                    assert expected==0 and pid in result.after.battle_exited_participant_ids
+                    assert pid not in result.after.base_status_runtime_by_participant_id
+                else:
+                    assert getattr(result.after.base_status_runtime_by_participant_id[pid].status,name)==max(0,expected-1)
                 assert dict(state.hp_by_participant_id)==before and getattr(state.base_status_runtime_by_participant_id[pid].status,name)==expected
                 events=[e for e in result.round.events if e.participant_id==pid]
                 ticks=[e.status_tick_resolution for e in events if e.status_tick_resolution is not None]
