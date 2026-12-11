@@ -141,7 +141,7 @@ jobs:
           assert c['barrier_self_restore_verified'] and c['barrier_cross_counter_restore_verified']
           assert not c['native_status_tick_verified'] and not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
-          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases','guarded_status_cases')},sort_keys=True))
+          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases','guarded_status_cases','post_status_index_cases','post_status_index_slice_cases','downstream_direct_call_inventory')},sort_keys=True))
           for v in c['cases']:print('TICK',json.dumps({k:v[k] for k in ('key','initial','returned','writes','boundary','error')},sort_keys=True))
           assert len(c['expiry_output_cases'])==7 and c['expiry_output_controlled_sink']
           assert c['expiry_output_returned_count']==7 and c['expiry_clear_output_count']==8
@@ -153,8 +153,14 @@ jobs:
           for v in c['guarded_status_cases']:
               if not v['matched']:print('GUARDED_MISMATCH',json.dumps(v,sort_keys=True))
           print('GUARDED_SUMMARY',c['guarded_status_matches'],c['guarded_status_returns'])
+          assert len(c['post_status_index_cases'])==57 and len(c['post_status_index_slice_cases'])==36
+          for v in c['post_status_index_cases']:
+              if not v['matched']:print('INDEX_MISMATCH',json.dumps(v,sort_keys=True))
+          print('INDEX_SUMMARY',c['post_status_index_matches'],c['post_status_index_valid'],c['post_status_index_invalid'])
+          for v in c['downstream_direct_call_inventory']:print('DOWNSTREAM',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-status-tick-prefix',len(raw),hashlib.sha256(raw).hexdigest())
           assert c['guarded_status_matches']==132 and c['guarded_status_returns']==49
+          assert c['post_status_index_matches']==57 and c['post_status_index_valid']==50 and c['post_status_index_invalid']==5
           PY
       - uses: actions/upload-artifact@v4
         if: always()
