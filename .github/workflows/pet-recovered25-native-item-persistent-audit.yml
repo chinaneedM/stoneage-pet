@@ -1,0 +1,51 @@
+name: PET native item persistent differential
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_item_persistent_audit.py'
+      - '.github/workflows/pet-recovered25-native-item-persistent-audit.yml'
+      - 'evidence/source-screen/recovered25-native-item-routing-r1.json'
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 19185c903b62b54c373e958d32dc1cc32dc0dd59
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare exact native routing with current persistent model
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "19185c903b62b54c373e958d32dc1cc32dc0dd59"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_item_persistent_audit >/tmp/derived/item-differential.json
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          raw=Path('/tmp/derived/item-differential.json').read_bytes()
+          print('ITEM_DIFF_REPORT',raw.decode().strip())
+          print('ITEM_DIFF_META',len(raw),hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-item-persistent-differential
+          path: /tmp/derived/item-differential.json
+          if-no-files-found: error

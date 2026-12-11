@@ -47,6 +47,21 @@ jobs:
           for v in r['cases']:
               print('ITEM_CASE',json.dumps({k:v[k] for k in ('key','returned','boundary','item_case','item_inventory_after','item_detaches','item_rng','owner_loot','pet_loot','owner_pending_exp','pet_pending_exp','owner_kill_count','pet_kill_count','writes','enemy_exp_after','death_flag8_after')},sort_keys=True))
               if v['repeat'] is not None:print('ITEM_REPEAT',v['key'],json.dumps({k:v['repeat'][k] for k in ('returned','return_value','error','state_equal','item_state_equal','new_mutations','new_writes')},sort_keys=True))
+          for v in r['cases']:
+              assert v['returned'] and v['return_value']==0 and not v['boundary'] and not v['error']
+              c=v['item_case'];n=c['count'];ids=list(range(101,101+n))
+              assert v['owner_loot']==ids+[-1]*(3-n) and v['pet_loot']==[-1]*3
+              assert [x['item'] for x in v['item_detaches']]==ids
+              assert all(x==-1 for x in v['item_inventory_after'].values())
+              assert v['item_rng']==[c['raw_rng']]*n
+              assert [v['owner_pending_exp'],v['pet_pending_exp']]==[100*int(k in c['slots']) for k in (0,5)]
+              assert [v['owner_kill_count'],v['pet_kill_count']]==[int(k in c['slots']) for k in (0,5)]
+              side=v['pve_numeric_profile']['player_side']
+              assert v['writes']==[[4292+372*side+4*i,4,item] for i,item in enumerate(ids)]
+              assert v['enemy_exp_after']==0 and v['death_flag8_after']['8']==1
+              repeat=v['repeat']
+              assert repeat['returned'] and repeat['return_value']==0 and not repeat['error'] and repeat['state_equal'] and repeat['item_state_equal']
+              assert not repeat['new_mutations'] and not repeat['new_writes']
           print('ITEM_SUMMARY',len(r['cases']),sum(v['returned'] for v in r['cases']))
           print('ITEM_META',len(raw),hashlib.sha256(raw).hexdigest())
           for i in range(0,len(raw),3000):print('ITEM_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())

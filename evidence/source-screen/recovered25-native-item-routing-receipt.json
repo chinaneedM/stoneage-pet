@@ -1,0 +1,34 @@
+{
+  "schema": "stoneage.pet.native_item_routing.receipt.r1",
+  "date": "2026-12-11",
+  "status": "NATIVE_VERIFIED_PERSISTENT_DIFFERENTIAL_PENDING",
+  "pr": 721,
+  "native": {
+    "head": "b4348e45c5e7238d7c263d7e05ec3f23156f8998",
+    "run": 48774031016,
+    "job": 149945152394,
+    "artifact": {
+      "id": 16518066058,
+      "zip_bytes": 6146,
+      "zip_sha256": "91eddccbf7083fa9cf3ef01c94698f5b9f960a9941324bdd5ad7788285d2bbc0",
+      "member": "native-addexpitem.json",
+      "member_bytes": 226519,
+      "member_sha256": "3ed7354a524290be8cb6151fe0a7ba2a79f0f5a260efde8a6d33e68b7ce47d6f",
+      "member_crc32": "4b2733b1",
+      "member_git_blob": "e93ed6e5bf2a4199b53cc754e6658bebf526ba3a",
+      "download_verified": true,
+      "report_path": "evidence/source-screen/recovered25-native-item-routing-r1.json"
+    },
+    "prior_rows_equal": 77,
+    "cases": 12,
+    "returns": 12,
+    "repeats": 12,
+    "owner_buffer_writes": 24,
+    "pet_buffer_writes": 0,
+    "scope": "No-risk ordinary reward, empty three-slot buffers, 1/2/3 items, both sides, direct owner or paired pet and mixed recipient list. Native owner buffer writes, controlled inventory detachment and raw CRT RNG; not final delivery, overflow, owner validation or combo driver."
+  },
+  "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+  "next": "Verify exact-head native and persistent differential; archive evidence, merge only after gates. Then test filled-buffer replacement/discard, final delivery and bounded whole-scan integration. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
