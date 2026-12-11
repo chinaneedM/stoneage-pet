@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.native_profit_persistent_differential.receipt.r1",
+  "date": "2026-12-11",
+  "status": "EXACT_BASELINE_AND_CANDIDATE_VERIFIED_PENDING_SHARED_ACCEPTANCE",
+  "pet": {
+    "pr": 720,
+    "head": "437db782577c82a45c5413b357605016e6b215cc",
+    "run": 48772976595,
+    "baseline_job": 149941579375,
+    "candidate_job": 149941582892
+  },
+  "shared": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "pr": 823,
+    "baseline": "cb52c62facd214b8dba31c7b8eb55eea77fbc216",
+    "candidate": "a126b8eb619b88cf9365eec7cd90b36ee3bb1dc3",
+    "candidate_tree": "a37bc42824fbabc0210c9685d37a1f410b3b61af",
+    "production_dependency_activated": false
+  },
+  "source": {
+    "r3_sha256": "be980afb36ed43058e618ae68182693ff23e6c31fc2ef453b380062ddeadd304",
+    "r4_sha256": "95024c14df386a41b590fa380f1137a90772b496c54134222ba1978fb570cad7"
+  },
+  "baseline": {
+    "artifact_id": 16516863067,
+    "zip_bytes": 715,
+    "zip_sha256": "6418558ddf1122dc72fe718dd087fa0919d00789a08fe9e2d221995ebc0662bb",
+    "member_bytes": 3043,
+    "member_sha256": "a1de81236a66615f7238293229df65395c1459340908147a2c179b4d9e021742",
+    "member_crc32": "ffd74a02",
+    "member_git_blob": "479cb70e4021a892c2dd423ff2ee2ea09d70ab23",
+    "report_path": "evidence/source-screen/recovered25-native-profit-persistent-baseline.json",
+    "matched": 3,
+    "mismatched": 5
+  },
+  "candidate": {
+    "artifact_id": 16516063637,
+    "zip_bytes": 697,
+    "zip_sha256": "2bdd2c5f669ebb1f751da5ba41449c702e95d037d26735faae7aecb63d08d770",
+    "member_bytes": 2948,
+    "member_sha256": "9e452ba54936ea20d518a81527ffaf398eaaf8f574b54c563fdff817da7a1118",
+    "member_crc32": "23286757",
+    "member_git_blob": "5c58ee9fa1ef6f7325d263c80d1b1f1c4c160eea",
+    "report_path": "evidence/source-screen/recovered25-native-profit-persistent-candidate.json",
+    "matched": 8,
+    "mismatched": 0
+  },
+  "download_verified": true,
+  "scope": "Eight actual persistent side0 slot5 ordinary no-item no-ride direct pet kill cases with initial hidden AI zero. Five no-risk baseline mismatches exclusively pending AI; candidate forwards existing flag, EXP/HP/death processed unchanged. Pending delta not final clamped hidden AI or display loyalty; no pet whole-scan admission. Native side1 remains evidence-only; modern slots fixed side0. No item/ride/ultimate changes.",
+  "next": "Verify exact shared #823 checks and merge tree, then PET #720 final archive acceptance. Native item routing to paired owner, multi-recipient and full settlement remain open. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
