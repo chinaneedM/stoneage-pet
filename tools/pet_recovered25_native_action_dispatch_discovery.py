@@ -78,7 +78,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     traces=[]
     try:
         for command in (0,1,2,4,11):
-            for flag,field192 in ((0,0),(2,0),(0,1),(2,1)):
+            for flag,field192 in ((0,0),(2,0),(0,1),(2,1),(0,-1),(2,-1)):
                 cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
                 # Exact prior status probe layout: one battle, two sides,
                 # ten 36-byte entries each. Opponent 8 at slot 0, actor 7
@@ -99,17 +99,28 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     (UC_X86_REG_ECX,0),(UC_X86_REG_EDX,0),(UC_X86_REG_EFLAGS,2)):
                     cpu.reg_write(reg,val)
                 reads_=[];trace=[];boundary=[];writes_=[]
-                work={3:command,7:flag,192:field192}
+                work={0:3,1:0,2:1,3:command,4:0,7:flag,192:field192}
                 def stop(m,kind,**kw):
                     boundary.append({"kind":kind,**kw});m.emu_stop()
                 def hook(m,addr,n,_):
                     trace.append(addr)
                     if addr==0x42ddc0:
                         stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
-                        if ret not in (5402541,5402580,5402695):
-                            stop(m,"unqualified_work_read",return_site=ret,actor=get(stk+12),field=get(stk+16));return
-                        field={5402541:3,5402580:7,5402695:192}[ret]
-                        assert get(stk+12)==actor and get(stk+16)==field
+                        field=get(stk+16);who=get(stk+12)
+                        exact={5402541:3,5402580:7,5402695:192}
+                        if ret in exact:assert field==exact[ret] and who==actor
+                        else:
+                            # A source-bound actor-field map, not a default
+                            # zero for every unknown accessor. Validate the
+                            # exact preceding native call before reading.
+                            i=addresses.get(ret,-1)
+                            allowed=(field192==-1 and who==actor and field in work and i>0
+                                and seq[i-1].address+seq[i-1].size==ret
+                                and seq[i-1].mnemonic=="call"
+                                and seq[i-1].operands[0].type==X86_OP_IMM
+                                and seq[i-1].operands[0].imm==0x42ddc0)
+                            if not allowed:
+                                stop(m,"unqualified_work_read",return_site=ret,actor=who,field=field);return
                         value=work[field];reads_.append({"field":field,"value":value,"return_site":ret})
                         m.reg_write(UC_X86_REG_EAX,value&0xffffffff)
                         m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
@@ -147,10 +158,13 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 except Exception as e:err=type(e).__name__+": "+str(e)
                 finally:
                     for h in hooks:cpu.hook_del(h)
-                assert reads_==[{"field":3,"value":command,"return_site":5402541},
+                assert reads_[:3]==[{"field":3,"value":command,"return_site":5402541},
                                  {"field":7,"value":flag,"return_site":5402580},
                                  {"field":192,"value":field192,"return_site":5402695}]
                 assert len(trace)>10
+                assert trace[trace.index(5402696)+1]==(0x5271cd if field192==-1 else 5402702)
+                if field192!=-1:
+                    assert len(reads_)==3 and boundary==[{"kind":"unqualified_work_read","return_site":5402742,"actor":actor,"field":19}] and err is None
                 assert trace[trace.index(5402582)+1]==(5402584 if flag&2 else 0x526fe1)
                 traces.append({"command":command,"field7":flag,"field192":field192,"reads":reads_,"trace":trace,
                                "boundary":boundary,"error":err,"frame_writes":writes_,
@@ -159,10 +173,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         cpu.context_restore(saved)
         for address,raw in global_original.items():cpu.mem_write(address,raw)
         cpu.mem_unmap(frame,size)
-    assert len(traces)==20
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r4",
+    assert len(traces)==30
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r5",
         "selector_cases":traces,"selector_field_reads_verified":True,
         "selector_context_after_field192":context(addresses[5402695],8,38),
+        "selector_sentinel_context":context(addresses[0x5271cd],0,68),
         "selector_scope":"Actual command/field7/field192 native selector to first unsupported boundary; no helper/action body execution. Controlled caller locals, not full battle continuation.",
         "command_window":[lo,hi],"decoded_instructions":len(seq),"decoded_end":seq[-1].address+seq[-1].size,
         "command_sha256":hashlib.sha256(body).hexdigest(),"command_field_candidates":reads,

@@ -139,8 +139,9 @@ jobs:
           for v in c['command_field_candidates']:print('COMMAND_READ',json.dumps(v,sort_keys=True))
           for v in c['indirect_dispatch_candidates']:print('INDIRECT',json.dumps(v,sort_keys=True))
           for v in c['action_call_sites']:print('ACTION_SITE',json.dumps({k:x for k,x in v.items() if k!='context'},sort_keys=True))
-          assert c['selector_field_reads_verified'] and len(c['selector_cases'])==20
+          assert c['selector_field_reads_verified'] and len(c['selector_cases'])==30
           for v in c['selector_cases']:print('SELECTOR',json.dumps(v,sort_keys=True))
+          print('SENTINEL_CONTEXT',json.dumps(c['selector_sentinel_context'],sort_keys=True))
           print('AFTER_192',json.dumps(c['selector_context_after_field192'],sort_keys=True))
           print('PET_ARCHIVE_META native-action-dispatch',len(raw),hashlib.sha256(raw).hexdigest())
           PY
