@@ -1,0 +1,68 @@
+"""Bounded original BATTLE_Command action-dispatch discovery.
+
+Do not infer action admission from the previously verified status/index gate.
+Inventory original command reads, indirect dispatches, and actual action
+callee sites, retaining exact bytes and control-flow context only.
+"""
+import argparse,hashlib,json
+from pathlib import Path
+from tools.pet_recovered25_native_skill_loader import derive as load
+
+def continuation(cpu,obs,window,skills,records,ptr,stride):
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM,X86_OP_MEM
+    cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+    lo,hi=window("_BATTLE_Command")
+    body=bytes(cpu.mem_read(lo,hi-lo))
+    assert hashlib.sha256(body).hexdigest()=="635e78643b3bf600cfdf587416f17dc2e3f90b3b736e7826ac64e49ce35c809c"
+    seq=list(cs.disasm(body,lo))
+    addresses={q.address:i for i,q in enumerate(seq)}
+    def row(q):
+        return {"address":q.address,"bytes":q.bytes.hex(),"mnemonic":q.mnemonic,"operands":q.op_str,
+                "names":sorted(obs.names.get(q.operands[0].imm,())) if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM else []}
+    def context(i,before=12,after=12):
+        return [row(q) for q in seq[max(0,i-before):i+after+1]]
+    reads=[];actions=[];indirect=[];branches=[]
+    for i,q in enumerate(seq):
+        if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM:
+            target=q.operands[0].imm
+            ns=sorted(obs.names.get(target,()))
+            if target==0x42ddc0:
+                # Exact cdecl field is at ESP+0xc immediately before CALL.
+                # Keep candidates and their preceding definitions; no
+                # backward data-flow claim beyond the shown instructions.
+                prev=seq[max(0,i-12):i]
+                if any(x.mnemonic=="mov" and x.op_str.startswith("dword ptr [esp + 0xc],") for x in prev):
+                    if any(x.mnemonic=="mov" and x.op_str.endswith(", 3") for x in prev):
+                        reads.append({"site":q.address,"context":context(i,12,16)})
+            if any(n.startswith("_BATTLE_") and any(k in n.lower() for k in
+                   ("attack","escape","guard","noaction","targetadjust","targetlistset","combo","battlemodel")) for n in ns):
+                actions.append({"site":q.address,"target":target,"names":ns,"context":context(i,6,4)})
+        if q.mnemonic=="jmp" and q.operands[0].type!=X86_OP_IMM:
+            op=q.operands[0];entry={"site":q.address,"context":context(i,15,3)}
+            if op.type==X86_OP_MEM and not op.mem.base and op.mem.index and op.mem.scale==4:
+                base=op.mem.disp & 0xffffffff
+                # Decode a bounded prefix of the table only if mapped.
+                import struct
+                try:
+                    values=struct.unpack("<16I",bytes(cpu.mem_read(base,64)))
+                    entry["table"]={"base":base,"first_16":list(values),
+                         "inside_command":[lo<=v<hi for v in values]}
+                except Exception as e:entry["table_error"]=type(e).__name__
+            indirect.append(entry)
+    assert len(seq)>1000 and 0<len(actions)<500 and 0<len(reads)<150 and len(indirect)<80
+    for start in (5401639,5405129,5432751,5433149):
+        i=addresses[start];branches.append({"start":start,"instructions":context(i,0,35)})
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r1",
+        "command_window":[lo,hi],"decoded_instructions":len(seq),"decoded_end":seq[-1].address+seq[-1].size,
+        "command_sha256":hashlib.sha256(body).hexdigest(),"command_field_candidates":reads,
+        "action_call_sites":actions,"indirect_dispatch_candidates":indirect,"entry_regions":branches,
+        "scope":"Static bounded discovery only; candidate reads require register/stack confirmation; no executed action or gameplay admission.",
+        "native_action_dispatch_verified":False,"official_closures":0,"npc_locked":True}
+
+def derive(archive,exe,data,setup):
+    return load(archive,exe,data,setup,continuation=continuation)
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup),sort_keys=True))
