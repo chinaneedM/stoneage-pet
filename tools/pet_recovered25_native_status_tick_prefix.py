@@ -14,7 +14,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     from capstone.x86_const import X86_OP_IMM
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
-        UC_X86_REG_EBP,UC_X86_REG_EFLAGS)
+        UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_EBX,UC_X86_REG_ESI,UC_X86_REG_EDI)
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     windows={n:window("_"+n) for n in ("BATTLE_StatusSeq","BATTLE_CanMoveCheck")}
     lo,hi=windows["BATTLE_StatusSeq"]
@@ -45,7 +45,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
-    def run(key,initial,*,allow_expiry_output=False):
+    def run(key,initial,*,allow_expiry_output=False,guard=None):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
         cpu.mem_write(SP,struct.pack("<2I",STOP,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
@@ -65,10 +65,70 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             for address,value in ((33752080,1),(33757840,battle)):
                 saved_globals[address]=bytes(cpu.mem_read(address,4))
                 cpu.mem_write(address,struct.pack('<I',value))
+        # For guarded cases, execute the actual caller instructions and the
+        # original callee in one emulator run with a single mutable work map.
+        # Mode/command/target are controlled prior-work inputs, not a new AI call.
+        entry=lo;terminal=STOP;guard_reads=[];guard_trace=[];entered=False;exit_kind=None
+        guard_writes={0x2031870:1,0x2030860:4,0x2031a80:4}
+        if guard is not None:
+            assert allow_expiry_output
+            ordinary=guard["path"]=="ordinary"
+            entry=5401423 if ordinary else 5432616
+            callsite=5401568 if ordinary else 5432685
+            terminal=callsite+5
+            mode_skip=0x526507 if ordinary else 0x52e295
+            work.update({0:guard["mode"],3:guard["command"],4:guard["target"]})
+            for address,n in guard_writes.items():
+                saved_globals[address]=bytes(cpu.mem_read(address,n))
+            # Distinct caller local frame and ABI argument stack, both inside
+            # the preexisting mapped stack. Native callee supplies its own frame.
+            sp=STACK+0x1c000;bp=STACK+0x1a000;di=STACK+0x18000
+            cpu.mem_write(bp-0xbe8,struct.pack("<I",actor))
+            cpu.mem_write(di-0x6a0,struct.pack("<I",actor))
+            for reg,value in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,bp),
+                    (UC_X86_REG_EDI,di),(UC_X86_REG_ESI,actor),
+                    (UC_X86_REG_EBX,0x12345678),(UC_X86_REG_EFLAGS,2)):
+                cpu.reg_write(reg,value)
         boundary=[];reads=[];writes=[];calls=[];output=[]
         def reject(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,size,_):
+            nonlocal entered,exit_kind
+            if guard is not None:
+                if not entered:guard_trace.append(addr)
+                if addr in (mode_skip,0x526be5):
+                    assert not entered and (ordinary or addr==mode_skip)
+                    exit_kind="flag_skip" if addr==0x526be5 else "mode_or_hp_skip"
+                    m.emu_stop();return
+                if addr==terminal:
+                    assert entered
+                    exit_kind="status_return"
+                    m.emu_stop();return
+                if addr==lo:
+                    assert not entered
+                    assert m.reg_read(UC_X86_REG_EAX)==actor
+                    assert struct.unpack("<I",bytes(m.mem_read(m.reg_read(UC_X86_REG_ESP),4)))[0]==terminal
+                    if not ordinary:assert m.reg_read(UC_X86_REG_EBX)==1
+                    entered=True
+                elif not entered and addr in (0x42ddc0,0x42db90,0x42e190):
+                    sp=m.reg_read(UC_X86_REG_ESP)
+                    ret,*args=struct.unpack("<5I",bytes(m.mem_read(sp,20)))
+                    if addr==0x42ddc0:
+                        assert ret==(5401454 if ordinary else 5432653) and args[2:4]==[actor,0]
+                        name,value="mode",work[0]
+                    elif addr==0x42db90:
+                        assert ordinary and ret==5401486 and args[:2]==[actor,10]
+                        name,value="hp",guard["hp"]
+                    else:
+                        assert ordinary and ret==5401563 and args[2:4]==[actor,8]
+                        name,value="flag8",guard["flag8"]
+                    guard_reads.append([name,value])
+                    m.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+                    m.reg_write(UC_X86_REG_ESP,sp+4);m.reg_write(UC_X86_REG_EIP,ret)
+                    return
+                elif not entered:
+                    if entry<=addr<=callsite:return
+                    reject(m,"guard_code_escape",address=addr);return
             if addr==STOP:m.emu_stop();return
             if addr in fixtures:
                 sp=m.reg_read(UC_X86_REG_ESP)
@@ -122,7 +182,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             writes.append({"field":field,"value":work[field],"site":ret})
                     elif name=="CHAR_getInt":
                         if args[0]!=actor or args[1] not in (10,54):raise ValueError("fixed getter")
-                        value=100 if args[1]==10 else 2
+                        value=(guard["hp"] if guard is not None else 100) if args[1]==10 else 2
                     elif name=="CHAR_CHECKINDEX":
                         if signed(args[2]) not in (-1,actor):raise ValueError("index actor")
                         value=int(args[2]==actor)
@@ -144,19 +204,21 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             if not any(a<=addr and addr+size<=b for a,b in windows.values()):
                 reject(m,"unadmitted_code",address=addr,names=sorted(obs.names.get(addr,())))
         def write(m,access,addr,size,value,_):
+            if guard is not None and not entered and guard_writes.get(addr)==size:return
             if not STACK<=addr or addr+size>STACK+0x20000:
                 boundary.append({"kind":"unadmitted_write","address":addr})
                 raise RuntimeError("write outside stack")
         hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write)]
         error=None
-        try:cpu.emu_start(lo,STOP,count=100000)
+        try:cpu.emu_start(entry,STOP,count=100000)
         except Exception as e:error=type(e).__name__+": "+str(e)
         finally:
             for x in hooks:cpu.hook_del(x)
             for address,raw in saved_globals.items():cpu.mem_write(address,raw)
-        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None,
+        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==terminal and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
-            "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output}
+            "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output,
+            "guard":guard,"guard_reads":guard_reads,"guard_trace":guard_trace,"entered_status":entered,"exit_kind":exit_kind}
     cases=[run(k,v) for k,v in (
         ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
         ("paralysis1",{42:1}),("paralysis2",{42:2}),
@@ -243,7 +305,60 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             "local_expired_fields":expired,"command_suppressed":suppressed,
             "clear_messages":len(expired),"exact_ordered_writes":True})
     assert len(differential)==15 and sum(v["clear_messages"] for v in differential)==8
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r4",
+    guarded=[]
+    profiles=(("clear",{}),("paralysis1",{42:1}),
+              ("sleep2_barrier2",{43:2,49:2}),("weaken1_barrier1",{47:1,49:1}))
+    inputs=[(path,mode,100,0,cmd,name,status) for path in ("ordinary","secondary")
+        for mode in (0,2,3,6) for cmd in (0,1,2,4) for name,status in profiles]
+    inputs.extend(("ordinary",3,hp,flag,1,"paralysis1",{42:1})
+        for hp,flag in ((0,0),(-1,0),(100,1),(100,2)))
+    for path,mode,hp,flag,cmd,name,status in inputs:
+        guard={"path":path,"mode":mode,"hp":hp,"flag8":flag,"command":cmd,"target":5}
+        key=f"{path}:{mode}:{hp}:{flag}:{cmd}:{name}"
+        v=run(key,status,allow_expiry_output=True,guard=guard)
+        reads=[["mode",mode]]
+        if path=="ordinary":
+            if mode!=3:expected_exit="mode_or_hp_skip"
+            else:
+                reads.append(["hp",hp])
+                if hp<=0:expected_exit="mode_or_hp_skip"
+                else:
+                    reads.append(["flag8",flag])
+                    expected_exit="flag_skip" if flag==1 else "status_return"
+        else:expected_exit="mode_or_hp_skip" if mode in (0,6) else "status_return"
+        expected_work={1:0,3:cmd,4:5,0:mode,**status}
+        expected_writes=[];expired=[]
+        if expected_exit=="status_return":
+            if any(status.get(f,0)>0 for f in (42,43,44,49)):
+                expected_work[3]=0
+                expected_writes.append((3,0,5386558))
+            for field in (42,43,44,47,49):
+                cnt=expected_work.get(field,0)
+                if cnt<=0:continue
+                cnt-=1;expected_work[field]=cnt;expected_writes.append((field,cnt,5386740))
+                for freeze,site in ((47,5386824),(49,5386908)):
+                    if expected_work.get(freeze,0)>0:
+                        expected_work[field]=cnt+1;expected_writes.append((field,cnt+1,site))
+                if cnt==0:expired.append(field)
+        actual_writes=[(w["field"],w["value"],w["site"]) for w in v["writes"]]
+        expected_return=expected_exit=="status_return"
+        matches=(v["error"] is None and not v["boundary"] and
+            v["exit_kind"]==expected_exit and v["entered_status"]==expected_return and
+            v["returned"]==expected_return and v["guard_reads"]==reads and
+            v["final_work"]==expected_work and actual_writes==expected_writes and
+            len(v["output"])==2*len(expired))
+        for i in range(0,len(v["output"])-1,2):
+            a,b=v["output"][i:i+2]
+            matches=matches and a["name"]=="sprintf" and a["site"]==5389640 and a["status"]==0 and a["defno"]==0
+            matches=matches and b["name"]=="strncat" and b["site"]==5389665 and b["payload_hex"]=="424d7c307c307c"
+        guarded.append({"case":v,"expected_exit":expected_exit,
+            "expected_work":expected_work,"expected_writes":expected_writes,
+            "expected_expired_fields":expired,"matched":matches})
+    assert len(guarded)==132
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r5",
+        "guarded_status_cases":guarded,"guarded_status_matches":sum(v["matched"] for v in guarded),
+        "guarded_status_returns":sum(v["case"]["returned"] for v in guarded),
+        "guarded_status_scope":"Actual caller prefix and StatusSeq in one CPU run; controlled prior work and getter fixtures; no AI call or subsequent action dispatch.",
         "shared_counter_differential_verified":True,"shared_counter_differential_cases":differential,
         "expiry_exact_ordered_writes_verified":True,"expiry_clear_output_count":8,
         "expiry_output_cases":expiry_cases,
