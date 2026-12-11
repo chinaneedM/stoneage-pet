@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "ENTRY_AND_EXP_FRONTIER_VERIFIED_NATIVE_BAG_STAGE_NEXT",
+  "status": "ENTRY_EXP_FRONTIER_AND_RAW_BAG_LOOKUP_VERIFIED_PENDING_FINAL_GATE",
   "pr": 723,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
@@ -68,7 +68,7 @@
       "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Independently execute read-only original CHAR_findEmptyItemBox on verified raw actor layout, seven full/equipment/mixed/edge controls; then qualify EXP field183, gold configuration/side effects and level dependencies with exact source/known helpers before actual GetExpGold delivery. Do not assume normalized 20-slot reference equals raw bag capacity. PET ACTIVE NPC LOCKED.",
+  "next": "Final exact-head integrity/entry/bag gates. Native raw bag slots 5..19, equipment 0..4 excluded; shared payout currently scans 0..19. Qualify logical versus raw inventory slot semantics and independently reproduce differential before source-scoped adapter; no global historical capacity assumption. Continue native GetExp field183, gold config/cap and leveling dependencies before full GetExpGold join. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
   "npc_locked": true,
   "exp_stage": {
@@ -99,5 +99,52 @@
       "field": 183
     },
     "scope": "Actual native GetExp body enters all five live cases, stops at numeric field183. Static call windows identify gold getter/cap, pending EXP77, level threshold and equipment access before AddMaxExp. No fabricated EXP/gold/level result."
+  },
+  "bag_lookup": {
+    "head": "fb6d79b45f786ef11d32396b23908566d62692e6",
+    "run": 48783024781,
+    "job": 149976109308,
+    "artifact_id": 16520233524,
+    "zip_bytes": 1388,
+    "zip_sha256": "f7311554502de6be55ad08d48fb8b400821c23d18a76c3d3ddd53b758890ceb6",
+    "member": "native-bag-lookup.json",
+    "member_bytes": 3417,
+    "member_sha256": "d20395e7a69435bb3342fe7529a1fcbff9b18b7a1bfcf64b7c77e131eba43343",
+    "member_crc32": "c6b0f911",
+    "member_git_blob": "7a4b68f3ab407066117c538449663688111e88a6",
+    "report_path": "evidence/source-screen/recovered25-native-bag-lookup-r1.json",
+    "download_verified": true,
+    "matches": 7,
+    "actual_raw_search_slots": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "equipment_slots_excluded": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "empty_return": -1,
+    "all_character_records_unchanged": true,
+    "function": {
+      "start": 4668352,
+      "end": 4668480,
+      "body_sha256": "34565ca5ce5263eeb4751aca362e8693a81803ab34262d2eb649e8f5389e27bb"
+    }
   }
 }
