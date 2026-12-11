@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "ENTRY_EXP_FRONTIER_AND_RAW_BAG_LOOKUP_VERIFIED_PENDING_FINAL_GATE",
+  "status": "RAW_BAG_ADAPTER_ACCEPTED_NATIVE_GOLD_HELPERS_VERIFIED_FINAL_GATE_PENDING",
   "pr": 723,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
@@ -68,7 +68,7 @@
       "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Final exact-head integrity/entry/bag gates. Native raw bag slots 5..19, equipment 0..4 excluded; shared payout currently scans 0..19. Qualify logical versus raw inventory slot semantics and independently reproduce differential before source-scoped adapter; no global historical capacity assumption. Continue native GetExp field183, gold config/cap and leveling dependencies before full GetExpGold join. PET ACTIVE NPC LOCKED.",
+  "next": "Final exact-head gates for PET #724; accept only bounded native gold helper/slot differential evidence. Next execute original CHAR_setInt gold9 write at exact call site, then compliance/status, native CHAR_GetLevelExp table (accepted source exp.txt hash 567569dce769ef6a2ae282297890bb5619cbb418acf2987a8b00062e0e137240, shared probe blob 81198c2c52e8eeb0cc4ff48337bb646ff124227c), CHAR_AddMaxExp, level-up and actual item delivery. Preserve explicit source versions; no claim complete PET or NPC unlock.",
   "official_closures": 0,
   "npc_locked": true,
   "exp_stage": {
@@ -146,5 +146,155 @@
       "end": 4668480,
       "body_sha256": "34565ca5ce5263eeb4751aca362e8693a81803ab34262d2eb649e8f5389e27bb"
     }
+  },
+  "entry_acceptance": {
+    "pr": 723,
+    "merge": "ff7d40612b82332bdcccd58edf7d204b52d9f76d",
+    "tree": "213d95d966dc17734e628144cc58c45c7846dd22",
+    "exact_head": "5bf0473b66ed2a0687fef71584237609d15e137a",
+    "runs": [
+      48783379225,
+      48783379231,
+      48783379350
+    ]
+  },
+  "field_stage": {
+    "pr": 724,
+    "head": "3532f000b407ae3d3555c22372a5e3b6ba50a832",
+    "run": 48789126239,
+    "job": 149997195524,
+    "artifact_id": 16523254584,
+    "zip_bytes": 13482,
+    "zip_sha256": "dd9f79470c2301a455f17cc40047bb277a2987bf386ec36c5cc168b84325f5cc",
+    "member": "native-getexpgold.json",
+    "member_bytes": 106894,
+    "member_sha256": "074d71ce0f73df140ed46fd033baa8f4232512fe9456d1ab7706edac134b718b",
+    "member_crc32": "4b3940fd",
+    "member_git_blob": "e67e3c52374a5210119db490b1aaebe896e0daf8",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r3.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15
+    ],
+    "cases": 21,
+    "early_guard_returns": 10,
+    "live_exp_fields_reached": 11,
+    "stop": "getBattleGold return site 5368389; simple getter admission correctly refused actual clamp",
+    "gold_config_static": {
+      "address": 6410376,
+      "body_sha256": "2af70545b2bd5fa472a6b90824ad8a3231eec6a2089e05692f18cbe69fc5a81f",
+      "observed_clamp_bounds": [
+        0,
+        100
+      ]
+    },
+    "max_gold_static": {
+      "body_sha256": "f24478c1d14a7f5f4fa70f247dde2c57d035661f79e37a08eca45476ca8835b6",
+      "record_offset": 320,
+      "field79": 79,
+      "base": 1000000,
+      "multiplier": 1800000
+    },
+    "scope": "Field183 zero/negative/positive reads and second positive read, pending EXP77, fixed gold9 and level8. Actual helper bodies decoded; no gold clamp/cap execution yet. Six new controls including positive/negative input. No bonus computation or mutation claim."
+  },
+  "gold_stage": {
+    "head": "8645da1ce7e16d8f90f9b2c476e558af24270c33",
+    "run": 48789810231,
+    "job": 149999564500,
+    "artifact_id": 16525645151,
+    "zip_bytes": 13802,
+    "zip_sha256": "4d59356b9e8a278cd3361f07254efd389b53c9d89b1139f9305cc1c03908ea91",
+    "member": "native-getexpgold.json",
+    "member_bytes": 122068,
+    "member_sha256": "3dfa089c0072e8fbda4bcefe9b775091bac377299665c2c839c8c94df8dcdc94",
+    "member_crc32": "169603b5",
+    "member_git_blob": "f095520e2b84109980daaaf2c3e4ac3ce3db4622",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r4.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15,
+      21
+    ],
+    "cases": 28,
+    "guard_returns": 10,
+    "live_entered_gold_helper": 18,
+    "qualified_return_values": 0,
+    "scope": "Actual gold helper entry; observer did not record return because enclosing GetExp early-return hook runs before nested return hook. All live cases then stopped at max gold helper. Do not claim clamp/cap actual matches from this run. Correct observer order, preserve exact prior rows."
+  },
+  "bag_adapter": {
+    "pr": 825,
+    "shared_candidate": "c6e285259f17977882ffcab9e785be570a9c71ba",
+    "shared_merge": "b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665",
+    "shared_tree": "3a9a6a4332be9b2fffddae1495a971fb05218713",
+    "tree_matches": true,
+    "final_shared_checks": 7,
+    "initial_broad_success": 34,
+    "initial_logging_failure_repaired": 48788797258,
+    "independent_pet_head": "9d096cc42b28aaa4f88e4ae06fa4a23ad1a87b3b",
+    "run": 48789956381,
+    "job": 150000078257,
+    "artifact_id": 16524609748,
+    "zip_bytes": 540,
+    "zip_sha256": "29ad257d44b543d7b4910e4ed735882b5b5dd9052d8372634c2165ed39f7f87b",
+    "member": "bag-differential.json",
+    "member_bytes": 1381,
+    "member_sha256": "e2c35cb410518bfdea773f60aee7ea7f1f3c9cd617b5059dcddf0155d5dd7617",
+    "member_crc32": "a749a354",
+    "member_git_blob": "1882f502b1a3621d242d8f368ac23d585308ef5d",
+    "report_path": "evidence/source-screen/recovered25-native-bag-differential-r1.json",
+    "download_verified": true,
+    "matches": 7,
+    "independent_regressions": 3,
+    "scope": "Version-scoped recovered25 raw slots 5..19, legacy default unchanged. Synthetic instantiated drops actual coordinator kill, finish and save/restore. Original native raw search only; no natural item generation or full native GetExpGold join.",
+    "repin_run": 48790439897,
+    "repin_head": "bac67debdd4e9aee146e8050fc225a472924081e",
+    "repin_success": true
+  },
+  "gold_return_stage": {
+    "head": "bac67debdd4e9aee146e8050fc225a472924081e",
+    "run": 48790439900,
+    "job": 150001756890,
+    "artifact_id": 16525590768,
+    "zip_bytes": 14055,
+    "zip_sha256": "15192f1bc07eb6ebd7cdc6d2c78c76a60b9e623cab73e49277f027619feb0b81",
+    "member": "native-getexpgold.json",
+    "member_bytes": 126425,
+    "member_sha256": "df88bf18425dc556fc6c9b7a20ddb3fd34915a335b56203110b2c8a69446ed09",
+    "member_crc32": "346a5e63",
+    "member_git_blob": "8b0abc067e080c027de7270a3005f7a15ef2ab5c",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r5.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15,
+      21,
+      28
+    ],
+    "cases": 28,
+    "guard_returns": 10,
+    "gold_helper_matches": 18,
+    "all_live_stop": {
+      "function": "CHAR_setInt",
+      "site": 5368461,
+      "field9": 9
+    },
+    "controls": {
+      "config_clamp": [
+        0,
+        100
+      ],
+      "numeric_field79_values": [
+        0,
+        1
+      ],
+      "max_gold": [
+        1000000,
+        2800000
+      ],
+      "level20_factor100_requested_gold": 2000
+    },
+    "scope": "Original gold clamp and maximum helper return values actually observed, 18/18. Requested setter arguments observed; no actual gold write, leveling, EXP award, payout, or official deployment claim. Numeric field79 meaning not independently qualified."
   }
 }
