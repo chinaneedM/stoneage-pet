@@ -135,13 +135,15 @@ jobs:
           r=json.loads(raw)
           assert r['original_loader_returned'] and r['lookup_matrix_verified'] and r['lookup_matrix_cases']==657
           c=r['continuation']
-          assert c['direct_caller_count']==len(c['direct_callers']) and c['direct_caller_count']>0
+          assert c['direct_caller_count']==len(c['direct_callers'])==2
+          assert c['native_guard_slices_verified'] and len(c['native_guard_slice_cases'])==33
           assert not c['native_round_readiness_verified'] and not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
-          print('ROUND_READINESS_SUMMARY',json.dumps({k:v for k,v in c.items() if k!='direct_callers'},sort_keys=True))
+          print('ROUND_READINESS_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('direct_callers','native_guard_slice_cases')},sort_keys=True))
           for v in c['direct_callers']:
               print('CALLER',json.dumps({k:x for k,x in v.items() if k!='context'},sort_keys=True))
               for row in v['context']:print('INS',json.dumps(row,sort_keys=True))
+          for v in c['native_guard_slice_cases']:print('GATE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-round-readiness',len(raw),hashlib.sha256(raw).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
