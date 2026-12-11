@@ -172,7 +172,43 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         "official_closures":0,"npc_locked":True}
 def derive(archive,exe,data,setup):
     return load(archive,exe,data,setup,continuation=continuation)
+
+def derive_exact_member(work):
+    # These target helpers do not access the skill table.  Keep the full
+    # loader path unchanged, and give this exact-member execution its own
+    # narrower provenance. Do not claim a new PETSKILL loader replay.
+    from collections import defaultdict
+    from types import SimpleNamespace
+    from unicorn import Uc,UC_ARCH_X86,UC_MODE_32
+    from unicorn.x86_const import UC_X86_REG_FPCW
+    from tools.pet_recovered25_exact_member_recovery import acquire
+    from tools.pet_recovered25_wild_birth_preflight import code_symbols
+    from tools.pet_recovered25_wild_birth_replay import map_image
+    exe,receipt=acquire(work)
+    raw=exe.read_bytes()
+    names=defaultdict(set);byname=defaultdict(set);starts=defaultdict(set);secs={}
+    for n,a,k,st,sec in code_symbols(raw):
+        names[a].add(n);byname[n].add(a);secs[a]=sec
+        if n.startswith("_") and (k&32 or st in (2,3)):starts[sec].add(a)
+    def window(n):
+        a,=byname[n];b=min(x for x in starts[secs[a]] if x>a)
+        assert 0<b-a<=65536
+        return a,b
+    cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
+    cpu.reg_write(UC_X86_REG_FPCW,0x037f)
+    return {"schema":"stoneage.pet.recovered25.target_adjust_exact_member.r1",
+        "exe_sha256":hashlib.sha256(raw).hexdigest(),"source_acquisition":receipt,
+        "skill_loader_executed_this_run":False,"full_archive_verified_this_run":False,
+        "continuation":continuation(cpu,SimpleNamespace(names=names),window,None,None,None,None),
+        "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup),sort_keys=True))
+    for k in ("archive","exe","data","setup","exact-member-work"):p.add_argument("--"+k,type=Path)
+    a=p.parse_args()
+    if a.exact_member_work is not None:
+        assert all(getattr(a,k) is None for k in ("archive","exe","data","setup"))
+        report=derive_exact_member(a.exact_member_work)
+    else:
+        assert all(getattr(a,k) is not None for k in ("archive","exe","data","setup"))
+        report=derive(a.archive,a.exe,a.data,a.setup)
+    print(json.dumps(report,sort_keys=True))
