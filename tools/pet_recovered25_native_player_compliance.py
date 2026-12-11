@@ -1,0 +1,114 @@
+"""Observe exact recovered25 player compliance on controlled raw records.
+
+Previous capture/quest native compliance evidence is pet-specific. Reuse
+only identical read-only native helper windows; new player side effects
+are bounded to selected actor work fields and HP/MP. Stop at other writes,
+unknown code or I/O. Do not simulate compliance or presume stat formulas.
+"""
+import argparse,hashlib,json,struct
+from collections import defaultdict
+from pathlib import Path
+from tools.pet_recovered25_exact_member_recovery import acquire
+from tools.pet_recovered25_wild_birth_preflight import code_symbols
+from tools.pet_recovered25_wild_birth_replay import map_image
+
+def derive(work):
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM
+    from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW
+    exe,source=acquire(work);raw=exe.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()=="d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+    prior_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r6.json").read_bytes()
+    assert hashlib.sha256(prior_raw).hexdigest()=="2ef53ef90f67522bf4b5d8ad26e5f8b043360b9ecc846661861a4d712afbe214"
+    prior=json.loads(prior_raw)
+    assert all(v["boundary"]==[{"args":[7,5926920,2909,9,0],"kind":"unqualified_call","names":["CHAR_complianceParameter"],"site":5368482,"target":4425792}] for v in prior["cases"][10:])
+    names=defaultdict(set);labels=defaultdict(set);starts=defaultdict(set)
+    for n,a,k,st,sec in code_symbols(raw):
+        label=n.lstrip("_");names[label].add((a,sec));labels[a].add(label)
+        if n.startswith("_") and (k&32 or st in (2,3)):starts[sec].add(a)
+    def window(k):
+        (lo,sec),=names[k];hi=min(x for x in starts[sec] if x>lo)
+        assert 0<hi-lo<=65536
+        return lo,hi
+    root="CHAR_complianceParameter";start,end=window(root);assert start==0x438840 and end<=0x4398e0
+    # Read-only helpers already used in the previous native actor/inventory
+    # evidence; do not admit a setter or an outbound/status callback.
+    allowed={root:(start,end)}
+    for k in ("CHAR_CHECKINDEX","CHAR_getInt","CHAR_getWorkInt","CHAR_getFlg","CHAR_getItemIndex",
+              "CHAR_getCharPointer","CHAR_CHECKITEMINDEX","CHAR_getCharPetElement","ITEM_CHECKINDEX"):
+        if len(names[k])==1:allowed[k]=window(k)
+    allowed["prior_char_check"]=(0x42d960,0x42d998)
+    reader=Uc(UC_ARCH_X86,UC_MODE_32);map_image(reader,raw)
+    cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+    contracts={}
+    for k,(lo,hi) in allowed.items():
+        body=bytes(reader.mem_read(lo,hi-lo));ins=list(cs.disasm(body,lo))
+        calls=[{"site":v.address,"return":v.address+v.size,"target":v.operands[0].imm,
+                "names":sorted(labels[v.operands[0].imm])} for v in ins
+                if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM]
+        contracts[k]={"start":lo,"end":hi,"body_sha256":hashlib.sha256(body).hexdigest(),"calls":calls}
+    POOL=0x20000000;STACK=0x21000000;ITEM=0x22000000;TOP=STACK+0x40000;STOP=STACK+0x3f000
+    STRIDE=0x24a4;WORK=0x1f74;N=10;SIZE=(N*STRIDE+4095)&~4095
+    rows=[]
+    # All numeric fixture values deliberately explicit; no assertion that
+    # these are a natural player creation record or historical attributes.
+    for actor in (1,4,7):
+        for variant,gold,base in (("baseline",100,[500,500,700,500,0]),("higher_stats",1000000,[900,800,700,600,0])):
+            cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
+            cpu.mem_map(POOL,SIZE);cpu.mem_map(STACK,TOP-STACK);cpu.mem_map(ITEM,0x1000)
+            def put(a,*v):cpu.mem_write(a,struct.pack("<"+"I"*len(v),*(i&0xffffffff for i in v)))
+            def read(a):return struct.unpack("<i",bytes(cpu.mem_read(a,4)))[0]
+            put(0x5ab500,N);put(0x6c63f0,POOL)
+            put(0x61b640,ITEM);put(0x61b650,1);put(0x61b630,0)
+            rec=POOL+actor*STRIDE;put(rec,1)
+            fixed={8:20,9:gold,10:20,11:20,54:1,58:100,79:0}
+            fixed.update(dict(zip(range(12,17),base)))
+            for k,v in fixed.items():put(rec+4+4*k,v)
+            for slot in range(20):put(rec+0x4c0+4*slot,-1)
+            for slot in range(5):put(rec+0x1cbc+4*slot,-1)
+            put(rec+WORK+83*4,-1)
+            before=bytes(cpu.mem_read(POOL,N*STRIDE));item_before=bytes(cpu.mem_read(ITEM,0x1000))
+            sp=STACK+0x30000;put(sp,STOP,actor,5926920,2909)
+            for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
+            boundary=[];writes=[];trace=[];error=None
+            def hook(m,a,n,_):
+                if not any(lo<=a and a+n<=hi for lo,hi in allowed.values()):
+                    cur=m.reg_read(UC_X86_REG_ESP)
+                    boundary.append({"kind":"unqualified_code","address":a,"names":sorted(labels[a]),"return_site":read(cur),
+                                     "args":[read(cur+4*i) for i in range(1,6)]});m.emu_stop();return
+                trace.append(a)
+            def write(m,access,a,n,v,_):
+                if STACK<=a and a+n<=TOP:return
+                # Strict physical field range, record-scoped. This admits
+                # observed derived fields but does not label them semantically.
+                if n==4 and ((rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0) or a in (rec+4+10*4,rec+4+11*4)):
+                    writes.append({"offset":a-rec,"before":read(a),"after":v&0xffffffff,"pc":m.reg_read(UC_X86_REG_EIP)});return
+                boundary.append({"kind":"unqualified_write","address":a,"size":n,"value":v,"pc":m.reg_read(UC_X86_REG_EIP)})
+                m.emu_stop()
+            hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write)]
+            try:cpu.emu_start(start,STOP,count=50000)
+            except Exception as exc:error=type(exc).__name__+": "+str(exc)
+            finally:
+                for h in hs:cpu.hook_del(h)
+            returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
+            after=bytes(cpu.mem_read(POOL,N*STRIDE))
+            changed=[]
+            for i in range(0,N*STRIDE,4):
+                old,new=struct.unpack_from("<I",before,i)[0],struct.unpack_from("<I",after,i)[0]
+                if old!=new:changed.append({"actor":i//STRIDE,"offset":i%STRIDE,"before":old,"after":new})
+            rows.append({"actor":actor,"variant":variant,"fixed_numeric_inputs":fixed,"empty_equipment_and_bag":True,
+                         "returned":returned,"return_value":cpu.reg_read(UC_X86_REG_EAX) if returned else None,
+                         "boundary":boundary,"error":error,"writes":writes,"changed_words":changed,
+                         "gold_before":gold,"gold_after":read(rec+4+9*4),"exp_before":100,"exp_after":read(rec+4+58*4),
+                         "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
+                         "other_actors_unchanged":all(v["actor"]==actor for v in changed),
+                         "executed_count":len(trace),"last_sites":trace[-15:]})
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r1","source":source,
+            "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),"contracts":contracts,"cases":rows,
+            "returns":sum(v["returned"] for v in rows),
+            "scope":"Actual player compliance root on explicit synthetic raw actor records, only prior read-only helper windows, selected work fields and HP/MP writes; unknown effects stop. No formula admission, native payout join or official claim.",
+            "official_closures":0,"npc_locked":True}
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()
+    print(json.dumps(derive(a.work),sort_keys=True))

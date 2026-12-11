@@ -1,0 +1,55 @@
+name: PET native player compliance frontier
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_player_compliance.py'
+      - '.github/workflows/pet-recovered25-native-player-compliance.yml'
+permissions:
+  contents: read
+jobs:
+  compliance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            research/recovered
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y unar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
+      - name: Observe native player compliance with strict record scope
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_player_compliance --work /tmp/sa25-compliance >/tmp/derived/native-player-compliance.json
+          python - <<'PY'
+          import json,hashlib,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-player-compliance.json').read_bytes();r=json.loads(raw)
+          print('COMPLIANCE_CONTRACT',json.dumps(r['contracts']['CHAR_complianceParameter'],sort_keys=True))
+          for v in r['cases']:print('COMPLIANCE_CASE',json.dumps(v,sort_keys=True))
+          print('COMPLIANCE_META',len(raw),hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(raw),3000):print('COMPLIANCE_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())
+          assert r['source']['member_verified'] and r['npc_locked'] and len(r['cases'])==6
+          assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
+          assert all(v['other_actors_unchanged'] and v['item_pool_unchanged'] and v['gold_before']==v['gold_after'] and v['exp_before']==v['exp_after'] for v in r['cases'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-player-compliance
+          path: /tmp/derived/native-player-compliance.json
+          if-no-files-found: error
