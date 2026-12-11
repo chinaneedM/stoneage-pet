@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / ".shared-governance"
 
 
-def derive(data, setup, exe):
+def derive(data, setup, exe, *, continuation=False):
     bound = ExtendedBasicSkillAI(data=data, setup=setup)
     boot = load_runtime_bootstrap_file(SHARED / "game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
     class SourceSpawnStack(_FakeStack):
@@ -61,7 +61,7 @@ def derive(data, setup, exe):
     byid={}
     for row in rows:byid.setdefault(row["id"],row)
     counts, outcomes, blocked=Counter(), Counter(), {}
-    case_results=[];negative_checks=[]
+    case_results=[];negative_checks=[];continuations=[];continuation_keys=set()
     for e in candidates:
         eid,sid,slot=e["enemy"],e["skill"],e["slot"]
         key=f"{eid}:{slot}"
@@ -153,6 +153,57 @@ def derive(data, setup, exe):
                 assert all(getattr(final,n)==0 for n in BASE_STATUS_NAME_BY_INDEX.values() if n!=name)
                 counter=getattr(final,name)
                 assert counter==0 if rng==100 else 0<=counter<=want_turn
+                if continuation and rng==1 and (sid,target) not in continuation_keys:
+                    # Only the authenticated six attack-only options enter this
+                    # probe. Keep the prior first-round report unchanged.
+                    corrected=replace(submission.setup_effects,defense_power=None)
+                    first_kwargs={**kwargs,"command_setup_effects_by_participant_id":{pid:corrected}}
+                    first=resolve_persistent_ordinary_round(state,**first_kwargs,
+                        status_application_rolls_by_attack_id={pid:1})
+                    assert first.after.hp_by_participant_id==result.after.hp_by_participant_id
+                    assert first.after.base_status_runtime_by_participant_id==result.after.base_status_runtime_by_participant_id
+                    current=first.after
+                    steps=[]
+                    initial_count=getattr(current.base_status_runtime_by_participant_id[victim].status,name)
+                    assert 0<initial_count<=want_turn
+                    wait_kwargs=dict(commands={k:BattleCommand(BATTLE_COM_WAIT) for k in ("player","pet:0",pid)},
+                        initiative_random_subtracts=kwargs["initiative_random_subtracts"],
+                        profiles=profiles,attack_rolls={},defense_profile="newpower_70pct",
+                        tie_break_order=kwargs["tie_break_order"],
+                        base_status_rolls_by_participant_id=kwargs["base_status_rolls_by_participant_id"])
+                    for expected in range(initial_count-1,-1,-1):
+                        prior=current
+                        runtime_before=prior.base_status_runtime_by_participant_id[victim]
+                        follow=resolve_persistent_ordinary_round(prior,**wait_kwargs)
+                        current=follow.after
+                        tick,=[ev.status_tick_resolution for ev in follow.round.events
+                            if ev.participant_id==victim and ev.status_tick_resolution is not None]
+                        assert tick.status_before==runtime_before.status
+                        assert tick.status_after==current.base_status_runtime_by_participant_id[victim].status
+                        assert getattr(tick.status_after,name)==expected
+                        assert current.turn==prior.turn+1
+                        assert tick.can_move_before_decrement==(name not in ("stone","sleep"))
+                        assert tick.can_move_after_tick==(name not in ("stone","sleep") or expected==0)
+                        assert tick.command_override==("none" if name in ("stone","sleep") else None)
+                        assert tick.poison_damage==(1 if name=="poison" and expected>0 else 0)
+                        assert current.hp_by_participant_id[victim]==prior.hp_by_participant_id[victim]-tick.poison_damage
+                        assert (name in tick.expired_statuses)==(expected==0)
+                        if name=="drunk" and expected==0:
+                            assert tick.work_quick_after==2*runtime_before.work_quick
+                        steps.append({"before":expected+1,"after":expected,"turn":current.turn,
+                            "can_move_before":tick.can_move_before_decrement,
+                            "can_move_after":tick.can_move_after_tick,"override":tick.command_override,
+                            "poison_damage":tick.poison_damage,"expired":list(tick.expired_statuses)})
+                    assert getattr(current.base_status_runtime_by_participant_id[victim].status,name)==0
+                    again=resolve_persistent_ordinary_round(current,**first_kwargs,
+                        status_application_rolls_by_attack_id={pid:1})
+                    ev,=[ev for ev in again.round.events if ev.participant_id==pid and ev.command1==BATTLE_COM_S_STATUSCHANGE]
+                    assert ev.status_application_resolution.check.success
+                    assert ev.status_application_resolution.turn_written==want_turn
+                    continuations.append({"skill":sid,"enemy":eid,"target":target,"status":name,
+                        "first_counter":initial_count,"steps":steps,"reapplied_after_expiry":True,
+                        "attack_only_callback_setup":True})
+                    continuation_keys.add((sid,target))
                 counts[str(sid)]+=1;outcomes["success" if rng==1 else "failure"]+=1
                 case_results.append({"enemy":eid,"slot":e["slot"],"skill":sid,"target":target,
                     "draws":draw,"status":name,"source_turn":turn,"status_roll":rng,
@@ -161,7 +212,10 @@ def derive(data, setup, exe):
                     "command3":command.command3,"attack_setup":submission.setup_effects.attack_power,
                     "defense_setup":submission.setup_effects.defense_power})
     assert not blocked and len(case_results)==320 and outcomes=={"success":160,"failure":160}
+    if continuation:assert len(continuations)==12 and len(continuation_keys)==12
     return {"schema":"stoneage.pet.recovered25.status_skill_source_preflight.r1",
+        "persistent_status_continuation_cases":continuations,
+        "persistent_status_continuation_checked":continuation,
         "candidate_slots":80,"candidate_variants":73,"rounds":case_results,
         "round_counts":dict(counts),"outcomes":dict(outcomes),"negative_checks":negative_checks,
         "controlled_combat_profile":True,"native_callback_setup_verified":False,
@@ -171,4 +225,5 @@ def derive(data, setup, exe):
 if __name__=="__main__":
     p=ArgumentParser()
     for k in ("data","setup","exe"):p.add_argument("--"+k,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.data,a.setup,a.exe),sort_keys=True))
+    p.add_argument("--continuation",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.data,a.setup,a.exe,continuation=a.continuation),sort_keys=True))

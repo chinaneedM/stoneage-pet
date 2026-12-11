@@ -127,7 +127,7 @@ jobs:
           test "${#files[@]}" = 1
           server="$(dirname "${files[0]}")"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_status_skill_source_probe --data "$server/data" --setup "$server/setup.cf" --exe "${files[0]}" >/tmp/derived/status-skill-source.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_status_skill_source_probe --data "$server/data" --setup "$server/setup.cf" --exe "${files[0]}" --continuation >/tmp/derived/status-skill-source.json
           python3 - <<'PY'
           import hashlib,json
           from pathlib import Path
@@ -136,6 +136,8 @@ jobs:
           print('STATUS_SUMMARY',json.dumps({k:v for k,v in r.items() if k!='rounds'},sort_keys=True))
           assert len(r['rounds'])==320 and r['candidate_slots']==80 and r['candidate_variants']==73
           assert r['new_admissions']==0 and not r['native_callback_setup_verified']
+          assert len(r['persistent_status_continuation_cases'])==12 and r['persistent_status_continuation_checked']
+          assert not r['active_status_ai_continuation_verified']
           print('PET_ARCHIVE_META status-skill-source',len(raw),hashlib.sha256(raw).hexdigest())
           PY
       - uses: actions/upload-artifact@v4
