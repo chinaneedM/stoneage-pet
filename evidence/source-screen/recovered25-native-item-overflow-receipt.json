@@ -1,9 +1,9 @@
 {
   "schema": "stoneage.pet.native_item_overflow.receipt.r1",
   "date": "2026-12-11",
-  "status": "NATIVE_AND_CANDIDATE_DIFFERENTIAL_VERIFIED_SHARED_GATE_PENDING",
+  "status": "SHARED_ACCEPTED_PET_FINAL_REPIN_PENDING",
   "pr": 722,
-  "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+  "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "baseline": {
     "head": "08c86523d46c3094c97362ec3bedf8095ecf29ca",
     "run": 48776502600,
@@ -27,7 +27,7 @@
     "stop_return_site": 5383354
   },
   "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
-  "next": "Finish all latest exact-head shared PR824 checks (at checkpoint one returned workflow still pending; other check runs show in-progress/cancelled, resolve per workflow latest actual attempt before merge). Verify main unchanged, merge only after applicable checks accepted. Repin PET PR722 to exact accepted shared main and rerun final checks; preserve 19 native, 27 release, 11+8 core, seven two-kill results. Next exact recovered25 GetExpGold final inventory delivery only; reuse prior descendant same-item finish/capacity receipts and native item loader, release and EXP helpers. No official, sparse-import, full persistent scan or NPC admission.",
+  "next": "Final PET #722 exact head checks with accepted shared main pin; confirm complete unchanged native archive and differential. Merge only on successful checks and unchanged base. Then exact Recovered25 GetExpGold inventory delivery seam, preserve historical descendant prior receipts and native item helpers; no repeated descendant tests or speculative production widening.",
   "official_closures": 0,
   "npc_locked": true,
   "attempts": [
@@ -124,7 +124,7 @@
     "baseline": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
     "head": "349543a6729e4e4216362ddc5fd8ff877f37179b",
     "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
-    "status": "CANDIDATE_DIFFERENTIAL_VERIFIED_FINAL_GATE_PENDING",
+    "status": "ACCEPTED",
     "production_dependency_activated": false,
     "regression": {
       "run": 48779868093,
@@ -137,7 +137,26 @@
       ],
       "new_test": "test_two_ordinary_kills_keep_revivable_history_and_overflow_once"
     },
-    "independent_differential": "success"
+    "independent_differential": "success",
+    "integration": {
+      "merge": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+      "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
+      "tree_matches_candidate": true,
+      "latest_exact_head_workflows_success": 37,
+      "superseded_cancelled_push_runs": [
+        48779861661,
+        48779861415,
+        48779861367,
+        48779861374
+      ],
+      "successful_same_workflow_pr_runs": [
+        48779868193,
+        48779868006,
+        48779868149,
+        48779868105
+      ],
+      "independent_pet_run": 48779936401
+    }
   },
   "differential": {
     "head": "a9aa2b53280d7af684d9bbf2fc022d9aa4daa818",

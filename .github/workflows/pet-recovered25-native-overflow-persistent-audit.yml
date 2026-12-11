@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinaneedM/stoneage-rebuild
-          ref: 349543a6729e4e4216362ddc5fd8ff877f37179b
+          ref: fba9eaff41f76262eb1281de695fcbb9b7da7e1d
           path: .shared-governance
           sparse-checkout: |
             tools
@@ -34,7 +34,7 @@ jobs:
       - name: Compare native overflow against core and two-kill persistent model
         run: |
           set -euo pipefail
-          test "$(git -C .shared-governance rev-parse HEAD)" = "349543a6729e4e4216362ddc5fd8ff877f37179b"
+          test "$(git -C .shared-governance rev-parse HEAD)" = "fba9eaff41f76262eb1281de695fcbb9b7da7e1d"
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_overflow_persistent_audit >/tmp/derived/overflow-differential.json
           python - <<'PY'
