@@ -102,7 +102,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             if follow_index and post:
                 index_trace.append(addr)
                 if addr in (index_fall,index_skip):
-                    index_outcome="invalid" if addr==index_skip else "valid"
+                    index_outcome="valid" if addr==index_skip else "invalid"
                     m.emu_stop();return
                 if addr==0x42ddc0:
                     sp=m.reg_read(UC_X86_REG_ESP)
@@ -421,6 +421,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         followed.append({"case":v,"matched":matches,"expected_index":"invalid"})
     assert len(followed)==57
     # Both exact compare/branch slices, independent of the battle layout.
+    # JNE takes the in-range branch: SETL and the high bit of NOT(index)
+    # are ANDed. The fallthrough is the out-of-range path, not permission.
     # The native global is the controlled battle-table count, not an
     # invented production battle instance or flag.
     slice_results=[]
@@ -443,8 +445,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     try:cpu.emu_start(start,0,count=32)
                     finally:cpu.hook_del(token)
                     wanted=0<=index<count
-                    assert cpu.reg_read(UC_X86_REG_EIP)==(fall if wanted else skip)
-                    assert trace[-1]==(fall if wanted else skip)
+                    assert cpu.reg_read(UC_X86_REG_EIP)==(skip if wanted else fall)
+                    assert trace[-1]==(skip if wanted else fall)
                     slice_results.append({"start":start,"count":count,"index":index,
                         "valid":wanted,"trace":trace})
     finally:
