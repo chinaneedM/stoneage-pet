@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_item_overflow.receipt.r1",
   "date": "2026-12-11",
-  "status": "VERIFIED_BOUNDED_STOP_STAGE2_PENDING",
+  "status": "VERIFIED_BRANCH_SPLIT_STAGE3_PENDING",
   "pr": 722,
   "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
   "baseline": {
@@ -27,7 +27,7 @@
     "stop_return_site": 5383354
   },
   "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
-  "next": "Stage2: run one acquisition, independent baseline and stage2 emulators using the same authenticated member; compare 16 prior baseline cases and all 89 historical rows. Inspect exact next boundary.",
+  "next": "Stage3 test original release and third RNG with narrow item pool and explicit inventory scan, independent replay of 89 prior plus 16+16 probe cases. If complete, compare exact native buffer, release identities and draw sequence against shared core/full reachable persistent state; retain sparse limitation. No final inventory delivery or whole-scan admission.",
   "official_closures": 0,
   "npc_locked": true,
   "attempts": [
@@ -38,5 +38,40 @@
       "conclusion": "failure",
       "cause": "Second CLI invocation tried to extract into existing /tmp/sa25-member/member; no stage2 result. Reuse one acquired exact member and instantiate separate native emulators for baseline and stage2; preserve all baseline comparisons."
     }
-  ]
+  ],
+  "stage2": {
+    "head": "9ab7ccfd8ac74472eab028387a188d522db5f380",
+    "run": 48778175973,
+    "job": 149959394197,
+    "artifact_id": 16518313888,
+    "zip_bytes": 3323,
+    "zip_sha256": "233afec198cb92b25ab7dc94eb6bcfb7221bc6026f37ee25872c6d893fbbe6e6",
+    "member": "native-overflow.json",
+    "member_bytes": 76382,
+    "member_sha256": "92449dfb7c8294210ff9be364547d7ee7536afc922edcecbbe1cfb2e55b218f3",
+    "member_crc32": "584f17c3",
+    "member_git_blob": "1057c4f41f9971de57b57b3787b44819eca96995",
+    "report_path": "evidence/source-screen/recovered25-native-item-overflow-probe-r2.json",
+    "download_verified": true,
+    "baseline_probe_rows_replayed": 16,
+    "cases": 16,
+    "returned": 0,
+    "discard_call_count": 8,
+    "discard_return_site": 5384686,
+    "slot_rng_call_count": 8,
+    "slot_rng_return_site": 5383431
+  },
+  "native_release_dependency": {
+    "path": "evidence/source-screen/recovered25-native-item-pool.json",
+    "blob": "72d7a661e3564861ffeb55a08dea75e5ba9f2e46",
+    "body_sha256": "d91a76101e239bb135f9e8a3e89c5a850da1079326515221b9416d5464998435",
+    "stride": 1924,
+    "previous_scope": "Native release unreferenced with controlled zero player count. Stage3 uses explicit 10-record accessor fixture and permits only known item flag, owner and counter writes; no claim of live original player or real ownership."
+  },
+  "shared_scope_review": {
+    "model": "tools/stoneage_battle_core_model.py",
+    "blob": "747494952b257edebdce956370697186c6d8efb5",
+    "persistent_model_blob": "ded376874ccdfe74bb361507d0bbdad65065cdf9",
+    "finding": "Current persistent buffers start empty and store compact item tuples; allocation appends or replaces, no sparse slot generation in reviewed ordinary path. Sparse native test is meaningful evidence, but not by itself a reachable model defect. Existing later-source payout and ticket receipts fe8be8a51ab084dad8f70b6e267801ab4d954bf4 and 1b9867fe7e732be3a08d609632ec6338dacfc136 already cover descendant native delivery/overflow; do not repeat."
+  }
 }

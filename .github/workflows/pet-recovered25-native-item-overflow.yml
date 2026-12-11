@@ -38,19 +38,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_addexpitem --work /tmp/sa25-member --overflow-stage2 >/tmp/derived/native-overflow.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_addexpitem --work /tmp/sa25-member --overflow-stage3 >/tmp/derived/native-overflow.json
           python - <<'PY'
           import hashlib,json,base64
           from pathlib import Path
           raw=Path('/tmp/derived/native-overflow.json').read_bytes();r=json.loads(raw)
           assert r['source']['member_verified'] and r['retained_rows']==89 and r['npc_locked']
           assert r['baseline_probe_rows_replayed']==16
-          assert r['schema']=='stoneage.pet.recovered25.native_item_overflow_probe.r2' and r['controlled_overflow_rng_return_site']==5383354
-          assert len(r['cases'])==16 and len({v['key'] for v in r['cases']})==16
+          assert r['schema']=='stoneage.pet.recovered25.native_item_overflow_probe.r3' and r['controlled_overflow_rng_return_site']==5383354 and r['stage2_probe_rows_replayed']==16
+          assert len(r['cases'])==19 and len({v['key'] for v in r['cases']})==19
           for v in r['cases']:
               assert not v['error'] and (v['returned'] or v['boundary'])
               assert v['pet_loot']==[-1]*3
-              print('OVERFLOW_CASE',json.dumps({k:v[k] for k in ('key','returned','boundary','item_case','item_inventory_after','item_detaches','item_rng','owner_loot','pet_loot','owner_pending_exp','pet_pending_exp','writes','repeat')},sort_keys=True))
+              print('OVERFLOW_CASE',json.dumps({k:v[k] for k in ('key','returned','boundary','item_case','item_inventory_after','item_detaches','item_rng','owner_loot','pet_loot','owner_pending_exp','pet_pending_exp','writes','repeat','release_events','release_writes','item_pool_after')},sort_keys=True))
           print('OVERFLOW_SUMMARY',len(r['cases']),sum(v['returned'] for v in r['cases']))
           print('OVERFLOW_META',len(raw),hashlib.sha256(raw).hexdigest())
           for i in range(0,len(raw),3000):print('OVERFLOW_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())
