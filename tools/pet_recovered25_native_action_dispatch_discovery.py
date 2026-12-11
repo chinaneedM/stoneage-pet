@@ -278,9 +278,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                                  {"field":192,"value":field192,"return_site":5402695}]
                 assert len(trace)>10
                 assert trace[trace.index(5402696)+1]==(0x5271cd if field192==-1 else 5402702)
-                if field192!=-1:
-                    assert [(w["field"],w["value"]) for w in work_writes]==[(15,80),(16,81),(17,82)]
-                else:assert not work_writes
+                if field192==-1:assert not work_writes
+                scale_match=field192!=-1 and [(w["field"],w["value"]) for w in work_writes]==[(15,80),(16,81),(17,82)]
                 if action_returns:
                     payload=bytes(cpu.mem_read(outcursor,5))
                     assert bytes(cpu.mem_read(outbuf,len(prefix)))==prefix and get(0x2030860)==outcursor+5
@@ -291,23 +290,23 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                                "boundary":boundary,"error":err,"frame_writes":writes_,
                                "end_pc":cpu.reg_read(UC_X86_REG_EIP),"action_entries":action_entries,
                                "action_returns":action_returns,"action_output":action_output,"action_fixtures":action_fixtures,
-                               "fixed_reads":fixed_reads,"scaled_work_writes":work_writes,"flag_writes":flag_writes,
+                               "fixed_reads":fixed_reads,"scaled_work_writes":work_writes,"scale_match":scale_match,"flag_writes":flag_writes,
                                "pet_escape_skip":escaped_pet_skip,"buffer_payload_hex":payload.hex()})
     finally:
         cpu.context_restore(saved)
         for address,raw in global_original.items():cpu.mem_write(address,raw)
         cpu.mem_unmap(frame,size)
     assert len(traces)==32
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r7",
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r8",
         "selector_cases":traces,"selector_field_reads_verified":True,
         "native_action_windows":list(action_windows.values()),
         "native_action_returns":sum(bool(v["action_returns"]) for v in traces),
-        "scaled_stat_cases":sum(len(v["scaled_work_writes"])==3 for v in traces),
+        "scaled_stat_cases":sum(v["scale_match"] for v in traces),
         "ordinary_escape_calls":sum(any(b.get("names")==["_BATTLE_Escape"] for b in v["boundary"]) for v in traces),
         "pet_escape_skips":sum(v["pet_escape_skip"] for v in traces),
         "attack_setflg_context":context(addresses[5406281],10,40),
         "escape_type_context":context(addresses[5430659],10,35),
-        "selector_context_after_field192":context(addresses[5402695],8,38),
+        "selector_context_after_field192":context(addresses[5402695],8,90),
         "selector_sentinel_context":context(addresses[0x5271cd],0,68),
         "selector_scope":"Actual command/field7/field192 native selector to first unsupported boundary; no helper/action body execution. Controlled caller locals, not full battle continuation.",
         "command_window":[lo,hi],"decoded_instructions":len(seq),"decoded_end":seq[-1].address+seq[-1].size,

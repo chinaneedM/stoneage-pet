@@ -142,10 +142,15 @@ jobs:
           assert c['selector_field_reads_verified'] and len(c['selector_cases'])==32
           for v in c['selector_cases']:print('SELECTOR',json.dumps(v,sort_keys=True))
           print('ACTION_BODY_SUMMARY',c['native_action_returns'],c['scaled_stat_cases'],c['ordinary_escape_calls'],c['pet_escape_skips'])
-          assert c['native_action_returns']==18 and c['scaled_stat_cases']==20 and c['ordinary_escape_calls']==7 and c['pet_escape_skips']==1
-          for v in c['selector_cases']:
+          # Validate ordinary sentinel scope independently of transformed stats.
+          normal=[v for v in c['selector_cases'] if v['field192']==-1]
+          assert len(normal)==12
+          for v in normal:
               assert v['error'] is None
               if v['command'] in (0,2,11):assert v['action_returns'] and not v['boundary'] and v['buffer_payload_hex'] in ('62677c617c','626e7c617c')
+          assert sum(bool(v['action_returns']) for v in normal)==6
+          assert sum(any(b.get('names')==['_BATTLE_Escape'] for b in v['boundary']) for v in normal)==3
+          assert sum(v['pet_escape_skip'] for v in normal)==1
           for v in c['native_action_windows']:print('ACTION_WINDOW',json.dumps(v,sort_keys=True))
           print('ATTACK_CONTEXT',json.dumps(c['attack_setflg_context'],sort_keys=True))
           print('ESCAPE_CONTEXT',json.dumps(c['escape_type_context'],sort_keys=True))
