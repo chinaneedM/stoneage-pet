@@ -44,6 +44,23 @@ jobs:
           from pathlib import Path
           raw=Path('/tmp/derived/native-addexpitem.json').read_bytes();r=json.loads(raw)
           assert r['source']['member_verified'] and len(r['cases'])==53 and r['prior_gate_matches']==14 and r['npc_locked']
+          pve=r['cases'][30:]
+          assert len(pve)==23 and all(v['expected_pending_exp']==v['observed_pending_exp'] for v in pve)
+          assert sum(v['returned'] for v in pve)==12
+          kills=[v for v in pve if '_slot5_level' in v['key']]
+          assert len(kills)==10
+          for v in kills:
+              assert v['returned'] and v['return_value']==0 and not v['boundary']
+              assert v['observed_kill_count']==1 and v['enemy_exp_after']==0 and v['death_flag8_after']['8']==1
+              assert [(x['actor'],x['field'],x['kind']) for x in v['mutations']]==[(9,77,'work'),(9,45,'int'),(8,58,'native_record'),(8,8,'flag'),(8,40,'int')]
+              assert v['mutations'][-1]['after']==1
+          negatives=[v for v in pve if v['key'] in ('pve_pet_hp500_flag0_risk1','pve_pet_hp0_flag1_risk1')]
+          assert len(negatives)==2 and all(v['returned'] and not v['mutations'] and v['observed_kill_count']==0 for v in negatives)
+          owner=[v for v in pve if '_slot0_level' in v['key']]
+          assert len(owner)==10 and all(not v['returned'] and v['boundary'][0]['function']=='BATTLE_getRidePet' and v['boundary'][0]['args'][:2]==[7,87] for v in owner)
+          risk=next(v for v in pve if v['key']=='pve_pet_hp0_flag0_risk0')
+          assert not risk['returned'] and risk['boundary'][0]['names']==['CHAR_PetAddVariableAi'] and risk['boundary'][0]['args'][:2]==[9,1]
+          print('PVE_ACCEPTANCE',len(pve),len(kills),len(negatives),len(owner))
           print('PROFIT_SUMMARY',r['returned_count'],r['boundary_count'])
           for name,v in r['windows'].items():print('PROFIT_WINDOW',json.dumps({'name':name,'start':v['start'],'end':v['end'],'sha256':v['sha256'],'calls':v['calls']},sort_keys=True))
           for v in r['cases']:

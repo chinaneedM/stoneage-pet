@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_addexpitem.receipt.r1",
   "date": "2026-12-11",
-  "status": "R1_R2_VERIFIED_PVE_CANDIDATE_PENDING",
+  "status": "R1_R2_R3_NATIVE_REWARD_EVIDENCE_VERIFIED_PENDING_FINAL_ARCHIVE",
   "pr": 718,
   "r1": {
     "head": "45972a92648cc5e401852b5294be7a2a7083a92e",
@@ -74,5 +74,83 @@
     "reference_battle_c_blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c",
     "scope": "Side types 0/1, slot0 owner and slot5 pet both sides, ordinary non-special template 88, level gaps, no items, controlled risk word, native setMaxExp and normal-death helper, no production admission. Reference source informs fixtures only; original binary determines outputs."
   },
-  "next": "Run R3 source-shaped PvE controls; verify actual pending EXP and kill-count writes, enemy EXP consumption and death flag/normal-death tail, record unadmitted branches. Do not equate return with full settlement; retain original R1/R2. PET ACTIVE NPC LOCKED."
+  "next": "Finish owner no-ride field87 and risk-on pet requested variable AI helper with exact native execution; then same-state repeated call, pet item owner mapping, and bounded persistent whole-scan pet-recipient differential. Do not broaden production before all relevant evidence gates. PET ACTIVE NPC LOCKED.",
+  "r3": {
+    "head": "cf0a534f1e001829c6ce72ab676258bd8e84db45",
+    "run": 48763160373,
+    "job": 149908009990,
+    "prior_rows_exact": true,
+    "artifact": {
+      "id": 16511173672,
+      "zip_bytes": 13923,
+      "zip_sha256": "e257f708c5bf346a55a4fc1ef948dc0461f921511391fdb29ca537b3cccce2b0",
+      "member": "native-addexpitem.json",
+      "member_bytes": 308687,
+      "member_sha256": "be980afb36ed43058e618ae68182693ff23e6c31fc2ef453b380062ddeadd304",
+      "member_crc32": "a668df12",
+      "member_git_blob": "d0ebcde9dd68c79397d8aa2efd947f7b124877a1",
+      "report_path": "evidence/source-screen/recovered25-native-addexpitem-r3.json",
+      "download_verified": true
+    },
+    "pve_cases": 23,
+    "pending_exp_matches": 23,
+    "full_returns": 12,
+    "full_pet_kill_returns": 10,
+    "no_mutation_controls": 2,
+    "player_ride_field87_boundary": 10,
+    "normal_risk_pet_loyalty_boundary": 1,
+    "level_gap_expected_and_observed": [
+      [
+        0,
+        100
+      ],
+      [
+        5,
+        100
+      ],
+      [
+        6,
+        93
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        20,
+        1
+      ]
+    ],
+    "pet_kill_order": [
+      [
+        "recipient_work77",
+        "award"
+      ],
+      [
+        "recipient_int45",
+        1
+      ],
+      [
+        "enemy_int58_native",
+        0
+      ],
+      [
+        "enemy_flag8",
+        1
+      ],
+      [
+        "enemy_int40",
+        1
+      ]
+    ],
+    "normal_risk_requested_ai_delta": 1,
+    "scope": "Original AddExpItem and executed native index/no-ride/Pet_Check_Die/normal-death/setMaxExp bodies under source-shaped numeric fixtures, both sides. Controlled CHAR external accessors and no items; current EXP not credited, only pending reward. Ordinary non-special template, no-risk for full pet kill paths. 10 player and 1 risk-on pet paths stop after EXP and kill increment; do not claim full settlement there. No item transfer, repeated-call same-state execution, ultimate or production binder admission."
+  },
+  "superseded_attempt": {
+    "head": "d773718d7c83402656233d6e6945942c24d70f42",
+    "run": 48763094161,
+    "job": 149907784425,
+    "conclusion": "failure",
+    "cause": "Compared Python numeric dictionary keys to JSON string keys; corrected with JSON roundtrip, retained all 30 rows exactly."
+  }
 }
