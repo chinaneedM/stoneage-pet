@@ -74,7 +74,7 @@
     "reference_battle_c_blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c",
     "scope": "Side types 0/1, slot0 owner and slot5 pet both sides, ordinary non-special template 88, level gaps, no items, controlled risk word, native setMaxExp and normal-death helper, no production admission. Reference source informs fixtures only; original binary determines outputs."
   },
-  "next": "Accept exact final R4 regression gates, then test native item routing to paired owner versus pet EXP and repeated reward prevention; evaluate bounded production adapter after evidence and shared model comparisons. PET ACTIVE NPC LOCKED.",
+  "next": "Independent actual persistent round differential for shared #823 no-risk flag forwarding, baseline five mismatches expected, candidate eight matches expected. Item routing remains open; no production whole-scan pet admission. PET ACTIVE NPC LOCKED.",
   "r3": {
     "head": "cf0a534f1e001829c6ce72ab676258bd8e84db45",
     "run": 48763160373,
@@ -200,6 +200,17 @@
     "pet_delta_equal_or_higher": 1,
     "upper_clamp": 10000,
     "lower_boundary_increment_observed": true,
-    "scope": "Original native AddExpItem, exact no-ride and variable-AI helper body, native EXP reset and normal-death helper. Controlled numeric actor field reads and writes, no items; repeated call on same retained dictionaries, battle and character memory, no mutation or battle/list write. Positive hidden AI increment only; lower clamp itself not tested. Not display loyalty, live full game, item/ultimate or production admission."
+    "scope": "Original native AddExpItem, exact no-ride and variable-AI helper body, native EXP reset and normal-death helper. Controlled numeric actor field reads and writes, no items; repeated call on same retained dictionaries, battle and character memory, no mutation or battle/list write. Positive hidden AI increment only; lower clamp itself not tested. Not display loyalty, live full game, item/ultimate or production admission.",
+    "integration": {
+      "status": "ACCEPTED",
+      "final_head": "d803e93a9a0534924aa7fe0f1b09932d55946864",
+      "merge": "5430b9ba1d7e2209da887e797171df16f5f9adfb",
+      "tree": "f9ccd0ccf371760859e5cfc6b2d5d246942cf36f",
+      "tree_matches_candidate": true,
+      "exact_head_runs": [
+        48772302342,
+        48772302412
+      ]
+    }
   }
 }

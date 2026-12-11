@@ -1,0 +1,60 @@
+name: PET persistent native profit differential
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_persistent_profit_audit.py'
+      - '.github/workflows/pet-recovered25-persistent-profit-audit.yml'
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: baseline
+            pin: cb52c62facd214b8dba31c7b8eb55eea77fbc216
+            arg: --expect-baseline
+          - label: candidate
+            pin: a126b8eb619b88cf9365eec7cd90b36ee3bb1dc3
+            arg: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: ${{ matrix.pin }}
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare exact native reward against persistent round
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "${{ matrix.pin }}"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_persistent_profit_audit ${{ matrix.arg }} >/tmp/derived/native-profit-differential.json
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-profit-differential.json').read_bytes()
+          print('PROFIT_DIFF_REPORT',raw.decode().strip())
+          print('PROFIT_DIFF_META',len(raw),hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-profit-differential-${{ matrix.label }}
+          path: /tmp/derived/native-profit-differential.json
+          if-no-files-found: error
