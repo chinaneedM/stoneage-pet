@@ -95,7 +95,47 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             cases.append(run({key:1}))
             if cases[-1]["returned"] and cases[-1]["eax"]!=baseline["eax"]:
                 cases.append(run({key:2}))
-    return {"schema":"stoneage.pet.recovered25.native_status_mobility_probe.r1",
+    # Exact first-pass accepted function identity. No admission of new
+    # executable regions: these further functions are disassembled, not run.
+    assert (lo,hi)==(5376080,5376272)
+    assert hashlib.sha256(body).hexdigest()=="a4fde3612b86af397e022aa852d38c97669a621b0d4ed908f6ab5ebbca54316c"
+    assert fields==[("CHAR_getWorkInt",f) for f in (42,43,44,49)]
+    from itertools import product
+    matrix=[]
+    for values in product((0,1),repeat=4):
+        v=run(dict(zip(fields,values)))
+        assert v["returned"] and v["eax"]==int(not any(values))
+        matrix.append(v)
+    signed_probes=[run({key:-1}) for key in fields]
+    assert all(v["returned"] for v in signed_probes)
+    # Find the exact native routines that can establish field semantics.
+    # Record only getter/setter call sites and bounded argument context.
+    semantic_inventory={}
+    symbols=sorted({n for names in obs.names.values() for n in names
+        if n.startswith("_BATTLE_") and any(k in n.lower() for k in
+          ("status","canmove","poison","paralysis","sleep","stone","sars","freeze","wakeup"))})
+    assert len(symbols)<128
+    for label in symbols:
+        try:a,b=window(label)
+        except (KeyError,ValueError,AssertionError):continue
+        raw=bytes(cpu.mem_read(a,b-a))
+        seq=list(cs.disasm(raw,a))
+        refs=[]
+        for i,ins in enumerate(seq):
+            if ins.mnemonic!="call" or ins.operands[0].type!=X86_OP_IMM:continue
+            target=ins.operands[0].imm
+            names=sorted(obs.names.get(target,()))
+            if not any(n.lstrip("_") in ("CHAR_getWorkInt","CHAR_setWorkInt","BATTLE_CanMoveCheck",
+                "BATTLE_StatusAttackCheck","BATTLE_StatusSeq","BATTLE_StatusChange") for n in names):continue
+            # Arguments may be dynamic; these are literal instruction
+            # contexts, NOT automatically inferred field identities.
+            refs.append({"site":ins.address,"names":names,"context":[
+                [q.address,q.mnemonic,q.op_str] for q in seq[max(0,i-8):i]]})
+        if refs:semantic_inventory[label]={"start":a,"end":b,
+            "sha256":hashlib.sha256(raw).hexdigest(),"calls":refs}
+    return {"schema":"stoneage.pet.recovered25.native_status_mobility_probe.r2",
+        "mobility_boolean_matrix":matrix,"signed_counter_probes":signed_probes,
+        "semantic_inventory":semantic_inventory,"status_symbol_names":symbols,
         "function":{"start":lo,"end":hi,"sha256":hashlib.sha256(body).hexdigest(),"calls":calls},
         "case_count":len(cases),"cases":cases,"baseline_fields":[list(x) for x in fields],
         "all_returned":all(x["returned"] for x in cases),

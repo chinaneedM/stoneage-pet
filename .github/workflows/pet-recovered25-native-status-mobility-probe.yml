@@ -139,7 +139,12 @@ jobs:
           assert not c['native_field_status_mapping_verified'] and not c['native_status_tick_verified']
           assert not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
-          print('MOBILITY_SUMMARY',json.dumps({k:v for k,v in c.items() if k!='cases'},sort_keys=True))
+          assert len(c['mobility_boolean_matrix'])==16 and len(c['signed_counter_probes'])==4
+          assert c['all_returned'] and c['case_count']==9
+          print('MOBILITY_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','semantic_inventory','mobility_boolean_matrix','signed_counter_probes')},sort_keys=True))
+          print('SIGNED',json.dumps(c['signed_counter_probes'],sort_keys=True))
+          for label,v in c['semantic_inventory'].items():
+              print('SEMANTIC_INVENTORY',label,v['start'],v['end'],len(v['calls']))
           for v in c['cases']:
               print('CASE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-status-mobility',len(raw),hashlib.sha256(raw).hexdigest())
