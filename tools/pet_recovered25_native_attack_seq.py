@@ -57,7 +57,7 @@ def derive(workdir):
         windows[n]={"start":a,"end":b,"sha256":hashlib.sha256(body).hexdigest(),
             "calls":calls,"absolute_operands":absolute,
             "instructions":[[q.address,q.mnemonic,q.op_str] for q in ins] if n in
-            ("BATTLE_AttackSeq","BATTLE_DamageCalc","BATTLE_GuardAdjust") else []}
+            ("BATTLE_AttackSeq","BATTLE_DamageCalc","BATTLE_GuardAdjust","BATTLE_GetAttr","BATTLE_AttrAdjust") else []}
     assert windows["BATTLE_AttackSeq"]["start"]==0x532730
     # Optimized routines may be inlined or have duplicate local symbols.
     # Preserve inventory and run only unambiguously resolved native bodies.
@@ -68,9 +68,10 @@ def derive(workdir):
     guard_constants=[f32(0x5a7d50),f32(0x5a7d54)]
     guard_multipliers=[f64(a) for a in (0x5a7d80,0x5a7d58,0x5a7d60,0x5a7d68,0x5a7d70)]+[f32(0x5a7d78)]
     def guard_raw(wanted):
-        candidates=[v for v in range(32768) if int(v*guard_constants[0]*guard_constants[1])+1==wanted]
-        assert candidates,(wanted,guard_constants)
-        return candidates[len(candidates)//2]
+        assert guard_constants==[100.0,2.0**-31]
+        raw=int((wanted-0.5)/(guard_constants[0]*guard_constants[1]))
+        assert 0<=raw<=0x7fffffff and int(raw*guard_constants[0]*guard_constants[1])+1==wanted
+        return raw
     battle=frame+0x1000;damage_ptr=frame+0x800;guardian_ptr=frame+0x804
     cpu.mem_map(frame,size);saved=cpu.context_save()
     pack=lambda x:struct.pack("<I",x&0xffffffff)
@@ -105,7 +106,7 @@ def derive(workdir):
                     9:0,10:0,11:0,12:0,15:attack,16:100,17:100,
                     18:100,19:attack,20:100,21:adex,22:0,34:0,35:0,36:0,37:0,
                     28:0,38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0,49:0,50:0,
-                    127:0,131:0,132:0,143:0,144:0,169:0,189:0,192:-1}
+                    127:0,131:0,132:0,143:0,144:0,165:0,169:0,189:0,192:-1}
             work={7:dict(common),8:dict(common,**{})}
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
@@ -151,7 +152,7 @@ def derive(workdir):
                     if kind=="guard":value=guard_raw(roll)
                     elif site[1]=="BATTLE_AttackSeq":
                         # Dodge and critical are distinct native sites.
-                        value=32767
+                        value=0x7fffffff
                         if key=="dodge_candidate" and ret!=5449904:value=0
                         if key=="critical_candidate" and ret==5449904:value=0
                     else:value=0
@@ -185,8 +186,9 @@ def derive(workdir):
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r2","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r3","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
+        "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":f32(0x2031b30),
         "cases":reports,"guard_matches":sum(v["guard_matched"] for v in reports),
         "seq_returns":sum(v["kind"]=="seq" and v["returned"] and not v["boundary"] and not v["error"] for v in reports),
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
