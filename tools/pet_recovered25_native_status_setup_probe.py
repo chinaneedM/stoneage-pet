@@ -5,6 +5,7 @@ are controlled, distinct numeric fixtures; no historical character state or
 full battle claim. Unknown instructions, calls and writes stop the lane.
 """
 import argparse
+import ctypes
 from collections import defaultdict
 import hashlib
 import json
@@ -58,7 +59,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         inventory[name]={"start":lo,"end":hi,"sha256":hashlib.sha256(body).hexdigest(),
                          "calls":calls}
     fixture_names={"CHAR_getPetSkill","CHAR_getInt","CHAR_getWorkInt","CHAR_setWorkInt",
-        "CHAR_CHECKINDEX","strcmp","strncmp","strstr","strlen","atoi","atof","strtol",
+        "CHAR_CHECKINDEX","strcmp","strncmp","strstr","strlen","sscanf","atoi","atof","strtol",
         "memset","memcpy","strcpy","strncpy"}
     fixtures={}
     for target in set(sites.values()):
@@ -135,6 +136,31 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                         else:
                             pos=x.find(y);value=0 if pos<0 else args[0]+pos
                     elif name=="strlen":value=len(obs.cstr(args[0],1024))
+                    elif name=="sscanf":
+                        raw,fmt=obs.cstr(args[0],1024),obs.cstr(args[1],128)
+                        # Only a single bounded numeric conversion is admitted.
+                        # Never give a native format or destination pointer to host
+                        # libc unless validated; host receives its own typed object.
+                        match=re.fullmatch(rb"[^%]*%(d|i|u|f|lf|g|lg)[^%]*",fmt)
+                        if not match:
+                            raise ValueError("unsupported sscanf format "+fmt.hex())
+                        spec=match.group(1)
+                        typ={b"d":ctypes.c_int32,b"i":ctypes.c_int32,b"u":ctypes.c_uint32,
+                            b"f":ctypes.c_float,b"g":ctypes.c_float,
+                            b"lf":ctypes.c_double,b"lg":ctypes.c_double}[spec]
+                        n=ctypes.sizeof(typ);dst=args[2]
+                        if not STACK<=dst or dst+n>STACK+0x20000:
+                            raise ValueError("sscanf destination outside stack")
+                        out=typ()
+                        scan=ctypes.CDLL(None).sscanf
+                        scan.restype=ctypes.c_int
+                        value=scan(ctypes.c_char_p(raw),ctypes.c_char_p(fmt),ctypes.byref(out))
+                        if value not in (-1,0,1):raise ValueError("unexpected sscanf result")
+                        if value==1:
+                            m.mem_write(dst,bytes(out))
+                        calls.append({"name":"sscanf_format","site":ret,
+                                      "format_hex":fmt.hex(),"result":value})
+
                     elif name in ("atoi","atof","strtol"):
                         raw=obs.cstr(args[0],1024)
                         if name=="strtol" and (args[1]!=0 or args[2]!=10):
