@@ -12,7 +12,8 @@ from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 from tools.stoneage_battle_core_model import guard_damage,physical_base_damage,critical_damage
 
-def derive(workdir,*,follow_hp=False):
+def derive(workdir,*,follow_hp=False,follow_tail=False):
+    assert not follow_tail or follow_hp
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -94,6 +95,9 @@ def derive(workdir,*,follow_hp=False):
     ]
     if follow_hp:
         scenarios += [("hp_"+key,"hp",roll,attack,defcmd,adex,ddex) for key,kind,roll,attack,defcmd,adex,ddex in scenarios if kind=="seq"]
+    if follow_tail:
+        scenarios += [(key,"tail",9999,200,0,100,100) for key in ("tail_survive","tail_exact","tail_overkill","tail_sleep")]
+        scenarios += [("tail_dodge","tail",0,200,0,50,200)]
     try:
         for key,kind,roll,attack,defcmd,adex,ddex in scenarios:
             cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
@@ -118,15 +122,21 @@ def derive(workdir,*,follow_hp=False):
             work={7:dict(common),8:dict(common,**{})}
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
-            if kind=="hp":
+            if kind in ("hp","tail"):
                 work[7].update({13:500,126:0,145:0});work[8].update({13:500,126:0,145:0})
+            if kind=="tail":
+                fixed[8][10]={"tail_survive":248,"tail_exact":247,"tail_overkill":100}.get(key,500)
+                fixed[8][43]=7;fixed[7][43]=2
+                work[8].update({43:3 if key=="tail_sleep" else 0,62:0});work[7][62]=0
+                status_sink_old=bytes(cpu.mem_read(0x2030440,1024))
+                cpu.mem_write(0x2030440,b"PRE|\0"+bytes(1019))
             cpu.mem_write(damage_ptr,pack(0));cpu.mem_write(guardian_ptr,pack(-1))
             cpu.mem_write(sqrt_pc,bytes.fromhex("dd442404d9fac3")) # fld qword [esp+4]; fsqrt; ret
             cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
             if kind=="guard":
                 cpu.mem_write(sp,pack(stop)+pack(attack));cpu.reg_write(UC_X86_REG_EAX,attack)
                 start=windows["BATTLE_GuardAdjust"]["start"]
-            elif kind=="hp":
+            elif kind in ("hp","tail"):
                 cpu.mem_write(sp,pack(stop)+pack(0)+pack(0)+pack(10))
                 start=windows["BATTLE_Attack"]["start"]
             else:
@@ -134,15 +144,16 @@ def derive(workdir,*,follow_hp=False):
                 cpu.reg_write(UC_X86_REG_EAX,7);cpu.reg_write(UC_X86_REG_EDX,8)
                 start=windows["BATTLE_AttackSeq"]["start"]
             trace=[];calls=[];rng=[];writes=[];boundary=[];returned=False;changed={};damage_returns=[];hp_writes=[];seq_handoff=[];sub_entries=[];sub_returns=[];sub_return_pc=None;seq_return_pc=None;seq_dp=None;seq_gp=None
+            count_writes=[];work_writes=[];status_messages=[];tail_join=False
             def reject(m,kind,**kw):
                 boundary.append({"kind":kind,**kw});m.emu_stop()
             def hook(m,addr,n,_):
-                nonlocal returned,sub_return_pc,seq_return_pc,seq_dp,seq_gp
+                nonlocal returned,sub_return_pc,seq_return_pc,seq_dp,seq_gp,tail_join
                 if addr==stop:returned=True;m.emu_stop();return
                 if sqrt_pc<=addr<sqrt_pc+7:return
                 if addr in (5449994,5450348,5451283):
                     damage_returns.append({"site":addr,"value":signed(m.reg_read(UC_X86_REG_EAX))})
-                if kind=="hp":
+                if kind in ("hp","tail"):
                     if addr==windows["BATTLE_AttackSeq"]["start"]:
                         stk=m.reg_read(UC_X86_REG_ESP);seq_return_pc=read(stk);seq_dp=read(stk+4);seq_gp=read(stk+8)
                         assert frame<=seq_dp<frame+size-4 and frame<=seq_gp<frame+size-4
@@ -155,7 +166,9 @@ def derive(workdir,*,follow_hp=False):
                             "eax":signed(m.reg_read(UC_X86_REG_EAX)),"edx":signed(m.reg_read(UC_X86_REG_EDX))})
                     if addr==sub_return_pc:
                         sub_returns.append({"site":addr,"result":signed(m.reg_read(UC_X86_REG_EAX)),"hp":fixed[8][10]})
-                        m.emu_stop();return
+                        if kind=="hp":m.emu_stop();return
+                    if kind=="tail" and addr==5462736:
+                        tail_join=True;m.emu_stop();return
                 if addr in entries:trace.append([entries[addr],addr])
                 if any(v["start"]<=addr<v["end"] for v in windows.values()):return
                 stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -165,12 +178,34 @@ def derive(workdir,*,follow_hp=False):
                 who,field=args[2:4]
                 if "CHAR_getWorkInt" in labels and who in work and field in work[who]:value=work[who][field]
                 elif "CHAR_getInt" in labels and args[0] in fixed and args[1] in fixed[args[0]]:value=fixed[args[0]][args[1]]
-                elif kind=="hp" and "CHAR_setInt" in labels and who in fixed and field==10 and ret in (5454357,5454462):
+                elif kind in ("hp","tail") and "CHAR_setInt" in labels and who in fixed and field==10 and ret in (5454357,5454462):
                     hp_writes.append({"site":ret,"actor":who,"before":fixed[who][10],"after":args[4]})
                     fixed[who][10]=args[4];value=1
-                elif kind=="hp" and "memset" in labels:
+                elif kind=="tail" and "CHAR_setInt" in labels and who==8 and field==43 and ret==5462599:
+                    assert args[4]==fixed[who][43]+1
+                    count_writes.append({"site":ret,"actor":who,"field":field,"before":fixed[who][field],"after":args[4]})
+                    fixed[who][field]=args[4];value=1
+                elif kind=="tail" and "CHAR_setWorkInt" in labels and who==8 and ((field==43 and ret==5462678 and args[4]==0) or (field==62 and ret in (5454676,5454765))):
+                    work_writes.append({"site":ret,"actor":who,"field":field,"before":work[who][field],"after":args[4]})
+                    work[who][field]=args[4];value=1
+                elif kind=="tail" and "sprintf" in labels and ret==5462720:
+                    dst,fmt,slot,status=args[:4]
+                    fmt_raw=bytes(m.mem_read(fmt,16)).split(b"\0")[0]
+                    assert fmt_raw==b"BM|%X|%X|" and slot==10 and status==0 and frame<=dst<frame+size-32
+                    payload=("BM|%X|%X|"%(slot,status)).encode("ascii")
+                    m.mem_write(dst,payload+b"\0");value=len(payload)
+                    status_messages.append({"phase":"format","site":ret,"hex":payload.hex()})
+                elif kind=="tail" and "strcat" in labels and ret==5462736:
+                    dst,src=args[:2]
+                    assert dst==0x2030440 and frame<=src<frame+size-32
+                    payload=bytes(m.mem_read(src,32)).split(b"\0")[0]
+                    prefix=bytes(m.mem_read(dst,1024)).split(b"\0")[0]
+                    assert prefix==b"PRE|" and status_messages[-1]["hex"]==payload.hex()
+                    m.mem_write(dst,prefix+payload+b"\0");value=dst
+                    status_messages.append({"phase":"append","site":ret,"hex":payload.hex()})
+                elif kind in ("hp","tail") and "memset" in labels:
                     dst,val,count=args[:3]
-                    if not (frame<=dst and dst+count<=frame+size and val==0 and count==511):
+                    if not (frame<=dst and dst+count<=frame+size and val==0 and (count==511 or (kind=="tail" and ret==5462543 and count==255))):
                         reject(m,"unqualified_memset",site=ret,args=args);return
                     m.mem_write(dst,bytes(count));value=dst
                 elif "CHAR_CHECKINDEX" in labels:value=int(who in work)
@@ -190,7 +225,7 @@ def derive(workdir,*,follow_hp=False):
                     elif site[1]=="BATTLE_AttackSeq":
                         # Dodge and critical are distinct native sites.
                         value=0x7fffffff
-                        if key.removeprefix("hp_")=="dodge_candidate" and ret!=5449904:value=0
+                        if key in ("dodge_candidate","hp_dodge_candidate","tail_dodge") and ret!=5449904:value=0
                         if key.removeprefix("hp_")=="critical_candidate" and ret==5449904:value=0
                         if key.removeprefix("hp_")=="guarded" and ret==5451365:value=guard_raw(71)
                     else:value=0
@@ -219,13 +254,18 @@ def derive(workdir,*,follow_hp=False):
                 "guardian":signed(read(guardian_ptr)),"entries":trace,"calls":calls,"damage_returns":damage_returns,
                 "rng":rng,"global_writes":writes,"boundary":boundary,"error":error,
                 "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
-            if kind=="hp":reports[-1].update(hp_writes=hp_writes,hp_after={str(a):fixed[a][10] for a in fixed},seq_handoff=seq_handoff,sub_entries=sub_entries,sub_returns=sub_returns)
+            if kind in ("hp","tail"):reports[-1].update(hp_writes=hp_writes,hp_after={str(a):fixed[a][10] for a in fixed},seq_handoff=seq_handoff,sub_entries=sub_entries,sub_returns=sub_returns)
+            if kind=="tail":
+                reports[-1].update(tail_join=tail_join,count_writes=count_writes,work_writes=work_writes,
+                    status_messages=status_messages,sleep_after=work[8][43],damage_count_after=fixed[8][43],
+                    status_sink_hex=bytes(cpu.mem_read(0x2030440,1024)).split(b"\0")[0].hex())
+                cpu.mem_write(0x2030440,status_sink_old)
             for a,b in changed.items():cpu.mem_write(a,b)
     finally:
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r6" if follow_tail else "stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
         "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":damage_global_initial,
         "controlled_damage_modifier":1.0,
@@ -234,5 +274,5 @@ def derive(workdir,*,follow_hp=False):
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--follow-hp",action="store_true");a=p.parse_args()
-    print(json.dumps(derive(a.work,follow_hp=a.follow_hp),sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--follow-hp",action="store_true");p.add_argument("--follow-tail",action="store_true");a=p.parse_args()
+    print(json.dumps(derive(a.work,follow_hp=a.follow_hp,follow_tail=a.follow_tail),sort_keys=True))
