@@ -47,3 +47,44 @@ jobs:
           name: persistent-overkill-audit
           path: /tmp/derived/persistent-overkill.json
           if-no-files-found: error
+
+  native-finish-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          # Candidate exact-head differential only, not active production pin.
+          ref: 722294560bb4fb57e12483216436e2f081b91de5
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - name: Compare actual persistent outcomes to native finish archive
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "722294560bb4fb57e12483216436e2f081b91de5"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_persistent_overkill_audit --native-finish >/tmp/derived/native-finish-persistent.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-finish-persistent.json').read_bytes();r=json.loads(raw)
+          print('NATIVE_FINISH_REPORT',json.dumps(r,sort_keys=True))
+          print('NATIVE_FINISH_META',len(raw),hashlib.sha256(raw).hexdigest())
+          assert len(r['rows'])==13 and r['matched']==13 and r['discrepancies']==0 and r['npc_locked']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-finish-persistent-differential
+          path: /tmp/derived/native-finish-persistent.json
+          if-no-files-found: error

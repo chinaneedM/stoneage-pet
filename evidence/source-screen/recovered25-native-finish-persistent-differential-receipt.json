@@ -1,0 +1,57 @@
+{
+  "schema": "stoneage.pet.native_finish_persistent_differential.receipt.r1",
+  "date": "2026-12-11",
+  "status": "EXACT_CANDIDATE_DIFFERENTIAL_VERIFIED_PENDING_SHARED_GOVERNANCE_ACCEPTANCE",
+  "pet": {
+    "pr": 716,
+    "head": "e201bcc0a8465abd843da1bd0e1d38c1ad9d3992",
+    "run": 48757770991,
+    "job": 149889536584,
+    "old_audit_job": 149889536158,
+    "old_audit_report_bytes": 2216,
+    "old_audit_report_sha256": "8da82b6edebfd2013138d190ac4fa1a7ee3868c013f3e5858b025c59e4ac22c2",
+    "old_audit_exact_hash_reproduced": true
+  },
+  "shared": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "pr": 822,
+    "head": "722294560bb4fb57e12483216436e2f081b91de5",
+    "candidate_tree": "9ab739b372485c741ad816598c99f072029ec0b5",
+    "source_run_pending_at_observation": 48757128657,
+    "regression_run": 48757134811,
+    "regression_job": 149887348097,
+    "regression_passed": true,
+    "production_dependency_activated": false
+  },
+  "source": {
+    "path": "evidence/source-screen/recovered25-native-attack-seq-r8.json",
+    "blob": "3b105654e47b8d74c4c53ff79762f9a04b7cc30c",
+    "sha256": "95a28bc8270cda9d5b0b4056f7e0ffaccd8d2b9a21a0a6f8a5ed7c8929b310b6"
+  },
+  "artifact": {
+    "id": 16507847468,
+    "zip_bytes": 932,
+    "zip_sha256": "0d0ebfaa035bb9ec93118078951c953b2b3d2b3d2ada87154ed867673e2af64a",
+    "member": "native-finish-persistent.json",
+    "member_bytes": 6027,
+    "member_sha256": "fe15f2f3bf9f513cfe9428768c6245aa85058ec619462cc0aa51f6705306261f",
+    "member_crc32": "4da26bc4",
+    "member_git_blob": "6dbfbcb2fa4ad671074c18d41278d62778359d3f",
+    "report_path": "evidence/source-screen/recovered25-native-finish-persistent-differential.json",
+    "download_verified": true
+  },
+  "findings": {
+    "native_finish_cases": 14,
+    "compared": 13,
+    "matched": 13,
+    "discrepancies": 0,
+    "old_three_differences_resolved_on_candidate": true,
+    "source_native_return_and_packet_flags_reference_only": true,
+    "sleep_excluded": true,
+    "ordinary_persistent_candidate_verified": true
+  },
+  "scope": "Exact source R8 controlled native Attack body; reconstructed persistent reduced-roll controls compare actual damage, final HP, WORKULTIMATE and model exit state (exit inferred from native final classification; not native caller execution). No raw CRT RNG equivalence, original BATTLE_Command caller, original profit/death penalties, native sleep, equipment/ride/reaction/combo or whole battle acceptance.",
+  "next": "Verify final shared PR 822 checks (including region source run 48757128657), merge only after all applicable gates; verify merge tree identical to candidate or replay changed scope. Then accept PET PR 716 only after exact final head checks and governance acceptance; archive exact report and receipt, record approved shared dependency. Continue original BATTLE_Command return consumer and death/profit accounting bounded native analysis. Do not expand unaudited damage callsites blindly. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
