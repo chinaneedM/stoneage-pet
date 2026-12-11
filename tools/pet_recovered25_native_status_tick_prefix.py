@@ -40,8 +40,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
         if len(names)==1:fixtures[target]=next(iter(names))
     STOP=STACK+0x80;SP=STACK+0x1e000;actor=7
-    # Capture actual prolog and caller argument setup. StatusSeq may use
-    # more than the descendant's one-argument signature.
+    # Verified register ABI: actor arrives in EAX.
     prolog=[[q.address,q.mnemonic,q.op_str] for q in cs.disasm(bytes(cpu.mem_read(lo,160)),lo)]
     assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
@@ -52,6 +51,20 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
         cpu.reg_write(UC_X86_REG_EAX,actor);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         work={1:0,3:1,4:5,**initial}
+        saved_globals={}
+        if allow_expiry_output:
+            # Reuse the accepted outer-AI battle entry layout. Native
+            # StatusSeq inlines Index2No; a fake getter is insufficient.
+            battle=STACK+0x4000
+            for side in (0,1):
+                off=battle+side*372
+                cpu.mem_write(off+160,struct.pack('<II',0,0))
+                for slot in range(10):
+                    who=actor if side==0 and slot==0 else -1
+                    cpu.mem_write(off+172+36*slot,struct.pack('<i8I',who,*([0]*8)))
+            for address,value in ((33752080,1),(33757840,battle)):
+                saved_globals[address]=bytes(cpu.mem_read(address,4))
+                cpu.mem_write(address,struct.pack('<I',value))
         boundary=[];reads=[];writes=[];calls=[];output=[]
         def reject(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
@@ -140,9 +153,10 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         except Exception as e:error=type(e).__name__+": "+str(e)
         finally:
             for x in hooks:cpu.hook_del(x)
+            for address,raw in saved_globals.items():cpu.mem_write(address,raw)
         return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
-            "final_work":work,"boundary":boundary,"error":error,"output":output}
+            "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output}
     cases=[run(k,v) for k,v in (
         ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
         ("paralysis1",{42:1}),("paralysis2",{42:2}),
