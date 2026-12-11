@@ -395,7 +395,10 @@ if __name__=="__main__":
         prior_raw=Path("evidence/source-screen/recovered25-native-item-overflow-probe-r1.json").read_bytes()
         assert hashlib.sha256(prior_raw).hexdigest()=="fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006"
         prior=json.loads(prior_raw)
+        baseline=derive(a.work,extended=True,pve=True,follow=True,items=True,overflow=True,cached=cached)
+        assert json.loads(json.dumps(baseline["cases"][89:],sort_keys=True))==prior["cases"]
         assert [v["key"] for v in r["cases"]]==[v["key"] for v in prior["cases"]]
+        r["baseline_probe_rows_replayed"]=16
         r["schema"]="stoneage.pet.recovered25.native_item_overflow_probe.r2"
         r["prior_probe_sha256"]=hashlib.sha256(prior_raw).hexdigest()
         r["controlled_overflow_rng_return_site"]=5383354

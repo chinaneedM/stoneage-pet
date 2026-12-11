@@ -27,7 +27,16 @@
     "stop_return_site": 5383354
   },
   "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
-  "next": "Run stage2 with only the observed additional rand return site admitted; replay all 89 prior rows and all 16 baseline cases; inspect subsequent original call or return, then match full buffer shared replacement/discard only with verified destruction semantics. PET ACTIVE NPC LOCKED.",
+  "next": "Stage2: run one acquisition, independent baseline and stage2 emulators using the same authenticated member; compare 16 prior baseline cases and all 89 historical rows. Inspect exact next boundary.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "attempts": [
+    {
+      "head": "7e1c7089687644b4b8f814830588c2679f7782a6",
+      "run": 48777980886,
+      "job": 149958717201,
+      "conclusion": "failure",
+      "cause": "Second CLI invocation tried to extract into existing /tmp/sa25-member/member; no stage2 result. Reuse one acquired exact member and instantiate separate native emulators for baseline and stage2; preserve all baseline comparisons."
+    }
+  ]
 }
