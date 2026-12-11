@@ -1,0 +1,162 @@
+"""Bounded original StatusSeq prefix and counter mutation probe.
+
+Original StatusSeq and CanMoveCheck instructions run; character and battle
+entry getters are controlled fixtures. Unsupported code, writes and effects
+stop execution. No admission or complete original turn claim.
+"""
+import argparse,hashlib,json,struct
+from pathlib import Path
+from tools.pet_recovered25_native_skill_loader import derive as load
+from tools.pet_recovered25_enemy_loader_replay import STACK
+
+def continuation(cpu,obs,window,skills,records,ptr,stride):
+    from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+    from capstone.x86_const import X86_OP_IMM
+    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
+        UC_X86_REG_EBP,UC_X86_REG_EFLAGS)
+    cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
+    windows={n:window("_"+n) for n in ("BATTLE_StatusSeq","BATTLE_CanMoveCheck")}
+    lo,hi=windows["BATTLE_StatusSeq"]
+    assert (lo,hi)==(5386240,5394368)
+    assert hashlib.sha256(bytes(cpu.mem_read(lo,hi-lo))).hexdigest()=="27e9fb2c0f4c4dec9d0677c67fd2840f386cb90ea19874ebcef93501b9ce7c5d"
+    fields=struct.unpack("<12i",bytes(cpu.mem_read(0x58ee20,48)))
+    assert fields==(-1,41,42,43,44,45,46,47,48,49,50,189)
+    sites={};inventory={}
+    for name,(a,b) in windows.items():
+        refs=[]
+        for ins in cs.disasm(bytes(cpu.mem_read(a,b-a)),a):
+            if ins.mnemonic!="call":continue
+            op=ins.operands[0]
+            target=op.imm if op.type==X86_OP_IMM else None
+            names=sorted(obs.names.get(target,()))
+            if target is not None:sites[ins.address+ins.size]=target
+            refs.append({"site":ins.address,"return":ins.address+ins.size,"target":target,"names":names})
+        inventory[name]=refs
+    allowed_names={"CHAR_getWorkInt","CHAR_setWorkInt","CHAR_getInt","CHAR_CHECKINDEX",
+        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset"}
+    fixtures={}
+    for target in set(sites.values()):
+        names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
+        if len(names)==1:fixtures[target]=next(iter(names))
+    STOP=STACK+0x80;SP=STACK+0x1e000;actor=7
+    # Capture actual prolog and caller argument setup. StatusSeq may use
+    # more than the descendant's one-argument signature.
+    prolog=[[q.address,q.mnemonic,q.op_str] for q in cs.disasm(bytes(cpu.mem_read(lo,160)),lo)]
+    assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
+    saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
+    def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
+    def run(key,initial):
+        cpu.context_restore(saved);cpu.mem_write(STACK,stack)
+        cpu.mem_write(SP,struct.pack("<2I",STOP,0))
+        cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
+        cpu.reg_write(UC_X86_REG_EAX,actor);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        work={1:0,3:1,4:5,**initial}
+        boundary=[];reads=[];writes=[];calls=[]
+        def reject(m,kind,**kw):
+            boundary.append({"kind":kind,**kw});m.emu_stop()
+        def hook(m,addr,size,_):
+            if addr==STOP:m.emu_stop();return
+            if addr in fixtures:
+                sp=m.reg_read(UC_X86_REG_ESP)
+                ret,*args=struct.unpack("<6I",bytes(m.mem_read(sp,24)))
+                name=fixtures[addr]
+                if sites.get(ret)!=addr:
+                    reject(m,"unadmitted_call_site",site=ret,name=name);return
+                try:
+                    if name=="memset":
+                        dst,byte,count=args[:3]
+                        if addr!=5615456 or count>4096 or not STACK<=dst or dst+count>STACK+0x20000:
+                            raise ValueError("unadmitted stack memset")
+                        m.mem_write(dst,bytes([byte&255])*count);value=dst
+                    elif name in ("CHAR_getWorkInt","CHAR_setWorkInt"):
+                        if args[2]!=actor or not 0<=args[3]<256:raise ValueError("work actor/field")
+                        field=args[3]
+                        if name=="CHAR_getWorkInt":
+                            value=work.get(field,0)
+                            reads.append({"field":field,"value":value,"site":ret})
+                        else:
+                            if field not in (3,4,15,16,17,*fields[1:]):
+                                raise ValueError("unadmitted work write")
+                            work[field]=signed(args[4]);value=1
+                            writes.append({"field":field,"value":work[field],"site":ret})
+                    elif name=="CHAR_getInt":
+                        if args[0]!=actor or args[1] not in (10,54):raise ValueError("fixed getter")
+                        value=100 if args[1]==10 else 2
+                    elif name=="CHAR_CHECKINDEX":
+                        if signed(args[2]) not in (-1,actor):raise ValueError("index actor")
+                        value=int(args[2]==actor)
+                    elif name=="BATTLE_getRidePet":
+                        if args[0]!=actor:raise ValueError("ride actor")
+                        value=-1
+                    elif name=="BATTLE_Index2No":
+                        if args[:2]!=[0,actor]:raise ValueError("index2no args")
+                        value=0
+                    elif name=="BATTLE_No2Index":
+                        if args[:2]!=[0,0]:raise ValueError("no2index args")
+                        value=actor
+                    else:raise ValueError("unexpected fixture")
+                    calls.append({"name":name,"site":ret,"result":value})
+                    m.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+                    m.reg_write(UC_X86_REG_ESP,sp+4);m.reg_write(UC_X86_REG_EIP,ret)
+                except Exception as e:reject(m,"fixture_rejected",name=name,site=ret,error=str(e),args=args)
+                return
+            if not any(a<=addr and addr+size<=b for a,b in windows.values()):
+                reject(m,"unadmitted_code",address=addr,names=sorted(obs.names.get(addr,())))
+        def write(m,access,addr,size,value,_):
+            if not STACK<=addr or addr+size>STACK+0x20000:
+                boundary.append({"kind":"unadmitted_write","address":addr})
+                raise RuntimeError("write outside stack")
+        hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write)]
+        error=None
+        try:cpu.emu_start(lo,STOP,count=100000)
+        except Exception as e:error=type(e).__name__+": "+str(e)
+        finally:
+            for x in hooks:cpu.hook_del(x)
+        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None,
+            "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
+            "final_work":work,"boundary":boundary,"error":error}
+    cases=[run(k,v) for k,v in (
+        ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
+        ("paralysis1",{42:1}),("paralysis2",{42:2}),
+        ("paralysis2_barrier1",{42:2,49:1}),("paralysis2_barrier2",{42:2,49:2}),
+        ("barrier2_weaken1",{49:2,47:1}),("barrier2_weaken2",{49:2,47:2}),
+        ("stone2_barrier2",{44:2,49:2}),("sleep2_barrier2",{43:2,49:2}))]
+    # Strict known-prefix acceptance: do not confuse a successful bounded
+    # workflow with a returned native expiration path.
+    expected={
+        "none":[],
+        "barrier1":[(3,0),(49,0)],
+        "barrier2":[(3,0),(49,1),(49,2)],
+        "barrier3":[(3,0),(49,2),(49,3)],
+        "paralysis1":[(3,0),(42,0)],
+        "paralysis2":[(3,0),(42,1)],
+        "paralysis2_barrier1":[(3,0),(42,1),(42,2),(49,0)],
+        "paralysis2_barrier2":[(3,0),(42,1),(42,2),(49,1),(49,2)],
+        "barrier2_weaken1":[(3,0),(47,0),(47,1)],
+        "barrier2_weaken2":[(3,0),(47,1),(47,2),(47,2),(49,1),(49,2),(49,2)],
+        "stone2_barrier2":[(3,0),(44,1),(44,2),(49,1),(49,2)],
+        "sleep2_barrier2":[(3,0),(43,1),(43,2),(49,1),(49,2)]}
+    stopped={"barrier1","paralysis1","paralysis2_barrier1","barrier2_weaken1"}
+    for v in cases:
+        assert [(w["field"],w["value"]) for w in v["writes"]]==expected[v["key"]]
+        assert v["error"] is None and v["returned"]==(v["key"] not in stopped)
+        if v["key"] in stopped:
+            assert len(v["boundary"])==1 and v["boundary"][0]["address"]==5615616
+        else:assert not v["boundary"]
+        for w in v["writes"]:
+            assert w["site"] in (5386558,5386740,5386824,5386908)
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r2",
+        "exact_ordered_write_prefix_verified":True,
+        "native_returned_nonexpiration_cases":8,"expiration_format_boundary_cases":4,
+        "barrier_self_restore_verified":True,"barrier_cross_counter_restore_verified":True,
+        "case_count":len(cases),"returned_count":sum(v["returned"] for v in cases),
+        "cases":cases,"inventory":inventory,"prolog":prolog,"status_fields":list(fields),
+        "native_status_tick_verified":False,"active_status_ai_continuation_verified":False,
+        "new_admissions":0,"official_closures":0,"npc_locked":True}
+def derive(archive,exe,data,setup):
+    return load(archive,exe,data,setup,continuation=continuation)
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup),sort_keys=True))
