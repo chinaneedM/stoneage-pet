@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.recovered25.native_guarded_status_continuation.acceptance.r1",
+  "date": "2026-12-11",
+  "accepted_pr": 693,
+  "accepted_head": "dea605750cb9c41cfc2850a05f8085c78a9c81ec",
+  "merge_commit": "548a9e02ba7b9b4ccaa2f448fe30a1c3b6d97a99",
+  "successful_run": 48731186184,
+  "job": 149800648677,
+  "artifact": {
+    "id": 16494563328,
+    "zip_bytes": 14403,
+    "zip_sha256": "1aadb8d1d041d6c87519dcef65e58768e22192b32ba472f2d799140b36c6f7e3",
+    "member": "native-status-tick-prefix.json",
+    "member_bytes": 379326,
+    "member_crc32": "589de231",
+    "member_sha256": "fc556ed0df8fd5f6a26d054ec8e5bbec6dd00918a25e18b098da8f842329b6fa",
+    "member_git_blob": "b16f29b6402a3caa4693bd81fdf55596147d83c9",
+    "download_verified": true,
+    "full_report_permanent_git_archive_pending": true
+  },
+  "first_failed_attempt": {
+    "head": "506c015757dcf824f279198dd03526484205cd9b",
+    "run": 48730137028,
+    "job": 149797180222,
+    "artifact_id": 16494072385,
+    "zip_bytes": 14475,
+    "zip_sha256": "fbd909ea68c719efce5393a4f7955228a50f8b6a7476d8963a972e98e6a62cad",
+    "member_bytes": 379411,
+    "member_crc32": "afa574b8",
+    "member_sha256": "82ca68235d7919c1588e0ddb11a868a7fd03bce4cf414b82d68c0c193c860e79",
+    "matches": 114,
+    "cases": 132,
+    "actual_entered": 49,
+    "diagnosis": "ordinary flag skip and StatusSeq return share PC 5401573; observer checked skip before actual callee-entry/return, and classified one skipped case as returned. All 132 final work maps and ordered writes were independently matched. Corrected observation order and returned predicate, not native rules."
+  },
+  "findings": {
+    "cases": 132,
+    "matches": 132,
+    "actual_status_returns": 49,
+    "ordinary_returns": 17,
+    "secondary_returns": 32,
+    "mode_or_hp_skips": 82,
+    "flag_skips": 1,
+    "ordered_work_writes": 158,
+    "clear_output_messages": 37,
+    "retained_standalone_differentials": 15
+  },
+  "scope": "Same CPU execution of actual recovered25 caller and StatusSeq with controlled prior mode/command/target, status counters and accessor/output fixtures. Original source archive and full round not executed as a commercial deployment. No actual AI selection invocation in this combined test; no subsequent action dispatch, production admission or NPC unlock.",
+  "independent_verification": "Actual ZIP SHA256, CRC and member SHA256 verified; all 132 distinct cases checked against expected final work, ordered writes, output count, entry, return and exit kind; no boundary/error.",
+  "next": "Recover first material downstream action-admission boundary after guarded StatusSeq. Compare native ordinary and secondary paths, including retained prior mode/command after refusal. Then join actual AI output to the qualified status path or admit only a demonstrated reconstructed scope. Keep default refusal gate until behavior is proven. Preserve exact full derived reports when bounded transport allows.",
+  "official_closures": 0,
+  "npc_locked": true
+}
