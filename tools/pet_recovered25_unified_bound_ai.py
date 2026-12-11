@@ -16,6 +16,7 @@ from tools.stoneage_battle_round_model import (
     BATTLE_COM_ESCAPE, OrdinaryEscapeContext, OrdinaryEscapeRolls,
 )
 from tools.stoneage_battle_state_model import resolve_persistent_ordinary_round
+from tools.stoneage_battle_status_model import base_status_can_move
 
 
 class UnifiedBoundAI(BoundSkillReadinessAI):
@@ -78,3 +79,24 @@ class UnifiedBoundAI(BoundSkillReadinessAI):
             escape_contexts=contexts, escape_rolls=er, tie_break_order=tie_break_order,
         )
         return replace(context, persistent_battle_state=result.after), result, traces
+
+
+class DirectImmobilityCandidateAI(UnifiedBoundAI):
+    """Opt-in PET candidate; default UnifiedBoundAI admission is unchanged.
+
+    Only direct attack/guard/escape and enemy base paralysis/sleep/stone.
+    No active allied status, skill callbacks, other effects or overlays.
+    Original source selection draws and prior target checks remain mandatory.
+    Operate on the actual immutable persistent state; no status-free projection.
+    """
+    def derive(self, coordinator, context, *, draws, prior_targets):
+        return self._derive(coordinator, context, draws=draws,
+                            prior_targets=prior_targets, allow_enemy_immobility=True)
+
+    def command_for_actor(self, spawn, choice, *, prior_target, status):
+        d=choice.decision
+        if d is None or d.kind not in ("attack","guard","escape"):
+            raise ValueError("selected action outside direct enemy immobility candidate scope")
+        cmd,target,_=direct_commit(d.kind,d.target_slot if d.kind=="attack" else None,
+            prior_target=prior_target,side=1,wrapper="all",can_move=base_status_can_move(status))
+        return BattleCommand(cmd,command2=target),None
