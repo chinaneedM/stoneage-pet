@@ -44,7 +44,7 @@ class UnifiedBoundAI(BoundSkillReadinessAI):
 
     def round(self, coordinator, context, *, draws, prior_targets, player_commands,
               initiative_random_subtracts, profiles, attack_rolls, defense_profile,
-              enemy_escape_rolls=None, opponent_abio=None):
+              enemy_escape_rolls=None, opponent_abio=None, tie_break_order=None):
         commands, traces, allies = self.derive(coordinator, context, draws=draws,
                                                 prior_targets=prior_targets)
         if set(player_commands) != allies or any(
@@ -75,6 +75,6 @@ class UnifiedBoundAI(BoundSkillReadinessAI):
             state, commands={**player_commands, **commands},
             initiative_random_subtracts=initiative_random_subtracts, profiles=profiles,
             attack_rolls=attack_rolls, defense_profile=defense_profile,
-            escape_contexts=contexts, escape_rolls=er,
+            escape_contexts=contexts, escape_rolls=er, tie_break_order=tie_break_order,
         )
         return replace(context, persistent_battle_state=result.after), result, traces
