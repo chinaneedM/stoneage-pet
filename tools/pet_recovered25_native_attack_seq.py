@@ -257,6 +257,10 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
                     assert prefix==b"PRE|" and status_messages[-1]["hex"]==payload.hex()
                     m.mem_write(dst,prefix+payload+b"\0");value=dst
                     status_messages.append({"phase":"append","site":ret,"hex":payload.hex()})
+                elif finish and "memset" in labels and ret==5441449 and site[1]=="BATTLE_ItemCrushCheck":
+                    dst,val,count=args[:3]
+                    assert frame<=dst<=frame+size-count and val==-1 and count==20
+                    m.mem_write(dst,b"\xff"*count);value=dst
                 elif kind in ("hp","tail") and "memset" in labels:
                     dst,val,count=args[:3]
                     if not (frame<=dst and dst+count<=frame+size and val==0 and (count==511 or (kind=="tail" and ret==5462543 and count==255))):
