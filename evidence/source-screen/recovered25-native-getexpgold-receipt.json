@@ -1,8 +1,8 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "RAW_BAG_ADAPTER_ACCEPTED_NATIVE_GOLD_HELPERS_VERIFIED_FINAL_GATE_PENDING",
-  "pr": 723,
+  "status": "NATIVE_GOLD_AND_EXP_HELPERS_VERIFIED_FINAL_GATE_PENDING",
+  "pr": 725,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
     "pr": 722,
@@ -68,7 +68,7 @@
       "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Final exact-head gates for PET #724; accept only bounded native gold helper/slot differential evidence. Next execute original CHAR_setInt gold9 write at exact call site, then compliance/status, native CHAR_GetLevelExp table (accepted source exp.txt hash 567569dce769ef6a2ae282297890bb5619cbb418acf2987a8b00062e0e137240, shared probe blob 81198c2c52e8eeb0cc4ff48337bb646ff124227c), CHAR_AddMaxExp, level-up and actual item delivery. Preserve explicit source versions; no claim complete PET or NPC unlock.",
+  "next": "Final exact-head acceptance for gold and independent EXP helpers. Next qualify player CHAR_complianceParameter at 5368482 and status-send boundary, reuse prior pet compliance execution only where exact call contract agrees. Then join GetLevelExp and AddMaxExp with source-qualified EXP configuration, native LevelUpCheck and actual carried inventory delivery; compare source version-specific shared progression semantics (including cap return versus actual increment). Full native loader, natural item generation and complete payout open. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
   "npc_locked": true,
   "exp_stage": {
@@ -296,5 +296,83 @@
       "level20_factor100_requested_gold": 2000
     },
     "scope": "Original gold clamp and maximum helper return values actually observed, 18/18. Requested setter arguments observed; no actual gold write, leveling, EXP award, payout, or official deployment claim. Numeric field79 meaning not independently qualified."
+  },
+  "gold_write_stage": {
+    "head": "7b10456c4266e20e71d15c63ace985c98fbb5ab7",
+    "run": 48791454781,
+    "job": 150005311877,
+    "artifact_id": 16525891269,
+    "zip_bytes": 14497,
+    "zip_sha256": "0efbb547b202d2260344368a9cb30fd4d29decbf501e2153ad2c336068554019",
+    "member": "native-getexpgold.json",
+    "member_bytes": 133234,
+    "member_sha256": "2ef53ef90f67522bf4b5d8ad26e5f8b043360b9ecc846661861a4d712afbe214",
+    "member_crc32": "d396c76e",
+    "member_git_blob": "fd3efa588a9dc81c0fde61b0508307b03b7af576",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r6.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15,
+      21,
+      28,
+      28
+    ],
+    "cases": 28,
+    "guard_returns": 10,
+    "gold_write_matches": 18,
+    "actual_write_count": 18,
+    "all_other_character_bytes_unchanged": true,
+    "all_live_stop": {
+      "function": "CHAR_complianceParameter",
+      "site": 5368482
+    },
+    "setter_contract": {
+      "start": 4381936,
+      "end": 4382144,
+      "body_sha256": "37aed01467c1b5f0b8e039ce9c9fb23386f022b528b02d29edc622a0f9962ffd"
+    },
+    "scope": "Original field9 setter executes all 18 live fixtures; exact readback and full character pool oracle. Compliance/status, leveling, EXP addition and final item payout not joined."
+  },
+  "pr724_acceptance": {
+    "head": "57e72c81a11f5d8e0c7e9b5192dc2bf8194d6c18",
+    "merge": "853bcbb8a22ad9179890ea55dadb1fb92631b71c",
+    "tree": "5c608591de118657361905312696deb16a0b45e4",
+    "runs": [
+      48790793367,
+      48790793391,
+      48790793409
+    ],
+    "tree_matches": true
+  },
+  "exp_helpers": {
+    "head": "aa888333c3713bdcff3aa2bdde7a8915f7cf9fad",
+    "run": 48792014063,
+    "job": 150007279014,
+    "artifact_id": 16525294980,
+    "zip_bytes": 2418,
+    "zip_sha256": "9ecb9b66f74e379eda4d7e39f2afc832c8f3d0f30accb09b7088a349567d514c",
+    "member": "native-exp-helpers.json",
+    "member_bytes": 19236,
+    "member_sha256": "bed3fca3a3c377d656a4072a989083011dee278f1db02154d1aeb12e47aab901",
+    "member_crc32": "0ba76845",
+    "member_git_blob": "81d4ed42ae5adaec76795ba3871ca8faba303acd",
+    "report_path": "evidence/source-screen/recovered25-native-exp-helpers-r1.json",
+    "download_verified": true,
+    "addition_matches": 21,
+    "table_matches": 35,
+    "table_sentinel_cases": 13,
+    "accepted_report_sample_cases": 22,
+    "cap": 1224160000,
+    "exp_field58_offset": 236,
+    "all_other_character_bytes_unchanged": true,
+    "returned_award_even_when_capped": true,
+    "raw_index_min": 0,
+    "raw_index_max": 199,
+    "outside_raw_range_return": -1,
+    "source_loader_executed": false,
+    "source_probe_git_blob": "81198c2c52e8eeb0cc4ff48337bb646ff124227c",
+    "source_table_sha256": "567569dce769ef6a2ae282297890bb5619cbb418acf2987a8b00062e0e137240",
+    "scope": "Native independent AddMaxExp bounded nonnegative inputs and actual table getter over sentinel and accepted report samples; full original LoadEXP and payout not joined. Do not infer max playable level or global legacy cap."
   }
 }
