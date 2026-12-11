@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_item_overflow.receipt.r1",
   "date": "2026-12-11",
-  "status": "NATIVE_VERIFIED_SHARED_MULTIROUND_DEFECT_REPRODUCED_CANDIDATE_PENDING",
+  "status": "NATIVE_AND_CANDIDATE_DIFFERENTIAL_VERIFIED_SHARED_GATE_PENDING",
   "pr": 722,
   "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
   "baseline": {
@@ -27,7 +27,7 @@
     "stop_return_site": 5383354
   },
   "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
-  "next": "Independently compare archived native overflow report against exact shared PR824 candidate; shared regression and all applicable exact-head checks before integration. Preserve first/second processed and revivable IDs; no fake prefill or workaround. On acceptance repin actual merged shared head and archive differential. Reuse prior descendant same-item capacity receipts; recovered25 exact finish/payout remains open.",
+  "next": "Finish all latest exact-head shared PR824 checks (at checkpoint one returned workflow still pending; other check runs show in-progress/cancelled, resolve per workflow latest actual attempt before merge). Verify main unchanged, merge only after applicable checks accepted. Repin PET PR722 to exact accepted shared main and rerun final checks; preserve 19 native, 27 release, 11+8 core, seven two-kill results. Next exact recovered25 GetExpGold final inventory delivery only; reuse prior descendant same-item finish/capacity receipts and native item loader, release and EXP helpers. No official, sparse-import, full persistent scan or NPC admission.",
   "official_closures": 0,
   "npc_locked": true,
   "attempts": [
@@ -124,7 +124,40 @@
     "baseline": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
     "head": "349543a6729e4e4216362ddc5fd8ff877f37179b",
     "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
-    "status": "UNACCEPTED",
-    "production_dependency_activated": false
+    "status": "CANDIDATE_DIFFERENTIAL_VERIFIED_FINAL_GATE_PENDING",
+    "production_dependency_activated": false,
+    "regression": {
+      "run": 48779868093,
+      "job": 149965181524,
+      "conclusion": "success",
+      "tests": [
+        48,
+        25,
+        76
+      ],
+      "new_test": "test_two_ordinary_kills_keep_revivable_history_and_overflow_once"
+    },
+    "independent_differential": "success"
+  },
+  "differential": {
+    "head": "a9aa2b53280d7af684d9bbf2fc022d9aa4daa818",
+    "shared_candidate": "349543a6729e4e4216362ddc5fd8ff877f37179b",
+    "run": 48779936401,
+    "job": 149965416010,
+    "artifact_id": 16519549868,
+    "zip_bytes": 913,
+    "zip_sha256": "6ce1ff4ad05279ad631293de08543c5a83efa2508aec107aa64f941af389ba3e",
+    "member": "overflow-differential.json",
+    "member_bytes": 6762,
+    "member_sha256": "2779733c16a0eedd17d4296fb3e39093c3f1c46b44ddf7f2bc4e74d65b21aeeb",
+    "member_crc32": "05fcd623",
+    "member_git_blob": "ad967ee33fd66c2b9d989ee83fbb842fbcccf424",
+    "report_path": "evidence/source-screen/recovered25-native-overflow-persistent-differential.json",
+    "download_verified": true,
+    "full_core_matches": 11,
+    "post_sparse_fill_core_matches": 8,
+    "persistent_two_kill_matches": 7,
+    "legacy_path_matches": 7,
+    "release_count": 27
   }
 }
