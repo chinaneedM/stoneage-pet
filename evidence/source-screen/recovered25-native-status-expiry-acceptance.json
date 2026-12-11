@@ -1,0 +1,100 @@
+{
+  "schema": "stoneage.pet.recovered25.native_status_expiry_acceptance.r1",
+  "observed_head": "36ab659d628b741792b03c93956f049ffb1be7ae",
+  "run": 48714892432,
+  "job": 149746887600,
+  "artifact": {
+    "id": 16487259589,
+    "zip_bytes": 7818,
+    "zip_sha256": "3ae6279312ca86b6af90a90bf9697fbd34c62a9dc3afe5add1d405919569a5c2",
+    "computed_git_blob": "8940d75812f39e2ef61ba0328d4fe1535a8124d2",
+    "member": "native-status-tick-prefix.json",
+    "member_bytes": 90694,
+    "member_crc32": "935d9923",
+    "member_sha256": "4d08a6405759c7aa716357880cf68d00bc7f3fb15fbd4f60084e4dc50addf3b4",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "native_expiry_returned_cases": 7,
+  "exact_ordered_write_cases": 7,
+  "clear_protocol_sink_calls": 8,
+  "controlled_battle_entry": true,
+  "scope": "Actual original StatusSeq instructions, controlled getter/setter and battle entry structure, bounded sprintf/strncat adapters; no real client rendering or full original status-family/AI round closure.",
+  "cases": [
+    {
+      "key": "barrier1",
+      "stored": {
+        "49": 0
+      },
+      "expired": [
+        49
+      ]
+    },
+    {
+      "key": "paralysis1",
+      "stored": {
+        "42": 0
+      },
+      "expired": [
+        42
+      ]
+    },
+    {
+      "key": "paralysis2_barrier1",
+      "stored": {
+        "42": 2,
+        "49": 0
+      },
+      "expired": [
+        49
+      ]
+    },
+    {
+      "key": "barrier2_weaken1",
+      "stored": {
+        "47": 1,
+        "49": 2
+      },
+      "expired": [
+        47
+      ]
+    },
+    {
+      "key": "barrier1_weaken1",
+      "stored": {
+        "47": 1,
+        "49": 1
+      },
+      "expired": [
+        47,
+        49
+      ]
+    },
+    {
+      "key": "barrier1_weaken2",
+      "stored": {
+        "47": 2,
+        "49": 1
+      },
+      "expired": [
+        49
+      ]
+    },
+    {
+      "key": "paralysis1_barrier2",
+      "stored": {
+        "42": 1,
+        "49": 2
+      },
+      "expired": [
+        42
+      ]
+    }
+  ],
+  "native_status_tick_verified": false,
+  "active_status_ai_continuation_verified": false,
+  "new_admissions": 0,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Require exact 7 expiry and 8 non-expiry returned native cases versus existing shared primitives; then active-status source AI compatibility without broad gate removal."
+}

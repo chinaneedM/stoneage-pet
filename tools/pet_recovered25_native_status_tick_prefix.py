@@ -194,7 +194,58 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         ("barrier1_weaken1",{49:1,47:1}),
         ("barrier1_weaken2",{49:1,47:2}),
         ("paralysis1_barrier2",{42:1,49:2}))]
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r3",
+    # Compare the actual returned native cases to the EXISTING shared
+    # deterministic primitives; do not introduce a second production model.
+    from tools.stoneage_battle_status_model import BaseBattleStatusState,BaseStatusTickInputs,resolve_base_status_tick
+    from tools.stoneage_barrier_model import resolve_barrier_self_tick
+    from tools.stoneage_weaken_model import resolve_weaken_self_tick
+    names={42:"paralysis",43:"sleep",44:"stone"}
+    differential=[]
+    for v in [x for x in cases if x["returned"]]+expiry_cases:
+        assert v["returned"] and not v["boundary"] and v["error"] is None
+        initial=v["initial"]
+        assert set(initial)<=set(names)|{47,49}
+        before=BaseBattleStatusState(**{n:initial.get(f,0) for f,n in names.items()})
+        w0=initial.get(47,0);b0=initial.get(49,0)
+        common=resolve_base_status_tick(BaseStatusTickInputs(hp=100,status=before,
+            weaken_freeze_active=w0>0,barrier_freeze_active=b0>0))
+        weak=resolve_weaken_self_tick(w0,barrier_active_at_visit=b0>0)
+        barrier=resolve_barrier_self_tick(b0,weaken_active_at_visit=weak.counter_after>0)
+        projected={f:getattr(common.status_after,n) for f,n in names.items()}
+        projected.update({47:weak.counter_after,49:barrier.counter_after})
+        expired=[f for f,n in names.items() if n in common.expired_statuses]
+        expired.extend([47] if weak.expired else [])
+        expired.extend([49] if barrier.expired else [])
+        assert all(v["final_work"].get(f,0)==cnt for f,cnt in projected.items())
+        suppressed=not common.can_move_before_decrement or b0>0
+        assert v["final_work"][3]==(0 if suppressed else 1)
+        # Independent write-order check with mutable storage, rather than
+        # the shared model's final-counter projection alone.
+        work=dict(initial);expected=[(3,0,5386558)] if suppressed else []
+        local_expiry=[]
+        for field in (42,43,44,47,49):
+            cnt=work.get(field,0)
+            if cnt<=0:continue
+            cnt-=1;work[field]=cnt;expected.append((field,cnt,5386740))
+            for guard,site in ((47,5386824),(49,5386908)):
+                if work.get(guard,0)>0:
+                    work[field]=cnt+1;expected.append((field,cnt+1,site))
+            if cnt==0:local_expiry.append(field)
+        assert expired==local_expiry
+        assert [(w["field"],w["value"],w["site"]) for w in v["writes"]]==expected
+        assert len(v["output"])==2*len(expired)
+        for j in range(0,len(v["output"]),2):
+            a,b=v["output"][j:j+2]
+            assert a["name"]=="sprintf" and a["site"]==5389640
+            assert a["defno"]==0 and a["status"]==0 and a["format_hex"]=="424d7c25587c25587c"
+            assert b["name"]=="strncat" and b["site"]==5389665 and b["payload_hex"]=="424d7c307c307c"
+        differential.append({"key":v["key"],"final_counters":projected,
+            "local_expired_fields":expired,"command_suppressed":suppressed,
+            "clear_messages":len(expired),"exact_ordered_writes":True})
+    assert len(differential)==15 and sum(v["clear_messages"] for v in differential)==8
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r4",
+        "shared_counter_differential_verified":True,"shared_counter_differential_cases":differential,
+        "expiry_exact_ordered_writes_verified":True,"expiry_clear_output_count":8,
         "expiry_output_cases":expiry_cases,
         "expiry_output_returned_count":sum(v["returned"] for v in expiry_cases),
         "expiry_output_controlled_sink":True,
