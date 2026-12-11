@@ -53,7 +53,93 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert len(seq)>1000 and 0<len(actions)<500 and 0<len(reads)<150 and len(indirect)<80
     for start in (5401639,5405129,5432751,5433149):
         i=addresses[start];branches.append({"start":start,"instructions":context(i,0,35)})
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r1",
+    # Execute the original field-3 / field-7 selector from a controlled
+    # caller frame. Stop BEFORE the first unqualified helper or action.
+    # No fabricated success returns from attack, guard, escape or targets.
+    import struct
+    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,
+        UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,
+        UC_X86_REG_EIP,UC_X86_REG_EFLAGS)
+    start=5402512
+    expected_instructions={5402516:("mov","eax, 3"),5402536:("call","0x42ddc0"),
+        5402558:("mov","edi, eax"),5402575:("call","0x42ddc0"),
+        5402580:("test","al, 2"),5402582:("je","0x526fe1")}
+    assert all((seq[addresses[a]].mnemonic,seq[addresses[a]].op_str)==v for a,v in expected_instructions.items())
+    frame=0x6f100000;size=0x10000;actor=7
+    assert all(end<frame or start_>=frame+size for start_,end,_ in cpu.mem_regions())
+    cpu.mem_map(frame,size)
+    saved=cpu.context_save()
+    bp=frame+0x8000;sp=frame+0x4000
+    pack=lambda v:struct.pack("<I",v&0xffffffff)
+    def get(addr):return struct.unpack("<I",bytes(cpu.mem_read(addr,4)))[0]
+    def signed(v):return struct.unpack("<i",pack(v))[0]
+    traces=[]
+    try:
+        for command in (0,1,2,4,11):
+            for flag in (0,2):
+                cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
+                # Source caller locals: actor index, battle index, actor
+                # battle slot, and a bounded preallocated local frame.
+                for offset,value in ((0xbe8,actor),(0xbd4,0),(0xbec,10)):
+                    cpu.mem_write(bp-offset,pack(value))
+                for reg,val in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,bp),(UC_X86_REG_EBX,actor),
+                    (UC_X86_REG_ESI,7),(UC_X86_REG_EDI,0x1833),(UC_X86_REG_EAX,0),
+                    (UC_X86_REG_ECX,0),(UC_X86_REG_EDX,0),(UC_X86_REG_EFLAGS,2)):
+                    cpu.reg_write(reg,val)
+                reads_=[];trace=[];boundary=[];writes_=[]
+                work={3:command,7:flag}
+                def stop(m,kind,**kw):
+                    boundary.append({"kind":kind,**kw});m.emu_stop()
+                def hook(m,addr,n,_):
+                    trace.append(addr)
+                    if addr==0x42ddc0:
+                        stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
+                        if ret not in (5402541,5402580):
+                            stop(m,"unqualified_work_read",return_site=ret,actor=get(stk+12),field=get(stk+16));return
+                        field=3 if ret==5402541 else 7
+                        assert get(stk+12)==actor and get(stk+16)==field
+                        value=work[field];reads_.append({"field":field,"value":value,"return_site":ret})
+                        m.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+                        m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
+                    if not lo<=addr<hi or addr not in addresses:
+                        stop(m,"code_boundary",address=addr,names=sorted(obs.names.get(addr,())));return
+                    q=seq[addresses[addr]]
+                    if q.mnemonic=="call":
+                        if q.operands[0].type!=X86_OP_IMM:
+                            stop(m,"indirect_call_boundary",site=addr,operand=q.op_str);return
+                        target=q.operands[0].imm
+                        if target==0x42ddc0:return
+                        stk=m.reg_read(UC_X86_REG_ESP)
+                        stop(m,"call_boundary",site=addr,target=target,names=sorted(obs.names.get(target,())),
+                             args=[signed(get(stk+i*4)) for i in range(4)]);return
+                    if q.mnemonic.startswith("ret"):
+                        stop(m,"return_boundary",site=addr);return
+                    if len(trace)>256:
+                        stop(m,"instruction_bound",site=addr);return
+                def memwrite(m,access,addr,n,val,_):
+                    if not frame<=addr or addr+n>frame+size:
+                        stop(m,"unqualified_write",address=addr,size=n,value=val);return
+                    writes_.append([addr-frame,n,val])
+                hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
+                err=None
+                try:cpu.emu_start(start,0,count=512)
+                except Exception as e:err=type(e).__name__+": "+str(e)
+                finally:
+                    for h in hooks:cpu.hook_del(h)
+                assert reads_==[{"field":3,"value":command,"return_site":5402541},
+                                 {"field":7,"value":flag,"return_site":5402580}]
+                assert len(trace)>10
+                assert trace[trace.index(5402582)+1]==(5402584 if flag&2 else 0x526fe1)
+                traces.append({"command":command,"field7":flag,"reads":reads_,"trace":trace,
+                               "boundary":boundary,"error":err,"frame_writes":writes_,
+                               "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
+    finally:
+        cpu.context_restore(saved);cpu.mem_unmap(frame,size)
+    assert len(traces)==10
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r2",
+        "selector_cases":traces,"selector_field_reads_verified":True,
+        "selector_scope":"Actual command/field7 native selector to first unsupported boundary; no helper/action body execution. Controlled caller locals, not full battle continuation.",
         "command_window":[lo,hi],"decoded_instructions":len(seq),"decoded_end":seq[-1].address+seq[-1].size,
         "command_sha256":hashlib.sha256(body).hexdigest(),"command_field_candidates":reads,
         "action_call_sites":actions,"indirect_dispatch_candidates":indirect,"entry_regions":branches,
