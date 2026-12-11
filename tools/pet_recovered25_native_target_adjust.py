@@ -5,11 +5,11 @@ import argparse,hashlib,json,struct
 from pathlib import Path
 from tools.pet_recovered25_native_skill_loader import derive as load
 
-def continuation(cpu,obs,window,skills,records,ptr,stride):
+def continuation(cpu,obs,window,skills,records,ptr,stride,*,follow_attack=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
-    from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EBP,UC_X86_REG_EIP,UC_X86_REG_EAX,UC_X86_REG_EFLAGS
+    from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EBP,UC_X86_REG_EIP,UC_X86_REG_EAX,UC_X86_REG_EFLAGS,UC_X86_REG_EDI,UC_X86_REG_EDX
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     windows={};sites={}
     for name in ("_BATTLE_TargetAdjust","_BATTLE_TargetCheck","_BATTLE_DefaultAttacker","_BATTLE_No2Index"):
@@ -39,11 +39,20 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         return {"address":q.address,"mnemonic":q.mnemonic,"operands":q.op_str,
             "names":sorted(obs.names.get(q.operands[0].imm,())) if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM else []}
     attack_inventory=[describe(q) for q in attack_ins[:120]]
+    attack_pc={q.address:q for q in attack_ins}
+    attack_seq_lo,_=window("_BATTLE_AttackSeq")
+    assert attack_seq_lo==0x532730
+    extended_sites={}
+    for q in cseq+attack_ins:
+        if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM:
+            t=q.operands[0].imm
+            extended_sites[q.address+q.size]=(t,"caller" if clo<=q.address<chi else "attack",sorted(obs.names.get(t,())))
     caller_context=[describe(q) for q in cseq if 5408880<=q.address<=5409415]
     frame=0x6f200000;size=0x10000;sp=frame+0xe000;battle=frame+0x1000;stop_pc=frame+0xf000
     assert all(e<frame or a>=frame+size for a,e,_ in cpu.mem_regions())
     cpu.mem_map(frame,size);saved=cpu.context_save()
-    old={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90)}
+    old={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90,0x2030420,0x2030860,0x2031a80,0x6bf3b0)}
+    outbuf=frame+0x4000;outcursor=outbuf+4
     pack=lambda x:struct.pack("<I",x&0xffffffff)
     def read(a):return struct.unpack("<I",bytes(cpu.mem_read(a,4)))[0]
     def signed(v):return struct.unpack("<i",pack(v))[0]
@@ -60,7 +69,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         ("no_target",0,0,3,0,1,False,-1),
         ("self",10,100,3,0,1,True,10),
     ]
-    results=[];caller_cases=[]
+    results=[];caller_cases=[];attack_caller_cases=[];attack_direct_cases=[]
     try:
         for side in (0,1):
             for key,wanted,hp,mode,dead,attackable,second,expected in scenarios:
@@ -86,11 +95,12 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 def reject(m,kind,**kw):
                     bound.append({"kind":kind,**kw});m.emu_stop()
                 phase="direct";caller_trace=[];caller_stop=[];returned_to_caller=False
+                attack_entries=[];attack_seq=[];output=[];global_writes=[];extra_writes=[]
                 def hook(m,addr,n,_):
                     nonlocal returned,returned_to_caller
                     if addr==stop_pc:returned=True;m.emu_stop();return
                     trace.append(addr)
-                    if phase=="caller" and clo<=addr<chi:
+                    if phase in ("caller","attack_caller") and clo<=addr<chi:
                         caller_trace.append(addr)
                         if addr==5408914:returned_to_caller=True
                         q=ci.get(addr)
@@ -100,6 +110,12 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                                 caller_stop.append({"kind":"indirect_call","site":addr});m.emu_stop();return
                             t=q.operands[0].imm
                             if addr==5408909 and t==0x522aa0:return
+                            if phase=="attack_caller":
+                                labels={x.lstrip("_") for x in obs.names.get(t,())}
+                                if addr==5409394 and t==attack_lo:return
+                                if "CHAR_getWorkInt" in labels or "CHAR_setWorkInt" in labels:return
+                                if addr==5409103 and "sprintf" in labels:return
+                                if addr==5409187 and "memcpy" in labels:return
                             stk=m.reg_read(UC_X86_REG_ESP)
                             caller_stop.append({"kind":"next_call","site":addr,"target":t,
                                 "names":sorted(obs.names.get(t,())),"args":[signed(read(stk+i*4)) for i in range(3)]})
@@ -107,8 +123,23 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                         if q.mnemonic.startswith("ret") or len(caller_trace)>200:
                             caller_stop.append({"kind":"caller_bound","site":addr});m.emu_stop()
                         return
+                    if phase in ("attack_caller","attack_direct") and attack_lo<=addr<attack_hi:
+                        if addr==attack_lo:
+                            stk=m.reg_read(UC_X86_REG_ESP)
+                            attack_entries.append({"args":[signed(read(stk+i*4)) for i in (1,2,3)],"return_site":read(stk)})
+                        q=attack_pc.get(addr)
+                        if q is None:reject(m,"unqualified_attack_pc",address=addr);return
+                        if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM and q.operands[0].imm==attack_seq_lo:
+                            stk=m.reg_read(UC_X86_REG_ESP);dp,gp=read(stk),read(stk+4)
+                            assert frame<=dp<frame+size-4 and frame<=gp<frame+size-4
+                            attack_seq.append({"site":addr,"attacker":signed(m.reg_read(UC_X86_REG_EAX)),
+                                "defender":signed(m.reg_read(UC_X86_REG_EDX)),"damage_before":signed(read(dp)),
+                                "guardian_before":signed(read(gp)),"option":signed(read(stk+8))})
+                            m.emu_stop();return
+                        return
                     if any(w["start"]<=addr<w["end"] for w in windows.values()):return
                     stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
+                    if site is None and phase in ("attack_caller","attack_direct"):site=extended_sites.get(ret)
                     if not site or site[0]!=addr:
                         reject(m,"unqualified_code",address=addr,return_site=ret,names=sorted(obs.names.get(addr,())));return
                     labels={v.lstrip("_") for v in site[2]}
@@ -118,6 +149,26 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     elif "CHAR_getWorkInt" in labels and actor in chars and field in work[actor]:value=work[actor][field]
                     elif "CHAR_setWorkInt" in labels and actor==7 and field==4:
                         value=1;work[7][4]=args[4];writes.append([field,args[4],ret])
+                    elif phase=="attack_caller" and "CHAR_setWorkInt" in labels and actor==7 and field==3 and args[4]==1:
+                        value=1;work[7][3]=1;extra_writes.append([field,1,ret])
+                    elif phase in ("attack_caller","attack_direct") and "memset" in labels and ret==5461853:
+                        dst,val,count=args[:3]
+                        assert frame<=dst and dst+count<=frame+size and val==0 and count==511
+                        m.mem_write(dst,bytes(count));value=dst
+                    elif phase=="attack_caller" and "sprintf" in labels and ret==5409108:
+                        dst,fmt,slot=args[:3]
+                        rawfmt=bytes(m.mem_read(fmt,8))
+                        assert rawfmt==b"BH|a%X|\0" and slot==own and frame<=dst<frame+size-16
+                        payload=("BH|a%X|"%slot).encode("ascii")
+                        m.mem_write(dst,payload+b"\0");value=len(payload)
+                        output.append({"phase":"format","site":ret,"payload_hex":payload.hex()})
+                    elif phase=="attack_caller" and "memcpy" in labels and ret==5409192:
+                        dst,src,count=args[:3]
+                        assert dst==outcursor and read(0x2030860)==outcursor and frame<=src<src+count<=frame+size
+                        payload=bytes(m.mem_read(src,count))
+                        assert output and payload.hex()==output[-1]["payload_hex"]
+                        m.mem_write(dst,payload);value=dst
+                        output.append({"phase":"copy","site":ret,"payload_hex":payload.hex()})
                     elif "CHAR_getInt" in labels and args[0] in chars and args[1]==10:value=chars[args[0]]["hp"]
                     elif "CHAR_getFlg" in labels and actor in chars and field in (1,8):value=chars[actor]["attackable" if field==1 else "dead"]
                     elif "rand" in labels:
@@ -128,6 +179,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     calls.append({"site":ret,"names":site[2],"args":args,"value":value})
                     m.reg_write(UC_X86_REG_EAX,value&0xffffffff);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret)
                 def memwrite(m,access,a,n,v,_):
+                    if phase in ("attack_caller","attack_direct") and a==0x6bf3b0 and n==4 and v==0:
+                        global_writes.append([a,n,v]);return
+                    if phase=="attack_caller" and a==0x2030860 and n==4:
+                        assert output and v==outcursor+len(bytes.fromhex(output[-1]["payload_hex"]))
+                        global_writes.append([a,n,v]);return
                     if not frame<=a or a+n>frame+size:
                         reject(m,"unqualified_write",address=a,size=n,value=v)
                 hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
@@ -161,19 +217,90 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     "trace":caller_trace,"boundary":bound,"next_boundary":caller_stop,"error":error,
                     "handoff_matches":returned_to_caller and not bound and error is None and
                         work[7][4]==expected and signed(read(bp-0xd3c))==expected})
+                if not follow_attack:continue
+                def reset_extended(newphase):
+                    nonlocal phase,calls,writes,rng,trace,bound,returned,caller_trace,caller_stop,returned_to_caller
+                    nonlocal attack_entries,attack_seq,output,global_writes,extra_writes
+                    cpu.context_restore(saved);cpu.mem_write(frame+0x5000,bytes(0xa000))
+                    cpu.mem_write(outbuf,b"PRE|\0"+bytes(512))
+                    cpu.mem_write(0x2030860,pack(outcursor));cpu.mem_write(0x2031a80,pack(outbuf+0x400))
+                    cpu.mem_write(0x2030420,pack(0));cpu.mem_write(0x6bf3b0,pack(123))
+                    phase=newphase;calls=[];writes=[];rng=[];trace=[];bound=[];returned=False
+                    caller_trace=[];caller_stop=[];returned_to_caller=False
+                    attack_entries=[];attack_seq=[];output=[];global_writes=[];extra_writes=[]
+                    work[7].update({0:3,3:1,4:target,126:0,145:0,192:-1})
+                    for a in chars:work[a].update({38:0,39:0,40:0})
+                def execute(start):
+                    hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
+                    error=None
+                    try:cpu.emu_start(start,0,count=20000)
+                    except Exception as e:error=type(e).__name__+": "+str(e)
+                    finally:
+                        for h in hs:cpu.hook_del(h)
+                    return error
+                if key in ("valid","dead_hp","empty"):
+                    reset_extended("attack_caller")
+                    # Explicit ordinary, non-bow, ready-to-attack fixture.
+                    # c28=1 is controlled prior attack_flg, not evidence
+                    # that earlier target-list setup executed.
+                    for off,val in ((0xc24,side),(0xbe8,7),(0xbd4,0),(0xbec,own),(0xc28,1)):
+                        cpu.mem_write(bp-off,pack(val))
+                    cpu.reg_write(UC_X86_REG_EBP,bp);cpu.reg_write(UC_X86_REG_ESP,caller_sp)
+                    cpu.reg_write(UC_X86_REG_EDI,1);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+                    error=execute(5408880)
+                    defender=9 if key=="dead_hp" else 8
+                    want_seq={"site":5462202,"attacker":7,"defender":defender,
+                              "damage_before":0,"guardian_before":-1,"option":0}
+                    payload=("BH|a%X|"%own).encode("ascii")
+                    matches=(returned_to_caller and not bound and not caller_stop and error is None and
+                        work[7][4]==expected and signed(read(bp-0xd3c))==expected and len(writes)==1 and
+                        attack_entries==[{"args":[0,own,expected],"return_site":5409399}] and
+                        attack_seq==[want_seq] and bytes(cpu.mem_read(outbuf,4+len(payload)+1))==b"PRE|"+payload+b"\0" and
+                        read(0x2030860)==outcursor+len(payload))
+                    attack_caller_cases.append({"key":key,"side":side,"expected_target":expected,
+                        "work_target":work[7][4],"target_local":signed(read(bp-0xd3c)),"writes":writes,"rng":rng,
+                        "attack_entries":attack_entries,"attack_seq":attack_seq,"output":output,
+                        "global_writes":global_writes,"extra_writes":extra_writes,"calls":calls,
+                        "trace":trace,"boundary":bound,"next_boundary":caller_stop,"error":error,"matched":matches})
+                direct_variants=[]
+                if key=="valid":direct_variants=[("live",own,target,100),("dead_actor",own,target,0),("empty_actor",own+2,target,100)]
+                elif key in ("dead_hp","empty"):direct_variants=[(key,own,target,100)]
+                elif key=="no_target":direct_variants=[("negative_target",own,-1,100),("past_end_target",own,20,100)]
+                for label,attack_slot,def_slot,actor_hp in direct_variants:
+                    reset_extended("attack_direct");chars[7]["hp"]=actor_hp
+                    cpu.mem_write(sp,struct.pack("<4I",stop_pc,0,attack_slot,def_slot&0xffffffff))
+                    cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+                    error=execute(attack_lo)
+                    enters=label=="live"
+                    want_seq={"site":5462202,"attacker":7,"defender":8,
+                              "damage_before":0,"guardian_before":-1,"option":0}
+                    matches=(not bound and error is None and attack_entries==[{"args":[0,attack_slot,def_slot],"return_site":stop_pc}] and
+                        ((attack_seq==[want_seq] and not returned) if enters else
+                         (not attack_seq and returned and signed(cpu.reg_read(UC_X86_REG_EAX))==0)))
+                    attack_direct_cases.append({"key":label,"side":side,"attacker_slot":attack_slot,"target_slot":def_slot,
+                        "actor_hp":actor_hp,"target_hp":hp,"returned":returned,"eax":signed(cpu.reg_read(UC_X86_REG_EAX)),
+                        "attack_entries":attack_entries,"attack_seq":attack_seq,"global_writes":global_writes,
+                        "calls":calls,"trace":trace,"boundary":bound,"error":error,"matched":matches})
+                    chars[7]["hp"]=100
     finally:
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_target_adjust.r2","windows":windows,
+    report={"schema":"stoneage.pet.recovered25.native_target_adjust.r2","windows":windows,
         "caller_cases":caller_cases,"caller_context":caller_context,
         "attack_prefix":{"start":attack_lo,"end":attack_hi,"sha256":hashlib.sha256(attack_code).hexdigest(),"instructions":attack_inventory},
         "cases":results,"matches":sum(v["matched"] for v in results),"scope":"Actual original target adjust/check/default and index lookup with controlled actor getters, setter and raw RNG; not damage or full round.",
         "official_closures":0,"npc_locked":True}
+    if follow_attack:
+        report.update(schema="stoneage.pet.recovered25.native_target_adjust.r3",attack_caller_cases=attack_caller_cases,
+            attack_direct_cases=attack_direct_cases,attack_caller_matches=sum(v["matched"] for v in attack_caller_cases),
+            attack_direct_matches=sum(v["matched"] for v in attack_direct_cases),
+            attack_scope="Actual native caller with controlled prior nonbow/attack_flg; target adjust and actual attack entry through AttackSeq boundary or early rejection. No AttackSeq/damage body execution.")
+    return report
 def derive(archive,exe,data,setup):
     return load(archive,exe,data,setup,continuation=continuation)
 
-def derive_exact_member(work):
+def derive_exact_member(work,*,follow_attack=False):
     # These target helpers do not access the skill table.  Keep the full
     # loader path unchanged, and give this exact-member execution its own
     # narrower provenance. Do not claim a new PETSKILL loader replay.
@@ -199,16 +326,17 @@ def derive_exact_member(work):
     return {"schema":"stoneage.pet.recovered25.target_adjust_exact_member.r1",
         "exe_sha256":hashlib.sha256(raw).hexdigest(),"source_acquisition":receipt,
         "skill_loader_executed_this_run":False,"full_archive_verified_this_run":False,
-        "continuation":continuation(cpu,SimpleNamespace(names=names),window,None,None,None,None),
+        "continuation":continuation(cpu,SimpleNamespace(names=names),window,None,None,None,None,follow_attack=follow_attack),
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("archive","exe","data","setup","exact-member-work"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--follow-attack",action="store_true")
     a=p.parse_args()
     if a.exact_member_work is not None:
         assert all(getattr(a,k) is None for k in ("archive","exe","data","setup"))
-        report=derive_exact_member(a.exact_member_work)
+        report=derive_exact_member(a.exact_member_work,follow_attack=a.follow_attack)
     else:
-        assert all(getattr(a,k) is not None for k in ("archive","exe","data","setup"))
+        assert not a.follow_attack and all(getattr(a,k) is not None for k in ("archive","exe","data","setup"))
         report=derive(a.archive,a.exe,a.data,a.setup)
     print(json.dumps(report,sort_keys=True))
