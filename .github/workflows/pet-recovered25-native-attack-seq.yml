@@ -95,8 +95,13 @@ jobs:
               assert v['finish_flags'][0]['ultimate']==expected.ultimate_kind and v['battle_record_flag']==int(expected.ultimate_kind>0),k
               assert v['hp_after']['8']==0 and v['result']==0
               assert sum(x['site']==5464478 for x in v['rng'])==int(expected.critical_roll_consumed),k
-          for k,damage in [('finish_critical_live',297),('finish_guard_live',123)]:
-              v=cases[k];assert v['hp_after']['8']==500-damage and v['result']==1 and v['finish_flags'][0]['damage']==damage,k
+          # Attack return is a native control result, not alive/dead.
+          extras={'finish_critical_death_49':(69,1,297,0,0,197),'finish_critical_death_50':(5,0,297,0,0,197),'finish_critical_live':(4,0,297,203,0,0),'finish_abio_death':(67,1,247,0,0,147),'finish_guard_live':(10,0,123,377,0,0)}
+          for k,(flag,ultimate,damage,hp,ret,accum) in extras.items():
+              v=cases[k]
+              assert v['finish_flags']==[{'site':5463681,'flag':flag,'ultimate':ultimate,'damage':damage}],k
+              assert v['hp_after']['8']==hp and v['result']==ret and v['accumulated_after']==accum and v['battle_record_flag']==int(ultimate>0),k
+              assert bytes.fromhex(v['output_hex'])==('PRE|rA|f%X|d%X|p0|'%(flag,damage)).encode(),k
           PY
       - uses: actions/upload-artifact@v4
         if: always()
