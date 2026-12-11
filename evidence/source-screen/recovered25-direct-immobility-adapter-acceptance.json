@@ -1,0 +1,30 @@
+{
+  "schema": "stoneage.pet.recovered25.direct_immobility_adapter_acceptance.r1",
+  "accepted_head": "acef768e4460edecc76f9423ab3e9c8c5006612a",
+  "merged_commit": "48f58913a0093e794b7442c00f41fb9368eec9a7",
+  "run": 48725266391,
+  "job": 149781127124,
+  "regressions": [
+    48725266441,
+    48725266414,
+    48725266420
+  ],
+  "artifact": {
+    "id": 16491653300,
+    "zip_bytes": 1009,
+    "zip_sha256": "3f9896c298702b984b1fb01351a8e57f215471f2d9e6a02080e66cc129759b1d",
+    "git_blob": "090346999f517646e4484a1b3264e074d66afeaa",
+    "member": "unified-bound-ai.json",
+    "member_bytes": 8553,
+    "member_crc32": "83e1e21b",
+    "member_sha256": "1f17de08120435a2a8b77a5ff10b8ab7519c3a830b2718152c2c2b68713e7598",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "round_matches": 27,
+  "negative_controls": 6,
+  "default_rejection_controls": 9,
+  "old_rounds": 8,
+  "scope": "Explicit opt-in direct enemy paralysis/sleep/stone adapter on actual persistent state. No skill callback, allied status, overlay, full native or production admission.",
+  "next": "Locate original round entry readiness check before StatusSeq. Skill refusal preserves prior native mode; do not assume unconditional status skip."
+}
