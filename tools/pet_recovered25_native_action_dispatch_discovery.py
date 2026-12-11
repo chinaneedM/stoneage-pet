@@ -195,7 +195,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     if addr==0x42de30:
                         stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk);field=get(stk+16);who=get(stk+12)
                         i=addresses.get(ret,-1)
-                        allowed=(field192!=-1 and 5402696<=ret<5403085 and field in (15,16,17)
+                        allowed=(field192!=-1 and 5402696<=ret<=5403085 and field in (15,16,17)
                             and who==actor and i>0 and seq[i-1].address+seq[i-1].size==ret
                             and seq[i-1].mnemonic=="call" and seq[i-1].operands[0].type==X86_OP_IMM
                             and seq[i-1].operands[0].imm==0x42de30)
@@ -279,7 +279,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 assert len(trace)>10
                 assert trace[trace.index(5402696)+1]==(0x5271cd if field192==-1 else 5402702)
                 if field192==-1:assert not work_writes
-                scale_match=field192!=-1 and [(w["field"],w["value"]) for w in work_writes]==[(15,80),(16,81),(17,82)]
+                # The last setter returns to the ordinary dispatch entry.
+                scale_match=field192!=-1 and [(w["field"],w["value"],w["site"]) for w in work_writes]==[(15,80,5402841),(16,81,5402963),(17,82,5403085)]
                 if action_returns:
                     payload=bytes(cpu.mem_read(outcursor,5))
                     assert bytes(cpu.mem_read(outbuf,len(prefix)))==prefix and get(0x2030860)==outcursor+5
@@ -297,7 +298,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         for address,raw in global_original.items():cpu.mem_write(address,raw)
         cpu.mem_unmap(frame,size)
     assert len(traces)==32
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r8",
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r9",
         "selector_cases":traces,"selector_field_reads_verified":True,
         "native_action_windows":list(action_windows.values()),
         "native_action_returns":sum(bool(v["action_returns"]) for v in traces),

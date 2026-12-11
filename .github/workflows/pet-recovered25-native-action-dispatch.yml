@@ -151,12 +151,27 @@ jobs:
           assert sum(bool(v['action_returns']) for v in normal)==6
           assert sum(any(b.get('names')==['_BATTLE_Escape'] for b in v['boundary']) for v in normal)==3
           assert sum(v['pet_escape_skip'] for v in normal)==1
+          assert c['native_action_returns']==18 and c['scaled_stat_cases']==20 and c['ordinary_escape_calls']==7 and c['pet_escape_skips']==1
+          for v in c['selector_cases']:
+              assert v['error'] is None
+              if v['field192']!=-1:assert v['scale_match']
+              if v['command'] in (0,2,11):assert v['action_returns'] and not v['boundary'] and v['buffer_payload_hex']==('62677c617c' if v['command']==2 else '626e7c617c')
+              if v['command']==1:assert v['flag_writes']==[{'field':1,'value':1,'site':5406286}] and len(v['boundary'])==1 and v['boundary'][0]['names']==['_BATTLE_TargetAdjust'] and v['boundary'][0]['site']==5408909
           for v in c['native_action_windows']:print('ACTION_WINDOW',json.dumps(v,sort_keys=True))
           print('ATTACK_CONTEXT',json.dumps(c['attack_setflg_context'],sort_keys=True))
           print('ESCAPE_CONTEXT',json.dumps(c['escape_type_context'],sort_keys=True))
           print('SENTINEL_CONTEXT',json.dumps(c['selector_sentinel_context'],sort_keys=True))
           print('AFTER_192',json.dumps(c['selector_context_after_field192'],sort_keys=True))
           print('PET_ARCHIVE_META native-action-dispatch',len(raw),hashlib.sha256(raw).hexdigest())
+          import base64,io,zipfile
+          stream=io.BytesIO()
+          with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_LZMA) as z:
+              z.writestr(zipfile.ZipInfo('native-action-dispatch.json',date_time=(1980,1,1,0,0,0)),raw,compress_type=zipfile.ZIP_LZMA)
+          packed=stream.getvalue()
+          with zipfile.ZipFile(io.BytesIO(packed)) as z:assert z.testzip() is None and z.read('native-action-dispatch.json')==raw
+          encoded=base64.b64encode(packed).decode('ascii')
+          print('PET_TRANSPORT_META',len(packed),hashlib.sha256(packed).hexdigest(),hashlib.sha1(b'blob '+str(len(packed)).encode()+b'\0'+packed).hexdigest())
+          for i in range(0,len(encoded),2000):print('PET_TRANSPORT_CHUNK',i//2000,encoded[i:i+2000])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
