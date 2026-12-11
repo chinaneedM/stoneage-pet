@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -115,12 +115,30 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
                 key=f"follow_pet_side{side}_lv{lv}_ai{ai}"
                 scenarios.append((key,0,side*10+5,0,0));extra[key]=(3,lv)
                 pve_cases[key]=(side,0,5);follow_cases[key]=ai
+    item_cases={}
+    if items:
+        # Same-side owner (slot0) / paired pet (slot5). Empty 3-slot
+        # battle loot buffers. At most three drops, no overflow replacement.
+        for side in (0,1):
+            for slot in (0,5):
+                for count in (1,3):
+                    key=f"items_side{side}_slot{slot}_n{count}"
+                    scenarios.append((key,0,side*10+slot,0,0))
+                    extra[key]=(1 if slot==0 else 3,20)
+                    pve_cases[key]=(side,1,slot);follow_cases[key]=0
+                    item_cases[key]={"slots":[slot],"count":count,"raw_rng":0}
+            for raw_rng in (0,0x7fffffff):
+                key=f"items_side{side}_mixed_rng{raw_rng}"
+                scenarios.append((key,0,side*10,0,0));extra[key]=(1,20)
+                pve_cases[key]=(side,1,0);follow_cases[key]=0
+                item_cases[key]={"slots":[0,5],"count":2,"raw_rng":raw_rng}
     rows=[]
     for key,idx,recipient,hp,flag in scenarios:
         cpu.context_restore(saved);cpu.mem_write(FIX,bytes(SIZE))
         put(0x2030410,1);put(0x2031a90,BATTLE);put(BATTLE,1)
         is_pve=key in pve_cases
         is_follow=key in follow_cases
+        item_case=item_cases.get(key)
         player_side,risk,recipient_slot=pve_cases.get(key,(0,0,recipient))
         if is_pve:
             put(BATTLE+0x14,risk)
@@ -131,6 +149,18 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
                 addr=BATTLE+side*372+172+36*slot
                 cpu.mem_write(addr,struct.pack("<i8I",who,0,0,0,0xffffffff,0xffffffff,0xffffffff,0,0))
         put(LIST,recipient);put(LIST+4,-1)
+        item_inventory={};item_detaches=[];item_rng=[]
+        if item_case:
+            for side in (0,1):
+                for slot in range(10):
+                    addr=BATTLE+side*372+172+36*slot
+                    for offset in (24,28,32):put(addr+offset,-1)
+            for i,slot in enumerate(item_case["slots"]):put(LIST+4*i,player_side*10+slot)
+            put(LIST+4*len(item_case["slots"]),-1)
+            item_inventory={5+i:101+i for i in range(item_case["count"])}
+        def loot_buffer(slot):
+            addr=BATTLE+player_side*372+172+36*slot
+            return [signed(read(addr+offset)) for offset in (24,28,32)]
         # Numeric fields observed in earlier native attack controls only.
         # Actor category (54) and any unknown field are not guessed here.
         fixed={7:{8:20,10:500},8:{8:20,10:hp},9:{8:20,10:500}}
@@ -200,6 +230,19 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
             elif is_ext and "CHAR_setWorkInt" in labels and who in work and field==77:
                 before=work[who][field];work[who][field]=args[4];value=1
                 mutations.append({"kind":"work","actor":who,"field":field,"before":before,"after":args[4],"site":ret})
+            elif item_case and "CHAR_getItemIndex" in labels and who==8 and 5<=field<=14 and ret==5383085:
+                value=item_inventory.get(field,-1)
+            elif item_case and "ITEM_CHECKINDEX" in labels and ret==5383112 and who in (-1,101,102,103):
+                value=int(who in item_inventory.values() and who!=-1)
+            elif item_case and "ITEM_getWorkInt" in labels and ret==5383133 and args[0] in item_inventory.values() and args[1]==1:
+                value=8+100  # controlled item ownership above fd bound
+            elif item_case and "getFdnum" in labels and ret==5383140:
+                value=10
+            elif item_case and "CHAR_setItemIndex" in labels and ret==5383236 and who==8 and field in item_inventory and item_inventory[field]>0 and args[4]==-1:
+                item_detaches.append({"actor":who,"slot":field,"item":item_inventory[field],"site":ret})
+                item_inventory[field]=-1;value=1
+            elif item_case and "rand" in labels and ret==5383253:
+                value=item_case["raw_rng"];item_rng.append(value)
             elif is_ext and "CHAR_getItemIndex" in labels and who in fixed:value=-1
             elif is_ext and "ITEM_CHECKINDEX" in labels and who==-1:value=0
             elif is_pve and "memset" in labels and FIX<=args[0] and args[0]+args[2]<=FIX+SIZE and args[1]==0 and 0<=args[2]<=512:
@@ -235,6 +278,7 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
         if is_follow and returned:
             import copy
             snapshot=copy.deepcopy((fixed,work,flags))
+            item_before_repeat=(dict(item_inventory),loot_buffer(0),loot_buffer(5),len(item_detaches),len(item_rng)) if item_case else None
             first_mutations=len(mutations);first_writes=len(writes)
             first_call_count=len(calls)
             # Same battle and character state; only reset stack/registers.
@@ -252,6 +296,8 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
                     "error":repeat_error,"state_equal":snapshot==(fixed,work,flags),
                     "new_mutations":mutations[first_mutations:],"new_writes":writes[first_writes:],
                     "new_calls":calls[first_call_count:],"executed_count":len(trace)-first_trace_len}
+            if item_case:
+                repeat["item_state_equal"]=item_before_repeat==(dict(item_inventory),loot_buffer(0),loot_buffer(5),len(item_detaches),len(item_rng))
             returned=first_returned
         rows.append({"key":key,"battle_index":idx,"recipient_slot":recipient,"enemy_hp":hp,"controlled_flag":flag,
                      "returned":returned,"return_value":first_ret,
@@ -274,7 +320,13 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
             rows[-1].update({"repeat":repeat,"initial_ai":follow_cases[key],
                             "observed_ai":fixed[9][18],
                             "native_ai_entered":any(windows["CHAR_PetAddVariableAi"]["start"]==a for a in trace),
-                            "expected_ai":max(-10000,min(10000,follow_cases[key]+(20 if lv<20 else 1))) if recipient_slot==5 else follow_cases[key]})
+                            "expected_ai":max(-10000,min(10000,follow_cases[key]+(20 if lv<20 else 1))) if recipient_slot==5 and not item_case else follow_cases[key]})
+        if item_case:
+            rows[-1].update({"item_case":item_case,"item_inventory_after":item_inventory,
+                "item_detaches":item_detaches,"item_rng":item_rng,
+                "owner_loot":loot_buffer(0),"pet_loot":loot_buffer(5),
+                "owner_pending_exp":work[7][77],"pet_pending_exp":work[9][77],
+                "owner_kill_count":fixed[7][45],"pet_kill_count":fixed[9][45]})
     assert all(v["executed_count"]>0 for v in rows)
     assert not any(v["error"] for v in rows),[(v["key"],v["error"]) for v in rows if v["error"]]
     assert all(v["returned"] or v["boundary"] for v in rows)
@@ -286,19 +338,29 @@ def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended or a.pve or a.follow,pve=a.pve or a.follow,follow=a.follow,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
-    if a.pve or a.follow:
+    if a.pve or a.follow or a.items:
         prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r2.json").read_bytes())
         assert json.loads(json.dumps(r["cases"][:30],sort_keys=True))==prior["cases"]
-    if a.follow:
+    if a.follow or a.items:
         prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r3.json").read_bytes())
         assert json.loads(json.dumps(r["cases"][:53],sort_keys=True))==prior["cases"]
+    if a.items:
+        prior_raw=Path("evidence/source-screen/recovered25-native-addexpitem-r4.json").read_bytes()
+        prior=json.loads(prior_raw)
+        assert json.loads(json.dumps(r["cases"][:77],sort_keys=True))==prior["cases"]
+        # Avoid re-archiving hundreds of kilobytes of identical rows.
+        r={"schema":"stoneage.pet.recovered25.native_item_routing.r1","source":r["source"],
+           "exe_sha256":r["exe_sha256"],"prior_r4_sha256":hashlib.sha256(prior_raw).hexdigest(),
+           "retained_rows":77,"cases":r["cases"][77:],
+           "scope":"Original AddExpItem with controlled external inventory accessor, item validity, owner field, fd bound, detach and raw CRT RNG. Native routing writes and reward/death body, no inventory delivery, overflow or full game. NPC locked.",
+           "official_closures":0,"npc_locked":True}
     print(json.dumps(r,sort_keys=True))
