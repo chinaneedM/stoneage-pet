@@ -45,7 +45,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
-    def run(key,initial,*,allow_expiry_output=False,guard=None):
+    def run(key,initial,*,allow_expiry_output=False,guard=None,follow_index=False):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
         cpu.mem_write(SP,struct.pack("<2I",STOP,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
@@ -69,6 +69,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         # original callee in one emulator run with a single mutable work map.
         # Mode/command/target are controlled prior-work inputs, not a new AI call.
         entry=lo;terminal=STOP;guard_reads=[];guard_trace=[];entered=False;exit_kind=None
+        post=False;index_reads=[];index_trace=[];index_outcome=None
         guard_writes={0x2031870:1,0x2030860:4,0x2031a80:4}
         if guard is not None:
             assert allow_expiry_output
@@ -78,6 +79,10 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             terminal=callsite+5
             mode_skip=0x526507 if ordinary else 0x52e295
             work.update({0:guard["mode"],3:guard["command"],4:guard["target"]})
+            if follow_index:work[1]=guard.get("battle_index",0)
+            index_call=5401608 if ordinary else 5432720
+            index_fall=5401639 if ordinary else 5432751
+            index_skip=0x5279c9 if ordinary else 0x52e73d
             for address,n in guard_writes.items():
                 saved_globals[address]=bytes(cpu.mem_read(address,n))
             # Distinct caller local frame and ABI argument stack, both inside
@@ -93,7 +98,22 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         def reject(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,size,_):
-            nonlocal entered,exit_kind
+            nonlocal entered,exit_kind,post,index_outcome
+            if follow_index and post:
+                index_trace.append(addr)
+                if addr in (index_fall,index_skip):
+                    index_outcome="valid" if addr==index_skip else "invalid"
+                    m.emu_stop();return
+                if addr==0x42ddc0:
+                    sp=m.reg_read(UC_X86_REG_ESP)
+                    ret,*args=struct.unpack("<5I",bytes(m.mem_read(sp,20)))
+                    assert ret==index_call+5 and args[2:4]==[actor,1]
+                    index_reads.append([1,work[1],ret])
+                    m.reg_write(UC_X86_REG_EAX,work[1]&0xffffffff)
+                    m.reg_write(UC_X86_REG_ESP,sp+4);m.reg_write(UC_X86_REG_EIP,ret)
+                    return
+                if terminal<=addr<index_fall:return
+                reject(m,"post_status_code_escape",address=addr);return
             if guard is not None:
                 if not entered:guard_trace.append(addr)
                 # The ordinary flag-skip destination is literally the
@@ -101,10 +121,14 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 # callee entry, not PC alone.
                 if addr==terminal and entered:
                     exit_kind="status_return"
+                    if follow_index:
+                        post=True;index_trace.append(addr);return
                     m.emu_stop();return
                 if addr==mode_skip or (ordinary and addr==0x526be5):
                     assert not entered
                     exit_kind="flag_skip" if addr==0x526be5 else "mode_or_hp_skip"
+                    if follow_index and exit_kind=="flag_skip":
+                        post=True;index_trace.append(addr);return
                     m.emu_stop();return
                 if addr==lo:
                     assert not entered
@@ -217,10 +241,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         finally:
             for x in hooks:cpu.hook_del(x)
             for address,raw in saved_globals.items():cpu.mem_write(address,raw)
-        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==terminal and (guard is None or exit_kind=="status_return") and not boundary and error is None,
+        return {"key":key,"initial":initial,"returned":(exit_kind=="status_return" if follow_index else cpu.reg_read(UC_X86_REG_EIP)==terminal and (guard is None or exit_kind=="status_return")) and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
             "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output,
-            "guard":guard,"guard_reads":guard_reads,"guard_trace":guard_trace,"entered_status":entered,"exit_kind":exit_kind}
+            "guard":guard,"guard_reads":guard_reads,"guard_trace":guard_trace,"entered_status":entered,"exit_kind":exit_kind,
+            "index_reads":index_reads,"index_trace":index_trace,"index_outcome":index_outcome}
     cases=[run(k,v) for k,v in (
         ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
         ("paralysis1",{42:1}),("paralysis2",{42:2}),
@@ -357,7 +382,99 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             "expected_work":expected_work,"expected_writes":expected_writes,
             "expected_expired_fields":expired,"matched":matches})
     assert len(guarded)==132
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r5",
+    # Native post-StatusSeq field-1 range check is not action admission.
+    # Ordinary flag-skip joins the very same check without a status tick.
+    # Reuse previously verified actual state/write results, with independent
+    # exact work/trace comparison for each selected continuous path.
+    followed=[]
+    selected=[v for v in guarded if v["expected_exit"]!="mode_or_hp_skip"]
+    for path in ("ordinary","secondary"):
+        selected.append(next(v for v in guarded if v["expected_exit"]=="mode_or_hp_skip"
+                             and v["case"]["guard"]["path"]==path))
+    for prior in selected:
+        c=prior["case"];g=dict(c["guard"]);v=run(c["key"],c["initial"],
+            allow_expiry_output=True,guard=g,follow_index=True)
+        reaches=prior["expected_exit"]!="mode_or_hp_skip"
+        want_reads=[[1,0,5401613 if g["path"]=="ordinary" else 5432725]] if reaches else []
+        matches=(not v["boundary"] and v["error"] is None and
+            v["exit_kind"]==prior["expected_exit"] and v["returned"]==c["returned"] and
+            v["entered_status"]==c["entered_status"] and v["guard_reads"]==c["guard_reads"] and
+            v["final_work"]==c["final_work"] and v["writes"]==c["writes"] and
+            v["index_reads"]==want_reads and v["index_outcome"]==("valid" if reaches else None) and
+            [(q["name"],q.get("payload_hex")) for q in v["output"]]==
+            [(q["name"],q.get("payload_hex")) for q in c["output"]])
+        followed.append({"case":v,"matched":matches,"expected_index":"valid" if reaches else None})
+    # Invalid index must not be inserted into StatusSeq's controlled battle
+    # lookup. Use the independently verified flag-skip route to the same
+    # downstream gate, preserving prior command, target and paralysis counter.
+    for index in (-2147483648,-1,1,2,2147483647):
+        g={"path":"ordinary","mode":3,"hp":100,"flag8":1,
+           "command":1,"target":5,"battle_index":index}
+        v=run("flag-skip-index:"+str(index),{42:1},
+              allow_expiry_output=True,guard=g,follow_index=True)
+        expected={0:3,1:index,3:1,4:5,42:1}
+        matches=(not v["boundary"] and v["error"] is None and
+            v["exit_kind"]=="flag_skip" and not v["entered_status"] and not v["returned"] and
+            v["guard_reads"]==[["mode",3],["hp",100],["flag8",1]] and
+            v["final_work"]==expected and not v["writes"] and not v["output"] and
+            v["index_reads"]==[[1,index,5401613]] and v["index_outcome"]=="invalid")
+        followed.append({"case":v,"matched":matches,"expected_index":"invalid"})
+    assert len(followed)==57
+    # Both exact compare/branch slices, independent of the battle layout.
+    # JNE takes the in-range branch: SETL and the high bit of NOT(index)
+    # are ANDed. The fallthrough is the out-of-range path, not permission.
+    # The native global is the controlled battle-table count, not an
+    # invented production battle instance or flag.
+    slice_results=[]
+    saved_cmp=cpu.context_save()
+    raw_count=bytes(cpu.mem_read(0x2030410,4))
+    try:
+        for start,fall,skip in ((5401613,5401639,0x5279c9),(5432725,5432751,0x52e73d)):
+            for count in (0,1,2):
+                for index in (-2147483648,-1,0,1,2,2147483647):
+                    cpu.context_restore(saved_cmp)
+                    cpu.mem_write(0x2030410,struct.pack("<I",count))
+                    cpu.reg_write(UC_X86_REG_EAX,index&0xffffffff)
+                    cpu.reg_write(UC_X86_REG_EFLAGS,2)
+                    trace=[]
+                    def cmp_hook(m,addr,n,_):
+                        trace.append(addr)
+                        if addr in (fall,skip):m.emu_stop();return
+                        assert start<=addr<fall
+                    token=cpu.hook_add(UC_HOOK_CODE,cmp_hook)
+                    try:cpu.emu_start(start,0,count=32)
+                    finally:cpu.hook_del(token)
+                    wanted=0<=index<count
+                    assert cpu.reg_read(UC_X86_REG_EIP)==(skip if wanted else fall)
+                    assert trace[-1]==(skip if wanted else fall)
+                    slice_results.append({"start":start,"count":count,"index":index,
+                        "valid":wanted,"trace":trace})
+    finally:
+        cpu.context_restore(saved_cmp);cpu.mem_write(0x2030410,raw_count)
+    assert len(slice_results)==36
+    # Inspect only the first downstream region of each path for the next
+    # material action field access. Record exact disassembly, not semantic
+    # claims about the unexecuted counter loop or eventual dispatch.
+    downstream=[]
+    command_lo,command_hi=window("_BATTLE_Command")
+    assert hashlib.sha256(bytes(cpu.mem_read(command_lo,command_hi-command_lo))).hexdigest()=="635e78643b3bf600cfdf587416f17dc2e3f90b3b736e7826ac64e49ce35c809c"
+    for label,start in (("ordinary_out_of_range",5401639),("ordinary_in_range",0x5279c9),
+                        ("secondary_out_of_range",5432751),("secondary_in_range",0x52e73d)):
+        assert command_lo<=start and start+1024<=command_hi
+        seq=list(cs.disasm(bytes(cpu.mem_read(start,1024)),start))
+        refs=[{"address":q.address,"mnemonic":q.mnemonic,"operands":q.op_str,
+               "names":sorted(obs.names.get(q.operands[0].imm,()))}
+              for q in seq if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM]
+        downstream.append({"path":label,"start":start,"decoded_end":seq[-1].address+seq[-1].size,
+                           "direct_calls":refs})
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r6",
+        "post_status_index_cases":followed,
+        "post_status_index_matches":sum(v["matched"] for v in followed),
+        "post_status_index_valid":sum(v["case"]["index_outcome"]=="valid" for v in followed),
+        "post_status_index_invalid":sum(v["case"]["index_outcome"]=="invalid" for v in followed),
+        "post_status_index_slice_cases":slice_results,
+        "post_status_index_scope":"Native caller, qualified StatusSeq and field-1 range branch; flag-skip rejoins range check without tick. No later action execution.",
+        "downstream_direct_call_inventory":downstream,
         "guarded_status_cases":guarded,"guarded_status_matches":sum(v["matched"] for v in guarded),
         "guarded_status_returns":sum(v["case"]["returned"] for v in guarded),
         "guarded_status_scope":"Actual caller prefix and StatusSeq in one CPU run; controlled prior work and getter fixtures; no AI call or subsequent action dispatch.",
