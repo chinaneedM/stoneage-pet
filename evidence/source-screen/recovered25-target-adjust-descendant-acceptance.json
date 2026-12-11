@@ -1,0 +1,47 @@
+{
+  "schema": "stoneage.pet.target_adjust_descendant_crosscheck.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 702,
+  "accepted_head": "9b8d8efb1139a7beda2c3e8034b93a7d7c6d4dba",
+  "merge": "563aa35345ed7800096ab3e679b9ea1eb9a94230",
+  "run": 48742669872,
+  "job": 149838487424,
+  "artifact": {
+    "id": 16500585122,
+    "zip_bytes": 1414,
+    "zip_sha256": "7e4bb219e79e3ac5f29e6abc583558f29fb3e26af42ece0f4da5b0ac67912625",
+    "member": "target-adjust-descendant.json",
+    "member_bytes": 6938,
+    "member_sha256": "e6723ebb8abd2f3a7bab9abced8af132158147db025df3aa380743c4a1216517",
+    "member_crc32": "9b201956",
+    "member_git_blob": "7c38ae8d9c4a7146542fd1d6217bd82bec169376",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-target-adjust-descendant-crosscheck.json"
+  },
+  "findings": {
+    "profiles": 2,
+    "optimizations": [
+      "-O0",
+      "-O2"
+    ],
+    "cases_per_profile_optimization": 26,
+    "total": 104,
+    "matches": 104,
+    "no_range_rng_cases_per_run": 6,
+    "one_range_rng_cases_per_run": 20,
+    "work_setter_calls_each": 1,
+    "source_predicate": "Occupied checked slot, mode != 0 and != 5, death flag false, HP > 0, attackable flag true. Keep valid submitted slot (including self at this helper boundary), else scan opposing side in ascending slot order; call RAND(0,count-1) if eligible candidates exist, otherwise -1; write field4 on every path.",
+    "shared_model": "Existing _retarget_slot agrees when explicitly passed exclusions for dead flag, mode 0/rescue and attackable false. Does not prove the persistent-round caller currently constructs every required exclusion; no production change."
+  },
+  "scope": "Actual exact extracted descendant C function bodies with controlled adapter and range RNG; not original recovered25 executable or full battle execution. The test covers source-shaped behavior and compatibility of shared target selection given explicit eligibility exclusions.",
+  "recovered25_native_pending": {
+    "pr": 701,
+    "head": "650483ec2575c658d78335d3c289ed83dfb313f0",
+    "run": 48742136723,
+    "initial_run": 48741546038,
+    "blocker": "Preservation bundle acquisition step remained in progress at most recent check; no native execution result yet. Do not infer recovered25 semantics from descendant agreement."
+  },
+  "next": "Finish exact recovered25 TargetAdjust/TargetCheck/DefaultAttacker/No2Index native probe #701 and actual ordinary caller target handoff. Verify exact candidate before merge, then execute real attack function prefix with controlled actor/target map; compare native eligibility and RNG with this accepted descendant comparator. No duplicate generic target search, no relaxation of refusal/production gates.",
+  "official_closures": 0,
+  "npc_locked": true
+}
