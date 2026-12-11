@@ -51,7 +51,25 @@
     "ordinary_persistent_candidate_verified": true
   },
   "scope": "Exact source R8 controlled native Attack body; reconstructed persistent reduced-roll controls compare actual damage, final HP, WORKULTIMATE and model exit state (exit inferred from native final classification; not native caller execution). No raw CRT RNG equivalence, original BATTLE_Command caller, original profit/death penalties, native sleep, equipment/ride/reaction/combo or whole battle acceptance.",
-  "next": "Verify final shared PR 822 checks (including region source run 48757128657), merge only after all applicable gates; verify merge tree identical to candidate or replay changed scope. Then accept PET PR 716 only after exact final head checks and governance acceptance; archive exact report and receipt, record approved shared dependency. Continue original BATTLE_Command return consumer and death/profit accounting bounded native analysis. Do not expand unaudited damage callsites blindly. PET ACTIVE NPC LOCKED.",
+  "next": "Original ordinary BATTLE_Command post-return consumer at 5409399, anchored to the previously executed caller entry and archived command-body hash; distinguish function return, battle mode and profit entry, then trace actual BATTLE_AddExpItem and death accounting only under validated fixtures. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "integration": {
+    "status": "ACCEPTED_SHARED_AND_PET_MERGES",
+    "shared_merge": "cb52c62facd214b8dba31c7b8eb55eea77fbc216",
+    "shared_candidate_tree_equal": true,
+    "shared_candidate_checks": 38,
+    "shared_region_run": 48757128657,
+    "pet_final_head": "e7da3f370f624a16582533678bda71d071f77157",
+    "pet_merge": "baf05289ef7fbf336d5ecb6ea51261e7355d550b",
+    "pet_merge_tree": "953e91915ab037f07dc069f78622a28f4bed5e79",
+    "pet_final_runs": [
+      48758117860,
+      48758117862
+    ],
+    "pet_final_candidate_differential_job": 149890720924,
+    "pet_final_candidate_tree_equal": true,
+    "accepted_shared_content_pin": "cb52c62facd214b8dba31c7b8eb55eea77fbc216",
+    "scope": "Merged ordinary qualified correction and reduced persistent differential only. Historical candidate observation and workflow refs retained verbatim. No claim of broader native caller or other routes."
+  }
 }
