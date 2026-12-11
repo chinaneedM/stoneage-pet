@@ -56,6 +56,18 @@ def derive(work):
     assert all(not v["writes"] and not v["changed_words"] and v["boundary"][0]["address"]==0x42de30 for v in prior_probe["cases"])
     setter=window("CHAR_setWorkInt");assert setter[0]==0x42de30
     allowed["CHAR_setWorkInt"]=setter
+    # R2 establishes the exact first unqualified call after work writes.
+    # Admit only its original symbol window; never stub equip effects.
+    r2_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r2.json").read_bytes()
+    assert hashlib.sha256(r2_raw).hexdigest()=="66313162fd1c28e6664654e8a297e01ec3ea59417d323e312338cc98990c0345"
+    r2=json.loads(r2_raw)
+    assert len(r2["cases"])==6 and r2["returns"]==0
+    for old in r2["cases"]:
+        assert old["whole_actor_write_oracle_matches"] and len(old["writes"])==34
+        assert len(old["boundary"])==1 and old["boundary"][0]["address"]==0x4fa990
+        assert old["boundary"][0]["names"]==["ITEM_equipEffect"]
+    equip=window("ITEM_equipEffect");assert equip[0]==0x4fa990
+    allowed["ITEM_equipEffect"]=equip
     reader=Uc(UC_ARCH_X86,UC_MODE_32);map_image(reader,raw)
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     contracts={}
@@ -122,7 +134,12 @@ def derive(work):
             for i in range(0,N*STRIDE,4):
                 old,new=struct.unpack_from("<I",before,i)[0],struct.unpack_from("<I",after,i)[0]
                 if old!=new:changed.append({"actor":i//STRIDE,"offset":i%STRIDE,"before":old,"after":new})
-            rows.append({"actor":actor,"variant":variant,"fixed_numeric_inputs":fixed,"empty_equipment_and_bag":True,
+            old,=[v for v in r2["cases"] if v["actor"]==actor and v["variant"]==variant]
+            prior_prefix_matches=(writes[:len(old["writes"])]==old["writes"] and fixed=={int(k):v for k,v in old["fixed_numeric_inputs"].items()})
+            rows.append({"prior_r2_write_prefix_matches":prior_prefix_matches,
+                         "equip_entry_executed":equip[0] in trace,
+                         "equip_instruction_count":sum(equip[0]<=a<equip[1] for a in trace),
+                         "actor":actor,"variant":variant,"fixed_numeric_inputs":fixed,"empty_equipment_and_bag":True,
                          "returned":returned,"return_value":cpu.reg_read(UC_X86_REG_EAX) if returned else None,
                          "boundary":boundary,"error":error,"writes":writes,"changed_words":changed,
                          "whole_actor_write_oracle_matches":oracle_matches,
@@ -130,11 +147,12 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r2","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r3","source":source,
+            "prior_r2_report_sha256":hashlib.sha256(r2_raw).hexdigest(),
             "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),
             "prior_read_only_probe_sha256":hashlib.sha256(prior_probe_raw).hexdigest(),"contracts":contracts,"cases":rows,
             "returns":sum(v["returned"] for v in rows),
-            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers plus exact native CHAR_setWorkInt window, selected work fields and HP/MP writes; unknown effects stop. No formula admission, native payout join or official claim.",
+            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers, exact native CHAR_setWorkInt and ITEM_equipEffect windows, selected work fields and HP/MP writes; unknown effects stop. Empty equipment fixtures only. No formula admission, native payout join or official claim.",
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()
