@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_item_overflow.receipt.r1",
   "date": "2026-12-11",
-  "status": "NATIVE_OVERFLOW_RETURN_AND_RELEASE_VERIFIED_PENDING_DIFFERENTIAL",
+  "status": "NATIVE_VERIFIED_SHARED_MULTIROUND_DEFECT_REPRODUCED_CANDIDATE_PENDING",
   "pr": 722,
   "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
   "baseline": {
@@ -27,7 +27,7 @@
     "stop_return_site": 5383354
   },
   "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
-  "next": "Compare full pool shared allocation (11), overflow after observed sparse fill (8), and actual two-kill persistent ordinary rounds (7 side0) under pinned shared main. Independently archive exact report and accept only with final exact-head checks. No sparse-import, final delivery, referenced-release generalization or whole-scan production admission.",
+  "next": "Independently compare archived native overflow report against exact shared PR824 candidate; shared regression and all applicable exact-head checks before integration. Preserve first/second processed and revivable IDs; no fake prefill or workaround. On acceptance repin actual merged shared head and archive differential. Reuse prior descendant same-item capacity receipts; recovered25 exact finish/payout remains open.",
   "official_closures": 0,
   "npc_locked": true,
   "attempts": [
@@ -44,6 +44,13 @@
       "job": 149963507612,
       "conclusion": "failure",
       "cause": "Second persistent round included dead first enemy in command/initiative roster; shared API requires exact living actors. Filter by positive HP for these no-exit fixtures; retain actual first kill and both death-ID assertions."
+    },
+    {
+      "head": "1e6eba733fc0b5eb1763590420e6409f071ec442",
+      "run": 48779560338,
+      "job": 149964105034,
+      "conclusion": "failure",
+      "cause": "Actual shared-model defect after first ordinary enemy death: persistent revivable IDs include first dead enemy, while ordinary round projects living entries only absent ReLife. Resolver rejects unknown revivable identity. Shared PR824 filters per-round revivable projection only; persistent history/processed deaths retained."
     }
   ],
   "stage2": {
@@ -110,5 +117,14 @@
       "2147483647": 2
     },
     "full_and_sparse_all_final_count": 3
+  },
+  "shared_candidate": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "pr": 824,
+    "baseline": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+    "head": "349543a6729e4e4216362ddc5fd8ff877f37179b",
+    "tree": "0136133fc4b68fabf1fb9689408c09182edfb9e8",
+    "status": "UNACCEPTED",
+    "production_dependency_activated": false
   }
 }
