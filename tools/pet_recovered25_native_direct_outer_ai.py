@@ -19,7 +19,7 @@ from tools.stoneage_encount_chain_probe import configured_file, setup_values, pa
 ROOT=Path(__file__).resolve().parents[1]
 PRIOR=ROOT/"evidence/source-screen/recovered25-ai-rn-native-target-diagnostic-r1.json"
 
-def derive(archive,exe,data,setup):
+def derive(archive,exe,data,setup,*,native_status=False):
     cfg=setup_values(setup)
     ep=configured_file(data,cfg,"enemyfile",["enemy*.txt"])
     gp=configured_file(data,cfg,"groupfile",["group*.txt"])
@@ -58,6 +58,21 @@ def derive(archive,exe,data,setup):
                                     "template":row["tempno"],"draws":draws,"skill_id":-1,"slot":0,
                                     "expected_target":target,"outer":{"function":fn,"side":side,
                                     "can_move":move,"initial_work":{"0":2,"3":1,"4":old}}}
+    if native_status:
+        # Keep the accepted direct command regression intact; use a
+        # representative of each source mode, both sides and each status
+        # field. No status effect or continuous battle claim.
+        profiles=({},{"42":1},{"43":2},{"44":1},{"49":2},{"42":1,"49":2})
+        baseline=[(k,e) for k,e in cases.items() if e["outer"]["function"]=="all"
+            and e["outer"]["can_move"] and e["outer"]["initial_work"]["4"]==7
+            and (e["enemy"],e["mode"],e["expected_target"]) in
+            ((1,"attack",0),(315,"guard",None),(315,"escape",None))]
+        assert len(baseline)==6
+        for key,e in baseline:
+            for i,status in enumerate(profiles):
+                outer={**e["outer"],"can_move":not any(status.values()),
+                    "native_status_fields":status,"initial_work":{**e["outer"]["initial_work"],**status}}
+                cases[f"native-status:{key}:{i}"]={**e,"outer":outer}
     def continuation(cpu,obs,window,skills,records,ptr,stride):
         r=native_ai(archive,exe,ep,libc_adapters=True,loaded_skill_session=(cpu,cases))
         results={};bad=[];counts=Counter()
@@ -75,16 +90,25 @@ def derive(archive,exe,data,setup):
                 not v["skill_work_writes"] and not v["use_calls"] and
                 len(v["raw_draws_used"])==len(e["draws"]) and final==v["final_work"] and
                 final[0]==3 and final[3]==committed)
+            if o.get("native_status_fields") is not None:
+                status=o["native_status_fields"];expected_reads=[]
+                for field in (42,44,43,49):
+                    expected_reads.append([field,status.get(str(field),0)])
+                    if expected_reads[-1][1]>0:break
+                ok=ok and v["native_mobility_calls"]==[{"return_site":5532944,"actor":1,"eax":int(o["can_move"])}]
+                ok=ok and [[x["field"],x["value"]] for x in v["native_mobility_reads"]]==expected_reads
             if not ok:bad.append(key)
             else:
                 disposition="target_written" if target_writes else "target_preserved"
                 counts[f'{o["function"]}:{o["side"]}:{mode}:{int(o["can_move"])}:{disposition}']+=1
             results[key]={"matched":ok,"expected":e,"actual":{k:v[k] for k in (
                 "returned","eax","normal_calls","use_calls","skill_work_writes","outer_work_writes",
-                "final_work","raw_draws_used","boundary","error")}}
+                "final_work","raw_draws_used","boundary","error","native_mobility_calls","native_mobility_reads")}}
             if not ok:results[key]["fixture_calls"]=v["workchar_fixture_calls"]
         return {"schema":"stoneage.pet.recovered25.native_direct_outer_ai.r1",
             "case_count":len(cases),"matches":len(cases)-len(bad),"mismatches":bad,
+            "native_status_case_count":sum(k.startswith("native-status:") for k in cases),
+            "native_status_matches":sum(k.startswith("native-status:") and v["matched"] for k,v in results.items()),
             "disposition_counts":dict(counts),"cases":results,"actual_native_outer_execution":True,
             "controlled_battle_layout":True,"original_full_round_executed":False,
             "production_skill_gate_relaxed":False,"official_closures":0,"npc_locked":True}
@@ -95,4 +119,5 @@ def derive(archive,exe,data,setup):
 if __name__=="__main__":
     p=ArgumentParser()
     for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup),sort_keys=True))
+    p.add_argument("--native-status",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup,native_status=a.native_status),sort_keys=True))
