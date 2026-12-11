@@ -5,7 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_native_skill_loader.py'
       - 'tools/pet_recovered25_native_status_tick_prefix.py'
-      - '.github/workflows/pet-recovered25-native-status-tick-prefix-probe.yml'
+      - '.github/workflows/pet-recovered25-native-status-tick-prefix.yml'
 permissions:
   contents: read
 jobs:
@@ -141,7 +141,7 @@ jobs:
           assert c['barrier_self_restore_verified'] and c['barrier_cross_counter_restore_verified']
           assert not c['native_status_tick_verified'] and not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
-          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases')},sort_keys=True))
+          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases','guarded_status_cases')},sort_keys=True))
           for v in c['cases']:print('TICK',json.dumps({k:v[k] for k in ('key','initial','returned','writes','boundary','error')},sort_keys=True))
           assert len(c['expiry_output_cases'])==7 and c['expiry_output_controlled_sink']
           assert c['expiry_output_returned_count']==7 and c['expiry_clear_output_count']==8
@@ -149,7 +149,12 @@ jobs:
           assert len(c['shared_counter_differential_cases'])==15
           for v in c['expiry_output_cases']:print('EXPIRY',json.dumps({k:v[k] for k in ('key','initial','returned','writes','output','boundary','error')},sort_keys=True))
           for v in c['shared_counter_differential_cases']:print('DIFFERENTIAL',json.dumps(v,sort_keys=True))
+          assert len(c['guarded_status_cases'])==132
+          for v in c['guarded_status_cases']:
+              if not v['matched']:print('GUARDED_MISMATCH',json.dumps(v,sort_keys=True))
+          print('GUARDED_SUMMARY',c['guarded_status_matches'],c['guarded_status_returns'])
           print('PET_ARCHIVE_META native-status-tick-prefix',len(raw),hashlib.sha256(raw).hexdigest())
+          assert c['guarded_status_matches']==132 and c['guarded_status_returns']==49
           PY
       - uses: actions/upload-artifact@v4
         if: always()
