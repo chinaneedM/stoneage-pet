@@ -128,23 +128,22 @@ jobs:
           test "${#files[@]}" = 1
           server="$(dirname "${files[0]}")"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_outer_ai_commit --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --data "$server/data" --setup "$server/setup.cf" >/tmp/derived/native-outer-ai-commit.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_outer_ai_commit --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --data "$server/data" --setup "$server/setup.cf" --native-status >/tmp/derived/native-outer-ai-commit.json
           python3 - <<'PY'
           import hashlib,json,base64
           from pathlib import Path
           raw=Path('/tmp/derived/native-outer-ai-commit.json').read_bytes()
           r=json.loads(raw);c=r['continuation']
           assert r['original_loader_returned'] and r['lookup_matrix_verified']
-          assert c['case_count']==234 and not c['production_skill_gate_relaxed']
+          assert c['case_count']==294 and not c['production_skill_gate_relaxed']
           print('OUTER_SUMMARY',json.dumps({k:v for k,v in c.items() if k!='cases'},sort_keys=True))
           for k in c['mismatches'][:12]:
               print('MISMATCH',k,json.dumps(c['cases'][k],sort_keys=True))
-          enc=base64.b64encode(raw).decode('ascii')
-          for idx,i in enumerate(range(0,len(enc),6000)):
-              print('PET_REPORT_B64',idx,enc[i:i+6000])
           print('PET_ARCHIVE_META native-outer-ai-commit',len(raw),hashlib.sha256(raw).hexdigest())
+          assert c['matches']==294 and c['native_status_case_count']==60 and c['native_status_matches']==60
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: native-outer-ai-commit
           path: /tmp/derived/native-outer-ai-commit.json
