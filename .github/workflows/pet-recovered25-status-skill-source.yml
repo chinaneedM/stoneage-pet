@@ -137,6 +137,10 @@ jobs:
           assert len(r['rounds'])==320 and r['candidate_slots']==80 and r['candidate_variants']==73
           assert r['new_admissions']==0 and not r['native_callback_setup_verified']
           assert len(r['persistent_status_continuation_cases'])==12 and r['persistent_status_continuation_checked']
+          cases=r['persistent_status_continuation_cases']
+          assert sum('repeat_hit' in x for x in cases)==10
+          assert sum('sleep_positive_hit_wake' in x and 'sleep_reapply_after_wake' in x for x in cases)==2
+          assert sum('confusion_rewrite' in x for x in cases)==2
           assert not r['active_status_ai_continuation_verified']
           print('PET_ARCHIVE_META status-skill-source',len(raw),hashlib.sha256(raw).hexdigest())
           PY

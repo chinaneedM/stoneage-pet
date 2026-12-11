@@ -33,7 +33,7 @@ from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRunti
 from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
 from tools.stoneage_battle_round_model import (
     BattleCommand, BattleCombatProfile, OrdinaryAttackRolls,
-    BATTLE_COM_WAIT, BATTLE_COM_S_STATUSCHANGE, battle_command3_low, battle_command3_high,
+    BATTLE_COM_WAIT, BATTLE_COM_ATTACK, BATTLE_COM_S_STATUSCHANGE, battle_command3_low, battle_command3_high,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,6 +171,52 @@ def derive(data, setup, exe, *, continuation=False):
                         profiles=profiles,attack_rolls={},defense_profile="newpower_70pct",
                         tie_break_order=kwargs["tie_break_order"],
                         base_status_rolls_by_participant_id=kwargs["base_status_rolls_by_participant_id"])
+                    # Branch from the exact same immutable post-hit state.
+                    # Existing non-sleep status blocks another application;
+                    # a positive physical hit clears sleep before status check.
+                    extra={}
+                    if name!="sleep":
+                        repeat_hit=resolve_persistent_ordinary_round(current,**first_kwargs)
+                        rev,=[ev for ev in repeat_hit.round.events if ev.participant_id==pid and ev.command1==BATTLE_COM_S_STATUSCHANGE]
+                        app2=rev.status_application_resolution
+                        assert rev.damage>0 and app2 is not None
+                        assert app2.check.blocked_by_existing_status and not app2.check.eligible
+                        assert not app2.check.rng_consumed and not app2.check.success and app2.turn_written is None
+                        assert app2.status_before==app2.status_after
+                        extra["repeat_hit"]={"blocked":True,"rng_consumed":False,
+                            "damage":rev.damage,"counter_before":getattr(app2.status_before,name),
+                            "counter_after":getattr(app2.status_after,name)}
+                    else:
+                        wake_kwargs={**wait_kwargs,"commands":{**wait_kwargs["commands"],
+                            pid:BattleCommand(BATTLE_COM_ATTACK,command2=target)},
+                            "attack_rolls":{pid:rolls}}
+                        wake=resolve_persistent_ordinary_round(current,**wake_kwargs)
+                        wev,=[ev for ev in wake.round.events if ev.participant_id==pid and ev.command1==BATTLE_COM_ATTACK]
+                        assert wev.damage>0
+                        assert wake.after.base_status_runtime_by_participant_id[victim].status.sleep==0
+                        assert wake.after.base_status_runtime_by_participant_id[victim].damage_count>current.base_status_runtime_by_participant_id[victim].damage_count
+                        extra["sleep_positive_hit_wake"]={"damage":wev.damage,"after":0}
+                        # The status payload is evaluated after wakeup, hence
+                        # another sleep attack requires a new application RNG.
+                        sleep_again=resolve_persistent_ordinary_round(current,**first_kwargs,
+                            status_application_rolls_by_attack_id={pid:1})
+                        sev,=[ev for ev in sleep_again.round.events if ev.participant_id==pid and ev.command1==BATTLE_COM_S_STATUSCHANGE]
+                        app2=sev.status_application_resolution
+                        assert sev.damage>0 and app2.check.eligible and app2.check.rng_consumed and app2.check.success
+                        assert app2.status_before.sleep==0 and app2.turn_written==want_turn
+                        extra["sleep_reapply_after_wake"]={"rng_consumed":True,"turn_written":app2.turn_written}
+                    if name=="confusion":
+                        rewrite_kwargs={**wait_kwargs,"attack_rolls":{victim:rolls},
+                            "base_status_rolls_by_participant_id":{victim:BaseStatusTurnRolls(
+                                confusion_action_roll_1_100=1,confusion_side_roll_0_1=1,
+                                confusion_pos_roll_0_9=9)}}
+                        rewrite=resolve_persistent_ordinary_round(current,**rewrite_kwargs)
+                        ct,=[ev.status_tick_resolution for ev in rewrite.round.events
+                             if ev.participant_id==victim and ev.status_tick_resolution is not None]
+                        attack,=[ev for ev in rewrite.round.events if ev.participant_id==victim and ev.command1==BATTLE_COM_ATTACK and ev.status_tick_resolution is None]
+                        assert ct.confusion_rewrote_command and ct.target_override==10
+                        assert attack.resolved_target_slot==10 and attack.damage>0
+                        extra["confusion_rewrite"]={"target":10,"damage":attack.damage}
                     for expected in range(initial_count-1,-1,-1):
                         prior=current
                         runtime_before=prior.base_status_runtime_by_participant_id[victim]
@@ -202,7 +248,7 @@ def derive(data, setup, exe, *, continuation=False):
                     assert ev.status_application_resolution.turn_written==want_turn
                     continuations.append({"skill":sid,"enemy":eid,"target":target,"status":name,
                         "first_counter":initial_count,"steps":steps,"reapplied_after_expiry":True,
-                        "attack_only_callback_setup":True})
+                        "attack_only_callback_setup":True,**extra})
                     continuation_keys.add((sid,target))
                 counts[str(sid)]+=1;outcomes["success" if rng==1 else "failure"]+=1
                 case_results.append({"enemy":eid,"slot":e["slot"],"skill":sid,"target":target,
