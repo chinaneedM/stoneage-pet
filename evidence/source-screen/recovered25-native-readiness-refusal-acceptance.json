@@ -22,7 +22,18 @@
       "member": "native-outer-ai-commit.json",
       "member_bytes": 370537,
       "member_crc32": "fcce769e",
-      "member_sha256": "2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3"
+      "member_sha256": "2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3",
+      "derived_archive": {
+        "path": "evidence/source-screen/recovered25-status-derived-archives/native-outer-ai-refusal-7598bcd.zip",
+        "git_blob": "445ba06281220a9e1d7e0ce9853acfee349231ee",
+        "zip_bytes": 6790,
+        "zip_sha256": "85601f996411c8e8b46207236a8b0ecb363e533e251f36bca0a8d46e74b33106",
+        "compression": "ZIP_LZMA",
+        "member_git_blob": "6b0ab7f321d1f9271815163cba6353cc6099ce83",
+        "member_bytes": 370537,
+        "member_sha256": "2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3",
+        "verification": "Repacked only the exact derived report from independently downloaded artifact; verified CRC and byte-for-byte member equality locally, created exact ZIP Git blob independently matched. Original artifact ZIP is not the repacked ZIP."
+      }
     },
     "matches": 342,
     "cases": 342,
@@ -64,10 +75,10 @@
     "additional_static_flag_check": "ordinary path flag index 8, branch if getter returns 1; prefix candidate pending",
     "independent_check": "Recomputed decision predicates for all 33 signed input cases and verified final trace address."
   },
-  "custody": "All three actual ZIPs independently downloaded, verified against API SHA-256, ZIP CRC and member SHA-256. R2 and R3 exact raw derived reports preserved via Git blob identity, not proprietary original payloads. #690 full refusal report archival remains open; derived acceptance and fingerprints durable. No ZIP persistence claimed.",
+  "custody": "All three original ZIPs independently downloaded and verified; R2/R3 exact raw reports archived in Git and #690 exact derived raw report preserved losslessly in separately compressed ZIP. Source proprietary archive/executable not stored.",
   "exact_merge_head_actions": "No exact-main runs returned for #690 merge; candidate heads and nonoverlapping #688 base delta verified.",
   "scope": "Recovered25 preserved source with controlled character/battle fixtures, not official deployment or whole original round. No default production skill admission.",
-  "next": "Combine the accepted native guard chain with the existing original StatusSeq prefix/expiry fixture (15 returned differential cases) and the verified refused outer AI prior mode/command preservation. Execute a bounded same-state continuation with explicit mode, HP, flag8 and prior command/target, preserving getter/write ordering and clear-output semantics. Scope native StatusSeq entry/body/return before considering later action dispatch; retain refusal and default admission gates until original continuation and reconstructed persistent round agree. Archive #690 exact raw report when transport is available; do not repeat unrelated original archive extraction.",
+  "next": "Combine the accepted native guard chain with the existing original StatusSeq prefix/expiry fixture (15 returned differential cases) and the verified refused outer AI prior mode/command preservation. Execute a bounded same-state continuation with explicit mode, HP, flag8 and prior command/target, preserving getter/write ordering and clear-output semantics. Scope native StatusSeq entry/body/return before considering later action dispatch; retain refusal and default admission gates until original continuation and reconstructed persistent round agree. do not repeat unrelated original archive extraction.",
   "official_closures": 0,
   "npc_locked": true,
   "guard_prefix": {
