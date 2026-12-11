@@ -102,7 +102,7 @@ def derive(data, setup, exe, archive):
                 player_commands={"player":BattleCommand(BATTLE_COM_WAIT), "pet:0":BattleCommand(BATTLE_COM_WAIT)},
                 initiative_random_subtracts={"player":0,"pet:0":0,pid:0},
                 profiles=profiles, attack_rolls={pid:rolls} if sid == 1 else {},
-                defense_profile="newpower_70pct")
+                defense_profile="newpower_70pct", tie_break_order=("player","pet:0",pid))
             assert updated.persistent_battle_state == result.after
             assert result.after.turn == 1 and state.turn == 0 and dict(state.hp_by_participant_id) == before
             assert result.after.last_commands[pid] == command
@@ -167,7 +167,7 @@ def derive(data, setup, exe, archive):
         "new_slot_variants":len({x["enemy"] for x in bound.extra_cases.values()}),
         "total_variants":len(bound.variants),"round_counts":dict(counts),
         "damage_differentials":hp_differentials,"rounds":case_results,"native":native,
-        "controlled_encounter_envelope":True,"original_full_round_executed":False,
+        "controlled_encounter_envelope":True,"explicit_controlled_tie_order":True,"original_full_round_executed":False,
         "production_coordinator_changed":False,"official_closures":0,"npc_locked":True}
 
 if __name__=="__main__":
