@@ -1,0 +1,71 @@
+{
+  "schema": "stoneage.pet.recovered25.native_ai_work_handoff.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 697,
+  "accepted_head": "9ac8faebdd54ab2ce932ee23aeadba1e4c5c959d",
+  "merge": "26ac4daa8f9c4a32e0bdd6e7bc2c742d03de0cdd",
+  "run": 48733180960,
+  "job": 149807151961,
+  "integrity_run": 48733180876,
+  "artifact": {
+    "id": 16495557070,
+    "zip_bytes": 25562,
+    "zip_sha256": "ebfb784e7fc6143c24604c8413b7c6e472b9f1be995ee97a7b4fe7de3905caee",
+    "member": "native-status-tick-prefix.json",
+    "member_bytes": 928073,
+    "member_sha256": "630dafc4832000628edac68d42addd2d3206b14e7f8f96565dc248ec53e748ec",
+    "member_crc32": "48e1d99d",
+    "member_git_blob": "4e16f21d1980a3ea5675e545769022e6e97b6547",
+    "download_verified": true,
+    "derived_archive": {
+      "path": "evidence/source-screen/recovered25-status-derived-archives/native-ai-work-handoff-r7-9ac8fae.zip",
+      "artifact_id": 16495557070,
+      "zip_size": 12841,
+      "zip_sha256": "fe37f7548db45166e472325cb417ca005b608e5a62c58ac4da34eab03373a99c",
+      "git_blob": "cb44e74ccf2f1750d2bb9c4011c4c4508704ed5f",
+      "member": "native-status-tick-prefix.json",
+      "member_size": 928073,
+      "member_sha256": "630dafc4832000628edac68d42addd2d3206b14e7f8f96565dc248ec53e748ec",
+      "compression": "ZIP_LZMA",
+      "exact_member_repacked": true
+    }
+  },
+  "source_outer_report": {
+    "pr": 690,
+    "member_sha256": "2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3",
+    "archive_git_blob": "445ba06281220a9e1d7e0ce9853acfee349231ee",
+    "source_records": 108,
+    "successful_callbacks": 36,
+    "refused_callbacks": 72,
+    "distinct_complete_work_maps": 43
+  },
+  "findings": {
+    "native_handoff_cases": 86,
+    "matches": 86,
+    "ordinary_returns": 25,
+    "secondary_returns": 35,
+    "ordinary_skips": 18,
+    "secondary_skips": 8,
+    "source_path_references": 216,
+    "ordered_writes": 94,
+    "controlled_clear_messages": 27,
+    "retained_guarded_cases": 132,
+    "retained_index_cases": 57,
+    "retained_signed_slices": 36
+  },
+  "scope": "Exact output work-state handoff from independently accepted original AI results to original guarded StatusSeq/index execution with a controlled actor slot and battle layout. No uninterrupted AI-to-action original battle, full official game runtime, production skill gate relaxation or new species acceptance.",
+  "verification": "Independently downloaded both original artifacts; verified ZIP SHA, CRC, member SHA; exact source work maps, callback result, outer side and all 216 source/path keys mapped once; all ordered writes, return states, output counts and signed path predicates verified. Three compressed archives transported using exact runner log chunks; each new Git blob equals independent local compressed ZIP hash. No proprietary source assets.",
+  "archive_transport": {
+    "run": 48733346653,
+    "job": 149807708214,
+    "temporary_workflow_removed_from_final_tree": true,
+    "old_artifacts": [
+      16494563328,
+      16494249583
+    ],
+    "new_report_transport_run": 48733180960
+  },
+  "next": "Do not expand guard helper microcases. Inspect the actual native action selection/dispatch for the accepted ordinary and secondary paths, using exact existing source binary and bounded material command cases. Determine how preserved refused commands and state-cleared commands reach or do not reach attack/guard/escape. Connect a source-qualified reconstructed persistent round only after native behavior and shared model agree. Keep production refusal gate, PET active and NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
