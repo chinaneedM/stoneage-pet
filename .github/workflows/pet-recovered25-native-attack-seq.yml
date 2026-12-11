@@ -61,6 +61,10 @@ jobs:
           print('PET_ARCHIVE_META native-attack-seq',len(raw),hashlib.sha256(raw).hexdigest())
           assert len(r['cases'])==17 and r['guard_matches']==12
           assert r['seq_returns']==5
+          cases={v['key']:v for v in r['cases']}
+          assert cases['dodge_candidate']['result']==3 and cases['dodge_candidate']['damage']==0
+          assert cases['ordinary']['result']==0 and cases['ordinary']['damage']>0
+          assert cases['critical_candidate']['result']==1 and cases['critical_candidate']['damage']>cases['ordinary']['damage']
           PY
       - uses: actions/upload-artifact@v4
         if: always()

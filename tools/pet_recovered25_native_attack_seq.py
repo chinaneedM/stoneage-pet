@@ -78,7 +78,8 @@ def derive(workdir):
     def read(a):return struct.unpack("<I",bytes(cpu.mem_read(a,4)))[0]
     def signed(x):return struct.unpack("<i",pack(x))[0]
     entries={v["start"]:k for k,v in windows.items()}
-    old={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90)}
+    old={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90,0x2031b30)}
+    damage_global_initial=f32(0x2031b30)
     reports=[]
     # Pure guard adjustment, and a small material set of ordinary sequence
     # cases. Low raw critical draw, high draw and defender command varied.
@@ -99,6 +100,10 @@ def derive(workdir):
                     who=(7 if side==0 else 8) if slot==0 else -1
                     cpu.mem_write(off+172+36*slot,struct.pack("<i8I",who,0,0,0,0xffffffff,0,0,0,0))
             cpu.mem_write(0x2030410,pack(1));cpu.mem_write(0x2031a90,pack(battle))
+            # Explicit ordinary initialized battle modifier: the mapped PE
+            # alone has zero here, not an initialized battle. Match the
+            # existing reduced source audit gBattleDamageModyfy=1 fixture.
+            cpu.mem_write(0x2031b30,struct.pack("<f",1.0))
             # Numeric field fixture: no gear/ride/status/reaction, neutral
             # elements. Names remain candidate mappings until native reads
             # are compared to exact downstream formulas.
@@ -106,7 +111,7 @@ def derive(workdir):
                     9:0,10:0,11:0,12:0,15:attack,16:100,17:100,
                     18:100,19:attack,20:100,21:adex,22:0,34:0,35:0,36:0,37:0,
                     28:0,38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0,49:0,50:0,
-                    127:0,131:0,132:0,143:0,144:0,165:0,169:0,189:0,192:-1}
+                    127:0,128:0,131:0,132:0,143:0,144:0,165:0,166:0,167:0,168:0,169:0,189:0,192:-1}
             work={7:dict(common),8:dict(common,**{})}
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
@@ -120,13 +125,15 @@ def derive(workdir):
                 cpu.mem_write(sp,pack(stop)+pack(damage_ptr)+pack(guardian_ptr)+pack(0))
                 cpu.reg_write(UC_X86_REG_EAX,7);cpu.reg_write(UC_X86_REG_EDX,8)
                 start=windows["BATTLE_AttackSeq"]["start"]
-            trace=[];calls=[];rng=[];writes=[];boundary=[];returned=False;changed={}
+            trace=[];calls=[];rng=[];writes=[];boundary=[];returned=False;changed={};damage_returns=[]
             def reject(m,kind,**kw):
                 boundary.append({"kind":kind,**kw});m.emu_stop()
             def hook(m,addr,n,_):
                 nonlocal returned
                 if addr==stop:returned=True;m.emu_stop();return
                 if sqrt_pc<=addr<sqrt_pc+7:return
+                if addr in (5449994,5450348,5451283):
+                    damage_returns.append({"site":addr,"value":signed(m.reg_read(UC_X86_REG_EAX))})
                 if addr in entries:trace.append([entries[addr],addr])
                 if any(v["start"]<=addr<v["end"] for v in windows.values()):return
                 stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -155,6 +162,7 @@ def derive(workdir):
                         value=0x7fffffff
                         if key=="dodge_candidate" and ret!=5449904:value=0
                         if key=="critical_candidate" and ret==5449904:value=0
+                        if key=="guarded" and ret==5451365:value=guard_raw(71)
                     else:value=0
                     rng.append({"site":ret,"function":site[1],"raw":value})
                 else:
@@ -178,7 +186,7 @@ def derive(workdir):
             match=returned and not boundary and error is None and ret==expected if kind=="guard" else False
             reports.append({"key":key,"kind":kind,"raw_control":roll,"result":ret,"returned":returned,
                 "expected_guard":expected,"guard_matched":match,"damage":signed(read(damage_ptr)),
-                "guardian":signed(read(guardian_ptr)),"entries":trace,"calls":calls,
+                "guardian":signed(read(guardian_ptr)),"entries":trace,"calls":calls,"damage_returns":damage_returns,
                 "rng":rng,"global_writes":writes,"boundary":boundary,"error":error,
                 "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
             for a,b in changed.items():cpu.mem_write(a,b)
@@ -186,9 +194,10 @@ def derive(workdir):
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r3","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
-        "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":f32(0x2031b30),
+        "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":damage_global_initial,
+        "controlled_damage_modifier":1.0,
         "cases":reports,"guard_matches":sum(v["guard_matched"] for v in reports),
         "seq_returns":sum(v["kind"]=="seq" and v["returned"] and not v["boundary"] and not v["error"] for v in reports),
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
