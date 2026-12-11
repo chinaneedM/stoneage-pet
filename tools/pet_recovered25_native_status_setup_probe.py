@@ -58,7 +58,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         inventory[name]={"start":lo,"end":hi,"sha256":hashlib.sha256(body).hexdigest(),
                          "calls":calls}
     fixture_names={"CHAR_getPetSkill","CHAR_getInt","CHAR_getWorkInt","CHAR_setWorkInt",
-        "CHAR_CHECKINDEX","strcmp","strstr","strlen","atoi","atof","strtol",
+        "CHAR_CHECKINDEX","strcmp","strncmp","strstr","strlen","atoi","atof","strtol",
         "memset","memcpy","strcpy","strncpy"}
     fixtures={}
     for target in set(sites.values()):
@@ -120,6 +120,15 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     elif name=="CHAR_CHECKINDEX":
                         if args[2]!=actor:raise ValueError("character index outside controlled actor")
                         value=1
+                    elif name=="strncmp":
+                        n=args[2]
+                        if n>1024:raise ValueError("strncmp bound")
+                        value=0
+                        for j in range(n):
+                            x=bytes(m.mem_read(args[0]+j,1))[0]
+                            y=bytes(m.mem_read(args[1]+j,1))[0]
+                            if x!=y:value=x-y;break
+                            if x==0:break
                     elif name in ("strcmp","strstr"):
                         x,y=obs.cstr(args[0],1024),obs.cstr(args[1],1024)
                         if name=="strcmp":value=(x>y)-(x<y)
