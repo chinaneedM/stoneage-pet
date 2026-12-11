@@ -248,5 +248,5 @@ if __name__=="__main__":
         assert r["cases"][:10]==baseline["cases"]
     if a.pve:
         prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r2.json").read_bytes())
-        assert r["cases"][:30]==prior["cases"]
+        assert json.loads(json.dumps(r["cases"][:30],sort_keys=True))==prior["cases"]
     print(json.dumps(r,sort_keys=True))
