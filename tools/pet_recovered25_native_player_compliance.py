@@ -22,7 +22,17 @@ def derive(work):
     prior_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r6.json").read_bytes()
     assert hashlib.sha256(prior_raw).hexdigest()=="2ef53ef90f67522bf4b5d8ad26e5f8b043360b9ecc846661861a4d712afbe214"
     prior=json.loads(prior_raw)
-    assert all(v["boundary"]==[{"args":[7,5926920,2909,9,0],"kind":"unqualified_call","names":["CHAR_complianceParameter"],"site":5368482,"target":4425792}] for v in prior["cases"][10:])
+    # This is a three-argument call. The previous native gold setter
+    # leaves its field/value words in the outgoing stack scratch area;
+    # preserve them as evidence but do not mistake them for new arguments.
+    assert len(prior["cases"][10:])==18
+    for v in prior["cases"][10:]:
+        assert len(v["boundary"])==1
+        b=v["boundary"][0]
+        assert b["kind"]=="unqualified_call" and b["names"]==["CHAR_complianceParameter"]
+        assert b["site"]==5368482 and b["target"]==4425792 and b["args"][:3]==[7,5926920,2909]
+        assert b["args"][3:]==[9,v["gold_record_after"]]
+
     names=defaultdict(set);labels=defaultdict(set);starts=defaultdict(set)
     for n,a,k,st,sec in code_symbols(raw):
         label=n.lstrip("_");names[label].add((a,sec));labels[a].add(label)
