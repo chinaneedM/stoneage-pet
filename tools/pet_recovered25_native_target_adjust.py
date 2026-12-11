@@ -24,6 +24,22 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert windows["_BATTLE_TargetAdjust"]["start"]==0x522aa0
     assert windows["_BATTLE_TargetCheck"]["start"]==0x518440
     assert windows["_BATTLE_No2Index"]["start"]==0x517760
+    # Actual caller's target-adjust return and downstream action call.
+    clo,chi=window("_BATTLE_Command")
+    cbody=bytes(cpu.mem_read(clo,chi-clo))
+    assert hashlib.sha256(cbody).hexdigest()=="635e78643b3bf600cfdf587416f17dc2e3f90b3b736e7826ac64e49ce35c809c"
+    cseq=list(cs.disasm(cbody,clo));ci={q.address:q for q in cseq}
+    for a,t in ((5408909,0x522aa0),(5409394,0x535720)):
+        assert ci[a].mnemonic=="call" and ci[a].operands[0].imm==t
+    attack_lo,attack_hi=window("_BATTLE_Attack")
+    assert attack_lo==0x535720
+    attack_code=bytes(cpu.mem_read(attack_lo,attack_hi-attack_lo))
+    attack_ins=list(cs.disasm(attack_code,attack_lo))
+    def describe(q):
+        return {"address":q.address,"mnemonic":q.mnemonic,"operands":q.op_str,
+            "names":sorted(obs.names.get(q.operands[0].imm,())) if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM else []}
+    attack_inventory=[describe(q) for q in attack_ins[:120]]
+    caller_context=[describe(q) for q in cseq if 5408880<=q.address<=5409415]
     frame=0x6f200000;size=0x10000;sp=frame+0xe000;battle=frame+0x1000;stop_pc=frame+0xf000
     assert all(e<frame or a>=frame+size for a,e,_ in cpu.mem_regions())
     cpu.mem_map(frame,size);saved=cpu.context_save()
@@ -44,10 +60,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         ("no_target",0,0,3,0,1,False,-1),
         ("self",10,100,3,0,1,True,10),
     ]
-    results=[]
+    results=[];caller_cases=[]
     try:
         for side in (0,1):
             for key,wanted,hp,mode,dead,attackable,second,expected in scenarios:
+                caller_probe=key in ("valid","dead_hp","empty","no_target","self")
                 # side-relative slots; -1 and 20 remain invalid absolute IDs.
                 opp=(1-side)*10;own=side*10
                 translate=lambda v:opp+v if 0<=v<10 else own if v==10 else v
@@ -68,10 +85,28 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 calls=[];writes=[];rng=[];trace=[];bound=[];returned=False
                 def reject(m,kind,**kw):
                     bound.append({"kind":kind,**kw});m.emu_stop()
+                phase="direct";caller_trace=[];caller_stop=[];returned_to_caller=False
                 def hook(m,addr,n,_):
-                    nonlocal returned
+                    nonlocal returned,returned_to_caller
                     if addr==stop_pc:returned=True;m.emu_stop();return
                     trace.append(addr)
+                    if phase=="caller" and clo<=addr<chi:
+                        caller_trace.append(addr)
+                        if addr==5408914:returned_to_caller=True
+                        q=ci.get(addr)
+                        if q is None:reject(m,"unqualified_caller_pc",address=addr);return
+                        if q.mnemonic=="call":
+                            if q.operands[0].type!=X86_OP_IMM:
+                                caller_stop.append({"kind":"indirect_call","site":addr});m.emu_stop();return
+                            t=q.operands[0].imm
+                            if addr==5408909 and t==0x522aa0:return
+                            stk=m.reg_read(UC_X86_REG_ESP)
+                            caller_stop.append({"kind":"next_call","site":addr,"target":t,
+                                "names":sorted(obs.names.get(t,())),"args":[signed(read(stk+i*4)) for i in range(3)]})
+                            m.emu_stop();return
+                        if q.mnemonic.startswith("ret") or len(caller_trace)>200:
+                            caller_stop.append({"kind":"caller_bound","site":addr});m.emu_stop()
+                        return
                     if any(w["start"]<=addr<w["end"] for w in windows.values()):return
                     stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
                     if not site or site[0]!=addr:
@@ -106,11 +141,33 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 results.append({"key":key,"side":side,"prior_target":target,"expected_target":expected,"result":result,
                     "returned":returned,"work_target":work[7][4],"writes":writes,"rng":rng,"calls":calls,"trace":trace,
                     "boundary":bound,"error":error,"matched":match})
+                if not match or not caller_probe:continue
+                cpu.context_restore(saved);cpu.mem_write(sp-0x2000,bytes(0x2000))
+                bp=frame+0xd000;caller_sp=frame+0x9000
+                for off,val in ((0xc24,side),(0xbe8,7),(0xbd4,0),(0xbec,own)):
+                    cpu.mem_write(bp-off,pack(val))
+                cpu.reg_write(UC_X86_REG_EBP,bp);cpu.reg_write(UC_X86_REG_ESP,caller_sp)
+                cpu.reg_write(UC_X86_REG_EFLAGS,2);work[7][4]=target
+                calls=[];writes=[];rng=[];trace=[];bound=[];returned=False;phase="caller"
+                hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
+                error=None
+                try:cpu.emu_start(5408880,0,count=20000)
+                except Exception as e:error=type(e).__name__+": "+str(e)
+                finally:
+                    for h in hooks:cpu.hook_del(h)
+                caller_cases.append({"key":key,"side":side,"expected":expected,
+                    "returned_to_caller":returned_to_caller,"target_field":work[7][4],
+                    "target_local":signed(read(bp-0xd3c)),"writes":writes,"rng":rng,
+                    "trace":caller_trace,"boundary":bound,"next_boundary":caller_stop,"error":error,
+                    "handoff_matches":returned_to_caller and not bound and error is None and
+                        work[7][4]==expected and signed(read(bp-0xd3c))==expected})
     finally:
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_target_adjust.r1","windows":windows,
+    return {"schema":"stoneage.pet.recovered25.native_target_adjust.r2","windows":windows,
+        "caller_cases":caller_cases,"caller_context":caller_context,
+        "attack_prefix":{"start":attack_lo,"end":attack_hi,"sha256":hashlib.sha256(attack_code).hexdigest(),"instructions":attack_inventory},
         "cases":results,"matches":sum(v["matched"] for v in results),"scope":"Actual original target adjust/check/default and index lookup with controlled actor getters, setter and raw RNG; not damage or full round.",
         "official_closures":0,"npc_locked":True}
 def derive(archive,exe,data,setup):
