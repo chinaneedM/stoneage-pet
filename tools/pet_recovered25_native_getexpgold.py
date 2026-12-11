@@ -13,7 +13,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_return_stage=False, cached=None):
+def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_return_stage=False, gold_write_stage=False, cached=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_OP_REG,X86_REG_EAX
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -97,6 +97,20 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
             if gold_stage and key=="CHAR_getMaxHaveGold":
                 assert field_contract[key]["body_sha256"]=="f24478c1d14a7f5f4fa70f247dde2c57d035661f79e37a08eca45476ca8835b6" and not hc
         sites.update(helper_sites)
+    setter_contract=None
+    if gold_write_stage:
+        assert gold_return_stage
+        s0,=byname["CHAR_setInt"];s1=min(v for v in starts[secs[s0]] if v>s0)
+        assert (s0,s1)==(0x42dcf0,0x42ddc0)
+        sb=bytes(reader.mem_read(s0,s1-s0))
+        si=list(cs.disasm(sb,s0));assert si and si[-1].address+si[-1].size==s1
+        sc=[]
+        for v in si:
+            if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM:
+                target=v.operands[0].imm
+                call={"site":v.address,"return":v.address+v.size,"target":target,"names":sorted(names[target])}
+                sc.append(call);sites[call["return"]]=call
+        setter_contract={"start":s0,"end":s1,"body_sha256":hashlib.sha256(sb).hexdigest(),"calls":sc}
     FIX=0x26000000;SIZE=0x60000;BATTLE=FIX+0x1000;POOL=FIX+0x10000
     STRIDE=0x24a4;WORK=0x1f74;STACK=FIX+0x30000;SP=FIX+0x58000;STOP=FIX+0x100
     scenarios=[
@@ -168,13 +182,34 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
         for reg,v in ((UC_X86_REG_ESP,SP),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
         returned=False;boundary=[];calls=[];writes=[];trace=[];error=None
         exp_return=None;exp_events=[];helper_return=None;helper_events=[]
+        setter_return=None;setter_events=[];setter_writes=[];setter_before=None;requested_gold=None
+        gold_address=record+4+9*4
         def stop(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,n,_):
-            nonlocal returned,exp_return,helper_return
+            nonlocal returned,exp_return,helper_return,setter_return,setter_before,requested_gold
             if addr==STOP:returned=True;m.emu_stop();return
             if len(trace)>=30000:stop(m,"trace_limit");return
             trace.append(addr)
+            if gold_write_stage and stage_live:
+                if setter_return is not None and addr==setter_return:
+                    after=bytes(m.mem_read(POOL,10*STRIDE))
+                    expected=bytearray(setter_before)
+                    struct.pack_into("<I",expected,actor*STRIDE+4+9*4,requested_gold&0xffffffff)
+                    setter_events[-1].update({"returned":True,"return_value":signed(m.reg_read(UC_X86_REG_EAX)),
+                        "after":signed(read(gold_address)),"all_other_record_bytes_unchanged":after==expected})
+                    if after!=expected:
+                        stop(m,"unqualified_gold_record_difference");return
+                    fixed[actor][9]=signed(read(gold_address));setter_return=None
+                if addr==s0:
+                    stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk)
+                    args=[signed(read(stk+4*i)) for i in range(1,6)]
+                    if setter_return is not None or exp_return is None or ret!=5368461 or args[2:4]!=[actor,9] or args[4]<0:
+                        stop(m,"unqualified_gold_setter_entry",return_site=ret,args=args);return
+                    setter_return=ret;requested_gold=args[4]
+                    setter_before=bytes(m.mem_read(POOL,10*STRIDE))
+                    setter_events.append({"site":ret,"args":args,"before":signed(read(gold_address)),"requested":requested_gold})
+                if setter_return is not None and s0<=addr<s1:return
             # A nested helper returns INTO GetExp, so observe its return
             # before the enclosing native-body early return.
             if gold_return_stage and stage_live and helper_return is not None and addr==helper_return[0]:
@@ -226,6 +261,8 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
             calls.append({"site":ret,"names":sorted(labels),"args":args,"value":value})
             m.reg_write(UC_X86_REG_EAX,value&0xffffffff);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret)
         def write(m,access,addr,n,v,_):
+            if gold_write_stage and setter_return is not None and addr==gold_address and n==4 and signed(v)==requested_gold:
+                setter_writes.append({"offset":addr-record,"before":signed(read(addr)),"after":signed(v),"pc":m.reg_read(UC_X86_REG_EIP)});return
             if STACK<=addr and addr+n<=FIX+SIZE:return
             if BATTLE<=addr and addr+n<=BATTLE+1096:
                 writes.append([addr-BATTLE,n,v]);return
@@ -250,6 +287,8 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
             "controlled_gold_factor":factor if gold_config is not None else None,
             "image_config_before":config_before,"native_helper_events":helper_events})
         if stage_live and gold_stage:rows[-1]["controlled_field79"]=fixed[actor][79]
+        if gold_write_stage and stage_live:
+            rows[-1].update({"native_gold_setter_events":setter_events,"native_gold_setter_writes":setter_writes,"gold_record_after":signed(read(gold_address))})
     result={"schema":"stoneage.pet.recovered25.native_getexpgold_entry_probe.r1","source":source,"exe_sha256":sha,
             "function":{"start":start,"end":end,"body_sha256":hashlib.sha256(body).hexdigest(),"call_windows":windows},
             "cases":rows,"scope":"Exact native GetExpGold entry with controlled known numeric actor accessors and zero stack memset. Unknown payout dependencies intentionally stop. Bag hypotheses are not applied. No full inventory delivery, original deployment or production admission.",
@@ -269,10 +308,15 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
     if gold_return_stage:
         result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r5"
         result["scope"]="Corrected nested native helper-return observer; exact clamp/cap functions and explicit config/record controls, stop at unknown payout calls/writes. No actual saved gold/EXP mutation or final delivery inferred."
+    if gold_write_stage:
+        result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r6"
+        result["gold_setter_contract"]=setter_contract
+        result["scope"]="Exact original GetExpGold/GetExp, gold clamp/cap and actual CHAR_setInt field9 body, with controlled known accessors and strict record-write guard. Stop at unqualified next boundary; no compliance, leveling, EXP award or final delivery claim."
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");p.add_argument("--gold-write-stage",action="store_true");a=p.parse_args()
+    if a.gold_write_stage:a.gold_return_stage=True
     if a.gold_return_stage:a.gold_stage=True
     if a.gold_stage:a.field_stage=True
     if a.field_stage:a.exp_stage=True
@@ -326,4 +370,16 @@ if __name__=="__main__":
         stage5["prior_gold_stage_sha256"]=hashlib.sha256(prior4_raw).hexdigest()
         stage5["prior_gold_stage_cases_replayed"]=28
         result=stage5
+    if a.gold_write_stage:
+        prior5_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r5.json").read_bytes()
+        assert hashlib.sha256(prior5_raw).hexdigest()=="df88bf18425dc556fc6c9b7a20ddb3fd34915a335b56203110b2c8a69446ed09"
+        prior5=json.loads(prior5_raw)
+        assert result["cases"]==prior5["cases"] and result["field_helper_contracts"]==prior5["field_helper_contracts"]
+        stage6=derive(a.work,exp_stage=True,field_stage=True,gold_stage=True,gold_return_stage=True,gold_write_stage=True,cached=cached)
+        assert stage6["cases"][:10]==result["cases"][:10]
+        for k in ("prior_report_sha256","prior_cases_replayed","prior_exp_stage_sha256","prior_exp_stage_cases_replayed","prior_field_stage_sha256","prior_field_stage_cases_replayed","prior_gold_stage_sha256","prior_gold_stage_cases_replayed"):
+            stage6[k]=result[k]
+        stage6["prior_gold_return_stage_sha256"]=hashlib.sha256(prior5_raw).hexdigest()
+        stage6["prior_gold_return_stage_cases_replayed"]=28
+        result=stage6
     print(json.dumps(result,sort_keys=True))
