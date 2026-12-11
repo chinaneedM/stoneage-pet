@@ -36,6 +36,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: python tools/pet_native_evidence.py --base "$BASE" --verify
+      - run: python tools/pet_verify_recovered25_status_archives.py
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_rebirth.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_mare.py -v
