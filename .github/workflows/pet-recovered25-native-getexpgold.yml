@@ -38,13 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage >/tmp/derived/native-getexpgold.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage >/tmp/derived/native-getexpgold.json
           python - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
           raw=Path('/tmp/derived/native-getexpgold.json').read_bytes();r=json.loads(raw)
           assert r['source']['member_verified'] and r['npc_locked'] and len(r['cases'])==28
-          assert r['prior_cases_replayed']==15 and r['prior_exp_stage_cases_replayed']==15 and r['prior_field_stage_cases_replayed']==21 and r['schema'].endswith('.r4')
+          assert r['prior_cases_replayed']==15 and r['prior_exp_stage_cases_replayed']==15 and r['prior_field_stage_cases_replayed']==21 and r['prior_gold_stage_cases_replayed']==28 and r['schema'].endswith('.r5')
           print('FIELD_HELPERS',json.dumps(r['field_helper_contracts'],sort_keys=True))
           print('GOLD_CONFIG',r['controlled_gold_config_address'])
           print('EXP_FUNCTION',json.dumps({k:v for k,v in r['exp_function'].items() if k!='call_windows'},sort_keys=True))
@@ -57,6 +57,16 @@ jobs:
               print('PAYOUT_CASE',json.dumps({k:v[k] for k in ('key','returned','return_value','boundary','error','calls','writes','loot_after','last_sites','native_exp_events','native_helper_events','controlled_field183','controlled_gold9','controlled_gold_factor','controlled_field79') if k in v},sort_keys=True))
           print('PAYOUT_META',len(raw),hashlib.sha256(raw).hexdigest())
           for i in range(0,len(raw),3000):print('PAYOUT_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())
+          live=r['cases'][10:]
+          assert len(live)==18
+          for v in live:
+              helpers=v['native_helper_events']
+              gold=[e for e in helpers if e['name']=='getBattleGold']
+              caps=[e for e in helpers if e['name']=='CHAR_getMaxHaveGold']
+              assert gold and caps,(v['key'],helpers)
+              assert all(e.get('return_value')==max(0,min(100,v['controlled_gold_factor'])) for e in gold),(v['key'],helpers)
+              assert all(e.get('return_value')==1000000+1800000*v['controlled_field79'] for e in caps),(v['key'],helpers)
+          print('GOLD_HELPER_MATCHES',len(live))
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           PY
       - uses: actions/upload-artifact@v4

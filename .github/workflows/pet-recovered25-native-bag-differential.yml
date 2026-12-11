@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinaneedM/stoneage-rebuild
-          ref: c6e285259f17977882ffcab9e785be570a9c71ba
+          ref: b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665
           path: .shared-governance
           sparse-checkout: |
             tools
@@ -34,7 +34,7 @@ jobs:
       - name: Compare native raw slot evidence to shared candidate
         run: |
           set -euo pipefail
-          test "$(git -C .shared-governance rev-parse HEAD)" = "c6e285259f17977882ffcab9e785be570a9c71ba"
+          test "$(git -C .shared-governance rev-parse HEAD)" = "b8229eed7ff5dfe56cbeb7e2f6c0edac5cbe5665"
           mkdir -p /tmp/derived
           PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_bag_differential >/tmp/derived/bag-differential.json
           python - <<'PY'

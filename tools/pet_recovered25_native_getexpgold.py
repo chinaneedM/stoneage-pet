@@ -13,7 +13,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, cached=None):
+def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_return_stage=False, cached=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_OP_REG,X86_REG_EAX
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -175,6 +175,11 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, cached
             if addr==STOP:returned=True;m.emu_stop();return
             if len(trace)>=30000:stop(m,"trace_limit");return
             trace.append(addr)
+            # A nested helper returns INTO GetExp, so observe its return
+            # before the enclosing native-body early return.
+            if gold_return_stage and stage_live and helper_return is not None and addr==helper_return[0]:
+                helper_events[-1]["return_value"]=signed(m.reg_read(UC_X86_REG_EAX))
+                helper_return=None
             if exp_stage:
                 if exp_return is not None and addr==exp_return:
                     exp_events[-1]["return_value"]=signed(m.reg_read(UC_X86_REG_EAX))
@@ -261,10 +266,14 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, cached
     if gold_stage:
         result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r4"
         result["scope"]="Exact native GetExpGold/GetExp and previously observed actual gold config clamp and record-based cap functions. Explicit numeric 183/9/79 and config controls; stop at first unknown call/write, no full EXP/payout claim."
+    if gold_return_stage:
+        result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r5"
+        result["scope"]="Corrected nested native helper-return observer; exact clamp/cap functions and explicit config/record controls, stop at unknown payout calls/writes. No actual saved gold/EXP mutation or final delivery inferred."
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");a=p.parse_args()
+    if a.gold_return_stage:a.gold_stage=True
     if a.gold_stage:a.field_stage=True
     if a.field_stage:a.exp_stage=True
     cached=acquire(a.work)
@@ -305,4 +314,16 @@ if __name__=="__main__":
         stage4["prior_field_stage_sha256"]=hashlib.sha256(prior3_raw).hexdigest()
         stage4["prior_field_stage_cases_replayed"]=21
         result=stage4
+    if a.gold_return_stage:
+        prior4_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r4.json").read_bytes()
+        assert hashlib.sha256(prior4_raw).hexdigest()=="3dfa089c0072e8fbda4bcefe9b775091bac377299665c2c839c8c94df8dcdc94"
+        prior4=json.loads(prior4_raw)
+        assert result["cases"]==prior4["cases"] and result["field_helper_contracts"]==prior4["field_helper_contracts"]
+        stage5=derive(a.work,exp_stage=True,field_stage=True,gold_stage=True,gold_return_stage=True,cached=cached)
+        assert stage5["cases"][:10]==result["cases"][:10]
+        for k in ("prior_report_sha256","prior_cases_replayed","prior_exp_stage_sha256","prior_exp_stage_cases_replayed","prior_field_stage_sha256","prior_field_stage_cases_replayed"):
+            stage5[k]=result[k]
+        stage5["prior_gold_stage_sha256"]=hashlib.sha256(prior4_raw).hexdigest()
+        stage5["prior_gold_stage_cases_replayed"]=28
+        result=stage5
     print(json.dumps(result,sort_keys=True))
