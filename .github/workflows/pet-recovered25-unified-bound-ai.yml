@@ -139,6 +139,8 @@ jobs:
           assert r['basic_source_variants']==293 and r['skill_source_variants']==27
           assert r['qualified_skill_slots']==36 and len(r['mixed_rounds'])==8 and len(r['negative_checks'])==3
           assert r['native_direct_commit_checks']==96
+          assert r['direct_active_status_rounds']==27 and len(r['direct_active_status_episodes'])==9
+          assert r['production_active_status_rejection_controls']==9 and not r['active_status_ai_continuation_verified']
           assert not r['production_coordinator_changed'] and not r['original_full_round_executed']
           print(json.dumps(r,sort_keys=True))
           print('PET_ARCHIVE_META bound-skill-readiness',len(raw),hashlib.sha256(raw).hexdigest())
