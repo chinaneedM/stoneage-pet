@@ -1,0 +1,40 @@
+name: PET native physical model crosscheck
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_physical_model_crosscheck.py'
+      - '.github/workflows/pet-recovered25-native-physical-model-crosscheck.yml'
+      - 'evidence/source-screen/recovered25-native-attack-seq-r6.json'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 60cc0436c5d707a268dd86b9a141eb7c315d29c5
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+          persist-credentials: false
+      - name: Compare exact native report against pinned shared primitives
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = 60cc0436c5d707a268dd86b9a141eb7c315d29c5
+          test "$(git -C .shared-governance hash-object tools/stoneage_battle_core_model.py)" = 747494952b257edebdce956370697186c6d8efb5
+          test "$(git -C .shared-governance hash-object tools/stoneage_battle_status_model.py)" = 120dfd303b3b95251b8f8be409ec03c4902e5bbb
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_physical_model_crosscheck >/tmp/derived/physical-crosscheck.json
+          cat /tmp/derived/physical-crosscheck.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physical-crosscheck
+          path: /tmp/derived/physical-crosscheck.json
+          if-no-files-found: error

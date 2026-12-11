@@ -1,0 +1,72 @@
+{
+  "schema": "stoneage.pet.recovered25.native_damage_tail.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 711,
+  "accepted_head": "a4a363c4a84b0407c68b3788a2f5d60d4ffea90f",
+  "merge": "2005c7c7e47ba4021a00a1eb90f8fdfa56845c19",
+  "run": 48751315505,
+  "job": 149867498140,
+  "artifact": {
+    "id": 16503910688,
+    "zip_bytes": 35602,
+    "zip_sha256": "4d3db9609bc045ecb16b0c2ee47cc1fced997b64d557e0646f1a030923677766",
+    "member": "native-attack-seq.json",
+    "member_bytes": 402263,
+    "member_sha256": "c5ca2e7df4d360498c861038d7ba010d041224610591896de136202c15b1e72d",
+    "member_crc32": "39a98ab6",
+    "member_git_blob": "0743c07af5da6465d7dfd6c4f1e9e0182055a040",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-native-attack-seq-r6.json"
+  },
+  "findings": {
+    "prior_rows_exactly_equal": 22,
+    "new_cases": 5,
+    "new_matches": 5,
+    "one_hp_survival": {
+      "before": 248,
+      "damage": 247,
+      "after": 1
+    },
+    "exact_zero": {
+      "before": 247,
+      "damage": 247,
+      "after": 0
+    },
+    "overkill": {
+      "before": 100,
+      "damage": 247,
+      "after": 0,
+      "work_field62_after": 147
+    },
+    "sleep_hit": {
+      "before": 500,
+      "after": 253,
+      "sleep_work43_before": 3,
+      "sleep_work43_after": 0,
+      "status_message_hex": "424d7c417c307c"
+    },
+    "damage_count_field": 43,
+    "positive_damage_count_before": 7,
+    "positive_damage_count_after": 8,
+    "dodge_damage_count_after": 7,
+    "post_wakeup_join": 5462736
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "range_bytes": 606047,
+    "full_archive_verified_this_run": false,
+    "Attack": "91bf1224c79d0de99b5bf6655d34e554e82349d7b584ce9712ff1d3f26a51025",
+    "DamageSub": "28759fd7d5422cfd7253697af2f7c2429026a73acdb6f03f498b322315324f04"
+  },
+  "scope": "Actual native Attack->AttackSeq->DamageSub through post-damage wakeup join. Controlled storage setters and bounded formatting/append sink. Field 62 overkill accumulation observed at 147; no death flag, ultimate threshold or full Attack return execution. Non-ride, no reaction fixtures only; no full round or official version admission.",
+  "verification": "Downloaded artifact CRC/SHA/Git blob verified; 22 prior rows identical; five native tail outcomes and exact status output independently checked. Reconstructed exact raw JSON from CI and matched Git blob.",
+  "shared_model_candidate": {
+    "path": "tools/pet_recovered25_native_physical_model_crosscheck.py",
+    "workflow": ".github/workflows/pet-recovered25-native-physical-model-crosscheck.yml",
+    "governance_ref": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+    "scope": "Compare archived ordinary/critical/guard/low-attack formula values, five DamageSub ultimate results and wakeup state/count against existing shared model. Does not qualify the whole binary or all profiles."
+  },
+  "next": "Finish exact model comparison/receipt candidate; then continue native Attack result classification and lethal/death flags, ultimate threshold and accumulated overkill, full attack return, and persistent round. Reuse accepted exact member retrieval; avoid additional trivial target or guard cases. PET active, NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
