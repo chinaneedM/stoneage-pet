@@ -1,0 +1,75 @@
+name: PET recovered25 native target adjustment
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_skill_loader.py'
+      - 'tools/pet_recovered25_native_target_adjust.py'
+      - 'tools/pet_recovered25_exact_member_recovery.py'
+      - '.github/workflows/pet-recovered25-native-target-adjust.yml'
+permissions:
+  contents: read
+jobs:
+  native-target-adjust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 60cc0436c5d707a268dd86b9a141eb7c315d29c5
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - name: Verify governance dependency
+        run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "60cc0436c5d707a268dd86b9a141eb7c315d29c5"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-25-EXP-PROBE-R1.txt)" = "81198c2c52e8eeb0cc4ff48337bb646ff124227c"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json)" = "a25ae72eb2bf8fc8be7d83be9badb3e74f56d37c"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O22-ONE-PET-SKILL-SOURCE-R1.json)" = "4dbe90fbedd2430fefa19be77686017fa0d68587"
+          test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-25-STABLE-ENCOUNTER-RUNTIME-R1.txt)" = "c0fa8dca9f6dc34e884c38fb0dfa88130bff9f74"
+      - name: Install archive extractor
+        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded static decoder
+        run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
+      - name: Execute original target adjustment
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_target_adjust --exact-member-work /tmp/sa25-member >/tmp/derived/native-target-adjust.json
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-target-adjust.json').read_bytes()
+          r=json.loads(raw);c=r['continuation']
+          assert r['source_acquisition']['member_verified'] and not r['full_archive_verified_this_run'] and not r['skill_loader_executed_this_run']
+          assert r['exe_sha256']=='d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00'
+          print('MEMBER_RECOVERY',json.dumps(r['source_acquisition'],sort_keys=True))
+          assert c['npc_locked'] and c['official_closures']==0
+          print('TARGET_SUMMARY',len(c['cases']),c['matches'])
+          for k,v in c['windows'].items():print('TARGET_WINDOW',json.dumps({'name':k,**v},sort_keys=True))
+          for v in c['cases']:print('TARGET_CASE',json.dumps(v,sort_keys=True))
+          for v in c['caller_cases']:print('CALLER_CASE',json.dumps(v,sort_keys=True))
+          print('CALLER_CONTEXT',json.dumps(c['caller_context'],sort_keys=True))
+          print('ATTACK_PREFIX',json.dumps(c['attack_prefix'],sort_keys=True))
+          print('PET_ARCHIVE_META native-target-adjust',len(raw),hashlib.sha256(raw).hexdigest())
+          assert len(c['cases'])==22 and c['matches']==22
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-target-adjust
+          path: /tmp/derived/native-target-adjust.json
+          if-no-files-found: error
