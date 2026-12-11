@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, pve=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, follow=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -32,6 +32,7 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
                "BATTLE_AddProfit","BATTLE_UltimateExtra","BATTLE_NormalDeadExtra",
                "BATTLE_PetDefaultExit")
     if extended:requested+=("Pet_Check_Die","BATTLE_getRidePet","CHAR_setMaxExp")
+    if follow:requested+=("CHAR_PetAddVariableAi",)
     for label in requested:
         addrs=byname[label]
         if len(addrs)!=1:continue
@@ -52,6 +53,7 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
                         "calls":calls,"call_windows":details,
                         "prefix":[[v.address,v.mnemonic,v.op_str] for v in ins[:70]] if label=="BATTLE_AddExpItem" else []}
     assert windows["BATTLE_AddExpItem"]["start"]==5381872
+    if follow:assert windows["CHAR_PetAddVariableAi"]["start"]==4411200
     execute=("BATTLE_AddExpItem","BATTLE_No2Index","BATTLE_Index2No")
     if extended:execute+=("Pet_Check_Die","BATTLE_getRidePet","CHAR_setMaxExp")
     if pve:execute+=("BATTLE_NormalDeadExtra",)
@@ -102,11 +104,23 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
             key=f"pve_pet_hp{hp}_flag{flag}_risk{risk}"
             scenarios.append((key,0,5,hp,flag));extra[key]=(3,20)
             pve_cases[key]=(0,risk,5)
+    follow_cases={}
+    if follow:
+        for side in (0,1):
+            for lv in (20,25,26,39,40):
+                key=f"follow_owner_side{side}_lv{lv}"
+                scenarios.append((key,0,side*10,0,0));extra[key]=(1,lv)
+                pve_cases[key]=(side,1,0);follow_cases[key]=0
+            for lv,ai in ((19,0),(20,0),(21,0),(19,9990),(20,10000),(20,-10000),(19,-10000)):
+                key=f"follow_pet_side{side}_lv{lv}_ai{ai}"
+                scenarios.append((key,0,side*10+5,0,0));extra[key]=(3,lv)
+                pve_cases[key]=(side,0,5);follow_cases[key]=ai
     rows=[]
     for key,idx,recipient,hp,flag in scenarios:
         cpu.context_restore(saved);cpu.mem_write(FIX,bytes(SIZE))
         put(0x2030410,1);put(0x2031a90,BATTLE);put(BATTLE,1)
         is_pve=key in pve_cases
+        is_follow=key in follow_cases
         player_side,risk,recipient_slot=pve_cases.get(key,(0,0,recipient))
         if is_pve:
             put(BATTLE+0x14,risk)
@@ -144,6 +158,9 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
                 put(start,1)
                 for f,value in fixed[who].items():put(start+4+f*4,value)
                 for f,value in work[who].items():put(start+WORK+f*4,value)
+        if is_follow:
+            fixed[7][87]=-1  # reference no-ride field, native helper decides
+            fixed[9][18]=follow_cases[key]
         native_setmax_return=None
         native_setter_windows=((0x42d960,0x42da60),(0x42db90,0x42dbac),
             (0x42dc30,0x42dcf0),(0x42dcf0,0x42ddc0),
@@ -164,6 +181,7 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
                 native_setmax_return=None
             if native_setmax_return is not None and any(lo<=addr<hi for lo,hi in native_setter_windows):return
             if any(windows[x]["start"]<=addr<windows[x]["end"] for x in execute):return
+            if is_follow and windows["CHAR_PetAddVariableAi"]["start"]<=addr<windows["CHAR_PetAddVariableAi"]["end"]:return
             stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
             if not site or site[1]["target"]!=addr:
                 stop(m,"unqualified_code",address=addr,return_site=ret,names=sorted(names[addr]));return
@@ -176,7 +194,7 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
             elif is_ext and "CHAR_setFlg" in labels and (who,field) in flags and field==8 and args[4] in (0,1):
                 before=flags[(who,field)];flags[(who,field)]=args[4];value=1
                 mutations.append({"kind":"flag","actor":who,"field":field,"before":before,"after":args[4],"site":ret})
-            elif is_ext and "CHAR_setInt" in labels and who in fixed and field in (40,45,58) and field in fixed[who]:
+            elif is_ext and "CHAR_setInt" in labels and who in fixed and field in ((40,45,58,18) if is_follow else (40,45,58)) and field in fixed[who]:
                 before=fixed[who][field];fixed[who][field]=args[4];value=1
                 mutations.append({"kind":"int","actor":who,"field":field,"before":before,"after":args[4],"site":ret})
             elif is_ext and "CHAR_setWorkInt" in labels and who in work and field==77:
@@ -209,10 +227,36 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
         except Exception as exc:error=type(exc).__name__+": "+str(exc)
         finally:
             for h in hs:cpu.hook_del(h)
+        first_ret=signed(cpu.reg_read(UC_X86_REG_EAX)) if returned else None
+        first_returned=returned
+        first_trace_len=len(trace)
+        first_last_sites=trace[-20:]
+        repeat=None
+        if is_follow and returned:
+            import copy
+            snapshot=copy.deepcopy((fixed,work,flags))
+            first_mutations=len(mutations);first_writes=len(writes)
+            first_call_count=len(calls)
+            # Same battle and character state; only reset stack/registers.
+            cpu.context_restore(saved)
+            put(SP,STOP);put(SP+4,idx);put(SP+8,LIST)
+            cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+            returned=False
+            hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write)]
+            repeat_error=None
+            try:cpu.emu_start(windows["BATTLE_AddExpItem"]["start"],0,count=30000)
+            except Exception as exc:repeat_error=type(exc).__name__+": "+str(exc)
+            finally:
+                for h in hs:cpu.hook_del(h)
+            repeat={"returned":returned,"return_value":signed(cpu.reg_read(UC_X86_REG_EAX)) if returned else None,
+                    "error":repeat_error,"state_equal":snapshot==(fixed,work,flags),
+                    "new_mutations":mutations[first_mutations:],"new_writes":writes[first_writes:],
+                    "new_calls":calls[first_call_count:],"executed_count":len(trace)-first_trace_len}
+            returned=first_returned
         rows.append({"key":key,"battle_index":idx,"recipient_slot":recipient,"enemy_hp":hp,"controlled_flag":flag,
-                     "returned":returned,"return_value":signed(cpu.reg_read(UC_X86_REG_EAX)) if returned else None,
+                     "returned":returned,"return_value":first_ret,
                      "error":error,"boundary":boundary,"calls":calls,"writes":writes,
-                     "executed_count":len(trace),"last_sites":trace[-20:]})
+                     "executed_count":first_trace_len,"last_sites":first_last_sites})
         if is_ext:
             rows[-1].update({"controlled_type54":typ,"recipient_level":lv,"mutations":mutations,
                             "fixed_after":fixed,"work_after":work,
@@ -226,6 +270,11 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
                               "observed_pending_exp":work[recipient_actor][77],
                               "observed_kill_count":fixed[recipient_actor][45],
                               "enemy_exp_after":fixed[8][58]})
+        if is_follow:
+            rows[-1].update({"repeat":repeat,"initial_ai":follow_cases[key],
+                            "observed_ai":fixed[9][18],
+                            "native_ai_entered":any(windows["CHAR_PetAddVariableAi"]["start"]==a for a in trace),
+                            "expected_ai":max(-10000,min(10000,follow_cases[key]+(20 if lv<20 else 1))) if recipient_slot==5 else follow_cases[key]})
     assert all(v["executed_count"]>0 for v in rows)
     assert not any(v["error"] for v in rows),[(v["key"],v["error"]) for v in rows if v["error"]]
     assert all(v["returned"] or v["boundary"] for v in rows)
@@ -237,16 +286,19 @@ def derive(workdir, *, extended=False, pve=False, cached=None):
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended or a.pve,pve=a.pve,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve or a.follow,pve=a.pve or a.follow,follow=a.follow,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
-    if a.pve:
+    if a.pve or a.follow:
         prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r2.json").read_bytes())
         assert json.loads(json.dumps(r["cases"][:30],sort_keys=True))==prior["cases"]
+    if a.follow:
+        prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r3.json").read_bytes())
+        assert json.loads(json.dumps(r["cases"][:53],sort_keys=True))==prior["cases"]
     print(json.dumps(r,sort_keys=True))
