@@ -1,0 +1,111 @@
+{
+  "schema": "stoneage.pet.recovered25.native_attack_seq.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 707,
+  "accepted_head": "52f15c2d75e5d80988e2aa3e6c0d583594883a77",
+  "merge": "a95f138f06b31b039e8eee1baf2665497e0f8f4d",
+  "run": 48749270557,
+  "job": 149860635171,
+  "artifact": {
+    "id": 16502786539,
+    "zip_bytes": 20934,
+    "zip_sha256": "16aeeb1c728a14346487b4a86410beb4cc1a379fdfacb4fad11ea5d4cb36f706",
+    "member": "native-attack-seq.json",
+    "member_bytes": 160915,
+    "member_sha256": "500fbb50dc6b303e50d1adbbba0369d8c91de41489ae943a7dd4b9d292de1c03",
+    "member_crc32": "4ccd1060",
+    "member_git_blob": "b5703dd1fc19ce0e9ca747f0764e1570ba7d74b5",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-native-attack-seq-r4.json"
+  },
+  "findings": {
+    "guard_cases": 12,
+    "guard_matches": 12,
+    "sequence_cases": 5,
+    "sequence_returns": 5,
+    "guard_roll_upper_bounds": [
+      25,
+      50,
+      70,
+      85,
+      95,
+      100
+    ],
+    "guard_multipliers": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "guard_raw_scaling": "floor(raw*100*2^-31)+1",
+    "ordinary": {
+      "ret": 0,
+      "damage": 247
+    },
+    "critical": {
+      "ret": 1,
+      "damage": 297
+    },
+    "guarded": {
+      "ret": 0,
+      "damage": 123
+    },
+    "dodge": {
+      "ret": 3,
+      "damage": 0
+    },
+    "low_attack": {
+      "ret": 0,
+      "damage": 1
+    },
+    "low_attack_base_damage": 0,
+    "controlled_damage_modifier": 1,
+    "critical_additive": 50
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "range_bytes": 606047,
+    "full_archive_verified_this_run": false,
+    "body_hashes": {
+      "AttackSeq": "3ab2a353c6b3adf15156566164756d9dad454d5cf435186bd740d6f2a5e15f74",
+      "DamageCalc": "fd8de268946e1e34fd3b57170dd3b61b3290dfb9847484669bfa5de282e832b8",
+      "GuardAdjust": "9da33f61ff866c3532d0ec2db6707444c770aebb821099fc31faeaa6da1d4576"
+    }
+  },
+  "attempts": [
+    {
+      "head": "8f301d57e3a1157cc2b0807d323b666f76d065e9",
+      "run": 48747542102,
+      "cause": "Ambiguous static symbol."
+    },
+    {
+      "head": "f7ffefb125a11afa9ddca639eae015da00910c58",
+      "run": 48747784424,
+      "cause": "Inlined helper assumed to have standalone symbol."
+    },
+    {
+      "head": "b6f9fcef1fab6177f9dfab8381910b6104c4dccf",
+      "run": 48748051806,
+      "artifact": 16501829241,
+      "cause": "Incorrect raw RNG scale and unbound numeric work fields."
+    },
+    {
+      "head": "2ed00a044a16085f2ef87b587c3a87ddb62827d7",
+      "run": 48748608200,
+      "cause": "Incorrect 15-bit raw RNG limit; missing elemental extension."
+    },
+    {
+      "head": "c96641cfc7554001d12d92c6ae805a31aa1c49ef",
+      "run": 48748816960,
+      "artifact": 16502512381,
+      "cause": "12/12 guard and one dodge return; remaining paths stop at GetAttr extra field166."
+    }
+  ],
+  "scope": "Exact native physical helpers and inline branches, controlled numeric character getters, no gear/ride/status/reaction, raw RNG fixtures, controlled battle multiplier=1.0, CPU fsqrt for CRT. Only guard compared to shared formula; 5 material native sequence returns, not full general damage profile equivalence. HP settlement not executed. No original full round or official version admission.",
+  "verification": "Independent downloaded ZIP/member CRC/SHA/Git blob checked; all 17 rows returned without error/boundary; exact full JSON reconstructed from CI rows and source receipt, Git blob matches downloaded member.",
+  "next": "Follow actual BATTLE_Attack -> AttackSeq -> DamageSub through HP setter, compare native damage handoff with accepted five sequence outcomes and preserve 17 regressions. Verify nonlethal HP before death and wakeup output. Candidate #708 in progress. Keep PET active and NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
