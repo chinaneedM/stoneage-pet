@@ -1,0 +1,61 @@
+{
+  "schema": "stoneage.pet.native_getexpgold.receipt.r1",
+  "date": "2026-12-11",
+  "status": "ENTRY_GATES_VERIFIED_EXP_STAGE_PENDING",
+  "pr": 723,
+  "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "prior_pet_merge": {
+    "pr": 722,
+    "merge": "7515b47ba670cf0a611f670db89436929c7812b3",
+    "tree": "7df2ad58b05f3db9a1f1df8edbbdeda6dd6745d2",
+    "exact_head": "e4c61f23c2dadda155ef5cd91d38b777ca52d0e1",
+    "runs": [
+      48781219203,
+      48781219081,
+      48781219101,
+      48781219109
+    ],
+    "tree_matches_candidate": true
+  },
+  "baseline": {
+    "head": "b1fcb578e9a8411a12cae4fa43302d89aebf6e64",
+    "run": 48781717128,
+    "job": 149971567485,
+    "artifact_id": 16520842411,
+    "zip_bytes": 8563,
+    "zip_sha256": "1bb4cd503bc300998d9d1f4294b9c81e5c67bbb6a5751c4a95964e0cad53c3cf",
+    "member": "native-getexpgold.json",
+    "member_bytes": 62911,
+    "member_sha256": "89dbbd567308957a4f7ade870acf823d6c1eb86ebe45f6b17f30a72e54f6256f",
+    "member_crc32": "03b7e888",
+    "member_git_blob": "b9d62f417841a0bdb722d1d382f01141d4deafb9",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r1.json",
+    "download_verified": true,
+    "function": {
+      "start": 5370832,
+      "end": 5373952,
+      "body_sha256": "7eded4450e31a5262cb7ef93407e643c1aa3f214602f4088fdc708580a05222c"
+    },
+    "cases": 15,
+    "returns": 10,
+    "invalid_battle_return7": 2,
+    "invalid_parameter_return3": 5,
+    "dead_pet_enemy_return0": 3,
+    "live_exp_boundary": 5,
+    "first_exp_call_site": 5372708,
+    "first_exp_target": 5368144
+  },
+  "scope": "Known actor checks/flags/types and controlled stack memset, exact native early guard execution. No writes in all 15; dead/pet/enemy early return leaves pending buffer untouched, no cleanup claim. Live cases stop at GetExp before bag lookup; first_empty hypothesis not applied.",
+  "reuse": {
+    "descendant_same_item_capacity_blob": "5675d8490a8705a385d6f17a34183ba5895890c9",
+    "native_pool_receipt": "a118e0a736416f42e91acb57c2f702a182095c8d",
+    "shared_runtime": {
+      "path": "tools/stoneage_singleplayer_runtime.py",
+      "blob": "85999f3bc0d5801ba19f8b3f1c1b626504edb13e",
+      "finding": "Existing terminal runtime calls settle_player_battle_drops and stages resulting InventoryItem entries; uses 20-slot normalized pool, alive/nonultimate gate. Exact Recovered25 slot range, source item binding and transport/cleanup still need direct qualification; no change before evidence."
+    }
+  },
+  "next": "Execute actual BATTLE_GetExp body with exact source windows and only known numeric getters, replay 15 baseline cases from one acquired member and preserve 10 early returns. Inspect unknown EXP fields/calls before proceeding to native level checks and bag lookup. Reuse existing source-qualified progression, item pool and capacity evidence; do not fake EXP or level-up. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}

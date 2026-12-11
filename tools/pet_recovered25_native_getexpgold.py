@@ -13,13 +13,13 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(work):
+def derive(work, *, exp_stage=False, cached=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,
         UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW)
-    exe,source=acquire(work)
+    exe,source=cached if cached is not None else acquire(work)
     raw=exe.read_bytes()
     sha=hashlib.sha256(raw).hexdigest()
     assert sha=="d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
@@ -43,6 +43,23 @@ def derive(work):
         sites[call["return"]]=call
         windows.append({"call":call,"before":[[q.address,q.mnemonic,q.op_str] for q in ins[max(0,i-7):i]],
                         "after":[[q.address,q.mnemonic,q.op_str] for q in ins[i+1:i+5]]})
+    exp_contract=None
+    if exp_stage:
+        e0,=byname["BATTLE_GetExp"]
+        e1=min(v for v in starts[secs[e0]] if v>e0)
+        assert e0==5368144 and 0<e1-e0<=65536
+        exp_body=bytes(reader.mem_read(e0,e1-e0))
+        exp_ins=list(cs.disasm(exp_body,e0))
+        assert exp_ins and exp_ins[-1].address+exp_ins[-1].size==e1
+        exp_windows=[]
+        for i,v in enumerate(exp_ins):
+            if v.mnemonic!="call" or not v.operands or v.operands[0].type!=X86_OP_IMM:continue
+            target=v.operands[0].imm
+            call={"site":v.address,"return":v.address+v.size,"target":target,"names":sorted(names[target])}
+            sites[call["return"]]=call
+            exp_windows.append({"call":call,"before":[[q.address,q.mnemonic,q.op_str] for q in exp_ins[max(0,i-7):i]],
+                                "after":[[q.address,q.mnemonic,q.op_str] for q in exp_ins[i+1:i+5]]})
+        exp_contract={"start":e0,"end":e1,"body_sha256":hashlib.sha256(exp_body).hexdigest(),"call_windows":exp_windows}
     FIX=0x26000000;SIZE=0x60000;BATTLE=FIX+0x1000;POOL=FIX+0x10000
     STRIDE=0x24a4;WORK=0x1f74;STACK=FIX+0x30000;SP=FIX+0x58000;STOP=FIX+0x100
     scenarios=[
@@ -91,13 +108,25 @@ def derive(work):
         put(SP,STOP);put(SP+4,bidx);put(SP+8,side);put(SP+12,num)
         for reg,v in ((UC_X86_REG_ESP,SP),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
         returned=False;boundary=[];calls=[];writes=[];trace=[];error=None
+        exp_return=None;exp_events=[]
         def stop(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,n,_):
-            nonlocal returned
+            nonlocal returned,exp_return
             if addr==STOP:returned=True;m.emu_stop();return
             if len(trace)>=30000:stop(m,"trace_limit");return
             trace.append(addr)
+            if exp_stage:
+                if exp_return is not None and addr==exp_return:
+                    exp_events[-1]["return_value"]=signed(m.reg_read(UC_X86_REG_EAX))
+                    exp_return=None
+                if addr==e0:
+                    ret=read(m.reg_read(UC_X86_REG_ESP))
+                    if exp_return is not None or ret!=5372708:
+                        stop(m,"unqualified_exp_entry",return_site=ret);return
+                    exp_return=ret
+                    exp_events.append({"site":ret,"args":[signed(read(m.reg_read(UC_X86_REG_ESP)+4*i)) for i in (1,2)]})
+                if exp_return is not None and e0<=addr<e1:return
             if start<=addr<end:return
             stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
             if not site or site["target"]!=addr:
@@ -107,6 +136,7 @@ def derive(work):
             if "CHAR_CHECKINDEX" in labels and -1<=who<10:value=int(who in fixed)
             elif "CHAR_getInt" in labels and args[0] in fixed and args[1] in fixed[args[0]]:value=fixed[args[0]][args[1]]
             elif "CHAR_getFlg" in labels and (who,field) in flags:value=flags[(who,field)]
+            elif exp_stage and "CHAR_getWorkInt" in labels and who in workfields and field in workfields[who]:value=workfields[who][field]
             elif "memset" in labels and STACK<=args[0] and 0<=args[2]<=16384 and args[0]+args[2]<=FIX+SIZE and args[1]==0:
                 m.mem_write(args[0],bytes(args[2]));value=args[0]
             else:
@@ -133,11 +163,31 @@ def derive(work):
             "returned":returned,"return_value":signed(cpu.reg_read(UC_X86_REG_EAX)) if returned else None,
             "boundary":boundary,"error":error,"calls":calls,"writes":writes,"loot_after":after,
             "executed_count":len(trace),"last_sites":trace[-20:]})
-    return {"schema":"stoneage.pet.recovered25.native_getexpgold_entry_probe.r1","source":source,"exe_sha256":sha,
+        if exp_stage:rows[-1]["native_exp_events"]=exp_events
+    result={"schema":"stoneage.pet.recovered25.native_getexpgold_entry_probe.r1","source":source,"exe_sha256":sha,
             "function":{"start":start,"end":end,"body_sha256":hashlib.sha256(body).hexdigest(),"call_windows":windows},
             "cases":rows,"scope":"Exact native GetExpGold entry with controlled known numeric actor accessors and zero stack memset. Unknown payout dependencies intentionally stop. Bag hypotheses are not applied. No full inventory delivery, original deployment or production admission.",
             "descendant_receipt_blob":"5675d8490a8705a385d6f17a34183ba5895890c9","official_closures":0,"npc_locked":True}
+    if exp_stage:
+        result["schema"]="stoneage.pet.recovered25.native_getexpgold_entry_probe.r2"
+        result["exp_function"]=exp_contract
+        result["scope"]="Original GetExpGold and actual BATTLE_GetExp body; only previously known numeric getters and stack memset admitted. Stop before unknown fields or side effects; no reward or leveling substitute."
+    return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()
-    print(json.dumps(derive(a.work),sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");a=p.parse_args()
+    cached=acquire(a.work)
+    if a.exp_stage:
+        prior_raw=Path("evidence/source-screen/recovered25-native-getexpgold-entry-r1.json").read_bytes()
+        assert hashlib.sha256(prior_raw).hexdigest()=="89dbbd567308957a4f7ade870acf823d6c1eb86ebe45f6b17f30a72e54f6256f"
+        baseline=derive(a.work,cached=cached)
+        prior=json.loads(prior_raw)
+        assert baseline["function"]==prior["function"] and baseline["cases"]==prior["cases"]
+        result=derive(a.work,exp_stage=True,cached=cached)
+        for old,new in zip(baseline["cases"][:10],result["cases"][:10]):
+            assert {k:v for k,v in new.items() if k!="native_exp_events"}==old
+            assert not new["native_exp_events"]
+        result["prior_report_sha256"]=hashlib.sha256(prior_raw).hexdigest()
+        result["prior_cases_replayed"]=15
+    else:result=derive(a.work,cached=cached)
+    print(json.dumps(result,sort_keys=True))
