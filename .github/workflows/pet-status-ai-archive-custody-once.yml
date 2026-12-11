@@ -1,0 +1,54 @@
+name: PET one-time exact status AI artifact custody
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/recovered25-status-derived-archives/manifest.json'
+      - '.github/workflows/pet-status-ai-archive-custody-once.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'pet/status-ai-artifact-custody-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Retrieve only three exact accepted derived AI artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          rows=json.loads(Path('evidence/source-screen/recovered25-status-derived-archives/manifest.json').read_text())['archives']
+          wanted={16490083990,16490799601,16492446034}
+          assert len(rows)==14
+          assert {r['artifact_id'] for r in rows[-3:]}==wanted
+          for r in rows[-3:]:
+              p=Path(r['path'])
+              assert p.parent==Path('evidence/source-screen/recovered25-status-derived-archives') and p.suffix=='.zip' and not p.exists()
+              raw=subprocess.check_output(['gh','api',f"repos/chinaneedM/stoneage-pet/actions/artifacts/{r['artifact_id']}/zip"])
+              assert len(raw)==r['zip_size'] and hashlib.sha256(raw).hexdigest()==r['zip_sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==r['git_blob']
+              p.write_bytes(raw)
+          PY
+          python tools/pet_verify_recovered25_status_archives.py
+      - name: Commit verified objects only to candidate branch
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/pet/status-ai-artifact-custody-20261211 | cut -f1)" = "$EXPECTED_HEAD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/source-screen/recovered25-status-derived-archives/native-direct-status-ai-80d1bd5.zip evidence/source-screen/recovered25-status-derived-archives/native-skill-status-ai-e0b93cc.zip evidence/source-screen/recovered25-status-derived-archives/direct-active-status-rounds-e33b849.zip
+          test "$(git diff --cached --name-only | wc -l)" = 3
+          git commit -m "Preserve three exact accepted status AI ZIP artifacts"
+          python tools/pet_verify_recovered25_status_archives.py
+          git push origin HEAD:refs/heads/pet/status-ai-artifact-custody-20261211
+          echo "ARCHIVE_HEAD=$(git rev-parse HEAD)"
