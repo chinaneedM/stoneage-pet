@@ -1,0 +1,80 @@
+name: PET native AddExpItem
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_addexpitem.py'
+      - '.github/workflows/pet-recovered25-native-addexpitem.yml'
+permissions:
+  contents: read
+jobs:
+  caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cb52c62facd214b8dba31c7b8eb55eea77fbc216
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "cb52c62facd214b8dba31c7b8eb55eea77fbc216"
+          sudo apt-get update && sudo apt-get install -y unar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
+      - name: Execute exact native AddExpItem bounded controls
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_addexpitem --work /tmp/sa25-member --pve >/tmp/derived/native-addexpitem.json
+          python - <<'PY'
+          import hashlib,json,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-addexpitem.json').read_bytes();r=json.loads(raw)
+          assert r['source']['member_verified'] and len(r['cases'])==53 and r['prior_gate_matches']==14 and r['npc_locked']
+          pve=r['cases'][30:]
+          assert len(pve)==23 and all(v['expected_pending_exp']==v['observed_pending_exp'] for v in pve)
+          assert sum(v['returned'] for v in pve)==12
+          kills=[v for v in pve if '_slot5_level' in v['key']]
+          assert len(kills)==10
+          for v in kills:
+              assert v['returned'] and v['return_value']==0 and not v['boundary']
+              assert v['observed_kill_count']==1 and v['enemy_exp_after']==0 and v['death_flag8_after']['8']==1
+              assert [(x['actor'],x['field'],x['kind']) for x in v['mutations']]==[(9,77,'work'),(9,45,'int'),(8,58,'native_record'),(8,8,'flag'),(8,40,'int')]
+              assert v['mutations'][-1]['after']==1
+          negatives=[v for v in pve if v['key'] in ('pve_pet_hp500_flag0_risk1','pve_pet_hp0_flag1_risk1')]
+          assert len(negatives)==2 and all(v['returned'] and not v['mutations'] and v['observed_kill_count']==0 for v in negatives)
+          owner=[v for v in pve if '_slot0_level' in v['key']]
+          assert len(owner)==10 and all(not v['returned'] and v['boundary'][0]['function']=='BATTLE_getRidePet' and v['boundary'][0]['args'][:2]==[7,87] for v in owner)
+          risk=next(v for v in pve if v['key']=='pve_pet_hp0_flag0_risk0')
+          assert not risk['returned'] and risk['boundary'][0]['names']==['CHAR_PetAddVariableAi'] and risk['boundary'][0]['args'][:2]==[9,1]
+          print('PVE_ACCEPTANCE',len(pve),len(kills),len(negatives),len(owner))
+          print('PROFIT_SUMMARY',r['returned_count'],r['boundary_count'])
+          for name,v in r['windows'].items():print('PROFIT_WINDOW',json.dumps({'name':name,'start':v['start'],'end':v['end'],'sha256':v['sha256'],'calls':v['calls']},sort_keys=True))
+          for v in r['cases']:
+              if 'pve_numeric_profile' in v:print('PVE_CASE',json.dumps({k:v[k] for k in ('key','returned','return_value','boundary','mutations','expected_pending_exp','observed_pending_exp','observed_kill_count','enemy_exp_after','death_flag8_after')},sort_keys=True))
+          print('PROFIT_META',len(raw),hashlib.sha256(raw).hexdigest())
+          for tag,path in [('PVE','/tmp/derived/native-addexpitem.json')]:
+              payload=Path(path).read_bytes()
+              print('PROFIT_PAYLOAD_META',tag,len(payload),hashlib.sha256(payload).hexdigest())
+              for i in range(0,len(payload),3000):
+                  print('PROFIT_PAYLOAD',tag,i,base64.b64encode(payload[i:i+3000]).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-addexpitem
+          path: /tmp/derived/*.json
+          if-no-files-found: error
