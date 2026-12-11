@@ -1,0 +1,29 @@
+{
+  "schema": "stoneage.pet.recovered25.successful_skill_immobility_acceptance.r1",
+  "accepted_head": "8690c6f2ce0a8b60fab30d430ba69263492c82c1",
+  "merged_commit": "467fb139dc108d88ecde1cd9d14adbf1268bfac0",
+  "run": 48726635292,
+  "job": 149785607860,
+  "regression_run": 48726635286,
+  "artifact": {
+    "id": 16491769147,
+    "zip_bytes": 1236,
+    "zip_sha256": "439a6e50056b79c2d441be78d6da742859ba00ebee8375ff8131d72ee0674c1a",
+    "git_blob": "41b0d932ba9ac5d498c0d3da27c075bd9aea9d47",
+    "member": "unified-bound-ai.json",
+    "member_bytes": 14639,
+    "member_crc32": "2acdb4ee",
+    "member_sha256": "50cbfcade829ebaeade5f98b4999e4712c4554a511d06fee0206f34c79616225",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "episodes": 9,
+  "rounds": 27,
+  "suppressed": 18,
+  "recovered": 9,
+  "independent_other_guard_rounds": 27,
+  "attack_rng_rounds": 3,
+  "refusal_rejection_controls": 4,
+  "scope": "Opt-in successful basic skill IDs 0/1/2, enemy paralysis/sleep/stone, controlled actual persistent state, direct guard companion. No callback refusal continuation or default runtime admission.",
+  "next": "Verify refusal preservation for explicit native mode 0/2/3/6 and multiple prior commands. Combine with independently accepted round branch gate evidence, not an assumed incomplete command."
+}

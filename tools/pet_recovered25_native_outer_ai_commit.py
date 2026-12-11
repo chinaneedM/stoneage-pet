@@ -17,7 +17,7 @@ from tools.pet_recovered25_zero_skill_native import EXPECTED,digest
 PRIOR=Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-native-ai-skill-caller-r1.json"
 PRIOR_SHA="90512a1c18ccc0fa47ba03c74c8ea456cf37d479144eadadafcdb59e6b9f2ec1"
 
-def derive(archive,exe,data,setup,*,native_status=False):
+def derive(archive,exe,data,setup,*,native_status=False,refusal_modes=False):
     raw=PRIOR.read_bytes()
     assert sha256(raw).hexdigest()==PRIOR_SHA
     old=json.loads(raw)["continuation"]
@@ -71,6 +71,25 @@ def derive(archive,exe,data,setup,*,native_status=False):
                            "native_status_fields":status,"initial_work":initial}
                     cases[f"native-status:{sid}:{side}:{i}"]=dict(prior,outer=outer)
         assert len(cases)==294
+    if refusal_modes:
+        assert native_status
+        for sid,key in ((580,"source:2249:5"),(-1,"source:1441:2")):
+            prior=old["expectations"][key]
+            assert prior["source_bound"] and prior["skill_id"]==sid
+            for side in (0,1):
+                # Cover every relevant observed readiness class; when mode
+                # is ready, also exercise all four previously verified
+                # direct command values. No assumed native lifecycle.
+                pairs=[(mode,1 if side==0 else 2) for mode in (0,2,3,6)]
+                pairs.extend((3,cmd) for cmd in (0,4))
+                for mode,cmd in pairs:
+                    for status in ({},{"42":1}):
+                        target=10 if side==0 else 5
+                        initial={"0":mode,"3":cmd,"4":target,**status}
+                        outer={"function":"all","side":side,"can_move":not status,
+                               "native_status_fields":status,"initial_work":initial}
+                        cases[f"refusal-mode:{sid}:{side}:{mode}:{cmd}:{int(bool(status))}"]=dict(prior,outer=outer)
+        assert len(cases)==342
 
     def continuation(cpu,obs,window,skills,records,ptr,stride):
         r=native_ai(archive,exe,ep,libc_adapters=True,loaded_skill_session=(cpu,cases))
@@ -124,6 +143,8 @@ def derive(archive,exe,data,setup,*,native_status=False):
                 "case_count":len(cases),"matches":len(cases)-len(failures),"counts":dict(counts),
                 "native_status_case_count":sum(k.startswith("native-status:") for k in cases),
                 "native_status_matches":sum(k.startswith("native-status:") and v["matched"] for k,v in outcomes.items()),
+                "refusal_mode_cases":sum(k.startswith("refusal-mode:") for k in cases),
+                "refusal_mode_matches":sum(k.startswith("refusal-mode:") and v["matched"] for k,v in outcomes.items()),
                 "mismatches":failures,"cases":outcomes,"prior_report_sha256":PRIOR_SHA,
                 "actual_native_outer_execution":True,"controlled_battle_layout":True,
                 "full_original_round_verified":False,"production_skill_gate_relaxed":False}
@@ -132,4 +153,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--native-status",action="store_true")
-    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup,native_status=a.native_status),sort_keys=True))
+    p.add_argument("--refusal-modes",action="store_true")
+    a=p.parse_args();print(json.dumps(derive(a.archive,a.exe,a.data,a.setup,native_status=a.native_status,refusal_modes=a.refusal_modes),sort_keys=True))
