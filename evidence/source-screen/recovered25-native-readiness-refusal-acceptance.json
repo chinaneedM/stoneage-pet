@@ -1,0 +1,71 @@
+{
+  "schema": "stoneage.pet.recovered25.native_readiness_refusal.acceptance.r1",
+  "date": "2026-12-11",
+  "governance_head": "76aae9a85950dea619ab62ab2b71bddba271098d",
+  "pet_head": "95f0e37a00520c976e3a97d88f7f4630d055df3b",
+  "source": {
+    "archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "source_skill_sha256": "f9cefefda40e3a5de9b8cdcb9f8d5c75cd768257bb9b12f7591e86d61fe2f6d4"
+  },
+  "refusal": {
+    "pr": 690,
+    "accepted_head": "7598bcd64b2a1aabc4b48dcb5e4f44aaa775c870",
+    "merge": "95f0e37a00520c976e3a97d88f7f4630d055df3b",
+    "run": 48727274955,
+    "job": 149787742548,
+    "integrity_run": 48727275077,
+    "artifact": {
+      "id": 16493630452,
+      "zip_bytes": 11897,
+      "zip_sha256": "961d2be11fe3021829b7e6b317de41f2ac3050af3f859ef9efef267ab25b529b",
+      "member": "native-outer-ai-commit.json",
+      "member_bytes": 370537,
+      "member_crc32": "fcce769e",
+      "member_sha256": "2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3"
+    },
+    "matches": 342,
+    "cases": 342,
+    "committed": 174,
+    "refusal_preserved": 168,
+    "new_refusal_cases": 48,
+    "new_refusal_matches": 48,
+    "refusal_mode_counts": {
+      "0": 8,
+      "2": 8,
+      "3": 24,
+      "6": 8
+    },
+    "independent_check": "All 48 matching records have zero skill and outer work writes and actual final work equals expected initial work."
+  },
+  "readiness": {
+    "pr": 688,
+    "accepted_head": "ad55956af5574a59e9c913efccbf283621033de1",
+    "merge": "b20d13ec76df2c4f130d4945706c05b993bb26e2",
+    "run": 48726883214,
+    "job": 149786430038,
+    "integrity_run": 48726883296,
+    "artifact": {
+      "id": 16493335080,
+      "zip_bytes": 6569,
+      "zip_sha256": "f1b7c5d48790f095715eb44c4868232234526176aacf93fe2c41f799d6a22e5d",
+      "member": "native-round-readiness.json",
+      "member_bytes": 37322,
+      "member_crc32": "ed1f9f13",
+      "member_sha256": "47512df074d4e0ace59dec0417bab92e2d0f0323f8dab64f3d10b16a22a4e354"
+    },
+    "cases": 33,
+    "matches": 33,
+    "ordinary_mode": "==3",
+    "ordinary_hp": ">0",
+    "secondary_mode": "not in (0,6)",
+    "additional_static_flag_check": "ordinary path flag index 8, branch if getter returns 1; prefix candidate pending",
+    "independent_check": "Recomputed decision predicates for all 33 signed input cases and verified final trace address."
+  },
+  "custody": "Both actual ZIP downloads independently verified in container against API SHA-256, ZIP CRC and member hash. This is a durable derived receipt, not a durable copy of the full raw report/ZIP; raw report archival remains open.",
+  "exact_merge_head_actions": "No exact-main runs returned for #690 merge; candidate heads and nonoverlapping #688 base delta verified.",
+  "scope": "Recovered25 preserved source with controlled character/battle fixtures, not official deployment or whole original round. No default production skill admission.",
+  "next": "Validate combined native guard prefix from mode getter to actual StatusSeq entry/skip, including HP and flag8 and secondary path. Candidate only until exact-head Actions pass. Then qualify actual post-refusal status/action continuation, with explicit prior mode and command; do not assume status execution or fallback.",
+  "official_closures": 0,
+  "npc_locked": true
+}
