@@ -1,0 +1,140 @@
+{
+  "schema": "stoneage.pet.recovered25.native_action_dispatch.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 699,
+  "accepted_head": "c9c4ab1f82a910136a7bde9f2ab9d9aad116d7c3",
+  "merge": "3c062f495347bbca15b730a8cadb42b2c490f7c9",
+  "run": 48738396662,
+  "job": 149824343193,
+  "artifact": {
+    "id": 16497083068,
+    "zip_bytes": 28824,
+    "zip_sha256": "b3578e281052c23133c2a72ece978b1c5f615f91108a20eccfd176ff4bf67846",
+    "member": "native-action-dispatch.json",
+    "member_bytes": 357870,
+    "member_sha256": "da3ad6af5de6dba8c830734ea76ae29289360fc708f7f164d8ebbeb1160f595b",
+    "member_crc32": "57a63956",
+    "member_git_blob": "aa170e16edc903c74f5be563d108dc3133189020",
+    "download_verified": true,
+    "derived_archive": {
+      "path": "evidence/source-screen/recovered25-status-derived-archives/native-action-dispatch-r9-c9c4ab1.zip",
+      "artifact_id": 16497083068,
+      "zip_size": 19144,
+      "zip_sha256": "e0bb1a7c094deec451af9ce32230f465c19825d7a747876120b4a8b9cfb7ed3c",
+      "git_blob": "745930f16412a394376811629c5dbe19deb1e59e",
+      "member": "native-action-dispatch.json",
+      "member_size": 357870,
+      "member_sha256": "da3ad6af5de6dba8c830734ea76ae29289360fc708f7f164d8ebbeb1160f595b",
+      "compression": "ZIP_LZMA",
+      "exact_member_repacked": true
+    }
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "command_sha256": "635e78643b3bf600cfdf587416f17dc2e3f90b3b736e7826ac64e49ce35c809c",
+    "decoded_instructions": 8381,
+    "field_candidates": 15,
+    "action_call_sites": 93,
+    "guard_body_sha256": "c2ba1ad87b5ba7f844271c045b1c403dd3bec871e9efa7837e7d217fbe4e84eb",
+    "noaction_body_sha256": "4372ee565f369b59ba7ee07551aab84908f41a0e912dc821d7670fe6fe2cf0d6"
+  },
+  "findings": {
+    "cases": 32,
+    "matches": 32,
+    "guard_returns": 6,
+    "noaction_returns": 12,
+    "attack_target_adjust_boundary": 6,
+    "escape_function_boundary": 7,
+    "pet_escape_skips": 1,
+    "transformed_stat_cases": 20,
+    "normal_sentinel_cases": 12,
+    "scale_inputs": [
+      101,
+      102,
+      103
+    ],
+    "scale_outputs": [
+      80,
+      81,
+      82
+    ],
+    "source_work_reads": [
+      19,
+      20,
+      21
+    ],
+    "source_work_writes": [
+      15,
+      16,
+      17
+    ],
+    "source_setter_returns": [
+      5402841,
+      5402963,
+      5403085
+    ],
+    "native_double_multiplier": 0.8,
+    "field192_sentinel": -1,
+    "field192_test_values": [
+      -1,
+      0,
+      1
+    ],
+    "guard_message_hex": "62677c617c",
+    "noaction_message_hex": "626e7c617c",
+    "escape_type_values": {
+      "player": 1,
+      "enemy": 2,
+      "pet": 3
+    },
+    "escape_normal_flag": 0
+  },
+  "comparison": {
+    "repository": "gavinlinasd/StoneAge",
+    "ref": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+    "battle_blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c",
+    "battle_event_blob": "76ecf3ffee0595b48daf5eea26e96cb170290d90",
+    "semantic_candidate": "Field 192 and 0.8 scaling agree with later CHAR_WORKFOXROUND != -1 BecomeFox block. Native numeric field mapping and executed writes are direct evidence; comparison name only, not same-version header proof."
+  },
+  "attempts": [
+    {
+      "head": "f19201b6d731c30cc2438eb24ebe7d2065145ba7",
+      "run": 48735186921,
+      "artifact": 16496413131,
+      "scope": "10/10 controlled getter reads and field192 stop, independently verified."
+    },
+    {
+      "head": "ef51b139a48ebb8b6924ad74c063c02cd1946387",
+      "run": 48736384574,
+      "scope": "20/20 field192=0/1 reads stop before field19."
+    },
+    {
+      "head": "42f74daa183fc08ec58886bcee24c5dc5f44d834",
+      "run": 48736761033,
+      "artifact": 16496682587,
+      "scope": "30/30 sentinel/active field boundary cases independently verified."
+    },
+    {
+      "head": "3bad70f3a475ad9e957027a3bff456a26f3047f6",
+      "run": 48737436982,
+      "scope": "Actual guard/noaction format; missing output cursor fixture stops memcpy; escape type branch observed."
+    },
+    {
+      "head": "ba91d698908401900b9389ede2d928de1d43f8e7",
+      "run": 48737898719,
+      "conclusion": "failure",
+      "cause": "Strict transformation assertion failed because third setter returns to shared dispatch entry and observer excluded that address."
+    },
+    {
+      "head": "d3d1410b6fcbf29616d87af0bf04bfe23e37ac3a",
+      "run": 48738132659,
+      "artifact": 16497743913,
+      "scope": "12/12 normal paths and 20/20 partial two-write paths independently verified; third setter boundary diagnosed."
+    }
+  ],
+  "scope": "Actual native BATTLE_Command selector from field-3/field-7 reads after target-list setup with controlled frame, battle table, actor values, getter/setter, output formatting/copy fixtures. Actual guard/noaction functions compute append length and update cursor/terminator then return. Attack target adjust and escape calls are entry boundaries only. No uninterrupted previous AI/status-to-action chain, no actual attack damage, escape success, full battle or official version claim; no production admission.",
+  "verification": "Independently downloaded ZIP and exact member CRC/SHA256; recomputed all 32 route outcomes, three-stat ordered writes, normal flag, exact output bytes and returned paths. Independently repacked report and matched exact Git blob from bounded CI log transport. Archive candidate CI verifies custody.",
+  "next": "Use accepted command dispatch and exact source-bound AI handoff to execute BATTLE_TargetAdjust and ordinary BATTLE_Attack through a valid controlled opponent/target list, preserving field-3 command clearing after StatusSeq. Reuse existing attack damage and persistent round models; do not expand static or guard microcases. Verify actual escape result only if required by pet enemy or owner interaction. Maintain original-version, production refusal and PET-only boundaries.",
+  "official_closures": 0,
+  "npc_locked": true
+}
