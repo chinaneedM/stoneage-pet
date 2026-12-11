@@ -43,13 +43,14 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     # Capture actual prolog and caller argument setup. StatusSeq may use
     # more than the descendant's one-argument signature.
     prolog=[[q.address,q.mnemonic,q.op_str] for q in cs.disasm(bytes(cpu.mem_read(lo,160)),lo)]
+    assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
     def run(key,initial):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
-        cpu.mem_write(SP,struct.pack("<5I",STOP,0,actor,0,0))
+        cpu.mem_write(SP,struct.pack("<2I",STOP,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
-        cpu.reg_write(UC_X86_REG_EAX,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
+        cpu.reg_write(UC_X86_REG_EAX,actor);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         work={1:0,3:1,4:5,**initial}
         boundary=[];reads=[];writes=[];calls=[]
         def reject(m,kind,**kw):
