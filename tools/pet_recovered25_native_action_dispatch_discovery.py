@@ -75,10 +75,23 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     pack=lambda v:struct.pack("<I",v&0xffffffff)
     def get(addr):return struct.unpack("<I",bytes(cpu.mem_read(addr,4)))[0]
     def signed(v):return struct.unpack("<i",pack(v))[0]
+    # Original action functions, pinned by their symbol windows and
+    # independently decoded call-site inventories.
+    action_windows={}
+    action_calls={}
+    for name in ("_BATTLE_Guard","_BATTLE_NoAction"):
+        a,b=window(name);raw=bytes(cpu.mem_read(a,b-a))
+        native=list(cs.disasm(raw,a))
+        action_windows[a]={"name":name,"start":a,"end":b,"sha256":hashlib.sha256(raw).hexdigest(),
+            "instructions":[row(q) for q in native]}
+        for q in native:
+            if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM:
+                action_calls[q.address+q.size]=(q.operands[0].imm,sorted(obs.names.get(q.operands[0].imm,())))
+    assert set(action_windows)=={0x538aa0,0x5392a0}
     traces=[]
     try:
         for command in (0,1,2,4,11):
-            for flag,field192 in ((0,0),(2,0),(0,1),(2,1),(0,-1),(2,-1)):
+            for flag,field192,kind in ([(0,0,2),(2,0,2),(0,1,2),(2,1,2),(0,-1,2),(2,-1,2)]+([(0,-1,1),(0,-1,3)] if command==4 else [])):
                 cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
                 # Exact prior status probe layout: one battle, two sides,
                 # ten 36-byte entries each. Opponent 8 at slot 0, actor 7
@@ -99,11 +112,69 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     (UC_X86_REG_ECX,0),(UC_X86_REG_EDX,0),(UC_X86_REG_EFLAGS,2)):
                     cpu.reg_write(reg,val)
                 reads_=[];trace=[];boundary=[];writes_=[]
+                action_entries=[];action_returns=[];action_output=[];action_fixtures=[];fixed_reads=[]
+                active=None;action_return=None
                 work={0:3,1:0,2:1,3:command,4:0,7:flag,192:field192}
                 def stop(m,kind,**kw):
                     boundary.append({"kind":kind,**kw});m.emu_stop()
                 def hook(m,addr,n,_):
+                    nonlocal active,action_return
                     trace.append(addr)
+                    if active is not None:
+                        a,b=active["start"],active["end"]
+                        if addr==action_return:
+                            action_returns.append({"name":active["name"],"return_site":addr,
+                                "eax":signed(m.reg_read(UC_X86_REG_EAX))})
+                            m.emu_stop();return
+                        if a<=addr<b:return
+                        stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
+                        entry=action_calls.get(ret)
+                        if entry is None or entry[0]!=addr:
+                            stop(m,"unqualified_action_code",address=addr,return_site=ret);return
+                        labels={x.lstrip("_") for x in entry[1]}
+                        args=[get(stk+4*i) for i in range(1,5)]
+                        if "sprintf" in labels:
+                            dst,fmt,slot=args[:3];fmt_raw=obs.cstr(fmt,64)
+                            prefix=b"bg" if active["name"]=="_BATTLE_Guard" else b"bn"
+                            if fmt_raw.lower()!=prefix+b"|%x|" or slot!=10 or not frame<=dst<frame+size-16:
+                                stop(m,"unqualified_action_format",format_hex=fmt_raw.hex(),args=args);return
+                            payload=fmt_raw[:3]+(("%X" if b"%X" in fmt_raw else "%x")%slot).encode()+b"|"
+                            m.mem_write(dst,payload+b"\0");value=len(payload)
+                            action_output.append({"phase":"format","site":ret,"format_hex":fmt_raw.hex(),
+                                "payload_hex":payload.hex(),"slot":slot})
+                        elif "strncat" in labels:
+                            dst,src,count=args[:3]
+                            if dst!=0x2030440 or count!=0x400 or not frame<=src<frame+size:
+                                stop(m,"unqualified_action_sink",args=args);return
+                            payload=obs.cstr(src,64)
+                            if not action_output or payload.hex()!=action_output[-1]["payload_hex"]:
+                                stop(m,"unqualified_action_payload",payload_hex=payload.hex());return
+                            action_output.append({"phase":"append","site":ret,"payload_hex":payload.hex(),
+                                "sink":"controlled"});value=dst
+                        elif "BATTLE_No2Index" in labels and args[:2]==[0,10]:
+                            value=actor
+                        elif "CHAR_CHECKINDEX" in labels and signed(args[2]) in (-1,actor):
+                            value=int(args[2]==actor)
+                        else:
+                            stop(m,"unqualified_action_helper",address=addr,return_site=ret,names=entry[1],args=args);return
+                        action_fixtures.append({"site":ret,"names":entry[1],"result":value})
+                        m.reg_write(UC_X86_REG_EAX,value&0xffffffff)
+                        m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
+                    if addr in action_windows:
+                        stk=m.reg_read(UC_X86_REG_ESP)
+                        action_return=get(stk)
+                        assert get(stk+4)==0 and get(stk+8)==10
+                        assert action_return in (5403196,5430607)
+                        active=action_windows[addr]
+                        action_entries.append({"name":active["name"],"entry":addr,"return_site":action_return,"battle":0,"slot":10})
+                        return
+                    if addr==0x42db90:
+                        stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
+                        if ret==5430664 and get(stk+4)==actor and get(stk+8)==54 and command==4 and field192==-1:
+                            fixed_reads.append({"field":54,"value":kind,"site":ret})
+                            m.reg_write(UC_X86_REG_EAX,kind)
+                            m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
+                        stop(m,"unqualified_fixed_read",site=ret,actor=get(stk+4),field=get(stk+8));return
                     if addr==0x42ddc0:
                         stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
                         field=get(stk+16);who=get(stk+12)
@@ -132,6 +203,10 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             stop(m,"indirect_call_boundary",site=addr,operand=q.op_str);return
                         target=q.operands[0].imm
                         if target==0x42ddc0:return
+                        if field192==-1 and target in action_windows and addr in (5403191,5430602):
+                            return
+                        if field192==-1 and command==4 and target==0x42db90 and addr==5430659:
+                            return
                         stk=m.reg_read(UC_X86_REG_ESP)
                         stop(m,"call_boundary",site=addr,target=target,names=sorted(obs.names.get(target,())),
                              args=[signed(get(stk+i*4)) for i in range(4)]);return
@@ -166,16 +241,22 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 if field192!=-1:
                     assert len(reads_)==3 and boundary==[{"kind":"unqualified_work_read","return_site":5402742,"actor":actor,"field":19}] and err is None
                 assert trace[trace.index(5402582)+1]==(5402584 if flag&2 else 0x526fe1)
-                traces.append({"command":command,"field7":flag,"field192":field192,"reads":reads_,"trace":trace,
+                traces.append({"command":command,"field7":flag,"field192":field192,"actor_type":kind,"reads":reads_,"trace":trace,
                                "boundary":boundary,"error":err,"frame_writes":writes_,
-                               "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
+                               "end_pc":cpu.reg_read(UC_X86_REG_EIP),"action_entries":action_entries,
+                               "action_returns":action_returns,"action_output":action_output,"action_fixtures":action_fixtures,
+                               "fixed_reads":fixed_reads})
     finally:
         cpu.context_restore(saved)
         for address,raw in global_original.items():cpu.mem_write(address,raw)
         cpu.mem_unmap(frame,size)
-    assert len(traces)==30
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r5",
+    assert len(traces)==32
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r6",
         "selector_cases":traces,"selector_field_reads_verified":True,
+        "native_action_windows":list(action_windows.values()),
+        "native_action_returns":sum(bool(v["action_returns"]) for v in traces),
+        "attack_setflg_context":context(addresses[5406281],10,40),
+        "escape_type_context":context(addresses[5430659],10,35),
         "selector_context_after_field192":context(addresses[5402695],8,38),
         "selector_sentinel_context":context(addresses[0x5271cd],0,68),
         "selector_scope":"Actual command/field7/field192 native selector to first unsupported boundary; no helper/action body execution. Controlled caller locals, not full battle continuation.",
