@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_ordinary_caller.receipt.r1",
   "date": "2026-12-11",
-  "status": "PREFIX_VERIFIED_GATE_EXTENSION_CANDIDATE",
+  "status": "NATIVE_RETURN_AND_PROFIT_ENTRY_GATES_VERIFIED_PENDING_FINAL_PR_INTEGRATION",
   "source": "Exact recovered25 GMSV member, same BATTLE_Command hash as prior readiness and executed entry; no whole archive replay.",
   "pr": 717,
   "prefix_head": "dd5a0e2f1244beb4131d600a6a2853ed4d2623ed",
@@ -29,7 +29,40 @@
     "prefix_matches": 4,
     "return_stored_separately_from_mode": true
   },
-  "next": "Verify exact gate-extension candidate, preserve R1 report, archive full gate execution; if accepted, follow original BATTLE_AddExpItem and subsequent caller path only with explicit native state fixtures. Do not substitute descendant source for recovered25 binary. PET ACTIVE NPC LOCKED.",
+  "next": "After exact-head final archive checks and PR acceptance, trace original BATTLE_AddExpItem body and its direct dependencies at 5381872, using these six reached call boundaries and source-shaped battle occupancy/recipient lists. Existing feature-off descendant source audit (19656 vectors) and shared binder are not recovered25 binary proof. Canonical pet-recipient slot5 still legacy path by explicit test; prioritize original source-backed pet-recipient EXP/item/death vectors before admitting whole-scan path. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "gate_extension": {
+    "head": "f25d1e4c8f2b084832e7c9b38b7cffec77202d21",
+    "run": 48760514519,
+    "job": 149898908145,
+    "artifact": {
+      "id": 16510337588,
+      "zip_bytes": 2005,
+      "zip_sha256": "5ffad54131f9db9a9a987646cf19346a47e2a6e9b2bb346519b4148a7b4c0058",
+      "member": "native-ordinary-caller.json",
+      "member_bytes": 9271,
+      "member_sha256": "5a0eb3aa58ab9e78d95e5bca282a47cdd4208c0ce6ad70bd590623d596617366",
+      "member_crc32": "4a9b1c28",
+      "member_git_blob": "7ac9c608fb258a4bc5d32588c1db6f4210719874",
+      "report_path": "evidence/source-screen/recovered25-native-ordinary-caller-r2.json",
+      "download_verified": true
+    },
+    "prefix_and_static_window_exactly_retained": true,
+    "native_gate_cases": 14,
+    "matched": 14,
+    "actual_profit_call_body_executed": false,
+    "call_boundary_count": 6,
+    "conditional_exit_counts": {
+      "5409503": 4,
+      "5415427": 2,
+      "5420808": 2
+    },
+    "call_args_observed": {
+      "first": 0,
+      "second_frame_relative": -664
+    },
+    "return_0_and_1_gate_outcomes_equal_for_all_seven_controlled_pairs": true,
+    "scope": "Actual native instructions to first conditional exit or AddExpItem entry only. Numeric mode, EDI, bounds, bit and entry-mode inputs are controlled, not fully attributed historical enum meanings. No full command, caller return, profit or death processing proof."
+  }
 }
