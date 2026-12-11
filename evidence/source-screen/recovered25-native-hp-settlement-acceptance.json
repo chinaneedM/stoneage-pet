@@ -1,0 +1,68 @@
+{
+  "schema": "stoneage.pet.recovered25.native_hp_settlement.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 708,
+  "accepted_head": "b784df227b96d436d26e57a229f116dee78e60bc",
+  "merge": "3539c1406895d5fb63b033dc1686533bdf669c0a",
+  "run": 48750547315,
+  "job": 149864916534,
+  "artifact": {
+    "id": 16503600168,
+    "zip_bytes": 33661,
+    "zip_sha256": "7830355b980167d649256e5debfd25fb201c16d798e8874ce27420c84ba841a9",
+    "member": "native-attack-seq.json",
+    "member_bytes": 309644,
+    "member_sha256": "5791888f2518a6f4ead63da383bfb01334a58566e751fdcf98adbba008a35b17",
+    "member_crc32": "519553d4",
+    "member_git_blob": "f8e9caef250245a79fc4de04f43a399dcabc910e",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-native-attack-seq-r5.json"
+  },
+  "findings": {
+    "prior_guard_cases": 12,
+    "prior_sequence_cases": 5,
+    "prior_rows_exactly_equal": true,
+    "same_cpu_attack_to_damage_sub_returns": 5,
+    "hp_setter_calls": 4,
+    "initial_hp": 500,
+    "attacker_hp_after_each": 500,
+    "defender_hp_after": {
+      "ordinary": 253,
+      "guarded": 377,
+      "critical": 203,
+      "dodge": 500,
+      "minimum": 499
+    },
+    "damage_handoff": {
+      "ordinary": 247,
+      "guarded": 123,
+      "critical": 297,
+      "dodge": 0,
+      "minimum": 1
+    },
+    "max_hp_work_field": 13,
+    "hp_setter_field": 10,
+    "hp_setter_return_site": 5454357,
+    "attackseq_return_site": 5462207,
+    "damagesub_return_site": 5462417
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "range_bytes": 606047,
+    "full_archive_verified_this_run": false,
+    "Attack": "91bf1224c79d0de99b5bf6655d34e554e82349d7b584ce9712ff1d3f26a51025",
+    "DamageSub": "28759fd7d5422cfd7253697af2f7c2429026a73acdb6f03f498b322315324f04"
+  },
+  "attempts": [
+    {
+      "head": "8e78f21fbd8dcf2d38bc1a20b738cc5c0eb9069b",
+      "run": 48750144646,
+      "cause": "All five sequence handoffs matched; zero damage returned without write; positive damage stopped at work field13 max HP. Checked setter uses file/line/actor/field/value ABI, not plain getter ABI."
+    }
+  ],
+  "scope": "Same CPU actual Attack->AttackSeq->DamageSub, nonlethal no gear/ride/status/reaction numeric fixture, native value submitted to controlled HP setter; stop on DamageSub return. No execution of actual accessor storage, full Attack return, death/ultimate, wakeup, output delivery, persistent game or original full battle claim.",
+  "verification": "Independently downloaded archive, checked CRC/SHA/Git blob; exact equality of 17 prior case records, all five HP handoffs and four native setter arguments; reconstructed raw JSON from CI and matched Git blob.",
+  "next": "Extend same-CPU Attack after DamageSub to death/ultimate handling and damage wakeup. Validate lethal/overkill zero clamp and status/count updates with bounded controlled storage; do not equate HP setter with full round. Reuse native sequence and shared persistent model without expanding trivial guard/target tests. PET active, NPC locked.",
+  "official_closures": 0,
+  "npc_locked": true
+}
