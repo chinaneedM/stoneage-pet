@@ -1,0 +1,55 @@
+name: PET native ordinary attack caller
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_ordinary_caller.py'
+      - '.github/workflows/pet-recovered25-native-ordinary-caller.yml'
+permissions:
+  contents: read
+jobs:
+  caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cb52c62facd214b8dba31c7b8eb55eea77fbc216
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
+      - run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "cb52c62facd214b8dba31c7b8eb55eea77fbc216"
+          sudo apt-get update && sudo apt-get install -y unar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install capstone==5.0.3 unicorn==2.1.2 pefile==2024.8.26
+      - name: Verify exact original ordinary caller and return consumer
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_ordinary_caller --work /tmp/sa25-member >/tmp/derived/native-ordinary-caller.json
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=Path('/tmp/derived/native-ordinary-caller.json').read_bytes();r=json.loads(raw)
+          assert r['source']['member_verified'] and r['matched']==4 and r['gate_matches']==14 and r['direct_call_count']==666 and r['npc_locked']
+          print('CALLER_REPORT',json.dumps(r,sort_keys=True))
+          print('CALLER_META',len(raw),hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-ordinary-caller
+          path: /tmp/derived/native-ordinary-caller.json
+          if-no-files-found: error
