@@ -80,13 +80,66 @@ def derive(work):
             assert row["stored_return"]==ret and row["bl"]==int(mode==3)
             assert row["edx"]==0 and row["end_pc"]==stop
             rows.append(row)
+    # Execute the original post-return path to one of the three conditional
+    # exits or the AddExpItem call boundary. No calls are intercepted or run.
+    # Frame/global inputs are explicit numeric conditions, not inferred
+    # historical enum semantics. Preserve the first four-instruction controls.
+    from unicorn.x86_const import UC_X86_REG_EDI
+    destinations={0x52a203,0x528adf,0x52b708,profit}
+    allowed={v.address for v in ins if first<=v.address<profit}
+    from unicorn import UC_HOOK_CODE
+    gate_rows=[]
+    for ret in (0,1):
+        for mode,edi,idx,count,flag,entry_mode in (
+            (3,0x7f8,0,1,1,0),
+            (0,0x7f8,0,1,1,0),
+            (3,0x7f7,0,1,1,0),
+            (0,0x7f7,1,1,1,0),
+            (0,0x7f7,0,1,0,0),
+            (0,0x7f7,0,1,1,1),
+            (0,0x7f7,0,1,1,0),
+        ):
+            cpu.context_restore(saved)
+            sp=frame-0x2000;battle=scratch+0x20000
+            for a,value in ((0x6bf3b0,mode),(0x2030410,count),(0x2031a90,battle),
+                            (frame-0xbd4,idx),(frame-0xc78,flag),
+                            (frame-0xc7c,0),(battle+0x10,entry_mode),
+                            (frame-0xbf4,0xdeadbeef),(sp,0xdeadbeef),
+                            (sp+4,0xdeadbeef)):
+                cpu.mem_write(a,put(value))
+            for reg,value in ((UC_X86_REG_EBP,frame),(UC_X86_REG_ESP,sp),
+                              (UC_X86_REG_EAX,ret),(UC_X86_REG_EBX,0),
+                              (UC_X86_REG_EDX,0),(UC_X86_REG_EDI,edi)):
+                cpu.reg_write(reg,value)
+            visited=[]
+            def hook(uc,address,size,_):
+                if address in destinations:
+                    uc.emu_stop();return
+                assert address in allowed,hex(address)
+                visited.append(address)
+            h=cpu.hook_add(UC_HOOK_CODE,hook)
+            try:cpu.emu_start(first,0,count=64)
+            finally:cpu.hook_del(h)
+            end=cpu.reg_read(UC_X86_REG_EIP)
+            expected=(0x52a203 if mode==3 and edi==0x7f8 else
+                      0x528adf if not (idx<count and flag&1) else
+                      0x52b708 if entry_mode==1 else profit)
+            assert end==expected,(ret,mode,edi,idx,count,flag,entry_mode,hex(end),hex(expected))
+            assert get(frame-0xbf4)==ret
+            args=None
+            if end==profit:
+                assert get(sp)==idx and get(sp+4)==frame-0x298
+                args=[get(sp),get(sp+4)-frame]
+            gate_rows.append({"return":ret,"mode":mode,"edi":edi,"index":idx,"count":count,
+                              "frame_flag":flag,"entry_mode":entry_mode,"destination":end,
+                              "profit_args_index_and_frame_relative":args,"executed_sites":visited})
     return {"schema":"stoneage.pet.recovered25.native_ordinary_caller.r1",
             "source":source,"command_sha256":command["sha256"],
             "direct_call_count":len(actual),"attack_calls":attacks,
             "prior_entry_matches":6,"ordinary_call":attacks[0],
             "profit_call":recorded[profit],"postreturn_static_window":window,
-            "executed_prefix":rows,"matched":len(rows),
-            "scope":"Exact four native instructions after the ordinary Attack return, controlled return and mode values; bounded static window to first AddExpItem call. No execution of profit, full caller, death accounting, or new production admission.",
+            "executed_prefix":rows,"matched":len(rows),"gate_rows":gate_rows,"gate_matches":len(gate_rows),
+            "scope":"Exact four native instructions after the ordinary Attack return, controlled return and mode values; 14 additional native branch controls stop at conditional exits or first AddExpItem call; call arguments observed. No execution of profit, full caller, death accounting, or new production admission.",
             "official_closures":0,"npc_locked":True}
 
 if __name__=="__main__":

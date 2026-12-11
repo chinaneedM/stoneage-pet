@@ -43,7 +43,7 @@ jobs:
           import hashlib,json
           from pathlib import Path
           raw=Path('/tmp/derived/native-ordinary-caller.json').read_bytes();r=json.loads(raw)
-          assert r['source']['member_verified'] and r['matched']==4 and r['direct_call_count']==666 and r['npc_locked']
+          assert r['source']['member_verified'] and r['matched']==4 and r['gate_matches']==14 and r['direct_call_count']==666 and r['npc_locked']
           print('CALLER_REPORT',json.dumps(r,sort_keys=True))
           print('CALLER_META',len(raw),hashlib.sha256(raw).hexdigest())
           PY

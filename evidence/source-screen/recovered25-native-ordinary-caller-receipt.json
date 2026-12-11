@@ -1,0 +1,35 @@
+{
+  "schema": "stoneage.pet.native_ordinary_caller.receipt.r1",
+  "date": "2026-12-11",
+  "status": "PREFIX_VERIFIED_GATE_EXTENSION_CANDIDATE",
+  "source": "Exact recovered25 GMSV member, same BATTLE_Command hash as prior readiness and executed entry; no whole archive replay.",
+  "pr": 717,
+  "prefix_head": "dd5a0e2f1244beb4131d600a6a2853ed4d2623ed",
+  "prefix_run": 48760214274,
+  "prefix_job": 149897888741,
+  "artifact": {
+    "id": 16509876494,
+    "zip_bytes": 1669,
+    "zip_sha256": "16865c92f030e4e6ab85a2576ded8ae7acc1a679f1747d4d98a8528be4248e1a",
+    "member": "native-ordinary-caller.json",
+    "member_bytes": 4470,
+    "member_sha256": "0fa85acfa231d136d3ba08c2bd3357cb9af1acce43a600b4a002edb790fbc364",
+    "member_crc32": "c93f4e60",
+    "member_git_blob": "239c2c6a5be9eb4a1a13d7c4acd28d5e176a4216",
+    "report_path": "evidence/source-screen/recovered25-native-ordinary-caller-r1.json",
+    "download_verified": true
+  },
+  "findings": {
+    "command_calls": 666,
+    "attack_calls": 7,
+    "ordinary_attack_site": 5409394,
+    "ordinary_return_site": 5409399,
+    "profit_call_site": 5409498,
+    "prefix_cases": 4,
+    "prefix_matches": 4,
+    "return_stored_separately_from_mode": true
+  },
+  "next": "Verify exact gate-extension candidate, preserve R1 report, archive full gate execution; if accepted, follow original BATTLE_AddExpItem and subsequent caller path only with explicit native state fixtures. Do not substitute descendant source for recovered25 binary. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
