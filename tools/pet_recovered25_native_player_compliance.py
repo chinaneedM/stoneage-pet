@@ -1,7 +1,7 @@
 """Observe exact recovered25 player compliance on controlled raw records.
 
 Previous capture/quest native compliance evidence is pet-specific. Reuse
-only identical read-only native helper windows; new player side effects
+read-only native helper windows and admit the exact observed work setter; new player side effects
 are bounded to selected actor work fields and HP/MP. Stop at other writes,
 unknown code or I/O. Do not simulate compliance or presume stat formulas.
 """
@@ -42,13 +42,20 @@ def derive(work):
         assert 0<hi-lo<=65536
         return lo,hi
     root="CHAR_complianceParameter";start,end=window(root);assert start==0x438840 and end<=0x4398e0
-    # Read-only helpers already used in the previous native actor/inventory
-    # evidence; do not admit a setter or an outbound/status callback.
+    # Extend only the first observed setter boundary. The earlier read-only
+    # probe is archived exactly, and all other unknown effects still stop.
     allowed={root:(start,end)}
     for k in ("CHAR_CHECKINDEX","CHAR_getInt","CHAR_getWorkInt","CHAR_getFlg","CHAR_getItemIndex",
               "CHAR_getCharPointer","CHAR_CHECKITEMINDEX","CHAR_getCharPetElement","ITEM_CHECKINDEX"):
         if len(names[k])==1:allowed[k]=window(k)
     allowed["prior_char_check"]=(0x42d960,0x42d998)
+    prior_probe_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r1.json").read_bytes()
+    assert hashlib.sha256(prior_probe_raw).hexdigest()=="7f55f92f0c6c5582bc834c77644dc5e4c90b622b60ea79492a4c22bdda7489e1"
+    prior_probe=json.loads(prior_probe_raw)
+    assert len(prior_probe["cases"])==6 and prior_probe["returns"]==0
+    assert all(not v["writes"] and not v["changed_words"] and v["boundary"][0]["address"]==0x42de30 for v in prior_probe["cases"])
+    setter=window("CHAR_setWorkInt");assert setter[0]==0x42de30
+    allowed["CHAR_setWorkInt"]=setter
     reader=Uc(UC_ARCH_X86,UC_MODE_32);map_image(reader,raw)
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     contracts={}
@@ -103,6 +110,14 @@ def derive(work):
                 for h in hs:cpu.hook_del(h)
             returned=cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==sp+4
             after=bytes(cpu.mem_read(POOL,N*STRIDE))
+            # Compare the complete actor array against sequential observed writes.
+            # A stopped unknown write is not silently accepted by the oracle.
+            expected=bytearray(before)
+            for w in writes:
+                off=actor*STRIDE+w["offset"]
+                assert struct.unpack_from("<I",expected,off)[0]==(w["before"]&0xffffffff)
+                struct.pack_into("<I",expected,off,w["after"])
+            oracle_matches=bytes(expected)==after
             changed=[]
             for i in range(0,N*STRIDE,4):
                 old,new=struct.unpack_from("<I",before,i)[0],struct.unpack_from("<I",after,i)[0]
@@ -110,14 +125,16 @@ def derive(work):
             rows.append({"actor":actor,"variant":variant,"fixed_numeric_inputs":fixed,"empty_equipment_and_bag":True,
                          "returned":returned,"return_value":cpu.reg_read(UC_X86_REG_EAX) if returned else None,
                          "boundary":boundary,"error":error,"writes":writes,"changed_words":changed,
+                         "whole_actor_write_oracle_matches":oracle_matches,
                          "gold_before":gold,"gold_after":read(rec+4+9*4),"exp_before":100,"exp_after":read(rec+4+58*4),
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r1","source":source,
-            "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),"contracts":contracts,"cases":rows,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r2","source":source,
+            "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),
+            "prior_read_only_probe_sha256":hashlib.sha256(prior_probe_raw).hexdigest(),"contracts":contracts,"cases":rows,
             "returns":sum(v["returned"] for v in rows),
-            "scope":"Actual player compliance root on explicit synthetic raw actor records, only prior read-only helper windows, selected work fields and HP/MP writes; unknown effects stop. No formula admission, native payout join or official claim.",
+            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers plus exact native CHAR_setWorkInt window, selected work fields and HP/MP writes; unknown effects stop. No formula admission, native payout join or official claim.",
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()

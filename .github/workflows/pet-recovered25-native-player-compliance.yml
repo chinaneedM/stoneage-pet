@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_player_compliance.py'
+      - 'evidence/source-screen/recovered25-native-player-compliance-r1*.json'
       - '.github/workflows/pet-recovered25-native-player-compliance.yml'
 permissions:
   contents: read
@@ -46,6 +47,12 @@ jobs:
           assert r['source']['member_verified'] and r['npc_locked'] and len(r['cases'])==6
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           assert all(v['other_actors_unchanged'] and v['item_pool_unchanged'] and v['gold_before']==v['gold_after'] and v['exp_before']==v['exp_after'] for v in r['cases'])
+          assert all(v['whole_actor_write_oracle_matches'] for v in r['cases'])
+          for v in r['cases']:
+              assert v['writes'], v
+              first=v['writes'][0]
+              assert first['offset']==0x1f74+14*4 and first['before']==0 and first['after']==v['fixed_numeric_inputs']['12'], v
+              assert r['contracts']['CHAR_setWorkInt']['start']<=first['pc']<r['contracts']['CHAR_setWorkInt']['end'], v
           PY
       - uses: actions/upload-artifact@v4
         if: always()
