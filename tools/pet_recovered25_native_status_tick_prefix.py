@@ -96,13 +96,15 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             nonlocal entered,exit_kind
             if guard is not None:
                 if not entered:guard_trace.append(addr)
-                if addr in (mode_skip,0x526be5):
-                    assert not entered and (ordinary or addr==mode_skip)
-                    exit_kind="flag_skip" if addr==0x526be5 else "mode_or_hp_skip"
-                    m.emu_stop();return
-                if addr==terminal:
-                    assert entered
+                # The ordinary flag-skip destination is literally the
+                # return address after CALL StatusSeq. Distinguish by actual
+                # callee entry, not PC alone.
+                if addr==terminal and entered:
                     exit_kind="status_return"
+                    m.emu_stop();return
+                if addr==mode_skip or (ordinary and addr==0x526be5):
+                    assert not entered
+                    exit_kind="flag_skip" if addr==0x526be5 else "mode_or_hp_skip"
                     m.emu_stop();return
                 if addr==lo:
                     assert not entered
@@ -215,7 +217,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         finally:
             for x in hooks:cpu.hook_del(x)
             for address,raw in saved_globals.items():cpu.mem_write(address,raw)
-        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==terminal and not boundary and error is None,
+        return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==terminal and (guard is None or exit_kind=="status_return") and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
             "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output,
             "guard":guard,"guard_reads":guard_reads,"guard_trace":guard_trace,"entered_status":entered,"exit_kind":exit_kind}
