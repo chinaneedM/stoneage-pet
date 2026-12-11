@@ -6,7 +6,7 @@ MANIFEST=ROOT/"evidence/source-screen/recovered25-status-derived-archives/manife
 def verify():
     m=json.loads(MANIFEST.read_text())
     assert m["schema"]=="stoneage.pet.recovered25.status_derived_archive_manifest.r1"
-    assert len(m["archives"])==11
+    assert len(m["archives"])==14
     paths=set()
     for r in m["archives"]:
         p=ROOT/r["path"]
@@ -23,4 +23,4 @@ def verify():
         print("ARCHIVE_VERIFIED",r["artifact_id"],p.name,len(raw),r["git_blob"],flush=True)
     return len(paths)
 if __name__=="__main__":
-    assert verify()==11
+    assert verify()==14
