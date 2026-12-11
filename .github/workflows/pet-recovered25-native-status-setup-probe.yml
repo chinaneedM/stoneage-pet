@@ -139,7 +139,9 @@ jobs:
           assert c['callback_entered_count']==24
           m=c['missing_skill_control']
           assert m['returned'] and m['eax']==0 and m['entered']==0 and not m['work_writes']
-          assert not c['native_callback_setup_verified'] and not c['active_status_ai_continuation_verified']
+          assert c['native_callback_setup_verified'] and c['exact_ordered_write_cases']==24
+          assert c['native_defense_write_absent_for_source_subset'] and c['shared_model_default_defense_is_not_native_write']
+          assert not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
           print(json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory')},sort_keys=True))
           for v in c['cases']:

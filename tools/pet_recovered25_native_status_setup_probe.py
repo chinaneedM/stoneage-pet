@@ -16,7 +16,7 @@ import struct
 from tools.pet_recovered25_native_skill_loader import derive as load
 from tools.pet_recovered25_enemy_loader_replay import STACK
 from tools.stoneage_enemy_ai_petskill_bridge import _status_tokens_for_option
-from tools.stoneage_petskill_core_model import status_change_command
+from tools.stoneage_petskill_core_model import status_change_command, parse_status_skill
 from tools.stoneage_petskill_round_bridge import bridge_stable_pet_skill_command
 
 IDS=(60,61,80,90,100,110)
@@ -240,16 +240,43 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                        initial(v["profile"],g)).setup_effects,name) for v in good):
                         matches.append([g,f])
             candidates[name]=matches
-    # Actual source callback completion and candidate semantic mapping are
-    # distinct. No native turn, real character layout or admission claim.
-    exact=len(good)==len(cases) and all(len(candidates.get(n,[]))==1 for n in
-        ("command1","command2","command3","attack_power","defense_power"))
+    # The six authenticated options have an attack marker, no defense marker.
+    # A missing optional mutation is not a failed numeric comparison. Verify
+    # the exact ordered write sequence, not only the final projected values.
+    verified=[]; option_facts={}
+    for v in good:
+        sid=v["skill"]; opt=skills[sid].unambiguous_cp950_big5_option()
+        parsed=parse_status_skill(opt,_status_tokens_for_option(opt))
+        assert parsed["matched"] and parsed["attack_percent"] is not None
+        assert parsed["defense_percent"] is None
+        m=model(v,initial(v["profile"],19),initial(v["profile"],20))
+        expected=[[3,m.battle_command.command1],[4,v["target"]],[0,3],
+            [5,parsed["status"]],[5,m.battle_command.command3],
+            [15,m.setup_effects.attack_power]]
+        actual=[[w["field"],w["value"]] for w in v["work_writes"]]
+        scans=[(a["site"],a["format_hex"],a["result"]) for a in v["adapter_calls"]
+               if a["name"]=="sscanf_format"]
+        assert scans==[(5579279,"2564",1),(5579518,"2566",1)]
+        assert [w["field"] for w in v["work_reads"]]==[5,5,19,19]
+        assert actual==expected,(sid,v["target"],v["profile"],actual,expected)
+        option_facts[str(sid)]={"status":parsed["status"],"turn":parsed["turn"],
+            "attack_percent":parsed["attack_percent"],"defense_marker_present":False}
+        verified.append([sid,v["target"],v["profile"]])
+    exact=len(good)==len(cases)==24 and len(verified)==24 and candidates=={
+        "command1":[3],"command2":[4],"command3":[5],
+        "attack_power":[[19,15]],"defense_power":[]}
+    # The projected bridge still supplies a default defense power; native
+    # absence of the write is now proven for these six options, not the
+    # behavior of a source option containing a defense marker.
     return {"schema":"stoneage.pet.recovered25.native_status_setup_probe.r1",
         "inventory":inventory,"source_skill_ids":list(IDS),"case_count":len(cases),
         "callback_entered_count":sum(v["entered"]==1 for v in cases),
         "returned_success_count":len(good),"cases":cases,"missing_skill_control":missing,
         "candidate_work_mapping":candidates,"candidate_model_match":exact,
-        "controlled_work_field_fixtures":True,"native_callback_setup_verified":False,
+        "exact_ordered_write_cases":len(verified),"source_option_facts":option_facts,
+        "native_defense_write_absent_for_source_subset":exact,
+        "shared_model_default_defense_is_not_native_write":True,
+        "controlled_work_field_fixtures":True,"native_callback_setup_verified":exact,
         "active_status_ai_continuation_verified":False,"new_admissions":0,
         "official_closures":0,"npc_locked":True}
 
