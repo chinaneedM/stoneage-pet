@@ -101,18 +101,16 @@ def derive(archive,exe,data,setup,*,native_status=False):
                 and skill_actual==skill_expected and outer_actual==outer_expected
                 and v["final_work"]==expected and len(v["raw_draws_used"])==len(e["draws"]))
             if o.get("native_status_fields") is not None:
-                # A successful callback reaches native CanMoveCheck; a
-                # rejected Use retains prior work, without a mobility call.
-                if succ:
-                    fields=o["native_status_fields"];reads=[]
-                    for f in (42,44,43,49):
-                        reads.append([f,fields.get(str(f),0)])
-                        if reads[-1][1]>0:break
-                    matches=matches and v["native_mobility_calls"]==[{
-                        "return_site":5532944,"actor":1,"eax":int(o["can_move"])}]
-                    matches=matches and [[r["field"],r["value"]] for r in v["native_mobility_reads"]]==reads
-                else:
-                    matches=matches and not v["native_mobility_calls"] and not v["native_mobility_reads"]
+                # Actual native outer AI calls CanMoveCheck even if Use
+                # refuses. Refusal must still preserve all prior work fields
+                # and produce no skill/outer writes, as asserted above.
+                fields=o["native_status_fields"];reads=[]
+                for f in (42,44,43,49):
+                    reads.append([f,fields.get(str(f),0)])
+                    if reads[-1][1]>0:break
+                matches=matches and v["native_mobility_calls"]==[{
+                    "return_site":5532944,"actor":1,"eax":int(o["can_move"])}]
+                matches=matches and [[r["field"],r["value"]] for r in v["native_mobility_reads"]]==reads
             status=("committed" if succ else "refusal_preserved") if matches else "mismatch"
             counts[status]+=1
             if matches and not o.get("can_move",True):counts["immobile_matching"]+=1
