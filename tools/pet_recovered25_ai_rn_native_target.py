@@ -101,7 +101,6 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             if any(c.get("outer",{}).get("native_status_fields") is not None for c in skill_cases.values()):
                 move_entry=entry("BATTLE_CanMoveCheck")
                 assert move_entry==5376080
-                from hashlib import sha256
                 assert sha256(bytes(loaded_cpu.mem_read(move_entry,192))).hexdigest()=="a4fde3612b86af397e022aa852d38c97669a621b0d4ed908f6ab5ebbca54316c"
                 admitted[move_entry]=5376272
     import_entries={}
