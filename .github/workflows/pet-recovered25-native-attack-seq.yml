@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_attack_seq --work /tmp/sa25-member >/tmp/derived/native-attack-seq.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_attack_seq --work /tmp/sa25-member --follow-hp >/tmp/derived/native-attack-seq.json
           python3 - <<'PY'
           import hashlib,json
           from pathlib import Path
@@ -59,12 +59,14 @@ jobs:
           for k,v in r['windows'].items():print('SEQ_WINDOW',json.dumps({'name':k,**v},sort_keys=True))
           for v in r['cases']:print('SEQ_CASE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-attack-seq',len(raw),hashlib.sha256(raw).hexdigest())
-          assert len(r['cases'])==17 and r['guard_matches']==12
+          assert len(r['cases'])==22 and r['guard_matches']==12
           assert r['seq_returns']==5
           cases={v['key']:v for v in r['cases']}
           assert cases['dodge_candidate']['result']==3 and cases['dodge_candidate']['damage']==0
           assert cases['ordinary']['result']==0 and cases['ordinary']['damage']>0
           assert cases['critical_candidate']['result']==1 and cases['critical_candidate']['damage']>cases['ordinary']['damage']
+          assert all(cases['hp_'+k]['sub_returns'] and not cases['hp_'+k]['boundary'] and not cases['hp_'+k]['error'] for k in ('ordinary','guarded','critical_candidate','dodge_candidate','low_attack'))
+          assert all(cases['hp_'+k]['hp_after']['8']==500-cases[k]['damage'] for k in ('ordinary','guarded','critical_candidate','dodge_candidate','low_attack'))
           PY
       - uses: actions/upload-artifact@v4
         if: always()

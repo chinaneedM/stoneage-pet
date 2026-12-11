@@ -12,7 +12,7 @@ from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 from tools.stoneage_battle_core_model import guard_damage,physical_base_damage,critical_damage
 
-def derive(workdir):
+def derive(workdir,*,follow_hp=False):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -30,6 +30,7 @@ def derive(workdir):
             "BATTLE_No2Index","BATTLE_Index2No","BATTLE_getRidePet","BATTLE_GetDamageReact",
             "BATTLE_CanMoveCheck","BATTLE_AttrAdjust","BATTLE_GetAttr","BATTLE_FieldAttAdjust",
             "BATTLE_AttrCalc","BATTLE_GetWepon","BATTLE_IsThrowWepon")
+    if follow_hp:wanted+=("BATTLE_Attack","BATTLE_DamageSub","BATTLE_DamageSubCale","BATTLE_DamageWakeUp","BATTLE_getReactFlg","BATTLE_DefDieType")
     windows={};sites={};global_candidates={}
     for n in wanted:
         addrs=byname.get("_"+n,set())
@@ -57,7 +58,7 @@ def derive(workdir):
         windows[n]={"start":a,"end":b,"sha256":hashlib.sha256(body).hexdigest(),
             "calls":calls,"absolute_operands":absolute,
             "instructions":[[q.address,q.mnemonic,q.op_str] for q in ins] if n in
-            ("BATTLE_AttackSeq","BATTLE_DamageCalc","BATTLE_GuardAdjust","BATTLE_GetAttr","BATTLE_AttrAdjust") else []}
+            ("BATTLE_AttackSeq","BATTLE_DamageCalc","BATTLE_GuardAdjust","BATTLE_GetAttr","BATTLE_AttrAdjust","BATTLE_Attack","BATTLE_DamageSub") else []}
     assert windows["BATTLE_AttackSeq"]["start"]==0x532730
     # Optimized routines may be inlined or have duplicate local symbols.
     # Preserve inventory and run only unambiguously resolved native bodies.
@@ -91,6 +92,8 @@ def derive(workdir):
         ("dodge_candidate","seq",0,200,0,50,200),
         ("low_attack","seq",9999,10,0,100,100),
     ]
+    if follow_hp:
+        scenarios += [("hp_"+key,"hp",roll,attack,defcmd,adex,ddex) for key,kind,roll,attack,defcmd,adex,ddex in scenarios if kind=="seq"]
     try:
         for key,kind,roll,attack,defcmd,adex,ddex in scenarios:
             cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
@@ -115,25 +118,44 @@ def derive(workdir):
             work={7:dict(common),8:dict(common,**{})}
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
+            if kind=="hp":
+                work[7].update({13:500,126:0,145:0});work[8].update({13:500,126:0,145:0})
             cpu.mem_write(damage_ptr,pack(0));cpu.mem_write(guardian_ptr,pack(-1))
             cpu.mem_write(sqrt_pc,bytes.fromhex("dd442404d9fac3")) # fld qword [esp+4]; fsqrt; ret
             cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
             if kind=="guard":
                 cpu.mem_write(sp,pack(stop)+pack(attack));cpu.reg_write(UC_X86_REG_EAX,attack)
                 start=windows["BATTLE_GuardAdjust"]["start"]
+            elif kind=="hp":
+                cpu.mem_write(sp,pack(stop)+pack(0)+pack(0)+pack(10))
+                start=windows["BATTLE_Attack"]["start"]
             else:
                 cpu.mem_write(sp,pack(stop)+pack(damage_ptr)+pack(guardian_ptr)+pack(0))
                 cpu.reg_write(UC_X86_REG_EAX,7);cpu.reg_write(UC_X86_REG_EDX,8)
                 start=windows["BATTLE_AttackSeq"]["start"]
-            trace=[];calls=[];rng=[];writes=[];boundary=[];returned=False;changed={};damage_returns=[]
+            trace=[];calls=[];rng=[];writes=[];boundary=[];returned=False;changed={};damage_returns=[];hp_writes=[];seq_handoff=[];sub_entries=[];sub_returns=[];sub_return_pc=None;seq_return_pc=None;seq_dp=None;seq_gp=None
             def reject(m,kind,**kw):
                 boundary.append({"kind":kind,**kw});m.emu_stop()
             def hook(m,addr,n,_):
-                nonlocal returned
+                nonlocal returned,sub_return_pc,seq_return_pc,seq_dp,seq_gp
                 if addr==stop:returned=True;m.emu_stop();return
                 if sqrt_pc<=addr<sqrt_pc+7:return
                 if addr in (5449994,5450348,5451283):
                     damage_returns.append({"site":addr,"value":signed(m.reg_read(UC_X86_REG_EAX))})
+                if kind=="hp":
+                    if addr==windows["BATTLE_AttackSeq"]["start"]:
+                        stk=m.reg_read(UC_X86_REG_ESP);seq_return_pc=read(stk);seq_dp=read(stk+4);seq_gp=read(stk+8)
+                        assert frame<=seq_dp<frame+size-4 and frame<=seq_gp<frame+size-4
+                    if addr==seq_return_pc:
+                        seq_handoff.append({"site":addr,"damage":signed(read(seq_dp)),"guardian":signed(read(seq_gp)),
+                            "ret":signed(m.reg_read(UC_X86_REG_EAX))})
+                    if "BATTLE_DamageSub" in windows and addr==windows["BATTLE_DamageSub"]["start"]:
+                        stk=m.reg_read(UC_X86_REG_ESP);sub_return_pc=read(stk)
+                        sub_entries.append({"site":addr,"stack":[signed(read(stk+4*i)) for i in range(1,6)],
+                            "eax":signed(m.reg_read(UC_X86_REG_EAX)),"edx":signed(m.reg_read(UC_X86_REG_EDX))})
+                    if addr==sub_return_pc:
+                        sub_returns.append({"site":addr,"result":signed(m.reg_read(UC_X86_REG_EAX)),"hp":fixed[8][10]})
+                        m.emu_stop();return
                 if addr in entries:trace.append([entries[addr],addr])
                 if any(v["start"]<=addr<v["end"] for v in windows.values()):return
                 stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -143,6 +165,14 @@ def derive(workdir):
                 who,field=args[2:4]
                 if "CHAR_getWorkInt" in labels and who in work and field in work[who]:value=work[who][field]
                 elif "CHAR_getInt" in labels and args[0] in fixed and args[1] in fixed[args[0]]:value=fixed[args[0]][args[1]]
+                elif kind=="hp" and "CHAR_setInt" in labels and who in fixed and field==10 and ret in (5454357,5454462):
+                    hp_writes.append({"site":ret,"actor":who,"before":fixed[who][10],"after":args[4]})
+                    fixed[who][10]=args[4];value=1
+                elif kind=="hp" and "memset" in labels:
+                    dst,val,count=args[:3]
+                    if not (frame<=dst and dst+count<=frame+size and val==0 and count==511):
+                        reject(m,"unqualified_memset",site=ret,args=args);return
+                    m.mem_write(dst,bytes(count));value=dst
                 elif "CHAR_CHECKINDEX" in labels:value=int(who in work)
                 elif "CHAR_getFlg" in labels and who in work and field in (1,8):value=int(field==1)
                 elif "CHAR_getItemIndex" in labels and (who in work or args[0] in work):value=-1
@@ -160,9 +190,9 @@ def derive(workdir):
                     elif site[1]=="BATTLE_AttackSeq":
                         # Dodge and critical are distinct native sites.
                         value=0x7fffffff
-                        if key=="dodge_candidate" and ret!=5449904:value=0
-                        if key=="critical_candidate" and ret==5449904:value=0
-                        if key=="guarded" and ret==5451365:value=guard_raw(71)
+                        if key.removeprefix("hp_")=="dodge_candidate" and ret!=5449904:value=0
+                        if key.removeprefix("hp_")=="critical_candidate" and ret==5449904:value=0
+                        if key.removeprefix("hp_")=="guarded" and ret==5451365:value=guard_raw(71)
                     else:value=0
                     rng.append({"site":ret,"function":site[1],"raw":value})
                 else:
@@ -189,12 +219,13 @@ def derive(workdir):
                 "guardian":signed(read(guardian_ptr)),"entries":trace,"calls":calls,"damage_returns":damage_returns,
                 "rng":rng,"global_writes":writes,"boundary":boundary,"error":error,
                 "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
+            if kind=="hp":reports[-1].update(hp_writes=hp_writes,hp_after={str(a):fixed[a][10] for a in fixed},seq_handoff=seq_handoff,sub_entries=sub_entries,sub_returns=sub_returns)
             for a,b in changed.items():cpu.mem_write(a,b)
     finally:
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
         "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":damage_global_initial,
         "controlled_damage_modifier":1.0,
@@ -203,5 +234,5 @@ def derive(workdir):
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);a=p.parse_args()
-    print(json.dumps(derive(a.work),sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--follow-hp",action="store_true");a=p.parse_args()
+    print(json.dumps(derive(a.work,follow_hp=a.follow_hp),sort_keys=True))
