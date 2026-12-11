@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace, MappingProxyType
 
 from test_stoneage_local_runtime_session_coordinator import _FakeStack, _battle_player_state
-from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI
+from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI,DirectImmobilityCandidateAI
 from tools.pet_recovered25_direct_outer_commit import verify_archive,direct_commit
 from tools.pet_recovered25_rn_selector import DENOM, parse_candidate
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file, LocalRuntimeSessionState
@@ -162,7 +162,26 @@ def derive(data, setup, exe):
     # Diagnostic composition only: source selector runs on a counter-free
     # selection projection; the actual round always receives the untouched
     # active state. The production admission gate remains strict.
-    status_episodes=[];status_rejections=0
+    candidate=DirectImmobilityCandidateAI(data=data,setup=setup)
+    status_episodes=[];status_rejections=0;candidate_matches=0;candidate_negative=[]
+    def reject_candidate(ctx,rd,prior,needle):
+        try:candidate.derive(coordinator,ctx,draws=rd,prior_targets=prior)
+        except ValueError as exc:
+            assert needle in str(exc),str(exc)
+            candidate_negative.append(needle)
+        else:raise AssertionError("candidate expanded beyond admitted scope")
+    # Explicit outside-scope controls on real spawned contexts.
+    for actor_name,status_name in (("player","paralysis"),("pet:0","sleep"),
+                                   ("enemy","poison"),("enemy","drunk"),("enemy","confusion")):
+        badctx=spawn((1,));bs=badctx.persistent_battle_state
+        bpid=badctx.spawned_enemies[0].participant.participant_id
+        bid=bpid if actor_name=="enemy" else actor_name
+        rr=dict(bs.base_status_runtime_by_participant_id)
+        rr[bid]=replace(rr[bid],status=BaseBattleStatusState(**{status_name:1}))
+        badctx=replace(badctx,persistent_battle_state=replace(bs,base_status_runtime_by_participant_id=rr))
+        reject_candidate(badctx,{bpid:raw(1,"attack",0)},{bpid:-1},"active status outside direct enemy immobility candidate scope")
+    skillctx=spawn((1886,));spid=skillctx.spawned_enemies[0].participant.participant_id
+    reject_candidate(skillctx,{spid:raw(1886,"skill",0,0)},{spid:-1},"selected action outside direct enemy immobility candidate scope")
     for name in ("paralysis","sleep","stone"):
         for eid,kind in ((1,"attack"),(315,"guard"),(1441,"escape")):
             ctx=spawn((eid,));state=ctx.persistent_battle_state
@@ -195,6 +214,8 @@ def derive(data, setup, exe):
                 if move:assert (cmd,target)==(selected[pid].command1,selected[pid].command2)
                 else:assert cmd==BATTLE_COM_NONE
                 submission=BattleCommand(cmd,command2=target)
+                actual_commands,actual_traces,actual_allies=candidate.derive(coordinator,ctx,draws=rd,prior_targets=prior)
+                assert actual_commands=={pid:submission} and actual_traces==trace and actual_allies==allies
                 prof={"player":BattleCombatProfile(50,0,0,0,0,0),"pet:0":BattleCombatProfile(30,0,0,0,0,0),
                     pid:BattleCombatProfile(spawn_enemy.participant.quick,0,spawn_enemy.template.earth,
                         spawn_enemy.template.water,spawn_enemy.template.fire,spawn_enemy.template.wind)}
@@ -211,6 +232,14 @@ def derive(data, setup, exe):
                     initiative_random_subtracts={k:0 for k in prof},profiles=prof,
                     attack_rolls={pid:rolls} if cmd==BATTLE_COM_ATTACK else {},
                     defense_profile="newpower_70pct",escape_contexts=ec,escape_rolls=er)
+                actual_ctx,actual_result,actual_trace=candidate.round(coordinator,ctx,
+                    draws=rd,prior_targets=prior,player_commands={k:BattleCommand(BATTLE_COM_WAIT) for k in allies},
+                    initiative_random_subtracts={k:0 for k in prof},profiles=prof,
+                    attack_rolls={pid:rolls} if cmd==BATTLE_COM_ATTACK else {},
+                    defense_profile="newpower_70pct",enemy_escape_rolls=er,
+                    opponent_abio={k:False for k in allies} if er else {})
+                assert actual_result==result and actual_ctx.persistent_battle_state==result.after and actual_trace==trace
+                candidate_matches+=1
                 assert result.after.turn==state.turn+1 and result.after.last_commands[pid]==submission
                 if cmd==BATTLE_COM_ESCAPE:
                     # Successful departure removes the actor's runtime
@@ -242,9 +271,11 @@ def derive(data, setup, exe):
                 ctx=replace(ctx,persistent_battle_state=result.after)
             status_episodes.append({"status":name,"enemy":eid,"mode":kind,"steps":steps})
     assert len(status_episodes)==9 and status_rejections==9
+    assert candidate_matches==27 and len(candidate_negative)==6
     assert sum(len(v["steps"]) for v in status_episodes)==27
     return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r2",
         "direct_active_status_episodes":status_episodes,"direct_active_status_rounds":27,
+        "explicit_immobility_adapter_round_matches":candidate_matches,"explicit_immobility_adapter_negative_checks":candidate_negative,
         "production_active_status_rejection_controls":status_rejections,
         "active_status_ai_continuation_verified":False,"basic_source_variants":293,
         "skill_source_variants":27,"qualified_skill_slots":36,"native_direct_commit_checks":verify_archive(),"mixed_rounds":records,"negative_checks":negatives,

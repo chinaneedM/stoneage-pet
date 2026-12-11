@@ -127,7 +127,13 @@ class BoundSkillReadinessAI:
             cmd = BattleCommand(BASIC[sid], command2=d.target_slot, input_complete=True)
         return cmd, sid
 
+    def command_for_actor(self, spawn, choice, *, prior_target, status):
+        return self.command_for_selection(spawn, choice, prior_target=prior_target)
+
     def derive(self, coordinator, context, *, draws, prior_targets):
+        return self._derive(coordinator, context, draws=draws, prior_targets=prior_targets)
+
+    def _derive(self, coordinator, context, *, draws, prior_targets, allow_enemy_immobility=False):
         if not isinstance(coordinator, LocalRuntimeSessionCoordinator) or not isinstance(context, LocalRuntimeBattleContext):
             raise TypeError("actual coordinator and context required")
         if (context.world_profile != "recovered25"
@@ -148,7 +154,14 @@ class BoundSkillReadinessAI:
                    and getattr(state, name).runtime_by_participant_id
                    for name in ("vary_overlay", "becomefox_overlay"))):
             raise ValueError("carried commands, ride or overlay outside ordinary skill scope")
-        if any(any(getattr(runtime.status, name) for name in
+        if allow_enemy_immobility:
+            enemy_ids={p.participant_id for p in state.session.enemies}
+            for pid,runtime in state.base_status_runtime_by_participant_id.items():
+                active={name for name in ("poison","paralysis","sleep","stone","drunk","confusion")
+                        if getattr(runtime.status,name)}
+                if active and (pid not in enemy_ids or active-{"paralysis","sleep","stone"}):
+                    raise ValueError("active status outside direct enemy immobility candidate scope")
+        elif any(any(getattr(runtime.status, name) for name in
                    ("poison", "paralysis", "sleep", "stone", "drunk", "confusion"))
                for runtime in state.base_status_runtime_by_participant_id.values()):
             raise ValueError("active status outside ordinary skill readiness scope")
@@ -183,7 +196,8 @@ class BoundSkillReadinessAI:
                 raise ValueError("prior target differs from preceding reconstructed command")
             choice = select_recovered25(spawn.variant.tactics_option, targets,
                                         raw_draws=draws[pid], profile=PROFILE)
-            cmd, sid = self.command_for_selection(spawn, choice, prior_target=prior_targets[pid])
+            cmd, sid = self.command_for_actor(spawn, choice, prior_target=prior_targets[pid],
+                status=state.base_status_runtime_by_participant_id[pid].status)
             commands[pid] = cmd
             traces[pid] = (sid, choice)
         return commands, traces, {p.participant_id for p in allies}
