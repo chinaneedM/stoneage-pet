@@ -1,0 +1,53 @@
+{
+  "schema": "stoneage.pet.recovered25.post_status_index_guard.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 696,
+  "accepted_head": "8a1e05fd9502b844058cbcfe02a39bece37adcd1",
+  "merge": "f922456fa21b708ea213ba72e273105c205ea091",
+  "run": 48732363385,
+  "job": 149804517209,
+  "artifact": {
+    "id": 16494249583,
+    "zip_bytes": 19886,
+    "zip_sha256": "d0c7b111112daf722f91bdca7b2488387da80a6f25b71b7db93d4d1a108c5540",
+    "member": "native-status-tick-prefix.json",
+    "member_bytes": 632693,
+    "member_crc32": "9de37a1b",
+    "member_sha256": "031c0ad78a4dd4521b3bab2f64b7aa88804e6a7802de83e2557757488887b511",
+    "member_git_blob": "b8c890abd5958bad455cfa6ad2ead7f8306d36b5",
+    "download_verified": true,
+    "full_report_permanent_git_archive_pending": true
+  },
+  "findings": {
+    "continuous_cases": 57,
+    "matches": 57,
+    "valid": 50,
+    "invalid": 5,
+    "not_reached": 2,
+    "actual_status_returns": 49,
+    "flag_skip_rejoin_valid": 1,
+    "flag_skip_rejoin_invalid": 5,
+    "independent_signed_range_slices": 36,
+    "in_range_slices": 6,
+    "out_of_range_slices": 30,
+    "retained_guarded_status_cases": 132
+  },
+  "prior_attempts": [
+    {
+      "head": "9f98640abe5cf82e2d5f907d0b5e25d0357d718f",
+      "run": 48732254151,
+      "conclusion": "failure",
+      "cause": "Candidate initially reversed branch direction; corrected from signed SETL and inverted sign bit before final acceptance."
+    },
+    {
+      "head": "9cbae42befabff97c5012856ff530da9e389a75f",
+      "run": 48732311757,
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Actual source caller and StatusSeq to field-1 signed battle index guard, controlled layout. In-range JNE branch not equivalent to action permission. Four downstream disassembly inventories only. No actual post-guard action or uninterrupted AI/battle execution.",
+  "verification": "Downloaded ZIP and member CRC/hash verified in container; independently replayed 57 path predicates and 36 signed slices. For 52 repeated selected cases, all original R5 work fields, writes, output, entry, return and getter order equal exact prior artifact.",
+  "next": "Compose actual native outer-AI final work maps from exact archived #690 report with native status/index probe; retain all source-case keys and explicit controlled actor-layout distinction. Candidate #697 until CI passes. Continue toward actual action dispatch only as a material runtime dependency.",
+  "official_closures": 0,
+  "npc_locked": true
+}
