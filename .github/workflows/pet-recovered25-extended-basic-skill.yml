@@ -3,6 +3,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'tools/pet_recovered25_unified_bound_ai.py'
+      - 'tools/pet_recovered25_direct_outer_commit.py'
       - 'tools/pet_recovered25_extended_basic_skill_ai.py'
       - 'tools/pet_recovered25_extended_basic_skill_probe.py'
       - '.github/workflows/pet-recovered25-extended-basic-skill.yml'

@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_bound_skill_readiness.py'
       - 'tools/pet_recovered25_unified_bound_ai.py'
+      - 'tools/pet_recovered25_direct_outer_commit.py'
       - 'tools/pet_recovered25_unified_bound_ai_probe.py'
       - '.github/workflows/pet-recovered25-unified-bound-ai.yml'
 permissions:
@@ -136,7 +137,8 @@ jobs:
           raw=Path('/tmp/derived/unified-bound-ai.json').read_bytes()
           r=json.loads(raw)
           assert r['basic_source_variants']==293 and r['skill_source_variants']==27
-          assert r['qualified_skill_slots']==36 and len(r['mixed_rounds'])==7 and len(r['negative_checks'])==3
+          assert r['qualified_skill_slots']==36 and len(r['mixed_rounds'])==8 and len(r['negative_checks'])==3
+          assert r['native_direct_commit_checks']==96
           assert not r['production_coordinator_changed'] and not r['original_full_round_executed']
           print(json.dumps(r,sort_keys=True))
           print('PET_ARCHIVE_META bound-skill-readiness',len(raw),hashlib.sha256(raw).hexdigest())

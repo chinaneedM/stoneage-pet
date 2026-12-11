@@ -8,6 +8,7 @@ from types import SimpleNamespace, MappingProxyType
 
 from test_stoneage_local_runtime_session_coordinator import _FakeStack, _battle_player_state
 from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI
+from tools.pet_recovered25_direct_outer_commit import verify_archive
 from tools.pet_recovered25_rn_selector import DENOM, parse_candidate
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file, LocalRuntimeSessionState
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore
@@ -147,15 +148,18 @@ def derive(data, setup, exe):
         draws={pids[1441]:raw(1441,"skill",0,1),pids[315]:raw(315,"guard")},
         prior_targets={pid:-1 for pid in pids.values()}),"unqualified weighted source slot")
     ctx,old,x=step(ctx,{1441:raw(1441,"guard"),315:raw(315,"guard")},{1441:-1,315:-1})
+    assert old=={1441:0,315:0}
+    ctx,old,x=step(ctx,{1441:raw(1441,"skill",5,2),315:raw(315,"guard")},old)
+    assert x[1441]["skill"]==-1 and not x[1441]["ready"] and old[1441]==0
     ctx,old,x=step(ctx,{1441:raw(1441,"attack",5),315:raw(315,"guard")},old)
     ctx,old,x=step(ctx,{1441:raw(1441,"skill",0,2),315:raw(315,"guard")},old)
     assert x[1441]["skill"]==-1 and old[1441]==5
     ctx,old,x=step(ctx,{1441:raw(1441,"escape"),315:raw(315,"guard")},old,escape=True)
     assert ctx.persistent_battle_state.phase=="active"
     ctx,old,x=step(ctx,{315:raw(315,"guard")},{315:old[315]})
-    assert len(records)==7 and len(negatives)==3
+    assert len(records)==8 and len(negatives)==3
     return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r1","basic_source_variants":293,
-        "skill_source_variants":27,"qualified_skill_slots":36,"mixed_rounds":records,"negative_checks":negatives,
+        "skill_source_variants":27,"qualified_skill_slots":36,"native_direct_commit_checks":verify_archive(),"mixed_rounds":records,"negative_checks":negatives,
         "controlled_encounter_envelope":True,"original_full_round_executed":False,
         "production_coordinator_changed":False,"official_closures":0,"npc_locked":True}
 
