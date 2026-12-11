@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_attack_seq --work /tmp/sa25-member --follow-hp --follow-tail >/tmp/derived/native-attack-seq.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_attack_seq --work /tmp/sa25-member --follow-hp --follow-tail --follow-finish >/tmp/derived/native-attack-seq.json
           python3 - <<'PY'
           import hashlib,json
           from pathlib import Path
@@ -59,7 +59,7 @@ jobs:
           for k,v in r['windows'].items():print('SEQ_WINDOW',json.dumps({'name':k,**v},sort_keys=True))
           for v in r['cases']:print('SEQ_CASE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-attack-seq',len(raw),hashlib.sha256(raw).hexdigest())
-          assert len(r['cases'])==27 and r['guard_matches']==12
+          assert len(r['cases'])==41 and r['guard_matches']==12
           assert r['seq_returns']==5
           cases={v['key']:v for v in r['cases']}
           assert cases['dodge_candidate']['result']==3 and cases['dodge_candidate']['damage']==0
@@ -73,6 +73,35 @@ jobs:
               assert v['damage_count_after']==(7 if k=='tail_dodge' else 8),k
               assert v['sleep_after']==0,k
           assert cases['tail_sleep']['status_sink_hex']=='5052457c424d7c417c307c'
+          prior=json.loads(Path('evidence/source-screen/recovered25-native-attack-seq-r6.json').read_bytes())
+          assert r['cases'][:27]==prior['cases']
+          finish=[v for v in r['cases'] if v.get('finish')]
+          print('FINISH_SUMMARY',len(finish),sum(v['ultimate_matched'] for v in finish),sum(v['returned'] for v in finish))
+          assert len(finish)==14 and all(v['ultimate_matched'] for v in finish)
+          assert all(v['returned'] and not v['boundary'] and not v['error'] for v in finish)
+          assert hashlib.sha256(json.dumps(r['cases'][27:36],sort_keys=True).encode()).hexdigest()=='72ac490001c1cdbad6148bf998a1b1b8413f23ec4cfed6a0d4cfbe3070ed0d3f'
+          expected={'finish_tail_survive':(2,0,247,1,1),'finish_tail_exact':(3,0,247,0,0),'finish_tail_overkill':(3,0,247,0,0),'finish_tail_sleep':(2,0,247,253,1),'finish_tail_dodge':(32,0,0,500,1),'finish_direct_ultimate':(131,2,247,0,0),'finish_direct_below':(3,0,247,0,0),'finish_accum_ultimate':(67,1,247,0,0),'finish_accum_below':(3,0,247,0,0)}
+          for v in finish:
+              if v['key'] not in expected:continue
+              flag,ultimate,damage,hp,ret=expected[v['key']]
+              assert v['finish_flags']==[{'site':5463681,'flag':flag,'ultimate':ultimate,'damage':damage}],v['key']
+              assert v['result']==ret and v['hp_after']['8']==hp and v['battle_record_flag']==int(ultimate>0)
+              assert bytes.fromhex(v['output_hex'])==('PRE|rA|f%X|d%X|p0|'%(flag,damage)).encode()
+          import sys
+          sys.path[:0]=['.shared-governance']
+          from tools.stoneage_battle_core_model import BattleDeathUltimateInputs,resolve_battle_death_ultimate_override
+          for k,roll,abio in [('finish_critical_death_49',49,False),('finish_critical_death_50',50,False),('finish_abio_death',None,True)]:
+              v=cases[k];expected=resolve_battle_death_ultimate_override(BattleDeathUltimateInputs(base_ultimate_kind=v['sub_returns'][0]['result'],victim_kind='enemy',critical=not abio,abio=abio),critical_roll_1_100=roll)
+              assert v['finish_flags'][0]['ultimate']==expected.ultimate_kind and v['battle_record_flag']==int(expected.ultimate_kind>0),k
+              assert v['hp_after']['8']==0 and v['result']==0
+              assert sum(x['site']==5464478 for x in v['rng'])==int(expected.critical_roll_consumed),k
+          # Attack return is a native control result, not alive/dead.
+          extras={'finish_critical_death_49':(69,1,297,0,0,197),'finish_critical_death_50':(5,0,297,0,0,197),'finish_critical_live':(4,0,297,203,0,0),'finish_abio_death':(67,1,247,0,0,147),'finish_guard_live':(10,0,123,377,0,0)}
+          for k,(flag,ultimate,damage,hp,ret,accum) in extras.items():
+              v=cases[k]
+              assert v['finish_flags']==[{'site':5463681,'flag':flag,'ultimate':ultimate,'damage':damage}],k
+              assert v['hp_after']['8']==hp and v['result']==ret and v['accumulated_after']==accum and v['battle_record_flag']==int(ultimate>0),k
+              assert bytes.fromhex(v['output_hex'])==('PRE|rA|f%X|d%X|p0|'%(flag,damage)).encode(),k
           PY
       - uses: actions/upload-artifact@v4
         if: always()

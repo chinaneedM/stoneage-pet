@@ -4,16 +4,17 @@ Explicit numeric work fixtures; external character/item access, random
 draws and CRT are controlled, never substitute damage or hit results.
 No whole-archive replay or original full battle claim.
 """
-import argparse,hashlib,json,math,struct
+import argparse,hashlib,json,math,struct,re
 from collections import defaultdict
 from pathlib import Path
 from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
-from tools.stoneage_battle_core_model import guard_damage,physical_base_damage,critical_damage
+from tools.stoneage_battle_core_model import guard_damage,physical_base_damage,critical_damage,BattleUltimateDamageInputs,resolve_battle_ultimate_damage
 
-def derive(workdir,*,follow_hp=False,follow_tail=False):
+def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
     assert not follow_tail or follow_hp
+    assert not follow_finish or follow_tail
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -32,6 +33,7 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
             "BATTLE_CanMoveCheck","BATTLE_AttrAdjust","BATTLE_GetAttr","BATTLE_FieldAttAdjust",
             "BATTLE_AttrCalc","BATTLE_GetWepon","BATTLE_IsThrowWepon")
     if follow_hp:wanted+=("BATTLE_Attack","BATTLE_DamageSub","BATTLE_DamageSubCale","BATTLE_DamageWakeUp","BATTLE_getReactFlg","BATTLE_DefDieType")
+    if follow_finish:wanted+=("BATTLE_ItemCrushSeq","BATTLE_ItemCrushCheck")
     windows={};sites={};global_candidates={}
     for n in wanted:
         addrs=byname.get("_"+n,set())
@@ -98,8 +100,23 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
     if follow_tail:
         scenarios += [(key,"tail",9999,200,0,100,100) for key in ("tail_survive","tail_exact","tail_overkill","tail_sleep")]
         scenarios += [("tail_dodge","tail",0,200,0,50,200)]
+    if follow_finish:
+        scenarios += [("finish_"+k,"tail",9999,200,0,100,100) for k in ("tail_survive","tail_exact","tail_overkill","tail_sleep")]
+        scenarios += [("finish_tail_dodge","tail",0,200,0,50,200)]
+        scenarios += [(k,"tail",9999,200,0,100,100) for k in
+                      ("finish_direct_ultimate","finish_direct_below","finish_accum_ultimate","finish_accum_below")]
+        scenarios += [(k,"tail",0,200,0,200,100) for k in ("finish_critical_death_49","finish_critical_death_50","finish_critical_live")]
+        scenarios += [("finish_abio_death","tail",9999,200,0,100,100),("finish_guard_live","tail",9999,200,2,100,100)]
     try:
         for key,kind,roll,attack,defcmd,adex,ddex in scenarios:
+            finish=key.startswith("finish_");base_key=key.removeprefix("finish_")
+            finish_globals={};finish_messages=[];finish_trace=[];finish_flags=[]
+            before_hp=500;max_hp=500;before_accum=0
+            if finish:
+                # Explicit no additional status-attack option and an output
+                # buffer initialized for this controlled battle.
+                for a in (0x2031b20,0x2030860,0x2031a80):
+                    finish_globals[a]=bytes(cpu.mem_read(a,4))
             cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
             for side in (0,1):
                 off=battle+side*372
@@ -107,6 +124,11 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                     who=(7 if side==0 else 8) if slot==0 else -1
                     cpu.mem_write(off+172+36*slot,struct.pack("<i8I",who,0,0,0,0xffffffff,0,0,0,0))
             cpu.mem_write(0x2030410,pack(1));cpu.mem_write(0x2031a90,pack(battle))
+            outbuf=frame+0x6000
+            if finish:
+                cpu.mem_write(outbuf,b"PRE|\0"+bytes(1019))
+                cpu.mem_write(0x2030860,pack(outbuf+4));cpu.mem_write(0x2031a80,pack(outbuf+1024))
+                cpu.mem_write(0x2031b20,pack(-1))
             # Explicit ordinary initialized battle modifier: the mapped PE
             # alone has zero here, not an initialized battle. Match the
             # existing reduced source audit gBattleDamageModyfy=1 fixture.
@@ -125,9 +147,19 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
             if kind in ("hp","tail"):
                 work[7].update({13:500,126:0,145:0});work[8].update({13:500,126:0,145:0})
             if kind=="tail":
-                fixed[8][10]={"tail_survive":248,"tail_exact":247,"tail_overkill":100}.get(key,500)
+                fixed[8][10]={"tail_survive":248,"tail_exact":247,"tail_overkill":100}.get(base_key,500)
+                if finish:
+                    if base_key in ("direct_ultimate","direct_below"):
+                        max_hp=189 if base_key=="direct_ultimate" else 190;fixed[8][10]=max_hp
+                    elif base_key in ("accum_ultimate","accum_below"):
+                        fixed[8][10]=100;before_accum=473 if base_key=="accum_ultimate" else 472
+                    elif base_key.startswith("critical_death_") or base_key=="abio_death":
+                        fixed[8][10]=100
+                        if base_key=="abio_death":work[8][7]=0x40
+                    work[8][13]=max_hp
+                before_hp=fixed[8][10]
                 fixed[8][43]=7;fixed[7][43]=2
-                work[8].update({43:3 if key=="tail_sleep" else 0,62:0});work[7][62]=0
+                work[8].update({43:3 if base_key=="tail_sleep" else 0,62:before_accum});work[7][62]=0
                 status_sink_old=bytes(cpu.mem_read(0x2030440,1024))
                 cpu.mem_write(0x2030440,b"PRE|\0"+bytes(1019))
             cpu.mem_write(damage_ptr,pack(0));cpu.mem_write(guardian_ptr,pack(-1))
@@ -168,7 +200,13 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                         sub_returns.append({"site":addr,"result":signed(m.reg_read(UC_X86_REG_EAX)),"hp":fixed[8][10]})
                         if kind=="hp":m.emu_stop();return
                     if kind=="tail" and addr==5462736:
-                        tail_join=True;m.emu_stop();return
+                        tail_join=True
+                        if not finish:m.emu_stop();return
+                    if finish and tail_join and windows["BATTLE_Attack"]["start"]<=addr<windows["BATTLE_Attack"]["end"]:
+                        finish_trace.append(addr)
+                        if addr in (5462796,5463193,5463681):
+                            bp=m.reg_read(UC_X86_REG_EBP)
+                            finish_flags.append({"site":addr,"flag":read(bp-0x740),"ultimate":signed(read(bp-0x738)),"damage":signed(read(bp-0x720))})
                 if addr in entries:trace.append([entries[addr],addr])
                 if any(v["start"]<=addr<v["end"] for v in windows.values()):return
                 stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -188,6 +226,27 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                 elif kind=="tail" and "CHAR_setWorkInt" in labels and who==8 and ((field==43 and ret==5462678 and args[4]==0) or (field==62 and ret in (5454676,5454765))):
                     work_writes.append({"site":ret,"actor":who,"field":field,"before":work[who][field],"after":args[4]})
                     work[who][field]=args[4];value=1
+                elif finish and "snprintf" in labels and ret in (5462801,5463198,5463686):
+                    dst,count,fmt=args[:3]
+                    assert count==1024 and frame<=dst<=frame+size-count
+                    fmt_raw=bytes(m.mem_read(fmt,96)).split(b"\0")[0].decode("ascii")
+                    assert fmt in (0x5a7f0a,0x5a7f15,0x5a7f2a)
+                    # Accept only the original fixed integer-format protocol.
+                    specs=re.findall(r"%(?:[0-9]+)?[xXd]",fmt_raw)
+                    assert "%" not in re.sub(r"%(?:[0-9]+)?[xXd]","",fmt_raw) and 1<=len(specs)<=6,fmt_raw
+                    vals=[read(stk+16+4*i) for i in range(len(specs))]
+                    payload=(fmt_raw%tuple(vals)).encode("ascii")
+                    assert len(payload)<count
+                    m.mem_write(dst,payload+b"\0");value=len(payload)
+                    finish_messages.append({"site":ret,"format":fmt_raw,"values":vals,"hex":payload.hex()})
+                elif finish and "memcpy" in labels and ret in (5463707,5463758):
+                    dst,src,count=args[:3]
+                    assert outbuf+4<=dst<=outbuf+1024-count and frame<=src<=frame+size-count
+                    raw=bytes(m.mem_read(src,count))
+                    assert finish_messages and raw.hex()==finish_messages[-1]["hex"]
+                    m.mem_write(dst,raw);value=dst
+                elif finish and "strlen" in labels and frame<=args[0]<frame+size-1024:
+                    raw=bytes(m.mem_read(args[0],1024));assert b"\0" in raw;value=raw.index(b"\0")
                 elif kind=="tail" and "sprintf" in labels and ret==5462720:
                     dst,fmt,slot,status=args[:4]
                     fmt_raw=bytes(m.mem_read(fmt,16)).split(b"\0")[0]
@@ -203,6 +262,10 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                     assert prefix==b"PRE|" and status_messages[-1]["hex"]==payload.hex()
                     m.mem_write(dst,prefix+payload+b"\0");value=dst
                     status_messages.append({"phase":"append","site":ret,"hex":payload.hex()})
+                elif finish and "memset" in labels and ret==5441449 and site[1]=="BATTLE_ItemCrushCheck":
+                    dst,val,count=args[:3]
+                    assert frame<=dst<=frame+size-count and val==-1 and count==20
+                    m.mem_write(dst,b"\xff"*count);value=dst
                 elif kind in ("hp","tail") and "memset" in labels:
                     dst,val,count=args[:3]
                     if not (frame<=dst and dst+count<=frame+size and val==0 and (count==511 or (kind=="tail" and ret==5462543 and count==255))):
@@ -220,14 +283,17 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                 elif "CHAR_getFunctionPointer" in labels and args[0] in work:value=0
                 elif "rand" in labels:
                     # Only raw CRT RNG; native caller computes bounds.
-                    if len(rng)>=12:reject(m,"random_bound",site=ret);return
+                    if len(rng)>=(24 if finish else 12):reject(m,"random_bound",site=ret);return
                     if kind=="guard":value=guard_raw(roll)
                     elif site[1]=="BATTLE_AttackSeq":
                         # Dodge and critical are distinct native sites.
                         value=0x7fffffff
-                        if key in ("dodge_candidate","hp_dodge_candidate","tail_dodge") and ret!=5449904:value=0
-                        if key.removeprefix("hp_")=="critical_candidate" and ret==5449904:value=0
+                        if base_key in ("dodge_candidate","hp_dodge_candidate","tail_dodge") and ret!=5449904:value=0
+                        if (key.removeprefix("hp_")=="critical_candidate" or base_key.startswith("critical_")) and ret==5449904:value=0
                         if key.removeprefix("hp_")=="guarded" and ret==5451365:value=guard_raw(71)
+                    elif finish and site[1]=="BATTLE_Attack" and ret==5464478:
+                        assert base_key.startswith("critical_death_")
+                        value=guard_raw(int(base_key.rsplit("_",1)[1]))
                     else:value=0
                     rng.append({"site":ret,"function":site[1],"raw":value})
                 else:
@@ -260,12 +326,25 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
                     status_messages=status_messages,sleep_after=work[8][43],damage_count_after=fixed[8][43],
                     status_sink_hex=bytes(cpu.mem_read(0x2030440,1024)).split(b"\0")[0].hex())
                 cpu.mem_write(0x2030440,status_sink_old)
+            if finish:
+                expected_ult=resolve_battle_ultimate_damage(BattleUltimateDamageInputs(
+                    damage_for_threshold=seq_handoff[0]["damage"] if seq_handoff else 0,
+                    hp_damage_applied=seq_handoff[0]["damage"] if seq_handoff else 0,
+                    target_hp_before=before_hp,target_max_hp=max_hp,accumulated_overkill_before=before_accum))
+                reports[-1].update(finish=True,finish_trace=finish_trace,finish_flags=finish_flags,
+                    finish_messages=finish_messages,output_hex=bytes(cpu.mem_read(outbuf,1024)).split(b"\0")[0].hex(),
+                    target_before=before_hp,target_max=max_hp,accumulated_before=before_accum,accumulated_after=work[8][62],
+                    expected_ultimate=expected_ult.ultimate_kind,expected_accum=expected_ult.accumulated_overkill_after,
+                    ultimate_matched=bool(sub_returns and sub_returns[0]["result"]==expected_ult.ultimate_kind and
+                                          work[8][62]==expected_ult.accumulated_overkill_after),
+                    battle_record_flag=read(battle+372+0xb8))
             for a,b in changed.items():cpu.mem_write(a,b)
+            for a,b in finish_globals.items():cpu.mem_write(a,b)
     finally:
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r6" if follow_tail else "stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r8" if follow_finish else "stoneage.pet.recovered25.native_attack_seq.r6" if follow_tail else "stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
         "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":damage_global_initial,
         "controlled_damage_modifier":1.0,
@@ -274,5 +353,5 @@ def derive(workdir,*,follow_hp=False,follow_tail=False):
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
         "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--follow-hp",action="store_true");p.add_argument("--follow-tail",action="store_true");a=p.parse_args()
-    print(json.dumps(derive(a.work,follow_hp=a.follow_hp,follow_tail=a.follow_tail),sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument("--work",type=Path,required=True);p.add_argument("--follow-hp",action="store_true");p.add_argument("--follow-tail",action="store_true");p.add_argument("--follow-finish",action="store_true");a=p.parse_args()
+    print(json.dumps(derive(a.work,follow_hp=a.follow_hp,follow_tail=a.follow_tail,follow_finish=a.follow_finish),sort_keys=True))
