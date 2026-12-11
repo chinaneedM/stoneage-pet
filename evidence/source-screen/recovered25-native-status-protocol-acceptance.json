@@ -1,0 +1,58 @@
+{
+  "schema": "stoneage.pet.recovered25.native_status_protocol_acceptance.r1",
+  "accepted_head": "f646c7a0c378d0cccdfdfacf7aa4895bf954318b",
+  "merged_commit": "f27a474215c940c84f1c9352fcb6262cdebe309c",
+  "run": 48710631040,
+  "job": 149732737532,
+  "artifact": {
+    "id": 16486385985,
+    "zip_bytes": 4858,
+    "zip_sha256": "992bddb3b328623bce639c566070cf5ee11c29fb38ae76e2315cfbefc1934b50",
+    "computed_git_blob": "62d442d3e119afdd6f460f9dca16e8d6e740a04c",
+    "member_bytes": 23539,
+    "member_crc32": "43964343",
+    "member_sha256": "c1f131e585acf8a7c597b6885f41ef1dc46468c68f986ededc4a31ce0fa5c7fb",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "native_protocol_argument_cases": 15,
+  "full_native_returns": 0,
+  "valid_status_indices": [
+    1,
+    11
+  ],
+  "native_format": "BM|%X|%X|",
+  "mobility_read_order": [
+    42,
+    44,
+    43,
+    49
+  ],
+  "source_profiles": [
+    {
+      "repo": "gavinlinasd/StoneAge",
+      "head": "1f90cb6cb57c1df70f39cde77a5a8ccd98b66c56",
+      "header_blob": "f23de0fa77b1853c4ea1a49c90237ee6e2737de0",
+      "battle_blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c"
+    },
+    {
+      "repo": "iriselia/StoneAge",
+      "head": "9e6c8ce2cd8ed532a7157773acd1c61582c178b5",
+      "header_blob": "667f5b4dd7e9dbcd05025a3c95db69f467f4ec4e",
+      "battle_blob": "3bd9f3603db416c46fc33cabf334592854bdddfd"
+    },
+    {
+      "repo": "BismarckDD/stoneage",
+      "head": "999ffdf1d220ec6666eb65339180689c9caf1876",
+      "header_blob": "c3a47a05d077604db86101f8ad715f8fa1247ff4",
+      "battle_blob": "99c3ad4ccfc4210964db4f37d9e866a77a364e1d"
+    }
+  ],
+  "field49_candidate": "Barrier; high-confidence cross-source mapping, direct original tick effects still unverified",
+  "native_status_tick_verified": false,
+  "active_status_ai_continuation_verified": false,
+  "new_admissions": 0,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Execute original StatusSeq controlled counter mutation and movement gate. Separate status effect calls and original full-round integration."
+}
