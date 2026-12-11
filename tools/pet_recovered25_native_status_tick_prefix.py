@@ -458,13 +458,14 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     downstream=[]
     command_lo,command_hi=window("_BATTLE_Command")
     assert hashlib.sha256(bytes(cpu.mem_read(command_lo,command_hi-command_lo))).hexdigest()=="635e78643b3bf600cfdf587416f17dc2e3f90b3b736e7826ac64e49ce35c809c"
-    for start in (5401639,5432751):
+    for label,start in (("ordinary_out_of_range",5401639),("ordinary_in_range",0x5279c9),
+                        ("secondary_out_of_range",5432751),("secondary_in_range",0x52e73d)):
         assert command_lo<=start and start+1024<=command_hi
         seq=list(cs.disasm(bytes(cpu.mem_read(start,1024)),start))
         refs=[{"address":q.address,"mnemonic":q.mnemonic,"operands":q.op_str,
                "names":sorted(obs.names.get(q.operands[0].imm,()))}
               for q in seq if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM]
-        downstream.append({"start":start,"decoded_end":seq[-1].address+seq[-1].size,
+        downstream.append({"path":label,"start":start,"decoded_end":seq[-1].address+seq[-1].size,
                            "direct_calls":refs})
     return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r6",
         "post_status_index_cases":followed,
