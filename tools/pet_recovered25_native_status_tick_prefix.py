@@ -467,7 +467,96 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
               for q in seq if q.mnemonic=="call" and q.operands[0].type==X86_OP_IMM]
         downstream.append({"path":label,"start":start,"decoded_end":seq[-1].address+seq[-1].size,
                            "direct_calls":refs})
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r6",
+    # Compose actual accepted native outer-AI output with this native
+    # caller/status/index probe. This is an exact work-state handoff between
+    # independently controlled layouts, not uninterrupted native battle AI.
+    import zipfile
+    prior_path=Path(__file__).resolve().parents[1]/"evidence/source-screen/recovered25-status-derived-archives/native-outer-ai-refusal-7598bcd.zip"
+    packed=prior_path.read_bytes()
+    assert len(packed)==6790 and hashlib.sha256(packed).hexdigest()=="85601f996411c8e8b46207236a8b0ecb363e533e251f36bca0a8d46e74b33106"
+    with zipfile.ZipFile(prior_path) as z:
+        assert z.namelist()==["native-outer-ai-commit.json"] and z.testzip() is None
+        raw=z.read(z.namelist()[0])
+    assert len(raw)==370537 and hashlib.sha256(raw).hexdigest()=="2cb0366aaf64f9c3fe05dbdbd89d07353a741410215b128031cbf96da74c82b3"
+    outer_report=json.loads(raw)
+    assert outer_report["exe_sha256"]=="d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+    assert outer_report["source_skill_sha256"]=="f9cefefda40e3a5de9b8cdcb9f8d5c75cd768257bb9b12f7591e86d61fe2f6d4"
+    assert outer_report["original_loader_returned"] and outer_report["lookup_matrix_verified"]
+    outer=outer_report["continuation"]
+    assert outer["case_count"]==outer["matches"]==342 and not outer["mismatches"]
+    grouped={}
+    for key,row in sorted(outer["cases"].items()):
+        if not key.startswith(("native-status:","refusal-mode:")):continue
+        a=row["actual"];assert row["matched"] and a["returned"] and not a["error"] and not a["boundary"]
+        assert len(a["use_calls"])==1 and a["use_calls"][0]["eax"] in (0,1)
+        accepted=bool(a["use_calls"][0]["eax"])
+        state={int(k):v for k,v in a["final_work"].items()}
+        assert state=={int(k):v for k,v in row["expected_final_work"].items()}
+        assert {0,3,4}<=set(state)<={0,3,4,42,43,44,49}
+        if not accepted:
+            assert not a["skill_work_writes"] and not a["outer_work_writes"]
+            assert state=={int(k):v for k,v in a["outer"]["initial_work"].items()}
+        grouped.setdefault(tuple(sorted(state.items())),[]).append(
+            {"key":key,"callback_accepted":accepted,"outer_side":a["outer"]["side"]})
+    assert len(grouped)==43 and sum(map(len,grouped.values()))==108
+    assert sum(p["callback_accepted"] for ps in grouped.values() for p in ps)==36
+    handoff=[]
+    for state_key,provenance in sorted(grouped.items()):
+        state=dict(state_key);status={f:val for f,val in state.items() if f not in (0,3,4)}
+        for path in ("ordinary","secondary"):
+            g={"path":path,"mode":state[0],"hp":100,"flag8":0,
+                "command":state[3],"target":state[4]}
+            key="outer-handoff:"+path+":"+str(len(handoff)//2)
+            v=run(key,status,allow_expiry_output=True,guard=g,follow_index=True)
+            enters=state[0]==3 if path=="ordinary" else state[0] not in (0,6)
+            wanted={1:0,**state};writes_expected=[];expired=[]
+            if enters:
+                if any(status.get(f,0)>0 for f in (42,43,44,49)):
+                    wanted[3]=0;writes_expected.append((3,0,5386558))
+                for field in (42,43,44,49):
+                    cnt=wanted.get(field,0)
+                    if cnt<=0:continue
+                    cnt-=1;wanted[field]=cnt;writes_expected.append((field,cnt,5386740))
+                    if wanted.get(49,0)>0:
+                        wanted[field]=cnt+1;writes_expected.append((field,cnt+1,5386908))
+                    if cnt==0:expired.append(field)
+                # Independently compare final counters with the existing
+                # shared model; never promote controlled handoff to a full
+                # reconstructed command execution.
+                before=BaseBattleStatusState(**{n:status.get(f,0) for f,n in names.items()})
+                b0=status.get(49,0)
+                common=resolve_base_status_tick(BaseStatusTickInputs(hp=100,status=before,
+                    barrier_freeze_active=b0>0))
+                barrier=resolve_barrier_self_tick(b0,weaken_active_at_visit=False)
+                assert all(wanted.get(f,0)==getattr(common.status_after,n) for f,n in names.items())
+                assert wanted.get(49,0)==barrier.counter_after
+                assert expired==[f for f,n in names.items() if n in common.expired_statuses]+([49] if barrier.expired else [])
+            expect_guard=[["mode",state[0]]]
+            if enters and path=="ordinary":expect_guard.extend([["hp",100],["flag8",0]])
+            expect_index=[[1,0,5401613 if path=="ordinary" else 5432725]] if enters else []
+            matches=(not v["boundary"] and v["error"] is None and
+                v["entered_status"]==enters and v["returned"]==enters and
+                v["exit_kind"]==("status_return" if enters else "mode_or_hp_skip") and
+                v["guard_reads"]==expect_guard and v["index_reads"]==expect_index and
+                v["index_outcome"]==("valid" if enters else None) and
+                v["final_work"]==wanted and [(q["field"],q["value"],q["site"]) for q in v["writes"]]==writes_expected
+                and len(v["output"])==2*len(expired))
+            for i in range(0,len(v["output"])-1,2):
+                a,b=v["output"][i:i+2]
+                matches=matches and a["name"]=="sprintf" and a["defno"]==0 and a["status"]==0
+                matches=matches and b["name"]=="strncat" and b["payload_hex"]=="424d7c307c307c"
+            handoff.append({"case":v,"actual_outer_work":state,"provenance":provenance,
+                            "expected_work":wanted,"expected_writes":writes_expected,
+                            "expected_expired":expired,"matched":matches})
+    assert len(handoff)==86
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r7",
+        "outer_work_handoff_cases":handoff,
+        "outer_work_handoff_matches":sum(v["matched"] for v in handoff),
+        "outer_work_handoff_returns":sum(v["case"]["returned"] for v in handoff),
+        "outer_work_handoff_unique_states":len(grouped),
+        "outer_work_handoff_source_records":108,
+        "outer_work_handoff_prior_sha256":hashlib.sha256(raw).hexdigest(),
+        "outer_work_handoff_scope":"Exact work map from independently accepted original outer-AI outputs; deduplicated by full field map, all source keys retained. Native guard/status/index executes in controlled actor slot 0, not original outer layout or later action dispatch.",
         "post_status_index_cases":followed,
         "post_status_index_matches":sum(v["matched"] for v in followed),
         "post_status_index_valid":sum(v["case"]["index_outcome"]=="valid" for v in followed),
@@ -491,7 +580,10 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         "native_status_tick_verified":False,"active_status_ai_continuation_verified":False,
         "new_admissions":0,"official_closures":0,"npc_locked":True}
 def derive(archive,exe,data,setup):
-    return load(archive,exe,data,setup,continuation=continuation)
+    report=load(archive,exe,data,setup,continuation=continuation)
+    assert report["exe_sha256"]=="d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
+    assert report["source_skill_sha256"]=="f9cefefda40e3a5de9b8cdcb9f8d5c75cd768257bb9b12f7591e86d61fe2f6d4"
+    return report
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("archive","exe","data","setup"):p.add_argument("--"+k,type=Path,required=True)
