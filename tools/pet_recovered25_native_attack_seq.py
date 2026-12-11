@@ -33,7 +33,7 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
             "BATTLE_CanMoveCheck","BATTLE_AttrAdjust","BATTLE_GetAttr","BATTLE_FieldAttAdjust",
             "BATTLE_AttrCalc","BATTLE_GetWepon","BATTLE_IsThrowWepon")
     if follow_hp:wanted+=("BATTLE_Attack","BATTLE_DamageSub","BATTLE_DamageSubCale","BATTLE_DamageWakeUp","BATTLE_getReactFlg","BATTLE_DefDieType")
-    if follow_finish:wanted+=("BATTLE_ItemCrushSeq",)
+    if follow_finish:wanted+=("BATTLE_ItemCrushSeq","BATTLE_ItemCrushCheck")
     windows={};sites={};global_candidates={}
     for n in wanted:
         addrs=byname.get("_"+n,set())
@@ -274,7 +274,7 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
                 elif "CHAR_getFunctionPointer" in labels and args[0] in work:value=0
                 elif "rand" in labels:
                     # Only raw CRT RNG; native caller computes bounds.
-                    if len(rng)>=12:reject(m,"random_bound",site=ret);return
+                    if len(rng)>=(24 if finish else 12):reject(m,"random_bound",site=ret);return
                     if kind=="guard":value=guard_raw(roll)
                     elif site[1]=="BATTLE_AttackSeq":
                         # Dodge and critical are distinct native sites.
