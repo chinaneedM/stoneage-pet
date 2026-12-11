@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_addexpitem.receipt.r1",
   "date": "2026-12-11",
-  "status": "R1_R2_R3_NATIVE_REWARD_EVIDENCE_VERIFIED_PENDING_FINAL_ARCHIVE",
+  "status": "R4_NATIVE_RISK_AND_REPEAT_VERIFIED_PENDING_FINAL_ARCHIVE",
   "pr": 718,
   "r1": {
     "head": "45972a92648cc5e401852b5294be7a2a7083a92e",
@@ -74,7 +74,7 @@
     "reference_battle_c_blob": "df5a04b94cbd7bbdab0da3cf91f9b0fa01327c6c",
     "scope": "Side types 0/1, slot0 owner and slot5 pet both sides, ordinary non-special template 88, level gaps, no items, controlled risk word, native setMaxExp and normal-death helper, no production admission. Reference source informs fixtures only; original binary determines outputs."
   },
-  "next": "Extend native owner no-ride and risk-on pet reward with exact CHAR_PetAddVariableAi; retain all 53 rows. Repeat on same mutated battle/actor state. PET ACTIVE NPC LOCKED.",
+  "next": "Accept exact final R4 regression gates, then test native item routing to paired owner versus pet EXP and repeated reward prevention; evaluate bounded production adapter after evidence and shared model comparisons. PET ACTIVE NPC LOCKED.",
   "r3": {
     "head": "cf0a534f1e001829c6ce72ab676258bd8e84db45",
     "run": 48763160373,
@@ -163,5 +163,43 @@
       48763516550
     ],
     "tree_matches_candidate": true
+  },
+  "r4": {
+    "head": "08bb1f4a053a21e8380a2d8c7c22639ebc10a263",
+    "run": 48771913206,
+    "job": 149937939014,
+    "artifact": {
+      "id": 16517122898,
+      "zip_bytes": 19608,
+      "zip_sha256": "8a4c7c8c696ab51e85153724d8b6a644355293a4a37da83d43b74de5fe6b9675",
+      "member": "native-addexpitem.json",
+      "member_bytes": 717969,
+      "member_sha256": "95024c14df386a41b590fa380f1137a90772b496c54134222ba1978fb570cad7",
+      "member_crc32": "6eebf4ed",
+      "member_git_blob": "08fe5f01f3bfa6a89e8dd4188882e88107472a9c",
+      "report_path": "evidence/source-screen/recovered25-native-addexpitem-r4.json",
+      "download_verified": true
+    },
+    "retained_prior_rows": 53,
+    "new_cases": 24,
+    "full_first_returns": 24,
+    "repeat_same_state_returns": 24,
+    "repeat_state_equal": 24,
+    "repeat_new_mutations": 0,
+    "repeat_new_battle_writes": 0,
+    "owner_no_ride_cases": 10,
+    "risk_pet_cases": 14,
+    "pet_ai_function": {
+      "start": 4411200,
+      "end": 4411312,
+      "sha256": "a977d4c61afa57c276be8c01c46b40334796e5bacfe3244d109d88e501eebb6a",
+      "write_site": 4411294,
+      "field": 18
+    },
+    "pet_delta_lower_level": 20,
+    "pet_delta_equal_or_higher": 1,
+    "upper_clamp": 10000,
+    "lower_boundary_increment_observed": true,
+    "scope": "Original native AddExpItem, exact no-ride and variable-AI helper body, native EXP reset and normal-death helper. Controlled numeric actor field reads and writes, no items; repeated call on same retained dictionaries, battle and character memory, no mutation or battle/list write. Positive hidden AI increment only; lower clamp itself not tested. Not display loyalty, live full game, item/ultimate or production admission."
   }
 }

@@ -66,6 +66,21 @@ jobs:
           for v in follow:
               print('FOLLOW_CASE',json.dumps({k:v[k] for k in ('key','returned','return_value','boundary','mutations','observed_pending_exp','expected_pending_exp','observed_kill_count','enemy_exp_after','death_flag8_after','initial_ai','observed_ai','expected_ai','native_ai_entered')},sort_keys=True))
               if v['repeat'] is not None:print('FOLLOW_REPEAT',v['key'],json.dumps({k:v['repeat'][k] for k in ('returned','return_value','error','state_equal','new_mutations','new_writes','executed_count')},sort_keys=True))
+          for v in follow:
+              assert v['returned'] and v['return_value']==0 and not v['boundary'] and not v['error']
+              assert v['observed_pending_exp']==v['expected_pending_exp'] and v['observed_kill_count']==1
+              assert v['enemy_exp_after']==0 and v['death_flag8_after']['8']==1
+              assert v['observed_ai']==v['expected_ai']
+              expected=[(v['pve_numeric_profile']['recipient_actor'],77,'work'),(v['pve_numeric_profile']['recipient_actor'],45,'int')]
+              if v['key'].startswith('follow_pet'):
+                  assert v['native_ai_entered']
+                  expected.append((9,18,'int'))
+              else:assert not v['native_ai_entered']
+              expected.extend([(8,58,'native_record'),(8,8,'flag'),(8,40,'int')])
+              assert [(x['actor'],x['field'],x['kind']) for x in v['mutations']]==expected
+              repeat=v['repeat']
+              assert repeat['returned'] and repeat['return_value']==0 and repeat['state_equal'] and not repeat['error']
+              assert not repeat['new_mutations'] and not repeat['new_writes']
           print('FOLLOW_SUMMARY',len(follow),sum(v['returned'] for v in follow),sum(v['repeat'] is not None and v['repeat']['state_equal'] for v in follow))
           print('PROFIT_SUMMARY',r['returned_count'],r['boundary_count'])
           for name,v in r['windows'].items():print('PROFIT_WINDOW',json.dumps({'name':name,'start':v['start'],'end':v['end'],'sha256':v['sha256'],'calls':v['calls']},sort_keys=True))
