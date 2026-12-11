@@ -57,7 +57,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     # caller frame. Stop BEFORE the first unqualified helper or action.
     # No fabricated success returns from attack, guard, escape or targets.
     import struct
-    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ_UNMAPPED
     from unicorn.x86_const import (UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,
         UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,
         UC_X86_REG_EIP,UC_X86_REG_EFLAGS)
@@ -70,7 +70,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     assert all(end<frame or start_>=frame+size for start_,end,_ in cpu.mem_regions())
     cpu.mem_map(frame,size)
     saved=cpu.context_save()
-    bp=frame+0x8000;sp=frame+0x4000
+    bp=frame+0x8000;sp=frame+0x4000;battle=frame+0x1000
+    global_original={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90)}
     pack=lambda v:struct.pack("<I",v&0xffffffff)
     def get(addr):return struct.unpack("<I",bytes(cpu.mem_read(addr,4)))[0]
     def signed(v):return struct.unpack("<i",pack(v))[0]
@@ -79,6 +80,16 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         for command in (0,1,2,4,11):
             for flag in (0,2):
                 cpu.context_restore(saved);cpu.mem_write(frame,bytes(size))
+                # Exact prior status probe layout: one battle, two sides,
+                # ten 36-byte entries each. Opponent 8 at slot 0, actor 7
+                # at slot 10. No live battle or real target list generated.
+                for side in (0,1):
+                    off=battle+side*372
+                    cpu.mem_write(off+160,struct.pack('<II',0,0))
+                    for slot in range(10):
+                        who=(actor if side==1 else 8) if slot==0 else -1
+                        cpu.mem_write(off+172+36*slot,struct.pack('<i8I',who,*([0]*8)))
+                cpu.mem_write(0x2030410,pack(1));cpu.mem_write(0x2031a90,pack(battle))
                 # Source caller locals: actor index, battle index, actor
                 # battle slot, and a bounded preallocated local frame.
                 for offset,value in ((0xbe8,actor),(0xbd4,0),(0xbec,10)):
@@ -121,7 +132,16 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     if not frame<=addr or addr+n>frame+size:
                         stop(m,"unqualified_write",address=addr,size=n,value=val);return
                     writes_.append([addr-frame,n,val])
-                hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
+                def unmapped(m,access,addr,n,val,_):
+                    pc=m.reg_read(UC_X86_REG_EIP)
+                    stop(m,"unmapped_read",address=addr,size=n,pc=pc,
+                         instruction=row(seq[addresses[pc]]) if pc in addresses else None,
+                         registers={name:m.reg_read(reg) for name,reg in
+                            (("eax",UC_X86_REG_EAX),("ebx",UC_X86_REG_EBX),("ecx",UC_X86_REG_ECX),
+                             ("edx",UC_X86_REG_EDX),("esi",UC_X86_REG_ESI),("edi",UC_X86_REG_EDI))})
+                    return False
+                hooks=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite),
+                       cpu.hook_add(UC_HOOK_MEM_READ_UNMAPPED,unmapped)]
                 err=None
                 try:cpu.emu_start(start,0,count=512)
                 except Exception as e:err=type(e).__name__+": "+str(e)
@@ -135,9 +155,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                                "boundary":boundary,"error":err,"frame_writes":writes_,
                                "end_pc":cpu.reg_read(UC_X86_REG_EIP)})
     finally:
-        cpu.context_restore(saved);cpu.mem_unmap(frame,size)
+        cpu.context_restore(saved)
+        for address,raw in global_original.items():cpu.mem_write(address,raw)
+        cpu.mem_unmap(frame,size)
     assert len(traces)==10
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r2",
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r3",
         "selector_cases":traces,"selector_field_reads_verified":True,
         "selector_scope":"Actual command/field7 native selector to first unsupported boundary; no helper/action body execution. Controlled caller locals, not full battle continuation.",
         "command_window":[lo,hi],"decoded_instructions":len(seq),"decoded_end":seq[-1].address+seq[-1].size,
