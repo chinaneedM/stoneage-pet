@@ -136,6 +136,9 @@ jobs:
           assert r['original_loader_returned'] and r['lookup_matrix_verified'] and r['lookup_matrix_cases']==657
           c=r['continuation']
           assert c['parser_scan_window'] and c['parser_references']
+          assert c['native_token_index_join_verified'] and c['barrier_token_field_verified']
+          assert len(c['native_token_field_join'])==12 and c['parser_valid_token_indices']==[1,11]
+          print('TOKEN_FIELD_JOIN',json.dumps(c['native_token_field_join'],ensure_ascii=True,sort_keys=True))
           assert not c['native_field_status_mapping_verified'] and not c['native_status_tick_verified']
           assert not c['active_status_ai_continuation_verified'] and c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
           print('SYMBOLS',json.dumps(c['symbol_candidates'],sort_keys=True))

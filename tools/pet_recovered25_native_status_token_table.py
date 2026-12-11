@@ -46,7 +46,27 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     # Restrict emitted data to directly referenced short tables. No raw
     # executable sections or broad text scans.
     window_rows=[[q.address,q.mnemonic,q.op_str] for q in seq if 5579110<=q.address<=5579255]
-    return {"schema":"stoneage.pet.recovered25.native_status_token_table.r1",
+    # Exact parser reference and branch structure, not a table guessed
+    # from nearby strings. Match the original token bytes before naming.
+    field_table=struct.unpack("<12i",bytes(cpu.mem_read(0x58ee20,48)))
+    assert field_table==(-1,41,42,43,44,45,46,47,48,49,50,189)
+    token_table=candidates[0x58eea0]["pointer_strings"]
+    expected=("全","毒","麻","眠","石","醉","亂","虛","劇","障","默","煞")
+    assert len(token_table)==12
+    assert [(v["index"],bytes.fromhex(v["hex"]).decode("cp950")) for v in token_table]==list(enumerate(expected))
+    assert candidates[0x58eea0]["sha256"]=="d08d4dd303485968b0b94f3b4ad912671f54059875abd0a3774d1b84789f31d8"
+    assert any(r["site"]==5579187 for r in refs[0x58eea0])
+    instructions={q.address:(q.mnemonic,q.op_str) for q in seq}
+    for address,pair in {5579173:("mov","esi, 1"),5579187:("mov","eax, dword ptr [esi*4 + 0x58eea0]"),
+        5579194:("mov","edx, 2"),5579207:("call","0x55b300"),
+        5579220:("inc","esi"),5579221:("cmp","esi, 0xb"),5579224:("jle","0x5521b0")}.items():
+        assert instructions[address]==pair
+    joined=[{"index":i,"field":field,"token":token,"token_hex":token_table[i]["hex"]}
+        for i,(field,token) in enumerate(zip(field_table,expected))]
+    return {"schema":"stoneage.pet.recovered25.native_status_token_table.r2",
+        "native_token_index_join_verified":True,"native_token_field_join":joined,
+        "parser_valid_token_indices":[1,11],
+        "barrier_token_field_verified":joined[9]["field"]==49 and joined[9]["token"]=="障",
         "parser_sha256":hashlib.sha256(raw).hexdigest(),"symbol_candidates":symbols,
         "parser_references":{str(k):v for k,v in sorted(refs.items())},
         "candidate_tables":{str(k):v for k,v in sorted(candidates.items())},
