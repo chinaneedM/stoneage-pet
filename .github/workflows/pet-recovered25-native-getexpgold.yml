@@ -38,13 +38,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage >/tmp/derived/native-getexpgold.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage >/tmp/derived/native-getexpgold.json
           python - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
           raw=Path('/tmp/derived/native-getexpgold.json').read_bytes();r=json.loads(raw)
-          assert r['source']['member_verified'] and r['npc_locked'] and len(r['cases'])==15
-          assert r['prior_cases_replayed']==15 and r['schema'].endswith('.r2')
+          assert r['source']['member_verified'] and r['npc_locked'] and len(r['cases'])==21
+          assert r['prior_cases_replayed']==15 and r['prior_exp_stage_cases_replayed']==15 and r['schema'].endswith('.r3')
+          print('FIELD_HELPERS',json.dumps(r['field_helper_contracts'],sort_keys=True))
+          print('GOLD_CONFIG',r['controlled_gold_config_address'])
           print('EXP_FUNCTION',json.dumps({k:v for k,v in r['exp_function'].items() if k!='call_windows'},sort_keys=True))
           for v in r['exp_function']['call_windows']:
               print('EXP_CALL',json.dumps(v,sort_keys=True))
@@ -52,7 +54,7 @@ jobs:
           for v in r['function']['call_windows']:
               print('PAYOUT_CALL',json.dumps(v,sort_keys=True))
           for v in r['cases']:
-              print('PAYOUT_CASE',json.dumps({k:v[k] for k in ('key','returned','return_value','boundary','error','calls','writes','loot_after','last_sites','native_exp_events')},sort_keys=True))
+              print('PAYOUT_CASE',json.dumps({k:v[k] for k in ('key','returned','return_value','boundary','error','calls','writes','loot_after','last_sites','native_exp_events','native_helper_events','controlled_field183','controlled_gold9','controlled_gold_factor') if k in v},sort_keys=True))
           print('PAYOUT_META',len(raw),hashlib.sha256(raw).hexdigest())
           for i in range(0,len(raw),3000):print('PAYOUT_PAYLOAD',i,base64.b64encode(raw[i:i+3000]).decode())
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
