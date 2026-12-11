@@ -1,0 +1,36 @@
+{
+  "schema": "stoneage.pet.native_addexpitem.receipt.r1",
+  "date": "2026-12-11",
+  "status": "R1_EXECUTED_R2_EXTENDED_PENDING",
+  "pr": 718,
+  "r1": {
+    "head": "45972a92648cc5e401852b5294be7a2a7083a92e",
+    "run": 48761751565,
+    "job": 149903183019,
+    "artifact": {
+      "id": 16510962711,
+      "zip_bytes": 7954,
+      "zip_sha256": "83d869d3e5435e945ef72330ad5ceb9a4e8065cf6737526ac13695d0673cec58",
+      "member": "native-addexpitem.json",
+      "member_bytes": 49124,
+      "member_sha256": "9c26554c347522d3df81172bec268f3d8056e9a6a4b18c92f12e3bf07df41154",
+      "member_crc32": "7e772d6d",
+      "member_git_blob": "0f426c15c110b0da3e2b192fdb512aebd1293d9e",
+      "download_verified": true,
+      "report_archived_in_git": false
+    },
+    "cases": 10,
+    "returned": 4,
+    "boundary": 6,
+    "return_value": 3,
+    "first_unknown_numeric_field": 54,
+    "first_unknown_call_return": 5382378,
+    "body_start": 5381872,
+    "body_end": 5384784,
+    "body_sha256": "3f6f5851b6bb587ba3f3291f48cc26b11ef2f89a944d23f57f69eba5391a189f",
+    "direct_calls": 52
+  },
+  "scope": "R1 four returns and six bounded first external field54 reads. R2 tests numeric 1/2/3 types across slot0/5 and live, previously flagged dead, new death, plus recipient level gaps, exact helper execution and controlled external state mutations; not official enum proof or full original profit settlement. Retain R1 rows exactly; capture actual artifact payload for archive. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
