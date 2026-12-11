@@ -8,7 +8,7 @@ from types import SimpleNamespace, MappingProxyType
 
 from test_stoneage_local_runtime_session_coordinator import _FakeStack, _battle_player_state
 from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI
-from tools.pet_recovered25_direct_outer_commit import verify_archive
+from tools.pet_recovered25_direct_outer_commit import verify_archive,direct_commit
 from tools.pet_recovered25_rn_selector import DENOM, parse_candidate
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file, LocalRuntimeSessionState
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore
@@ -17,13 +17,14 @@ from tools.stoneage_singleplayer_domain import (
 )
 from tools.stoneage_tw10_25_encounter_bridge import GroupBridge
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
-from tools.stoneage_battle_status_model import BaseBattleStatusState
+from tools.stoneage_battle_status_model import BaseBattleStatusState,base_status_can_move
+from tools.stoneage_battle_state_model import resolve_persistent_ordinary_round
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
 from tools.stoneage_recovered25_enemy_exp_runtime import load_recovered25_enemy_exp_runtime
 from tools.stoneage_battle_round_model import (
     BattleCommand, BattleCombatProfile, OrdinaryAttackRolls,
     BATTLE_COM_WAIT, BATTLE_COM_ATTACK, BATTLE_COM_GUARD, BATTLE_COM_NONE,
-    BATTLE_COM_ESCAPE, OrdinaryEscapeRolls,
+    BATTLE_COM_ESCAPE, OrdinaryEscapeRolls, OrdinaryEscapeContext,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -158,7 +159,94 @@ def derive(data, setup, exe):
     assert ctx.persistent_battle_state.phase=="active"
     ctx,old,x=step(ctx,{315:raw(315,"guard")},{315:old[315]})
     assert len(records)==8 and len(negatives)==3
-    return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r1","basic_source_variants":293,
+    # Diagnostic composition only: source selector runs on a counter-free
+    # selection projection; the actual round always receives the untouched
+    # active state. The production admission gate remains strict.
+    status_episodes=[];status_rejections=0
+    for name in ("paralysis","sleep","stone"):
+        for eid,kind in ((1,"attack"),(315,"guard"),(1441,"escape")):
+            ctx=spawn((eid,));state=ctx.persistent_battle_state
+            spawn_enemy,=ctx.spawned_enemies;pid=spawn_enemy.participant.participant_id
+            runtimes=dict(state.base_status_runtime_by_participant_id)
+            assert all(v.status==BaseBattleStatusState() for v in runtimes.values())
+            runtimes[pid]=replace(runtimes[pid],status=BaseBattleStatusState(**{name:2}))
+            state=replace(state,base_status_runtime_by_participant_id=runtimes)
+            ctx=replace(ctx,persistent_battle_state=state)
+            rd={pid:raw(eid,kind,0)};prior={pid:-1};steps=[]
+            try:bound.derive(coordinator,ctx,draws=rd,prior_targets=prior)
+            except ValueError as e:assert "active status outside" in str(e);status_rejections+=1
+            else:raise AssertionError("production active-status gate weakened")
+            for expected in (2,1,0):
+                state=ctx.persistent_battle_state
+                status=state.base_status_runtime_by_participant_id[pid].status
+                assert getattr(status,name)==expected
+                assert all(v.status==BaseBattleStatusState() for k,v in
+                    state.base_status_runtime_by_participant_id.items() if k!=pid)
+                selection_state=replace(state,base_status_runtime_by_participant_id={
+                    k:replace(v,status=BaseBattleStatusState()) for k,v in state.base_status_runtime_by_participant_id.items()})
+                projected_ctx=replace(ctx,persistent_battle_state=selection_state)
+                selected,trace,allies=bound.derive(coordinator,projected_ctx,draws=rd,prior_targets=prior)
+                sid,choice=trace[pid];d=choice.decision
+                assert sid is None and d.kind==kind and set(selected)=={pid}
+                move=base_status_can_move(status)
+                assert move==(expected==0)
+                cmd,target,writes=direct_commit(kind,d.target_slot if kind=="attack" else None,
+                    prior_target=prior[pid],side=1,wrapper="all",can_move=move)
+                if move:assert (cmd,target)==(selected[pid].command1,selected[pid].command2)
+                else:assert cmd==BATTLE_COM_NONE
+                submission=BattleCommand(cmd,command2=target)
+                prof={"player":BattleCombatProfile(50,0,0,0,0,0),"pet:0":BattleCombatProfile(30,0,0,0,0,0),
+                    pid:BattleCombatProfile(spawn_enemy.participant.quick,0,spawn_enemy.template.earth,
+                        spawn_enemy.template.water,spawn_enemy.template.fire,spawn_enemy.template.wind)}
+                er={};ec={}
+                if cmd==BATTLE_COM_ESCAPE:
+                    assert spawn_enemy.template.rare is not None
+                    er[pid]=OrdinaryEscapeRolls(escape_roll_1_100=1)
+                    ec[pid]=OrdinaryEscapeContext(stored_escape_count_before=state.escape_count_by_participant_id[pid],
+                        actor_rare=spawn_enemy.template.rare,opponent_abio_by_participant_id={k:False for k in allies},
+                        pvp=False,forced_exit=False)
+                before=dict(state.hp_by_participant_id)
+                result=resolve_persistent_ordinary_round(state,
+                    commands={**{k:BattleCommand(BATTLE_COM_WAIT) for k in allies},pid:submission},
+                    initiative_random_subtracts={k:0 for k in prof},profiles=prof,
+                    attack_rolls={pid:rolls} if cmd==BATTLE_COM_ATTACK else {},
+                    defense_profile="newpower_70pct",escape_contexts=ec,escape_rolls=er)
+                assert result.after.turn==state.turn+1 and result.after.last_commands[pid]==submission
+                if cmd==BATTLE_COM_ESCAPE:
+                    # Successful departure removes the actor's runtime
+                    # instead of persisting an inactive zero counter.
+                    assert expected==0 and pid in result.round.escaped_participant_ids
+                    assert pid not in {e.participant_id for e in result.after.session.enemies}
+                    assert all(pid not in m for m in (result.after.base_status_runtime_by_participant_id,
+                        result.after.slots,result.after.hp_by_participant_id,result.after.escape_count_by_participant_id))
+                    assert pid not in result.after.battle_exited_participant_ids
+                else:
+                    assert getattr(result.after.base_status_runtime_by_participant_id[pid].status,name)==max(0,expected-1)
+                assert dict(state.hp_by_participant_id)==before and getattr(state.base_status_runtime_by_participant_id[pid].status,name)==expected
+                events=[e for e in result.round.events if e.participant_id==pid]
+                ticks=[e.status_tick_resolution for e in events if e.status_tick_resolution is not None]
+                if expected:
+                    assert len(ticks)==1 and ticks[0].command_override=="none"
+                    assert ticks[0].can_move_before_decrement is False
+                    assert ticks[0].can_move_after_tick==(expected==1)
+                    assert any(e.result=="status_no_action" for e in events)
+                    assert dict(result.after.hp_by_participant_id)==before and not er
+                elif kind=="attack":assert any(e.damage>0 and e.resolved_target_slot==target for e in events)
+                elif kind=="guard":assert any(e.result=="guard" for e in events)
+                else:assert any(e.result=="escape_success" for e in events)
+                steps.append({"turn":result.after.turn,"before":expected,"after":max(0,expected-1),
+                    "selected":kind,"submitted":cmd,"target":target,"mobility":move,
+                    "selection_rng_count":len(rd[pid]),"escape_rng_count":len(er),
+                    "events":[e.result for e in events]})
+                prior={pid:submission.command2}
+                ctx=replace(ctx,persistent_battle_state=result.after)
+            status_episodes.append({"status":name,"enemy":eid,"mode":kind,"steps":steps})
+    assert len(status_episodes)==9 and status_rejections==9
+    assert sum(len(v["steps"]) for v in status_episodes)==27
+    return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r2",
+        "direct_active_status_episodes":status_episodes,"direct_active_status_rounds":27,
+        "production_active_status_rejection_controls":status_rejections,
+        "active_status_ai_continuation_verified":False,"basic_source_variants":293,
         "skill_source_variants":27,"qualified_skill_slots":36,"native_direct_commit_checks":verify_archive(),"mixed_rounds":records,"negative_checks":negatives,
         "controlled_encounter_envelope":True,"original_full_round_executed":False,
         "production_coordinator_changed":False,"official_closures":0,"npc_locked":True}
