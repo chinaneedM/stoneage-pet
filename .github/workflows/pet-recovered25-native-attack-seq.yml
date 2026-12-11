@@ -54,6 +54,7 @@ jobs:
           raw=Path('/tmp/derived/native-attack-seq.json').read_bytes();r=json.loads(raw)
           assert r['source']['member_verified'] and not r['source']['full_archive_verified_this_run'] and r['npc_locked']
           print('SEQ_SUMMARY',len(r['cases']),r['guard_matches'],r['seq_returns'])
+          print('SEQ_SYMBOLS',json.dumps(r['symbol_inventory'],sort_keys=True))
           for k,v in r['windows'].items():print('SEQ_WINDOW',json.dumps({'name':k,**v},sort_keys=True))
           for v in r['cases']:print('SEQ_CASE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-attack-seq',len(raw),hashlib.sha256(raw).hexdigest())

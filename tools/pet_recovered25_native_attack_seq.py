@@ -59,7 +59,9 @@ def derive(workdir):
             "instructions":[[q.address,q.mnemonic,q.op_str] for q in ins] if n in
             ("BATTLE_AttackSeq","BATTLE_DamageCalc","BATTLE_GuardAdjust") else []}
     assert windows["BATTLE_AttackSeq"]["start"]==0x532730
-    assert all(n in windows for n in ("BATTLE_DuckCheck","BATTLE_CriticalCheck","BATTLE_DamageCalc","BATTLE_GuardAdjust"))
+    # Optimized routines may be inlined or have duplicate local symbols.
+    # Preserve inventory and run only unambiguously resolved native bodies.
+    symbol_inventory={n:sorted(byname.get("_"+n,set())) for n in wanted}
     frame=0x6f300000;size=0x20000;sp=frame+0x18000;stop=frame+0x1f000
     battle=frame+0x1000;damage_ptr=frame+0x800;guardian_ptr=frame+0x804
     cpu.mem_map(frame,size);saved=cpu.context_save()
@@ -71,7 +73,7 @@ def derive(workdir):
     reports=[]
     # Pure guard adjustment, and a small material set of ordinary sequence
     # cases. Low raw critical draw, high draw and defender command varied.
-    scenarios=[("guard_"+str(roll),"guard",roll,101,0,100,100) for roll in (1,25,26,50,51,70,71,85,86,95,96,100)]
+    scenarios=[("guard_"+str(roll),"guard",roll,101,0,100,100) for roll in (1,25,26,50,51,70,71,85,86,95,96,100)] if "BATTLE_GuardAdjust" in windows else []
     scenarios += [
         ("ordinary","seq",9999,200,0,100,100),
         ("guarded","seq",9999,200,2,100,100),
@@ -160,7 +162,7 @@ def derive(workdir):
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r1","source":receipt,"windows":windows,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r1","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "cases":reports,"guard_matches":sum(v["guard_matched"] for v in reports),
         "seq_returns":sum(v["kind"]=="seq" and v["returned"] and not v["boundary"] and not v["error"] for v in reports),
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
