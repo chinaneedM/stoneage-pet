@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -54,6 +54,7 @@ def derive(workdir, *, extended=False, cached=None):
     assert windows["BATTLE_AddExpItem"]["start"]==5381872
     execute=("BATTLE_AddExpItem","BATTLE_No2Index","BATTLE_Index2No")
     if extended:execute+=("Pet_Check_Die","BATTLE_getRidePet","CHAR_setMaxExp")
+    if pve:execute+=("BATTLE_NormalDeadExtra",)
     assert all(v in windows for v in execute)
     FIX=0x26000000;SIZE=0x40000;SP=FIX+0x30000;STOP=FIX+0x100;BATTLE=FIX+0x1000;LIST=FIX+0x10000
     cpu.mem_map(FIX,SIZE);cpu.reg_write(UC_X86_REG_FPCW,0x037f);saved=cpu.context_save()
@@ -85,13 +86,34 @@ def derive(workdir, *, extended=False, cached=None):
         for lv in (1,40):
             key=f"ext_type3_slot5_level{lv}_enemy_dead"
             scenarios.append((key,0,5,0,0));extra[key]=(3,lv)
+    pve_cases={}
+    if pve:
+        # 0/1 side types and 1/2/3 actor categories are reference-source
+        # hypotheses corroborated by the actual binary branches, not assumed
+        # to apply to every recovered build. No-item, no-ride, ordinary death.
+        for side in (0,1):
+            for slot in (0,5):
+                for level in (20,25,26,39,40):
+                    key=f"pve_side{side}_slot{slot}_level{level}_no_risk"
+                    scenarios.append((key,0,side*10+slot,0,0))
+                    extra[key]=(1 if slot==0 else 3,level)
+                    pve_cases[key]=(side,1,slot)
+        for hp,flag,risk in ((500,0,1),(0,1,1),(0,0,0)):
+            key=f"pve_pet_hp{hp}_flag{flag}_risk{risk}"
+            scenarios.append((key,0,5,hp,flag));extra[key]=(3,20)
+            pve_cases[key]=(0,risk,5)
     rows=[]
     for key,idx,recipient,hp,flag in scenarios:
         cpu.context_restore(saved);cpu.mem_write(FIX,bytes(SIZE))
         put(0x2030410,1);put(0x2031a90,BATTLE);put(BATTLE,1)
+        is_pve=key in pve_cases
+        player_side,risk,recipient_slot=pve_cases.get(key,(0,0,recipient))
+        if is_pve:
+            put(BATTLE+0x14,risk)
+            for side in (0,1):put(BATTLE+side*372+160,int(side!=player_side))
         for side in (0,1):
             for slot in range(10):
-                who={(0,0):7,(0,5):9,(1,0):8}.get((side,slot),-1)
+                who={(player_side,0):7,(player_side,5):9,(1-player_side,0):8}.get((side,slot),-1)
                 addr=BATTLE+side*372+172+36*slot
                 cpu.mem_write(addr,struct.pack("<i8I",who,0,0,0,0xffffffff,0xffffffff,0xffffffff,0,0))
         put(LIST,recipient);put(LIST+4,-1)
@@ -103,23 +125,44 @@ def derive(workdir, *, extended=False, cached=None):
         if flag:flags[(8,8)]=1
         is_ext=key in extra
         if is_ext:
-            typ,lv=extra[key];recipient_actor=7 if recipient==0 else 9
+            typ,lv=extra[key];recipient_actor=7 if recipient_slot==0 else 9
             for who in fixed:
                 fixed[who].update({54:1 if who==7 else 3 if who==9 else 2,
                                    40:0,45:0,58:100 if who==8 else 0})
                 work[who].update({77:0,192:-1})
                 flags[(who,8)]=int(who==8 and flag)
             fixed[recipient_actor][54]=typ;fixed[recipient_actor][8]=lv
+        # Native setMaxExp was already executed in the accepted EXP setter
+        # receipt at the exact same hash. Supply the real record layout only
+        # for PvE controls; track every permitted native record write.
+        POOL=FIX+0x12000;STRIDE=0x24a4;WORK=0x1f74
+        if is_pve:
+            put(0x5ab500,10);put(0x6c63f0,POOL)
+            for who in fixed:
+                fixed[who][53]=88  # ordinary non-special template control
+                start=POOL+who*STRIDE
+                put(start,1)
+                for f,value in fixed[who].items():put(start+4+f*4,value)
+                for f,value in work[who].items():put(start+WORK+f*4,value)
+        native_setmax_return=None
+        native_setter_windows=((0x42d960,0x42da60),(0x42db90,0x42dbac),
+            (0x42dc30,0x42dcf0),(0x42dcf0,0x42ddc0),
+            (0x42ddc0,0x42de30),(0x42de30,0x42deda))
         trace=[];calls=[];boundary=[];writes=[];mutations=[];returned=False
         put(SP,STOP);put(SP+4,idx);put(SP+8,LIST)
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         def stop(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,n,_):
-            nonlocal returned
+            nonlocal returned,native_setmax_return
             if addr==STOP:returned=True;m.emu_stop();return
             if len(trace)>=30000:stop(m,"trace_limit");return
             trace.append(addr)
+            if is_pve and addr==windows["CHAR_setMaxExp"]["start"]:
+                native_setmax_return=read(m.reg_read(UC_X86_REG_ESP))
+            if native_setmax_return is not None and addr==native_setmax_return:
+                native_setmax_return=None
+            if native_setmax_return is not None and any(lo<=addr<hi for lo,hi in native_setter_windows):return
             if any(windows[x]["start"]<=addr<windows[x]["end"] for x in execute):return
             stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
             if not site or site[1]["target"]!=addr:
@@ -141,11 +184,21 @@ def derive(workdir, *, extended=False, cached=None):
                 mutations.append({"kind":"work","actor":who,"field":field,"before":before,"after":args[4],"site":ret})
             elif is_ext and "CHAR_getItemIndex" in labels and who in fixed:value=-1
             elif is_ext and "ITEM_CHECKINDEX" in labels and who==-1:value=0
+            elif is_pve and "memset" in labels and FIX<=args[0] and args[0]+args[2]<=FIX+SIZE and args[1]==0 and 0<=args[2]<=512:
+                m.mem_write(args[0],bytes(args[2]));value=args[0]
             else:
                 stop(m,"unqualified_call",function=site[0],site=ret,names=sorted(labels),args=args);return
             calls.append({"function":site[0],"site":ret,"names":sorted(labels),"args":args,"value":value})
             m.reg_write(UC_X86_REG_EAX,value&0xffffffff);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret)
         def write(m,access,a,n,v,_):
+            if is_pve and POOL<=a<POOL+10*STRIDE:
+                who,offset=divmod(a-POOL,STRIDE)
+                if native_setmax_return is not None and who==8 and offset==4+58*4 and n==4:
+                    before=fixed[who][58];fixed[who][58]=signed(v)
+                    mutations.append({"kind":"native_record","actor":who,"field":58,
+                                      "before":before,"after":signed(v),"site":m.reg_read(UC_X86_REG_EIP)})
+                    return
+                stop(m,"unqualified_character_write",actor=who,offset=offset,size=n,value=v,pc=m.reg_read(UC_X86_REG_EIP));return
             if FIX<=a and a+n<=FIX+SIZE:
                 if BATTLE<=a<BATTLE+1096 or LIST<=a<LIST+80:writes.append([a-FIX,n,v])
                 return
@@ -164,6 +217,15 @@ def derive(workdir, *, extended=False, cached=None):
             rows[-1].update({"controlled_type54":typ,"recipient_level":lv,"mutations":mutations,
                             "fixed_after":fixed,"work_after":work,
                             "death_flag8_after":{str(who):flags[(who,8)] for who in fixed}})
+        if is_pve:
+            rows[-1].update({"pve_numeric_profile":{"player_side":player_side,"no_risk_word":risk,
+                              "recipient_actor":recipient_actor,"template_field53":88,
+                              "side_type_values":[int(side!=player_side) for side in (0,1)]},
+                              "expected_pending_exp":(0 if hp>0 or flag else
+                                100 if lv-20<=5 else max(1,100*(20-(lv-20))//15)),
+                              "observed_pending_exp":work[recipient_actor][77],
+                              "observed_kill_count":fixed[recipient_actor][45],
+                              "enemy_exp_after":fixed[8][58]})
     assert all(v["executed_count"]>0 for v in rows)
     assert not any(v["error"] for v in rows),[(v["key"],v["error"]) for v in rows if v["error"]]
     assert all(v["returned"] or v["boundary"] for v in rows)
@@ -175,13 +237,16 @@ def derive(workdir, *, extended=False, cached=None):
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve,pve=a.pve,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
+    if a.pve:
+        prior=json.loads(Path("evidence/source-screen/recovered25-native-addexpitem-r2.json").read_bytes())
+        assert r["cases"][:30]==prior["cases"]
     print(json.dumps(r,sort_keys=True))
