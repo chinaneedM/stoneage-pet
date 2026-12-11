@@ -34,7 +34,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             refs.append({"site":ins.address,"return":ins.address+ins.size,"target":target,"names":names})
         inventory[name]=refs
     allowed_names={"CHAR_getWorkInt","CHAR_setWorkInt","CHAR_getInt","CHAR_CHECKINDEX",
-        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index"}
+        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset"}
     fixtures={}
     for target in set(sites.values()):
         names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
@@ -60,7 +60,12 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 if sites.get(ret)!=addr:
                     reject(m,"unadmitted_call_site",site=ret,name=name);return
                 try:
-                    if name in ("CHAR_getWorkInt","CHAR_setWorkInt"):
+                    if name=="memset":
+                        dst,byte,count=args[:3]
+                        if addr!=5615456 or count>4096 or not STACK<=dst or dst+count>STACK+0x20000:
+                            raise ValueError("unadmitted stack memset")
+                        m.mem_write(dst,bytes([byte&255])*count);value=dst
+                    elif name in ("CHAR_getWorkInt","CHAR_setWorkInt"):
                         if args[2]!=actor or not 0<=args[3]<256:raise ValueError("work actor/field")
                         field=args[3]
                         if name=="CHAR_getWorkInt":
