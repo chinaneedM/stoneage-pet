@@ -52,7 +52,9 @@
       "member": "native-round-readiness.json",
       "member_bytes": 37322,
       "member_crc32": "ed1f9f13",
-      "member_sha256": "47512df074d4e0ace59dec0417bab92e2d0f0323f8dab64f3d10b16a22a4e354"
+      "member_sha256": "47512df074d4e0ace59dec0417bab92e2d0f0323f8dab64f3d10b16a22a4e354",
+      "git_blob": "bcf2980a3cbb91271d8864dbbc81df04d214e17f",
+      "git_path": "evidence/source-screen/recovered25-native-round-readiness-r2.json"
     },
     "cases": 33,
     "matches": 33,
@@ -62,10 +64,44 @@
     "additional_static_flag_check": "ordinary path flag index 8, branch if getter returns 1; prefix candidate pending",
     "independent_check": "Recomputed decision predicates for all 33 signed input cases and verified final trace address."
   },
-  "custody": "Both actual ZIP downloads independently verified in container against API SHA-256, ZIP CRC and member hash. This is a durable derived receipt, not a durable copy of the full raw report/ZIP; raw report archival remains open.",
+  "custody": "All three actual ZIPs independently downloaded, verified against API SHA-256, ZIP CRC and member SHA-256. R2 and R3 exact raw derived reports preserved via Git blob identity, not proprietary original payloads. #690 full refusal report archival remains open; derived acceptance and fingerprints durable. No ZIP persistence claimed.",
   "exact_merge_head_actions": "No exact-main runs returned for #690 merge; candidate heads and nonoverlapping #688 base delta verified.",
   "scope": "Recovered25 preserved source with controlled character/battle fixtures, not official deployment or whole original round. No default production skill admission.",
-  "next": "Validate combined native guard prefix from mode getter to actual StatusSeq entry/skip, including HP and flag8 and secondary path. Candidate only until exact-head Actions pass. Then qualify actual post-refusal status/action continuation, with explicit prior mode and command; do not assume status execution or fallback.",
+  "next": "Combine the accepted native guard chain with the existing original StatusSeq prefix/expiry fixture (15 returned differential cases) and the verified refused outer AI prior mode/command preservation. Execute a bounded same-state continuation with explicit mode, HP, flag8 and prior command/target, preserving getter/write ordering and clear-output semantics. Scope native StatusSeq entry/body/return before considering later action dispatch; retain refusal and default admission gates until original continuation and reconstructed persistent round agree. Archive #690 exact raw report when transport is available; do not repeat unrelated original archive extraction.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "guard_prefix": {
+    "pr": 691,
+    "accepted_head": "58b44261617067a778b58c25167ccc83069667bc",
+    "merge": "8bd4ec9f6bf3816412fa55b5046a69f2632cfb57",
+    "run": 48728831894,
+    "job": 149792906737,
+    "integrity_run": 48728831901,
+    "artifact": {
+      "id": 16493631676,
+      "zip_bytes": 7439,
+      "zip_sha256": "3f66c6ce4056f27ebc25a99224f97dda931b438fc000c0893199a47e76394bca",
+      "member": "native-round-readiness.json",
+      "member_bytes": 58427,
+      "member_crc32": "9240a0fe",
+      "member_sha256": "4aaede8d42c3d53aa06a3d93f642a6f382bcf81fc4d62722e4ebc07fa73eb88c",
+      "git_blob": "de50591bb659bc9039793f857a5691cb37a308b5",
+      "git_path": "evidence/source-screen/recovered25-native-round-readiness-r3.json"
+    },
+    "cases": 83,
+    "matches": 83,
+    "retained_isolated_guard_cases": 33,
+    "ordinary": {
+      "cases": 72,
+      "mode_or_hp_skip": 68,
+      "flag_skip": 1,
+      "status_entry": 3
+    },
+    "secondary": {
+      "cases": 11,
+      "mode_skip": 2,
+      "status_entry": 9
+    },
+    "independent_check": "Actual ZIP SHA/CRC/member SHA verified in container. Recomputed exact expected gate outcomes, ordered getter traces and end addresses across all 83 distinct inputs. Reconstructed complete report from existing loader projection and exact CI log rows; created Git blob identical to local member's independent Git SHA-1. Prior R2 report likewise reproduced exactly."
+  }
 }
