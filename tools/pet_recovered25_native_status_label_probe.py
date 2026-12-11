@@ -47,7 +47,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 ret,dst,format_ptr,a,b=struct.unpack("<5I",bytes(m.mem_read(sp,20)))
                 if ret!=5335919 or format_ptr!=0x5a7012 or not STACK<=dst<STACK+0x20000:
                     boundary.append({"kind":"unexpected_sprintf","site":ret});m.emu_stop();return
-                assert a==first and b==(index if 1<=index<=12 else 0)
+                assert a==first and b==(index if 1<=index<=11 else 0)
                 # Save the actual native call arguments. Format output is a
                 # reconstructed preview only; not a status label or native return.
                 values=(b"probe_actor" if tokens[0].endswith(b"s") else a,b)
