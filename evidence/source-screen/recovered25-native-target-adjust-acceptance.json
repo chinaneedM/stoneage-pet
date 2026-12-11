@@ -1,0 +1,78 @@
+{
+  "schema": "stoneage.pet.recovered25.native_target_adjust.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 701,
+  "accepted_head": "abed3bdd577a31e50a8bf76a839eb664ffc57e18",
+  "merge": "49808ebf4b888682336aab51047c64d995352f67",
+  "run": 48745164989,
+  "job": 149846860399,
+  "artifact": {
+    "id": 16501167140,
+    "zip_bytes": 10249,
+    "zip_sha256": "0553975d7f1c6e4d299f95d36b1bb19bd5d4a87c01ee5b5801d2ef2cf4ce25f3",
+    "member": "native-target-adjust.json",
+    "member_bytes": 190886,
+    "member_sha256": "b1a906460964979630b0e60596e9ce24d245b165685af191f0270a1a8062fd05",
+    "member_crc32": "b3c35f18",
+    "member_git_blob": "593bffa647d5807018a7eaa4f7e32c538142e02a",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-native-target-adjust-r2.json"
+  },
+  "acquisition": {
+    "historical_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "whole_archive_size": 361255180,
+    "range_bytes": 606047,
+    "part": 2,
+    "range_start": 150191666,
+    "range_end": 150797712,
+    "extent_sha256": "5d965212d829e345b45dc04cc5a1e285cade72534d7aaf4bbcd58068c1a12140",
+    "member_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "member_bytes": 1897867,
+    "verified_header_packed_member_crc_sha": true,
+    "full_archive_verified_this_run": false,
+    "skill_loader_executed_this_run": false,
+    "prior_witness": {
+      "repo": "chinaneedM/stoneage-rebuild",
+      "ref": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+      "path": "research/recovered/STONEAGE-STAGE-A-WORLD30-COOKING-SOURCE-R1.json",
+      "blob": "243ab3a6eb565cc7a37c474fc7005f0fcdec5d84"
+    }
+  },
+  "findings": {
+    "direct_cases": 22,
+    "direct_matches": 22,
+    "caller_cases": 10,
+    "caller_matches": 10,
+    "random_fallback_cases": 16,
+    "no_random_cases": 6,
+    "caller_target_negative_noaction": 2,
+    "caller_target_self_noaction": 2,
+    "caller_valid_to_field126_read": 6,
+    "work_field4_writes_each": 1,
+    "source_body_sha256": {
+      "TargetAdjust": "f116d8c7f4cdb955d7993841da8bd9a2d9b49deb5a9eec1da54eecaf86450504",
+      "TargetCheck": "eac079f36b36d3d8d010901f0ce320f178662583ba3b28216df89cd28212c7e8",
+      "DefaultAttacker": "1293d5efbbb54a2345567b53b0c921a2781cbfa1b2a7a341d8cda0333e767561",
+      "No2Index": "e8b9b810514732a4f1407720aec07c8216e3246c2c7bd8a8be95d3458a889f94"
+    }
+  },
+  "attempts": [
+    {
+      "head": "2c67532a9f1cec4246c564b71cf4c33d4b0415f0",
+      "run": 48741546038,
+      "conclusion": "failure",
+      "cause": "Whole preserved archive part downloaded but hash mismatch; no native execution."
+    },
+    {
+      "head": "650483ec2575c658d78335d3c289ed83dfb313f0",
+      "run": 48742136723,
+      "conclusion": "cancelled",
+      "cause": "Whole archive retrieval remained blocked; no native execution."
+    }
+  ],
+  "scope": "Exact source-binary target adjust/check/default/index bodies with controlled char getters/setter/RNG and accepted layout; caller actual call/return writes local target, rejects negative/self and stops at first unqualified field126 or no-action entry. No full archive replay, skill loader replay, actual attack damage, whole round or official deployment claim.",
+  "verification": "Downloaded artifact independently; verified ZIP SHA, member CRC/SHA/Git blob, 22 direct and 10 caller rows. Rebuilt exact raw sorted JSON from runner lines and independently matched Git blob.",
+  "next": "Execute valid ordinary target-adjust caller continuation through its original field126/weapon/format checks to BATTLE_Attack; use qualified output buffer and exact controlled work fields; confirm source target argument from retargeted slot. Then original attack prefix including invalid/dead early returns and actual damage-path entry. No arbitrary attack success fixtures, preserve original scope and production gate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
