@@ -28,7 +28,7 @@ def derive(workdir):
     wanted=("BATTLE_AttackSeq","BATTLE_DuckCheck","BATTLE_CriticalCheck","BATTLE_CriticalCheckPlayer",
             "BATTLE_DamageCalc","BATTLE_CriDamageCalc","BATTLE_GuardAdjust","BATTLE_GuardianCheck",
             "BATTLE_No2Index","BATTLE_Index2No","BATTLE_getRidePet","BATTLE_GetDamageReact",
-            "BATTLE_CanMoveCheck","BATTLE_GetAttr","BATTLE_AttrAdjust","BATTLE_FieldAttAdjust",
+            "BATTLE_CanMoveCheck","BATTLE_AttrAdjust","BATTLE_GetAttr","BATTLE_FieldAttAdjust",
             "BATTLE_AttrCalc","BATTLE_GetWepon","BATTLE_IsThrowWepon")
     windows={};sites={};global_candidates={}
     for n in wanted:
@@ -62,7 +62,15 @@ def derive(workdir):
     # Optimized routines may be inlined or have duplicate local symbols.
     # Preserve inventory and run only unambiguously resolved native bodies.
     symbol_inventory={n:sorted(byname.get("_"+n,set())) for n in wanted}
-    frame=0x6f300000;size=0x20000;sp=frame+0x18000;stop=frame+0x1f000
+    frame=0x6f300000;size=0x20000;sp=frame+0x18000;stop=frame+0x1f000;sqrt_pc=frame+0x1e000
+    def f32(a):return struct.unpack("<f",bytes(cpu.mem_read(a,4)))[0]
+    def f64(a):return struct.unpack("<d",bytes(cpu.mem_read(a,8)))[0]
+    guard_constants=[f32(0x5a7d50),f32(0x5a7d54)]
+    guard_multipliers=[f64(a) for a in (0x5a7d80,0x5a7d58,0x5a7d60,0x5a7d68,0x5a7d70)]+[f32(0x5a7d78)]
+    def guard_raw(wanted):
+        candidates=[v for v in range(32768) if int(v*guard_constants[0]*guard_constants[1])+1==wanted]
+        assert candidates,(wanted,guard_constants)
+        return candidates[len(candidates)//2]
     battle=frame+0x1000;damage_ptr=frame+0x800;guardian_ptr=frame+0x804
     cpu.mem_map(frame,size);saved=cpu.context_save()
     pack=lambda x:struct.pack("<I",x&0xffffffff)
@@ -88,7 +96,7 @@ def derive(workdir):
                 off=battle+side*372
                 for slot in range(10):
                     who=(7 if side==0 else 8) if slot==0 else -1
-                    cpu.mem_write(off+172+36*slot,struct.pack("<i8I",who,0,0,0,0,0,0,0,0))
+                    cpu.mem_write(off+172+36*slot,struct.pack("<i8I",who,0,0,0,0xffffffff,0,0,0,0))
             cpu.mem_write(0x2030410,pack(1));cpu.mem_write(0x2031a90,pack(battle))
             # Numeric field fixture: no gear/ride/status/reaction, neutral
             # elements. Names remain candidate mappings until native reads
@@ -96,11 +104,13 @@ def derive(workdir):
             common={0:3,1:0,2:0,3:1,4:10,5:0,6:0,7:0,8:0,
                     9:0,10:0,11:0,12:0,15:attack,16:100,17:100,
                     18:100,19:attack,20:100,21:adex,22:0,34:0,35:0,36:0,37:0,
-                    38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0,49:0,50:0,189:0,192:-1}
+                    28:0,38:0,39:0,40:0,41:0,42:0,43:0,44:0,45:0,46:0,47:0,48:0,49:0,50:0,
+                    127:0,131:0,132:0,143:0,144:0,169:0,189:0,192:-1}
             work={7:dict(common),8:dict(common,**{})}
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
             cpu.mem_write(damage_ptr,pack(0));cpu.mem_write(guardian_ptr,pack(-1))
+            cpu.mem_write(sqrt_pc,bytes.fromhex("dd442404d9fac3")) # fld qword [esp+4]; fsqrt; ret
             cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
             if kind=="guard":
                 cpu.mem_write(sp,pack(stop)+pack(attack));cpu.reg_write(UC_X86_REG_EAX,attack)
@@ -115,6 +125,7 @@ def derive(workdir):
             def hook(m,addr,n,_):
                 nonlocal returned
                 if addr==stop:returned=True;m.emu_stop();return
+                if sqrt_pc<=addr<sqrt_pc+7:return
                 if addr in entries:trace.append([entries[addr],addr])
                 if any(v["start"]<=addr<v["end"] for v in windows.values()):return
                 stk=m.reg_read(UC_X86_REG_ESP);ret=read(stk);site=sites.get(ret)
@@ -126,12 +137,24 @@ def derive(workdir):
                 elif "CHAR_getInt" in labels and args[0] in fixed and args[1] in fixed[args[0]]:value=fixed[args[0]][args[1]]
                 elif "CHAR_CHECKINDEX" in labels:value=int(who in work)
                 elif "CHAR_getFlg" in labels and who in work and field in (1,8):value=int(field==1)
-                elif "CHAR_getItemIndex" in labels and args[0] in work:value=-1
+                elif "CHAR_getItemIndex" in labels and (who in work or args[0] in work):value=-1
                 elif "ITEM_CHECKINDEX" in labels and args[2]==-1:value=0
+                elif "sqrt" in labels:
+                    operand=struct.unpack("<d",bytes(m.mem_read(stk+4,8)))[0]
+                    assert math.isfinite(operand) and operand>=0
+                    calls.append({"site":ret,"function":site[1],"names":site[2],"operand":operand,"fixture":"CPU fsqrt trampoline"})
+                    m.reg_write(UC_X86_REG_EIP,sqrt_pc);return
+                elif "CHAR_getFunctionPointer" in labels and args[0] in work:value=0
                 elif "rand" in labels:
                     # Only raw CRT RNG; native caller computes bounds.
                     if len(rng)>=12:reject(m,"random_bound",site=ret);return
-                    value=roll-1 if kind=="guard" else roll
+                    if kind=="guard":value=guard_raw(roll)
+                    elif site[1]=="BATTLE_AttackSeq":
+                        # Dodge and critical are distinct native sites.
+                        value=32767
+                        if key=="dodge_candidate" and ret!=5449904:value=0
+                        if key=="critical_candidate" and ret==5449904:value=0
+                    else:value=0
                     rng.append({"site":ret,"function":site[1],"raw":value})
                 else:
                     reject(m,"unqualified_accessor",site=ret,function=site[1],names=site[2],args=args);return
@@ -162,7 +185,8 @@ def derive(workdir):
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r1","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r2","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+        "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
         "cases":reports,"guard_matches":sum(v["guard_matched"] for v in reports),
         "seq_returns":sum(v["kind"]=="seq" and v["returned"] and not v["boundary"] and not v["error"] for v in reports),
         "scope":"Native bodies with explicit numeric character fields and raw CRT RNG. Guard direct and AttackSeq diagnostic paths; no full battle.",
