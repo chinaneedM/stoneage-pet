@@ -1,0 +1,58 @@
+name: PET native raw bag independent differential
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_native_bag_differential.py'
+      - '.github/workflows/pet-recovered25-native-bag-differential.yml'
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: c6e285259f17977882ffcab9e785be570a9c71ba
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+            tests
+            game
+            specs
+            research/recovered
+            research/mechanics
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare native raw slot evidence to shared candidate
+        run: |
+          set -euo pipefail
+          test "$(git -C .shared-governance rev-parse HEAD)" = "c6e285259f17977882ffcab9e785be570a9c71ba"
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_bag_differential >/tmp/derived/bag-differential.json
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          raw=Path('/tmp/derived/bag-differential.json').read_bytes()
+          assert json.loads(raw)['matches']==7
+          print('BAG_DIFF_REPORT',raw.decode().strip())
+          print('BAG_DIFF_META',len(raw),hashlib.sha256(raw).hexdigest())
+          PY
+      - name: Independently rerun scoped coordinator, core and logging regressions
+        working-directory: .shared-governance
+        run: |
+          python -m unittest tests.test_stoneage_battle_core_model.BattleCoreModelTests.test_recovered25_raw_bag_range_excludes_equipment_positions -v
+          python -m unittest tests.test_stoneage_local_runtime_session_coordinator.LocalRuntimeSessionCoordinatorTests.test_recovered25_kill_drop_finish_and_save_preserve_equipment_slots -v
+          python -m unittest tests.test_stoneage_logging_probe.LoggingContractTests.test_quest_pet_last_hit_restriction_does_not_rewrite_ordinary_loot -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-bag-differential
+          path: /tmp/derived/bag-differential.json
+          if-no-files-found: error
