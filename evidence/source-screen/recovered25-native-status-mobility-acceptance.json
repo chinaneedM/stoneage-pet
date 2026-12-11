@@ -1,0 +1,39 @@
+{
+  "schema": "stoneage.pet.recovered25.native_status_mobility_acceptance.r1",
+  "accepted_head": "f0f0a5ab8da9a121d61a93080aed4783e94b19a6",
+  "merged_commit": "8b49ed96e7748b9bfd1a73a41024b07f7888b70e",
+  "run": 48708022107,
+  "job": 149723995770,
+  "artifact": {
+    "id": 16485111347,
+    "zip_bytes": 3832,
+    "zip_sha256": "f6721561e64b1f56786644fddf3c0115421224c8190d1dac0dfa8f5ae12f0333",
+    "computed_git_blob": "9632ea7f233af8df52a4e463de7a9b21c0f7288d",
+    "member": "native-status-mobility.json",
+    "member_bytes": 15879,
+    "member_crc32": "a6e5c6c1",
+    "member_sha256": "d6373a2c11308a5ef451509efee3e8531840fa06ebc8987365725f82819e93e9",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "baseline_read_order": [
+    42,
+    44,
+    43,
+    49
+  ],
+  "blocking_values": [
+    1,
+    2
+  ],
+  "independent_verified_cases": 9,
+  "original_function_sha256": "a4fde3612b86af397e022aa852d38c97669a621b0d4ed908f6ab5ebbca54316c",
+  "scope": "Actual native movement function with controlled getter values. Four numeric blocking fields, no status identity established. Common three-blocker model is not a full recovered25 native match.",
+  "native_field_status_mapping_verified": false,
+  "native_status_tick_verified": false,
+  "active_status_ai_continuation_verified": false,
+  "new_admissions": 0,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Read actual StatusSeq and status-related field references, verify exact meaning of field 49, retain version-specific boundary; no unified admission."
+}
