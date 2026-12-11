@@ -34,6 +34,12 @@ def derive(workdir):
     for n in wanted:
         addrs=byname.get("_"+n,set())
         if not addrs:continue
+        if len(addrs)>1:
+            linked={t for v in windows.values() for _,t,_ in v["calls"] if t in addrs}
+            if len(linked)!=1:
+                # Never pick an ambiguous static symbol by ordering.
+                continue
+            addrs=linked
         a,=addrs;b=min(x for x in starts[secs[a]] if x>a)
         assert 0<b-a<=65536
         body=bytes(cpu.mem_read(a,b-a));ins=list(cs.disasm(body,a))
