@@ -119,7 +119,7 @@ def derive(workdir,*,follow_hp=False):
             work[8].update({2:1,3:defcmd,4:0,15:100,19:100,21:ddex})
             fixed={7:{8:20,10:500,11:0,54:2},8:{8:20,10:500,11:0,54:2}}
             if kind=="hp":
-                work[7].update({126:0,145:0});work[8].update({126:0,145:0})
+                work[7].update({13:500,126:0,145:0});work[8].update({13:500,126:0,145:0})
             cpu.mem_write(damage_ptr,pack(0));cpu.mem_write(guardian_ptr,pack(-1))
             cpu.mem_write(sqrt_pc,bytes.fromhex("dd442404d9fac3")) # fld qword [esp+4]; fsqrt; ret
             cpu.reg_write(UC_X86_REG_ESP,sp);cpu.reg_write(UC_X86_REG_EBP,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
@@ -165,9 +165,9 @@ def derive(workdir,*,follow_hp=False):
                 who,field=args[2:4]
                 if "CHAR_getWorkInt" in labels and who in work and field in work[who]:value=work[who][field]
                 elif "CHAR_getInt" in labels and args[0] in fixed and args[1] in fixed[args[0]]:value=fixed[args[0]][args[1]]
-                elif kind=="hp" and "CHAR_setInt" in labels and args[0] in fixed and args[1]==10:
-                    hp_writes.append({"site":ret,"actor":args[0],"before":fixed[args[0]][10],"after":args[2]})
-                    fixed[args[0]][10]=args[2];value=1
+                elif kind=="hp" and "CHAR_setInt" in labels and who in fixed and field==10 and ret in (5454357,5454462):
+                    hp_writes.append({"site":ret,"actor":who,"before":fixed[who][10],"after":args[4]})
+                    fixed[who][10]=args[4];value=1
                 elif kind=="hp" and "memset" in labels:
                     dst,val,count=args[:3]
                     if not (frame<=dst and dst+count<=frame+size and val==0 and count==511):
