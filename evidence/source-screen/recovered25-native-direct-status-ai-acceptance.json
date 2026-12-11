@@ -1,0 +1,36 @@
+{
+  "schema": "stoneage.pet.recovered25.native_direct_status_ai_acceptance.r1",
+  "accepted_head": "80d1bd5d62227b1d1b0804f10b908b03ceb0c51c",
+  "merged_commit": "3c41e74c07b27b54279c611728a861762cd1c118",
+  "run": 48722199309,
+  "job": 149771069740,
+  "regression_runs": [
+    48722199269,
+    48722199261,
+    48722199410
+  ],
+  "artifact": {
+    "id": 16490083990,
+    "zip_bytes": 3559,
+    "zip_sha256": "92761ce685e48eef1d246fa3b3a8c004c2b239d64f50ff528532ac99068ed89f",
+    "computed_git_blob": "7c283c9f427c9f29010a6972ebc40ad5eac1a340",
+    "member": "native-direct-outer-ai.json",
+    "member_bytes": 133814,
+    "member_crc32": "5741ff43",
+    "member_sha256": "d239a1a5f619df77179504d8b96ff0bae58c092d456a713692416732ad1eb1dc",
+    "download_verified": true,
+    "zip_persisted_in_git": false
+  },
+  "total_cases": 132,
+  "old_cases": 96,
+  "native_status_cases": 36,
+  "allow_cases": 6,
+  "blocked_cases": 30,
+  "scope": "Actual native direct group AI and CanMoveCheck, controlled status getters and battle entries. Independent downloaded artifact confirmed exact short-circuit reads, final command and RNG count. No full native round, active-status coordinator admission or skill mobility claim.",
+  "native_direct_status_ai_verified": true,
+  "active_status_ai_continuation_verified": false,
+  "new_admissions": 0,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Test representative accepted successful and refused native skill Use with actual mobility checks; retain strict readiness gate until persistent source-bound active-status integration passes."
+}
