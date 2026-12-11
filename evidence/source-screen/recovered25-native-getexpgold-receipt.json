@@ -1,8 +1,8 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "RAW_BAG_ADAPTER_ACCEPTED_NATIVE_GOLD_HELPERS_VERIFIED_FINAL_GATE_PENDING",
-  "pr": 723,
+  "status": "NATIVE_GOLD_WRITE_VERIFIED_EXP_HELPER_NEXT",
+  "pr": 725,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
     "pr": 722,
@@ -68,7 +68,7 @@
       "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Final exact-head gates for PET #724; accept only bounded native gold helper/slot differential evidence. Next execute original CHAR_setInt gold9 write at exact call site, then compliance/status, native CHAR_GetLevelExp table (accepted source exp.txt hash 567569dce769ef6a2ae282297890bb5619cbb418acf2987a8b00062e0e137240, shared probe blob 81198c2c52e8eeb0cc4ff48337bb646ff124227c), CHAR_AddMaxExp, level-up and actual item delivery. Preserve explicit source versions; no claim complete PET or NPC unlock.",
+  "next": "Independently qualify actual CHAR_AddMaxExp on known raw character field58 and cap, CHAR_GetLevelExp indexing with controlled sentinel rows (actual source table still separate); continue exact compliance/status dependency then join EXP, leveling, item delivery. No speculative original config or full module completion.",
   "official_closures": 0,
   "npc_locked": true,
   "exp_stage": {
@@ -296,5 +296,53 @@
       "level20_factor100_requested_gold": 2000
     },
     "scope": "Original gold clamp and maximum helper return values actually observed, 18/18. Requested setter arguments observed; no actual gold write, leveling, EXP award, payout, or official deployment claim. Numeric field79 meaning not independently qualified."
+  },
+  "gold_write_stage": {
+    "head": "7b10456c4266e20e71d15c63ace985c98fbb5ab7",
+    "run": 48791454781,
+    "job": 150005311877,
+    "artifact_id": 16525891269,
+    "zip_bytes": 14497,
+    "zip_sha256": "0efbb547b202d2260344368a9cb30fd4d29decbf501e2153ad2c336068554019",
+    "member": "native-getexpgold.json",
+    "member_bytes": 133234,
+    "member_sha256": "2ef53ef90f67522bf4b5d8ad26e5f8b043360b9ecc846661861a4d712afbe214",
+    "member_crc32": "d396c76e",
+    "member_git_blob": "fd3efa588a9dc81c0fde61b0508307b03b7af576",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r6.json",
+    "download_verified": true,
+    "prior_rows_replayed": [
+      15,
+      15,
+      21,
+      28,
+      28
+    ],
+    "cases": 28,
+    "guard_returns": 10,
+    "gold_write_matches": 18,
+    "actual_write_count": 18,
+    "all_other_character_bytes_unchanged": true,
+    "all_live_stop": {
+      "function": "CHAR_complianceParameter",
+      "site": 5368482
+    },
+    "setter_contract": {
+      "start": 4381936,
+      "end": 4382144,
+      "body_sha256": "37aed01467c1b5f0b8e039ce9c9fb23386f022b528b02d29edc622a0f9962ffd"
+    },
+    "scope": "Original field9 setter executes all 18 live fixtures; exact readback and full character pool oracle. Compliance/status, leveling, EXP addition and final item payout not joined."
+  },
+  "pr724_acceptance": {
+    "head": "57e72c81a11f5d8e0c7e9b5192dc2bf8194d6c18",
+    "merge": "853bcbb8a22ad9179890ea55dadb1fb92631b71c",
+    "tree": "5c608591de118657361905312696deb16a0b45e4",
+    "runs": [
+      48790793367,
+      48790793391,
+      48790793409
+    ],
+    "tree_matches": true
   }
 }
