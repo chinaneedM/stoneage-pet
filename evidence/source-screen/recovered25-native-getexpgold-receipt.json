@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_getexpgold.receipt.r1",
   "date": "2026-12-11",
-  "status": "ENTRY_GATES_VERIFIED_EXP_STAGE_PENDING",
+  "status": "ENTRY_AND_EXP_FRONTIER_VERIFIED_NATIVE_BAG_STAGE_NEXT",
   "pr": 723,
   "shared_pin": "fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
   "prior_pet_merge": {
@@ -53,9 +53,51 @@
       "path": "tools/stoneage_singleplayer_runtime.py",
       "blob": "85999f3bc0d5801ba19f8b3f1c1b626504edb13e",
       "finding": "Existing terminal runtime calls settle_player_battle_drops and stages resulting InventoryItem entries; uses 20-slot normalized pool, alive/nonultimate gate. Exact Recovered25 slot range, source item binding and transport/cleanup still need direct qualification; no change before evidence."
+    },
+    "native_inventory_record": {
+      "receipt_blob": "f963bcc26ebcf43169c9d9dbc11e8adbd7d9f4c1",
+      "report_blob": "19096cdc218bf71bb489c8d785a253a83f21a832",
+      "report_sha256": "6811d8b92247031bc333ad8b69fc91b312b8139f1577155043bcacb1ef1cf582",
+      "slot_offsets": "1216..1292 stride4",
+      "prior_native_attachment_cases": [
+        null,
+        5,
+        8,
+        19
+      ],
+      "scope": "Prior native record attachment actual actor write; owner/unique metadata and notification controlled. Independently test native bag lookup equipment-only and mixed holes; do not repeat old attachment."
     }
   },
-  "next": "Execute actual BATTLE_GetExp body with exact source windows and only known numeric getters, replay 15 baseline cases from one acquired member and preserve 10 early returns. Inspect unknown EXP fields/calls before proceeding to native level checks and bag lookup. Reuse existing source-qualified progression, item pool and capacity evidence; do not fake EXP or level-up. PET ACTIVE NPC LOCKED.",
+  "next": "Independently execute read-only original CHAR_findEmptyItemBox on verified raw actor layout, seven full/equipment/mixed/edge controls; then qualify EXP field183, gold configuration/side effects and level dependencies with exact source/known helpers before actual GetExpGold delivery. Do not assume normalized 20-slot reference equals raw bag capacity. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "exp_stage": {
+    "head": "46ea40a3be6fc50f19211a8284ddbf44506b9893",
+    "run": 48782189028,
+    "job": 149973201624,
+    "integrity_run": 48782188795,
+    "artifact_id": 16521327053,
+    "zip_bytes": 11604,
+    "zip_sha256": "a39eca87a0b93e46daf60326715e75f6a0747ec2b2ce1c5956659171b5087f73",
+    "member": "native-getexpgold.json",
+    "member_bytes": 86643,
+    "member_sha256": "abc013de2b5645acce13621411c467c763529df7c8cc78c72061dc90e7acf368",
+    "member_crc32": "c72f4808",
+    "member_git_blob": "52b13968bea0f4954bce2682263397dd6339dcf7",
+    "report_path": "evidence/source-screen/recovered25-native-getexpgold-entry-r2.json",
+    "download_verified": true,
+    "baseline_cases_replayed": 15,
+    "guard_returns": 10,
+    "live_entered_native_exp": 5,
+    "exp_function": {
+      "start": 5368144,
+      "end": 5369536,
+      "body_sha256": "a1e2f8cd726a3ee639a942c8c1ed78a1eeb1782cb7a576364ad261022df36df4"
+    },
+    "first_unqualified_getworkint": {
+      "site": 5368268,
+      "field": 183
+    },
+    "scope": "Actual native GetExp body enters all five live cases, stops at numeric field183. Static call windows identify gold getter/cap, pending EXP77, level threshold and equipment access before AddMaxExp. No fabricated EXP/gold/level result."
+  }
 }
