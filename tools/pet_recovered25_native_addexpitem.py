@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, pve=False, follow=False, items=False, overflow=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, follow=False, items=False, overflow=False, overflow_stage2=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -258,6 +258,8 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, ove
                 item_inventory[field]=-1;value=1
             elif item_case and "rand" in labels and ret==5383253:
                 value=item_case["raw_rng"];item_rng.append(value)
+            elif overflow_stage2 and item_case and "initial_loot" in item_case and "rand" in labels and ret==5383354:
+                value=item_case["raw_rng"];item_rng.append(value)
             elif is_ext and "CHAR_getItemIndex" in labels and who in fixed:value=-1
             elif is_ext and "ITEM_CHECKINDEX" in labels and who==-1:value=0
             elif is_pve and "memset" in labels and FIX<=args[0] and args[0]+args[2]<=FIX+SIZE and args[1]==0 and 0<=args[2]<=512:
@@ -353,14 +355,15 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, ove
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--overflow",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--overflow",action="store_true");p.add_argument("--overflow-stage2",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
+    if a.overflow_stage2:a.overflow=True
     if a.overflow:a.items=True
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,overflow=a.overflow,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,overflow=a.overflow,overflow_stage2=a.overflow_stage2,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
     if a.pve or a.follow or a.items:
@@ -388,4 +391,13 @@ if __name__=="__main__":
            "retained_rows":89,"cases":r["cases"][12:],
            "scope":"Full/sparse owner battle loot buffers, two drops, both sides and recipient types; native return or first unqualified external boundary. No assumed replacement/discard, final inventory delivery, or production admission.",
            "official_closures":0,"npc_locked":True}
+    if a.overflow_stage2:
+        prior_raw=Path("evidence/source-screen/recovered25-native-item-overflow-probe-r1.json").read_bytes()
+        assert hashlib.sha256(prior_raw).hexdigest()=="fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006"
+        prior=json.loads(prior_raw)
+        assert [v["key"] for v in r["cases"]]==[v["key"] for v in prior["cases"]]
+        r["schema"]="stoneage.pet.recovered25.native_item_overflow_probe.r2"
+        r["prior_probe_sha256"]=hashlib.sha256(prior_raw).hexdigest()
+        r["controlled_overflow_rng_return_site"]=5383354
+        r["scope"]="Add only exact observed overflow rand return site under controlled raw input; stop at any later unknown external boundary. No final inventory delivery or production admission."
     print(json.dumps(r,sort_keys=True))

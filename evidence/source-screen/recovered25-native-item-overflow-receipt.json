@@ -1,0 +1,33 @@
+{
+  "schema": "stoneage.pet.native_item_overflow.receipt.r1",
+  "date": "2026-12-11",
+  "status": "VERIFIED_BOUNDED_STOP_STAGE2_PENDING",
+  "pr": 722,
+  "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+  "baseline": {
+    "head": "08c86523d46c3094c97362ec3bedf8095ecf29ca",
+    "run": 48776502600,
+    "job": 149953625142,
+    "regression_run": 48776502477,
+    "artifact_id": 16519860601,
+    "zip_bytes": 3067,
+    "zip_sha256": "7a8fdfe645c6ab3cfadd002b214ecb8f1d07a3423610c410b36dbf3826e9de8f",
+    "member": "native-overflow.json",
+    "member_bytes": 73947,
+    "member_sha256": "fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006",
+    "member_crc32": "26828521",
+    "member_git_blob": "29e2a50e01a6a6f516eafaf71abb758d4bb5df8f",
+    "report_path": "evidence/source-screen/recovered25-native-item-overflow-probe-r1.json",
+    "download_verified": true,
+    "retained_rows": 89,
+    "cases": 16,
+    "returned": 0,
+    "full_first_boundary": 8,
+    "sparse_first_empty_slot_write": 8,
+    "stop_return_site": 5383354
+  },
+  "scope": "Two enemy drops and full/sparse owner buffer, both sides and owner/pet. Controlled raw RNG at original recipient selection. All stop at additional rand site; sparse cases fill actual first empty slot then reach overflow. Do not infer replace/discard or final delivery. Prior item PR721 merged 0ce8dc777f691df43a6966804473b561d0dfdad2, exact candidate tree 47a9c8320066ac0e127ecab7ec25dbe944c138cf.",
+  "next": "Run stage2 with only the observed additional rand return site admitted; replay all 89 prior rows and all 16 baseline cases; inspect subsequent original call or return, then match full buffer shared replacement/discard only with verified destruction semantics. PET ACTIVE NPC LOCKED.",
+  "official_closures": 0,
+  "npc_locked": true
+}
