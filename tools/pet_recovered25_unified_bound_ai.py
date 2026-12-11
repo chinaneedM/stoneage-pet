@@ -13,7 +13,7 @@ from tools.pet_recovered25_rn_round import BoundBasicAI
 from tools.pet_recovered25_direct_outer_commit import direct_commit
 from tools.stoneage_battle_round_model import (
     BattleCommand, BATTLE_COM_ATTACK, BATTLE_COM_GUARD, BATTLE_COM_WAIT,
-    BATTLE_COM_ESCAPE, OrdinaryEscapeContext, OrdinaryEscapeRolls,
+    BATTLE_COM_ESCAPE, BATTLE_COM_NONE, OrdinaryEscapeContext, OrdinaryEscapeRolls,
 )
 from tools.stoneage_battle_state_model import resolve_persistent_ordinary_round
 from tools.stoneage_battle_status_model import base_status_can_move
@@ -100,3 +100,22 @@ class DirectImmobilityCandidateAI(UnifiedBoundAI):
         cmd,target,_=direct_commit(d.kind,d.target_slot if d.kind=="attack" else None,
             prior_target=prior_target,side=1,wrapper="all",can_move=base_status_can_move(status))
         return BattleCommand(cmd,command2=target),None
+
+
+class SuccessfulSkillImmobilityCandidateAI(DirectImmobilityCandidateAI):
+    """Opt-in direct and source-qualified successful basic skill commands.
+
+    Refused callbacks preserve native prior mode and command fields. Their
+    round-entry semantics are not yet qualified, so refuse them here rather
+    than silently assuming an incomplete command. Other status families,
+    overlays and active allied status retain the inherited strict scope.
+    """
+    def command_for_actor(self, spawn, choice, *, prior_target, status):
+        if choice.decision is None or choice.decision.kind!="skill":
+            return super().command_for_actor(spawn, choice, prior_target=prior_target,status=status)
+        cmd,sid=BoundSkillReadinessAI.command_for_selection(self,spawn,choice,prior_target=prior_target)
+        if not cmd.input_complete or sid not in (0,1,2):
+            raise ValueError("refused callback outside qualified successful skill immobility scope")
+        if not base_status_can_move(status):
+            cmd=replace(cmd,command1=BATTLE_COM_NONE)
+        return cmd,sid

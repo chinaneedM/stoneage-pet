@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace, MappingProxyType
 
 from test_stoneage_local_runtime_session_coordinator import _FakeStack, _battle_player_state
-from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI,DirectImmobilityCandidateAI
+from tools.pet_recovered25_unified_bound_ai import UnifiedBoundAI,DirectImmobilityCandidateAI,SuccessfulSkillImmobilityCandidateAI
 from tools.pet_recovered25_direct_outer_commit import verify_archive,direct_commit
 from tools.pet_recovered25_rn_selector import DENOM, parse_candidate
 from tools.stoneage_local_runtime_core import load_runtime_bootstrap_file, LocalRuntimeSessionState
@@ -273,7 +273,82 @@ def derive(data, setup, exe):
     assert len(status_episodes)==9 and status_rejections==9
     assert candidate_matches==27 and len(candidate_negative)==6
     assert sum(len(v["steps"]) for v in status_episodes)==27
-    return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r2",
+    # New explicit successful-skill seam: actual persistent state, with
+    # another direct guard actor in every round to verify actor isolation.
+    successful=SuccessfulSkillImmobilityCandidateAI(data=data,setup=setup)
+    skill_episodes=[];refusal_controls=[]
+    for eid,slot,sid in ((2249,5,580),(1441,2,-1)):
+        badctx=spawn((eid,));st=badctx.persistent_battle_state
+        pid=badctx.spawned_enemies[0].participant.participant_id
+        assert successful.slots[eid,slot]==sid
+        for counter in (0,2):
+            rt=dict(st.base_status_runtime_by_participant_id)
+            rt[pid]=replace(rt[pid],status=BaseBattleStatusState(paralysis=counter))
+            bad=replace(badctx,persistent_battle_state=replace(st,base_status_runtime_by_participant_id=rt))
+            try:successful.derive(coordinator,bad,draws={pid:raw(eid,"skill",0,slot)},prior_targets={pid:-1})
+            except ValueError as exc:
+                assert "refused callback outside" in str(exc)
+                refusal_controls.append({"skill":sid,"counter":counter})
+            else:raise AssertionError("unqualified callback refusal admitted")
+    for name in ("paralysis","sleep","stone"):
+        for eid,slot,sid in ((1043,0,0),(446,0,1),(877,1,2)):
+            assert successful.slots[eid,slot]==sid
+            ctx=spawn((eid,315));st=ctx.persistent_battle_state
+            actor,guard=ctx.spawned_enemies
+            pid=actor.participant.participant_id;gid=guard.participant.participant_id
+            rt=dict(st.base_status_runtime_by_participant_id)
+            rt[pid]=replace(rt[pid],status=BaseBattleStatusState(**{name:2}))
+            ctx=replace(ctx,persistent_battle_state=replace(st,base_status_runtime_by_participant_id=rt))
+            prior={pid:-1,gid:-1};steps=[]
+            rd={pid:raw(eid,"skill",0,slot),gid:raw(315,"guard")}
+            for expected in (2,1,0):
+                st=ctx.persistent_battle_state
+                assert getattr(st.base_status_runtime_by_participant_id[pid].status,name)==expected
+                before=dict(st.hp_by_participant_id)
+                cmds,traces,allies=successful.derive(coordinator,ctx,draws=rd,prior_targets=prior)
+                skill,choice=traces[pid]
+                assert skill==sid and choice.decision.kind=="skill" and choice.decision.skill_slot==slot
+                target=choice.decision.target_slot
+                assert target in (0,5)
+                want=BattleCommand(sid if expected==0 else BATTLE_COM_NONE,command2=target)
+                assert cmds=={pid:want,gid:BattleCommand(BATTLE_COM_GUARD,command2=0)}
+                prof={"player":BattleCombatProfile(50,0,0,0,0,0),"pet:0":BattleCombatProfile(30,0,0,0,0,0)}
+                for sp in (actor,guard):
+                    t=sp.template
+                    prof[sp.participant.participant_id]=BattleCombatProfile(sp.participant.quick,0,t.earth,t.water,t.fire,t.wind)
+                pc={k:BattleCommand(BATTLE_COM_WAIT) for k in allies}
+                init={k:0 for k in prof}
+                ar={pid:rolls} if expected==0 and sid==1 else {}
+                direct=resolve_persistent_ordinary_round(st,commands={**pc,pid:want,gid:BattleCommand(BATTLE_COM_GUARD,command2=0)},
+                    initiative_random_subtracts=init,profiles=prof,attack_rolls=ar,defense_profile="newpower_70pct")
+                new,result,trace=successful.round(coordinator,ctx,draws=rd,prior_targets=prior,
+                    player_commands=pc,initiative_random_subtracts=init,profiles=prof,attack_rolls=ar,defense_profile="newpower_70pct")
+                assert result==direct and new.persistent_battle_state==direct.after and trace==traces
+                assert result.after.turn==st.turn+1 and result.after.last_commands[pid]==want
+                assert getattr(result.after.base_status_runtime_by_participant_id[pid].status,name)==max(0,expected-1)
+                assert dict(st.hp_by_participant_id)==before
+                events=[e for e in result.round.events if e.participant_id==pid]
+                other=[e.result for e in result.round.events if e.participant_id==gid]
+                assert other==["guard"]
+                if expected:
+                    ticks=[e.status_tick_resolution for e in events if e.status_tick_resolution is not None]
+                    assert len(ticks)==1 and ticks[0].command_override=="none"
+                    assert any(e.result=="status_no_action" for e in events)
+                    assert dict(result.after.hp_by_participant_id)==before and not ar
+                elif sid==1:assert any(e.damage>0 and e.resolved_target_slot==target for e in events)
+                elif sid==2:assert any(e.result=="guard" for e in events)
+                else:assert any(e.result=="status_no_action" for e in events)
+                steps.append({"before":expected,"after":max(0,expected-1),"command":want.command1,"target":target,
+                    "input_complete":want.input_complete,"skill_rng_count":len(rd[pid]),"attack_rng_actors":len(ar),
+                    "events":[e.result for e in events],"other_actor_events":other})
+                prior={pid:want.command2,gid:0}
+                ctx=new
+            skill_episodes.append({"skill":sid,"enemy":eid,"status":name,"steps":steps})
+    assert len(skill_episodes)==9 and len(refusal_controls)==4
+    assert sum(len(v["steps"]) for v in skill_episodes)==27
+    return {"schema":"stoneage.pet.recovered25.unified_bound_ai.r3",
+        "successful_skill_status_episodes":skill_episodes,"successful_skill_status_rounds":27,
+        "refused_skill_status_rejection_controls":refusal_controls,
         "direct_active_status_episodes":status_episodes,"direct_active_status_rounds":27,
         "explicit_immobility_adapter_round_matches":candidate_matches,"explicit_immobility_adapter_negative_checks":candidate_negative,
         "production_active_status_rejection_controls":status_rejections,
