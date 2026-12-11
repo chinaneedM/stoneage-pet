@@ -37,6 +37,13 @@
       "job": 149958717201,
       "conclusion": "failure",
       "cause": "Second CLI invocation tried to extract into existing /tmp/sa25-member/member; no stage2 result. Reuse one acquired exact member and instantiate separate native emulators for baseline and stage2; preserve all baseline comparisons."
+    },
+    {
+      "head": "62bf040e838cad4f503647144cb2fd8690f5b261",
+      "run": 48779387668,
+      "job": 149963507612,
+      "conclusion": "failure",
+      "cause": "Second persistent round included dead first enemy in command/initiative roster; shared API requires exact living actors. Filter by positive HP for these no-exit fixtures; retain actual first kill and both death-ID assertions."
     }
   ],
   "stage2": {

@@ -77,7 +77,7 @@ def derive():
         state=begin_persistent_battle(session(p,(first_enemy,second_enemy),pets=(pet,)),
                 slots={"player":0,"pet:0":5,"first":10,"second":11},default_pet_slot=0)
         def run(st,target,rolls):
-            all_ids=tuple(st.hp_by_participant_id)
+            all_ids=tuple(k for k,v in st.hp_by_participant_id.items() if v>0)
             commands={k:BattleCommand(BATTLE_COM_ATTACK,command2=st.slots[target]) if k==actor else BattleCommand(BATTLE_COM_WAIT) for k in all_ids}
             rr=resolve_persistent_ordinary_round(st,commands=commands,
               initiative_random_subtracts={k:0 for k in all_ids},profiles={k:profile() for k in all_ids},
