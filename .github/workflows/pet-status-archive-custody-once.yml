@@ -1,0 +1,38 @@
+name: PET one-time exact derived status archive custody
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/source-screen/recovered25-status-derived-archives/manifest.json'
+      - '.github/workflows/pet-status-archive-custody-once.yml'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'pet/native-status-artifact-custody-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Retrieve and verify only the eleven accepted derived ZIP objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/pet_verify_recovered25_status_archives.py --retrieve
+      - name: Commit verified ZIPs to the candidate branch only
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin refs/heads/pet/native-status-artifact-custody-20261211 | cut -f1)" = "$EXPECTED_HEAD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/source-screen/recovered25-status-derived-archives/*.zip
+          test "$(git diff --cached --name-only | wc -l)" = 11
+          git commit -m "Preserve eleven exact accepted derived status ZIP artifacts"
+          python tools/pet_verify_recovered25_status_archives.py
+          git push origin HEAD:refs/heads/pet/native-status-artifact-custody-20261211
+          echo "ARCHIVE_HEAD=$(git rev-parse HEAD)"
