@@ -228,8 +228,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride,*,follow_attack=False)
                     phase=newphase;calls=[];writes=[];rng=[];trace=[];bound=[];returned=False
                     caller_trace=[];caller_stop=[];returned_to_caller=False
                     attack_entries=[];attack_seq=[];output=[];global_writes=[];extra_writes=[]
-                    work[7].update({0:3,3:1,4:target,40:0,126:0,192:-1})
-                    for a in chars:work[a][40]=0
+                    work[7].update({0:3,3:1,4:target,126:0,145:0,192:-1})
+                    for a in chars:work[a].update({38:0,39:0,40:0})
                 def execute(start):
                     hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,memwrite)]
                     error=None
