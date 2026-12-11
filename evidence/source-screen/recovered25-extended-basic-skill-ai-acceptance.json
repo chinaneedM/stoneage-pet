@@ -1,0 +1,42 @@
+{
+  "schema": "stoneage.pet.recovered25.extended_basic_skill_ai.acceptance.r1",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_merge": "8c7468296ddb6a7525ebe62d1e7dddefad7fee9c",
+  "pr": 664,
+  "head": "8e088ea83c238cc88ed522e5cf44181bef7d4b16",
+  "run": 48699512528,
+  "job": 149695253485,
+  "regression_run": 48699512907,
+  "artifact": 16481310496,
+  "zip_path": "evidence/source-screen/recovered25-extended-basic-skill-ai-r1.zip",
+  "zip_bytes": 2144,
+  "zip_sha256": "211ff741d94f876f9ffe1bf5f415bcccb5dc189c007f10dc51ecc164879d74f7",
+  "zip_blob": "fc61100048025f385e9613b3aca8549e0ab9b698",
+  "member": "extended-basic-skill.json",
+  "member_bytes": 35414,
+  "member_sha256": "2bdcec4eb4608c9032037414047c5e463c49d2821df3de7fc83e2514eba14a45",
+  "member_blob_calculated": "65f1c5cb577f6bee4baa5e66d83a1f31e191f7e0",
+  "verification": "Actual downloaded ZIP CRC, SHA256 and member Git blob independently checked. Both exact-head runs success. Original source census independently reproduced.",
+  "diagnostic_stop": {
+    "head": "29bace2de9eec5c8faf9416944c3e3a60097f7eb",
+    "run": 48699219956,
+    "job": 149694259152,
+    "failure": "equal action values require explicit tie_break_order; forwarded controlled explicit tie order without claiming original qsort rule"
+  },
+  "result": {
+    "additional_slots": 54,
+    "additional_slot_variants": 41,
+    "net_additional_variants": 39,
+    "total_variants": 359,
+    "total_slots": 90,
+    "native_commits": 108,
+    "reconstructed_rounds": 108,
+    "attack_damage_differentials": 76,
+    "guard_rounds": 32
+  },
+  "limits": "Controlled encounter and tie ordering; native exact outer commits, not original complete round. Newly admitted slots only; direct modes on new variants remain closed. Shared production coordinator unchanged.",
+  "next": "PR666 reconciled with accepted tie-order forwarding; require combined exact-head CI. Audit 80 priority StatusChange slots and native callback registration/setup boundary before extending persistent runtime.",
+  "official_closures": 0,
+  "npc_locked": true
+}
