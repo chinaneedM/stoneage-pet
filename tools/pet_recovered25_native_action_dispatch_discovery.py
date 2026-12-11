@@ -71,7 +71,9 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
     cpu.mem_map(frame,size)
     saved=cpu.context_save()
     bp=frame+0x8000;sp=frame+0x4000;battle=frame+0x1000
-    global_original={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90)}
+    global_original={a:bytes(cpu.mem_read(a,4)) for a in (0x2030410,0x2031a90,0x2030860,0x2031a80,0x2030420)}
+    outbuf=frame+0xd000;prefix=b'PRE|';outcursor=outbuf+len(prefix)
+    assert struct.unpack('<d',bytes(cpu.mem_read(0x5a79d8,8)))[0]==0.8
     pack=lambda v:struct.pack("<I",v&0xffffffff)
     def get(addr):return struct.unpack("<I",bytes(cpu.mem_read(addr,4)))[0]
     def signed(v):return struct.unpack("<i",pack(v))[0]
@@ -103,6 +105,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                         who=(actor if side==1 else 8) if slot==0 else -1
                         cpu.mem_write(off+172+36*slot,struct.pack('<i8I',who,*([0]*8)))
                 cpu.mem_write(0x2030410,pack(1));cpu.mem_write(0x2031a90,pack(battle))
+                cpu.mem_write(outbuf,prefix+b'\0');cpu.mem_write(0x2030860,pack(outcursor))
+                cpu.mem_write(0x2031a80,pack(outbuf+0x400));cpu.mem_write(0x2030420,pack(0))
                 # Source caller locals: actor index, battle index, actor
                 # battle slot, and a bounded preallocated local frame.
                 for offset,value in ((0xbe8,actor),(0xbd4,0),(0xbec,10)):
@@ -114,12 +118,15 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 reads_=[];trace=[];boundary=[];writes_=[]
                 action_entries=[];action_returns=[];action_output=[];action_fixtures=[];fixed_reads=[]
                 active=None;action_return=None
-                work={0:3,1:0,2:1,3:command,4:0,7:flag,192:field192}
+                work={0:3,1:0,2:1,3:command,4:0,7:flag,192:field192,19:101,20:102,21:103}
+                work_writes=[];flag_writes=[];escaped_pet_skip=False
                 def stop(m,kind,**kw):
                     boundary.append({"kind":kind,**kw});m.emu_stop()
                 def hook(m,addr,n,_):
-                    nonlocal active,action_return
+                    nonlocal active,action_return,escaped_pet_skip
                     trace.append(addr)
+                    if command==4 and kind==3 and fixed_reads and addr==0x52724a:
+                        escaped_pet_skip=True;m.emu_stop();return
                     if active is not None:
                         a,b=active["start"],active["end"]
                         if addr==action_return:
@@ -142,6 +149,16 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             m.mem_write(dst,payload+b"\0");value=len(payload)
                             action_output.append({"phase":"format","site":ret,"format_hex":fmt_raw.hex(),
                                 "payload_hex":payload.hex(),"slot":slot})
+                        elif "memcpy" in labels:
+                            dst,src,count=args[:3]
+                            if dst!=outcursor or get(0x2030860)!=outcursor or count!=5 or not frame<=src<frame+size-5:
+                                stop(m,"unqualified_action_copy",args=args);return
+                            payload=bytes(m.mem_read(src,count))
+                            if not action_output or payload.hex()!=action_output[-1]["payload_hex"]:
+                                stop(m,"unqualified_action_payload",payload_hex=payload.hex());return
+                            m.mem_write(dst,payload);value=dst
+                            action_output.append({"phase":"copy","site":ret,"payload_hex":payload.hex(),
+                                "cursor_before":dst,"sink":"controlled_memcpy"})
                         elif "strncat" in labels:
                             dst,src,count=args[:3]
                             if dst!=0x2030440 or count!=0x400 or not frame<=src<frame+size:
@@ -170,11 +187,29 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                         return
                     if addr==0x42db90:
                         stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
-                        if ret==5430664 and get(stk+4)==actor and get(stk+8)==54 and command==4 and field192==-1:
+                        if ret==5430664 and get(stk+4)==actor and get(stk+8)==54 and command==4:
                             fixed_reads.append({"field":54,"value":kind,"site":ret})
                             m.reg_write(UC_X86_REG_EAX,kind)
                             m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
                         stop(m,"unqualified_fixed_read",site=ret,actor=get(stk+4),field=get(stk+8));return
+                    if addr==0x42de30:
+                        stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk);field=get(stk+16);who=get(stk+12)
+                        i=addresses.get(ret,-1)
+                        allowed=(field192!=-1 and 5402696<=ret<5403085 and field in (15,16,17)
+                            and who==actor and i>0 and seq[i-1].address+seq[i-1].size==ret
+                            and seq[i-1].mnemonic=="call" and seq[i-1].operands[0].type==X86_OP_IMM
+                            and seq[i-1].operands[0].imm==0x42de30)
+                        if not allowed:
+                            stop(m,"unqualified_work_write",return_site=ret,actor=who,field=field);return
+                        val=signed(get(stk+20));assert val==int(work[field+4]*0.8)
+                        work[field]=val;work_writes.append({"field":field,"value":val,"site":ret})
+                        m.reg_write(UC_X86_REG_EAX,1);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
+                    if addr==0x42e210:
+                        stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
+                        if ret!=5406286 or get(stk+12)!=actor or get(stk+16)!=1 or get(stk+20)!=1 or command!=1:
+                            stop(m,"unqualified_flag_write",return_site=ret);return
+                        flag_writes.append({"field":1,"value":1,"site":ret})
+                        m.reg_write(UC_X86_REG_EAX,1);m.reg_write(UC_X86_REG_ESP,stk+4);m.reg_write(UC_X86_REG_EIP,ret);return
                     if addr==0x42ddc0:
                         stk=m.reg_read(UC_X86_REG_ESP);ret=get(stk)
                         field=get(stk+16);who=get(stk+12)
@@ -185,7 +220,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             # zero for every unknown accessor. Validate the
                             # exact preceding native call before reading.
                             i=addresses.get(ret,-1)
-                            allowed=(field192==-1 and who==actor and field in work and i>0
+                            allowed=(who==actor and field in work and i>0
+                                and (field in (0,1,2,3,4,7,192) or (field192!=-1 and 5402696<=ret<5403085 and field in (19,20,21)))
                                 and seq[i-1].address+seq[i-1].size==ret
                                 and seq[i-1].mnemonic=="call"
                                 and seq[i-1].operands[0].type==X86_OP_IMM
@@ -203,9 +239,11 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                             stop(m,"indirect_call_boundary",site=addr,operand=q.op_str);return
                         target=q.operands[0].imm
                         if target==0x42ddc0:return
-                        if field192==-1 and target in action_windows and addr in (5403191,5430602):
+                        if field192!=-1 and 5402696<=addr<5403085 and target==0x42de30:return
+                        if command==1 and addr==5406281 and target==0x42e210:return
+                        if target in action_windows and addr in (5403191,5430602):
                             return
-                        if field192==-1 and command==4 and target==0x42db90 and addr==5430659:
+                        if command==4 and target==0x42db90 and addr==5430659:
                             return
                         stk=m.reg_read(UC_X86_REG_ESP)
                         stop(m,"call_boundary",site=addr,target=target,names=sorted(obs.names.get(target,())),
@@ -215,6 +253,8 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                     if len(trace)>256:
                         stop(m,"instruction_bound",site=addr);return
                 def memwrite(m,access,addr,n,val,_):
+                    if active is not None and addr==0x2030860 and n==4:
+                        assert val==outcursor+5;return
                     if not frame<=addr or addr+n>frame+size:
                         stop(m,"unqualified_write",address=addr,size=n,value=val);return
                     writes_.append([addr-frame,n,val])
@@ -239,22 +279,32 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 assert len(trace)>10
                 assert trace[trace.index(5402696)+1]==(0x5271cd if field192==-1 else 5402702)
                 if field192!=-1:
-                    assert len(reads_)==3 and boundary==[{"kind":"unqualified_work_read","return_site":5402742,"actor":actor,"field":19}] and err is None
+                    assert [(w["field"],w["value"]) for w in work_writes]==[(15,80),(16,81),(17,82)]
+                else:assert not work_writes
+                if action_returns:
+                    payload=bytes(cpu.mem_read(outcursor,5))
+                    assert bytes(cpu.mem_read(outbuf,len(prefix)))==prefix and get(0x2030860)==outcursor+5
+                    assert bytes(cpu.mem_read(outcursor+5,1))==b"\0" and action_output[-1]["payload_hex"]==payload.hex()
+                else:payload=b""
                 assert trace[trace.index(5402582)+1]==(5402584 if flag&2 else 0x526fe1)
                 traces.append({"command":command,"field7":flag,"field192":field192,"actor_type":kind,"reads":reads_,"trace":trace,
                                "boundary":boundary,"error":err,"frame_writes":writes_,
                                "end_pc":cpu.reg_read(UC_X86_REG_EIP),"action_entries":action_entries,
                                "action_returns":action_returns,"action_output":action_output,"action_fixtures":action_fixtures,
-                               "fixed_reads":fixed_reads})
+                               "fixed_reads":fixed_reads,"scaled_work_writes":work_writes,"flag_writes":flag_writes,
+                               "pet_escape_skip":escaped_pet_skip,"buffer_payload_hex":payload.hex()})
     finally:
         cpu.context_restore(saved)
         for address,raw in global_original.items():cpu.mem_write(address,raw)
         cpu.mem_unmap(frame,size)
     assert len(traces)==32
-    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r6",
+    return {"schema":"stoneage.pet.recovered25.native_action_dispatch_discovery.r7",
         "selector_cases":traces,"selector_field_reads_verified":True,
         "native_action_windows":list(action_windows.values()),
         "native_action_returns":sum(bool(v["action_returns"]) for v in traces),
+        "scaled_stat_cases":sum(len(v["scaled_work_writes"])==3 for v in traces),
+        "ordinary_escape_calls":sum(any(b.get("names")==["_BATTLE_Escape"] for b in v["boundary"]) for v in traces),
+        "pet_escape_skips":sum(v["pet_escape_skip"] for v in traces),
         "attack_setflg_context":context(addresses[5406281],10,40),
         "escape_type_context":context(addresses[5430659],10,35),
         "selector_context_after_field192":context(addresses[5402695],8,38),
