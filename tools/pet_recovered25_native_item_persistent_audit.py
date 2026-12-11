@@ -37,7 +37,7 @@ def derive():
         mixed=len(ids)==2
         p=participant("player","player","player",hp=500,attack=200,defense=100,quick=100 if "player" in ids else 20,level=20)
         pet=participant("pet:0","player","pet",hp=500,attack=200,defense=100,quick=90 if mixed else 100 if "pet:0" in ids else 20,level=20,source_pet_slot=0)
-        enemy=participant("enemy","enemy","enemy",hp=30 if mixed else 247,max_hp=500,defense=20 if mixed else 100,quick=10,level=20,reward_exp=100,reward_items=items)
+        enemy=participant("enemy","enemy","enemy",hp=359 if mixed else 247,max_hp=1000 if mixed else 500,defense=20 if mixed else 100,quick=10,level=20,reward_exp=100,reward_items=items)
         other=participant("other","enemy","enemy",hp=500,quick=1,level=20,reward_exp=0)
         state=begin_persistent_battle(session(p,(enemy,other),pets=(pet,)),slots={"player":0,"pet:0":5,"enemy":10,"other":11},default_pet_slot=0)
         all_ids=tuple(state.hp_by_participant_id)

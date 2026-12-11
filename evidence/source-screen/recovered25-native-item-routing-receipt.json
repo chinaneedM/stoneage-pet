@@ -30,5 +30,14 @@
   "shared_pin": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
   "next": "Verify exact-head native and persistent differential; archive evidence, merge only after gates. Then test filled-buffer replacement/discard, final delivery and bounded whole-scan integration. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "attempts": [
+    {
+      "head": "d4bf8c2797c2dc54e85c7db6460a6e66a6fb4f81",
+      "run": 48774458131,
+      "job": 149946619290,
+      "conclusion": "failure",
+      "cause": "Mixed modern combo fixture HP30 took damage359 and produced ultimate_kind2, not the ordinary-death native reward fixture. Use HP359 maxHP1000 to exercise exact lethal normal branch; retain explicit no-ultimate assertion and all reward comparisons."
+    }
+  ]
 }
