@@ -40,11 +40,14 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
         if len(names)==1:fixtures[target]=next(iter(names))
     STOP=STACK+0x80;SP=STACK+0x1e000;actor=7
+    # Capture actual prolog and caller argument setup. StatusSeq may use
+    # more than the descendant's one-argument signature.
+    prolog=[[q.address,q.mnemonic,q.op_str] for q in cs.disasm(bytes(cpu.mem_read(lo,160)),lo)]
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
     def run(key,initial):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
-        cpu.mem_write(SP,struct.pack("<2I",STOP,actor))
+        cpu.mem_write(SP,struct.pack("<5I",STOP,0,actor,0,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
         cpu.reg_write(UC_X86_REG_EAX,0);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         work={1:0,3:1,4:5,**initial}
@@ -120,7 +123,7 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         ("stone2_barrier2",{44:2,49:2}),("sleep2_barrier2",{43:2,49:2}))]
     return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r1",
         "case_count":len(cases),"returned_count":sum(v["returned"] for v in cases),
-        "cases":cases,"inventory":inventory,"status_fields":list(fields),
+        "cases":cases,"inventory":inventory,"prolog":prolog,"status_fields":list(fields),
         "native_status_tick_verified":False,"active_status_ai_continuation_verified":False,
         "new_admissions":0,"official_closures":0,"npc_locked":True}
 def derive(archive,exe,data,setup):
