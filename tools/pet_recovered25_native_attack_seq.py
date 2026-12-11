@@ -105,6 +105,8 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
         scenarios += [("finish_tail_dodge","tail",0,200,0,50,200)]
         scenarios += [(k,"tail",9999,200,0,100,100) for k in
                       ("finish_direct_ultimate","finish_direct_below","finish_accum_ultimate","finish_accum_below")]
+        scenarios += [(k,"tail",0,200,0,200,100) for k in ("finish_critical_death_49","finish_critical_death_50","finish_critical_live")]
+        scenarios += [("finish_abio_death","tail",9999,200,0,100,100),("finish_guard_live","tail",9999,200,2,100,100)]
     try:
         for key,kind,roll,attack,defcmd,adex,ddex in scenarios:
             finish=key.startswith("finish_");base_key=key.removeprefix("finish_")
@@ -151,6 +153,9 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
                         max_hp=189 if base_key=="direct_ultimate" else 190;fixed[8][10]=max_hp
                     elif base_key in ("accum_ultimate","accum_below"):
                         fixed[8][10]=100;before_accum=473 if base_key=="accum_ultimate" else 472
+                    elif base_key.startswith("critical_death_") or base_key=="abio_death":
+                        fixed[8][10]=100
+                        if base_key=="abio_death":work[8][7]=0x40
                     work[8][13]=max_hp
                 before_hp=fixed[8][10]
                 fixed[8][43]=7;fixed[7][43]=2
@@ -284,8 +289,11 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
                         # Dodge and critical are distinct native sites.
                         value=0x7fffffff
                         if base_key in ("dodge_candidate","hp_dodge_candidate","tail_dodge") and ret!=5449904:value=0
-                        if key.removeprefix("hp_")=="critical_candidate" and ret==5449904:value=0
+                        if (key.removeprefix("hp_")=="critical_candidate" or base_key.startswith("critical_")) and ret==5449904:value=0
                         if key.removeprefix("hp_")=="guarded" and ret==5451365:value=guard_raw(71)
+                    elif finish and site[1]=="BATTLE_Attack" and ret==5464478:
+                        assert base_key.startswith("critical_death_")
+                        value=guard_raw(int(base_key.rsplit("_",1)[1]))
                     else:value=0
                     rng.append({"site":ret,"function":site[1],"raw":value})
                 else:
@@ -336,7 +344,7 @@ def derive(workdir,*,follow_hp=False,follow_tail=False,follow_finish=False):
         cpu.context_restore(saved)
         for a,b in old.items():cpu.mem_write(a,b)
         cpu.mem_unmap(frame,size)
-    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r7" if follow_finish else "stoneage.pet.recovered25.native_attack_seq.r6" if follow_tail else "stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
+    return {"schema":"stoneage.pet.recovered25.native_attack_seq.r8" if follow_finish else "stoneage.pet.recovered25.native_attack_seq.r6" if follow_tail else "stoneage.pet.recovered25.native_attack_seq.r5" if follow_hp else "stoneage.pet.recovered25.native_attack_seq.r4","source":receipt,"windows":windows,"symbol_inventory":symbol_inventory,
         "guard_constants":guard_constants,"guard_multipliers":guard_multipliers,
         "raw_rng_domain":[0,0x7fffffff],"damage_global_initial":damage_global_initial,
         "controlled_damage_modifier":1.0,

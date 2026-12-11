@@ -59,7 +59,7 @@ jobs:
           for k,v in r['windows'].items():print('SEQ_WINDOW',json.dumps({'name':k,**v},sort_keys=True))
           for v in r['cases']:print('SEQ_CASE',json.dumps(v,sort_keys=True))
           print('PET_ARCHIVE_META native-attack-seq',len(raw),hashlib.sha256(raw).hexdigest())
-          assert len(r['cases'])==36 and r['guard_matches']==12
+          assert len(r['cases'])==41 and r['guard_matches']==12
           assert r['seq_returns']==5
           cases={v['key']:v for v in r['cases']}
           assert cases['dodge_candidate']['result']==3 and cases['dodge_candidate']['damage']==0
@@ -77,8 +77,26 @@ jobs:
           assert r['cases'][:27]==prior['cases']
           finish=[v for v in r['cases'] if v.get('finish')]
           print('FINISH_SUMMARY',len(finish),sum(v['ultimate_matched'] for v in finish),sum(v['returned'] for v in finish))
-          assert len(finish)==9 and all(v['ultimate_matched'] for v in finish)
+          assert len(finish)==14 and all(v['ultimate_matched'] for v in finish)
           assert all(v['returned'] and not v['boundary'] and not v['error'] for v in finish)
+          assert hashlib.sha256(json.dumps(r['cases'][27:36],sort_keys=True).encode()).hexdigest()=='72ac490001c1cdbad6148bf998a1b1b8413f23ec4cfed6a0d4cfbe3070ed0d3f'
+          expected={'finish_tail_survive':(2,0,247,1,1),'finish_tail_exact':(3,0,247,0,0),'finish_tail_overkill':(3,0,247,0,0),'finish_tail_sleep':(2,0,247,253,1),'finish_tail_dodge':(32,0,0,500,1),'finish_direct_ultimate':(131,2,247,0,0),'finish_direct_below':(3,0,247,0,0),'finish_accum_ultimate':(67,1,247,0,0),'finish_accum_below':(3,0,247,0,0)}
+          for v in finish:
+              if v['key'] not in expected:continue
+              flag,ultimate,damage,hp,ret=expected[v['key']]
+              assert v['finish_flags']==[{'site':5463681,'flag':flag,'ultimate':ultimate,'damage':damage}],v['key']
+              assert v['result']==ret and v['hp_after']['8']==hp and v['battle_record_flag']==int(ultimate>0)
+              assert bytes.fromhex(v['output_hex'])==('PRE|rA|f%X|d%X|p0|'%(flag,damage)).encode()
+          import sys
+          sys.path[:0]=['.shared-governance']
+          from tools.stoneage_battle_core_model import BattleDeathUltimateInputs,resolve_battle_death_ultimate_override
+          for k,roll,abio in [('finish_critical_death_49',49,False),('finish_critical_death_50',50,False),('finish_abio_death',None,True)]:
+              v=cases[k];expected=resolve_battle_death_ultimate_override(BattleDeathUltimateInputs(base_ultimate_kind=v['sub_returns'][0]['result'],victim_kind='enemy',critical=not abio,abio=abio),critical_roll_1_100=roll)
+              assert v['finish_flags'][0]['ultimate']==expected.ultimate_kind and v['battle_record_flag']==int(expected.ultimate_kind>0),k
+              assert v['hp_after']['8']==0 and v['result']==0
+              assert sum(x['site']==5464478 for x in v['rng'])==int(expected.critical_roll_consumed),k
+          for k,damage in [('finish_critical_live',297),('finish_guard_live',123)]:
+              v=cases[k];assert v['hp_after']['8']==500-damage and v['result']==1 and v['finish_flags'][0]['damage']==damage,k
           PY
       - uses: actions/upload-artifact@v4
         if: always()
