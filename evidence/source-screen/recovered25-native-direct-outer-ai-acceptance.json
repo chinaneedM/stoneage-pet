@@ -1,0 +1,40 @@
+{
+  "schema": "stoneage.pet.recovered25.native_direct_outer_ai.acceptance.r1",
+  "date": "2026-12-11",
+  "governance": "60cc0436c5d707a268dd86b9a141eb7c315d29c5",
+  "pet_merge": "1dbd52ad82bea2c95042a2d02a9f179ad3bd7124",
+  "pr": 662,
+  "head": "89d4981afb37c5e9efeff2e3670a854db144814f",
+  "run": 48608306455,
+  "job": 149373304275,
+  "artifact": 16434292328,
+  "zip_path": "evidence/source-screen/recovered25-native-direct-outer-ai-r1.zip",
+  "zip_bytes": 2645,
+  "zip_sha256": "f94c87ab9887211d51e5850b3128059228cb77ad25a5b3ea4fa387f7a24d4850",
+  "zip_blob": "b3fbba28f44d65e9fba33689a2edee73fc640e44",
+  "member": "native-direct-outer-ai.json",
+  "member_bytes": 85557,
+  "member_sha256": "3240718244b450912886bc69b7b6e75ed0e98d006e5bff61acb44aee96d8c822",
+  "member_blob_calculated": "a9c26d79a8712862b3dff06f6ad843c61a0adaac",
+  "verification": "Actual ZIP CRC, SHA256 and member Git blob verified independently. All 96 final work and ordered target writes inspected.",
+  "result": {
+    "native_cases": 96,
+    "source_variants": [
+      1,
+      315,
+      1441
+    ],
+    "attack_cases": 48,
+    "guard_cases": 24,
+    "escape_cases": 24,
+    "single_no_target_preserved": 16,
+    "group_no_target_written": 32,
+    "group_no_target_enemy_side": 0,
+    "group_no_target_player_side": 10,
+    "group_immobile_target_written": 32
+  },
+  "limits": "Controlled outer fixture initializes output carrier to zero. Single direct no-target leaves old COM2; group writes opposing side base regardless mobility. No claim of untested scratch initialization or complete native turn.",
+  "next": "Use exact archived cases to compare direct COM2 policy; do not substitute scratch sentinel or blanket -1. Preserve group versus single wrapper distinction.",
+  "official_closures": 0,
+  "npc_locked": true
+}
