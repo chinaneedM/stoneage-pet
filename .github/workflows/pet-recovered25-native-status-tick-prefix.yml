@@ -141,7 +141,7 @@ jobs:
           assert c['barrier_self_restore_verified'] and c['barrier_cross_counter_restore_verified']
           assert not c['native_status_tick_verified'] and not c['active_status_ai_continuation_verified']
           assert c['new_admissions']==0 and c['official_closures']==0 and c['npc_locked']
-          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases','guarded_status_cases','post_status_index_cases','post_status_index_slice_cases','downstream_direct_call_inventory')},sort_keys=True))
+          print('TICK_SUMMARY',json.dumps({k:v for k,v in c.items() if k not in ('cases','inventory','expiry_output_cases','prolog','shared_counter_differential_cases','guarded_status_cases','post_status_index_cases','post_status_index_slice_cases','downstream_direct_call_inventory','outer_work_handoff_cases')},sort_keys=True))
           for v in c['cases']:print('TICK',json.dumps({k:v[k] for k in ('key','initial','returned','writes','boundary','error')},sort_keys=True))
           assert len(c['expiry_output_cases'])==7 and c['expiry_output_controlled_sink']
           assert c['expiry_output_returned_count']==7 and c['expiry_clear_output_count']==8
@@ -158,9 +158,25 @@ jobs:
               if not v['matched']:print('INDEX_MISMATCH',json.dumps(v,sort_keys=True))
           print('INDEX_SUMMARY',c['post_status_index_matches'],c['post_status_index_valid'],c['post_status_index_invalid'])
           for v in c['downstream_direct_call_inventory']:print('DOWNSTREAM',json.dumps(v,sort_keys=True))
+          assert len(c['outer_work_handoff_cases'])==86
+          for v in c['outer_work_handoff_cases']:
+              if not v['matched']:print('HANDOFF_MISMATCH',json.dumps(v,sort_keys=True))
+          print('HANDOFF_SUMMARY',c['outer_work_handoff_matches'],c['outer_work_handoff_returns'],c['outer_work_handoff_unique_states'],c['outer_work_handoff_source_records'])
           print('PET_ARCHIVE_META native-status-tick-prefix',len(raw),hashlib.sha256(raw).hexdigest())
           assert c['guarded_status_matches']==132 and c['guarded_status_returns']==49
           assert c['post_status_index_matches']==57 and c['post_status_index_valid']==50 and c['post_status_index_invalid']==5
+          assert c['outer_work_handoff_matches']==86 and c['outer_work_handoff_returns']==60
+          # Exact derived report transport through bounded log chunks; no source assets.
+          import base64,io,zipfile
+          stream=io.BytesIO()
+          with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_LZMA) as z:
+              z.writestr(zipfile.ZipInfo('native-status-tick-prefix.json',date_time=(1980,1,1,0,0,0)),raw,compress_type=zipfile.ZIP_LZMA)
+          packed=stream.getvalue()
+          with zipfile.ZipFile(io.BytesIO(packed)) as z:
+              assert z.testzip() is None and z.read('native-status-tick-prefix.json')==raw
+          encoded=base64.b64encode(packed).decode('ascii')
+          print('PET_TRANSPORT_META',len(packed),hashlib.sha256(packed).hexdigest(),hashlib.sha1(b'blob '+str(len(packed)).encode()+b'\0'+packed).hexdigest())
+          for i in range(0,len(encoded),2000):print('PET_TRANSPORT_CHUNK',i//2000,encoded[i:i+2000])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
