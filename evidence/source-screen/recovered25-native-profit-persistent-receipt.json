@@ -1,7 +1,7 @@
 {
   "schema": "stoneage.pet.native_profit_persistent_differential.receipt.r1",
   "date": "2026-12-11",
-  "status": "EXACT_BASELINE_AND_CANDIDATE_VERIFIED_PENDING_SHARED_ACCEPTANCE",
+  "status": "SHARED_ACCEPTED_PET_FINAL_ARCHIVE_PENDING",
   "pet": {
     "pr": 720,
     "head": "437db782577c82a45c5413b357605016e6b215cc",
@@ -15,7 +15,16 @@
     "baseline": "cb52c62facd214b8dba31c7b8eb55eea77fbc216",
     "candidate": "a126b8eb619b88cf9365eec7cd90b36ee3bb1dc3",
     "candidate_tree": "a37bc42824fbabc0210c9685d37a1f410b3b61af",
-    "production_dependency_activated": false
+    "production_dependency_activated": false,
+    "integration": {
+      "status": "ACCEPTED",
+      "merge": "19185c903b62b54c373e958d32dc1cc32dc0dd59",
+      "tree": "a37bc42824fbabc0210c9685d37a1f410b3b61af",
+      "tree_matches_candidate": true,
+      "exact_head_workflows_success": 37,
+      "region_run": 48772724154,
+      "retained_pet_regression_run": 48772730270
+    }
   },
   "source": {
     "r3_sha256": "be980afb36ed43058e618ae68182693ff23e6c31fc2ef453b380062ddeadd304",
@@ -41,13 +50,18 @@
     "member_sha256": "9e452ba54936ea20d518a81527ffaf398eaaf8f574b54c563fdff817da7a1118",
     "member_crc32": "23286757",
     "member_git_blob": "5c58ee9fa1ef6f7325d263c80d1b1f1c4c160eea",
-    "report_path": "evidence/source-screen/recovered25-native-profit-persistent-candidate.json",
+    "report_path": "evidence/source-screen/recovered25-native-profit-persistent-repaired.json",
     "matched": 8,
     "mismatched": 0
   },
   "download_verified": true,
   "scope": "Eight actual persistent side0 slot5 ordinary no-item no-ride direct pet kill cases with initial hidden AI zero. Five no-risk baseline mismatches exclusively pending AI; candidate forwards existing flag, EXP/HP/death processed unchanged. Pending delta not final clamped hidden AI or display loyalty; no pet whole-scan admission. Native side1 remains evidence-only; modern slots fixed side0. No item/ride/ultimate changes.",
-  "next": "Verify exact shared #823 checks and merge tree, then PET #720 final archive acceptance. Native item routing to paired owner, multi-recipient and full settlement remain open. PET ACTIVE NPC LOCKED.",
+  "next": "Verify renamed final archive and exact-head differential/evidence integrity, then merge PET #720. Prioritize native item routing to paired owner and recipient EXP, then constrained persistent integration. PET ACTIVE NPC LOCKED.",
   "official_closures": 0,
-  "npc_locked": true
+  "npc_locked": true,
+  "archive_naming_correction": {
+    "failed_run": 48773246515,
+    "job": 149942505227,
+    "cause": "Report suffix -candidate.json reserved by tracked-source preflight for archive candidate plans; report lacks preflight key. Rename same exact blob to -repaired.json, no changes to validator or report bytes."
+  }
 }
