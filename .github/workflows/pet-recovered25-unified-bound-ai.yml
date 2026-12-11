@@ -141,6 +141,8 @@ jobs:
           assert r['native_direct_commit_checks']==96
           assert r['direct_active_status_rounds']==27 and len(r['direct_active_status_episodes'])==9
           assert r['explicit_immobility_adapter_round_matches']==27 and len(r['explicit_immobility_adapter_negative_checks'])==6
+          assert r['successful_skill_status_rounds']==27 and len(r['successful_skill_status_episodes'])==9
+          assert len(r['refused_skill_status_rejection_controls'])==4
           assert r['production_active_status_rejection_controls']==9 and not r['active_status_ai_continuation_verified']
           assert not r['production_coordinator_changed'] and not r['original_full_round_executed']
           print(json.dumps(r,sort_keys=True))
