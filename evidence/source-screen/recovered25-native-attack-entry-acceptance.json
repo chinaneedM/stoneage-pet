@@ -1,0 +1,78 @@
+{
+  "schema": "stoneage.pet.recovered25.native_attack_entry.acceptance.r1",
+  "date": "2026-12-11",
+  "pr": 705,
+  "accepted_head": "5db5d983ff6cfb9cb2d239d04723c7048c5ed78a",
+  "merge": "ee43bfa59cc7af8e262cb1545cf2c4bce099c79e",
+  "run": 48746380407,
+  "job": 149850923250,
+  "artifact": {
+    "id": 16500234759,
+    "zip_bytes": 14450,
+    "zip_sha256": "5084a5d701c949ac3dc2e4fc9eda02bfaabfbf5351b2e151d2c80f1470e944a9",
+    "member": "native-target-adjust.json",
+    "member_bytes": 298224,
+    "member_sha256": "e688d28705310a84468f3c46c14bc1b25f36c7623e923939c764b52d007b94ce",
+    "member_crc32": "aa371787",
+    "member_git_blob": "311d8f502abf66106b8a7c9b4bc3b46b943b0cb2",
+    "download_verified": true,
+    "raw_report_path": "evidence/source-screen/recovered25-native-target-adjust-r3.json"
+  },
+  "source": {
+    "exe_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+    "member_range_bytes": 606047,
+    "full_archive_verified_this_run": false,
+    "skill_loader_executed_this_run": false,
+    "attack_body_sha256": "91bf1224c79d0de99b5bf6655d34e554e82349d7b584ce9712ff1d3f26a51025",
+    "attackseq_entry": 5449520,
+    "attackseq_call_site": 5462202
+  },
+  "findings": {
+    "caller_cases": 6,
+    "caller_matches": 6,
+    "direct_cases": 14,
+    "direct_matches": 14,
+    "actual_attackseq_entries": 8,
+    "early_rejection_returns": 12,
+    "caller_retargeted_valid": 4,
+    "caller_kept_valid": 2,
+    "retained_target_cases": 22,
+    "retained_caller_cases": 10,
+    "prior_rows_exactly_equal": true,
+    "caller_output_hex_by_side": {
+      "0": "42487c61307c",
+      "1": "42487c61417c"
+    },
+    "controlled_fields": {
+      "work126": 0,
+      "work145": 0,
+      "work192": -1,
+      "work38": 0,
+      "work39": 0,
+      "work40": 0
+    },
+    "caller_ready_fixture": {
+      "command": 1,
+      "weapon_type": 0,
+      "attack_flg": 1
+    },
+    "attackseq_initial_parameters": {
+      "damage": 0,
+      "guardian": -1,
+      "option": 0
+    }
+  },
+  "attempts": [
+    {
+      "head": "0f6f55e9cb86e7be76103797eee273765df5a905",
+      "run": 48746098454,
+      "conclusion": "failure",
+      "cause": "6 caller cases stopped at unbound getter field145; 2 live direct attack cases stopped at field38. All 12 early returns and earlier 22+10 regressions passed. Explicit ordinary no-effect controls added; no claim about field semantic identity."
+    }
+  ],
+  "scope": "Same native CPU actual caller TargetAdjust and BATTLE_Attack, native HP and index checks, actual prefix output buffer append with controlled formatting/copy, controlled actor work/character accessors. Six caller paths reach original AttackSeq call boundary; two live direct controls likewise. Actual AttackSeq body, hit/critical/damage, HP change, uninterrupted prior AI/status and full round not executed. No production expansion.",
+  "verification": "Independently downloaded exact ZIP; validated CRC/SHA256 and all 20 routes, eight exact AttackSeq actor/target args, 12 actual returns, output bytes/cursor, and exact equality of previous 22/10 native rows; reconstructed exact full derived JSON from CI logs with Git blob equal to locally hashed original member.",
+  "next": "Advance actual BATTLE_AttackSeq body under ordinary no-effect controlled actor and defender attributes; trace native hit/dodge/critical/guard inputs, compare actual results to already validated shared ordinary damage model. Prefer full calculation or material dependency, not more entrance cases. Use exact executable member recovery where skill table not required; do not claim full archive replay. Keep PET active, NPC locked and production skill refusal gate.",
+  "official_closures": 0,
+  "npc_locked": true
+}
