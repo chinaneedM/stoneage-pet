@@ -10,7 +10,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cached=None):
+def derive(workdir, *, extended=False, pve=False, follow=False, items=False, overflow=False, cached=None):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -132,6 +132,18 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
                 scenarios.append((key,0,side*10,0,0));extra[key]=(1,20)
                 pve_cases[key]=(side,1,0);follow_cases[key]=0
                 item_cases[key]={"slots":[0,5],"count":2,"raw_rng":raw_rng}
+    if overflow:
+        # Full and sparse owner buffers; record native behavior, not a presumed replacement rule.
+        for side in (0,1):
+            for slot in (0,5):
+                for initial in ([201,202,203],[201,-1,203]):
+                    for raw_rng in (0,0x7fffffff):
+                        label='full' if -1 not in initial else 'sparse'
+                        key=f"overflow_side{side}_slot{slot}_{label}_rng{raw_rng}"
+                        scenarios.append((key,0,side*10+slot,0,0))
+                        extra[key]=(1 if slot==0 else 3,20)
+                        pve_cases[key]=(side,1,slot);follow_cases[key]=0
+                        item_cases[key]={"slots":[slot],"count":2,"raw_rng":raw_rng,"initial_loot":initial}
     rows=[]
     for key,idx,recipient,hp,flag in scenarios:
         cpu.context_restore(saved);cpu.mem_write(FIX,bytes(SIZE))
@@ -158,6 +170,9 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             for i,slot in enumerate(item_case["slots"]):put(LIST+4*i,player_side*10+slot)
             put(LIST+4*len(item_case["slots"]),-1)
             item_inventory={5+i:101+i for i in range(item_case["count"])}
+            if "initial_loot" in item_case:
+                addr=BATTLE+player_side*372+172
+                for offset,value in zip((24,28,32),item_case["initial_loot"]):put(addr+offset,value)
         def loot_buffer(slot):
             addr=BATTLE+player_side*372+172+36*slot
             return [signed(read(addr+offset)) for offset in (24,28,32)]
@@ -338,13 +353,14 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, cac
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True)
-    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--baseline",type=Path)
+    p.add_argument("--extended",action="store_true");p.add_argument("--pve",action="store_true");p.add_argument("--follow",action="store_true");p.add_argument("--items",action="store_true");p.add_argument("--overflow",action="store_true");p.add_argument("--baseline",type=Path)
     a=p.parse_args()
+    if a.overflow:a.items=True
     cached=acquire(a.work)
     if a.baseline:
         baseline=derive(a.work,cached=cached)
         a.baseline.write_text(json.dumps(baseline,sort_keys=True)+"\n")
-    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,cached=cached)
+    r=derive(a.work,extended=a.extended or a.pve or a.follow or a.items,pve=a.pve or a.follow or a.items,follow=a.follow or a.items,items=a.items,overflow=a.overflow,cached=cached)
     if a.baseline:
         assert r["cases"][:10]==baseline["cases"]
     if a.pve or a.follow or a.items:
@@ -362,5 +378,14 @@ if __name__=="__main__":
            "exe_sha256":r["exe_sha256"],"prior_r4_sha256":hashlib.sha256(prior_raw).hexdigest(),
            "retained_rows":77,"cases":r["cases"][77:],
            "scope":"Original AddExpItem with controlled external inventory accessor, item validity, owner field, fd bound, detach and raw CRT RNG. Native routing writes and reward/death body, no inventory delivery, overflow or full game. NPC locked.",
+           "official_closures":0,"npc_locked":True}
+    if a.overflow:
+        prior_raw=Path("evidence/source-screen/recovered25-native-item-routing-r1.json").read_bytes()
+        prior=json.loads(prior_raw)
+        assert json.loads(json.dumps(r["cases"][:12],sort_keys=True))==prior["cases"]
+        r={"schema":"stoneage.pet.recovered25.native_item_overflow_probe.r1","source":r["source"],
+           "exe_sha256":r["exe_sha256"],"prior_item_sha256":hashlib.sha256(prior_raw).hexdigest(),
+           "retained_rows":89,"cases":r["cases"][12:],
+           "scope":"Full/sparse owner battle loot buffers, two drops, both sides and recipient types; native return or first unqualified external boundary. No assumed replacement/discard, final inventory delivery, or production admission.",
            "official_closures":0,"npc_locked":True}
     print(json.dumps(r,sort_keys=True))
