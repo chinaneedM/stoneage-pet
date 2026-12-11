@@ -215,8 +215,11 @@ def derive(data, setup, exe):
                 if cmd==BATTLE_COM_ESCAPE:
                     # Successful departure removes the actor's runtime
                     # instead of persisting an inactive zero counter.
-                    assert expected==0 and pid in result.after.battle_exited_participant_ids
-                    assert pid not in result.after.base_status_runtime_by_participant_id
+                    assert expected==0 and pid in result.round.escaped_participant_ids
+                    assert pid not in {e.participant_id for e in result.after.session.enemies}
+                    assert all(pid not in m for m in (result.after.base_status_runtime_by_participant_id,
+                        result.after.slots,result.after.hp_by_participant_id,result.after.escape_count_by_participant_id))
+                    assert pid not in result.after.battle_exited_participant_ids
                 else:
                     assert getattr(result.after.base_status_runtime_by_participant_id[pid].status,name)==max(0,expected-1)
                 assert dict(state.hp_by_participant_id)==before and getattr(state.base_status_runtime_by_participant_id[pid].status,name)==expected
