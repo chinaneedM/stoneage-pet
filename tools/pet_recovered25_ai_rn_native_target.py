@@ -98,6 +98,11 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             for label in ("BATTLE_IsCharge","BATTLE_CanMoveCheck"):
                 fixture_entries[entry(label)]=label
             assert struct.unpack("<I",bytes(loaded_cpu.mem_read(5829056+4,4)))[0]==normal
+            if any(c.get("outer",{}).get("native_status_fields") is not None for c in skill_cases.values()):
+                move_entry=entry("BATTLE_CanMoveCheck")
+                assert move_entry==5376080
+                assert sha256(bytes(loaded_cpu.mem_read(move_entry,192))).hexdigest()=="a4fde3612b86af397e022aa852d38c97669a621b0d4ed908f6ab5ebbca54316c"
+                admitted[move_entry]=5376272
     import_entries={}
     if libc_adapters:
         import pefile
@@ -152,7 +157,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             cpu=loaded_cpu
             cpu.mem_write(SCRATCH,bytes(SIZE))
         work={};skill_trace=[];use_returns=[]
-        outer_trace=[];normal_calls=[];saved_globals={}
+        outer_trace=[];normal_calls=[];saved_globals={};mobility_calls=[];mobility_reads=[]
         active_entry_base=entry_base
         cpu.mem_write(TEXT,text.encode("ascii")+b"\0")
         cpu.mem_write(TAG,tag.encode("ascii")+b"\0")
@@ -184,6 +189,12 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             function=entry("BATTLE_ai_"+outer["function"])
             args=(1,0,side,2) if outer["function"]=="one" else (0,side,2)
             work.update({int(k):v for k,v in outer["initial_work"].items()})
+            status_fields=outer.get("native_status_fields")
+            if status_fields is not None:
+                assert outer["function"]=="all" and set(status_fields)<={"42","43","44","49"}
+                assert all(type(v) is int and 0<=v<=3 for v in status_fields.values())
+                work.update({int(k):v for k,v in status_fields.items()})
+        else:status_fields=None
         cpu.mem_write(SP,struct.pack("<"+"I"*(len(args)+1),STOP,*args))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         if fpcw is not None:cpu.reg_write(UC_X86_REG_FPCW,fpcw)
@@ -247,7 +258,17 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
                 machine.emu_stop();return
             if address==rn_reader_site+5:
                 rn_reader_returns.append(machine.reg_read(UC_X86_REG_EAX))
-            if address in fixture_entries:
+            if status_fields is not None and address==5376080:
+                sp=machine.reg_read(UC_X86_REG_ESP)
+                ret,who=struct.unpack("<2I",bytes(machine.mem_read(sp,8)))
+                if ret!=5532944 or who!=1:
+                    boundary.append({"kind":"native_mobility_abi_mismatch","arguments":[ret,who]})
+                    machine.emu_stop();return
+                mobility_calls.append({"return_site":ret,"actor":who})
+            if status_fields is not None and address==5532944:
+                for v in mobility_calls:
+                    if "eax" not in v:v["eax"]=machine.reg_read(UC_X86_REG_EAX)
+            if address in fixture_entries and not (status_fields is not None and address==5376080):
                 try:
                     name=fixture_entries[address]
                     sp=machine.reg_read(UC_X86_REG_ESP)
@@ -255,9 +276,16 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
                     in_normal=normal<ret<static["normal_ai_window"]["end"]
                     in_skill=loaded_skill_session is not None and any(entry(n)<ret<admitted[entry(n)] for n in skill_functions)
                     in_outer=outer is not None and function<ret<admitted[function]
-                    if not (in_normal or in_skill or in_outer):
+                    in_mobility=status_fields is not None and ret in (5376124,5376178,5376218,5376258)
+                    if not (in_normal or in_skill or in_outer or in_mobility):
                         raise ValueError("fixture call outside original normal AI or admitted skill/outer")
-                    if in_outer:
+                    if in_mobility:
+                        field_by_site={5376124:42,5376178:44,5376218:43,5376258:49}
+                        if name!="CHAR_getWorkInt" or argv[2:]!=[1,field_by_site[ret]]:
+                            raise ValueError("native mobility getter mismatch")
+                        result=work.get(argv[3],0)
+                        mobility_reads.append({"field":argv[3],"value":result,"return_site":ret})
+                    elif in_outer:
                         if name=="CHAR_getWorkInt" and ret in (5532390,5533738) and argv[2:]==[1,84]:
                             result=1
                         elif name=="CHAR_CHECKINDEX" and ret==5532346:
@@ -391,7 +419,7 @@ def derive(archive,exe,enemy_path,*,libc_adapters=True,loaded_skill_session=None
             result.update(skill_id=skill_id,skill_slot=skill_slot,skill_work_writes=skill_trace,use_calls=use_returns)
         if outer is not None:
             result.update(outer=outer,outer_work_writes=outer_trace,normal_calls=normal_calls,
-                          final_work=work)
+                          final_work=work,native_mobility_calls=mobility_calls,native_mobility_reads=mobility_reads)
         return result
     if loaded_skill_session is not None:
         outcomes={}

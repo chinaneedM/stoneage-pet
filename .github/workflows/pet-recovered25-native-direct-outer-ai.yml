@@ -126,17 +126,18 @@ jobs:
           test "${#files[@]}" = 1
           server="$(dirname "${files[0]}")"
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_direct_outer_ai --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --data "$server/data" --setup "$server/setup.cf" >/tmp/derived/native-direct-outer-ai.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python3 -m tools.pet_recovered25_native_direct_outer_ai --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --data "$server/data" --setup "$server/setup.cf" --native-status >/tmp/derived/native-direct-outer-ai.json
           python3 - <<'PY'
           import hashlib,json,base64
           from pathlib import Path
           raw=Path('/tmp/derived/native-direct-outer-ai.json').read_bytes()
           c=json.loads(raw)
-          assert c['case_count']==96 and c['actual_native_outer_execution']
+          assert c['case_count']==132 and c['actual_native_outer_execution']
           print('DIRECT_OUTER_SUMMARY',json.dumps({k:v for k,v in c.items() if k!='cases'},sort_keys=True))
           for k in c['mismatches'][:6]:
               print('MISMATCH',k,json.dumps(c['cases'][k],sort_keys=True))
           print('PET_ARCHIVE_META native-direct-outer-ai',len(raw),hashlib.sha256(raw).hexdigest())
+          assert c['matches']==132 and c['native_status_case_count']==36 and c['native_status_matches']==36
           PY
       - uses: actions/upload-artifact@v4
         with:
