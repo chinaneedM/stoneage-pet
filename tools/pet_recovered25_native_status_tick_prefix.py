@@ -34,25 +34,38 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
             refs.append({"site":ins.address,"return":ins.address+ins.size,"target":target,"names":names})
         inventory[name]=refs
     allowed_names={"CHAR_getWorkInt","CHAR_setWorkInt","CHAR_getInt","CHAR_CHECKINDEX",
-        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset"}
+        "BATTLE_getRidePet","BATTLE_Index2No","BATTLE_No2Index","memset","sprintf","strncat"}
     fixtures={}
     for target in set(sites.values()):
         names={n.lstrip("_") for n in obs.names.get(target,())}&allowed_names
         if len(names)==1:fixtures[target]=next(iter(names))
     STOP=STACK+0x80;SP=STACK+0x1e000;actor=7
-    # Capture actual prolog and caller argument setup. StatusSeq may use
-    # more than the descendant's one-argument signature.
+    # Verified register ABI: actor arrives in EAX.
     prolog=[[q.address,q.mnemonic,q.op_str] for q in cs.disasm(bytes(cpu.mem_read(lo,160)),lo)]
     assert [5386246,"mov","edi, eax"] in prolog and [5386306,"mov","dword ptr [esp], edi"] in prolog
     saved=cpu.context_save();stack=bytes(cpu.mem_read(STACK,0x20000))
     def signed(v):return struct.unpack("<i",struct.pack("<I",v&0xffffffff))[0]
-    def run(key,initial):
+    def run(key,initial,*,allow_expiry_output=False):
         cpu.context_restore(saved);cpu.mem_write(STACK,stack)
         cpu.mem_write(SP,struct.pack("<2I",STOP,0))
         cpu.reg_write(UC_X86_REG_ESP,SP);cpu.reg_write(UC_X86_REG_EBP,0)
         cpu.reg_write(UC_X86_REG_EAX,actor);cpu.reg_write(UC_X86_REG_EFLAGS,2)
         work={1:0,3:1,4:5,**initial}
-        boundary=[];reads=[];writes=[];calls=[]
+        saved_globals={}
+        if allow_expiry_output:
+            # Reuse the accepted outer-AI battle entry layout. Native
+            # StatusSeq inlines Index2No; a fake getter is insufficient.
+            battle=STACK+0x4000
+            for side in (0,1):
+                off=battle+side*372
+                cpu.mem_write(off+160,struct.pack('<II',0,0))
+                for slot in range(10):
+                    who=actor if side==0 and slot==0 else -1
+                    cpu.mem_write(off+172+36*slot,struct.pack('<i8I',who,*([0]*8)))
+            for address,value in ((33752080,1),(33757840,battle)):
+                saved_globals[address]=bytes(cpu.mem_read(address,4))
+                cpu.mem_write(address,struct.pack('<I',value))
+        boundary=[];reads=[];writes=[];calls=[];output=[]
         def reject(m,kind,**kw):
             boundary.append({"kind":kind,**kw});m.emu_stop()
         def hook(m,addr,size,_):
@@ -63,8 +76,35 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
                 name=fixtures[addr]
                 if sites.get(ret)!=addr:
                     reject(m,"unadmitted_call_site",site=ret,name=name);return
+                if name in ("sprintf","strncat") and not allow_expiry_output:
+                    reject(m,"unadmitted_code",address=addr,names=sorted(obs.names.get(addr,())))
+                    return
                 try:
-                    if name=="memset":
+                    if name=="sprintf":
+                        dst,format_ptr,defno,status=args[:4]
+                        fmt=obs.cstr(format_ptr,64)
+                        output.append({"name":name,"site":ret,"format_hex":fmt.hex(),
+                            "destination":dst,"defno":defno,"status":status})
+                        # Admit only the previously verified BadStatusString
+                        # protocol, with exactly controlled slot 0, expiry 0.
+                        if format_ptr!=0x5a7012 or fmt!=b"BM|%X|%X|" or defno!=0 or status!=0:
+                            raise ValueError("unadmitted status output format")
+                        if not STACK<=dst or dst+8>STACK+0x20000:
+                            raise ValueError("unadmitted output stack range")
+                        payload=b"BM|0|0|"
+                        m.mem_write(dst,payload+b"\0");value=len(payload)
+                    elif name=="strncat":
+                        dst,src,count=args[:3]
+                        # The real global protocol buffer is not mutated in
+                        # this controlled sink. Record exact append bytes.
+                        if dst!=0x2030440 or count!=0x400 or not STACK<=src<STACK+0x20000:
+                            raise ValueError("unadmitted append sink")
+                        payload=obs.cstr(src,64)
+                        if payload!=b"BM|0|0|":raise ValueError("unadmitted append payload")
+                        output.append({"name":name,"site":ret,"destination":dst,
+                            "payload_hex":payload.hex(),"mode":"controlled_sink"})
+                        value=dst
+                    elif name=="memset":
                         dst,byte,count=args[:3]
                         if addr!=5615456 or count>4096 or not STACK<=dst or dst+count>STACK+0x20000:
                             raise ValueError("unadmitted stack memset")
@@ -113,9 +153,10 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         except Exception as e:error=type(e).__name__+": "+str(e)
         finally:
             for x in hooks:cpu.hook_del(x)
+            for address,raw in saved_globals.items():cpu.mem_write(address,raw)
         return {"key":key,"initial":initial,"returned":cpu.reg_read(UC_X86_REG_EIP)==STOP and not boundary and error is None,
             "eax":signed(cpu.reg_read(UC_X86_REG_EAX)),"reads":reads,"writes":writes,"calls":calls,
-            "final_work":work,"boundary":boundary,"error":error}
+            "final_work":work,"boundary":boundary,"error":error,"output":output,"controlled_battle_entry":allow_expiry_output}
     cases=[run(k,v) for k,v in (
         ("none",{}),("barrier1",{49:1}),("barrier2",{49:2}),("barrier3",{49:3}),
         ("paralysis1",{42:1}),("paralysis2",{42:2}),
@@ -146,7 +187,68 @@ def continuation(cpu,obs,window,skills,records,ptr,stride):
         else:assert not v["boundary"]
         for w in v["writes"]:
             assert w["site"] in (5386558,5386740,5386824,5386908)
-    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r2",
+    expiry_cases=[run(k,v,allow_expiry_output=True) for k,v in (
+        ("barrier1",{49:1}),("paralysis1",{42:1}),
+        ("paralysis2_barrier1",{42:2,49:1}),
+        ("barrier2_weaken1",{49:2,47:1}),
+        ("barrier1_weaken1",{49:1,47:1}),
+        ("barrier1_weaken2",{49:1,47:2}),
+        ("paralysis1_barrier2",{42:1,49:2}))]
+    # Compare the actual returned native cases to the EXISTING shared
+    # deterministic primitives; do not introduce a second production model.
+    from tools.stoneage_battle_status_model import BaseBattleStatusState,BaseStatusTickInputs,resolve_base_status_tick
+    from tools.stoneage_barrier_model import resolve_barrier_self_tick
+    from tools.stoneage_weaken_model import resolve_weaken_self_tick
+    names={42:"paralysis",43:"sleep",44:"stone"}
+    differential=[]
+    for v in [x for x in cases if x["returned"]]+expiry_cases:
+        assert v["returned"] and not v["boundary"] and v["error"] is None
+        initial=v["initial"]
+        assert set(initial)<=set(names)|{47,49}
+        before=BaseBattleStatusState(**{n:initial.get(f,0) for f,n in names.items()})
+        w0=initial.get(47,0);b0=initial.get(49,0)
+        common=resolve_base_status_tick(BaseStatusTickInputs(hp=100,status=before,
+            weaken_freeze_active=w0>0,barrier_freeze_active=b0>0))
+        weak=resolve_weaken_self_tick(w0,barrier_active_at_visit=b0>0)
+        barrier=resolve_barrier_self_tick(b0,weaken_active_at_visit=weak.counter_after>0)
+        projected={f:getattr(common.status_after,n) for f,n in names.items()}
+        projected.update({47:weak.counter_after,49:barrier.counter_after})
+        expired=[f for f,n in names.items() if n in common.expired_statuses]
+        expired.extend([47] if weak.expired else [])
+        expired.extend([49] if barrier.expired else [])
+        assert all(v["final_work"].get(f,0)==cnt for f,cnt in projected.items())
+        suppressed=not common.can_move_before_decrement or b0>0
+        assert v["final_work"][3]==(0 if suppressed else 1)
+        # Independent write-order check with mutable storage, rather than
+        # the shared model's final-counter projection alone.
+        work=dict(initial);expected=[(3,0,5386558)] if suppressed else []
+        local_expiry=[]
+        for field in (42,43,44,47,49):
+            cnt=work.get(field,0)
+            if cnt<=0:continue
+            cnt-=1;work[field]=cnt;expected.append((field,cnt,5386740))
+            for guard,site in ((47,5386824),(49,5386908)):
+                if work.get(guard,0)>0:
+                    work[field]=cnt+1;expected.append((field,cnt+1,site))
+            if cnt==0:local_expiry.append(field)
+        assert expired==local_expiry
+        assert [(w["field"],w["value"],w["site"]) for w in v["writes"]]==expected
+        assert len(v["output"])==2*len(expired)
+        for j in range(0,len(v["output"]),2):
+            a,b=v["output"][j:j+2]
+            assert a["name"]=="sprintf" and a["site"]==5389640
+            assert a["defno"]==0 and a["status"]==0 and a["format_hex"]=="424d7c25587c25587c"
+            assert b["name"]=="strncat" and b["site"]==5389665 and b["payload_hex"]=="424d7c307c307c"
+        differential.append({"key":v["key"],"final_counters":projected,
+            "local_expired_fields":expired,"command_suppressed":suppressed,
+            "clear_messages":len(expired),"exact_ordered_writes":True})
+    assert len(differential)==15 and sum(v["clear_messages"] for v in differential)==8
+    return {"schema":"stoneage.pet.recovered25.native_status_tick_prefix.r4",
+        "shared_counter_differential_verified":True,"shared_counter_differential_cases":differential,
+        "expiry_exact_ordered_writes_verified":True,"expiry_clear_output_count":8,
+        "expiry_output_cases":expiry_cases,
+        "expiry_output_returned_count":sum(v["returned"] for v in expiry_cases),
+        "expiry_output_controlled_sink":True,
         "exact_ordered_write_prefix_verified":True,
         "native_returned_nonexpiration_cases":8,"expiration_format_boundary_cases":4,
         "barrier_self_restore_verified":True,"barrier_cross_counter_restore_verified":True,
