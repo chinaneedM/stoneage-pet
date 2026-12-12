@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_getexpgold.py'
+      - 'tools/pet_recovered25_payout_compliance_audit.py'
       - '.github/workflows/pet-recovered25-native-getexpgold.yml'
 permissions:
   contents: read
@@ -38,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage >/tmp/derived/native-getexpgold.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage --audit-compliance /tmp/derived/payout-compliance.json >/tmp/derived/native-getexpgold.json
           python - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
@@ -81,6 +82,41 @@ jobs:
           print('GOLD_WRITE_MATCHES',len(live))
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           PY
+      - name: Check paired caller returns and empty-slot controls
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json
+          from collections import Counter
+          from pathlib import Path
+          raw = Path("/tmp/derived/payout-compliance.json").read_bytes()
+          report = json.loads(raw)
+          rows = report["cases"]
+          print("HANDOFF_META",len(raw),hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(raw),3000):
+              print("HANDOFF_PAYLOAD",i,base64.b64encode(raw[i:i+3000]).decode())
+          for selector in (0,4,-1):
+              batch = [r for r in rows if r["selector"] == selector]
+              print("HANDOFF_GROUP",selector,Counter((str(r["boundary"]),r["actor_writes"],r["steps"]) for r in batch))
+              assert len(batch) == len({r["key"] for r in batch}) == 18
+              for r in batch:
+                  assert r["same_cpu"] and r["caller_row_matched"]
+                  assert r["whole_actor_pool_matches"] and r["whole_image_matches"]
+                  assert r["battle_and_item_pool_unchanged"] and r["gold_after"] == r["gold_entry"]
+                  assert r["global_writes"] == 22 and r["field87_sites"], r
+                  if selector == -1:
+                      assert r["return_observed"] and r["return_value"] == 1 and r["slots"] == [], r
+                      assert r["boundary"] == [{"kind":"before_status_call","site":report["status_call"]}]
+                  else:
+                      assert not r["return_observed"] and r["slots"] == [selector], r
+                      assert r["boundary"] == [{"kind":"unqualified_actor_read","actor":-1,"field":2,"site":4428759}], r
+          assert not report["full_native_payout"] and report["official_closures"] == 0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: payout-compliance
+          path: /tmp/derived/payout-compliance.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
