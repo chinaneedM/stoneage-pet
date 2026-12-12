@@ -1,9 +1,8 @@
 """Observe exact recovered25 player compliance on controlled raw records.
 
-Previous capture/quest native compliance evidence is pet-specific. Reuse
-read-only native helper windows and admit the exact observed work setter; new player side effects
-are bounded to selected actor work fields and HP/MP. Stop at other writes,
-unknown code or I/O. Do not simulate compliance or presume stat formulas.
+Keep the prior actor and empty-equipment evidence, including the stopped
+second-store replay. Admit direct post-equipment calls only at their
+recorded sites. Stop on unknown code or effects. No formula substitutes.
 """
 import argparse,hashlib,json,struct
 from collections import defaultdict
@@ -70,6 +69,20 @@ def derive(work):
         assert old["boundary"][0]["names"]==["ITEM_equipEffect"]
     equip=window("ITEM_equipEffect");assert equip[0]==0x4fa990
     allowed["ITEM_equipEffect"]=equip
+    r5_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r5.json").read_bytes()
+    assert hashlib.sha256(r5_raw).hexdigest()=="35a8077b4cbed01b8cdc41b1114da7afb3e05569ca2c0c89bb935c5011536a04"
+    r5=json.loads(r5_raw)
+    assert len(r5["cases"])==6 and r5["returns"]==0
+    for old in r5["cases"]:
+        b,=old["boundary"]
+        assert b["address"]==0x4faef0 and b["names"]==["Other_DefcharWorkInt"]
+        assert b["return_site"]==4427935 and b["args"][0]==old["actor"]
+    # R5 direct caller plus the same member's integer setter (GetExpGold R6)
+    # and empty roster getter (starter grant). Never substitute a call result.
+    direct={0x4faef0:"Other_DefcharWorkInt",0x42dcf0:"CHAR_setInt",0x42ea10:"CHAR_getCharPet"}
+    for address,name in direct.items():
+        allowed[name]=window(name)
+        assert allowed[name][0]==address
     reader=Uc(UC_ARCH_X86,UC_MODE_32);map_image(reader,raw)
     cs=Cs(CS_ARCH_X86,CS_MODE_32);cs.detail=True
     contracts={}
@@ -79,6 +92,10 @@ def derive(work):
                 "names":sorted(labels[v.operands[0].imm])} for v in ins
                 if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM]
         contracts[k]={"start":lo,"end":hi,"body_sha256":hashlib.sha256(body).hexdigest(),"calls":calls}
+    assert all(contracts[k]==v for k,v in r5["contracts"].items())
+    assert all(contracts["CHAR_setInt"][k]==prior["gold_setter_contract"][k] for k in ("start","end","body_sha256"))
+    calls={c["site"]:c for c in r5["contracts"][root]["calls"] if c["target"] in direct}
+    assert {c["target"] for c in calls.values()}==set(direct)
     r3_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r3.json").read_bytes()
     assert hashlib.sha256(r3_raw).hexdigest()=="16b6b61725ea1cba9e13d4fdf88b0e12dcb1f746a8ac24311a0cbc367f7632d9"
     r3=json.loads(r3_raw)
@@ -181,11 +198,41 @@ def derive(work):
             for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
             boundary=[];writes=[];trace=[];error=None;global_writes=[];image_at_boundary=[]
             image_before=bytes(cpu.mem_read(image_base,image_size))
-            predictions=[];global_reads=[];loop_exit=[]
+            predictions=[];global_reads=[];loop_exit=[];post_calls=[]
+            old5,=[v for v in r5["cases"] if v["actor"]==actor and v["variant"]==variant]
             def observe_read(m,access,a,n,v,_):
                 if a<limit and a+n>GADDR:
                     global_reads.append({"address":a,"size":n,"pc":m.reg_read(UC_X86_REG_EIP)})
             def hook(m,a,n,_):
+                if a in direct:
+                    cur=m.reg_read(UC_X86_REG_ESP)
+                    call=calls.get(trace[-1])
+                    args=[read(cur+4*i) for i in range(1,6)]
+                    valid=call and call["target"]==a and call["return"]==read(cur)
+                    if a==0x4faef0:
+                        valid=valid and not post_calls and args==old5["boundary"][0]["args"]
+                        # Compare the exact R5 stopping state before taking a new step.
+                        checkpoint=bytearray(before)
+                        for w in old5["changed_words"]:
+                            assert w["actor"]==actor
+                            struct.pack_into("<I",checkpoint,actor*STRIDE+w["offset"],w["after"])
+                        assert bytes(m.mem_read(POOL,N*STRIDE))==checkpoint
+                        checkpoint=bytearray(image_before)
+                        for w in old5["global_writes"]:
+                            struct.pack_into("<I",checkpoint,w["address"]-image_base,w["after"])
+                        assert bytes(m.mem_read(image_base,image_size))==checkpoint
+                        assert bytes(m.mem_read(ITEM,0x1000))==item_before
+                        assert global_reads==old5["global_reads"] and writes==old5["writes"]
+                    elif a==0x42dcf0:
+                        valid=valid and args[2]==actor and args[3] in (10,11)
+                    else:
+                        valid=valid and args[0]==actor and 0<=args[1]<5
+                    if not valid:
+                        boundary.append({"kind":"unqualified_call","address":a,"names":[direct[a]],
+                                         "return_site":read(cur),"stack_words":args})
+                        m.emu_stop();return
+                    post_calls.append({"entry":a,"site":trace[-1],"return_site":read(cur),
+                                       "stack_words":args,"actor_writes_before":len(writes)})
                 if not any(lo<=a and a+n<=hi for lo,hi in allowed.values()):
                     cur=m.reg_read(UC_X86_REG_ESP)
                     boundary.append({"kind":"unqualified_code","address":a,"names":sorted(labels[a]),"return_site":read(cur),
@@ -206,9 +253,14 @@ def derive(work):
                 if STACK<=a and a+n<=TOP:return
                 # Strict physical field range, record-scoped. This admits
                 # observed derived fields but does not label them semantically.
-                if n==4 and ((rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0) or a in (rec+4+10*4,rec+4+11*4)):
-                    writes.append({"offset":a-rec,"before":read(a),"after":v&0xffffffff,"pc":m.reg_read(UC_X86_REG_EIP)});return
                 pc=m.reg_read(UC_X86_REG_EIP)
+                work_store=setter[0]<=pc<setter[1] and rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0
+                int_store=allowed["CHAR_setInt"][0]<=pc<allowed["CHAR_setInt"][1] and a in (rec+4+10*4,rec+4+11*4)
+                if n==4 and (work_store or int_store):
+                    if int_store:
+                        last=post_calls[-1]
+                        assert last["entry"]==0x42dcf0 and last["stack_words"][3:]==[(a-rec-4)//4, v if v<2**31 else v-2**32]
+                    writes.append({"offset":a-rec,"before":read(a),"after":v&0xffffffff,"pc":pc});return
                 i=len(global_writes)
                 if pc==GPC and n==4 and v==0 and i<(1 if replay_stop else count) and a==GADDR+i*24:
                     prediction=predictions[i]
@@ -268,7 +320,12 @@ def derive(work):
                 continue
             assert loop_exit==[True] and len(global_writes)==count and len(predictions)==count
             assert (global_writes[1]["before"]&0xffffffff)==stopped[-1]["second_before"]
+            assert trace[:old5["executed_count"]][-15:]==old5["last_sites"]
+            assert trace[old5["executed_count"]]==0x4faef0 and post_calls[0]["actor_writes_before"]==77
+            assert global_writes==old5["global_writes"]
             rows.append({"prior_r3_prefix_matches":prior_r3_prefix,
+                         "prior_r5_prefix_matches":True,"post_equipment_calls":post_calls,
+                         "other_def_return_observed":4427935 in trace,
                          "prior_r4_prefix_matches":True,"loop_exit_verified":True,
                          "store_operands":predictions,"global_reads":global_reads,
                          "global_writes":global_writes,"image_before_unknown_write_matches":pre_unknown_matches,
@@ -284,14 +341,15 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r5","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r6","source":source,
+            "prior_r5_report_sha256":hashlib.sha256(r5_raw).hexdigest(),
             "initialization_loop":loop,"r4_stop_replays":stopped,"prior_r4_report_sha256":hashlib.sha256(r4_raw).hexdigest(),
             "global_contract":global_contract,"prior_r3_report_sha256":hashlib.sha256(r3_raw).hexdigest(),
             "prior_r2_report_sha256":hashlib.sha256(r2_raw).hexdigest(),
             "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),
             "prior_read_only_probe_sha256":hashlib.sha256(prior_probe_raw).hexdigest(),"contracts":contracts,"cases":rows,
             "returns":sum(v["returned"] for v in rows),
-            "scope":"Recovered25 player compliance on controlled empty equipment and bag records. Exact equipment initialization loop, earlier stopped-store replay, whole pre-boundary image and actor oracles. No equipped-item behavior, native payout join or official claim.",
+            "scope":"Recovered25 player compliance on controlled empty equipment, bag and roster records. Exact initialization loop, stopped-store replay, direct post-equipment calls and bounded actor writes. No equipped-item behavior, native payout join or official claim.",
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()

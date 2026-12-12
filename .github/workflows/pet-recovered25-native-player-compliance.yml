@@ -48,7 +48,9 @@ jobs:
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           assert all(v['other_actors_unchanged'] and v['item_pool_unchanged'] and v['gold_before']==v['gold_after'] and v['exp_before']==v['exp_after'] for v in r['cases'])
           assert all(v['whole_actor_write_oracle_matches'] for v in r['cases'])
-          assert r['schema'].endswith('.r5')
+          assert r['schema'].endswith('.r6')
+          assert all(v['prior_r5_prefix_matches'] and v['post_equipment_calls'][0]['entry']==5222128 for v in r['cases'])
+          assert all(not v['returned'] or (v['other_def_return_observed'] and v['image_after_stop_matches'] and not v['boundary']) for v in r['cases'])
           assert len(r['r4_stop_replays'])==6 and all(v['image_matches_only_second_store_added'] for v in r['r4_stop_replays'])
           loop=r['initialization_loop']
           assert (loop['first'],loop['stride'],loop['words'],loop['end_exclusive'])==(5801448,24,22,5801956)
