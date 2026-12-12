@@ -134,20 +134,20 @@ def derive(work):
         assert old["boundary"]==[{"kind":"unqualified_write","address":GADDR+24,"size":4,"pc":GPC,"value":0}]
     block=list(cs.disasm(bytes(reader.mem_read(equip[0],GPC+32-equip[0])),equip[0]))
     idx=next(i for i,x in enumerate(block) if x.address==GPC)
-    init,store,step,dec,branch=block[idx-1:idx+4]
-    shape=[(x.mnemonic,x.op_str) for x in block[:idx+4]]
+    # The EDX initializer precedes the local REP STOSD and the EAX seed.
+    init,clear,seed,store,step,dec,branch=block[idx-3:idx+4]
+    shape=[(x.mnemonic,x.op_str) for x in block[idx-3:idx+4]]
     assert init.mnemonic=="mov" and init.operands[0].reg==dest.mem.base and init.operands[1].imm==GADDR,shape
+    assert clear.mnemonic=="rep stosd",shape
     assert step.mnemonic=="add" and step.operands[0].reg==dest.mem.base and step.operands[1].imm==24,shape
     assert dec.mnemonic=="dec" and dec.operands[0].type==X86_OP_REG and dec.operands[0].size==4,shape
     counter=dec.operands[0].reg
-    assert branch.mnemonic in ("jne","jg","jns","jge") and branch.operands[0].imm==GPC,shape
-    seed=next((x for x in reversed(block[:idx-1]) if x.mnemonic=="mov" and
-               x.operands[0].type==X86_OP_REG and x.operands[0].reg==counter and x.operands[1].type==X86_OP_IMM),None)
-    assert seed is not None,shape
+    assert branch.mnemonic=="jns" and branch.operands[0].imm==GPC,shape
+    assert seed.mnemonic=="mov" and seed.operands[0].reg==counter and seed.operands[1].type==X86_OP_IMM,shape
+    assert reg_name(counter)=="eax" and seed.operands[1].imm==21,shape
     initial=seed.operands[1].imm
-    count=initial+int(branch.mnemonic in ("jns","jge"))
+    count=initial+1  # post-decrement JNS executes the zero-counter iteration
     exit_pc=branch.address+branch.size
-    assert 2<=count<=256,shape
     limit=GADDR+24*(count-1)+4
     assert limit<=image_base+section.VirtualAddress+section.Misc_VirtualSize
     counter_reg=getattr(ux,"UC_X86_REG_"+reg_name(counter).upper())
@@ -197,7 +197,7 @@ def derive(work):
                     predictions.append(predict_store(m))
                     assert predictions[-1]["address"]==GADDR+24*i and predictions[-1]["value"]==0
                 if a==exit_pc:
-                    assert len(global_writes)==count and seed.address in trace
+                    assert len(global_writes)==count and init.address in trace and seed.address in trace
                     assert trace[-4*count:]==[GPC,step.address,dec.address,branch.address]*count
                     assert m.reg_read(counter_reg)==(initial-count)&0xffffffff
                     loop_exit.append(True)

@@ -51,7 +51,7 @@ jobs:
           assert r['schema'].endswith('.r5')
           assert len(r['r4_stop_replays'])==6 and all(v['image_matches_only_second_store_added'] for v in r['r4_stop_replays'])
           loop=r['initialization_loop']
-          assert loop['first']==5801448 and loop['stride']==24 and 2<=loop['words']<=256
+          assert (loop['first'],loop['stride'],loop['words'],loop['end_exclusive'])==(5801448,24,22,5801956)
           assert all(v['prior_r3_prefix_matches'] and v['prior_r4_prefix_matches'] and v['image_before_unknown_write_matches'] and v['loop_exit_verified'] for v in r['cases'])
           for v in r['cases']:
               assert [w['address'] for w in v['global_writes']]==list(range(loop['first'],loop['end_exclusive'],24))
