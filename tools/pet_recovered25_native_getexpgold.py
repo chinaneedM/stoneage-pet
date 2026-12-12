@@ -13,7 +13,7 @@ from tools.pet_recovered25_exact_member_recovery import acquire
 from tools.pet_recovered25_wild_birth_preflight import code_symbols
 from tools.pet_recovered25_wild_birth_replay import map_image
 
-def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_return_stage=False, gold_write_stage=False, cached=None):
+def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_return_stage=False, gold_write_stage=False, cached=None, audit=None):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
     from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_OP_REG,X86_REG_EAX
     from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -180,6 +180,11 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
         for f,v in workfields[actor].items():put(record+WORK+f*4,v)
         put(SP,STOP);put(SP+4,bidx);put(SP+8,side);put(SP+12,num)
         for reg,v in ((UC_X86_REG_ESP,SP),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
+        # An optional offline audit supplies only empty-slot fixture fields
+        # before entry. The original caller runs to its archived stop first.
+        if audit is not None and stage_live:
+            assert gold_write_stage
+            audit.prepare(cpu,key,actor,POOL,STRIDE,WORK,BATTLE,STACK,FIX+SIZE)
         returned=False;boundary=[];calls=[];writes=[];trace=[];error=None
         exp_return=None;exp_events=[];helper_return=None;helper_events=[]
         setter_return=None;setter_events=[];setter_writes=[];setter_before=None;requested_gold=None
@@ -289,6 +294,8 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
         if stage_live and gold_stage:rows[-1]["controlled_field79"]=fixed[actor][79]
         if gold_write_stage and stage_live:
             rows[-1].update({"native_gold_setter_events":setter_events,"native_gold_setter_writes":setter_writes,"gold_record_after":signed(read(gold_address))})
+        if audit is not None and stage_live:
+            audit.checkpoint(cpu, rows[-1])
     result={"schema":"stoneage.pet.recovered25.native_getexpgold_entry_probe.r1","source":source,"exe_sha256":sha,
             "function":{"start":start,"end":end,"body_sha256":hashlib.sha256(body).hexdigest(),"call_windows":windows},
             "cases":rows,"scope":"Exact native GetExpGold entry with controlled known numeric actor accessors and zero stack memset. Unknown payout dependencies intentionally stop. Bag hypotheses are not applied. No full inventory delivery, original deployment or production admission.",
@@ -315,7 +322,8 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");p.add_argument("--gold-write-stage",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");p.add_argument("--gold-write-stage",action="store_true");p.add_argument("--audit-compliance",type=Path)
+    a=p.parse_args()
     if a.gold_write_stage:a.gold_return_stage=True
     if a.gold_return_stage:a.gold_stage=True
     if a.gold_stage:a.field_stage=True
@@ -383,3 +391,8 @@ if __name__=="__main__":
         stage6["prior_gold_return_stage_cases_replayed"]=28
         result=stage6
     print(json.dumps(result,sort_keys=True))
+    if a.audit_compliance is not None:
+        assert a.gold_write_stage
+        from tools.pet_recovered25_payout_compliance_audit import run_audit
+        report=run_audit(a.work, cached, derive, result)
+        a.audit_compliance.write_text(json.dumps(report,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
