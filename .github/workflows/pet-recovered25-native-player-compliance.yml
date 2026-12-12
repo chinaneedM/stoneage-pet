@@ -48,12 +48,22 @@ jobs:
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           assert all(v['other_actors_unchanged'] and v['item_pool_unchanged'] and v['gold_before']==v['gold_after'] and v['exp_before']==v['exp_after'] for v in r['cases'])
           assert all(v['whole_actor_write_oracle_matches'] for v in r['cases'])
-          assert r['schema'].endswith('.r7')
-          assert len(r['field145_controls'])==6
-          for original,control in zip(r['cases'],r['field145_controls'],strict=True):
-              assert (original['actor'],original['variant'])==(control['actor'],control['variant'])
-              assert original['numeric_image_call']['returned'] and original['numeric_image_call']==control['numeric_image_call']
-              assert control['whole_actor_write_oracle_matches'] and control['whole_image_matches']
+          assert r['schema'].endswith('.r9')
+          assert len(r['field87_controls'])==12
+          for original in r['cases']:
+              assert original['prior_r7_zero_replayed'] and original['numeric_image_call']['returned']
+              controls=[c for c in r['field87_controls'] if (c['actor'],c['variant'])==(original['actor'],original['variant'])]
+              assert [c['only_input_delta']['to'] for c in controls]==[4,-1]
+              assert controls[0]['slot_returns']==[{'slot':4,'eax':0xffffffff}] and controls[0]['boundary']==original['boundary']
+              assert not controls[1]['slot_returns'] and controls[1]['field1_calls'][0]['returned']
+              assert original['boundary']==[dict(kind='unqualified_actor_read',address=4381584,site=4428759,actor=-1,field=2)]
+              assert controls[1]['returned'] and controls[1]['return_value']==1 and not controls[1]['boundary']
+              assert controls[1]['writes_after_r6']==[dict(after=0,before=0,offset=8,pc=4382015)]
+              for c in controls:
+                  assert c['numeric_image_call']==original['numeric_image_call']
+                  assert c['whole_actor_write_oracle_matches'] and c['whole_image_matches']
+                  assert c['field87_reads'] and (c['returned'] or c['boundary'])
+                  print('CONTROL',c['actor'],c['variant'],c['only_input_delta']['to'],c['slot_returns'],c['returned'],c['boundary'])
           assert all(v['prior_r6_prefix_matches'] and v['numeric_image_call']['write_count']==89 for v in r['cases'])
           assert all(not v['returned'] or v['numeric_image_call']['returned'] for v in r['cases'])
           assert all(v['prior_r5_prefix_matches'] and v['post_equipment_calls'][0]['entry']==5222128 for v in r['cases'])
