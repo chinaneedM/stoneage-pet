@@ -14,8 +14,10 @@ from tools.pet_recovered25_wild_birth_replay import map_image
 
 def derive(work):
     from capstone import Cs,CS_ARCH_X86,CS_MODE_32
-    from capstone.x86_const import X86_OP_IMM
-    from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
+    from capstone.x86_const import X86_OP_IMM,X86_OP_MEM,X86_OP_REG
+    from unicorn import x86_const as ux
+    import pefile
+    from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_READ
     from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EIP,UC_X86_REG_ESP,UC_X86_REG_EBP,UC_X86_REG_EFLAGS,UC_X86_REG_FPCW
     exe,source=acquire(work);raw=exe.read_bytes()
     assert hashlib.sha256(raw).hexdigest()=="d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00"
@@ -77,6 +79,48 @@ def derive(work):
                 "names":sorted(labels[v.operands[0].imm])} for v in ins
                 if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM]
         contracts[k]={"start":lo,"end":hi,"body_sha256":hashlib.sha256(body).hexdigest(),"calls":calls}
+    r3_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r3.json").read_bytes()
+    assert hashlib.sha256(r3_raw).hexdigest()=="16b6b61725ea1cba9e13d4fdf88b0e12dcb1f746a8ac24311a0cbc367f7632d9"
+    r3=json.loads(r3_raw)
+    GADDR,GPC=5801448,5220784
+    assert len(r3["cases"])==6 and r3["returns"]==0
+    for old in r3["cases"]:
+        assert old["prior_r2_write_prefix_matches"] and old["whole_actor_write_oracle_matches"]
+        assert old["boundary"]==[{"kind":"unqualified_write","address":GADDR,"pc":GPC,"size":4,"value":0}]
+    pe=pefile.PE(data=raw)
+    image_base=pe.OPTIONAL_HEADER.ImageBase
+    image_size=pe.OPTIONAL_HEADER.SizeOfImage
+    section=pe.get_section_by_rva(GADDR-image_base)
+    assert section is not None and section.Characteristics & 0x80000000
+    assert GADDR+4<=image_base+section.VirtualAddress+max(section.Misc_VirtualSize,section.SizeOfRawData)
+    assert equip[0]<=GPC<equip[1]
+    instruction,=list(cs.disasm(bytes(reader.mem_read(GPC,15)),GPC,count=1))
+    assert instruction.mnemonic=="mov" and instruction.operands[0].type==X86_OP_MEM
+    dest,src=instruction.operands
+    assert dest.size==4 and not dest.mem.segment and instruction.addr_size==4
+    assert dest.mem.scale in (1,2,4,8) and src.type in (X86_OP_IMM,X86_OP_REG)
+    # R3 proves an effective address, not an absolute addressing mode.
+    # Independently reconstruct the operand from the *pre-instruction* registers.
+    def reg_name(reg):
+        if not reg:return None
+        name=instruction.reg_name(reg)
+        assert name in ("eax","ebx","ecx","edx","esi","edi","esp","ebp")
+        return name
+    base_reg,index_reg=reg_name(dest.mem.base),reg_name(dest.mem.index)
+    source_reg=reg_name(src.reg) if src.type==X86_OP_REG else None
+    def predict_store(m):
+        def value(name):
+            return m.reg_read(getattr(ux,"UC_X86_REG_"+name.upper())) if name else 0
+        b,i=value(base_reg),value(index_reg)
+        data=value(source_reg) if source_reg else src.imm
+        return {"base":b,"index":i,"address":(b+i*dest.mem.scale+dest.mem.disp)&0xffffffff,
+                "value":data&0xffffffff}
+    global_contract={"address":GADDR,"pc":GPC,"size":4,"value":0,
+        "section":section.Name.rstrip(b"\x00").decode("ascii"),"section_rva":section.VirtualAddress,
+        "section_characteristics":section.Characteristics,"instruction_sha256":hashlib.sha256(bytes(instruction.bytes)).hexdigest(),
+        "instruction":instruction.mnemonic+" "+instruction.op_str,
+        "base_register":base_reg,"index_register":index_reg,"scale":dest.mem.scale,
+        "displacement":dest.mem.disp,"source_register":source_reg}
     POOL=0x20000000;STACK=0x21000000;ITEM=0x22000000;TOP=STACK+0x40000;STOP=STACK+0x3f000
     STRIDE=0x24a4;WORK=0x1f74;N=10;SIZE=(N*STRIDE+4095)&~4095
     rows=[]
@@ -100,12 +144,20 @@ def derive(work):
             before=bytes(cpu.mem_read(POOL,N*STRIDE));item_before=bytes(cpu.mem_read(ITEM,0x1000))
             sp=STACK+0x30000;put(sp,STOP,actor,5926920,2909)
             for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
-            boundary=[];writes=[];trace=[];error=None
+            boundary=[];writes=[];trace=[];error=None;global_writes=[];image_at_boundary=[]
+            image_before=bytes(cpu.mem_read(image_base,image_size))
+            predictions=[];global_reads=[]
+            def observe_read(m,access,a,n,v,_):
+                if a<GADDR+4 and a+n>GADDR:
+                    global_reads.append({"address":a,"size":n,"pc":m.reg_read(UC_X86_REG_EIP)})
             def hook(m,a,n,_):
                 if not any(lo<=a and a+n<=hi for lo,hi in allowed.values()):
                     cur=m.reg_read(UC_X86_REG_ESP)
                     boundary.append({"kind":"unqualified_code","address":a,"names":sorted(labels[a]),"return_site":read(cur),
                                      "args":[read(cur+4*i) for i in range(1,6)]});m.emu_stop();return
+                if a==GPC:
+                    assert n==instruction.size
+                    predictions.append(predict_store(m))
                 trace.append(a)
             def write(m,access,a,n,v,_):
                 if STACK<=a and a+n<=TOP:return
@@ -113,9 +165,19 @@ def derive(work):
                 # observed derived fields but does not label them semantically.
                 if n==4 and ((rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0) or a in (rec+4+10*4,rec+4+11*4)):
                     writes.append({"offset":a-rec,"before":read(a),"after":v&0xffffffff,"pc":m.reg_read(UC_X86_REG_EIP)});return
-                boundary.append({"kind":"unqualified_write","address":a,"size":n,"value":v,"pc":m.reg_read(UC_X86_REG_EIP)})
+                pc=m.reg_read(UC_X86_REG_EIP)
+                # Admit one observed store, never adjacent addresses or subsequent stores.
+                if a==GADDR and pc==GPC and n==4 and v==0 and not global_writes:
+                    prediction,=predictions
+                    assert (prediction["address"],prediction["value"])==(a,v)
+                    global_writes.append({"address":a,"pc":pc,"size":n,"before":read(a),"after":v})
+                    return
+                # A stopped Unicorn store may complete; preserve the pre-store image.
+                image_at_boundary.append(bytes(m.mem_read(image_base,image_size)))
+                boundary.append({"kind":"unqualified_write","address":a,"size":n,"value":v,"pc":pc})
                 m.emu_stop()
-            hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write)]
+            hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write),
+                cpu.hook_add(UC_HOOK_MEM_READ,observe_read,begin=GADDR-15,end=GADDR+3)]
             try:cpu.emu_start(start,STOP,count=50000)
             except Exception as exc:error=type(exc).__name__+": "+str(exc)
             finally:
@@ -136,7 +198,20 @@ def derive(work):
                 if old!=new:changed.append({"actor":i//STRIDE,"offset":i%STRIDE,"before":old,"after":new})
             old,=[v for v in r2["cases"] if v["actor"]==actor and v["variant"]==variant]
             prior_prefix_matches=(writes[:len(old["writes"])]==old["writes"] and fixed=={int(k):v for k,v in old["fixed_numeric_inputs"].items()})
-            rows.append({"prior_r2_write_prefix_matches":prior_prefix_matches,
+            old3,=[v for v in r3["cases"] if v["actor"]==actor and v["variant"]==variant]
+            prior_r3_prefix=(writes[:len(old3["writes"])]==old3["writes"] and trace[:old3["executed_count"]][-15:]==old3["last_sites"])
+            image_expected=bytearray(image_before)
+            for g in global_writes:
+                off=g["address"]-image_base
+                assert struct.unpack_from("<i",image_expected,off)[0]==g["before"]
+                struct.pack_into("<I",image_expected,off,g["after"])
+            image_after=bytes(cpu.mem_read(image_base,image_size))
+            pre_unknown_matches=bytes(image_expected)==(image_at_boundary[0] if image_at_boundary else image_after)
+            rows.append({"prior_r3_prefix_matches":prior_r3_prefix,
+                         "store_operands":predictions,"global_reads":global_reads,
+                         "global_writes":global_writes,"image_before_unknown_write_matches":pre_unknown_matches,
+                         "image_after_stop_matches":bytes(image_expected)==image_after,
+                         "prior_r2_write_prefix_matches":prior_prefix_matches,
                          "equip_entry_executed":equip[0] in trace,
                          "equip_instruction_count":sum(equip[0]<=a<equip[1] for a in trace),
                          "actor":actor,"variant":variant,"fixed_numeric_inputs":fixed,"empty_equipment_and_bag":True,
@@ -147,12 +222,13 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r3","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r4","source":source,
+            "global_contract":global_contract,"prior_r3_report_sha256":hashlib.sha256(r3_raw).hexdigest(),
             "prior_r2_report_sha256":hashlib.sha256(r2_raw).hexdigest(),
             "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),
             "prior_read_only_probe_sha256":hashlib.sha256(prior_probe_raw).hexdigest(),"contracts":contracts,"cases":rows,
             "returns":sum(v["returned"] for v in rows),
-            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers, exact native CHAR_setWorkInt and ITEM_equipEffect windows, selected work fields and HP/MP writes; unknown effects stop. Empty equipment fixtures only. No formula admission, native payout join or official claim.",
+            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers, exact native CHAR_setWorkInt and ITEM_equipEffect windows, selected work fields and HP/MP writes; unknown effects stop. Empty equipment fixtures only; one exact native global zero store, all image bytes checked before any unknown write. No formula admission, native payout join or official claim.",
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()
