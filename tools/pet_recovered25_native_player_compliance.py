@@ -89,6 +89,10 @@ def derive(work):
         assert old["field_calls"]==control["field_calls"] and old["boundary"]==control["boundary"]
         assert old["field_calls"][5]=={"actor":old["actor"],"field":87,"site":4428510}
         assert old["slot_returns"]==[{"slot":0,"eax":0xffffffff}]
+    r8_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r8.json").read_bytes()
+    assert hashlib.sha256(r8_raw).hexdigest()=="84d07156b6abaaf05819d06737a13109f8e6b4e260d076a7ccd3d0ef64937e78"
+    r8=json.loads(r8_raw)
+    assert len(r8["field87_controls"])==12 and not r8["returns"]
     image_fn=0x449030
     for old in r6["cases"]:
         b,=old["boundary"]
@@ -110,7 +114,7 @@ def derive(work):
                 "names":sorted(labels[v.operands[0].imm])} for v in ins
                 if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM]
         contracts[k]={"start":lo,"end":hi,"body_sha256":hashlib.sha256(body).hexdigest(),"calls":calls}
-    for earlier in (r5,r6,r7):
+    for earlier in (r5,r6,r7,r8):
         assert all(contracts[k]==v for k,v in earlier["contracts"].items())
     assert all(contracts["CHAR_setInt"][k]==prior["gold_setter_contract"][k] for k in ("start","end","body_sha256"))
     calls={c["site"]:c for c in r5["contracts"][root]["calls"] if c["target"] in direct}
@@ -232,7 +236,10 @@ def derive(work):
             predictions=[];global_reads=[];loop_exit=[];post_calls=[]
             old5,=[v for v in r5["cases"] if v["actor"]==actor and v["variant"]==variant]
             old6,=[v for v in r6["cases"] if v["actor"]==actor and v["variant"]==variant]
-            image_call={};field_calls=[];slot_returns=[]
+            image_call={};field_calls=[];slot_returns=[];field1=[]
+            if selector:
+                control8,=[w for w in r8["field87_controls"] if w["actor"]==actor and
+                           w["variant"]==variant and w["only_input_delta"]["to"]==selector]
             def compare_state(m,old):
                 assert trace[-15:]==old["last_sites"] and len(trace)==old["executed_count"]
                 checkpoint=bytearray(before)
@@ -276,7 +283,15 @@ def derive(work):
                         compare_state(m,old6)
                         image_call.update(entry_sp=cur,write_count=len(writes),returned=False)
                     elif a==0x42dcf0:
-                        valid=valid and args[2]==actor and args[3] in (10,11)
+                        if selector==-1 and read(cur)==4429777:
+                            prior_call,=control8["boundary"]
+                            assert prior_call["return_site"]==read(cur) and prior_call["address"]==a
+                            assert args==prior_call["stack_words"]==[5852632,3030,actor,1,0]
+                            assert len(trace)==control8["executed_count"] and trace[-15:]==control8["last_sites"]
+                            assert not field1 and not slot_returns and writes==old6["writes"]
+                            field1.append({"sp":cur,"returned":False})
+                        else:
+                            valid=valid and args[2]==actor and args[3] in (10,11)
                     else:
                         valid=valid and args[0]==actor and 0<=args[1]<5
                     if not valid:
@@ -285,6 +300,10 @@ def derive(work):
                         m.emu_stop();return
                     post_calls.append({"entry":a,"site":trace[-1],"return_site":read(cur),
                                        "stack_words":args,"actor_writes_before":len(writes)})
+                if a==4429777:
+                    assert len(field1)==1 and m.reg_read(UC_X86_REG_ESP)==field1[0]["sp"]+4
+                    assert len(writes)==90 and writes[-1]["offset"]==8 and read(rec+8)==0
+                    field1[0].update(returned=True,eax=m.reg_read(UC_X86_REG_EAX))
                 if a==4428334:
                     assert image_call and not image_call["returned"]
                     assert m.reg_read(UC_X86_REG_ESP)==image_call["entry_sp"]+4
@@ -312,7 +331,8 @@ def derive(work):
                 # observed derived fields but does not label them semantically.
                 pc=m.reg_read(UC_X86_REG_EIP)
                 work_store=setter[0]<=pc<setter[1] and rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0
-                int_store=allowed["CHAR_setInt"][0]<=pc<allowed["CHAR_setInt"][1] and a in (rec+4+10*4,rec+4+11*4)
+                exact_field1=field1 and not field1[0]["returned"] and a==rec+8 and v==0 and len(writes)==89
+                int_store=allowed["CHAR_setInt"][0]<=pc<allowed["CHAR_setInt"][1] and (a in (rec+4+10*4,rec+4+11*4) or exact_field1)
                 if n==4 and (work_store or int_store):
                     if int_store:
                         last=post_calls[-1]
@@ -386,7 +406,12 @@ def derive(work):
                 assert not error and (returned or boundary) and bytes(cpu.mem_read(ITEM,0x1000))==item_before,(error,boundary,trace[-10:])
                 assert read(rec+4+9*4)==gold and read(rec+4+58*4)==100 and read(field87)==selector
                 assert all(w["actor"]==actor for w in changed)
+                if selector==4:
+                    assert not field1 and boundary==control8["boundary"] and slot_returns==control8["slot_returns"]
+                else:
+                    assert field1 and field1[0]["returned"] and not slot_returns
                 counterfactuals.append({"actor":actor,"variant":variant,"only_input_delta":{"integer_field":87,"from":0,"to":selector},
+                    "field1_calls":field1,
                     "field87_reads":[w for w in field_calls if w["field"]==87],
                     "slot_returns":slot_returns,"numeric_image_call":image_call,
                     "post_calls":post_calls[len(old6["post_equipment_calls"]):],"writes_after_r6":writes[89:],
@@ -419,7 +444,8 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r8","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r9","source":source,
+            "prior_r8_report_sha256":hashlib.sha256(r8_raw).hexdigest(),
             "field87_controls":counterfactuals,"prior_r7_report_sha256":hashlib.sha256(r7_raw).hexdigest(),
             "prior_r6_report_sha256":hashlib.sha256(r6_raw).hexdigest(),
             "prior_r5_report_sha256":hashlib.sha256(r5_raw).hexdigest(),
