@@ -77,9 +77,19 @@ def derive(work):
         b,=old["boundary"]
         assert b["address"]==0x4faef0 and b["names"]==["Other_DefcharWorkInt"]
         assert b["return_site"]==4427935 and b["args"][0]==old["actor"]
+    r6_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r6.json").read_bytes()
+    assert hashlib.sha256(r6_raw).hexdigest()=="c0463ca8c8963abbbef20b14f08c54ae3b37dc93d5abc103c126955126959ae2"
+    r6=json.loads(r6_raw)
+    assert len(r6["cases"])==6 and not r6["returns"]
+    image_fn=0x449030
+    for old in r6["cases"]:
+        b,=old["boundary"]
+        assert b["address"]==image_fn and b["names"]==["CHAR_getNewImagenumberFromEquip"]
+        assert b["return_site"]==4428334 and old["other_def_return_observed"]
     # R5 direct caller plus the same member's integer setter (GetExpGold R6)
     # and empty roster getter (starter grant). Never substitute a call result.
-    direct={0x4faef0:"Other_DefcharWorkInt",0x42dcf0:"CHAR_setInt",0x42ea10:"CHAR_getCharPet"}
+    direct={0x4faef0:"Other_DefcharWorkInt",0x42dcf0:"CHAR_setInt",0x42ea10:"CHAR_getCharPet",
+            image_fn:"CHAR_getNewImagenumberFromEquip"}
     for address,name in direct.items():
         allowed[name]=window(name)
         assert allowed[name][0]==address
@@ -92,7 +102,8 @@ def derive(work):
                 "names":sorted(labels[v.operands[0].imm])} for v in ins
                 if v.mnemonic=="call" and v.operands and v.operands[0].type==X86_OP_IMM]
         contracts[k]={"start":lo,"end":hi,"body_sha256":hashlib.sha256(body).hexdigest(),"calls":calls}
-    assert all(contracts[k]==v for k,v in r5["contracts"].items())
+    for earlier in (r5,r6):
+        assert all(contracts[k]==v for k,v in earlier["contracts"].items())
     assert all(contracts["CHAR_setInt"][k]==prior["gold_setter_contract"][k] for k in ("start","end","body_sha256"))
     calls={c["site"]:c for c in r5["contracts"][root]["calls"] if c["target"] in direct}
     assert {c["target"] for c in calls.values()}==set(direct)
@@ -200,6 +211,21 @@ def derive(work):
             image_before=bytes(cpu.mem_read(image_base,image_size))
             predictions=[];global_reads=[];loop_exit=[];post_calls=[]
             old5,=[v for v in r5["cases"] if v["actor"]==actor and v["variant"]==variant]
+            old6,=[v for v in r6["cases"] if v["actor"]==actor and v["variant"]==variant]
+            image_call={}
+            def compare_state(m,old):
+                assert trace[-15:]==old["last_sites"] and len(trace)==old["executed_count"]
+                checkpoint=bytearray(before)
+                for w in old["changed_words"]:
+                    assert w["actor"]==actor
+                    struct.pack_into("<I",checkpoint,actor*STRIDE+w["offset"],w["after"])
+                assert bytes(m.mem_read(POOL,N*STRIDE))==checkpoint
+                checkpoint=bytearray(image_before)
+                for w in old["global_writes"]:
+                    struct.pack_into("<I",checkpoint,w["address"]-image_base,w["after"])
+                assert bytes(m.mem_read(image_base,image_size))==checkpoint
+                assert bytes(m.mem_read(ITEM,0x1000))==item_before
+                assert global_reads==old["global_reads"] and writes==old["writes"]
             def observe_read(m,access,a,n,v,_):
                 if a<limit and a+n>GADDR:
                     global_reads.append({"address":a,"size":n,"pc":m.reg_read(UC_X86_REG_EIP)})
@@ -211,18 +237,13 @@ def derive(work):
                     valid=call and call["target"]==a and call["return"]==read(cur)
                     if a==0x4faef0:
                         valid=valid and not post_calls and args==old5["boundary"][0]["args"]
-                        # Compare the exact R5 stopping state before taking a new step.
-                        checkpoint=bytearray(before)
-                        for w in old5["changed_words"]:
-                            assert w["actor"]==actor
-                            struct.pack_into("<I",checkpoint,actor*STRIDE+w["offset"],w["after"])
-                        assert bytes(m.mem_read(POOL,N*STRIDE))==checkpoint
-                        checkpoint=bytearray(image_before)
-                        for w in old5["global_writes"]:
-                            struct.pack_into("<I",checkpoint,w["address"]-image_base,w["after"])
-                        assert bytes(m.mem_read(image_base,image_size))==checkpoint
-                        assert bytes(m.mem_read(ITEM,0x1000))==item_before
-                        assert global_reads==old5["global_reads"] and writes==old5["writes"]
+                        compare_state(m,old5)
+                    elif a==image_fn:
+                        # These are the five observed words, not a claim of five arguments.
+                        valid=valid and not image_call and args==old6["boundary"][0]["args"]
+                        assert post_calls==old6["post_equipment_calls"]
+                        compare_state(m,old6)
+                        image_call.update(entry_sp=cur,write_count=len(writes),returned=False)
                     elif a==0x42dcf0:
                         valid=valid and args[2]==actor and args[3] in (10,11)
                     else:
@@ -233,6 +254,11 @@ def derive(work):
                         m.emu_stop();return
                     post_calls.append({"entry":a,"site":trace[-1],"return_site":read(cur),
                                        "stack_words":args,"actor_writes_before":len(writes)})
+                if a==4428334:
+                    assert image_call and not image_call["returned"]
+                    assert m.reg_read(UC_X86_REG_ESP)==image_call["entry_sp"]+4
+                    assert len(writes)==image_call["write_count"]
+                    image_call.update(returned=True,eax=m.reg_read(UC_X86_REG_EAX))
                 if not any(lo<=a and a+n<=hi for lo,hi in allowed.values()):
                     cur=m.reg_read(UC_X86_REG_ESP)
                     boundary.append({"kind":"unqualified_code","address":a,"names":sorted(labels[a]),"return_site":read(cur),
@@ -323,7 +349,9 @@ def derive(work):
             assert trace[:old5["executed_count"]][-15:]==old5["last_sites"]
             assert trace[old5["executed_count"]]==0x4faef0 and post_calls[0]["actor_writes_before"]==77
             assert global_writes==old5["global_writes"]
+            assert trace[old6["executed_count"]]==image_fn
             rows.append({"prior_r3_prefix_matches":prior_r3_prefix,
+                         "prior_r6_prefix_matches":True,"numeric_image_call":image_call,
                          "prior_r5_prefix_matches":True,"post_equipment_calls":post_calls,
                          "other_def_return_observed":4427935 in trace,
                          "prior_r4_prefix_matches":True,"loop_exit_verified":True,
@@ -341,7 +369,8 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r6","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r7","source":source,
+            "prior_r6_report_sha256":hashlib.sha256(r6_raw).hexdigest(),
             "prior_r5_report_sha256":hashlib.sha256(r5_raw).hexdigest(),
             "initialization_loop":loop,"r4_stop_replays":stopped,"prior_r4_report_sha256":hashlib.sha256(r4_raw).hexdigest(),
             "global_contract":global_contract,"prior_r3_report_sha256":hashlib.sha256(r3_raw).hexdigest(),
