@@ -2,7 +2,7 @@
 
 ## Compact continuation
 
-**2026-12-12 复审入口**　[项目恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md) · [已验收的宠物模块节点 #732](evidence/source-screen/recovered25-native-player-compliance-r9-receipt.json) · [战后结算调用记录](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)
+**2026-12-12 复审入口**　[宠物模块复审与下一步验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [项目恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md) · [已验收的宠物模块节点 #732](evidence/source-screen/recovered25-native-player-compliance-r9-receipt.json) · [战后结算调用记录](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)
 
 恢复时先核对近期主线提交、待验收改动和最新实质收据。下方旧记录各自保留当时的 NEXT。若有更新，以远端已验收的后续收据为准。当前六组空栏对照在整数 87 取 -1 时正常返回，取 0 或 4 时保留空栏读取止点。仍待验证同一战斗中的真实结算调用和该字段的原始初值。PET 继续，NPC 未开放。
 
