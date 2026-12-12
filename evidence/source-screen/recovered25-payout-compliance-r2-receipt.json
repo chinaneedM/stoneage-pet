@@ -1,0 +1,129 @@
+{
+  "schema": "stoneage.pet.payout_compliance_audit.r2.receipt",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "source_pr": 738,
+  "source_head": "15eabf7aaec6b305f547a78a4c61223008c16ca9",
+  "source_tree": "44e02b5ebaba4f05bcefeadd094ab650b869b0b9",
+  "prior_accepted_main": "35ce66699ff059a08f959c7cdd9e31869def5a9c",
+  "prior_accepted_tree": "f9ad304a809c0148c03adac54577998feaed3aeb",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "run_id": 49029025909,
+  "job_id": 150808323116,
+  "artifact_id": 16639928710,
+  "zip_sha256": "c3787ef9123b4bc36ef247d89e7c35eed8cabaad01e883ed30d6a562cdec146b",
+  "zip_bytes": 19076,
+  "raw_path": "evidence/source-screen/recovered25-payout-compliance-r2.json",
+  "raw_bytes": 206299,
+  "raw_sha256": "61e7ffe749063bbb105fbc32b31cc5079cd019b1268003caa7b2550e385cf044",
+  "raw_git_blob": "51fb836bf78be16996cd820907179d100e1c218e",
+  "zip_crc_verified": true,
+  "job_log_payload_git_blob_matches_independent_zip": true,
+  "source_member_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "full_native_payout": false,
+  "natural_selector_initializer_proven": false,
+  "status_delivery_executed": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "execution_merge": "c3d0dc419a96611dac594d6e7f4b0603bde61ca9",
+  "caller_archive_delta": {
+    "artifact_id": 16639933749,
+    "zip_sha256": "c39ac48600c9d9d9becf816583a3565b687737f384d2676b53fb812928ca69b7",
+    "zip_bytes": 14497,
+    "raw_bytes": 133234,
+    "raw_git_blob": "e041176de373dcb9eb27ca84691c7d23a67bf18a",
+    "raw_sha256": "bf7011a088c147fa3890c27f33e273fe02b8e9313ed63079fa6b369aed35250d",
+    "source_pages_0_bytes": 320012,
+    "source_pages_0_sha256": "3c44ffda139358cb29a9d7c204b4ee22759755723081cfda482b2dfe39e62f26",
+    "all_other_fields_identical": true
+  },
+  "prior_r1_rerun": {
+    "artifact_id": 16640077949,
+    "zip_sha256": "cb25a695389428f698ff1685a6ae05a4d470a5cdcdff1452f3a2faa96b29af62",
+    "zip_bytes": 4624,
+    "raw_bytes": 42242,
+    "raw_git_blob": "ccd058241d064c28c3ea45ff10d84775cd664ee2",
+    "raw_sha256": "a0a6fcaa762ec3e8c9980308b57c23d57bbb379adf9bc40f74864495ea67c116"
+  },
+  "live_callers": 18,
+  "profiles": 12,
+  "whole_actor_arrays_rebuilt": 288,
+  "actor_writes_replayed": 25740,
+  "controls": {
+    "no_selection_returned": 216,
+    "first_empty_stopped": 36,
+    "last_empty_stopped": 36
+  },
+  "observed_hp": {
+    "baseline": [
+      [
+        20,
+        20
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        32
+      ],
+      [
+        500,
+        32
+      ]
+    ],
+    "higher_stats": [
+      [
+        20,
+        20
+      ],
+      [
+        45,
+        45
+      ],
+      [
+        46,
+        45
+      ],
+      [
+        500,
+        45
+      ]
+    ],
+    "input_500_one_field": {
+      "12": 0,
+      "13": 20,
+      "14": 7,
+      "15": 5
+    }
+  },
+  "independent_verification": "All three ZIPs passed CRC and matched separately collected job payloads byte for byte. R1 repeated without changes. R6 retrieval-page size and hash changed, no other delta. Rebuilt all ten actor records before and after each case from R6 inputs and ordered R2 writes. Runtime checks separately guarded the image, battle and item memory.",
+  "interpretation": "在这两组受控输入中，当前生命值低于或等于观察到的 32 或 45 时保持原值，超过时下调。与 R1 同为 500 点起始生命且只改基础属性时，两组各多写 8128 和 8132 偏移一次。只填字段 13 时，写入次数不变，生命值仍从稀疏组的 0 变为 20。两处额外写入并非出现非零生命值的必要条件。",
+  "limitation": "18 个既有调用样本的重复对照，不代表 288 次独立掉落或宠物种数。仅在本批确认上述输入输出，不推定通用公式、真实初始属性或字段 87 的自然取值。返回点在状态调用之前，金币、当前经验和待结经验在本段保持不变。尚未证明最终发奖、状态送达、正式历史版本或 Windows 整体验收。",
+  "next": "优先核对同版本角色初始化或存档中的字段 87，区分未选择、选中有效自有宠物、空栏和缺失数据。沿用非零基础属性对照。缺少同源证据时保留未知，先核对状态调用前的输入与应保留状态，暂不执行状态发送或推定经验到账。PET 仍为唯一开放模块。",
+  "batch_at_checkpoint": {
+    "task_class": "high complexity, controlled cross-stage comparison and independent replay",
+    "verified_in_merged_probes_and_r1": [
+      "18 same-caller returns and retained pending rewards",
+      "36 first/last empty-slot controls",
+      "54 offline pool reconstructions with mutation tests",
+      "paired complete versus sparse inputs at HP 500",
+      "low, equal and one-over observations for both groups",
+      "four single-field comparisons",
+      "72 nonzero-stat empty-slot comparisons"
+    ],
+    "independently_verified_for_archive": [
+      "288-case offline replay with linked R1/R6/R9 record identities"
+    ],
+    "blocked": [
+      "Natural field 87 initialization and valid ownership provenance",
+      "Status delivery and complete payout"
+    ],
+    "start": "2026-12-13T05:21:56+08:00",
+    "as_of": "2026-12-13T05:40:04+08:00",
+    "elapsed_seconds_at_checkpoint": 1088,
+    "active_seconds": null,
+    "check_wait_seconds": null,
+    "calibration": "R7/R8/R9 each report six controlled cases. Their active time and comparable unit counts are unknown. These eight distinct results share 18 callers. A context recovery was needed during independent verification. Preserve the two archive boundaries and keep the next batch within 5–10 substantive checks. No separate unit for retries or CI waits."
+  }
+}
