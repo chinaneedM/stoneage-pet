@@ -60,6 +60,54 @@ class NativeEvidenceTest(unittest.TestCase):
 
 
 class ArchivedPlayerComplianceTest(unittest.TestCase):
+    def test_r6_caller_population_and_r9_standalone_controls_remain_distinct(self):
+        # Verify archived data only. A shared source member and actor number
+        # do not establish that both reports used the same running actor.
+        base = "evidence/source-screen/recovered25-native-"
+        accepted = json.loads(read_local(base + "getexpgold-receipt.json"))["gold_write_stage"]
+        self.assertEqual(accepted["report_path"], base + "getexpgold-entry-r6.json")
+        raw = read_local(accepted["report_path"])
+        caller = json.loads(raw)
+        receipt = json.loads(read_local(base + "player-compliance-r9-receipt.json"))
+        controls = json.loads(read_local(receipt["raw_path"]))
+        self.assertEqual(git_blob(raw), accepted["member_git_blob"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), accepted["member_sha256"])
+        self.assertEqual(controls["prior_gold_write_report_sha256"], accepted["member_sha256"])
+        self.assertEqual(caller["exe_sha256"], receipt["source_member_sha256"])
+        for field in ("extent_sha256", "historical_archive_sha256"):
+            self.assertEqual(caller["source"][field], controls["source"][field])
+        self.assertTrue(caller["source"]["member_verified"] and controls["source"]["member_verified"])
+        cases = caller["cases"]
+        self.assertEqual(len(cases), 28)
+        self.assertEqual(len({c["key"] for c in cases}), len(cases))
+        self.assertTrue(all(c["error"] is None for c in cases))
+        early = [c for c in cases if c["returned"]]
+        stopped = [c for c in cases if not c["returned"]]
+        self.assertEqual((len(early), len(stopped)), (10, 18))
+        self.assertEqual((accepted["guard_returns"], accepted["actual_write_count"]), (10, 18))
+        for c in early:
+            self.assertEqual(c["boundary"], [])
+            self.assertFalse(c.get("native_gold_setter_writes"))
+        deltas = []
+        for c in stopped:
+            self.assertEqual(c["controlled_actor"], 7)
+            self.assertIsNone(c["return_value"])
+            boundary, = c["boundary"]
+            self.assertEqual(boundary["kind"], "unqualified_call")
+            self.assertEqual(boundary["names"], [accepted["all_live_stop"]["function"]])
+            self.assertEqual(boundary["site"], accepted["all_live_stop"]["site"])
+            self.assertEqual(boundary["args"][0], c["controlled_actor"])
+            write, = c["native_gold_setter_writes"]
+            self.assertEqual((write["before"], write["after"]),
+                             (c["controlled_gold9"], c["gold_record_after"]))
+            deltas.append(write["after"] - write["before"])
+        self.assertEqual((sum(d > 0 for d in deltas), deltas.count(0), sum(d < 0 for d in deltas)),
+                         (5, 11, 2))
+        self.assertEqual({c["variant"] for c in controls["cases"] if c["actor"] == 7},
+                         {"baseline", "higher_stats"})
+        self.assertFalse(receipt["full_native_payout"])
+        self.assertEqual(caller["official_closures"], 0)
+
     def test_r9_selector_controls_keep_empty_slot_stops_separate_from_returns(self):
         # The top-level summary covers only the original zero fixtures.
         path = "evidence/source-screen/recovered25-native-player-compliance-r9"
