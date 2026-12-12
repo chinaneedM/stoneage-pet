@@ -56,6 +56,9 @@ jobs:
               assert [c['only_input_delta']['to'] for c in controls]==[4,-1]
               assert controls[0]['slot_returns']==[{'slot':4,'eax':0xffffffff}] and controls[0]['boundary']==original['boundary']
               assert not controls[1]['slot_returns'] and controls[1]['field1_calls'][0]['returned']
+              assert original['boundary']==[dict(kind='unqualified_actor_read',address=4381584,site=4428759,actor=-1,field=2)]
+              assert controls[1]['returned'] and controls[1]['return_value']==1 and not controls[1]['boundary']
+              assert controls[1]['writes_after_r6']==[dict(after=0,before=0,offset=8,pc=4382015)]
               for c in controls:
                   assert c['numeric_image_call']==original['numeric_image_call']
                   assert c['whole_actor_write_oracle_matches'] and c['whole_image_matches']
