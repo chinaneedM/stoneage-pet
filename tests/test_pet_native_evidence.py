@@ -1,5 +1,6 @@
 """Negative controls and append-only behavior against actual R25 source records."""
 import copy
+import hashlib
 import json
 import unittest
 from tools.pet_native_evidence import ROOT, INDEX, compare, read_local, validate, summary, git_blob
@@ -56,6 +57,46 @@ class NativeEvidenceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(self.index,bad,read_local,read_local)
         self.assertEqual(compare(self.index,self.index,read_local,read_local),0)
+
+
+class ArchivedPlayerComplianceTest(unittest.TestCase):
+    def test_r9_selector_controls_keep_empty_slot_stops_separate_from_returns(self):
+        # The top-level summary covers only the original zero fixtures.
+        path = "evidence/source-screen/recovered25-native-player-compliance-r9"
+        receipt = json.loads(read_local(path + "-receipt.json"))
+        raw = read_local(path + ".json")
+        self.assertEqual(receipt["raw_path"], path + ".json")
+        self.assertEqual(receipt["raw_git_blob"], git_blob(raw))
+        self.assertEqual(receipt["raw_sha256"], hashlib.sha256(raw).hexdigest())
+        data = json.loads(raw)
+        self.assertEqual(data["returns"], 0)
+        self.assertFalse(receipt["full_native_player_compliance"])
+        self.assertFalse(receipt["full_native_payout"])
+        self.assertEqual(receipt["official_closures"], 0)
+        expected = {(a,v) for a in (1,4,7) for v in ("baseline","higher_stats")}
+        cases = data["cases"]
+        controls = data["field87_controls"]
+        self.assertEqual((len(cases),len(controls)), (6,12))
+        self.assertEqual({(c["actor"],c["variant"]) for c in cases}, expected)
+        for zero in cases:
+            key = zero["actor"],zero["variant"]
+            group = [c for c in controls if (c["actor"],c["variant"]) == key]
+            self.assertEqual(len(group), 2)
+            by_value = {c["only_input_delta"]["to"]:c for c in group}
+            self.assertEqual(set(by_value), {-1,4})
+            for value, result in by_value.items():
+                self.assertEqual(result["only_input_delta"], {"integer_field":87,"from":0,"to":value})
+                self.assertTrue(result["whole_actor_write_oracle_matches"] and result["whole_image_matches"])
+            self.assertEqual(zero["integer_field87"], 0)
+            for slot, result in ((0,zero),(4,by_value[4])):
+                self.assertFalse(result["returned"])
+                self.assertEqual(result["slot_returns"], [{"slot":slot,"eax":0xffffffff}])
+                self.assertEqual(result["boundary"], [dict(kind="unqualified_actor_read",
+                    actor=-1,field=2,address=4381584,site=4428759)])
+            empty = by_value[-1]
+            self.assertEqual((empty["slot_returns"],empty["boundary"]), ([],[]))
+            self.assertTrue(empty["returned"])
+            self.assertEqual(empty["return_value"], 1)
 
 if __name__=="__main__":
     unittest.main()
