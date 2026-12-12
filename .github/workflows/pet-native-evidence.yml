@@ -16,6 +16,7 @@ on:
       - 'tests/test_pet_descendant_mare.py'
       - 'tests/test_pet_descendant_necklace_dispatch.py'
       - 'tests/test_pet_native_evidence.py'
+      - 'tests/test_pet_payout_compliance.py'
       - 'tests/test_stoneage_pet_r124_actions.py'
       - '.github/workflows/pet-native-evidence.yml'
 permissions:
@@ -38,6 +39,7 @@ jobs:
         run: python tools/pet_native_evidence.py --base "$BASE" --verify
       - run: python tools/pet_verify_recovered25_status_archives.py
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
+      - run: python -m unittest discover -s tests -p test_pet_payout_compliance.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_rebirth.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_mare.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_necklace_dispatch.py -v
