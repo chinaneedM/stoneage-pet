@@ -4,6 +4,7 @@ segments. This checks arithmetic and integrity, not official deployment or sourc
 """
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
+from functools import cache
 from hashlib import sha256
 from itertools import product
 import json
@@ -24,16 +25,35 @@ RED_SEGMENTS = [("TW-catalogue-25-red-current-161-262.json", "9336fd5fb48cf6da2c
 def cents(v):
     return int((Decimal(str(v))*100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
+@cache
+def _birth_delta_counts():
+    # Combine only the two template-independent integer terms. Keep the
+    # multiplicity of each composition, including repeated panel results.
+    splits = [(a,b,d,10-a-b-d) for a in range(11)
+              for b in range(11-a) for d in range(11-a-b)]
+    counts = Counter(
+        (i+a, j+b, k+d, m+e)
+        for i,j,k,m in product(range(-2,3),repeat=4)
+        for a,b,d,e in splits
+    )
+    require(len(counts)==14270 and sum(counts.values())==178750, "birth delta counts")
+    # Independent exhaustive offset + split enumeration, including each
+    # multiplicity. A shifted weight can leave both totals above unchanged.
+    raw = json.dumps(sorted(counts.items()), separators=(",",":")).encode()
+    require(sha256(raw).hexdigest()=="ef05aaa40387d7585643bb8cfe3b21fd0b4d86735015fa01323719d5a48079ad",
+            "birth delta distribution")
+    return tuple(counts.items())
+
 def replay(c):
     tally = Counter()
-    for offsets in product(range(-2,3),repeat=4):
-        for a in range(11):
-            for b in range(11-a):
-                for d in range(11-a-b):
-                    v,s,t,q = [(x+y+z)*c["initnum"] for x,y,z in zip(c["base"],offsets,(a,b,d,10-a-b-d))]
-                    hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
-                    tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
-                           int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += 1
+    base, scale = c["base"], c["initnum"]
+    require(len(base)==4 and all(type(x) is int for x in base), "integer template base")
+    for delta, weight in _birth_delta_counts():
+        v,s,t,q = [(x+y)*scale for x,y in zip(base,delta)]
+        # Preserve the original float32 HP round-trip and evaluation order.
+        hp = unpack("<f",pack("<f",(4*v+s+t+q)*.01))[0]
+        tally[(int(hp),int(s*.01+t*.01*.1+v*.01*.1+q*.01*.05),
+               int(t*.01+s*.01*.1+v*.01*.1+q*.01*.05),int(q*.01))] += weight
     require(sum(tally.values()) == c.get("compositions",178750) == 178750 and len(tally) == c.get("distinct_panels",len(tally)), "composition count")
     require([[min(p[k] for p in tally),max(p[k] for p in tally)] for k in range(4)] == c["bounds"], "panel bounds")
     return tally
