@@ -174,6 +174,9 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
             if gold_stage:fixed[actor][79]=gold_controls.get(key,0)
             if gold_config is not None:
                 config_before=signed(read(gold_config));put(gold_config,factor)
+        if audit is not None and stage_live:
+            # Keep caller-owned accessors and physical fixture inputs consistent.
+            fixed[actor].update(audit.inputs)
         flags={(actor,1):1,(actor,8):int(dead)}
         record=POOL+actor*STRIDE;put(record,1)
         for f,v in fixed[actor].items():put(record+4+f*4,v)
@@ -323,7 +326,9 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");p.add_argument("--gold-write-stage",action="store_true");p.add_argument("--audit-compliance",type=Path)
+    p.add_argument("--numeric-controls",type=Path)
     a=p.parse_args()
+    assert a.numeric_controls is None or a.audit_compliance is not None
     if a.gold_write_stage:a.gold_return_stage=True
     if a.gold_return_stage:a.gold_stage=True
     if a.gold_stage:a.field_stage=True
@@ -394,5 +399,5 @@ if __name__=="__main__":
     if a.audit_compliance is not None:
         assert a.gold_write_stage
         from tools.pet_recovered25_payout_compliance_audit import run_audit
-        report=run_audit(a.work, cached, derive, result)
+        report=run_audit(a.work, cached, derive, result, a.numeric_controls)
         a.audit_compliance.write_text(json.dumps(report,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")

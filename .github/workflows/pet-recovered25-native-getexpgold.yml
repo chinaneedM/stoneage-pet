@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage --audit-compliance /tmp/derived/payout-compliance.json >/tmp/derived/native-getexpgold.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage --audit-compliance /tmp/derived/payout-compliance.json --numeric-controls /tmp/derived/payout-numeric.json >/tmp/derived/native-getexpgold.json
           python - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
@@ -111,6 +111,41 @@ jobs:
                       assert r["boundary"] == [{"kind":"unqualified_actor_read","actor":-1,"field":2,"site":4428759}], r
           assert not report["full_native_payout"] and report["official_closures"] == 0
           PY
+      - name: Compare numeric profiles at the same pre-status checkpoint
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, zlib
+          from collections import Counter
+          from pathlib import Path
+          raw=Path("/tmp/derived/payout-numeric.json").read_bytes()
+          report=json.loads(raw)
+          packed=zlib.compress(raw,9)
+          print("NUMERIC_META",len(raw),hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(packed),3000):
+              print("NUMERIC_PAYLOAD",i,base64.b64encode(packed[i:i+3000]).decode())
+          rows=report["cases"]
+          print("NUMERIC_PROFILES",len(rows),len(report["actor_write_traces"]))
+          assert len(rows)==288 and not report["full_native_payout"] and not report["official_closures"]
+          for name, spec in report["profiles"].items():
+              for selector in spec["selectors"]:
+                  group=[r for r in rows if r["profile"]==name and r["selector"]==selector]
+                  assert len(group)==len({r["key"] for r in group})==18
+                  print("NUMERIC_OBS",name,selector,Counter((r["hp_in"],r["work13"],r["hp_out"],r["actor_writes"],r["boundary"][0]["kind"]) for r in group))
+                  for r in group:
+                      assert r["checks_passed"] and r["gold_entry"]==r["gold_after"] and r["global_writes"]==22
+                      if selector==-1:
+                          assert r["return_value"]==1 and r["return_observed"] and r["slots"]==[], r
+                          assert r["boundary"]==[dict(kind="before_status_call",site=report["status_call"])]
+                      else:
+                          assert not r["return_observed"] and r["slots"]==[selector], r
+                          assert r["boundary"]==[dict(kind="unqualified_actor_read",actor=-1,field=2,site=4428759)]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: payout-numeric
+          path: /tmp/derived/payout-numeric.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
