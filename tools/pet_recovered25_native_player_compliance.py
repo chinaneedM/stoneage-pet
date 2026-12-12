@@ -185,12 +185,13 @@ def derive(work):
           "body_sha256":hashlib.sha256(bytes(reader.mem_read(init.address,exit_pc-init.address))).hexdigest()}
     POOL=0x20000000;STACK=0x21000000;ITEM=0x22000000;TOP=STACK+0x40000;STOP=STACK+0x3f000
     STRIDE=0x24a4;WORK=0x1f74;N=10;SIZE=(N*STRIDE+4095)&~4095
-    rows=[];stopped=[]
+    rows=[];stopped=[];counterfactuals=[]
     # All numeric fixture values deliberately explicit; no assertion that
     # these are a natural player creation record or historical attributes.
     for actor in (1,4,7):
         fixtures=(("baseline",100,[500,500,700,500,0]),("higher_stats",1000000,[900,800,700,600,0]))
-        for (variant,gold,base),replay_stop in ((f,s) for f in fixtures for s in (True,False)):
+        for (variant,gold,base),mode in ((f,s) for f in fixtures for s in ("r4","original","minus_one")):
+            replay_stop=mode=="r4"
             cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
             cpu.mem_map(POOL,SIZE);cpu.mem_map(STACK,TOP-STACK);cpu.mem_map(ITEM,0x1000)
             def put(a,*v):cpu.mem_write(a,struct.pack("<"+"I"*len(v),*(i&0xffffffff for i in v)))
@@ -204,7 +205,17 @@ def derive(work):
             for slot in range(20):put(rec+0x4c0+4*slot,-1)
             for slot in range(5):put(rec+0x1cbc+4*slot,-1)
             put(rec+WORK+83*4,-1)
+            # The failed fixture selected empty slot 0. Keep it unchanged and
+            # test a single numeric input independently, without assigning a default.
+            field145=rec+4+145*4
+            assert read(field145)==0
+            if mode=="minus_one":put(field145,-1)
             before=bytes(cpu.mem_read(POOL,N*STRIDE));item_before=bytes(cpu.mem_read(ITEM,0x1000))
+            if mode=="original":original_input=before
+            if mode=="minus_one":
+                control=bytearray(original_input)
+                struct.pack_into("<i",control,field145-POOL,-1)
+                assert control==before
             sp=STACK+0x30000;put(sp,STOP,actor,5926920,2909)
             for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
             boundary=[];writes=[];trace=[];error=None;global_writes=[];image_at_boundary=[]
@@ -212,7 +223,7 @@ def derive(work):
             predictions=[];global_reads=[];loop_exit=[];post_calls=[]
             old5,=[v for v in r5["cases"] if v["actor"]==actor and v["variant"]==variant]
             old6,=[v for v in r6["cases"] if v["actor"]==actor and v["variant"]==variant]
-            image_call={}
+            image_call={};field_calls=[];slot_returns=[]
             def compare_state(m,old):
                 assert trace[-15:]==old["last_sites"] and len(trace)==old["executed_count"]
                 checkpoint=bytearray(before)
@@ -230,6 +241,17 @@ def derive(work):
                 if a<limit and a+n>GADDR:
                     global_reads.append({"address":a,"size":n,"pc":m.reg_read(UC_X86_REG_EIP)})
             def hook(m,a,n,_):
+                if a==allowed["CHAR_getInt"][0] and image_call.get("returned"):
+                    cur=m.reg_read(UC_X86_REG_ESP)
+                    who,field=read(cur+4),read(cur+8)
+                    field_calls.append({"site":trace[-1],"actor":who,"field":field})
+                    if who!=actor:
+                        boundary.append({"kind":"unqualified_actor_read","address":a,**field_calls[-1]})
+                        m.emu_stop();return
+                if a==4428527:
+                    assert post_calls[-1]["entry"]==0x42ea10
+                    slot_returns.append({"slot":post_calls[-1]["stack_words"][1],
+                                         "eax":m.reg_read(UC_X86_REG_EAX)})
                 if a in direct:
                     cur=m.reg_read(UC_X86_REG_ESP)
                     call=calls.get(trace[-1])
@@ -350,7 +372,21 @@ def derive(work):
             assert trace[old5["executed_count"]]==0x4faef0 and post_calls[0]["actor_writes_before"]==77
             assert global_writes==old5["global_writes"]
             assert trace[old6["executed_count"]]==image_fn
+            if mode=="minus_one":
+                assert prior_prefix_matches and prior_r3_prefix and oracle_matches and pre_unknown_matches
+                assert not error and (returned or boundary) and bytes(cpu.mem_read(ITEM,0x1000))==item_before
+                assert read(rec+4+9*4)==gold and read(rec+4+58*4)==100 and read(field145)==-1
+                assert all(w["actor"]==actor for w in changed)
+                counterfactuals.append({"actor":actor,"variant":variant,"only_input_delta":{"integer_field":145,"from":0,"to":-1},
+                    "field_calls":field_calls,"slot_returns":slot_returns,"numeric_image_call":image_call,
+                    "post_calls":post_calls[len(old6["post_equipment_calls"]):],"writes_after_r6":writes[89:],
+                    "changed_words":changed,"returned":returned,"return_value":cpu.reg_read(UC_X86_REG_EAX) if returned else None,
+                    "boundary":boundary,"executed_count":len(trace),"last_sites":trace[-15:],
+                    "whole_actor_write_oracle_matches":oracle_matches,"whole_image_matches":bytes(image_expected)==image_after})
+                continue
+            assert read(field145)==0
             rows.append({"prior_r3_prefix_matches":prior_r3_prefix,
+                         "field_calls":field_calls,"slot_returns":slot_returns,"integer_field145":0,
                          "prior_r6_prefix_matches":True,"numeric_image_call":image_call,
                          "prior_r5_prefix_matches":True,"post_equipment_calls":post_calls,
                          "other_def_return_observed":4427935 in trace,
@@ -370,6 +406,7 @@ def derive(work):
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
     return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r7","source":source,
+            "field145_controls":counterfactuals,
             "prior_r6_report_sha256":hashlib.sha256(r6_raw).hexdigest(),
             "prior_r5_report_sha256":hashlib.sha256(r5_raw).hexdigest(),
             "initialization_loop":loop,"r4_stop_replays":stopped,"prior_r4_report_sha256":hashlib.sha256(r4_raw).hexdigest(),
