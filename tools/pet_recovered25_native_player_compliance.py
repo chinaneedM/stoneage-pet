@@ -121,13 +121,48 @@ def derive(work):
         "instruction":instruction.mnemonic+" "+instruction.op_str,
         "base_register":base_reg,"index_register":index_reg,"scale":dest.mem.scale,
         "displacement":dest.mem.disp,"source_register":source_reg}
+    r4_raw=Path("evidence/source-screen/recovered25-native-player-compliance-r4.json").read_bytes()
+    assert hashlib.sha256(r4_raw).hexdigest()=="78c7b0fe284f094bd5bbee9db4e04f2192cc26b493b5025d6651dba08bd0db77"
+    r4=json.loads(r4_raw)
+    assert r4["global_contract"]==global_contract and len(r4["cases"])==6
+    assert global_contract["base_register"]=="edx" and not index_reg and dest.mem.disp==0
+    assert src.type==X86_OP_IMM and src.imm==0
+    # The second attempted address is evidence of one stride, not a bound.
+    # Decode the actual loop, then require the register sequence and exit.
+    for old in r4["cases"]:
+        assert old["image_before_unknown_write_matches"] and not old["image_after_stop_matches"]
+        assert old["boundary"]==[{"kind":"unqualified_write","address":GADDR+24,"size":4,"pc":GPC,"value":0}]
+    block=list(cs.disasm(bytes(reader.mem_read(equip[0],GPC+32-equip[0])),equip[0]))
+    idx=next(i for i,x in enumerate(block) if x.address==GPC)
+    # The EDX initializer precedes the local REP STOSD and the EAX seed.
+    init,clear,seed,store,step,dec,branch=block[idx-3:idx+4]
+    shape=[(x.mnemonic,x.op_str) for x in block[idx-3:idx+4]]
+    assert init.mnemonic=="mov" and init.operands[0].reg==dest.mem.base and init.operands[1].imm==GADDR,shape
+    assert clear.mnemonic=="rep stosd",shape
+    assert step.mnemonic=="add" and step.operands[0].reg==dest.mem.base and step.operands[1].imm==24,shape
+    assert dec.mnemonic=="dec" and dec.operands[0].type==X86_OP_REG and dec.operands[0].size==4,shape
+    counter=dec.operands[0].reg
+    assert branch.mnemonic=="jns" and branch.operands[0].imm==GPC,shape
+    assert seed.mnemonic=="mov" and seed.operands[0].reg==counter and seed.operands[1].type==X86_OP_IMM,shape
+    assert reg_name(counter)=="eax" and seed.operands[1].imm==21,shape
+    initial=seed.operands[1].imm
+    count=initial+1  # post-decrement JNS executes the zero-counter iteration
+    exit_pc=branch.address+branch.size
+    limit=GADDR+24*(count-1)+4
+    assert limit<=image_base+section.VirtualAddress+section.Misc_VirtualSize
+    counter_reg=getattr(ux,"UC_X86_REG_"+reg_name(counter).upper())
+    loop={"first":GADDR,"stride":24,"words":count,"end_exclusive":limit,
+          "counter":reg_name(counter),"seed":initial,"seed_pc":seed.address,
+          "branch":branch.mnemonic,"exit":exit_pc,
+          "body_sha256":hashlib.sha256(bytes(reader.mem_read(init.address,exit_pc-init.address))).hexdigest()}
     POOL=0x20000000;STACK=0x21000000;ITEM=0x22000000;TOP=STACK+0x40000;STOP=STACK+0x3f000
     STRIDE=0x24a4;WORK=0x1f74;N=10;SIZE=(N*STRIDE+4095)&~4095
-    rows=[]
+    rows=[];stopped=[]
     # All numeric fixture values deliberately explicit; no assertion that
     # these are a natural player creation record or historical attributes.
     for actor in (1,4,7):
-        for variant,gold,base in (("baseline",100,[500,500,700,500,0]),("higher_stats",1000000,[900,800,700,600,0])):
+        fixtures=(("baseline",100,[500,500,700,500,0]),("higher_stats",1000000,[900,800,700,600,0]))
+        for (variant,gold,base),replay_stop in ((f,s) for f in fixtures for s in (True,False)):
             cpu=Uc(UC_ARCH_X86,UC_MODE_32);map_image(cpu,raw)
             cpu.mem_map(POOL,SIZE);cpu.mem_map(STACK,TOP-STACK);cpu.mem_map(ITEM,0x1000)
             def put(a,*v):cpu.mem_write(a,struct.pack("<"+"I"*len(v),*(i&0xffffffff for i in v)))
@@ -146,9 +181,9 @@ def derive(work):
             for reg,v in ((UC_X86_REG_ESP,sp),(UC_X86_REG_EBP,0),(UC_X86_REG_EFLAGS,2),(UC_X86_REG_FPCW,0x037f)):cpu.reg_write(reg,v)
             boundary=[];writes=[];trace=[];error=None;global_writes=[];image_at_boundary=[]
             image_before=bytes(cpu.mem_read(image_base,image_size))
-            predictions=[];global_reads=[]
+            predictions=[];global_reads=[];loop_exit=[]
             def observe_read(m,access,a,n,v,_):
-                if a<GADDR+4 and a+n>GADDR:
+                if a<limit and a+n>GADDR:
                     global_reads.append({"address":a,"size":n,"pc":m.reg_read(UC_X86_REG_EIP)})
             def hook(m,a,n,_):
                 if not any(lo<=a and a+n<=hi for lo,hi in allowed.values()):
@@ -156,8 +191,16 @@ def derive(work):
                     boundary.append({"kind":"unqualified_code","address":a,"names":sorted(labels[a]),"return_site":read(cur),
                                      "args":[read(cur+4*i) for i in range(1,6)]});m.emu_stop();return
                 if a==GPC:
-                    assert n==instruction.size
+                    i=len(predictions)
+                    assert i<count and n==instruction.size and len(global_writes)==i
+                    assert m.reg_read(counter_reg)==initial-i
                     predictions.append(predict_store(m))
+                    assert predictions[-1]["address"]==GADDR+24*i and predictions[-1]["value"]==0
+                if a==exit_pc:
+                    assert len(global_writes)==count and init.address in trace and seed.address in trace
+                    assert trace[-4*count:]==[GPC,step.address,dec.address,branch.address]*count
+                    assert m.reg_read(counter_reg)==(initial-count)&0xffffffff
+                    loop_exit.append(True)
                 trace.append(a)
             def write(m,access,a,n,v,_):
                 if STACK<=a and a+n<=TOP:return
@@ -166,9 +209,9 @@ def derive(work):
                 if n==4 and ((rec+WORK<=a and a+n<=rec+STRIDE and (a-rec-WORK)%4==0) or a in (rec+4+10*4,rec+4+11*4)):
                     writes.append({"offset":a-rec,"before":read(a),"after":v&0xffffffff,"pc":m.reg_read(UC_X86_REG_EIP)});return
                 pc=m.reg_read(UC_X86_REG_EIP)
-                # Admit one observed store, never adjacent addresses or subsequent stores.
-                if a==GADDR and pc==GPC and n==4 and v==0 and not global_writes:
-                    prediction,=predictions
+                i=len(global_writes)
+                if pc==GPC and n==4 and v==0 and i<(1 if replay_stop else count) and a==GADDR+i*24:
+                    prediction=predictions[i]
                     assert (prediction["address"],prediction["value"])==(a,v)
                     global_writes.append({"address":a,"pc":pc,"size":n,"before":read(a),"after":v})
                     return
@@ -177,7 +220,7 @@ def derive(work):
                 boundary.append({"kind":"unqualified_write","address":a,"size":n,"value":v,"pc":pc})
                 m.emu_stop()
             hs=[cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,write),
-                cpu.hook_add(UC_HOOK_MEM_READ,observe_read,begin=GADDR-15,end=GADDR+3)]
+                cpu.hook_add(UC_HOOK_MEM_READ,observe_read,begin=GADDR-15,end=limit-1)]
             try:cpu.emu_start(start,STOP,count=50000)
             except Exception as exc:error=type(exc).__name__+": "+str(exc)
             finally:
@@ -207,7 +250,26 @@ def derive(work):
                 struct.pack_into("<I",image_expected,off,g["after"])
             image_after=bytes(cpu.mem_read(image_base,image_size))
             pre_unknown_matches=bytes(image_expected)==(image_at_boundary[0] if image_at_boundary else image_after)
+            old4,=[v for v in r4["cases"] if v["actor"]==actor and v["variant"]==variant]
+            assert trace[:old4["executed_count"]][-15:]==old4["last_sites"]
+            assert predictions[:2]==old4["store_operands"] and global_writes[:1]==old4["global_writes"]
+            assert writes[:len(old4["writes"])]==old4["writes"]
+            if replay_stop:
+                assert not error and not returned and boundary==old4["boundary"] and pre_unknown_matches
+                assert len(trace)==old4["executed_count"] and writes==old4["writes"] and not global_reads
+                assert oracle_matches and after==bytes(expected) and bytes(cpu.mem_read(ITEM,0x1000))==item_before
+                off=GADDR+24-image_base
+                second_before=struct.unpack_from("<I",image_expected,off)[0]
+                assert second_before!=0
+                struct.pack_into("<I",image_expected,off,0)
+                assert bytes(image_expected)==image_after
+                stopped.append({"actor":actor,"variant":variant,"second_before":second_before,
+                                "image_matches_only_second_store_added":True})
+                continue
+            assert loop_exit==[True] and len(global_writes)==count and len(predictions)==count
+            assert (global_writes[1]["before"]&0xffffffff)==stopped[-1]["second_before"]
             rows.append({"prior_r3_prefix_matches":prior_r3_prefix,
+                         "prior_r4_prefix_matches":True,"loop_exit_verified":True,
                          "store_operands":predictions,"global_reads":global_reads,
                          "global_writes":global_writes,"image_before_unknown_write_matches":pre_unknown_matches,
                          "image_after_stop_matches":bytes(image_expected)==image_after,
@@ -222,13 +284,14 @@ def derive(work):
                          "item_pool_unchanged":bytes(cpu.mem_read(ITEM,0x1000))==item_before,
                          "other_actors_unchanged":all(v["actor"]==actor for v in changed),
                          "executed_count":len(trace),"last_sites":trace[-15:]})
-    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r4","source":source,
+    return {"schema":"stoneage.pet.recovered25.native_player_compliance_probe.r5","source":source,
+            "initialization_loop":loop,"r4_stop_replays":stopped,"prior_r4_report_sha256":hashlib.sha256(r4_raw).hexdigest(),
             "global_contract":global_contract,"prior_r3_report_sha256":hashlib.sha256(r3_raw).hexdigest(),
             "prior_r2_report_sha256":hashlib.sha256(r2_raw).hexdigest(),
             "prior_gold_write_report_sha256":hashlib.sha256(prior_raw).hexdigest(),
             "prior_read_only_probe_sha256":hashlib.sha256(prior_probe_raw).hexdigest(),"contracts":contracts,"cases":rows,
             "returns":sum(v["returned"] for v in rows),
-            "scope":"Actual player compliance root on explicit synthetic raw actor records, prior read-only helpers, exact native CHAR_setWorkInt and ITEM_equipEffect windows, selected work fields and HP/MP writes; unknown effects stop. Empty equipment fixtures only; one exact native global zero store, all image bytes checked before any unknown write. No formula admission, native payout join or official claim.",
+            "scope":"Recovered25 player compliance on controlled empty equipment and bag records. Exact equipment initialization loop, earlier stopped-store replay, whole pre-boundary image and actor oracles. No equipped-item behavior, native payout join or official claim.",
             "official_closures":0,"npc_locked":True}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);a=p.parse_args()

@@ -48,8 +48,14 @@ jobs:
           assert all(v['executed_count']>0 and (v['returned'] or v['boundary']) and not v['error'] for v in r['cases'])
           assert all(v['other_actors_unchanged'] and v['item_pool_unchanged'] and v['gold_before']==v['gold_after'] and v['exp_before']==v['exp_after'] for v in r['cases'])
           assert all(v['whole_actor_write_oracle_matches'] for v in r['cases'])
-          assert r['schema'].endswith('.r4')
-          assert all(v['prior_r3_prefix_matches'] and v['image_before_unknown_write_matches'] and len(v['global_writes'])==1 for v in r['cases'])
+          assert r['schema'].endswith('.r5')
+          assert len(r['r4_stop_replays'])==6 and all(v['image_matches_only_second_store_added'] for v in r['r4_stop_replays'])
+          loop=r['initialization_loop']
+          assert (loop['first'],loop['stride'],loop['words'],loop['end_exclusive'])==(5801448,24,22,5801956)
+          assert all(v['prior_r3_prefix_matches'] and v['prior_r4_prefix_matches'] and v['image_before_unknown_write_matches'] and v['loop_exit_verified'] for v in r['cases'])
+          for v in r['cases']:
+              assert [w['address'] for w in v['global_writes']]==list(range(loop['first'],loop['end_exclusive'],24))
+              assert len(v['global_writes'])==loop['words'] and all((w['pc'],w['size'],w['after'])==(5220784,4,0) for w in v['global_writes'])
           assert all(v['returned'] or v['boundary'][0].get('address')!=r['global_contract']['address'] for v in r['cases'])
           assert all(v['prior_r2_write_prefix_matches'] and v['equip_entry_executed'] and v['equip_instruction_count']>0 for v in r['cases'])
           assert all(v['returned'] or v['boundary'][0].get('address')!=r['contracts']['ITEM_equipEffect']['start'] for v in r['cases'])
