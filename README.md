@@ -2,13 +2,13 @@
 
 ## Compact continuation
 
-**2026-12-13 战后结算与宠物栏复验**　[最新收据和下一步](evidence/source-screen/recovered25-payout-status-inputs-r4-receipt.json) · [栏位和存档证据](evidence/source-screen/recovered25-payout-provenance-r3-receipt.json) · [生命值对照](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [复审建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
+**2026-12-13 同一宠物的结算与重读**　[最新收据和下一步](evidence/source-screen/local-pet-lifecycle-r5-receipt.json) · [经验与存档说明](https://github.com/chinaneedM/stoneage-rebuild/blob/a3980811905279c36ef12f725d32e5810ff058de/docs/LOCAL-RUNTIME-SAVE-R1.md) · [状态调用前的实测](evidence/source-screen/recovered25-payout-status-inputs-r4-receipt.json) · [复审建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
 
-[18 个原始调用样本](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)中，5 次金币增加、11 次不变、2 次减少。复用这些样本的两轮对照中，234 组在内层状态调用前读到相同的两个数值，108 组空栏对照提前停止。没有执行状态发送。第 87 项的自然初值、有效归属及最终发奖仍缺证据，不能用战斗选宠第 23 项代替。
+[原有资料的受控对照](evidence/source-screen/recovered25-loaded-master-capture-receipt.json)中，实例 119 对应模板 113。三组捕获成功，九项基础字段与创建记录一致。另两组因满栏或判定失败而未入队。另一个[同版本离线用例](evidence/source-screen/recovered25-source-lifecycle-receipt.json)使用了逐级经验规则，无法独立证明历史版本采用了这套规则。
 
-单机工程已分别检查[栏位输入](https://github.com/chinaneedM/stoneage-rebuild/pull/832)和[结算前换宠](https://github.com/chinaneedM/stoneage-rebuild/pull/833)。当前战斗按原个体校验，快照复算核对副本数据。新捕获的宠物可以进入原本空置的栏位。未增加永久编号或存档字段。
+[主仓单机测试](https://github.com/chinaneedM/stoneage-rebuild/blob/a3980811905279c36ef12f725d32e5810ff058de/tests/test_stoneage_capture_state_lifecycle.py)使用合成变体 700 和模板 88。三组输入均通过捕获、战后结算、文件替换失败、重试、换进程重读和再次参战的检查。玩家金币保持 101，未验证金币发放。已知经验口径冲突会被拒绝，旧档没有标记时不推断历史来源。
 
-恢复时核对两仓主线、待验收改动和最新实质收据。可离线运行 `python -m unittest discover -s tests -p "test_pet_payout_*.py"`。下一步用同一宠物核对战前、待结、结算和重新读档的数据，逐项区分单机实测与历史证据，不再重复空栏对照。PET 继续，NPC 未开放。
+恢复时核对两仓主线、待验收改动和最新实质收据。本仓可离线运行 `python -m unittest discover -s tests -p "test_pet_payout_*.py"`。下一步核实非零金币变化能否与掉落物、宠物经验同时结算和保存。第 87 项的自然初值及原始状态送达仍缺证据。PET 继续，NPC 未开放。
 
 本次目录验算只合并重复的整数增量，所有组合仍按原出现次数累计。对照基线 6b4e7ea 的 266 次调用，119,846 条面板及其计数逐项一致。这项提速不增加历史认证范围。
 

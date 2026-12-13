@@ -1,0 +1,293 @@
+{
+  "schema": "stoneage.pet.local_lifecycle_receipt.r5",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "prior_accepted_main": "c6d7a29960c5a83f07fdef7accb086d1d7bc0abb",
+  "prior_accepted_tree": "1a45f23c53b3537ce8370a485d01d3fb5d7ba33a",
+  "previous_receipt": "evidence/source-screen/recovered25-payout-status-inputs-r4-receipt.json",
+  "shared_repository": "chinaneedM/stoneage-rebuild",
+  "shared_changes": [
+    {
+      "pr": 834,
+      "merge": "6e1b68477e6f779830611a3a017380ba804a65c4",
+      "tree": "4f2372cbba7ab4f24b52b78a52699e8811ff6c8b",
+      "base": "f8b1b93af09a504c90a49a0e7033a9b5763fe0be",
+      "head": "41ddc369c90e2e3aea1030355e6f99e550bd6ed4",
+      "pre_merge_checks_passed": 34,
+      "local_tests": 778
+    },
+    {
+      "pr": 835,
+      "merge": "a3980811905279c36ef12f725d32e5810ff058de",
+      "tree": "a4f2873331e9cb5f6b4303bb6f431ed8ace54485",
+      "base": "6e1b68477e6f779830611a3a017380ba804a65c4",
+      "head": "36d7c6fa9620bbc0e1263edbf136370e1032d4de",
+      "pre_merge_checks_passed": 7,
+      "local_tests": 780
+    }
+  ],
+  "shared_test_modules": 63,
+  "shared_file_blobs": {
+    "tests/test_stoneage_capture_state_lifecycle.py": "c83ea37ef88e789d306c36e74ce81d9645adb6a7",
+    "tests/test_stoneage_singleplayer_battle.py": "b07e9ed69c10c1571179acba2b81fe9254453649",
+    "tools/stoneage_player_growth_model.py": "7cc480687c5f096155eacc44fb2b73b9fda412bc",
+    "tools/stoneage_singleplayer_runtime.py": "28dc1bb81f976207d9b1557480e88c27b4684c4b",
+    "tools/stoneage_singleplayer_battle.py": "f0d6966f2283f0f494ac3f233ec03025ac371e6d",
+    "tools/stoneage_local_runtime_session_coordinator.py": "2b91ec4199dbc0a2b70f078cb23768c95829463b"
+  },
+  "repeat_in_shared": "python -B -m unittest tests.test_stoneage_capture_state_lifecycle tests.test_stoneage_singleplayer_battle",
+  "repeat_in_pet": "python -B -m unittest discover -s tests -p \"test_pet_payout_*.py\"",
+  "source_receipts": {
+    "loaded-master-creator-bridge": {
+      "raw_sha256": "d8e7ab82842554f57d7ed68c9a663563bccf8ad03854de6dcae30e1c149494dd",
+      "receipt_git_blob": "f6103bbaf8f480858b24607ef7ecf963cbafd190",
+      "source_pr": 387
+    },
+    "loaded-master-creation-return": {
+      "raw_sha256": "2e664e23392a423750bf0e9c259c5bb4bf7d22bfabd4de25e90959fb2afaa3ce",
+      "receipt_git_blob": "1ef6a943843c579df53f807572aba3ea460406d3",
+      "source_pr": 390
+    },
+    "loaded-master-capture": {
+      "raw_sha256": "81784fa2c27d487777cd3178a304fb4411bba2ddef7aae1c71992f265f7acd2a",
+      "receipt_git_blob": "13361726d97ee656e48ad598febac9e30b461e45",
+      "source_pr": 392
+    },
+    "source-lifecycle": {
+      "raw_sha256": "37b061e5c846b9cf03566a719395cbf6793d58007110a492fab46d6ac3477d5b",
+      "receipt_git_blob": "1e466e75874df923216e758abdfb3125da72945b",
+      "source_pr": 397
+    }
+  },
+  "source_scope": "复查四份既有报告的原文散列和字段关系。未重新运行原游戏。第 119 号实例引用模板 113。创建及捕获使用分开的受控环境。后续成长和存读档报告来自另一条带脚本输入的离线流程。相同版本与模板不证明同一个体连续运行。",
+  "capture_review": "三组成功样本中，九项基础字段与创建记录一致。变量 variable_ai 在各组为 -4000、-1300、0。获得的记录索引 5 位于受控名册的 2 号栏，所有者索引 1。满栏和判定失败的两组均未入队。不能把索引 5 写作宠物栏号。",
+  "old_lifecycle_review": "历史归档的离线工程用例从空名册开始，使用 0 号栏。第 119 号实例起始 1 级，门槛 2。两场各得 1 点，先余 1，后升 2 级余 0，下一门槛 6。当前逐级口径复算一致，累计口径第二场会余 2。该用例本已指定逐级口径，复算只能说明一致性。技能只核对身份。生命值、随机输入和部分角色字段受控。",
+  "synthetic_scope": "以下三组是主仓临时存档测试。pet_identity 顺序为变体和模板，700 与 88 均为合成输入。独立运行两次，保留摘要和散列。pending_exp 与 pending_items 来自已结束的战斗。baseline 为结算前的存档，after_retry 是模拟替换文件失败并重新结算后读回的数据。每组使用同一个存档位。另起进程核对全部玩家数据。",
+  "synthetic_rows": {
+    "99": {
+      "after_interrupted_replace_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "after_retry": {
+        "exp": 99,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "6": 501,
+          "7": 207
+        },
+        "level": 4,
+        "local_profile": "per_level",
+        "max_exp": 100,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "4e62926764f255a4d396b4d80d78ddfaeb493238edb83d831a687714b77469b9",
+        "skill_count": 1,
+        "variable_ai": 1
+      },
+      "after_retry_disk_sha256": "8a601ef5d27c17d7469cfa0653c8bf0490689f2525ecdcf94a94398c487cd893",
+      "baseline": {
+        "exp": 0,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "7": 207
+        },
+        "level": 4,
+        "local_profile": null,
+        "max_exp": 100,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "4d4b7b92483d14cb10319b712d57da4fb2d6a01675cbeb2005b49b76a893591c",
+        "skill_count": 1,
+        "variable_ai": 0
+      },
+      "baseline_disk_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "before_profile_marker_disk_sha256": "6f77b53b4117809416730294b559971be874d8d740fcdff03d0ee32066b8543e",
+      "legacy_exp": 99,
+      "only_marker_changed": true,
+      "pending_exp": {
+        "pet:0": 99,
+        "player": 0
+      },
+      "pending_items": [
+        501
+      ],
+      "projection_sha256": "4e62926764f255a4d396b4d80d78ddfaeb493238edb83d831a687714b77469b9"
+    },
+    "100": {
+      "after_interrupted_replace_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "after_retry": {
+        "exp": 0,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "6": 501,
+          "7": 207
+        },
+        "level": 5,
+        "local_profile": "per_level",
+        "max_exp": 900,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "c6f18223ab0dac6647ffeee8956811608b8902dd412279b068ba6586d47a158b",
+        "skill_count": 1,
+        "variable_ai": 501
+      },
+      "after_retry_disk_sha256": "e00fc47e893b52c1731a4452db5e193a602d8ae5469b350bd5d7d4209032646e",
+      "baseline": {
+        "exp": 0,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "7": 207
+        },
+        "level": 4,
+        "local_profile": null,
+        "max_exp": 100,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "4d4b7b92483d14cb10319b712d57da4fb2d6a01675cbeb2005b49b76a893591c",
+        "skill_count": 1,
+        "variable_ai": 0
+      },
+      "baseline_disk_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "before_profile_marker_disk_sha256": "cf4c1ead392ca9c2779bf9a7f6dc1970d2889233e5cce380e1239c3a97b6840f",
+      "legacy_exp": 100,
+      "only_marker_changed": true,
+      "pending_exp": {
+        "pet:0": 100,
+        "player": 0
+      },
+      "pending_items": [
+        501
+      ],
+      "projection_sha256": "c6f18223ab0dac6647ffeee8956811608b8902dd412279b068ba6586d47a158b"
+    },
+    "101": {
+      "after_interrupted_replace_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "after_retry": {
+        "exp": 1,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "6": 501,
+          "7": 207
+        },
+        "level": 5,
+        "local_profile": "per_level",
+        "max_exp": 900,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "84d922934a4dec34db81d5e6d3620c7fbe0dc079199c635973acfcc7f81943ba",
+        "skill_count": 1,
+        "variable_ai": 501
+      },
+      "after_retry_disk_sha256": "c3aec35d416cf37e2d92c761b9defcde9f0ad8a3835893d16aa8dfe0bef6831d",
+      "baseline": {
+        "exp": 0,
+        "gold": 101,
+        "hp": 10,
+        "inventory": {
+          "5": 205,
+          "7": 207
+        },
+        "level": 4,
+        "local_profile": null,
+        "max_exp": 100,
+        "mp": 17,
+        "pet_identity": [
+          700,
+          88
+        ],
+        "pet_slot": 0,
+        "player_exp": 0,
+        "player_sha256": "4d4b7b92483d14cb10319b712d57da4fb2d6a01675cbeb2005b49b76a893591c",
+        "skill_count": 1,
+        "variable_ai": 0
+      },
+      "baseline_disk_sha256": "61a313979e0dd61307a946503bedf54e31ab3133c7560977e1a60dac0bba33d8",
+      "before_profile_marker_disk_sha256": "6268528ef7e12827a11bf3a700de1830e408754512900504e152c8887d2b2e3b",
+      "legacy_exp": 101,
+      "only_marker_changed": true,
+      "pending_exp": {
+        "pet:0": 101,
+        "player": 0
+      },
+      "pending_items": [
+        501
+      ],
+      "projection_sha256": "84d922934a4dec34db81d5e6d3620c7fbe0dc079199c635973acfcc7f81943ba"
+    }
+  },
+  "synthetic_rows_sha256": "654bc46b01c5ad39ce154c3bda623f6b2e24202eba901c23e10980bdda9cb295",
+  "only_marker_changed": "将新档中的本地经验标记从比对副本移除，三份玩家数据与整个文件的编码均与 #834 旧编码逐字节一致。没有改写真实存档。",
+  "rule_guard": "按明确规则收到经验的玩家与宠物各自保存 _local_exp_profile。已知口径冲突时拒绝整次提交。原规则可重试。没有标记的旧档不自动补标或换算，无法凭相同门槛恢复早期规则。低层未指定规则的操作不提供这个证明。",
+  "data_validation": "六组异常存档在修复前均可结算。现在小数等级、非整数经验值、布尔值和数字字符串不再通过有经验奖励的版本表校验。另做玩家和骑宠各 12 组异常重试，普通输入仍得到正确余数。模拟的是临时文件替换失败，不是物理断电。",
+  "unresolved": [
+    "原始角色整型 87 的自然初值和真实归属",
+    "原始状态送达与完整奖励结算",
+    "有来源的真实金币变化与背包写入同时发生的整套样本",
+    "未标记旧档的历史经验口径",
+    "面向使用者的完整手工验收与 Windows 交付"
+  ],
+  "same_individual_across_reports": false,
+  "historical_rule_independently_verified": false,
+  "natural_selector_initializer_proven": false,
+  "status_delivery_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "优先用现有单机入口检查一条非零金币增减与物品、宠物经验并存的路径。先查实际提供者和保存点，分别标明已写入、只有待结值、无该输入或需要测试注入。缺少来源时不要自行填奖励。保持 119/113 的归档与 700/88 的合成测试分开。原始字段 87 和状态送达只在有新同源证据时再查。PET 继续，NPC 未开放。",
+  "batch_at_checkpoint": {
+    "task_class": "high complexity, existing offline state integrity and archival reconciliation",
+    "start": "2026-12-13T16:51:12+08:00",
+    "checkpoint": "2026-12-13T17:15:53+08:00",
+    "elapsed_seconds": 1481,
+    "active_seconds": null,
+    "wait_seconds": null,
+    "prior_batch_readback": "2026-12-13T16:52:13+08:00",
+    "prior_batch_excluded": "Earlier session pause and R4 close-out excluded from new results.",
+    "verified": [
+      "99/100/101 EXP and inventory transition",
+      "Failed file replacement, retry and separate-process reload",
+      "Six lossy saved fields reproduced and fixed",
+      "Player and ride recipient cross-check",
+      "Equal-threshold profile ambiguity reproduced",
+      "Recipient-specific rule guard with bidirectional retry",
+      "Save compatibility and mixed-recipient isolation",
+      "Four archived reports linked and scope checked"
+    ],
+    "pending_at_checkpoint": [
+      "R5 receipt and executable negative controls"
+    ],
+    "calibration": "R1/R2 used the same 18 callers, R3 compared 15 reports and R4 added input measurements. This batch follows the same controlled pet through two failure paths. Waits overlapped other checks. No inference about pure reasoning time. Keep 5–10 material outputs for comparable work."
+  }
+}
