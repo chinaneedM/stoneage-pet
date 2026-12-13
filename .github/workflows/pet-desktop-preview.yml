@@ -1,0 +1,23 @@
+name: PET native desktop preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_pet_desktop_preview.py'
+      - 'tools/stoneage_pet_private_assets.py'
+      - 'tests/test_stoneage_pet_desktop_preview.py'
+      - '.github/workflows/pet-desktop-preview.yml'
+permissions:
+  contents: read
+jobs:
+  desktop-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install native Tk test environment
+        run: sudo apt-get update && sudo apt-get install -y python3-tk python3-pil xvfb xauth
+      - name: Verify native framebuffer with synthetic assets only
+        run: xvfb-run -a -s '-screen 0 1280x800x24' /usr/bin/python3 -m unittest discover -s tests -p test_stoneage_pet_desktop_preview.py -v

@@ -1,0 +1,21 @@
+# Native desktop visual acceptance R1
+
+The owner approved independent desktop verification on 2026-12-13. This PET implementation separates five kinds of evidence: original source/identity, private package integrity, decoded pixels, displayed framebuffer and interactive event-loop behavior, and original game semantics. A success in one is not a substitute for another.
+
+- Native Tk preview reads the existing verified R123 ZIP locally through the private loader. No original image bytes are stored in public Git or CI.
+- Explicit source position, graphic ID, exact SPR digest and sequence index are required. TW10 full source sequence and TW85 stored preview are separate scopes.
+- The modern preview interval (default 160 ms), center placement and integer zoom are testing choices, not evidence of original timing, offsets, scale or palette.
+- Local private asset verification compares actual native window pixels with independently decoded/composited source images and exercises play, pause, wrap and source direction selection. Record the exact package digest, code blob and tested sequences. A virtual display is a native-rendering test environment, not a Windows desktop release.
+- CI uses synthetic pixels and Xvfb, with separate native framebuffer and event-loop checks. No private assets, original game semantics or browser acceptance are inferred from CI.
+- Windows user-facing distribution, in-game placement, original timing/palette, wider motion coverage and actual browser checks remain separate acceptance steps. Do not weaken the security settings of the user's browser.
+- Apply this layered approach when later modules need visual or interactive acceptance; PET remains active and NPC stays locked.
+
+## Private preview command
+
+With Python 3.12+ and Tk installed locally, run from the PET checkout:
+
+```sh
+python tools/stoneage_pet_desktop_preview.py /path/to/StoneAge-PET-R123-WAYI-Events.zip --source tw10 --source-id PET-000048 --graphic 100297 --spr-sha256 0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9
+```
+
+Use Previous / Next, Play / Pause and Select sequence. The status shows raw source duration and the independent modern preview interval. This is a developer acceptance utility, not the integrated game or a packaged Windows executable.
