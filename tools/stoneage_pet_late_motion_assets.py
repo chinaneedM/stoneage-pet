@@ -2,7 +2,7 @@
 
 R4/R6/R7/R8/R9/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 607 named R4/R6/R7/R8/R9/R10 groups.
+Admits six residual groups and 769 named R4/R5/R6/R7/R8/R9/R10 groups.
 Sentinel-only headers carry fields but no image or playback rule.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
@@ -15,6 +15,9 @@ import struct
 from stoneage_pet_private_assets import R123Assets, MAX_FRAME_BYTES, MAX_INDEX_BYTES
 
 PINS = {
+    "StoneAge-PET-R9-Assets-2.zip": (111779198, "8cafc62c7771bb5febfbfff13316f81b79fdaa07d7182ff30f0d5dbdc178c285"),
+    "StoneAge-PET-R9-Assets-1.zip": (112382510, "fce1d5b9e1a67791dcdd0d3c73d87bbc1d8907e493409486c1ff1d6d1646e83b"),
+    "StoneAge-PET-R5-Part-2.zip": (124695807, "e45ea563b710f894c74dd2f827d625a1bfff84a16c09c2dc34b6cc2dfb0939bc"),
     "StoneAge-PET-R5-Part-1.zip": (124378895, "3468c2e3f7ab9225a4328245a1e9881e713b20e81a2b54b9a40b538d4cd4eee8"),
     "StoneAge-PET-R5-Part-4.zip": (124383558, "18906ef13ccf1864246202e2719133310bf93a186d67b37577765890d246385f"),
     "StoneAge-PET-R6-Index.zip": (16933113, "79b89947a1350d522646f51e91d5c1ba71726e1ac27195b07f12543e9e8d7835"),
@@ -35,6 +38,19 @@ PINS = {
     "StoneAge-PET-R10-Assets-1.zip": (108139271, "1e1b6de96d2d85ac9076d483100f2eb3974b9d8f35270c0a16f93a49701cd6ee"),
 }
 ROUTES = {
+    "r5b1a1": ("StoneAge-PET-R5-Part-1.zip", "r5-source-batch-1-receipt.json", "StoneAge-PET-R5-Part-1.zip", "tw85-r5"),
+    "r5b2a1": ("StoneAge-PET-R5-Part-1.zip", "r5-source-batch-2-receipt.json", "StoneAge-PET-R5-Part-1.zip", "tw85-r5"),
+    "r5b2a12": ("StoneAge-PET-R5-Part-1.zip", "r5-source-batch-2-receipt.json", ("StoneAge-PET-R5-Part-1.zip", "StoneAge-PET-R5-Part-2.zip"), "tw85-r5"),
+    "r5b2a2": ("StoneAge-PET-R5-Part-1.zip", "r5-source-batch-2-receipt.json", "StoneAge-PET-R5-Part-2.zip", "tw85-r5"),
+    "r5b3a2": ("StoneAge-PET-R5-Part-1.zip", "r5-source-batch-3-receipt.json", "StoneAge-PET-R5-Part-2.zip", "tw85-r5"),
+    "r10b2a1": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-2-receipt.json", "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
+    "r9b2a1": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-2-receipt.json", "StoneAge-PET-R9-Assets-1.zip", "tw85-r9"),
+    "r9b3a1": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-3-receipt.json", "StoneAge-PET-R9-Assets-1.zip", "tw85-r9"),
+    "r9b4a1": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-4-receipt.json", "StoneAge-PET-R9-Assets-1.zip", "tw85-r9"),
+    "r10b3a1": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-3-receipt.json", "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
+    "r9b5a12": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-5-receipt.json", ("StoneAge-PET-R9-Assets-1.zip", "StoneAge-PET-R9-Assets-2.zip"), "tw85-r9"),
+    "r9b5a2": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-5-receipt.json", "StoneAge-PET-R9-Assets-2.zip", "tw85-r9"),
+    "r10priorb3": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-3-receipt.json", "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
     "r4": ("StoneAge-PET-R5-Part-1.zip", "r4-private-source-receipt.json",
            "StoneAge-PET-R5-Part-4.zip", "tw85-r4"),
     "r6b1a1": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-1-receipt.json", "StoneAge-PET-R6-Assets-1.zip", "tw85-r6"),
@@ -724,7 +740,227 @@ _SENTINEL_LAYOUT = {
     **dict.fromkeys((852, 853, 854, 855), (1000, 11)),
     **dict.fromkeys((857, 858, 859, 860), (800, 6)),
 }
-R10_BOUNDED_INDICES = {847: 13, 848: 13, 850: 78}
+# R28 and HF74 rows for the 160 remaining graphic candidates in the
+# referenced mixed25 pet table. Keep all three rows for graphic 101866.
+R5_ROSTER_GROUPS = {
+    584: (100820, "72cd93393744854cdf4895e1616192c56523dce448c57ce984aabee980bc6a93", 56, 880),
+    585: (100821, "747fcb4346864decfb9a5fb5db0e4d48d6d1eddc56b45f91de6f5032777a6e39", 56, 304),
+    586: (100822, "ac01225410f2f57820f536b2900826ceca8fa19b6ba6d22b88214b13ddb25513", 56, 304),
+    587: (100823, "8811cb8ddf890d4d0133e2c075670e1947884e4da1a6f75286026d8d8e5b94fa", 56, 463),
+    588: (100824, "3e9633df7463cd8c8ea9482969998e688445f2b11028462279aa58b301ac61b0", 56, 463),
+    589: (100825, "03d3b337b712130a8552301d583713874196016266269d7ca647ba81639b4d8f", 56, 463),
+    590: (100826, "85ea512dfa99928b3beafb98bc6d5ebb39dfd4bf4b912a24e759442b602455e4", 56, 728),
+    592: (100828, "eac6a0cc7e71bed124fc72c631660a74ebcd893a0a7b2a7ba9747dc2301fd876", 56, 728),
+    593: (100829, "d69a8346367b9a02a5d834a5aa02b0b41d8c5c049eb762ba571303f9db213062", 56, 728),
+    594: (100830, "5db6e10f1166a10dbd599945d5ec9de23155c4e541ab6e736bc9318350445349", 56, 360),
+    596: (100832, "ddf4cdb034815973f10ae287dea61ac1075e94b9b93b00d1b324978bc4cba237", 56, 360),
+    597: (100833, "c7a1b8032cb0092af9a17fc29d115e08bb1aaf9ca9e182ac089c2d64c4f53422", 56, 360),
+    598: (100834, "dfcd462a7a51e0043e8d60e051ac26ffafe82cdf4cc0a037e5dc399b63dbfde2", 56, 768),
+    599: (100835, "7ad123056ccaa025865825b77fd31f193fca01a53e169c627afe940673ebe428", 56, 768),
+    600: (100836, "e3848bee73085e322d221c327309164e6534957144e9e7a0b1e60a0aa6ce0a3a", 56, 768),
+    601: (100837, "5e0f4bbed2e49bd13c507d8c7ee017bda5073bc653ee3ad1b8aa8534ae72652e", 56, 768),
+    602: (100838, "c960bdddea1983d37adee8ca278b0468516935c548e4506507b27eedace2a17a", 56, 1104),
+    603: (100839, "69a4235f17ba77cce2b5bdaaced27145cc6c7530195fc26a03bccca93647c46b", 56, 1104),
+    604: (100840, "e1b6c7bda65343146349af8a4049c109edfbb73b111e446809bc3e09781ba4c6", 56, 1104),
+    605: (100841, "f894c0bb3c70b3472c94ad519534f055ca1862ce2d407bce5904e9a6ea59e6b7", 56, 1104),
+    606: (100842, "a774c4c950b390eb330cd668108bc891e8081479a32fba1c1986b3386e7fa5bb", 56, 928),
+    607: (100843, "015bd48b8e98986dbb7733900d4c924f664c7895bcf9eb50263169a4d0036a61", 56, 304),
+    608: (100844, "da4c455043001e92f7fb5eb842a99b6c454de95211e6bf58fc7912ca9bfc50b5", 56, 928),
+    609: (100845, "c12219b30dc4d150d99317a70669f2f3ea1e642be3f7530da2503d2f94cd3786", 56, 288),
+    610: (100846, "68caa5370b4315c5d18172ca05b83a02df285b519e8b05bcfb04a6808c8b8a09", 56, 288),
+    611: (100847, "db7fba8b373e19bd4ff391a7fbec4deeb98276b2730829180d733bda5d1ff0a6", 56, 288),
+    612: (100848, "a4b02cc2cff7b0b15f4ede9c4f4daadb02805daf717a0dbb2981fa2c5e1034d8", 56, 288),
+    613: (100849, "a24fc7af7bbbcf76cb56b5aa8a5b31717cdc9b6d71eb46853226648b9bbc1700", 56, 576),
+    614: (100850, "b259b4900f66ccaf1ec619ac2505915da8644a5ef192909fd746a6f96118e1a1", 56, 528),
+    615: (100851, "a88cb9b1a57dbaac22986e975baa6c204550fec80d5a73bad3e1d1ad2200530a", 56, 576),
+    617: (100853, "93709875562704117f794c2ccb360797c2e29cfd3923f5491474f6429c3f215c", 56, 520),
+    618: (100854, "1c506ca1f25ab35c4d2461888539a7738485cd01ea7c542dc1aed32198741b6f", 56, 520),
+    619: (100855, "7838b7f4ad67f7eb6298d88cc3668f9ace423156570a499bc43b169bee72feb3", 56, 520),
+    620: (100856, "62771f557569dd4d3526a16a6e8e556708a86dc6c871f49f9611f674d4666b70", 56, 1096),
+    621: (100857, "2094450ebc99e9e1b9f56ac0ac068b03ef185f6c762bb158dd8b5e740012f51f", 56, 1096),
+    622: (100858, "526da703763400bf652798e99dfa5102ab89f075ad798a6b6b904fbb08c11040", 56, 1096),
+    623: (100859, "592f96909ffa91ea5438f8699cfe2b7be716da619a7856283fecd9f23c28273a", 56, 1096),
+    624: (100860, "922057fb6da18ebc3befdcb721d70f4d1c2d261685d43d470d6cc9746da8bfc3", 56, 280),
+    625: (100861, "344f7fe68c7efdddd3d8a951524800365ef3a061edcba09fe7209128d52fff92", 56, 280),
+    626: (100862, "e8079f9f678378b1c40ab45a3f8365099ae97bbe72e035861e88f3cabb21b456", 56, 280),
+    627: (100863, "5db8b549b01ce5e83b3dacb55fa95d4db5120f0e9e9aace4bc210502ab399eb0", 56, 280),
+    628: (100864, "e8e277aa8be093665fafb4f40795d8c9e4c4782bad1b567b87b9bb02fe3c309f", 56, 584),
+    629: (100865, "a45f444bb25928c0768097c921c9bc21155bf438eeb4ee0de617fc5a5517726e", 56, 584),
+    630: (100866, "9a001e2d79cd6bf40c91cd26d648ad9bdb88afe1548b98b6bfd30159f9fa81f7", 56, 584),
+    631: (100867, "054b1981735166189284c1a1a1205f26bd5ec8bd7ff2fcf7fea2c75a94ad5280", 56, 288),
+    632: (100868, "70788673e30228f7feec9b488f7b4e5d6ee6ca2eb922c2f1d1c877f3aa7c2741", 56, 288),
+    633: (100869, "0b3b404ad8b36ae1871f7d0ec720fa43ec81b056939d573065dcba456f5df2d4", 56, 288),
+    634: (100870, "4a0f7d9476b89762da62f0fc10c8d543d5902475f5795e48d57dc7434247d183", 56, 288),
+    636: (100872, "1a37464e20588aac1982044f5988d9b7a5d55c53a6c4adaa48b620c35d4b99ec", 56, 504),
+    637: (100873, "29dc37490dbc15d7d8ffa96e1085a3271329ac83c5fb333967bda2f7ddd88175", 56, 504),
+    638: (100874, "125afb4f9ad7564f1d4ff07e2b3d25c92c88b74655328e90c987a55563509642", 56, 504),
+    639: (100875, "77b9de31d749d58e886af6b3622d4edfc40f9949ff5059b824a87b19fc05d3e2", 56, 288),
+    640: (100876, "57f7e16f4ca537248deda62b6db8568b0531cd6fbc9eda6d9160a83914f7128f", 56, 288),
+    641: (100877, "75d46299fad6b4954b71734f5f4073244a868763b23f06d92afb56eaab4f4c2c", 56, 288),
+    642: (100878, "ef37e3496d879e3cf479419501e9442271c5177ba2212d8ca1b9a6fbdcd2eec9", 56, 288),
+    643: (100879, "06747ac3c19c38896ea50f4fdc0c5760cdbd44785fe7a70818a0a58088b6d7d6", 56, 369),
+    644: (100880, "deb4653a0d4464965fbf601409b64b71861fb85dcac0e8b190bafee8fabe16b2", 56, 369),
+    645: (100881, "a4edc680401d0b37793cca5298dd2763a20741d312478ae61d492652ec3023ed", 56, 369),
+    646: (100882, "793a326ad146519ba8669d7ba8620f72f0b770ff6c2c5b9b91a04ef027f4160f", 56, 369),
+    647: (100883, "2039ceabf16258492cc45410db9c04a6abfcfda71b7272e08b63e13d2fd4a915", 56, 480),
+    648: (100884, "664ecfbd1f46cc715961f25cec037d7bbbc441167f0880f014b1a7b17986171b", 56, 480),
+    649: (100885, "67b448a74828b8e590fa8c408843fc0f3ef0495e3def684267e09a491695c7a9", 56, 480),
+    650: (100886, "6f50fd935feaaf0b884779df304f362322c8c483de70ddd6a630d8fa22235c8b", 56, 480),
+    651: (100887, "d5adf51735f8ae46e2ef51436462dee8bad30f51fa667e204e7a837c118dc04b", 56, 328),
+    652: (100888, "123656f4b2e78d774c36fb4d8f2aafc36e5f780543a15cbe0952f063801f0856", 56, 328),
+    653: (100889, "9389f7accd9071e5ea8f6a7eb37240c8d704a400cb80b6ddbba19159c45cbd97", 56, 328),
+    654: (100890, "99b05dba42a57cc27507aa42ba2f23b60dda41b64173f5f031051b9fbd80badd", 56, 328),
+    655: (100891, "379971d04c36a498ab43a7e1f56c26193f612879d4bdda23aa4bc710248c47bb", 56, 824),
+    656: (100892, "9551a83375da274d6e5b354e862fcb51ce4dc39009cedbfd47e199ba8e324c81", 56, 824),
+    657: (100893, "352093210fb570bfd20f314e0b77fdf49d96786d440d5880d2259d112ae3bcdd", 56, 824),
+    658: (100894, "2e9698270c84e5c4cb8e5662327cbd3a11c1d4fbac8a3ce4011da8435d1132de", 56, 640),
+    659: (100895, "fc8bf3680e0d7c523d7b94c9a4d9d4cd72bd417bdd890ea492ea22d1f4e04707", 56, 640),
+    660: (100896, "dd91b417fd584641452d80c305d1fd51ccd9e097866e7077e1ae110c290031ba", 56, 640),
+    661: (100897, "521a322391427423c74f57c00115f1033cef3f255df1f6bf869248aaa24b46d2", 56, 640),
+    662: (100898, "0f9fab3e6cb0310ce64b71f308b5629609f1414fefe3eb95ef0d96fe3e0cfe27", 56, 336),
+    663: (100899, "e4098d6132ae4d934ae80d0e76949f046dd1c59fe27b9babc3fd29680287cba9", 56, 336),
+    664: (100900, "6a85be86d817716249db708b696d84e8ab9fa005e0640f8405f9fe9f116db38d", 56, 336),
+    665: (100901, "5797c8e681d8214c5130477a2def3155a5eb29e8be3fa893c1d573c4ec769b91", 56, 336),
+    666: (100902, "d63f787327f14a841434395f6244f25a1b30d6f5f00e96f19c5a43aced8593ab", 56, 672),
+    667: (100903, "78687415f539a7d85d038c49a49a76e6913051b5d4d9ee2d5e46ed1865bedc76", 56, 672),
+    668: (100904, "e957139ff7929f8245edfd5043472c0df760bc3a4627591a9ce8e06e4c62a11a", 56, 672),
+    669: (100905, "1a49ded6e3964b6e9ece713804131205884f93cc174021da299818c34e1e9761", 56, 672),
+    670: (100906, "653920eab3f4ed0513163e55126a26ec72f5c713ea17b71ef4f602609d827da3", 56, 944),
+    671: (100907, "88a93d6807496a1ecad0149bac1239863e73263be79b16210f2a8c333e6dd517", 56, 944),
+    672: (100908, "b00bd6d385ec3b1c043689f4fee4171af526dd8729a50c712b2d0d3c7cbe8f4c", 56, 944),
+    673: (100909, "7fc1f1ecbf74fddc3b7cc32fe2efa01970ef17e3f341a74e7de27af4f0ac5f3d", 56, 944),
+    674: (100910, "38956acd350cbfd60f31e03f8a565ad4219cdedff6e80f2e1b4f18676da187ec", 56, 272),
+    675: (100911, "e8cc8f8e38868bd952262b9e7f1a05708b5396081b000a9e27fa680915287d81", 56, 272),
+    676: (100912, "c82e5021c82b0a2bb693c1833c5d04cd1258a4dc5a89c4d398d7ecbaff2108bf", 56, 272),
+    677: (100913, "c3951e9616b3a356a88ed44bd5512f7abf38a3252f4990a7e294947bbc60ea0a", 56, 928),
+    678: (100914, "7e5e9495d37f7e92f06560233cb204d87c094d72f079b59dbdd09c31b739149e", 56, 928),
+    679: (100915, "c1556900fc30aed4207899119a4d46ffc018a0b15adfe322b7dbae8ecb615eae", 56, 928),
+    680: (100916, "379e16bc8b76b426311c9c504e17bc8c7b7fcc273ea957655be20afafe6ac313", 56, 712),
+    681: (100917, "d3cae2de2d2cd580bf124f2c5c8726baebb295061290fa5bcfee97f60aa29b98", 56, 712),
+    682: (100918, "9c5ad5b60d03f413e4b23eb9ac5bd659c27719df8726d1096456208d6ca5b16d", 56, 712),
+    683: (100919, "93be8ae438329336966a693020837d61f399badd54c109c5d8f5c40744ac6051", 56, 712),
+}
+R9_ROSTER_GROUPS = {
+    1389: (101705, "c3325d755e2bebdb13cf0dc78c0149302b71b6dba3feda7da3121c583be249f6", 56, 280),
+    1390: (101706, "546503be2b1549395e3ed5c53fafbed11a6f3e1fe0163f74f86507f0e26ecc1c", 56, 280),
+    1391: (101707, "59f87ea4bc4ea6efa333ed4317ac1ae8226dc71fbed7d7c37780ed47e627bccd", 56, 304),
+    1392: (101708, "540e2683d7e70f3037d99d1763347e6e63aa20ab3a402edc2dbb4cddac9ef7b1", 56, 304),
+    1393: (101709, "3f949241b70c4b72d9ec0dd644f5caa612f0ee2fa95a977de2b6fe6e5c738be5", 56, 328),
+    1394: (101710, "df76a025d4198a2b8d4aa8760007a8f4fb4e90c04203ca796dd257dcb38d5ae2", 56, 328),
+    1395: (101712, "1a464fc0267a5f7eadc121b58a5079c1f27b7fbc6b1e6e795373b5f7c0a45c0c", 56, 296),
+    1396: (101711, "de32acb4ac387a85c6f0c878e6e98e5e326f286d94c8981b88c9e1925fa97dd3", 56, 296),
+    1397: (101713, "bdfafcb1976e1129910697dfab04144b78cb93a33241251878533b4c4ff615b1", 56, 320),
+    1398: (101714, "ef24ab4924a7f2cda51e12ad08d2f3f111f24b22a287af86aba2183553c86084", 56, 320),
+    1399: (101719, "111f0d6eaf2361deeebb189b5f5eb7526eeb66b2a938f831332cba1b42acf6dc", 56, 288),
+    1400: (101720, "c0915669270b8da12f78176412653f1f32347d5eedff1427f08656914cb07ab1", 56, 288),
+    1401: (101725, "68a2e8aaeb079331549c2d307023589fe77c2b06c1aaa493cdb2400ad9e58c29", 56, 248),
+    1402: (101726, "7130c0850d0e3f84cfd4866397b2e3cf3af60b8997e9b9b0d21b991bf27825f5", 56, 248),
+    1403: (101727, "fc38d0dbf96f02bb490c255e92bba21df7f728f68eefe26dbdce44f8c3f621a7", 56, 248),
+    1404: (101728, "ecb5e36ac5691c15427377e4c39af795a0fd6bb69da8497730eec20ef8588a4d", 56, 248),
+    1405: (101729, "eb3bed250a15a6100947f4b7592769a03e53e48cd66d46fac0d09c4964e0e92f", 56, 264),
+    1406: (101717, "b846733f9bf40587746be8a2f2c698daea3eca657e317a98a38e88035746a1cb", 56, 320),
+    1407: (101718, "6c668f58b275fc1b34c552da5577abffed8ef166497c2b395480301346a0ebe7", 56, 320),
+    1408: (101721, "f58fe34a485f789716f66be3ad93f79787c4ef124d5be0c24cc7dfb6785076f6", 56, 272),
+    1409: (101722, "880029c8dc924c90dd2efdd2fde67ebe48f6f8980c17b339d7b6737f62793c72", 56, 272),
+    1410: (101715, "849aceb201c63e34104e3762aa4508dc190e54bfe89394cc4e7e01708da51d81", 56, 288),
+    1411: (101716, "106bf9a0043e189e5df43aeadaa900ac84e35cd11fb2d8cb29c6936b86259975", 56, 288),
+    1412: (101723, "5f4414d2d8ab11eba700ad4502d652d52843bf6c00e947b3a1c4605a0b3653a3", 56, 312),
+    1413: (101724, "5ba08596765c2e4736b59afe53d674b11c21a660455e5f1c9c922b034a9a003b", 56, 312),
+    1418: (101736, "f706792afba51c4961e5e3d93ee092314c2a212350dd6f401868f22f03c79cdf", 56, 456),
+    1421: (101737, "c60d6ebcede40a61c9b80576a70280ffe1bb2077b5574988078501f2e8a0378d", 56, 456),
+    1428: (101744, "7b495c8bd1e21699f66bfd54ba1bb71f61626093e7352396d0c1190e22801c2a", 56, 280),
+    1432: (101748, "1cca0ba8ec98689d591ef4ac1cc87a4278bedbe0dc1eaa81a1576f9f4cf68488", 56, 440),
+    1444: (101760, "6eed924c4fd7c33dce269db1ac0b8ec4b69370896f8b41103c5962d16cff8ed4", 56, 552),
+    1445: (101761, "8e86cb7899f23e0263079f5d3e0e6fcd6f8fbd23cff0f9fb572434367c95bcb8", 56, 736),
+    1503: (101819, "34c1d403571c65205f2e797166fd757a0ca9d1cb2a0633fef981f8e6842ec59c", 56, 656),
+    1558: (101872, "d1f1876ed6a12e56845683bf819ea8f0e5c7af88f0eb8d8d44fe4a0f1c2083eb", 56, 664),
+    1559: (101873, "3dcbe6a80673b2b18b2719aebb3b7848f7cfaf10f9932926ebd9f109d7c85183", 56, 664),
+    1562: (101876, "c0afd8cee1b8c00652c9d2c035ef8025407502d22ccdfe90160318aaae87ba69", 56, 504),
+    1567: (101881, "16d6878a36d1eb47af227b2aaede8fbf970d0d4d171520dcf3fc239d6035a185", 56, 704),
+}
+R10_ROSTER_GROUPS = {
+    591: (100827, "f3faeb5fa88b3ed8551cb555843a509be0520fab5be64d8ab2349fce769df54a", 56, 728),
+    595: (100831, "a2dfdf08f3e0139557b9b1200f8e145d07cb09c4875480102cae2515e1b6dce0", 56, 360),
+    616: (100852, "7139d27903d7f9445d81cfc4a9b030715fb121464cea02b38bf64f12fe07cf91", 56, 520),
+    635: (100871, "f6bbdc9194a7c475e6ced653bd2055080393c888f8c9115f302694a2cbc09f4f", 56, 504),
+    968: (101284, "83db9cc3148bd4e0a698ddc826769778936cb6d04f9c0c15bd46183b643b7fa9", 56, 288),
+    969: (101285, "2920be7f9102eff31f4e014266cdf0b92d256fe374d9ca23112545d3ca07f747", 56, 288),
+    970: (101286, "03decafb224462add24906ed4450660d398b6a76b7942c9088d0b2e254a1ef35", 56, 288),
+    971: (101287, "17f18170527633bd813e08ed85f221da5f85adca6e2839872e730935cba774d3", 56, 288),
+    1125: (101441, "138e77d7a21661faf82eb090820bc78930a2e18882809ef558079f4ff75da2ea", 56, 408),
+    1239: (101555, "df9ba9efd163c74f886978b9e846e172611de39cfba06322b5f9696288339290", 56, 288),
+    1427: (101743, "8f87f993aac74e377a5289ac0ce9ea45b85476a514108750367c9aefeaf6876d", 56, 280),
+    1446: (101762, "3240420d18e87ec1e8efa859ad1a562d7a5b9c98e319b5153707fe272a86372e", 56, 568),
+    1447: (101763, "70f5f8b4eb91395dab7e84c70db236a27106820164a1855f0a363468046f00cf", 56, 568),
+    1448: (101764, "6c0d054490c696ce5b495906648547849bdc04effab2c78e1c537f3ea0b48f8a", 56, 568),
+    1449: (101765, "b301c4c909c0d3ca55be86f395c7eeadb372f31672b614aee876b2658ef46869", 56, 568),
+    1450: (101766, "05e0143b562f6dcbd1d00c5d33b32e9fa79956f9bc50562eb84cc2cdacf41c5b", 56, 616),
+    1451: (101767, "331beeb6a3df3d787832d6e49c3bf7c52fd22885b61d720cab2da640693fa18f", 56, 648),
+    1452: (101768, "72a3fda53f11fdbe7f44718e3efadd4d8a5cfc7034964d8db3ea8551900ec61b", 56, 648),
+    1500: (101816, "623d372f00a3b1726deb3d73b1b111dae30dbb1773a993f954bd7d3f35654c93", 56, 696),
+    1550: (101866, "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d", 56, 696),
+    1551: (101866, "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d", 56, 696),
+    1552: (101866, "9124d63bc1534668b140aeaf7c04a79e988db90d902fa2e34207e2d8bc30a16d", 56, 696),
+    1553: (101867, "ed42b9a4b45186fda115b1fd3f099a680ab0e40c4709cdcc3a5ee1319990fdea", 56, 792),
+    1554: (101868, "29406abd44e08e286e9257cc28b0436063d6d1d610985f7a9210227c1ee08c15", 56, 792),
+    1555: (101869, "543b716dbd005956fade6991a2819f7e8c4cf0b483b422abd18b193b525e5fc3", 56, 640),
+    1556: (101870, "0cbeb93f09624786b730f0b92b9352376a8b388932bc78cec58478dfcc22694f", 56, 640),
+    1557: (101871, "ce526a0ee571aea93c925ae23591c74161c0b086d1206824ff7bf5f690703855", 56, 616),
+    1561: (101875, "a2f70ba4820ebef82e195732c1a177fa2fc4662f01a5820498a5b9437c262229", 56, 568),
+    1565: (101879, "57881a06890317bc4e2eebdcd1d1f8f15cd1c47b63076b66769d3cca10714360", 56, 616),
+    1566: (101880, "a474a414ee27d38793c3ea790aba016ffd7d90fc333ba36aa8fbaa427acecdc2", 56, 616),
+}
+_ROSTER_ROUTES = {
+    "r5b1a1": (584, 585, 586, 587, 588, 589, 590, 592, 593, 594, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607),
+    "r10": (591, 595, 616, 635, 968, 969),
+    "r5b2a1": (608, 609, 610, 611, 612, 613, 614, 615, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633),
+    "r5b2a12": (634,),
+    "r5b2a2": (636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673),
+    "r5b3a2": (674, 675, 676, 677, 678, 679, 680, 681, 682, 683),
+    "r10b2a1": (970, 971, 1125, 1239, 1427, 1446, 1447, 1448, 1449, 1450, 1451, 1452, 1500),
+    "r9b2a1": (1389, 1390, 1391, 1392, 1393, 1394, 1395, 1396, 1397, 1398, 1399, 1400, 1401, 1402, 1403, 1404, 1405, 1406, 1407, 1408, 1409, 1410, 1411, 1412, 1413),
+    "r9b3a1": (1418, 1421, 1428, 1432, 1444, 1445),
+    "r9b4a1": (1503,),
+    "r10b3a1": (1550, 1551, 1552, 1553, 1554, 1555, 1556, 1557, 1561),
+    "r9b5a12": (1558,),
+    "r9b5a2": (1559, 1562, 1567),
+    "r10priorb3": (1565, 1566),
+}
+R10_BOUNDED_INDICES = {
+    591: (22,),
+    595: (0,),
+    616: (33,),
+    635: (12,),
+    847: (13,),
+    848: (13,),
+    850: (78,),
+    968: (5, 23, 53, 54, 55),
+    969: (23, 54),
+    970: (53, 55),
+    971: (23, 39, 41),
+    1125: (12,),
+    1239: (40,),
+    1427: (7,),
+    1446: (49,),
+    1447: (49,),
+    1448: (49,),
+    1449: (49,),
+    1450: (28, 35),
+    1451: (0, 15, 22, 49, 54),
+    1452: (0, 4, 6, 15, 22, 49, 54),
+    1500: (7,),
+    1550: (7,),
+    1551: (7,),
+    1552: (7,),
+    1553: (18, 20, 43),
+    1554: (43,),
+    1555: (49,),
+    1556: (0, 14),
+    1557: (36,),
+    1561: (2, 7, 11, 13, 15),
+    1565: (29, 49),
+    1566: (0, 38, 49),
+}
 
 
 def _sentinel_header(gid, index):
@@ -736,8 +972,15 @@ def _sentinel_header(gid, index):
             "frames": [[None, 0, 0, value] for value in fields]}
 
 
-NAMED_GROUPS = {**R6_SENTINEL_GROUPS, **R10_SENTINEL_GROUPS, **R4_NAMED_GROUPS, **R6_NAMED_GROUPS, **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R7_PRIOR_NAMED_GROUPS, **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS}
+NAMED_GROUPS = {
+    **R4_NAMED_GROUPS, **R5_ROSTER_GROUPS, **R6_NAMED_GROUPS, **R6_SENTINEL_GROUPS,
+    **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R7_PRIOR_NAMED_GROUPS,
+    **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS, **R9_ROSTER_GROUPS,
+    **R10_SENTINEL_GROUPS, **R10_ROSTER_GROUPS,
+}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
+GROUPS.update({gid: (route, *NAMED_GROUPS[gid][:2])
+               for route, ids in _ROSTER_ROUTES.items() for gid in ids})
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 _R6_ROUTE_IDS = {
     "r6b1a1": (738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773,),
@@ -869,6 +1112,16 @@ class LateMotionAssets:
     def _frame_source(self, route, meta):
         """Select the receipt-qualified prior delivery, not a numeric-ID fallback."""
         _, _, spec, prefix = ROUTES[route]
+        if route == "r10priorb3" and prefix + "/" + meta["path"] not in self._color_receipt(route):
+            # Only groups 1565/1566 have this verified delivery split. Select
+            # by the pinned index, never on failure to open a direct image.
+            key = str(meta["bitmap"])
+            witnesses = [rows[key] for prior in ("r9b3a1", "r9b4a1")
+                         if key in (rows := self._receipt(prior)["motion_bitmaps"])]
+            if (len(witnesses) != 1 or "grade" in witnesses[0]
+                    or meta != {**witnesses[0], "grade": STRICT}):
+                raise ValueError("prior R9 strict bitmap metadata missing or differs")
+            return ROUTES["r9b3a1"][2], "tw85-r9", "r9b3a1"
         if route in ("r7reuse2", "r7reuse3"):
             prior = self._prior_bitmap_rows().get(str(meta["bitmap"]))
             if meta["bitmap"] in R7_DIRECT_IN_PRIOR:
@@ -943,8 +1196,8 @@ class LateMotionAssets:
             raise ValueError("late motion source sequence inventory mismatch")
         if gid in NAMED_GROUPS:
             _, _, expected_count, expected_frames = NAMED_GROUPS[gid]
-            allowed = [R10_BOUNDED_INDICES[gid]] if gid in R10_BOUNDED_INDICES else []
-            if ([item["index"] for item in bounded] != allowed or count != expected_count
+            allowed = R10_BOUNDED_INDICES.get(gid, ())
+            if (tuple(sorted(item["index"] for item in bounded)) != allowed or count != expected_count
                     or sum(len(item[0]["frames"]) for item in sequences.values()) != expected_frames):
                 raise ValueError("named source inventory differs from verified atlas")
         if sequence_index in holes:
@@ -1029,7 +1282,7 @@ class LateMotionAssets:
             # exact hf74 group number + digest, not only a graphic or name.
             pointers = {(r["source"], tuple(r["pointer"])) for r in matches[0]["references"]
                         if r["source"] in ("tw85_grid", "tw85_spr")}
-            grade = "BOUNDED_COMPLETE" if gid in R10_SENTINEL_GROUPS else "STRICT_COMPLETE"
+            grade = "BOUNDED_COMPLETE" if gid in R10_BOUNDED_INDICES else "STRICT_COMPLETE"
             qualified = any(
                 (row["source"], tuple(row["pointer"])) in pointers and any(
                     g["group_index"] == gid and g["graphic"] == graphic

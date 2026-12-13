@@ -1,8 +1,16 @@
 # StoneAge PET module
 
-**2026-12-13 · Current review** — [Motion evidence and NEXT](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json). #782 accepted 179 R6 groups with 358/358 Tk samples. Independent R28 review covers 613 groups including 16 candidates. The 128 non-drawable headers retain source numbers, offsets and raw fields. Three R10 sequences require explicit bounded opt-in. R7 and R8 were already accepted. Historical summaries follow in order of entry. PET active, NPC locked.
+**2026-12-13 · Motion and roster review** — [Accepted checks, evidence and NEXT](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json). #783 accepted all 128 named non-drawable headers and 16 affected groups. The roster candidate adds 162 groups for 171 referenced templates. Verification distinguishes a strictly decoded first-frame sample, optional bounded sequences and original game behavior. No automatic species merge. PET active, NPC locked.
+
+To reproduce the controlled roster check, run the following command from the public runtime bundle. Use the five pinned metadata files in their original paths under the archive root at `stoneage-rebuild@7bf545da9fc0c82253682c1f542c49ffe6e71ca3`. Keep your private R123 and R5–R10 ZIPs in the same local directory. The check reads the archives in place and emits only a summary.
+
+```sh
+python3 tools/stoneage_pet_r4_motion_acceptance.py --batch roster --archive "$ARCHIVE_ROOT" --splits "$PRIVATE_ZIPS"
+```
 
 ## Compact continuation
+
+**2026-12-13 · R28 checkpoint** — [Motion evidence and NEXT](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json). #782 accepted 179 R6 groups with 358/358 Tk samples. Independent R28 review covers 613 groups including 16 candidates. The 128 non-drawable headers retain source numbers, offsets and raw fields. Three R10 sequences require explicit bounded opt-in. R7 and R8 were already accepted. Historical summaries follow in order of entry. PET active, NPC locked.
 
 **Earlier 2026-12-13 checkpoint:** R7 and R9 named motion providers accepted (8 additional groups, 448 source sequences, 2840 frame occurrences, 2416 image pairs, 16/16 native desktop comparisons). R8 preflight verifies 86 complete groups, 2066 sequences, 12982 frame occurrences, 10062 pairs; runtime candidate must pass exact-head CI and actual private replay before acceptance. Original timing, palette, battle mapping and official identity remain open. NPC locked.
 
