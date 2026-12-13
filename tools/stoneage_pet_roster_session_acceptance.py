@@ -15,6 +15,7 @@ from PIL import Image, ImageGrab, ImageChops
 from stoneage_pet_roster_session import ControlledRosterSession, make_window
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets
+from stoneage_pet_preview_timing import tw10_countdown
 from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
 from tools.stoneage_singleplayer_domain import PetSlot
 from tools.stoneage_singleplayer_persistence import encode_persistent_state
@@ -45,7 +46,7 @@ def require(condition, message):
         raise AssertionError(message)
 
 
-def run(root_dir, r123, splits):
+def run(root_dir, r123, splits, *, tw10_tick_ms=None):
     manifest=verify_bundle(root_dir)
     root=tk.Tk()
     root.geometry("+10+10")
@@ -53,7 +54,7 @@ def run(root_dir, r123, splits):
         with tempfile.TemporaryDirectory(prefix="stoneage-roster-actual-") as tmp, R123Assets(r123) as early, LateMotionAssets(splits,color_preview=True) as late:
             session=ControlledRosterSession(json.loads((root_dir/"roster-preview-input.json").read_bytes()),
                                             LocalFilesystemPersistenceStore(Path(tmp)))
-            panel=make_window(root,session,{"tw10":early,"hf74":late},preview_ms=50,zoom=1)
+            panel=make_window(root,session,{"tw10":early,"hf74":late},preview_ms=50,zoom=1,tw10_tick_ms=tw10_tick_ms)
             root.update()
             controls={str(w.cget("text")):w for f in root.winfo_children() if isinstance(f,tk.Frame)
                       for w in f.winfo_children() if isinstance(w,tk.Button)}
@@ -82,9 +83,25 @@ def run(root_dir, r123, splits):
                 require("refused" not in panel.info.get().lower(),panel.info.get())
             initial=encode_persistent_state(session.player)
             choose(0);a=compare("owned-first");old_plan=panel.plan
+            tw10_timing=dict(panel.timing)
+            expected=tw10_countdown(panel.plan["duration_raw"],len(panel.plan["paths"]))
+            require(tw10_timing["source_frame_ticks"]==expected,"TW10 countdown mismatch")
+            require(tw10_timing["interval_ms"]==(50 if tw10_tick_ms is None else expected*tw10_tick_ms),
+                    "TW10 preview interval mismatch")
+            early_ticks=None
+            if tw10_tick_ms is not None:
+                before=panel.displayed
+                panel.play()
+                root.after(panel.timing["interval_ms"]*2+50,root.quit);root.mainloop()
+                panel.pause()
+                early_ticks=panel.displayed-before
+                require(early_ticks>0,"TW10 source-tick playback did not advance")
+                compare("TW10-source-tick")
             choose(2);b=compare("owned-duplicate")
             require(a==b and panel.plan["roster"]["slot"]==2,"same resource distinct slot")
             choose(1);c=compare("owned-late-color")
+            require(panel.timing["interval_ms"]==50 and panel.timing["source_frame_ticks"] is None,
+                    "later carrier must retain independent fixed preview")
             require(c!=a,"late provider selection")
             panel.play();count=panel.displayed;root.after(280,root.quit);root.mainloop();panel.pause()
             ticks=panel.displayed-count
@@ -100,6 +117,9 @@ def run(root_dir, r123, splits):
             grown=session.player.pets[PetSlot(0)]
             require((grown.state["level"],grown.state["exp"],grown.state["max_exp"])==(2,0,6),"level crossing")
             compare("grown")
+            e=panel.last_presentation_event
+            require(e["phase"]=="fixture_exp" and e["changes"][0]["after"]["level"]==2
+                    and e["native_action_code"] is None,"level transition presentation")
             require(session.store.load("manual")==initial,"older save changed")
             try:
                 panel.assets.read_frame(old_plan,0)
@@ -111,6 +131,7 @@ def run(root_dir, r123, splits):
             choose(1);click("Remove selected")
             require(panel.plan is None and panel.canvas.itemcget(panel.item,"image")=="" and PetSlot(1) not in session.player.pets,
                     "removed slot not cleared")
+            require(panel.last_presentation_event["changes"][0]["kind"]=="slot_removed","removal event missing")
             panel.select_slot(1)
             require(panel.plan is None,"removed slot accepted")
             click("Load fixture")
@@ -124,7 +145,9 @@ def run(root_dir, r123, splits):
             require(session.store.load("manual")==grown_save,"preview changed disk save")
             return {"schema":"stoneage.pet.actual-controlled-roster-native.r1",
                     "archive_commit":manifest["archive_commit"],"comparisons":len(shots),"exact_matches":len(shots),
-                    "timer_ticks":ticks,"same_model_distinct_slots":True,"birth_exp_growth_disk_restore":True,
+                    "timer_ticks":ticks,"tw10_source_preview_timing":tw10_timing,"tw10_timer_ticks":early_ticks,
+                    "presentation_transition_checked":True,"native_action_mapping_verified":False,
+                    "same_model_distinct_slots":True,"birth_exp_growth_disk_restore":True,
                     "removed_slot_clear":True,"stale_refused":True,"save_unchanged_by_preview":True,
                     "source_graphics":[100297,100451],"original_timing_verified":False,
                     "original_palette_verified":False,"natural_capture_verified":False,"screens":shots}
@@ -137,8 +160,9 @@ def main():
     p.add_argument("--r123",type=Path,required=True)
     p.add_argument("--splits",type=Path,required=True)
     p.add_argument("--output",type=Path)
+    p.add_argument("--tw10-tick-ms",type=int)
     a=p.parse_args()
-    result=run(Path(__file__).resolve().parents[1],a.r123,a.splits)
+    result=run(Path(__file__).resolve().parents[1],a.r123,a.splits,tw10_tick_ms=a.tw10_tick_ms)
     raw=json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n"
     if a.output is not None:
         with a.output.open("x",encoding="utf-8") as f:

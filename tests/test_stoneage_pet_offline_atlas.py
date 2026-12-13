@@ -682,6 +682,71 @@ class AtlasTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     assets.sequence(source="hf74",source_id="414",graphic=graphic,spr_sha256=spr,sequence_index=0)
 
+    def test_source_qualified_preview_countdown(self):
+        from stoneage_pet_preview_timing import tw10_countdown, preview_timing, R101_RECEIPT, R101_RECEIPT_BLOB
+        raw=(atlas.lookup.ROOT/R101_RECEIPT).read_bytes()
+        self.assertEqual(atlas.lookup.blob(raw),R101_RECEIPT_BLOB)
+        receipt=json.loads(raw)
+        self.assertFalse(receipt["compiled_contract"]["tick_milliseconds_proven"])
+        for row in receipt["native_countdown_replays"]:
+            self.assertEqual(tw10_countdown(row["duration"],row["frames"]),row["native_result"])
+        for duration,count in ((-1,1),(True,1),(1,True),(1,0x10000000),(0x100000000,1)):
+            with self.assertRaises(ValueError):
+                tw10_countdown(duration,count)
+        p={"source":"tw10","scope":"FULL_TW10_SOURCE_SEQUENCE","duration_raw":1000,"paths":["x"]*12}
+        fixed=preview_timing(p,fixed_ms=160)
+        self.assertEqual((fixed["interval_ms"],fixed["source_frame_ticks"],fixed["source_cycle_ticks"]),(160,5,60))
+        derived=preview_timing(p,fixed_ms=160,tw10_tick_ms=20)
+        self.assertEqual((derived["interval_ms"],derived["source_frame_ticks"],derived["source_cycle_ticks"]),(100,5,60))
+        self.assertFalse(derived["native_wall_clock_verified"])
+        for source,scope in (("hf74","TW85_STRICT_CANDIDATE_COLOR_SEQUENCE"),("tw85_grid","TW85_STORED_PREVIEW_ONLY"),
+                             ("tw10","SYNTHETIC_UNKNOWN_SCOPE")):
+            later=preview_timing({**p,"source":source,"scope":scope},fixed_ms=160,tw10_tick_ms=20)
+            self.assertEqual(later["interval_ms"],160)
+            self.assertIsNone(later["source_frame_ticks"])
+        for bad in ({**p,"paths":[]},{**p,"duration_raw":0xffffffff,"paths":["x"]}):
+            with self.assertRaises(ValueError):
+                preview_timing(bad,fixed_ms=160,tw10_tick_ms=20)
+        self.assertIsNone(preview_timing(p,fixed_ms=160)["user_tick_ms"])
+
+    def test_authoritative_roster_presentation_changes(self):
+        from dataclasses import replace
+        from tempfile import TemporaryDirectory
+        from stoneage_pet_roster_session import ControlledRosterSession, fixture_inputs
+        from stoneage_pet_presentation_events import roster_snapshot, presentation_transition
+        from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state
+        with TemporaryDirectory() as tmp:
+            session=ControlledRosterSession(json.loads(json.dumps(fixture_inputs())),LocalFilesystemPersistenceStore(Path(tmp)))
+            initial=roster_snapshot(session.player)
+            session.save("initial")
+            self.assertEqual(len(initial["slots"]),3)
+            session.award_one(0)
+            e=presentation_transition(initial,session.player,phase="fixture_exp")
+            self.assertEqual([(c["slot"],c["kind"]) for c in e["changes"]],[(0,"slot_changed")])
+            self.assertEqual(e["changes"][0]["after"]["exp"],1)
+            self.assertIsNone(e["native_action_code"])
+            self.assertFalse(e["native_action_mapping_verified"])
+            old=roster_snapshot(session.player)
+            session.award_one(0)
+            e=presentation_transition(old,session.player,phase="fixture_exp")
+            self.assertEqual((e["changes"][0]["before"]["level"],e["changes"][0]["after"]["level"]),(1,2))
+            old=roster_snapshot(session.player)
+            session.remove(1)
+            e=presentation_transition(old,session.player,phase="fixture_remove")
+            self.assertEqual([(c["slot"],c["kind"]) for c in e["changes"]],[(1,"slot_removed")])
+            old=roster_snapshot(session.player)
+            session.restore("initial")
+            restored=presentation_transition(old,session.player,phase="fixture_restore")
+            self.assertEqual([(c["slot"],c["kind"]) for c in restored["changes"]],[(0,"slot_changed"),(1,"slot_added")])
+            self.assertEqual(roster_snapshot(session.player),initial)
+            raw=encode_persistent_state(session.player)
+            unchanged=presentation_transition(initial,session.player,phase="fixture_save")
+            self.assertEqual(unchanged["changes"],[])
+            self.assertEqual(encode_persistent_state(session.player),raw)
+            with self.assertRaises(ValueError):
+                presentation_transition(initial,session.player,phase="invented_attack_sprite")
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)

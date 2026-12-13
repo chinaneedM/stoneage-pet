@@ -9,16 +9,21 @@ import tkinter as tk
 
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets
+from stoneage_pet_preview_timing import preview_timing
 
 
 class DesktopPreview:
-    def __init__(self, root, assets, *, preview_ms=160, zoom=2):
+    def __init__(self, root, assets, *, preview_ms=160, zoom=2, tw10_tick_ms=None):
         if type(preview_ms) is not int or not 40 <= preview_ms <= 2000:
             raise ValueError("preview interval must be 40..2000 ms")
         if type(zoom) is not int or not 1 <= zoom <= 4:
             raise ValueError("preview zoom must be 1..4")
         self.root, self.assets = root, assets
         self.preview_ms, self.zoom = preview_ms, zoom
+        if tw10_tick_ms is not None and (type(tw10_tick_ms) is not int or not 1 <= tw10_tick_ms <= 250):
+            raise ValueError("invalid user-selected TW10 preview tick")
+        self.tw10_tick_ms = tw10_tick_ms
+        self.timing = None
         self.plan = None
         self.index = 0
         self.displayed = 0
@@ -53,16 +58,22 @@ class DesktopPreview:
         self._photo = photo
         self.plan, self.index = plan, index
         self.displayed += 1
+        self.timing = preview_timing(plan, fixed_ms=self.preview_ms, tw10_tick_ms=self.tw10_tick_ms)
         self.info.set(
             f"{plan['source']} / {plan['source_id']} / graphic {plan['graphic']} "
             f"| action {plan['action']} direction {plan['direction']} "
             f"| frame {index+1}/{len(plan['paths'])} | raw duration {plan['duration_raw']} "
-            f"| preview {self.preview_ms} ms | {plan['scope']}")
+            f"| preview {self.timing['interval_ms']} ms | {plan['scope']}")
+        if self.timing["source_frame_ticks"] is not None:
+            self.info.set(self.info.get() + f" | TW10 R101 {self.timing['source_frame_ticks']} ticks/frame"
+                          + (f" at user tick {self.tw10_tick_ms} ms" if self.tw10_tick_ms is not None else " (fixed preview)"))
         if "roster" in plan:
             row = plan["roster"]
             self.info.set(f"Slot {row['slot']} / {row['name']} / Lv {row['level']} | " + self.info.get())
 
     def load(self, plan):
+        # Validate timing before replacing the active plan or framebuffer.
+        preview_timing(plan, fixed_ms=self.preview_ms, tw10_tick_ms=self.tw10_tick_ms)
         photo = self._decode(plan, 0)
         self.pause()
         self._show(plan, 0, photo)
@@ -93,7 +104,7 @@ class DesktopPreview:
 
     def play(self):
         if self.plan is not None and self._pending is None:
-            self._pending = self.root.after(self.preview_ms, self._tick)
+            self._pending = self.root.after(self.timing["interval_ms"], self._tick)
 
     def _tick(self):
         self._pending = None
@@ -113,6 +124,7 @@ class DesktopPreview:
         self.pause()
         self.canvas.itemconfigure(self.item, image="")
         self._photo = self.plan = None
+        self.timing = None
         self.index = 0
         self.info.set("No source selected")
 
@@ -170,6 +182,7 @@ def main():
     parser.add_argument("--spr-sha256", required=True)
     parser.add_argument("--sequence-index", type=int, default=0)
     parser.add_argument("--preview-ms", type=int, default=160)
+    parser.add_argument("--tw10-tick-ms", type=int, help="Opt in to TW10 R101 ticks at an explicitly chosen modern tick duration; other carriers remain fixed")
     parser.add_argument("--zoom", type=int, default=2)
     parser.add_argument("--allow-bounded", action="store_true", help="Permit explicitly bounded hf74 sequences only")
     parser.add_argument("--color-preview", action="store_true", help="Use historical candidate palette, not original runtime color")
@@ -184,7 +197,8 @@ def main():
                                graphic=args.graphic, spr_sha256=args.spr_sha256,
                                sequence_index=args.sequence_index)
         root = tk.Tk()
-        preview = DesktopPreview(root, assets, preview_ms=args.preview_ms, zoom=args.zoom)
+        preview = DesktopPreview(root, assets, preview_ms=args.preview_ms, zoom=args.zoom,
+                                 tw10_tick_ms=args.tw10_tick_ms)
         preview.load(plan)
         root.mainloop()
 
