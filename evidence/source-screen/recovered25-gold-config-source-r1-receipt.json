@@ -1,0 +1,37 @@
+{
+  "schema": "stoneage.pet.recovered25.gold_config_source.receipt.r1",
+  "date": "2026-12-13",
+  "status": "EXACT_ARCHIVED_CONFIG_VALUE_VERIFIED_LOADER_OPEN",
+  "pr": 746,
+  "merge": "fc19d6fb18567c7a4d2affd9c276dafc65dc3d66",
+  "candidate_head": "35a3ed100bb3742cd0539a206d09ca957bba2314",
+  "run": 49098712592,
+  "job": 151031643691,
+  "artifact": 16669657549,
+  "artifact_zip_sha256": "df11aa2503dd0bcdc26e44998a283c08fce3f94814b5772d51e218a6195558a8",
+  "source_json": "evidence/source-screen/recovered25-gold-config-source-r1.json",
+  "source_json_blob": "396c891a492b8727295bfbf9360ce75520733815",
+  "source_json_sha256": "a7d1bd71fea92f53dd56061be7f245bb4fa8767fa3c1cd6ded4f0b8ac9eb6de0",
+  "source_json_custody": "Reconstructed exact JSON from successful job output; candidate CI rechecks emitted SHA-256; artifact archive not independently downloaded.",
+  "setup": {
+    "line": 64,
+    "key": "BATTLEGOLD",
+    "value": 1,
+    "matching_rows": 1,
+    "range_bytes": 4326,
+    "member_bytes": 9715,
+    "member_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d"
+  },
+  "getter": {
+    "address": 6410376,
+    "site": 4218705,
+    "read_only_direct_reference": true
+  },
+  "prior_local_receipt": "ff26d7af8c71973b55fa40cb85fff65cb61fe2f1",
+  "prior_native_r6_blob": "fd3efa588a9dc81c0fde61b0508307b03b7af576",
+  "natural_loader_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "使用 R2 provider screen 查找同源 PE 配置键字符串与指向 getter 全局的初始化表指针，核实是否存在真实配置加载路径；若无同源证据，冻结该正金币候选，转下一可运行宠物流程缺口。不得将同存档配置值直接当作官方默认或把静态指针当成实际加载。"
+}
