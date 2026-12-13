@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 同源金币配置 R2**　[最新 R2 收据](evidence/source-screen/recovered25-gold-config-source-r2-receipt.json) · [实测报告](evidence/source-screen/recovered25-gold-config-source-r2.json)。#747 双检查通过：同源 .data 区内 BATTLEGOLD 字符串与目标指针槽相距 40 字节，实际加载尚未证实。下一步限 R3 表布局和加载入口验证，不能合格则封存，转其他可运行宠物缺口。PET 继续，NPC 未开放。
+
 **2026-12-13 同保存包金币配置 R1**　[原始配置来源收据](evidence/source-screen/recovered25-gold-config-source-r1-receipt.json) · [实测报告](evidence/source-screen/recovered25-gold-config-source-r1.json)。#746 已通过原文件 CRC/SHA 检查；唯一 BATTLEGOLD 数值行 64 = 1，getter 直接读 0x61d088，但自然加载器未执行。下一步限定同源数据指针/加载路径，不将受控值当作官方默认，不改变当前单机结算默认。PET 继续，NPC 未开放。
 
 **2026-12-13 金币、掉落物和宠物经验联合结算**　[最新 R6 收据及下一步](evidence/source-screen/local-pet-lifecycle-r6-receipt.json) · [主仓联合用例 #836](https://github.com/chinaneedM/stoneage-rebuild/pull/836)。受控两敌战斗中偷窃扣除 100 金币，击杀另一个敌人后待结 100 宠物经验和物品 501，结算得余额 900、物品入栏 6、宠物升一级；失败写档、重试及重新读取通过。主仓合并后 319 项测试通过。合成数据不是原版奖励；正金币仍须区分 stable-descendant 基础规则与 Recovered25 受控配置，不擅自补值。PET 继续，NPC 未开放。

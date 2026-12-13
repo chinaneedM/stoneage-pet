@@ -1,0 +1,35 @@
+{
+  "schema": "stoneage.pet.recovered25.gold_config_source.receipt.r2",
+  "date": "2026-12-13",
+  "status": "INLINE_KEY_AND_TARGET_POINTER_OBSERVED_LOADER_OPEN",
+  "pr": 747,
+  "merge": "b4ac5fce1ac52aad77ccc6a962b3dd63b9ca32c9",
+  "candidate_head": "b6aa8618386c9e9a832b1630e4360eff9e0d9dd8",
+  "runs": [
+    49099371012,
+    49099370991
+  ],
+  "source_job": 151033724494,
+  "artifact": 16669857252,
+  "artifact_zip_sha256": "ed442691c472992645dd8497dba4b67080096ce8f111d7a8cc6ffa5d182da035",
+  "source_json": "evidence/source-screen/recovered25-gold-config-source-r2.json",
+  "source_json_blob": "908a73f364531e79984680638c4ef9107cb86039",
+  "source_json_sha256": "93e1aa18d5cf41fcb6123f2eafb16699e8a3d20104ab616cf0d7d4830e69bcd1",
+  "source_json_custody": "Reconstructed exact JSON from successful job output; next candidate independently checks emitted hash. Artifact archive not independently downloaded.",
+  "prior_receipt": "aca343fcce14aeb723a6346205b323e7d8991d25",
+  "prior_native_r6_blob": "fd3efa588a9dc81c0fde61b0508307b03b7af576",
+  "provider": {
+    "key_address": 5626816,
+    "target_pointer_slot": 5626856,
+    "section": ".data",
+    "delta_bytes": 40,
+    "target": 6410376,
+    "key_pointer_slots": 0,
+    "direct_candidate_slot_code_refs": 0
+  },
+  "natural_loader_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "R3仅以同源原程序静态核实内联键、目标指针、候选表布局及表读取入口。若有明确加载器，限定一次可执行验证其真实写入；若不能合格定位，封存正金币候选，转现有可运行宠物流程中尚未闭合的来源/操作缺口，不再扩大金币考据。不得推广至全部官方版本，不改 stable-descendant 默认。"
+}
