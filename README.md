@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 同源捕获个体与辅助宠逐级成长 R4 验收**　[最新 R4 收据](evidence/source-screen/recovered25-source-lifecycle-r4-receipt.json) · [实测报告](evidence/source-screen/recovered25-source-lifecycle-r4.json)。#751 双检查通过，目标2→130级及辅助宠1→79级沿共享经验逐级成长，源1479/718发放、78拒绝79消耗、转生读档均通过，无直接等级覆盖或手工构造辅助宠。下一步衔接既有奖励完成适配器、标记70、受控道具19624及转生后参战，核实不可重复领取；保留任务标记、奖励分配与长程EXP控制边界。PET 继续，NPC 未开放。
+
 **2026-12-13 同一宠物转生后再成长 R3 验收**　[最新 R3 收据](evidence/source-screen/recovered25-source-lifecycle-r3-receipt.json) · [实测报告](evidence/source-screen/recovered25-source-lifecycle-r3.json)。#750 双检查通过，转生后新成长分配/等级生效、再次升级及存档读回、辅助宠消耗和旧档隔离均通过。下一步复用原始资料绑定的1479/718奖励发放及逐级经验成长，减少直接等级覆盖和手工辅助宠构造；任务标记和经验奖励仍为受控输入。PET 继续，NPC 未开放。
 
 **2026-12-13 同源捕获成长转生 R2 验收**　[最新 R2 收据](evidence/source-screen/recovered25-source-lifecycle-r2-receipt.json) · [实测报告](evidence/source-screen/recovered25-source-lifecycle-r2.json)。#749 两项检查通过；实际捕获成长至2级的模板113/变体119个体经受控130级、辅助宠及道具输入完成转生、属性重算、消耗和保存读回。下一步验证转生后同一宠物按新成长分配再次参战升级及保存，保持自然资格未验证的边界。PET 继续，NPC 未开放。
