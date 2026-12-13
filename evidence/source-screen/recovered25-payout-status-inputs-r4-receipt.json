@@ -1,0 +1,161 @@
+{
+  "schema": "stoneage.pet.payout_status_inputs.r4.receipt",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "previous_receipt": "evidence/source-screen/recovered25-payout-provenance-r3-receipt.json",
+  "prior_accepted_main": "df538158c6fe5037f4d359698937e8d69786234f",
+  "prior_accepted_tree": "144277d8da370575506dd3c71de65f4e596116f4",
+  "source_pr": 742,
+  "source_head": "11fcf819d669d1223db1ef1af5bae38a43497fb4",
+  "source_tree": "fc232fdcfd189dcfe1658936521823e3c040535f",
+  "execution_merge": "a34ed3a6da3e7039698def291850cd300d709055",
+  "run_id": 49062191744,
+  "job_id": 150916150507,
+  "governance_dependency": "chinaneedM/stoneage-rebuild@fba9eaff41f76262eb1281de695fcbb9b7da7e1d",
+  "governance_main_at_review": "chinaneedM/stoneage-rebuild@04e954fcdee3f41ed25af870715dd55980eb3f53",
+  "source_member_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "raw_path": "evidence/source-screen/recovered25-payout-status-inputs-r4.json",
+  "payloads": {
+    "NUMERIC": {
+      "artifact_id": 16654505776,
+      "zip_sha256": "822122d279756d0fb32092785e8db15d690460c6a682cf1e16756b3789e8bead",
+      "zip_bytes": 19076,
+      "zip_crc_verified": true,
+      "job_payload_identical": true,
+      "raw_sha256": "61e7ffe749063bbb105fbc32b31cc5079cd019b1268003caa7b2550e385cf044",
+      "raw_bytes": 206299,
+      "raw_git_blob": "51fb836bf78be16996cd820907179d100e1c218e"
+    },
+    "STATUS": {
+      "artifact_id": 16653598889,
+      "zip_sha256": "9578fd827e7c464937c98359791a681bef79bf11870f86d6db4f4660a63e21b6",
+      "zip_bytes": 793,
+      "zip_crc_verified": true,
+      "job_payload_identical": true,
+      "raw_sha256": "6c5cc89cc18108bc981627c89f1ed10cdcd6b94756195fb83f82f3837cbc1a76",
+      "raw_bytes": 1997,
+      "raw_git_blob": "fedc92af4d69d3bbae334ef81298269a193c7b68"
+    },
+    "PAYOUT": {
+      "artifact_id": 16653414479,
+      "zip_sha256": "2d0a1c94c85af8ac33e66fe69598935e05cc5109f5f727a2decd9348a42cd4fa",
+      "zip_bytes": 14497,
+      "zip_crc_verified": true,
+      "job_payload_identical": true,
+      "raw_sha256": "afd903dfa8420c57dbb319f82f84e1f1bb1f7a1a633c752f31f1a1160a6a0821",
+      "raw_bytes": 133234,
+      "raw_git_blob": "9a901bee5c4149c44e8f49d9288264f6f7d1a607",
+      "page_bytes": 320009,
+      "page_sha256": "7f2d6ef22817b717305d7267b5a257022341dcc722d76a1e766fdf385163474e"
+    },
+    "HANDOFF": {
+      "artifact_id": 16653264965,
+      "zip_sha256": "e60a1a2fc17764b2f28d7d6e85ae34ec3b07ee23d3501a62e7e9f4f7c1ba5533",
+      "zip_bytes": 4624,
+      "zip_crc_verified": true,
+      "job_payload_identical": true,
+      "raw_sha256": "a0a6fcaa762ec3e8c9980308b57c23d57bbb379adf9bc40f74864495ea67c116",
+      "raw_bytes": 42242,
+      "raw_git_blob": "ccd058241d064c28c3ea45ff10d84775cd664ee2"
+    }
+  },
+  "observed": {
+    "r1": {
+      "reached": 18,
+      "guarded": 36
+    },
+    "r2": {
+      "reached": 216,
+      "guarded": 72
+    }
+  },
+  "by_archive_row": "Index into observations in exact R1/R2 order. A null denotes a negative control that stopped earlier. These are variations of 18 callers, not 342 independent rewards.",
+  "result": "234 组停在内层调用之前。实际读回的两个参数为 7 和 2097152。两次写入中第一次是同值重写。逐组核对 196608 字节的栈区，参数区外保持不变。另有 108 组在读取无效角色前停止，未产生参数快照。",
+  "numeric_contrast": "R2 中 216 组到达该点，金币增加、不变、减少各为 60、132、24 组。198 组生命值大于零，18 组为零。待结经验为 100 或 0。观察值均相同。R1 和 R2 的原始观测文件均逐字节复现，R6 仅获取页长度和校验值变化。",
+  "limitation": "仅对同一版本、角色 7 和受控输入成立。未证明参数适用于其他角色，未确定第二个数值的含义，未进入状态函数或外层同名调用。R3 关于未采集参数的记录保留当时范围。没有证据可将该结果解释为状态送达、经验到账或历史版本完整结算。",
+  "field87_screen": {
+    "tree": "144277d8da370575506dd3c71de65f4e596116f4",
+    "root": "evidence/source-screen/recovered25-*",
+    "json_files": 460,
+    "zip_json_members": 24,
+    "records_mentioning_member_digest": 235,
+    "lookup_results_87": {
+      "json_files": 8,
+      "zip_json_members": 15
+    },
+    "finding": "按已有成员摘要筛选，排除查询表编号、测试预置、重复对照及未执行边界。主仓检查的早期资料中，角色复用和授宠报告未给出相同成员的初值证据。捕获与入栏记录不含同一角色创建、保存、回读全程。该有限筛查不能证明原版从未保存此项。"
+  },
+  "shared_save_test": "Shared PR #831 independently verifies 96 synthetic R4/R5 round trips, including missing, null, zero and -1. An extension key does not name historical field 87.",
+  "natural_selector_initializer_proven": false,
+  "valid_owned_field87_observed": false,
+  "status_delivery_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "优先选用现有可追溯的宠物记录，核对同一个体的战前、待结、结算、重新读档及再次参战。分开记录经验、金币、背包、成长、技能和归属的实际变化或未实现项。先跑正常及失败重试两条路径。不要重复扩充空栏对照，不向未知历史字段写入默认值。原始第 87 项、状态送达和完整发奖仍待同源证据。PET 继续，NPC 未开放。",
+  "batch_at_checkpoint": {
+    "start": "2026-12-13T11:28:52+08:00",
+    "recovered": "2026-12-13T11:29:21+08:00",
+    "probe_readback": "2026-12-13T11:36:55+08:00",
+    "checkpoint": "2026-12-13T11:51:46+08:00",
+    "elapsed_seconds": 1374,
+    "active_seconds": null,
+    "wait_seconds": null,
+    "task_class": "high complexity, evidence cross-check and slot validation",
+    "verified": [
+      "Same-member screening including compressed records",
+      "Actual arguments isolated from the second call site",
+      "Ordered write and whole-stack checks with 108 guarded cases",
+      "Independent verification of all four payloads and two unchanged reports"
+    ],
+    "local_cross_checks": [
+      "Field and actor slot validation and atomic retry",
+      "Live occupant verification and independent snapshot replay",
+      "Capture regression and 63-module validation",
+      "Five slots, both roles and replacement/error cases"
+    ],
+    "archive_pending_at_checkpoint": [
+      "Offline binding tests and the R4 receipt"
+    ],
+    "calibration": "R1/R2 reused 18 callers. R3 reviewed 15 reports. R4 measures inputs only at the existing stop. Extended to a second code fix after finding a wrong-recipient case. Analysis and CI overlapped. Active time is not separately measurable. Keep 5–10 distinct results for similar batches and prefer one complete flow over additional variations of these observations.",
+    "rework": "The first live guard blocked 11 legitimate capture checks. Newly acquired pets are distinct from replacement occupants. All 776 tests passed after correction."
+  },
+  "r2_contrast": {
+    "increased": 60,
+    "unchanged": 132,
+    "decreased": 24,
+    "nonzero_hp": 198,
+    "zero_hp": 18,
+    "pending_exp": [
+      0,
+      100
+    ]
+  },
+  "shared_followup": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "scope": "Local engineering tests only. No change to historical evidence, slot meanings or persistence schema.",
+    "types": {
+      "pr": 832,
+      "head": "76df532b1bf181149cb8dda85595e3b14356f018",
+      "merge": "64043c2d6f8cd9b4f603e05c1d0777c48f0bb57f",
+      "pre_merge_passed": 41,
+      "main_push_passed": 33
+    },
+    "replacement": {
+      "pr": 833,
+      "head": "bd9f10e304e5b84b584324311add549985e84043",
+      "tree": "816c230efd7008ad9b6ca2c2162b6167bbcb8b51",
+      "local_modules": 63,
+      "local_tests": 776,
+      "merge": "f8b1b93af09a504c90a49a0e7033a9b5763fe0be",
+      "pre_merge_passed": 6
+    },
+    "reproduced": "输入 2.9 和文字 2 均可使第 2 号栏宠物被误选并承受更新。修正类型后另复现同栏换宠误写，包括同模板、同数据的替换对象。",
+    "bounded_replay": "五栏分别测试出战与骑宠、当前个体与显式快照、清栏及替换等六种输入。120 组中 30 组按预期接受，90 组拒绝且未修改角色，恢复原宠后可重试。另测 10 组未占用的其他栏位加入新宠。临时对照不计作永久测试条数。仅校验由正常入口创建且携带开战名册的会话。未引入永久宠物编号。"
+  },
+  "resumption": {
+    "at": "2026-12-13T16:51:12+08:00",
+    "recovery_checked": "2026-12-13T16:51:41+08:00",
+    "shared_merge_readback": "2026-12-13T16:52:13+08:00",
+    "scope": "Fresh main, exact candidate and all checks revalidated. The interruption is not execution time. The earlier timing refers to the saved checkpoint only."
+  }
+}

@@ -2,13 +2,13 @@
 
 ## Compact continuation
 
-**2026-12-13 战后结算与存档复查**　[最新收据及下一步](evidence/source-screen/recovered25-payout-provenance-r3-receipt.json) · [生命值对照](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [连续执行记录](evidence/source-screen/recovered25-payout-compliance-r1-receipt.json) · [复审与验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
+**2026-12-13 战后结算与宠物栏复验**　[最新收据和下一步](evidence/source-screen/recovered25-payout-status-inputs-r4-receipt.json) · [栏位和存档证据](evidence/source-screen/recovered25-payout-provenance-r3-receipt.json) · [生命值对照](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [复审建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
 
-已修正奖励测试的初始化顺序。55 组角色记录漏写第 87 项，其中 8 组还漏写宠物第 18 项。修正后 108 组既有观测结果保持一致。55 组预置值里只有 26 组实际读取第 87 项。战斗选宠写入的是第 23 项，不能由此推定第 87 项的自然初值或有效归属。
+[18 个原始调用样本](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)中，5 次金币增加、11 次不变、2 次减少。复用这些样本的两轮对照中，234 组在内层状态调用前读到相同的两个数值，108 组空栏对照提前停止。没有执行状态发送。第 87 项的自然初值、有效归属及最终发奖仍缺证据，不能用战斗选宠第 23 项代替。
 
-[R6 的 18 个金币写入样本](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)中，5 次余额增加、11 次不变、2 次减少。同一批样本连续执行时，设置第 87 项为 -1 可返回原调用处，首尾空栏均触发保护停止。补全两组受控属性后，500 点生命分别下调到 32 和 45，20 点均保持不变。状态发送和完整发奖仍未验证。合成存档的失败重试和跨进程恢复详见复审第六节。
+单机工程已分别检查[栏位输入](https://github.com/chinaneedM/stoneage-rebuild/pull/832)和[结算前换宠](https://github.com/chinaneedM/stoneage-rebuild/pull/833)。当前战斗按原个体校验，快照复算核对副本数据。新捕获的宠物可以进入原本空置的栏位。未增加永久编号或存档字段。
 
-恢复时先核对两仓主线、待验收改动和最新实质收据。可离线运行 `python -m unittest discover -s tests -p "test_pet_payout_*.py"`。下一步查同版本创建和读档记录，区分字段缺失、明确为 0、明确为 -1 及有效宠物归属。旧记录保留各自当时的 NEXT。PET 继续，NPC 未开放。
+恢复时核对两仓主线、待验收改动和最新实质收据。可离线运行 `python -m unittest discover -s tests -p "test_pet_payout_*.py"`。下一步用同一宠物核对战前、待结、结算和重新读档的数据，逐项区分单机实测与历史证据，不再重复空栏对照。PET 继续，NPC 未开放。
 
 本次目录验算只合并重复的整数增量，所有组合仍按原出现次数累计。对照基线 6b4e7ea 的 266 次调用，119,846 条面板及其计数逐项一致。这项提速不增加历史认证范围。
 
