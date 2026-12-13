@@ -150,7 +150,7 @@ def rebirth_bridge(coordinator, session, stack):
             "natural_helper_acquisition_verified":False,"pre_equipment_projection_only":True}
 
 
-def post_rebirth_growth(coordinator, session, stack, battle, common):
+def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_save='rebirth-controlled-after', grown_save='rebirth-grown'):
     """Resume the saved reborn individual through the existing source battle loop.
 
     Source encounter/EXP tables and controlled battle rolls are the same as R2.
@@ -220,12 +220,12 @@ def post_rebirth_growth(coordinator, session, stack, battle, common):
         reports.append({"award":award,"level":level,"exp":remainder,"levels_gained":gains,
                         "next_exp":exp.threshold(level)})
     assert [(r["level"],r["exp"],r["levels_gained"]) for r in reports]==[(1,1,0),(2,0,1)]
-    coordinator.save_game("rebirth-grown",session)
-    restored=coordinator.continue_game("rebirth-grown")
+    coordinator.save_game(grown_save,session)
+    restored=coordinator.continue_game(grown_save)
     assert restored.player_state.pets[PetSlot(0)]==after
     assert restored.player_state.inventory==session.player_state.inventory
     assert EVENT_71 in restored.world_flags
-    assert coordinator.continue_game("rebirth-controlled-after").player_state.pets[PetSlot(0)]==original
+    assert coordinator.continue_game(earlier_save).player_state.pets[PetSlot(0)]==original
     return {"battles":reports,"target_template":original.template_id.value,
             "target_variant":original.variant_id.value,"rebirth_count":after.state[META]["count"],
             "new_rank":original.growth.pet_rank,"new_alloc_point":original.growth.alloc_point,
@@ -236,7 +236,7 @@ def post_rebirth_growth(coordinator, session, stack, battle, common):
             "controlled_rebirth_inputs":True,"natural_eligibility_verified":False}
 
 
-def source_reward_progression(coordinator, session, stack, archive, exe):
+def source_reward_progression(coordinator, session, stack, archive, exe, *, complete=False, battle=None, common=None):
     """Reuse source-grant and shared growth to remove direct level/helper overrides.
 
     The initial gate flags and EXP awards remain explicit controlled inputs.
@@ -244,6 +244,7 @@ def source_reward_progression(coordinator, session, stack, archive, exe):
     """
     from tools.pet_recovered25_quest_grant_candidate import (
         apply_ordered_source_gate_candidate, fixture_flags, REWARD_META,
+        apply_completion_candidate, verify_completion_source, read_ordered_fixture_flags,
     )
     from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters
     from tools.pet_recovered25_reward_rebirth_progression_probe import grow
@@ -265,14 +266,32 @@ def source_reward_progression(coordinator, session, stack, archive, exe):
         character=PlayerState(MappingProxyType({**session.player_state.character.fields,
                                                 "name":OWNER["name"]}))))
     ready=replace(named,world_flags=named.world_flags|fixture_flags({4,69},{70}))
-    granted,helper=apply_ordered_source_gate_candidate(ready,masters=masters,owner=OWNER,
-                                                        roll_factory=lambda _:birth)
+    prefix="source-helper-complete" if complete else "source-helper"
+    if complete:
+        witness=verify_completion_source(exe.parent/"data/npc/king/event69_7")
+        granted,helper,created,flag_trace=apply_completion_candidate(
+            ready,masters=masters,owner=OWNER,roll_factory=lambda _:birth,
+            item_outcome=True,source_witness=witness,accept_mode=0)
+        assert created and flag_trace==(("set_end",70),)
+        assert read_ordered_fixture_flags(granted)==({4,69,70},{70})
+        reward_items=[(k,v) for k,v in granted.player_state.inventory.items()
+                      if v.template_id.value==19624]
+        assert len(reward_items)==1
+        assert reward_items[0][0].value in range(5,20)
+        assert reward_items[0][1].view["controlled_identity_only"] is True
+    else:
+        granted,helper=apply_ordered_source_gate_candidate(ready,masters=masters,owner=OWNER,
+                                                            roll_factory=lambda _:birth)
     assert (helper.variant_id.value,helper.template_id.value,helper.slot.value)==(1479,718,1)
     assert helper.state["level"]==1 and helper.state[REWARD_META]["source_initial_status_loaded"]
     assert granted.player_state.pets[PetSlot(0)]==target
-    assert granted.player_state.inventory==session.player_state.inventory
-    coordinator.save_game("source-helper-granted",granted)
-    starting=coordinator.continue_game("source-helper-granted")
+    if complete:
+        assert len(granted.player_state.inventory)==len(session.player_state.inventory)+1
+        assert all(granted.player_state.inventory[k]==v for k,v in session.player_state.inventory.items())
+    else:
+        assert granted.player_state.inventory==session.player_state.inventory
+    coordinator.save_game(prefix+"-granted",granted)
+    starting=coordinator.continue_game(prefix+"-granted")
     assert starting.player_state.pets==granted.player_state.pets
     session130,target_awards=grow(starting,PetSlot(0),130,masters.exp)
     helper78,helper_awards=grow(session130,PetSlot(1),78,masters.exp)
@@ -285,8 +304,8 @@ def source_reward_progression(coordinator, session, stack, archive, exe):
     assert len(target_awards)==128 and len(helper_awards)+len(last_award)==78
     assert eligible.player_state.pets[PetSlot(0)].growth.alloc_point==target.growth.alloc_point
     assert eligible.player_state.pets[PetSlot(1)].state[REWARD_META]==helper.state[REWARD_META]
-    coordinator.save_game("source-helper-eligible",eligible)
-    eligible=coordinator.continue_game("source-helper-eligible")
+    coordinator.save_game(prefix+"-eligible",eligible)
+    eligible=coordinator.continue_game(prefix+"-eligible")
     before=encode_local_runtime_session(eligible)
     reborn,result,trace=apply_rebirth_with_base_projection(eligible,**args)
     assert result==1 and encode_local_runtime_session(eligible)==before
@@ -294,12 +313,41 @@ def source_reward_progression(coordinator, session, stack, archive, exe):
     new=reborn.player_state.pets[PetSlot(0)]
     assert (new.variant_id,new.template_id,new.skills)==(target.variant_id,target.template_id,target.skills)
     assert new.state[META]["count"]==1 and new.state["level"]==1
-    coordinator.save_game("source-helper-reborn",reborn)
-    restored=coordinator.continue_game("source-helper-reborn")
+    coordinator.save_game(prefix+"-reborn",reborn)
+    restored=coordinator.continue_game(prefix+"-reborn")
     assert encode_local_runtime_session(restored)==encode_local_runtime_session(reborn)
-    assert encode_local_runtime_session(coordinator.continue_game("source-helper-eligible"))==before
+    assert encode_local_runtime_session(coordinator.continue_game(prefix+"-eligible"))==before
     assert encode_local_runtime_session(session)==original
-    return {"target_template":113,"target_variant":119,"source_helper_template":718,
+    extra={}
+    if complete:
+        # 19624 is outside the native rebirth deletion ranges. Its controlled
+        # identity remains; completing rebirth must not reset the reward gate.
+        assert restored.player_state.inventory==granted.player_state.inventory
+        assert read_ordered_fixture_flags(restored)==({4,69,70},{70})
+        def no_rng(_):
+            raise AssertionError("repeat reward consumed RNG")
+        def reject_repeat(s):
+            payload=encode_local_runtime_session(s)
+            try:
+                apply_completion_candidate(s,masters=masters,owner=OWNER,roll_factory=no_rng,
+                    item_outcome=True,source_witness=witness,accept_mode=0)
+            except ValueError as exc:
+                assert str(exc)=="ordered source reward block not selected"
+            else:
+                raise AssertionError("completed helper reward repeated")
+            assert encode_local_runtime_session(s)==payload
+        reject_repeat(starting)
+        reject_repeat(restored)
+        post=post_rebirth_growth(coordinator,restored,stack,battle,common,
+             earlier_save=prefix+"-reborn",grown_save=prefix+"-grown")
+        final=coordinator.continue_game(prefix+"-grown")
+        assert read_ordered_fixture_flags(final)==({4,69,70},{70})
+        assert final.player_state.inventory==granted.player_state.inventory
+        reject_repeat(final)
+        extra={"controlled_item_identity":19624,"item_retained_after_rebirth_and_growth":True,
+               "completion_end70_retained":True,"repeat_reward_refused_before_rng":True,
+               "natural_item_allocation_verified":False,"post_rebirth_growth":post}
+    return {**extra,"target_template":113,"target_variant":119,"source_helper_template":718,
             "source_helper_variant":1479,"target_levels_earned":len(target_awards),
             "helper_levels_earned":len(helper_awards)+len(last_award),
             "target_controlled_award_sum":sum(target_awards),
@@ -308,10 +356,12 @@ def source_reward_progression(coordinator, session, stack, archive, exe):
             "reborn_level":1,"save_reload_verified":True,"prior_save_unchanged":True,
             "direct_level_overrides":False,"manual_helper_construction":False,
             "controlled_gate_flags":True,"controlled_exp_awards":True,
-            "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":False}
+            "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":complete}
 
 
-def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False):
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False):
+    if completion_stage:
+        reward_stage=True
     if reward_stage:
         reentry_stage=True
     if reentry_stage:
@@ -498,7 +548,9 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
         bridge = rebirth_bridge(coordinator,resumed,stack) if rebirth_stage else None
         reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common) if reentry_stage else None
         reward = source_reward_progression(coordinator,resumed,stack,archive,exe) if reward_stage else None
-    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r4" if reward_stage else ("stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1")),
+        completion = source_reward_progression(coordinator,resumed,stack,archive,exe,complete=True,battle=battle,common=common) if completion_stage else None
+    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r5" if completion_stage else ("stoneage.pet.recovered25.source_lifecycle.r4" if reward_stage else ("stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1"))),
+        **({"completion_reward_progression":completion} if completion_stage else {}),
         **({"source_reward_progression":reward} if reward_stage else {}),
         **({"post_rebirth_growth":reentry} if reentry_stage else {}),
         **({"rebirth_bridge":bridge} if rebirth_stage else {}),
@@ -523,5 +575,6 @@ if __name__ == "__main__":
     parser.add_argument("--rebirth-stage",action="store_true")
     parser.add_argument("--reentry-stage",action="store_true")
     parser.add_argument("--reward-stage",action="store_true")
+    parser.add_argument("--completion-stage",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,reward_stage=args.reward_stage),sort_keys=True))
+    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,reward_stage=args.reward_stage,completion_stage=args.completion_stage),sort_keys=True))
