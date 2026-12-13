@@ -61,7 +61,7 @@ def receipt(stem):
     return json.loads(raw)
 
 
-def rebirth_bridge(coordinator, session, stack):
+def rebirth_bridge(coordinator, session, stack, *, observe=None):
     """Join the actual captured/grown/reloaded target to the existing rebirth adapter.
 
     The level-130 state, helper and inventory are explicitly controlled copies.
@@ -115,7 +115,10 @@ def rebirth_bridge(coordinator, session, stack):
         pets={PetSlot(0):qualified,PetSlot(1):helper},inventory=inventory,
         default_pet_slot=PetSlot(1)))
     coordinator.save_game("rebirth-controlled-before",before)
+    snapshot = roster_snapshot(before.player_state)
     reborn, result, trace = apply_rebirth_with_base_projection(before, **args)
+    if observe is not None:
+        observe(presentation_transition(snapshot, reborn.player_state, phase="rebirth_settled"))
     assert result == 1 and trace[-1] == ["event",71]
     assert set(reborn.player_state.pets) == {PetSlot(0)}
     assert reborn.player_state.default_pet_slot is None
@@ -132,6 +135,8 @@ def rebirth_bridge(coordinator, session, stack):
         stats["max_hp"],stats["max_hp"],stats["attack_power"],stats["defence_power"],stats["quick"])
     coordinator.save_game("rebirth-controlled-after",reborn)
     reloaded=coordinator.continue_game("rebirth-controlled-after")
+    if observe is not None:
+        observe(presentation_transition(roster_snapshot(reborn.player_state), reloaded.player_state, phase="save_reloaded"))
     assert reloaded.player_state.pets[PetSlot(0)]==new
     assert reloaded.player_state.inventory==reborn.player_state.inventory
     assert reloaded.player_state.default_pet_slot is None and EVENT_71 in reloaded.world_flags
@@ -558,7 +563,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
             pet_level=after.state["level"],modai=150,owner_transmigration=0,
             owner_valid=True,variable_ai=after.growth.variable_ai)
         assert not original.player_state.pets
-        bridge = rebirth_bridge(coordinator,resumed,stack) if rebirth_stage else None
+        bridge = rebirth_bridge(coordinator,resumed,stack,observe=observe) if rebirth_stage else None
         reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common) if reentry_stage else None
         reward = source_reward_progression(coordinator,resumed,stack,archive,exe) if reward_stage else None
         completion = source_reward_progression(coordinator,resumed,stack,archive,exe,complete=True,battle=battle,common=common) if completion_stage else None
