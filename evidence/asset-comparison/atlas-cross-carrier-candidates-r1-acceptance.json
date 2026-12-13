@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Continue private R5–R10 full late motion provider lookup for group414/graphic100451 and six residual groups. Reuse independent native desktop rendering acceptance for real late sequences, preserve explicit source identity, then connect actual roster selection to native preview; verify original action timing/palette separately. Do not repeat R123 full CRC or pixel replay absent changed bytes. Browser independent CI still separate; Windows package after meaningful integration. PET only; NPC locked.",
+  "next": "Integrate real persisted PetActor roster and actual private R123/R5/R10 resources in one local native run, using accepted exact source metadata and shared domain dependencies without public private asset transfer. Connect existing recovered25 lifecycle/battle state transition outputs to explicit visual events; avoid guessing historical action meanings. Expand late motion provider beyond six residual groups only from verified existing index receipts, then recover source-backed palette/offset/timing semantics and playable module flow. No repeat full package verification absent changed bytes. PET only; NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -537,6 +537,183 @@
     "original_client_playback_verified": false,
     "browser_verified": false,
     "windows_distribution_verified": false,
+    "integrated_game_render_verified": false,
+    "official_identity_closures": 0
+  },
+  "late_residual_motion_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 767,
+    "accepted_head": "7e5d66b655b0966a94834d946b332edebd2b83de",
+    "accepted_merge": "9fbf89d22c51b7dc6b11cff900a4044527e5cacc",
+    "checks": {
+      "replay": 49109633615,
+      "cli": 49109633598,
+      "maintenance": 49109633612,
+      "desktop": 49109633614
+    },
+    "replay_job": 151066194044,
+    "atlas_tests": 15,
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "initial_error": "hf74 group keys are strings in source metadata; integer comparison failed and was corrected before acceptance.",
+    "groups": [
+      [
+        15,
+        100015,
+        104,
+        488
+      ],
+      [
+        18,
+        100018,
+        104,
+        488
+      ],
+      [
+        364,
+        100401,
+        104,
+        496
+      ],
+      [
+        395,
+        100432,
+        104,
+        472
+      ],
+      [
+        414,
+        100451,
+        104,
+        560
+      ],
+      [
+        417,
+        100454,
+        104,
+        408
+      ]
+    ],
+    "group_columns": [
+      "group_id",
+      "graphic_id",
+      "sequences",
+      "frame_positions"
+    ],
+    "actual_private_frames": {
+      "sequences": 624,
+      "frame_positions": 2912,
+      "distinct_paths": 1968,
+      "strict_groups": 5,
+      "bounded_groups": 1,
+      "bounded_bitmap": 82729
+    },
+    "qualification": "Private split indexed grayscale image receipt and sequence reference replay; no original palette/timing or same-deployment identity. Exact package pins in accepted loader; no private assets in public Git."
+  },
+  "late_candidate_color_roster_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 768,
+    "accepted_head": "65a5e379c842abda032c3d9b16aabcce03c720b2",
+    "accepted_merge": "52445249a819c8089847d6e5edd00238915fbeec",
+    "checks": {
+      "replay": 49110512128,
+      "cli": 49110512209,
+      "maintenance": 49110512252,
+      "desktop": 49110512141
+    },
+    "replay_job": 151068941038,
+    "desktop_job": 151068941172,
+    "atlas_tests": 15,
+    "desktop_tests": 2,
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "local_native": {
+      "renderer_git_blob": "d266992a30db851746382b9d48e5922e4db7b46a",
+      "grayscale_loader_git_blob": "4cddee32eab9d110c02242b90cae0cde372726ac",
+      "color_loader_git_blob": "106235c8d181b89e1ca23d5c07380056992226a2",
+      "exact_local_code": true,
+      "method": "Tk/Xvfb native canvas captured by ImageGrab; independently decoded Pillow RGBA composited onto fixed background, RGB exact equality.",
+      "groups": 6,
+      "each_group_sample_sequences": 20,
+      "each_group_first_frames": 20,
+      "each_group_last_frames": 18,
+      "all_action_codes_per_group": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "all_direction_codes_per_group": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "grayscale": {
+        "comparisons": 229,
+        "exact_matches": 229,
+        "distinct_framebuffer_hashes": 225,
+        "timer_ticks": 5,
+        "pause": true
+      },
+      "candidate_color": {
+        "comparisons": 229,
+        "exact_matches": 229,
+        "distinct_framebuffer_hashes": 225,
+        "timer_ticks": 5,
+        "pause": true
+      },
+      "bounded_explicit_opt_in": true
+    },
+    "color_independent_pixel_replay": {
+      "unique_paths": 1968,
+      "distinct_png_sha256": 1968,
+      "mode": "P",
+      "per_group_unique_bitmap_occurrences": 344,
+      "group_occurrences": 2064,
+      "strict_group_occurrences": 2063,
+      "bounded_group_occurrences": 1,
+      "used_palette_indices": 224,
+      "source_palette_sha256": "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0",
+      "candidate_PLTE_sha256": "653d6fbb16ac7c48a25c8200fdb766ab7c65881182b76811a225ca928c6dc530",
+      "pixel_indices_match_vertical_flip": true,
+      "index_zero_only_transparent": true,
+      "per_png_sha256_match": true,
+      "original_runtime_palette_verified": false
+    },
+    "roster": {
+      "adapter_git_blob": "5118349c2cae5aa79ee77d69418335c0d1d98023",
+      "desktop_git_blob": "1337c64eb9d712d1efbb58bad7aeb4c1d1629089",
+      "actual_shared_domain_types": true,
+      "actual_persistence_json": true,
+      "private_provider_fixtures": "synthetic early and late packages",
+      "owned_actors": 3,
+      "same_model_two_slots": true,
+      "explicit_source_switch": true,
+      "removed_slot_refused": true,
+      "stale_plan_refused": true,
+      "rename_level_after_readback": true,
+      "no_save_mutation": true,
+      "native_roster_ui_fixture": "synthetic adapter; slot buttons, sequence switch, refresh clears framebuffer and timer; removed slot refused"
+    },
+    "original_timing_verified": false,
+    "original_palette_verified": false,
+    "original_offsets_verified": false,
+    "original_runtime_verified": false,
+    "actual_roster_with_real_private_assets_in_one_process_verified": false,
     "integrated_game_render_verified": false,
     "official_identity_closures": 0
   }
