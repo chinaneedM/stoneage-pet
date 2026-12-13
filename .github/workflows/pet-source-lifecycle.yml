@@ -118,7 +118,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --reentry-stage | tee /tmp/derived/pet-source-lifecycle.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --reward-stage | tee /tmp/derived/pet-source-lifecycle.json
       - name: Check preserved source lifecycle and rebirth bridge
         run: |
           python3 - <<'PY'
@@ -127,7 +127,15 @@ jobs:
           old=Path("evidence/source-screen/recovered25-source-lifecycle.json")
           r=json.loads(Path("/tmp/derived/pet-source-lifecycle.json").read_bytes())
           prev=json.loads(old.read_bytes())
-          assert r["schema"].endswith(".r3")
+          assert r["schema"].endswith(".r4")
+          prior3=json.loads(Path("evidence/source-screen/recovered25-source-lifecycle-r3.json").read_bytes())
+          assert all(r[k]==v for k,v in prior3.items() if k!="schema")
+          reward=r["source_reward_progression"]
+          assert (reward["source_helper_variant"],reward["source_helper_template"])==(1479,718)
+          assert (reward["target_levels_earned"],reward["helper_levels_earned"])==(128,78)
+          assert reward["helper78_refused"] and reward["helper79_consumed"] and reward["save_reload_verified"]
+          assert not reward["direct_level_overrides"] and not reward["manual_helper_construction"]
+          assert not reward["natural_quest_or_combat_leveling_verified"]
           prior=json.loads(Path("evidence/source-screen/recovered25-source-lifecycle-r2.json").read_bytes())
           assert all(r[k]==v for k,v in prior.items() if k!="schema")
           reentry=r["post_rebirth_growth"]
