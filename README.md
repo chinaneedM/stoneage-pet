@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 晚期动作彩色及宠物栏绑定验收**　[实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#767/#768均四检查通过；六残余组624序列2912帧位1968独立索引PNG。实际灰度及候选彩色各229次Tk画面对照全等，1968彩色PNG索引翻转、统一调色表及0透明验证。真实共享PetActor/存档与两合成资源提供器切换、同模型独立个体、读档刷新旧计划拒绝通过；桌面栏位合成测试通过。实际私包+真实宠物栏同进程、原版动作语义/计时/配色及游戏流程仍未验收。PET继续，NPC锁定。
+
 **2026-12-13 独立桌面渲染验收**　[规范](docs/PET-NATIVE-DESKTOP-VISUAL-ACCEPTANCE-R1.md) · [实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#765 四检查全过，Tk/Xvfb真窗口私包渲染：2倍8次、1倍122次画面逐像素全相等，覆盖昆伊56序列首尾、8方向/7原动作码，吉姆拉10预览帧。连续播放/暂停/切帧/方向切换通过；CI独立使用合成图。原版计时/调色/锚点、Windows发行及游戏集成仍未认证。下一步R5–R10完整晚期动作提供者、真实宠物栏调用，不重复原包。PET继续，NPC锁定。
 
 **2026-12-13 私人R123图像实读与按需加载验收**　[实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#763 三检查、14项图鉴测试通过；私人R123实取194908192B，49414成员CRC全过；R66 30019 PNG、R67 5076 PNG逐项文件/解码像素散列通过。精确加载器原代码本地实读昆伊56序列1032帧位与吉姆拉10帧预览；浏览器导航被管理员策略阻止，未宣称实际播放。下一步查既存R5–R10分卷内100451及六残余完整动作来源，按需加载、不重复取原客户端。PET继续，NPC锁定。
