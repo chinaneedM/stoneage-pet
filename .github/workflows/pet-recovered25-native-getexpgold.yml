@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage --audit-compliance /tmp/derived/payout-compliance.json --numeric-controls /tmp/derived/payout-numeric.json >/tmp/derived/native-getexpgold.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_native_getexpgold --work /tmp/sa25-payout --exp-stage --field-stage --gold-stage --gold-return-stage --gold-write-stage --audit-compliance /tmp/derived/payout-compliance.json --numeric-controls /tmp/derived/payout-numeric.json --status-inputs /tmp/derived/payout-status-inputs.json >/tmp/derived/native-getexpgold.json
           python - <<'PY'
           import json,hashlib,base64
           from pathlib import Path
@@ -140,6 +140,31 @@ jobs:
                           assert not r["return_observed"] and r["slots"]==[selector], r
                           assert r["boundary"]==[dict(kind="unqualified_actor_read",actor=-1,field=2,site=4428759)]
           PY
+      - name: Verify observed inputs before the inner status call
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          raw = Path("/tmp/derived/payout-status-inputs.json").read_bytes()
+          report = json.loads(raw)
+          assert not report["status_delivery_executed"] and not report["full_native_payout"]
+          assert not report["natural_selector_initializer_proven"] and report["npc_locked"]
+          assert report["inner_site"] != report["excluded_outer_site"]
+          observation, = report["observations"]
+          assert observation["observed_words"] == [7, 2097152]
+          assert observation["other_stack_bytes_unchanged"]
+          for stage, count, reached in [("r1", 54, 18), ("r2", 288, 216)]:
+              rows = report["by_archive_row"][stage]
+              assert len(rows) == count and rows.count(0) == reached and rows.count(None) == count - reached
+          print("STATUS_META", len(raw), hashlib.sha256(raw).hexdigest())
+          for i in range(0, len(raw), 3000):
+              print("STATUS_PAYLOAD", i, base64.b64encode(raw[i:i+3000]).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payout-status-inputs
+          path: /tmp/derived/payout-status-inputs.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
