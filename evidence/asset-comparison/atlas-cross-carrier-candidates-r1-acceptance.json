@@ -1,0 +1,174 @@
+{
+  "schema": "stoneage.pet.atlas_cross_carrier_candidates.acceptance.r1",
+  "date": "2026-12-13",
+  "accepted_pr": 755,
+  "accepted_head": "11cf6282363ad2298ea6950c1cc0b9b74d094927",
+  "accepted_merge": "23e1726b48863a9cf8922a187875cb7862f25ab2",
+  "checks": {
+    "replay": 49102580080,
+    "cli": 49102580108,
+    "maintenance": 49102580136,
+    "evidence": 49102580035
+  },
+  "replay_job": 151043858376,
+  "atlas_tests": 9,
+  "exact_merge_push_runs": 0,
+  "head_to_merge_file_differences": 0,
+  "census": {
+    "exact_segment_and_literal_name": 1078,
+    "exact_segment_name_unresolved": 770,
+    "by_carrier_pair": {
+      "cn50:tw10": [
+        49,
+        75
+      ],
+      "cn50:tw85": [
+        545,
+        683
+      ],
+      "tw10:tw85": [
+        484,
+        12
+      ]
+    },
+    "distinct_shared_hashes_by_carrier_pair": {
+      "cn50:tw10": 124,
+      "cn50:tw85": 594,
+      "tw10:tw85": 124
+    },
+    "source_position_census": {
+      "cn50": [
+        305,
+        305,
+        137
+      ],
+      "tw10": [
+        124,
+        124,
+        121
+      ],
+      "tw85_grid": [
+        1889,
+        1220,
+        833
+      ],
+      "tw85_spr": [
+        1696,
+        0,
+        0
+      ]
+    },
+    "source_position_columns": [
+      "positions",
+      "positions_with_cross_carrier_bytes",
+      "positions_with_name_and_bytes"
+    ]
+  },
+  "independent_metadata_set_replay": {
+    "status": "REPLAYED_FROM_PINNED_DERIVED_JSON_NOT_NEW_ORIGINAL_BINARY_READ",
+    "archive_commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+    "source_blobs": {
+      "research/recovered/STONEAGE-PET39-TW10-RETAIL-CLIENT-ALBUM-R1.json": "1aada81d7314769bf683b816cc5a8762c3bd9400",
+      "research/pets/PET-HIGH-FIRST-CN50-NATIVE-SPR-ALBUM-R1.json": "98fea71c051dfa887b91154a8a72d17c67b57744",
+      "research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json": "8c69875806d9dff353c60bc3834ec98197d1059d",
+      "research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json": "e7cff0d53585964c9d755ef1fbd2bc5531d883d6"
+    },
+    "method": "Compare GitHub-returned blob identities to pinned manifest; parse source JSON independently of Python atlas. Set of TW10 record segment hashes; CN50 named slot groups; TW85 position group_ids resolved against hf74 groups; TW85 named-route records' segment occurrences. Set difference and intersection; no raw original bytes newly acquired.",
+    "counts": {
+      "tw10": 124,
+      "cn50": 594,
+      "tw85_grid": 1313,
+      "tw85_named": 514,
+      "tw85_union": 1313,
+      "grid_named_overlap": 514,
+      "tw10_not_cn50": 0,
+      "cn50_not_tw85": 0,
+      "tw85_new_over_cn50": 719,
+      "tw85_named_not_grid": 0,
+      "all_union": 1313
+    },
+    "raw_literal_name_residuals": [
+      {
+        "tw10": "卡搭寶斯",
+        "graphic": 100320,
+        "sha256": "9928bf4b0ead837cf7d82265059ab4e77b71ee86f26929a516d9c78c33b1a806",
+        "cn50": "卡拉宝斯",
+        "tw85": "卡拉寶斯",
+        "cn50_ordinal": 70,
+        "tw85_slots": 70
+      },
+      {
+        "tw10": "拉可洛斯",
+        "graphic": 100383,
+        "sha256": "74bdacac0a96b7f73254280629c25fe3179c15f8ecb1c2e47abb047a09595bee",
+        "cn50": "拉可拉斯",
+        "tw85": "拉可拉斯",
+        "cn50_ordinal": 133,
+        "tw85_slots": 133
+      },
+      {
+        "tw10": "巴洛洛克斯",
+        "graphic": 100384,
+        "sha256": "38c47a6f86e858b3af0d608e751299d28ca5e30ad1a0cb884ed71f46f92a70b3",
+        "cn50": "邦洛洛克斯",
+        "tw85": "邦洛洛克斯",
+        "cn50_ordinal": 134,
+        "tw85_slots": 134
+      }
+    ],
+    "tw85_programs": [
+      "sa.exe",
+      "sb.exe",
+      "sc.exe",
+      "sd.exe"
+    ],
+    "qualification": "Exact segment and same graphic evidence, literal names preserved; candidate alias relations only. Named TW85 route source deliberately selects TW85-only graphics, so zero cross-carrier named-route edges is expected, not missing resource coverage."
+  },
+  "official_species_count": null,
+  "official_identity_closures": 0,
+  "npc_locked": true,
+  "next": "Prioritize two source-read-unresolved frame occurrences for graphics 101685 and 101857 using existing source receipts and precise private RD custody; no re-extraction of strict complete assets. Review 88 bounded hashes only when an actual missing visual/runtime dependency is demonstrated, and verify palette/portrait/private payload availability separately. 1313 hashes are not species. Preserve three literal name variants and all source rows.",
+  "visual_metadata_replay": {
+    "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
+    "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+    "unique_spr_hashes": 1313,
+    "strict_complete": 1223,
+    "bounded_complete": 88,
+    "no_complete_sequence": 2,
+    "grid_positions": {
+      "all_canvas_complete": 1883,
+      "some_canvas_complete": 6
+    },
+    "material_residuals": [
+      {
+        "graphic": 101685,
+        "group_id": "1369",
+        "name": "布林特",
+        "sha256": "34caeafa75f4c6131d296472d6bfe1f43a4d48295a4f3f70783d958503f37f2f",
+        "frame_occurrences": 28,
+        "strict_pixel_receipt": 27,
+        "source_read_unresolved": 1,
+        "positions": [
+          "sa.exe:483",
+          "sb.exe:483",
+          "sd.exe:483"
+        ]
+      },
+      {
+        "graphic": 101857,
+        "group_id": "1541",
+        "name": "艾克夫",
+        "sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+        "frame_occurrences": 20,
+        "strict_pixel_receipt": 19,
+        "source_read_unresolved": 1,
+        "positions": [
+          "sa.exe:504",
+          "sb.exe:504",
+          "sd.exe:504"
+        ]
+      }
+    ],
+    "qualification": "Existing metadata classifies source read unresolved, not absent frame or original missing asset. Each group has one unresolved source frame occurrence; inspect exact original RD source dependencies before claiming closure."
+  }
+}
