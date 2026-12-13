@@ -10,13 +10,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from types import MappingProxyType
-import tkinter as tk
 
 from stoneage_pet_offline_atlas import payload, runtime_visual_reference, runtime_roster_visual_references
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets
 from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
-from stoneage_pet_desktop_preview import RosterDesktopPreview
 from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState, PetActor, PetSlot, PetTemplateId, EnemyVariantId,
     PetGrowthState, PetSkill,
@@ -181,6 +179,8 @@ class ControlledRosterSession:
 
 
 def make_window(root, session, providers, **options):
+    import tkinter as tk
+    from stoneage_pet_desktop_preview import RosterDesktopPreview
     assets=RuntimeRosterAssets(session.atlas,source_version="recovered25",player=session.player,
                               templates=session.templates,providers=providers)
     panel=RosterDesktopPreview(root,assets,session.bindings(),**options)
@@ -207,6 +207,7 @@ def make_window(root, session, providers, **options):
 
 
 def main():
+    import tkinter as tk
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--inputs",type=Path,required=True)
     p.add_argument("--r123",type=Path,required=True)
