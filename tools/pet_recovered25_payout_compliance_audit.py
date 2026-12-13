@@ -40,6 +40,21 @@ def write_word(mem, offset, value):
     struct.pack_into("<I", mem, offset, value & 0xffffffff)
 
 
+def checked_arguments(before, after, offset, steps, writes, expected_input):
+    """Compare only the short caller interval, with the status service excluded."""
+    assert 0 <= offset <= len(before) - 8 and len(before) == len(after)
+    prior = list(struct.unpack_from("<ii", before, offset))
+    observed = list(struct.unpack_from("<ii", after, offset))
+    assert prior == expected_input
+    assert steps == [(0, 3), (3, 5), (8, 4)]
+    assert writes == [(0, 0, 4, observed[0]), (8, 4, 4, observed[1])]
+    assert observed == [expected_input[0], 0x200000]
+    assert before[:offset] == after[:offset] and before[offset + 8:] == after[offset + 8:]
+    return dict(previous_words=prior, observed_words=observed, relative_steps=steps,
+                relative_stack_writes=writes, stack_bytes_checked=len(before),
+                argument_bytes=8, other_stack_bytes_unchanged=True)
+
+
 class Handoff:
     def __init__(self, r6, r9, image_base, image_size):
         self.expected = {v["key"]: v for v in r6["cases"] if not v["returned"]}
@@ -55,6 +70,10 @@ class Handoff:
         self.root_call = only_call(calls, ROOT)
         self.status = next(c for c in calls if c["site"] > self.root_call["site"])
         assert self.status["names"] == [STATUS]
+        self.outer_status = only_call([w["call"] for w in r6["function"]["call_windows"]], STATUS)
+        assert self.outer_status["target"] == self.status["target"]
+        assert self.outer_status["site"] != self.status["site"]
+        self.observations, self.bindings = [], {"r1": [], "r2": []}
         assert self.root_call["target"] == self.contracts[ROOT]["start"]
         self.base, self.size = image_base, image_size
         self.rows, self.reference_inputs, self.traces = [], {}, {}
@@ -144,6 +163,7 @@ class Handoff:
         actual = bytearray(before)
         image = cpu.mem_read(self.base, self.size)
         writes, globals_seen, fields, slots, trace, stops = [], [], [], [], [], []
+        steps, argument_writes = [], []
         after_return = False
 
         def stop(m, kind, **detail):
@@ -154,6 +174,8 @@ class Handoff:
             if after_return:
                 if not ret <= pc < pc + length <= self.status["site"]:
                     stop(m, "unknown_caller_step", pc=pc)
+                    return
+                steps.append((pc - ret, length))
                 return
             if not any(lo <= pc < pc + length <= hi for lo, hi in ranges):
                 stop(m, "unknown_step", pc=pc)
@@ -189,6 +211,9 @@ class Handoff:
 
         def write(m, access, address, size, value, _):
             if self.stack <= address and address + size <= self.top:
+                if after_return:
+                    site = m.reg_read(UC_X86_REG_EIP)
+                    argument_writes.append((site - ret, address - (sp + 4), size, value))
                 return
             site = m.reg_read(UC_X86_REG_EIP)
             offset = address - self.record
@@ -208,6 +233,7 @@ class Handoff:
                     return
             stop(m, "unknown_store", pc=site, address=address, width=size)
 
+        observation_id = None
         hooks = [cpu.hook_add(UC_HOOK_CODE, code), cpu.hook_add(UC_HOOK_MEM_WRITE, write)]
         try:
             cpu.emu_start(start, ret, count=50000)
@@ -218,12 +244,21 @@ class Handoff:
                 assert result == 1
                 # Continue in the original caller only to the next call instruction.
                 # Do not enter the status service or simulate its return value.
+                stack_before = bytes(cpu.mem_read(self.stack, self.top - self.stack))
                 after_return = True
                 cpu.emu_start(ret, self.status["site"], count=32)
                 assert cpu.reg_read(UC_X86_REG_EIP) == self.status["site"] and not stops
+                assert cpu.reg_read(UC_X86_REG_ESP) == sp + 4
+                stack_after = bytes(cpu.mem_read(self.stack, self.top - self.stack))
+                observed = checked_arguments(stack_before, stack_after, sp + 4 - self.stack,
+                                             steps, argument_writes, row["boundary"][0]["args"][:2])
+                if observed not in self.observations:
+                    self.observations.append(observed)
+                observation_id = self.observations.index(observed)
             else:
                 result = None
                 assert stops, (row["key"], self.selector, len(trace))
+                assert not steps and not argument_writes
         finally:
             for handle in hooks:
                 cpu.hook_del(handle)
@@ -232,6 +267,8 @@ class Handoff:
         assert cpu.mem_read(self.base, self.size) == image
         assert cpu.mem_read(self.battle, len(self.battle_before)) == self.battle_before
         assert cpu.mem_read(self.items, 4096) == self.items_before
+        assert arrived == (self.selector == -1)
+        self.bindings["r2" if self.inputs else "r1"].append(observation_id)
         for off in (40, 4 + 58 * 4, self.work + 77 * 4, 4 + 87 * 4):
             assert word(actual, self.entry + off) == word(before, self.entry + off)
         shape = digest(json.dumps(writes, separators=(",", ":")).encode())
@@ -250,7 +287,7 @@ class Handoff:
                     battle_and_item_pool_unchanged=True)
 
 
-def run_audit(work, cached, derive, replay, numeric_path=None):
+def run_audit(work, cached, derive, replay, numeric_path=None, status_path=None):
     import pefile
     if not __debug__:
         raise RuntimeError("This audit requires Python assertions")
@@ -300,6 +337,22 @@ def run_audit(work, cached, derive, replay, numeric_path=None):
             actor_write_traces=audit.traces, profiles=definitions, cases=audit.rows,
             caller_return=report["caller_return"], status_call=report["status_call"],
             npc_locked=True, official_closures=0, full_native_payout=False)))
+        if status_path is not None:
+            raw = numeric_path.read_bytes()
+            assert raw == (BASE / "recovered25-payout-compliance-r2.json").read_bytes()
+            assert len(audit.observations) == 1
+            for name, cases in (("r1", report["cases"]), ("r2", audit.rows)):
+                assert audit.bindings[name] == [0 if v["return_observed"] else None for v in cases]
+            status_path.write_bytes(encode(dict(
+                schema="stoneage.pet.payout_status_inputs.r4",
+                scope="First two words before the inner call only. No dispatch, result or natural initialization.",
+                source_member_sha256=report["source_member_sha256"], caller_sha256=R6,
+                archived_sha256=dict(r1=r1_hash, r2=digest(raw)),
+                inner_site=audit.status["site"], excluded_outer_site=audit.outer_status["site"],
+                caller_return=report["caller_return"], observations=audit.observations,
+                by_archive_row=audit.bindings, status_delivery_executed=False,
+                natural_selector_initializer_proven=False, full_native_payout=False,
+                npc_locked=True, official_closures=0)))
     return report
 
 

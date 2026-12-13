@@ -327,8 +327,11 @@ def derive(work, *, exp_stage=False, field_stage=False, gold_stage=False, gold_r
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--work",required=True);p.add_argument("--exp-stage",action="store_true");p.add_argument("--field-stage",action="store_true");p.add_argument("--gold-stage",action="store_true");p.add_argument("--gold-return-stage",action="store_true");p.add_argument("--gold-write-stage",action="store_true");p.add_argument("--audit-compliance",type=Path)
     p.add_argument("--numeric-controls",type=Path)
+    p.add_argument("--status-inputs",type=Path)
     a=p.parse_args()
     assert a.numeric_controls is None or a.audit_compliance is not None
+    if a.status_inputs is not None and a.numeric_controls is None:
+        p.error("--status-inputs requires --numeric-controls")
     if a.gold_write_stage:a.gold_return_stage=True
     if a.gold_return_stage:a.gold_stage=True
     if a.gold_stage:a.field_stage=True
@@ -399,5 +402,5 @@ if __name__=="__main__":
     if a.audit_compliance is not None:
         assert a.gold_write_stage
         from tools.pet_recovered25_payout_compliance_audit import run_audit
-        report=run_audit(a.work, cached, derive, result, a.numeric_controls)
+        report=run_audit(a.work, cached, derive, result, a.numeric_controls, a.status_inputs)
         a.audit_compliance.write_text(json.dumps(report,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
