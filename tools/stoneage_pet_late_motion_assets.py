@@ -144,10 +144,10 @@ class LateMotionAssets:
         graphic = reference["graphic_id"]
         matches = [c for c in reference["candidates"] if c["graphic"] == graphic
                    and c["spr_sha256"] == spr_sha256 and any(
-                       r["source"] == "hf74" and r["pointer"] == ["groups", gid]
+                       r["source"] == "hf74" and r["pointer"] == ["groups", source_id]
                        for r in c["references"])]
         rows = [r for r in atlas["runtime_residual_resources"].get(str(graphic), [])
-                if r["group_id"] == gid and r["spr_sha256"] == spr_sha256]
+                if r["group_id"] == source_id and r["spr_sha256"] == spr_sha256]
         if len(matches) != 1 or len(rows) != 1:
             raise ValueError("runtime late motion provider not an exact candidate")
         return self.sequence(source=source, source_id=source_id, graphic=graphic,
