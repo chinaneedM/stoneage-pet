@@ -2,13 +2,13 @@
 
 ## Compact continuation
 
-**2026-12-13 战后结算复验**　[最新收据及下一步](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [同一角色的 54 组对照](evidence/source-screen/recovered25-payout-compliance-r1-receipt.json) · [复审与验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [项目恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
+**2026-12-13 战后结算与存档复查**　[最新收据及下一步](evidence/source-screen/recovered25-payout-provenance-r3-receipt.json) · [生命值对照](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [连续执行记录](evidence/source-screen/recovered25-payout-compliance-r1-receipt.json) · [复审与验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
 
-在 [R6 战后结算记录](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json) 的 18 个金币写入样本中，5 次余额增加、11 次不变、2 次减少。沿用这些样本继续执行，字段 87 设为 -1 时可以返回原调用处，选中首尾空栏时在读取无效角色前停止。两种情况均未执行后续状态发送。另有合成样本验证一次结算、失败重试和跨进程读档，详见复审第六节。
+已修正奖励测试的初始化顺序。55 组角色记录漏写第 87 项，其中 8 组还漏写宠物第 18 项。修正后 108 组既有观测结果保持一致。55 组预置值里只有 26 组实际读取第 87 项。战斗选宠写入的是第 23 项，不能由此推定第 87 项的自然初值或有效归属。
 
-原测试缺少基础属性，生命值由 500 降到 0。[补入两组受控属性](evidence/source-screen/recovered25-native-player-compliance-r9-receipt.json) 后，500 分别降到 32 和 45，20 均保持不变。288 组对照复用上述 18 个样本。可离线运行 `python -m unittest discover -s tests -p test_pet_payout_compliance.py` 核对两轮记录。实际初始化、有效宠物归属、状态发送和完整奖励到账仍待核验。
+[R6 的 18 个金币写入样本](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)中，5 次余额增加、11 次不变、2 次减少。同一批样本连续执行时，设置第 87 项为 -1 可返回原调用处，首尾空栏均触发保护停止。补全两组受控属性后，500 点生命分别下调到 32 和 45，20 点均保持不变。状态发送和完整发奖仍未验证。合成存档的失败重试和跨进程恢复详见复审第六节。
 
-恢复时先核对远端近期主线、待验收改动和最新实质收据。旧记录保留各自当时的 NEXT。下一步先核实字段 87 的同版本初值和有效栏位，缺少证据时保留未知。PET 继续，NPC 未开放。
+恢复时先核对两仓主线、待验收改动和最新实质收据。可离线运行 `python -m unittest discover -s tests -p "test_pet_payout_*.py"`。下一步查同版本创建和读档记录，区分字段缺失、明确为 0、明确为 -1 及有效宠物归属。旧记录保留各自当时的 NEXT。PET 继续，NPC 未开放。
 
 本次目录验算只合并重复的整数增量，所有组合仍按原出现次数累计。对照基线 6b4e7ea 的 266 次调用，119,846 条面板及其计数逐项一致。这项提速不增加历史认证范围。
 

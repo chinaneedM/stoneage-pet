@@ -1,0 +1,160 @@
+{
+  "schema": "stoneage.pet.payout_provenance.r3.receipt",
+  "source_repository": "chinaneedM/stoneage-pet",
+  "previous_receipt": "evidence/source-screen/recovered25-payout-compliance-r2-receipt.json",
+  "prior_accepted_main": "183758de5334dbf82bed1ac9601ccd23c30554ae",
+  "prior_accepted_tree": "5639a4bf28f9082c72aefd1208900dc4cbff085d",
+  "source_pr": 740,
+  "source_head": "07441d38f7440f53e8db6d086a6d3969ad245291",
+  "source_tree": "a3b39fbce18eefa45a9856cf70c50487ccc0a0a2",
+  "execution_merge": "1ab8611a877fff98cd3e3c6407fa59e6fc0ef06c",
+  "governance_dependency": "chinaneedM/stoneage-rebuild@cb52c62facd214b8dba31c7b8eb55eea77fbc216",
+  "governance_main_at_review": "chinaneedM/stoneage-rebuild@d10d33f6a1a2ec376bcd5286f9e16ea710be02fe",
+  "source_member_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+  "source_package_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "scope": "Offline cross-check of 15 retained reports. Fourteen name the same member. The starter report is associated by package only. All conclusions are limited to the specified controls.",
+  "input_sha256": {
+    "native-addexpitem-r3": "be980afb36ed43058e618ae68182693ff23e6c31fc2ef453b380062ddeadd304",
+    "native-addexpitem-r4": "95024c14df386a41b590fa380f1137a90772b496c54134222ba1978fb570cad7",
+    "native-item-routing-r1": "3ed7354a524290be8cb6151fe0a7ba2a79f0f5a260efde8a6d33e68b7ce47d6f",
+    "native-item-overflow-probe-r3": "4ff4c9c8f671bc21e447268910415e1b2414955f9adbbc33b197dc275c853a5b",
+    "native-item-overflow-probe-r1": "fe3f2c0bd82bdf409db25b6543952d1f96c2cbb002cc1b22bd9a834af254f006",
+    "native-item-overflow-probe-r2": "92449dfb7c8294210ff9be364547d7ee7536afc922edcecbbe1cfb2e55b218f3",
+    "native-player-compliance-r9": "14c0c218cc36881a2d4ca7a6e762f408733cee5a50e60a55221456070ad17254",
+    "native-battle-pet-selector-r2": "346facc18662f5b616873cbccd9b711e589ac51730716f08e0bc81d825ab3a58",
+    "starter-new-game-candidate-run": "4ec9ea56bafc0568276dd674e3776972c51f3a9664d13e586cfe441c05b9f859",
+    "native-logout-save-guard-r1": "73cfd0a60a8c49e9b5238f5eda7d36da5ed8118d1de5ab123fec2d33bcf40d12",
+    "native-logout-save-request-r1": "43fa7019a7af848333ebf14c1ee971c935991968787d172527cc508dcc013e30",
+    "native-lost-pet-save-r1": "4adc8153b4c51c32c963223ee61ebe8015988501e2ed6920d1690266a7646b85",
+    "native-getexpgold-entry-r6": "2ef53ef90f67522bf4b5d8ad26e5f8b043360b9ecc846661861a4d712afbe214",
+    "payout-compliance-r1": "a0a6fcaa762ec3e8c9980308b57c23d57bbb379adf9bc40f74864495ea67c116",
+    "payout-compliance-r2": "61e7ffe749063bbb105fbc32b31cc5079cd019b1268003caa7b2550e385cf044"
+  },
+  "reruns": {
+    "native-item-routing-r1": {
+      "run_id": 49060190795,
+      "job_id": 150909692271,
+      "artifact_id": 16653995046,
+      "zip_sha256": "563f61b18dc8111fc38fdb49a5fb4523c520cefc504868a7e9fd4d810e07156c",
+      "zip_bytes": 6149,
+      "raw_sha256": "98d67a1e62ed36428b45eec4f099667766176c0a7d8d54de8ec8a133388ea068",
+      "raw_git_blob": "d3bb67d0df5bbd0185245e0d1c21a30cf211d09d",
+      "raw_bytes": 226519,
+      "zip_crc_verified": true,
+      "log_payload_matches_zip": true,
+      "rows": 12,
+      "page_bytes": 320009,
+      "page_sha256": "f1a5054313687cd0f89738933b681f05016a3553f55c66b0b5c02ed448d71f5d"
+    },
+    "native-item-overflow-probe-r3": {
+      "run_id": 49060190739,
+      "job_id": 150909692058,
+      "artifact_id": 16653781273,
+      "zip_sha256": "de62e670edf707a759f5d11fdf45cb713ef96f94efcf299e47d29233889bce8c",
+      "zip_bytes": 37564,
+      "raw_sha256": "5a5620fb3fbd52917c42e24446bfd5a90fded758573cc92ead1f827b7a2721ef",
+      "raw_git_blob": "826be37391b9dea6de8c96013adbc1d2c59239bb",
+      "raw_bytes": 760656,
+      "zip_crc_verified": true,
+      "log_payload_matches_zip": true,
+      "rows": 19,
+      "page_bytes": 320006,
+      "page_sha256": "e2e581e579c619d5d1b11df53a65a594d138259776a0e21b2e7e0601ae2cc974"
+    }
+  },
+  "observations": {
+    "items": {
+      "distinct_cases": 108,
+      "controlled_87": 55,
+      "observed_87_reads": 26,
+      "stopped_before_read": 10,
+      "nonzero_18": 8
+    },
+    "player": {
+      "controls": 18,
+      "natural_initial_value": null
+    },
+    "battle_selection": {
+      "battle": 6,
+      "clear": 3,
+      "same_value": 6,
+      "changed": 12,
+      "invalid": 3,
+      "missing": 5,
+      "owned": 15
+    },
+    "saves": {
+      "guard_stops": 2,
+      "request_cases": 8,
+      "controlled_requests": 3,
+      "controlled_pet_serializers": 7,
+      "simulated_file_attempts": 6,
+      "player_round_trip_verified": false
+    },
+    "status": {
+      "distinct_status_sites": 2,
+      "stops_before_inner_call": [
+        18,
+        216
+      ],
+      "observed_delivery": false,
+      "runtime_arguments_recorded": false
+    }
+  },
+  "correction": {
+    "path": "tools/pet_recovered25_native_addexpitem.py",
+    "before_git_blob": "37dec68f650d7e1205d30c465d6cfce970d81702",
+    "after_git_blob": "9616e1a5380de47498212a7eee4a69aaadcbc4a4",
+    "fixture_keys": 108,
+    "materialized_cases": 78,
+    "affected_keys": 55,
+    "changed_words": 63,
+    "before": "The accessor inputs for owner field 87 and pet field 18 were assigned after the fixture records were copied. Initial bytes were zero for 55 controlled -1 inputs and eight nonzero field 18 inputs. Those eight cases belong to the 55.",
+    "after": "Initial signed readback agrees for every supplied fixed and work field. No other initial record words changed. No natural defaults were chosen. The check covers setup, not arbitrary later changes.",
+    "regression": "The 77 prior cases and 12 item cases plus 19 final overflow cases match the saved observations exactly. Earlier overflow variants share keys. Both independent ZIP extracts match logged payloads. Only acquisition-page length and hash changed. No new executable or assets retained."
+  },
+  "interpretation": [
+    "第 87 项在 55 组里由测试预置，26 组记录了读取。另有 10 组在读取前停止。均未证明角色创建或读档时该项的默认值。",
+    "战斗选宠的 32 例中，第 23 项有 18 次写入，其中 12 次改变、6 次同值。另有 11 次正常返回而没有写入，3 次提前停止。已有宠物、空栏和战斗中的对照可能得到相同最终值。不能以第 23 项的结果替代第 87 项的有效归属证据。",
+    "8 组离线保存请求对照只出现 3 次受控请求。7 组遗失宠物保存对照使用受控序列化，6 组经过模拟文件操作。都不能证明角色存档能够恢复第 87 项。",
+    "相同的状态函数在两处被引用。R1 和 R2 只到属性重算返回后的那一处。静态调用记录不能充当运行时参数快照，更不能证明送达。"
+  ],
+  "natural_selector_initializer_proven": false,
+  "valid_owned_field87_observed": false,
+  "status_delivery_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "沿用 R2 的非零对照。先寻找能把同版本角色创建、保存和再次载入对应起来的记录，分别核对第 87 项缺失、明确为 0、明确为 -1 及有效归属。不要用选宠第 23 项补值。若无原始样本，转查已有的存档读写测试能否保留缺失与显式值的差别，单列工程结果。后续状态验收需区分两个调用处并保留真实输入，继续禁止把调用前停止记作发奖成功。PET 继续，NPC 未开放。",
+  "batch_at_checkpoint": {
+    "task_class": "high complexity, test-fixture consistency and evidence review",
+    "resumed_at": "2026-12-13T11:04:00+08:00",
+    "recovery_checked": "2026-12-13T11:04:35+08:00",
+    "prior_batch_archive_accepted": "2026-12-13T11:05:13+08:00",
+    "local_reproduction": "2026-12-13T11:09:47+08:00",
+    "corrected_fixture_remote_readback": "2026-12-13T11:13:29+08:00",
+    "checkpoint": "2026-12-13T11:15:01+08:00",
+    "elapsed_seconds_at_checkpoint": 661,
+    "active_seconds": null,
+    "independent_wait_seconds": null,
+    "prior_interruption": "Separate resumption clock. Environment restart and previous pending #739 acceptance excluded from new units. No inference about active time from the gap.",
+    "accepted": [
+      "Reproduced and corrected the initialization order",
+      "Validated signed record readback and fault rejection",
+      "Full published outcomes unchanged across item and overflow groups"
+    ],
+    "independently_verified_for_archive": [
+      "Same-member and package boundaries",
+      "Field 87 controls and actual read coverage",
+      "Field 23 effects separated from field 87",
+      "Save and serialization limits",
+      "Two status sites and unexecuted handoffs"
+    ],
+    "remaining": [
+      "Natural initial and persisted values",
+      "A valid owned field 87 sample",
+      "Status delivery and full payout"
+    ],
+    "comparison": "The prior R8/R9 controls and payout R1/R2 used different sample counts. Only R1/R2 share a timed batch, with eight substantive checks. Counts and elapsed time are insufficient to infer a throughput increase. Keep high-complexity batches at 5–10 outcomes with independent offline replay. Reuse payloads by digest. Preserve numeric key order when reconstructing raw archives."
+  }
+}
