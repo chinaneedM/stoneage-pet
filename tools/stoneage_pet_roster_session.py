@@ -21,6 +21,7 @@ from stoneage_pet_offline_atlas import payload, runtime_visual_reference, runtim
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets
 from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
+from stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.stoneage_singleplayer_domain import (
     PersistentPlayerState, PetActor, PetSlot, PetTemplateId, EnemyVariantId,
     PetGrowthState, PetSkill,
@@ -193,23 +194,32 @@ def make_window(root, session, providers, **options):
     root.title("StoneAge PET - controlled roster test (not a game release)")
     controls=tk.Frame(root)
     controls.pack()
-    def transition(fn):
+    event_text=tk.StringVar(value="No state transition yet; no inferred original SPR action")
+    tk.Label(root,textvariable=event_text).pack()
+    panel.last_presentation_event=None
+    def transition(fn,phase):
         old=session.player
+        before=roster_snapshot(old)
         try:
             slot=panel.plan["roster"]["slot"] if panel.plan else 0
             fn(slot)
+            event=presentation_transition(before,session.player,phase=phase)
             panel.refresh_roster(session.player,session.templates,session.bindings())
+            panel.last_presentation_event=event
+            event_text.set(phase+": "+", ".join(f"{c['kind']} {c['slot']}" for c in event['changes'])
+                           +" | native action unresolved")
             if PetSlot(slot) in session.player.pets:
                 panel.select_slot(slot)
         except (ValueError,KeyError,OSError) as exc:
             session.player=old
             panel.info.set(f"Controlled operation refused: {exc}")
-    for label,fn in (
-        ("Controlled +1 EXP",session.award_one),("Remove selected",session.remove),
-        ("Add helper",lambda _:session.add(1,718,"100451")),
-        ("Save fixture",lambda _:session.save("manual")),
-        ("Load fixture",lambda _:session.restore("manual"))):
-        tk.Button(controls,text=label,command=lambda f=fn:transition(f)).pack(side="left")
+    for label,fn,phase in (
+        ("Controlled +1 EXP",session.award_one,"fixture_exp"),
+        ("Remove selected",session.remove,"fixture_remove"),
+        ("Add helper",lambda _:session.add(1,718,"100451"),"fixture_add"),
+        ("Save fixture",lambda _:session.save("manual"),"fixture_save"),
+        ("Load fixture",lambda _:session.restore("manual"),"fixture_restore")):
+        tk.Button(controls,text=label,command=lambda f=fn,p=phase:transition(f,p)).pack(side="left")
     return panel
 
 
@@ -220,11 +230,12 @@ def main():
     p.add_argument("--r123",type=Path,required=True)
     p.add_argument("--splits",type=Path,required=True)
     p.add_argument("--save-directory",type=Path,required=True)
+    p.add_argument("--tw10-tick-ms",type=int,help="Explicit modern preview tick for R101 TW10 timing")
     args=p.parse_args()
     session=ControlledRosterSession(json.loads(args.inputs.read_bytes()),LocalFilesystemPersistenceStore(args.save_directory))
     with R123Assets(args.r123) as early, LateMotionAssets(args.splits,color_preview=True) as late:
         root=tk.Tk()
-        panel=make_window(root,session,{"tw10":early,"hf74":late},preview_ms=160,zoom=1)
+        panel=make_window(root,session,{"tw10":early,"hf74":late},preview_ms=160,zoom=1,tw10_tick_ms=args.tw10_tick_ms)
         panel.select_slot(0)
         root.mainloop()
 
