@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "R6 direct delivery candidate: exact-head CI and native private replay for 179 complete sequence groups, 14927 sequences, 92292 drawable positions, 54746 pairs. Other 13 R6 groups have 104 original sentinel-only sequences, no missing drawable image paths; qualify explicit non-drawable representation and behavior separately. R7/R8 all 192 delivery groups accepted. Continue source-qualified battle event linkage and other complete providers. PET only; NPC locked.",
+  "next": "Verify exact-head CI, bundle bytes and actual private Tk runs for r6-sentinel and r10-sentinel, including default refusal and opt-in of bounded sequences. Then review the remaining R10 bounded and R5/R9 motion dependencies by actual split and source grade. Keep battle event linkage separate pending direct source evidence. PET active, NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -2867,5 +2867,336 @@
     "original_timing_verified": false,
     "official_identity_verified": false,
     "private_pixels_published": false
+  },
+  "r6_direct_motion_provider_r1": {
+    "date": "2026-12-13",
+    "status": "ACCEPTED_NATIVE_RUNTIME",
+    "accepted_pr": 782,
+    "accepted_head": "8dc7d2c3787904262d9e3f811af703d58ec78b3b",
+    "accepted_merge": "b19691f27570de45069fc35b93d0e3105f10e14f",
+    "accepted_tree": "89bad4004e17923d081d3d48d853c3603a21baba",
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "checks": {
+      "replay": 49117771388,
+      "cli": 49117771387,
+      "maintenance": 49117771367,
+      "desktop": 49117771445,
+      "bundle": 49117771400,
+      "evidence": 49117771364
+    },
+    "replay_job": 151091888554,
+    "desktop_job": 151091888748,
+    "public_bundle": {
+      "artifact_id": 16677019707,
+      "sha256": "ec57106619abbdb166818b9a55149141ebb1a7dc3e778bf0082cca8790001a84",
+      "manifest_entries": 21,
+      "crc_inventory_and_member_hashes_verified": true
+    },
+    "actual_private_replay": {
+      "distinct_candidate_color_png": 54746,
+      "distinct_gray_png": 54746,
+      "frame_occurrences": 92292,
+      "group_count": 179,
+      "native_comparisons": 358,
+      "native_exact_matches": 358,
+      "original_identity_verified": false,
+      "original_palette_verified": false,
+      "original_timing_verified": false,
+      "paired_index_transform_verified": true,
+      "private_pixels_written": false,
+      "sequences": 14927,
+      "distinct_screen_hashes": 344,
+      "local_report_bytes": 106267,
+      "local_report_sha256": "8ee044dff0ea358cc5b8ddcac3199aa4485f7e55472ee2b718e62cf6725e911f"
+    },
+    "environment": "Tk 9.0.4 on Xorg dummy display, 1364x1024x24. Canvas 640x480 at zoom 1. Compare first and last frame of first sequence of every selected group. Full private delivery SHA-256 and CRC checked for index and five splits.",
+    "runtime_blobs": {
+      "late_motion_assets": "bafda26bfb691c3e95ca162aaabae7ee19c05594",
+      "desktop_preview": "715e3f1638be059c4eefe98781f1b45b0680e80d",
+      "r4_motion_acceptance": "2298144f5f10d9304d03e110167ed7d861ffc213",
+      "private_assets": "7d2594bd6fdbc7e07a05b80a59cf7767263556bd"
+    },
+    "scope": "TW85 PC. First 179 R6 groups only. Earlier r6_direct_motion_preflight_r1 is preserved. Original palette, timing, battle selection and identity remain open."
+  },
+  "r28_header_and_motion_review_r1": {
+    "date": "2026-12-13",
+    "status": "LOCAL_AUDIT_VERIFIED_PROVIDER_CANDIDATE",
+    "base_pr": 782,
+    "review_trigger": "Owner deep review. The two preview modes used the same action receipts. Their agreement alone could miss common metadata errors. Non-drawable source headers excluded entire groups.",
+    "archive": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+      "tree": "8555efe6aec6890438efab85cd6358233f0bd050",
+      "hf74_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+      "directory": "research/recovered/tw85-spr137-r28",
+      "tsv_gzip_blobs": {
+        "SPR-ANIMATION-R28.tsv.gz": "240a4d034842f7732261d88109e8534cae018822",
+        "SPR-FRAME-R28.tsv.gz": "831fa633adc5bb1f401ee17fca186d476d146196",
+        "SPR-GROUP-R28.tsv.gz": "f201f85ced4a55d59d38ef774711406c59cddbd4"
+      }
+    },
+    "method": "Join R28 by group index, graphic and segment SHA-256. Require consecutive animation and frame indices and exact header counts. Hash compact ASCII JSON arrays followed by LF in ascending group/sequence order. Rows contain [group,graphic,segment_sha256,sequence_index,action,direction,duration_raw,frames]. Each frame contains [bitmap,pos_x,pos_y,sound_no]. Only bitmap 4294967295 with sentinel=1 maps to null. Digests derived independently of provider receipts. Compare every delivered row in the selected scope from pinned R4/R6/R7/R8/R9/R10 indexes.",
+    "scope": {
+      "groups": 613,
+      "previously_admitted": 597,
+      "newly_reviewed": 16,
+      "source_headers": 40166,
+      "drawable_headers": 40038,
+      "drawable_positions": 220111,
+      "bounded_headers_in_drawable": 4,
+      "sentinel_only_headers": 128,
+      "sentinel_positions": 1248,
+      "source_positions": 221359,
+      "missing_r6_sentinel_headers_in_delivery": 104,
+      "other_disagreements": 0
+    },
+    "batch_source_plans": {
+      "r4": {
+        "groups": 27,
+        "bounded": 0,
+        "drawable": 2451,
+        "drawable_frames": 17370,
+        "sha256": "dc934e2121131f39c1f9cabf07a6354ad88a76875d0941a78dfe5bb42b1b9752"
+      },
+      "r6": {
+        "groups": 179,
+        "bounded": 0,
+        "drawable": 14927,
+        "drawable_frames": 92292,
+        "sha256": "885788b528a8a8705cfb20119ac4639f3f1783af124e5bf13a6965d78ea757a3"
+      },
+      "r7": {
+        "groups": 7,
+        "bounded": 0,
+        "drawable": 392,
+        "drawable_frames": 2264,
+        "sha256": "c260605fc326fb3c21891bcb685813056c5a4764a131b712d8ff5c2da924816f"
+      },
+      "r7-extra": {
+        "groups": 113,
+        "bounded": 0,
+        "drawable": 6212,
+        "drawable_frames": 27878,
+        "sha256": "6d816dcd64d2430cc8ebb96b7d8b491d024d4342c0ba850ef869b9a1fe360938"
+      },
+      "r7-prior": {
+        "groups": 72,
+        "bounded": 0,
+        "drawable": 7488,
+        "drawable_frames": 31608,
+        "sha256": "c8d86c59280fd1a5c1299d07b4cbe2aa06cb869d4171ad2d423e21ecf5f257a7"
+      },
+      "r8": {
+        "groups": 86,
+        "bounded": 0,
+        "drawable": 2066,
+        "drawable_frames": 12982,
+        "sha256": "7c40b8a92205abdf7f2b62a3ed7af616ffee54d5d665ef0aa3a5fa3b67e8c01f"
+      },
+      "r8-extra": {
+        "groups": 106,
+        "bounded": 0,
+        "drawable": 4286,
+        "drawable_frames": 23549,
+        "sha256": "5012ef96ecbb541969605c9b2a54a60c3875321c81b0a591aa47eff62ae1e564"
+      },
+      "r9": {
+        "groups": 1,
+        "bounded": 0,
+        "drawable": 56,
+        "drawable_frames": 576,
+        "sha256": "31b2ed30c780f5d3e34243ff6dceebdab3ffd0f07ecc0623a2b3a2f97fefed55"
+      },
+      "residual": {
+        "groups": 6,
+        "bounded": 1,
+        "drawable": 624,
+        "drawable_frames": 2912,
+        "sha256": "7951f0e56e986ec0c5a627daa2b3092229ee100ca06eba13c8d7427f20e2aa1d"
+      },
+      "r6-sentinel": {
+        "groups": 13,
+        "bounded": 0,
+        "drawable": 1248,
+        "drawable_frames": 7472,
+        "sentinel": 104,
+        "sentinel_frames": 1056,
+        "sha256": "5e99ca65347bdd9c034a6f268b35ae9a7aff368c18771ec78714b5f66133328c"
+      },
+      "r10-sentinel": {
+        "groups": 3,
+        "bounded": 3,
+        "drawable": 288,
+        "drawable_frames": 1208,
+        "sentinel": 24,
+        "sentinel_frames": 192,
+        "sha256": "5a832240a8c446da1015dc652627e1e6da89d605bff88b69c0f1f214c0767533"
+      }
+    },
+    "correction": "R6 omits eight headers in each of 13 groups. R10 preserves them in three other groups. These are all 128 SENTINEL_ONLY headers in HF74's named PET71 projection. The affected groups occur in 64 album positions. No position, group or variant count is an official species count.",
+    "non_drawable": {
+      "groups_by_duration_and_length": [
+        {
+          "groups": [
+            842,
+            843,
+            844,
+            845
+          ],
+          "duration_raw": 1500,
+          "positions": 14
+        },
+        {
+          "groups": [
+            847,
+            848,
+            849,
+            850
+          ],
+          "duration_raw": 1000,
+          "positions": 8
+        },
+        {
+          "groups": [
+            852,
+            853,
+            854,
+            855
+          ],
+          "duration_raw": 1000,
+          "positions": 11
+        },
+        {
+          "groups": [
+            857,
+            858,
+            859,
+            860
+          ],
+          "duration_raw": 800,
+          "positions": 6
+        }
+      ],
+      "indices": [
+        9,
+        22,
+        35,
+        48,
+        61,
+        74,
+        87,
+        100
+      ],
+      "action_raw": 12,
+      "directions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_fields": "All offsets zero. Each sequence ends in raw sound_no values 4, 10006, 0 with all earlier fields zero. No playback or combat meaning inferred.",
+      "display_policy": "Modern inspection only. Stop timer and clear canvas, retain binding and original sequence number. Do not render, guess a frame, or shift the next action.",
+      "r10_explicit_bounded_only": {
+        "847": 13,
+        "848": 13,
+        "850": 78
+      },
+      "r6_split_crossing": {
+        "843": [
+          2,
+          3
+        ]
+      }
+    },
+    "local_native": {
+      "r6": {
+        "bounded_sequences": 0,
+        "distinct_candidate_color_png": 3808,
+        "distinct_gray_png": 3808,
+        "drawable_sequences": 1248,
+        "frame_occurrences": 7472,
+        "group_count": 13,
+        "native_blank_comparisons": 104,
+        "native_comparisons": 338,
+        "native_exact_matches": 338,
+        "original_identity_verified": false,
+        "original_palette_verified": false,
+        "original_timing_verified": false,
+        "paired_index_transform_verified": true,
+        "private_pixels_written": false,
+        "r28_source_plan_sha256": "5e99ca65347bdd9c034a6f268b35ae9a7aff368c18771ec78714b5f66133328c",
+        "sentinel_only_sequences": 104,
+        "sentinel_positions": 1056,
+        "sequences": 1352,
+        "distinct_screen_hashes": 196,
+        "local_report_bytes": 64295,
+        "local_report_sha256": "e0427e1254b9d8df5e78762d22e49e3ca77073cd4bd35e48fd3c6e5f9cf8d60b"
+      },
+      "r10": {
+        "bounded_sequences": 3,
+        "distinct_candidate_color_png": 888,
+        "distinct_gray_png": 888,
+        "drawable_sequences": 288,
+        "frame_occurrences": 1208,
+        "group_count": 3,
+        "native_blank_comparisons": 24,
+        "native_comparisons": 78,
+        "native_exact_matches": 78,
+        "original_identity_verified": false,
+        "original_palette_verified": false,
+        "original_timing_verified": false,
+        "paired_index_transform_verified": true,
+        "private_pixels_written": false,
+        "r28_source_plan_sha256": "5a832240a8c446da1015dc652627e1e6da89d605bff88b69c0f1f214c0767533",
+        "sentinel_only_sequences": 24,
+        "sentinel_positions": 192,
+        "sequences": 312,
+        "distinct_screen_hashes": 55,
+        "local_report_bytes": 15408,
+        "local_report_sha256": "7ac4a0d690f7fd0cb656be62e2b924de5e0556af5dbe4e610ba0997da8511695"
+      },
+      "method": "First and last frame of sequence zero, plus before / blank / after every sentinel header. All drawable pairs compared separately. Refuse unqualified gaps. R10 requires --allow-bounded to replay the three bounded sequences."
+    },
+    "cache_review": {
+      "baseline": {
+        "keys": 11,
+        "receipt_objects": 11,
+        "color_objects": 11,
+        "bytes": 184487218,
+        "details": {
+          "r6-source-batch-1-receipt.json": 27066534,
+          "r6-color-preview-receipt.json": 94683314,
+          "r6-source-batch-2-receipt.json": 3219380,
+          "r6-source-batch-3-receipt.json": 15603650,
+          "r6-source-batch-4-receipt.json": 43914340
+        },
+        "peak_kib": 696068,
+        "elapsed_s": 5.181,
+        "sha": "65d6d411bbc6f6591547c8f3cf0fcf7d495757b789c7f7879c74638696d0bb86"
+      },
+      "candidate": {
+        "keys": 11,
+        "receipt_objects": 4,
+        "color_objects": 1,
+        "bytes": 37433825,
+        "details": {
+          "r6-source-batch-1-receipt.json": 9022178,
+          "r6-color-preview-receipt.json": 8607574,
+          "r6-source-batch-2-receipt.json": 3219380,
+          "r6-source-batch-3-receipt.json": 7801825,
+          "r6-source-batch-4-receipt.json": 8782868
+        },
+        "peak_kib": 233236,
+        "elapsed_s": 3.219,
+        "sha": "65d6d411bbc6f6591547c8f3cf0fcf7d495757b789c7f7879c74638696d0bb86"
+      },
+      "method": "One isolated Python process per revision. Color preview of sequence zero and first frame for the first R6_NAMED_GROUPS entry of every sorted distinct R6 direct route. Same combined sorted-key plan JSON and frame-byte SHA-256. Measure uncompressed receipt bytes and Linux process ru_maxrss, not application-wide memory. All pre-existing fields including native screen digests identical for the 179-group replay."
+    },
+    "limits": "Index comparison is separate from private pixel replay. No inferred native playback, original palette, timing, Windows, browser, battle-event binding, original program or official species acceptance. No private payload added. NPC locked."
   }
 }

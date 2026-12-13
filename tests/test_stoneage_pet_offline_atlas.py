@@ -470,6 +470,11 @@ class AtlasTest(unittest.TestCase):
         from types import SimpleNamespace as NS
         from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
                                                      SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R6_NAMED_GROUPS, R7_NAMED_GROUPS, R7_EXTRA_NAMED_GROUPS, R7_PRIOR_NAMED_GROUPS, R6_PRIOR_INDEX, R6_PRIOR_SPLITS, R8_NAMED_GROUPS, R8_EXTRA_NAMED_GROUPS, R9_NAMED_GROUPS, NAMED_GROUPS)
+        from stoneage_pet_late_motion_assets import (
+            R6_SENTINEL_GROUPS, R10_SENTINEL_GROUPS, SENTINEL_INDICES,
+            R10_BOUNDED_INDICES, SENTINEL_ONLY, _sentinel_header,
+        )
+        from stoneage_pet_r4_motion_acceptance import source_line
         from unittest.mock import patch
         palette=bytes(v for i in range(256) for v in (i,i,255-i))
         def color_png(level):
@@ -502,12 +507,21 @@ class AtlasTest(unittest.TestCase):
                                 "frames":[[gid,0,0,0],[gid,0,0,10000],[gid,0,0,0]]}]
                     if gid in NAMED_GROUPS:
                         _,_,n,total=NAMED_GROUPS[gid]
-                        q,rem=divmod(total,n)
+                        omit = SENTINEL_INDICES if gid in R6_SENTINEL_GROUPS or gid in R10_SENTINEL_GROUPS else ()
+                        indices = [i for i in range(n) if i not in omit]
+                        q,rem=divmod(total,len(indices))
                         sequences=[{"index":i,"action":i%13,"direction":i%8,"duration":800,
-                                    "count":q+(i<rem),"frames":[[gid,0,0,0]]*(q+(i<rem))}
-                                   for i in range(n)]
-                    group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,"all_source_sequences":len(sequences)}
-                    for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 else [(gid,STRICT)]:
+                                    "count":q+(j<rem),"frames":[[gid,0,0,0]]*(q+(j<rem))}
+                                   for j,i in enumerate(indices)]
+                    group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,
+                           "all_source_sequences":n if gid in NAMED_GROUPS else len(sequences)}
+                    if gid in R10_SENTINEL_GROUPS:
+                        limited=next(s for s in sequences if s["index"]==R10_BOUNDED_INDICES[gid])
+                        sequences.remove(limited)
+                        limited["frames"][0]=[gid+1000,0,0,0]
+                        group["bounded_sequences"]=[limited]
+                        group["sentinel_sequences"]=[_sentinel_header(gid, i) for i in SENTINEL_INDICES]
+                    for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 or gid in R10_SENTINEL_GROUPS else [(gid,STRICT)]:
                         raw=png(bitmap%256)
                         meta={"bitmap":bitmap,"path":f"motion-{bitmap}.png","width":1,"height":1,
                               "png_sha256":hashlib.sha256(raw).hexdigest(),"grade":grade,
@@ -515,9 +529,10 @@ class AtlasTest(unittest.TestCase):
                         if grade==BOUNDED:
                             meta["boundary"]={"excess_all_zero":True,"canvas_prefix_sha256":meta["indexed_pixel_sha256"]}
                             meta["strict"]={"status":"STRICT_DECODE_REJECTED"}
-                            group["bounded_sequences"]=[{"index":1,"action":0,"direction":1,"duration":800,
-                                "count":1,"frames":[[bitmap,0,0,0]]}]
-                            group["all_source_sequences"]=2
+                            if gid==364:
+                                group["bounded_sequences"]=[{"index":1,"action":0,"direction":1,"duration":800,
+                                    "count":1,"frames":[[bitmap,0,0,0]]}]
+                                group["all_source_sequences"]=2
                         bitmaps[str(bitmap)]=meta
                         files[gray_asset][prefix+"/"+meta["path"]]=raw
                         color=color_png(bitmap%256)
@@ -563,6 +578,10 @@ class AtlasTest(unittest.TestCase):
                 raw=path.read_bytes()
                 pins[name]=(len(raw),hashlib.sha256(raw).hexdigest())
             with LateMotionAssets(root,pins=pins) as assets:
+                self.assertIs(assets._receipt("r6b3a2"),assets._receipt("r6b3a23"))
+                self.assertIsNot(assets._receipt("r6b3a2"),assets._receipt("r6b4a3"))
+                self.assertIs(assets._color_receipt("r6b3a3"),assets._color_receipt("r6prior"))
+                self.assertIsNot(assets._color_receipt("r6b3a3"),assets._color_receipt("r7reuse2"))
                 for gid,tid,vid in [(15,913,1816),(18,914,1818),(364,719,1481),(395,720,1483),(414,718,1479),(417,401,2547)]:
                     _,graphic,spr=GROUPS[gid]
                     actor=NS(template_id=NS(value=tid),variant_id=NS(value=vid),state={"graphic_id":graphic})
@@ -582,7 +601,7 @@ class AtlasTest(unittest.TestCase):
                     if gid==364:
                         with self.assertRaises(ValueError):
                             assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":1})
-                # All 27 named R4 groups must match the full source-qualified
+                # All named groups must match the full source-qualified
                 # atlas, not a hand-constructed name or numeric-only reference.
                 self.assertEqual(len(R4_NAMED_GROUPS),27)
                 self.assertEqual(sum(x[2] for x in R4_NAMED_GROUPS.values()),2451)
@@ -625,7 +644,61 @@ class AtlasTest(unittest.TestCase):
                     forged={**ref,"candidates":[{**c,"references":[]} for c in ref["candidates"]]}
                     with self.assertRaises(ValueError):
                         assets.runtime_sequence(self.data,forged,**args)
-                print("PET_NAMED_PROVIDER_PASS 591 exact named atlas groups, 37878 sequences, 208519 frame positions; synthetic assets")
+                    if gid in R6_SENTINEL_GROUPS or gid in R10_SENTINEL_GROUPS:
+                        for direction, index in enumerate((9,22,35,48,61,74,87,100)):
+                            empty=assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":index})
+                            self.assertEqual((empty["scope"],empty["action"],empty["direction"]),
+                                             (SENTINEL_ONLY,12,direction))
+                            self.assertEqual(empty["paths"],[])
+                            self.assertEqual(empty["bitmaps"],[None]*len(empty["source_fields"]))
+                            self.assertEqual(empty["source_fields"][-3:],[[0,0,4],[0,0,10006],[0,0,0]])
+                            with self.assertRaises(ValueError):
+                                assets.read_frame(empty,0)
+                            for neighbor in (index-1,index+1):
+                                adjacent=assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":neighbor})
+                                self.assertEqual(adjacent["sequence_index"],neighbor)
+                                self.assertEqual(assets.read_frame(adjacent,0),png(gid%256))
+                        if gid in R10_BOUNDED_INDICES:
+                            with self.assertRaisesRegex(ValueError,"opt-in"):
+                                assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":R10_BOUNDED_INDICES[gid]})
+                self.assertEqual((len(NAMED_GROUPS),sum(row[2] for row in NAMED_GROUPS.values()),
+                                  sum(row[3] for row in NAMED_GROUPS.values())), (607,39542,217199))
+                print("PET_NAMED_PROVIDER_PASS 607 groups, 39542 headers, 128 sentinel-only, 217199 drawable positions; synthetic assets")
+
+                # Counts alone cannot detect an omitted neighbor and a fake image at its sentinel.
+                def fetch(gid, index):
+                    _,graphic,spr=GROUPS[gid]
+                    return assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,
+                                           spr_sha256=spr,sequence_index=index)
+                g=assets._receipt(GROUPS[842][0])["motion_groups"]["842"]
+                row=next(v for v in g["sequences"] if v["index"]==10)
+                with patch.dict(row,index=9):
+                    with self.assertRaises(ValueError):
+                        fetch(842,0)
+                with patch.dict(row,index=True):
+                    with self.assertRaises(ValueError):
+                        fetch(842,0)
+                with patch.dict(g,sequences=g["sequences"][:-1]):
+                    with self.assertRaises(ValueError):
+                        fetch(842,9)
+                with patch.dict(g,sentinel_sequences=[_sentinel_header(842,9)]):
+                    with self.assertRaises(ValueError):
+                        fetch(842,9)
+                old=fetch(842,9)
+                self.assertEqual((old["duration_raw"],len(old["source_fields"])),(1500,14))
+                changed={**old,"source_fields":[*old["source_fields"][:-1],[0,0,1]]}
+                self.assertNotEqual(source_line(old),source_line(changed))
+                self.assertNotEqual(source_line(old),source_line({**old,"duration_raw":1501}))
+                g=assets._receipt(GROUPS[847][0])["motion_groups"]["847"]
+                with patch.dict(g["sentinel_sequences"][0],action=0):
+                    with self.assertRaisesRegex(ValueError,"sentinel rows"):
+                        fetch(847,0)
+                with patch.dict(g["bounded_sequences"][0],index=9):
+                    with self.assertRaises(ValueError):
+                        fetch(847,13)
+                with patch.dict(g,unresolved_sequences=[{}]):
+                    with self.assertRaises(ValueError):
+                        fetch(847,9)
             with LateMotionAssets(root,pins=pins) as assets:
                 _,graphic,spr=GROUPS[989]
                 args=dict(source="hf74",source_id="989",graphic=graphic,spr_sha256=spr,sequence_index=0)
@@ -650,16 +723,20 @@ class AtlasTest(unittest.TestCase):
                 plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
                 self.assertEqual(plan["frame_grades"],[BOUNDED])
                 self.assertEqual(assets.read_frame(plan,0),png(1364%256))
+                for gid,index in R10_BOUNDED_INDICES.items():
+                    bounded=fetch(gid,index)
+                    self.assertEqual(bounded["frame_grades"][0],BOUNDED)
+                    self.assertEqual(assets.read_frame(bounded,0),png((gid+1000)%256))
                 self.assertFalse(plan["original_palette_verified"])
             with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
                        hashlib.sha256(palette).hexdigest()):
                 with LateMotionAssets(root,pins=pins,color_preview=True,allow_bounded=True) as assets:
-                    for gid,index in ((414,0),(364,1),(738,0),(774,0),(789,0),(838,0),(841,0),(889,0),(891,0),(892,0),(923,0),(924,0),(937,0),(989,0),(1037,0),(1061,0),(1085,0),(1126,0),(1127,0),(1134,0),(1182,0),(1236,0),(1237,0),(1248,0),(1280,0),(1712,0)):
+                    for gid,index in ((414,0),(364,1),(842,8),(843,10),(850,78),(738,0),(774,0),(789,0),(838,0),(841,0),(889,0),(891,0),(892,0),(923,0),(924,0),(937,0),(989,0),(1037,0),(1061,0),(1085,0),(1126,0),(1127,0),(1134,0),(1182,0),(1236,0),(1237,0),(1248,0),(1280,0),(1712,0)):
                         _,graphic,spr=GROUPS[gid]
                         plan=assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,spr_sha256=spr,sequence_index=index)
                         self.assertIn("CANDIDATE_COLOR",plan["scope"])
                         self.assertFalse(plan["original_palette_verified"])
-                        bitmap=gid if index==0 else gid+1000
+                        bitmap=gid+1000 if BOUNDED in plan["frame_grades"] else gid
                         self.assertEqual(assets.read_frame(plan,0),color_png(bitmap%256))
                 with LateMotionAssets(root,pins=pins,color_preview=True) as assets:
                     _,graphic,spr=GROUPS[364]

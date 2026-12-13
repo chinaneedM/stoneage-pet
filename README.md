@@ -1,8 +1,10 @@
 # StoneAge PET module
 
-**2026-12-13 continuation:** R7 and R9 named motion providers accepted (8 additional groups, 448 source sequences, 2840 frame occurrences, 2416 image pairs, 16/16 native desktop comparisons). R8 preflight verifies 86 complete groups, 2066 sequences, 12982 frame occurrences, 10062 pairs; runtime candidate must pass exact-head CI and actual private replay before acceptance. Original timing, palette, battle mapping and official identity remain open. NPC locked.
+**2026-12-13 · Current review** — [Motion evidence and NEXT](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json). #782 accepted 179 R6 groups with 358/358 Tk samples. Independent R28 review covers 613 groups including 16 candidates. The 128 non-drawable headers retain source numbers, offsets and raw fields. Three R10 sequences require explicit bounded opt-in. R7 and R8 were already accepted. Historical summaries follow in order of entry. PET active, NPC locked.
 
 ## Compact continuation
+
+**Earlier 2026-12-13 checkpoint:** R7 and R9 named motion providers accepted (8 additional groups, 448 source sequences, 2840 frame occurrences, 2416 image pairs, 16/16 native desktop comparisons). R8 preflight verifies 86 complete groups, 2066 sequences, 12982 frame occurrences, 10062 pairs; runtime candidate must pass exact-head CI and actual private replay before acceptance. Original timing, palette, battle mapping and official identity remain open. NPC locked.
 
 **2026-12-13 R7 complete delivery accepted:** #781 all six exact-head checks, 72 groups/7488 sequences/31608 occurrences/27216 pairs, 144/144 native comparisons. R7/R8 each 192 delivery groups admitted. R6 all 58554 image pairs and five split archives verified; 179 full sequence groups (14927 sequences/92292 positions/54746 pairs) staged for runtime acceptance. Remaining 13 R6 groups contain 104 original sentinel-only sequences, not missing drawable images. Original timing/palette/combat mapping/official identities not closed; NPC locked.
 
