@@ -158,6 +158,38 @@ class DesktopPreviewTest(unittest.TestCase):
         self.assertIn("second",p.info.get())
         print("PET_DESKTOP_ROSTER_PANEL_PASS synthetic selection, refresh, removed slot and duplicate model")
 
+    def test_source_tick_scheduler_and_late_fixed_fallback(self):
+        class Frames:
+            def read_frame(self, plan, index):
+                return png((255,0,0) if index==0 else (0,255,0))
+        root=tk.Tk()
+        self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        preview=DesktopPreview(root,Frames(),preview_ms=50,zoom=1,tw10_tick_ms=20)
+        plan={"source":"tw10","source_id":"fixture","graphic":100297,"spr_sha256":"a"*64,
+              "sequence_index":0,"scope":"FULL_TW10_SOURCE_SEQUENCE","action":0,"direction":0,
+              "duration_raw":1000,"paths":["a","b"]}
+        preview.load(plan)
+        self.assertEqual(preview.timing["source_frame_ticks"],31)
+        self.assertEqual(preview.timing["interval_ms"],620)
+        self.assertIn("user tick 20 ms",preview.info.get())
+        preview.play()
+        count=preview.displayed
+        root.after(80,root.quit)
+        root.mainloop()
+        self.assertEqual(preview.displayed,count)
+        preview.pause()
+        # Switch to later carrier: no TW10 derived interval is used.
+        preview.load({**plan,"source":"hf74","scope":"TW85_STRICT_GRAYSCALE_SEQUENCE"})
+        self.assertEqual(preview.timing["interval_ms"],50)
+        self.assertIsNone(preview.timing["source_frame_ticks"])
+        preview.play()
+        count=preview.displayed
+        root.after(300,root.quit)
+        root.mainloop()
+        preview.pause()
+        self.assertGreater(preview.displayed,count)
+        print("PET_SOURCE_TICK_PREVIEW_PASS TW10 R101 user-tick scheduling; later carrier fixed fallback")
+
 
 if __name__ == "__main__":
     unittest.main()
