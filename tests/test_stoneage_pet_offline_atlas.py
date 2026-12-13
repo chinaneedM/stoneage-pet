@@ -555,8 +555,8 @@ class AtlasTest(unittest.TestCase):
                                    for j,i in enumerate(indices)]
                     group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,
                            "all_source_sequences":n if gid in NAMED_GROUPS else len(sequences)}
-                    for index in R10_BOUNDED_INDICES.get(gid, ()):
-                        limited=next(s for s in sequences if s["index"]==index)
+                    for bounded_index in R10_BOUNDED_INDICES.get(gid, ()):
+                        limited=next(s for s in sequences if s["index"]==bounded_index)
                         sequences.remove(limited)
                         limited["frames"][0]=[gid+1000,0,0,0]
                         group.setdefault("bounded_sequences",[]).append(limited)

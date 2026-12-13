@@ -3517,6 +3517,13 @@
       "windows_verified": false,
       "browser_verified": false,
       "npc_locked": true
+    },
+    "initial_attempt": {
+      "head": "af169d08fe8300d4b9617df030fd8a30b32b5dad",
+      "failed_replay": 49121404905,
+      "failed_bundle": 49121404849,
+      "reason": "Synthetic fixture reused the ZIP index variable as an animation index. Both jobs raised KeyError 7 on the same receipt lookup.",
+      "correction": "Reproduced locally on the original test. Used a separate bounded_index and replayed the fixture with a reduced pinned projection. No provider or private data change. Full CI still required."
     }
   }
 }
