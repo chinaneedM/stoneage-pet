@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 原始SPR指纹索引验收**　[实测统计及验收](evidence/asset-comparison/atlas-model-resource-index-r1-acceptance.json)。#754 四检查通过，跨载体完全相同SPR段594，TW75→TW85同名同图号静态候选424/467（直接104，静态补充320），467条既有参考位置集合完全复算一致。下一步按共同指纹及字面名称建立跨载体逐对候选边，不做传递身份合并，不转移历史字段，官方物种数未知。PET继续，NPC锁定。
+
 **2026-12-13 外观资源身份索引 R1 验收**　[实测统计及验收](evidence/asset-comparison/atlas-model-identity-index-r1-acceptance.json)。#753 四检查通过，源内图号 TW10=124、TW75=425、TW85具名SPR=514、CN50=594（多SPR每记录），直接同名同图号候选104/467，不是完整图鉴路径。下一步使用原始SPR段SHA256和静态TW85图鉴位置独立复算，核对既有头像参考，区分资源复用与身份确认；历史源字节及字段不变，物种总数仍未知。PET继续，NPC锁定。
 
 **2026-12-13 同源奖励、转生再战 R5 验收 / 图鉴身份索引**　[最新 R5 收据](evidence/source-screen/recovered25-source-lifecycle-r5-receipt.json) · [实测报告](evidence/source-screen/recovered25-source-lifecycle-r5.json)。#752 双检查通过；辅助宠来源绑定、逐级成长、受控奖励道具19624、标记70、转生、不可重复领取及再参战升级读档均通过。自然任务和长程战斗发放未证。转回外观资源主索引：在固定依赖离线图鉴内计算各来源直接图号、同图异名、同名异图与 TW75→TW85 字面候选，不认定为物种总量，不回填正式字段。PET 继续，NPC 未开放。
