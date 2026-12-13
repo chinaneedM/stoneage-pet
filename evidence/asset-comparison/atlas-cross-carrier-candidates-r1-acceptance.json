@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Verify exact PR checks, public bundle bytes and private r5-roster, r9-roster, r10-roster and roster runs. Preserve three explicit choices for graphic 101866. Next prioritize source evidence for battle event to animation selection and mixed sentinel handling. Do not equate numerical graphic candidates or the controlled roster with original-game playback. PET active, NPC locked.",
+  "next": "PET only. For the existing recovered25 target variant 119 / template 113 / graphic 100297, verify the independent owned-pet participation path and preserve a turn in which the pet actually acts. Inspect its source-qualified event beside a mounted-only control, save and reload the same slot. Require independent client selector evidence before mapping any command or raw field to an animation. Do not infer action numbers, timing, palette, or original identity. Reopen the 148 missing local graphics on matching source evidence. Preserve mixed and unresolved sequences. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -3232,7 +3232,7 @@
   },
   "mixed25_motion_binding_review_r1": {
     "date": "2026-12-13",
-    "status": "LOCAL_PRIVATE_VERIFIED_PENDING_REMOTE_ACCEPTANCE",
+    "status": "ACCEPTED_CONTROLLED_ROSTER_AND_NAMED_NATIVE_PREVIEW",
     "trigger": "After #783 the 16 new groups did not match the referenced mixed25 pet graphics. Count tested template and variant bindings separately from motion group admissions.",
     "previous": {
       "petflag_one": {
@@ -3523,7 +3523,185 @@
       "failed_replay": 49121404905,
       "failed_bundle": 49121404849,
       "reason": "Synthetic fixture reused the ZIP index variable as an animation index. Both jobs raised KeyError 7 on the same receipt lookup.",
-      "correction": "Reproduced locally on the original test. Used a separate bounded_index and replayed the fixture with a reduced pinned projection. No provider or private data change. Full CI still required."
+      "correction": "Reproduced locally on the original test. Used a separate bounded_index and replayed the fixture with a reduced pinned projection. No provider or private data change. Full CI still required.",
+      "other_check_results": "CLI, desktop, maintenance and evidence succeeded. The two failed checks are retained as failures on the original head."
+    },
+    "accepted_pr": 784,
+    "accepted_head": "f63b4d5188b4664c654c0be57567e0905a57f64d",
+    "accepted_merge": "5f1791350abaabef1f2b83e419a1db828bf7ad3c",
+    "accepted_tree": "08aafc7981ade2395aaae5855f3ffc5ba6d84e37",
+    "checks": {
+      "replay": 49121556367,
+      "desktop": 49121556395,
+      "maintenance": 49121556412,
+      "bundle": 49121556377,
+      "cli": 49121556436,
+      "evidence": 49121556319
+    },
+    "replay_job": 151103801929,
+    "desktop_job": 151103801909,
+    "bundle_job": 151103801990,
+    "atlas_tests": 18,
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "public_bundle": {
+      "artifact_id": 16679172714,
+      "sha256": "da02b158faf9088bd0cebf5b93a22fd26dfebebb1d8619887b1677c93b48dccb",
+      "manifest_entries": 21,
+      "crc_inventory_and_member_hashes_verified": true
+    },
+    "roster_report_identical_to_local": true,
+    "three_added_batch_reports_identical_to_local": true,
+    "named_batches_replayed": {
+      "group_count": 769,
+      "sequences": 48614,
+      "drawable_sequences": 48486,
+      "bounded_sequences": 62,
+      "frame_occurrences": 302320,
+      "sentinel_only_sequences": 128,
+      "sentinel_positions": 1248,
+      "native_exact_matches": 1922,
+      "native_blank_comparisons": 128,
+      "sum_of_distinct_pairs_within_batches": 186482,
+      "distinct_framebuffer_hashes": 1491,
+      "local_report_files": {
+        "r5-roster": {
+          "bytes": 57452,
+          "sha256": "1d40c310def32d215744cb8b581784c6c6cb2de2d4c6991681db3e36c0d201e0"
+        },
+        "r9-roster": {
+          "bytes": 22112,
+          "sha256": "295dc7bd4d0e10efb3e2cfd30e8420bc7f978eebfe0e55ac8ea08d856959e391"
+        },
+        "r10-roster": {
+          "bytes": 18536,
+          "sha256": "2feecabe7e539a329273ae9165aab48e0ea56dad2ce8ba7835091891550dd41a"
+        },
+        "r4": {
+          "bytes": 16692,
+          "sha256": "3889e16f2a1d8600a8a1afdbd4667177a1a9252d775de387a70afb1caec7c176"
+        },
+        "r6": {
+          "bytes": 106512,
+          "sha256": "6f4baff5691e7dba79eb6a37b27a704732b33833d870000664ceea28dbafc708"
+        },
+        "r7": {
+          "bytes": 4891,
+          "sha256": "0a9baed396cdc09c587fa9d5bd1515b37936c3fc2c3df356ab48abee6ff8bf4e"
+        },
+        "r7-extra": {
+          "bytes": 67501,
+          "sha256": "43923b749aee654683672e33e95c5f5298d2df7fb68067dae3727a1e1e87a88b"
+        },
+        "r7-prior": {
+          "bytes": 43536,
+          "sha256": "f4e0a91a13b6270891283e5ace4148582280047ceb8381ecb07fcdd6fdef2afd"
+        },
+        "r8": {
+          "bytes": 51541,
+          "sha256": "c8ac8a7a6f835067efced697fa4da91b969677ba9dc526a5af0d6fd877db451a"
+        },
+        "r8-extra": {
+          "bytes": 63503,
+          "sha256": "abfb9ec5ff49e1b116d51be33882623b670b4a98710bf565e3c697b8b7a6850f"
+        },
+        "r9": {
+          "bytes": 1320,
+          "sha256": "899fa063aac27774ffa911ebdf78e7decf09e42688f0fe7533667b5862f7cb5f"
+        },
+        "r6-sentinel": {
+          "bytes": 64295,
+          "sha256": "e0427e1254b9d8df5e78762d22e49e3ca77073cd4bd35e48fd3c6e5f9cf8d60b"
+        },
+        "r10-sentinel": {
+          "bytes": 15408,
+          "sha256": "7ac4a0d690f7fd0cb656be62e2b924de5e0556af5dbe4e610ba0997da8511695"
+        }
+      },
+      "controlled_desktop": {
+        "archive_commit": "7bf545da9fc0c82253682c1f542c49ffe6e71ca3",
+        "birth_exp_growth_disk_restore": true,
+        "comparisons": 12,
+        "exact_matches": 12,
+        "native_action_mapping_verified": false,
+        "natural_capture_verified": false,
+        "original_palette_verified": false,
+        "original_timing_verified": false,
+        "presentation_transition_checked": true,
+        "removed_slot_clear": true,
+        "same_model_distinct_slots": true,
+        "save_unchanged_by_preview": true,
+        "schema": "stoneage.pet.actual-controlled-roster-native.r1",
+        "source_graphics": [
+          100297,
+          100451
+        ],
+        "stale_refused": true,
+        "timer_ticks": 4,
+        "tw10_timer_ticks": 2
+      },
+      "controlled_report": {
+        "bytes": 3699,
+        "sha256": "450a2f47193222da35e3bdefbbbaf90ffcd0df5156cece7ce8a83aabb915430d"
+      },
+      "roster_report": {
+        "bytes": 408,
+        "sha256": "9c2658c25cb82b93038328b17ad70e8e525d007b80aba16f9c0eb84d04ef3f37"
+      }
+    },
+    "six_unnamed_groups_separate_replay": {
+      "groups": 6,
+      "bounded": 1,
+      "drawable": 624,
+      "drawable_frames": 2912,
+      "sha256": "7951f0e56e986ec0c5a627daa2b3092229ee100ca06eba13c8d7427f20e2aa1d",
+      "unique_pair_paths": 1968,
+      "paired_index_transform_verified": true,
+      "native_framebuffer_comparisons_in_this_check": 0
+    },
+    "actual_denials": {
+      "default_bounded": 63,
+      "strict_neighbors_or_other_sequences_in_same_groups_read": 34,
+      "mutated_prior_R9_rows_checked": 699,
+      "mutations_per_row": [
+        "indexed_pixel_sha256",
+        "grade",
+        "width"
+      ],
+      "missing_and_ambiguous_split_cases": [
+        634,
+        1558
+      ]
+    },
+    "verification_limits": "Native Tk 9.0.4 / Xorg. For named batches, 1,794 first/last or transition image samples and 128 blank samples. Counts of distinct image pairs per batch must not be summed as global unique images. The separate six-group replay checks plans and paired pixels. Its measurements do not add framebuffer samples. The 12-sample controlled desktop test uses two graphics. Full roster traversal reads first frames without a display.",
+    "local_recovery": "Initial controlled desktop invocation lacked the bundle manifest after local staging. Restored the exact archived manifest before the passing run. One R8 X display connection failed during concurrent local checks. Isolated display credentials in a unique temporary directory and completed affected checks. No authorization settings or gate changes.",
+    "result": {
+      "controlled_strict_frame_templates": 450,
+      "referenced_graphics": 379,
+      "source_variants": 1466,
+      "template_group_options": 452,
+      "active_late_provider_groups": 775,
+      "distinct_late_spr_segments": 773,
+      "late_source_headers": 49238,
+      "late_drawable_occurrences": 305232,
+      "late_sentinel_occurrences": 1248,
+      "original_historical_species_count": null,
+      "pet_module_complete": false
     }
+  },
+  "battle_presentation_review_r1": {
+    "base": "5f1791350abaabef1f2b83e419a1db828bf7ad3c",
+    "source_lifecycle_script_blob": "8ef52dbafc0b5a884b56285cbf204cac876a2104",
+    "event_blob": "d0daf2de459911ffebda711e0f05b5d3bbfda465",
+    "phases": 7,
+    "events": 6,
+    "player_capture": 1,
+    "player_attacks": 2,
+    "enemy_skipped_exited": 1,
+    "enemy_skipped_dead": 2,
+    "owned_pet_independent_action_events": 0,
+    "observation": "The saved capture and two battle settlements contain player and enemy commands. Both observed attacks use ride_pet_slot=0 and controlled enemy HP. Mounted EXP is not evidence of an independently acting owned pet. The six events do not identify an SPR action.",
+    "native_action_mapping_verified": false,
+    "new_battle_execution_claimed": false
   }
 }
