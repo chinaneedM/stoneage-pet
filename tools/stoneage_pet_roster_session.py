@@ -8,8 +8,14 @@ import argparse
 from dataclasses import asdict, replace
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 from types import MappingProxyType
+
+# Support direct execution from an exported bundle without PYTHONPATH.
+for folder in (Path(__file__).resolve().parent, Path(__file__).resolve().parents[1]):
+    if str(folder) not in sys.path:
+        sys.path.insert(0,str(folder))
 
 from stoneage_pet_offline_atlas import payload, runtime_visual_reference, runtime_roster_visual_references
 from stoneage_pet_private_assets import R123Assets
@@ -184,6 +190,7 @@ def make_window(root, session, providers, **options):
     assets=RuntimeRosterAssets(session.atlas,source_version="recovered25",player=session.player,
                               templates=session.templates,providers=providers)
     panel=RosterDesktopPreview(root,assets,session.bindings(),**options)
+    root.title("StoneAge PET - controlled roster test (not a game release)")
     controls=tk.Frame(root)
     controls.pack()
     def transition(fn):
