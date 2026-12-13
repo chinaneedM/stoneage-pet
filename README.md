@@ -4,6 +4,8 @@
 
 ## Compact continuation
 
+**2026-12-13 R7 complete delivery accepted:** #781 all six exact-head checks, 72 groups/7488 sequences/31608 occurrences/27216 pairs, 144/144 native comparisons. R7/R8 each 192 delivery groups admitted. R6 all 58554 image pairs and five split archives verified; 179 full sequence groups (14927 sequences/92292 positions/54746 pairs) staged for runtime acceptance. Remaining 13 R6 groups contain 104 original sentinel-only sequences, not missing drawable images. Original timing/palette/combat mapping/official identities not closed; NPC locked.
+
 **2026-12-13 R7 prior image preflight:** actual R6 Assets 3/4/5 exact delivery SHA and CRC; all 27216 prior/direct gray/color pairs validated against existing pinned metadata and palette. Candidate 72 groups/7488 sequences/31608 occurrences selects R6 only on exact bitmap receipt equality, nine R7 direct IDs retained. Native/CI pending; original timing/palette/combat mapping/identity not closed.
 
 **2026-12-13 R7 second batch accepted:** #779 all six exact-head checks, 113 additional groups/6212 sequences/27878 occurrences/14916 paired PNGs, 226/226 native comparisons, split group 1126. R7 now 120 direct-delivery groups; remaining 72 reuse R6. All 27207 unique R6 bitmap rows match R7 metadata exactly (9069 batch 3, 18138 batch 4), with color path receipts; actual prior R6 private asset bytes pending. R8 all 192 groups admitted. No original timing/palette/combat mapping/official species closure; PET only.
