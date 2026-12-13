@@ -1,8 +1,8 @@
 """Verified on-demand TW85 residual motion provider from existing private splits.
 
-R4/R7/R8/R9/R10 derived grayscale indices and optional existing candidate color previews.
+R4/R6/R7/R8/R9/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 340 verified named R4/R7/R8/R9 groups.
+Admits six residual groups and 412 verified named R4/R7/R8/R9 groups.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
@@ -16,6 +16,10 @@ from stoneage_pet_private_assets import R123Assets, MAX_FRAME_BYTES, MAX_INDEX_B
 PINS = {
     "StoneAge-PET-R5-Part-1.zip": (124378895, "3468c2e3f7ab9225a4328245a1e9881e713b20e81a2b54b9a40b538d4cd4eee8"),
     "StoneAge-PET-R5-Part-4.zip": (124383558, "18906ef13ccf1864246202e2719133310bf93a186d67b37577765890d246385f"),
+    "StoneAge-PET-R6-Index.zip": (16933113, "79b89947a1350d522646f51e91d5c1ba71726e1ac27195b07f12543e9e8d7835"),
+    "StoneAge-PET-R6-Assets-3.zip": (112374131, "4324ae6d8065cfec52b1d492fd662a5334be0ced97924cb1627f329f31e397b3"),
+    "StoneAge-PET-R6-Assets-4.zip": (113711095, "6c19845357067bdadb688917ad497aedccff088ebc2177a202e52bf54bd126a5"),
+    "StoneAge-PET-R6-Assets-5.zip": (45446450, "4ba3f89c4bb09510af35602b79676dc934b3feabf81ac6075f9e653eef76ccba"),
     "StoneAge-PET-R7-Index.zip": (14307842, "3633250eb0f30d1a3859edb3370a19979591901362b1f760e02d4455dd0b8cf7"),
     "StoneAge-PET-R7-Assets-1.zip": (112699072, "da38d99d5a4668a3d9147b9b7b40ba127d92bc313558d522ec4b28e4a797c5f3"),
     "StoneAge-PET-R7-Assets-2.zip": (17188641, "4a9eb097c78f956d84b47b70181a31f73982ed64965f5abf05e5200523c88986"),
@@ -30,6 +34,8 @@ PINS = {
 ROUTES = {
     "r4": ("StoneAge-PET-R5-Part-1.zip", "r4-private-source-receipt.json",
            "StoneAge-PET-R5-Part-4.zip", "tw85-r4"),
+    "r7reuse2": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-2-receipt.json", "StoneAge-PET-R7-Assets-1.zip", "tw85-r7"),
+    "r7reuse3": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-3-receipt.json", "StoneAge-PET-R7-Assets-1.zip", "tw85-r7"),
     "r7a1b1": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-1-receipt.json", "StoneAge-PET-R7-Assets-1.zip", "tw85-r7"),
     "r7a1b3": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-3-receipt.json", "StoneAge-PET-R7-Assets-1.zip", "tw85-r7"),
     "r7a1b4": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-4-receipt.json", "StoneAge-PET-R7-Assets-1.zip", "tw85-r7"),
@@ -410,10 +416,90 @@ R7_EXTRA_NAMED_GROUPS = {
     1124: (101440, "0d365a0e8e14ceee12c71c6553361cefa3a354a144b465b7cd0c87bfe93d4933", 56, 352),
     1126: (101442, "e6f7362f265b2d7a71a98667e84e066056387fba7393b8523a7d292f2fe10bf8", 56, 320),
 }
-NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS}
+# R7 groups whose source receipt reuses exact R6 bitmap rows.
+R7_PRIOR_NAMED_GROUPS = {
+    989: (101305, "6eb0f1cca1404889dcd6a26351dfec2b06e3d3352886fef2047943e60b271f11", 104, 528),
+    990: (101306, "823a45da3f4f46da8a81400b7a2f1f91d4d59fb4ec42d907aa947bea84d6653d", 104, 400),
+    991: (101307, "31ce61f4faca3f3c2456a0ef855b986da0c6e9369d554db418600429689c0389", 104, 440),
+    992: (101308, "67f75271692b61d4bbee4c723c7087ce12b26a108c30b9be4d0fdd293049646f", 104, 392),
+    993: (101309, "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a", 104, 400),
+    994: (101310, "2266e0b34073f21272369f61fddef1b5eb00eebba88b7447d9ffb3a28b85e147", 104, 480),
+    995: (101311, "db59157d089e652d1f7f63fb951cd887c3b7d4c28279867b74572fdf0b3ca737", 104, 472),
+    996: (101312, "b01e07f54c14a6c7133a6447d71c664413fde8252b66829d813aa504e0db1533", 104, 400),
+    997: (101313, "82afcc582894d0b3ee59cd96840e65a04f260c00065147d0d5e533d8b07665b0", 104, 528),
+    998: (101314, "3c4f995893384d0b403478067b4d51ae1a6c923656f605913777280742212495", 104, 400),
+    999: (101315, "0dc2a6b93ba0e663e70c13a0f421a464fff43b41e677a33f8568c085e21aa208", 104, 440),
+    1000: (101316, "e39be9a0c41687e44be5ad2527d723e1ded32b27f0493a1fa932bed4ea703a9e", 104, 392),
+    1001: (101317, "51f8c6d306afb4ac032cc1c2683764907732f58ddea421f3cee18e872a92cdaa", 104, 400),
+    1002: (101318, "a68728c4e52048b15985ad658bcb46885d4ad1cd56885f3a2fb4d9d0075d867e", 104, 480),
+    1003: (101319, "68ffa24a11853a57fdc0c2a74928b317403b8495fedabef048859659feb83d7d", 104, 472),
+    1004: (101320, "ff08a51e45ef55c117e4c00f70682420433f0ba519fedaa0be8d8b8e0ed2aac9", 104, 400),
+    1005: (101321, "5de28bc72a5939766fc6551ee0345ce9ba839466dd034e8c3b0759f81ab36275", 104, 528),
+    1006: (101322, "2138c1074a0becb0f0d2871239150a87d3d51c5428b728194278ab5a65142655", 104, 400),
+    1007: (101323, "00eb2ba28fa50042047da865bb74fe30985ab24c5d946867922003093ac8d226", 104, 440),
+    1008: (101324, "0ed7b82b39c7f11b6f8352bb42af3346b99a0c0af5af85db78431428d4b1d7b4", 104, 392),
+    1009: (101325, "21f8c8b8a8b2702824b90c0b2c4ec8821ce0d2cb37057c6d55e46954c0f02d3e", 104, 400),
+    1010: (101326, "d4d352cb9a0d90935fb9beb775c16473e7b9fc7a09caaaa82cc4da731abbf9dd", 104, 480),
+    1011: (101327, "a29686b6ffea43c86df16990fc0b6fa7796fb399df8e6a24b9d2908578870897", 104, 472),
+    1012: (101328, "4ed95e21da7550f2c04c84d00c38e258b9a39b991be755b77f55d3357b727424", 104, 400),
+    1013: (101329, "f9811fa1261a81ff4d4ddd7315ce42207a89b39fbb155792d3089f517f9dad14", 104, 528),
+    1014: (101330, "5662010f6abb3e57c07bab1de11d5987c2d4a294e6b99fff5b61b46cf5cb471a", 104, 400),
+    1015: (101331, "2b8886ef004f66f51f4338ca7bb630a47aca610790a90be6de60633e8029c1ef", 104, 440),
+    1016: (101332, "bcd43311887e63a53b4963e6adda63a22dc1781b81e22efb879837165df6ae8b", 104, 392),
+    1017: (101333, "8233138b7904b972ed07d695d3f7d0b5dd11c59e03cd964d8f8d2ace73cae15b", 104, 400),
+    1018: (101334, "1159021703b63589a1ffaaebe95a332ee63d820b2f51b4d8461ec59b0a64489d", 104, 480),
+    1019: (101335, "a183d2e63c958499de4743e049344c28f52b899ebb7f3a5534f27c0650748ce9", 104, 472),
+    1020: (101336, "c410780929a76b1dc7b97afed9c6254f0cae5237a92cdcc5a5308535d46f55f0", 104, 400),
+    1021: (101337, "d579cc165a1fdd292d8470707efd02589b96b204af17f56c7f5156419f9c7cd4", 104, 528),
+    1022: (101338, "4840d667d90dc6b78e6e44faa51646766c12c7f974e92ef166d81475928c9c81", 104, 400),
+    1023: (101339, "6fffd6e69871bba721a5444e64d1b1bb0e901240c0029f64dad36f49509b2d8e", 104, 440),
+    1024: (101340, "f9326e437ae49bc98a8cd34bfaccd6ff7d9a8c4bd124eb480f85ad9cfc25c7e0", 104, 392),
+    1025: (101341, "932377988d7cba952970acf96d9b651c1372581dd33c0c721182ae21ff07a749", 104, 400),
+    1026: (101342, "57ef271bfcfc868babe589426ef169526cdcdd1abe025a70d90d81760594fe45", 104, 480),
+    1027: (101343, "3d02ac70d13ba7840dca171ae51554b645f0f2a8f3c97bd639350149c8f3c1e6", 104, 472),
+    1028: (101344, "81e45437194726d900307069fda7f9fd51c39a2cbe3082e2bc71c384dc4385df", 104, 400),
+    1029: (101345, "643052b30aafa85d786a306e430069612de46faac62d77ff010752ece6189f24", 104, 528),
+    1030: (101346, "e1642ab825d7e93dd44c16b5aca4b0a50bfe42ea7ab9abfa19e0f75a8a8fb474", 104, 400),
+    1031: (101347, "f0c102dd73aa73513fbef7c6c1d87efde94696dfa96576afde083a2ab952f4f0", 104, 440),
+    1032: (101348, "09332f0373f158f28829441ce6afb1c9db8d9b95ae9a63be21f27792736289fd", 104, 392),
+    1033: (101349, "54e58c78afe6d4540645bce8c2f4566df7d2aa490fb4c5a64ffe64b7aafc413d", 104, 400),
+    1034: (101350, "f8846f9106b4d42b1036339c164b6bde7127b30daf89d6f5bba4663fdb85f44c", 104, 480),
+    1035: (101351, "cf8336a8d7f794eb3d05b56b1eaaaf4ca0b074cc0ad433edc2cf7c1f9930f12f", 104, 472),
+    1036: (101352, "6798c26e2d8a3ea3c5b2028eb81c860d6afffea3c5f994a42df1d678ebfb4ec2", 104, 400),
+    1037: (101353, "89fd079a2295da6eada3355c97d04b38792ac7bd6be755a3f9344b19fbbe090a", 104, 528),
+    1038: (101354, "0c9b57095d424d45b18c8cc60b14c9dcec5b728601d556035d0594aa2b1f31ee", 104, 400),
+    1039: (101355, "adc36a12a650b848512156848fa47129f82ed0c83152c85a07904cf92e208fc0", 104, 440),
+    1040: (101356, "7884854a5bb5c6658751be74e4158ff8a895a3c11372688e05976526f53704f0", 104, 392),
+    1041: (101357, "2f63ae9a94f1515d5dbd035578aca92d24a44d66fc1bfbe694bccbf4956f595f", 104, 400),
+    1042: (101358, "4bdd89e94514a4e2acc66c512720045e66bc5896d1b7b6c37af12dbe50e51e45", 104, 480),
+    1043: (101359, "7a001affd79e1c58de42e36a1e9b554dba1ea3c9dfd9238ccbb1c4f012e1d25d", 104, 472),
+    1044: (101360, "998724fd305be3d650b3b51f1e73ff6a8fa35b5e6c2eee027eb07a242e682b94", 104, 400),
+    1045: (101361, "d2ff0cdfe7dd3d19d0c29b9622c21fc1c8541b12be930b5de5b673504dd90944", 104, 528),
+    1046: (101362, "35ff3b925da0666a3a03a31373e14d95ad892379bd73d2d8b88f9c4bba1e2e6f", 104, 400),
+    1047: (101363, "995748b4743c0b78ce903b1296d7d3c0746a2d41757e45c83d361874e8ca18d3", 104, 440),
+    1048: (101364, "f71eace46d49992c87abf01d1375555ed1e28543562e80bdae4fe820541b90d3", 104, 392),
+    1049: (101365, "ce1e9e8c89cebecf86e5a2dffc445316b60878b37c54e3ee1f10dba953905691", 104, 400),
+    1050: (101366, "8c158961d6e825e445342331e364ecb81f0d382c06e4b7a64872d61569f17e6d", 104, 480),
+    1051: (101367, "7a34a7a9d2884c67a6b1d78a7e55b7332f1b7787da2a93ef28be127b8419e9e9", 104, 472),
+    1052: (101368, "75294365e06be8281d06c49728df11032c0e53b7982fd763b00810a78732c640", 104, 400),
+    1053: (101369, "6a44e6ea1bc2307e343b7c8b2262bd8e3716995101683a59a4bb1c59c5fe2b9f", 104, 528),
+    1054: (101370, "805cf89d260651a72c4b8a4d13bc13f5e11ef59da2e9645b94631e672a693364", 104, 400),
+    1055: (101371, "17f5df5fa347842306846d1d99bb59cb31f771fe7997b077708a1b17b6b7cd56", 104, 440),
+    1056: (101372, "7ebf1dd5eb868fdee2889c1cd247f5470dca208c040932309130f3f4fd828830", 104, 392),
+    1057: (101373, "0e57b15aa7f64c4870571ddb6bceb2460b2426575d70c4584039aaad6473f47c", 104, 400),
+    1058: (101374, "4bdf1cd184a27b99e12cbaadc276b948425cf2adc2d68cfbeef1b3b147906cd7", 104, 480),
+    1059: (101375, "f695bf973e324c3e9bd5417a21bbfb09d34695065cebe21771f86d48420990b9", 104, 472),
+    1060: (101376, "cb33c578ec8036d2134ba0ec4509325019de789ff72cd8b194d4eea1f322d103", 104, 400),
+}
+R6_PRIOR_INDEX = "StoneAge-PET-R6-Index.zip"
+R6_PRIOR_SPLITS = tuple(f"StoneAge-PET-R6-Assets-{i}.zip" for i in (3, 4, 5))
+R7_DIRECT_IN_PRIOR = frozenset((248968, 252000, 255032, 258064, 261096, 264128, 267160, 270192, 273224))
+NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R7_PRIOR_NAMED_GROUPS, **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r7", row[0], row[1]) for gid, row in R7_NAMED_GROUPS.items()})
+GROUPS.update({gid: ("r7reuse2" if gid <= 1036 else "r7reuse3", row[0], row[1])
+               for gid, row in R7_PRIOR_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r7a1b1" if gid <= 988 else "r7a1b3" if gid <= 1084
                      else "r7split4" if gid == 1126 else "r7a1b4", row[0], row[1])
                for gid, row in R7_EXTRA_NAMED_GROUPS.items()})
@@ -464,6 +550,7 @@ class LateMotionAssets:
         self._archives = {}
         self._receipts = {}
         self._color_receipts = {}
+        self._prior_rows = None
 
     def __enter__(self):
         return self
@@ -476,6 +563,7 @@ class LateMotionAssets:
         self._archives.clear()
         self._receipts.clear()
         self._color_receipts.clear()
+        self._prior_rows = None
 
     def _archive(self, filename):
         if filename not in self._archives:
@@ -501,10 +589,40 @@ class LateMotionAssets:
             self._receipts[route] = json.loads(raw)
         return self._receipts[route]
 
+    def _prior_bitmap_rows(self):
+        if self._prior_rows is None:
+            rows = {}
+            for batch in (3, 4):
+                doc = json.loads(self._archive(R6_PRIOR_INDEX)._read(
+                    f"r6-source-batch-{batch}-receipt.json", MAX_INDEX_BYTES))
+                for key, meta in doc["motion_bitmaps"].items():
+                    if key in rows:
+                        raise ValueError("ambiguous prior R6 bitmap receipt")
+                    rows[key] = meta
+            self._prior_rows = rows
+        return self._prior_rows
+
+    def _frame_source(self, route, meta):
+        """Select the receipt-qualified prior delivery, not a numeric-ID fallback."""
+        _, _, spec, prefix = ROUTES[route]
+        if route in ("r7reuse2", "r7reuse3"):
+            prior = self._prior_bitmap_rows().get(str(meta["bitmap"]))
+            if meta["bitmap"] in R7_DIRECT_IN_PRIOR:
+                if prior is not None:
+                    raise ValueError("unexpected prior metadata for direct R7 bitmap")
+            else:
+                if prior is None or prior != meta:
+                    raise ValueError("prior R6 bitmap metadata missing or differs")
+                return R6_PRIOR_SPLITS, "tw85-r6", "r6prior"
+        return spec, prefix, route
+
     def _color_receipt(self, route):
         if route not in self._color_receipts:
-            filename = ROUTES[route][0]
-            member = f"{ROUTES[route][3].removeprefix('tw85-')}-color-preview-receipt.json"
+            if route == "r6prior":
+                filename, member = R6_PRIOR_INDEX, "r6-color-preview-receipt.json"
+            else:
+                filename = ROUTES[route][0]
+                member = f"{ROUTES[route][3].removeprefix('tw85-')}-color-preview-receipt.json"
             doc = json.loads(self._archive(filename)._read(member, MAX_INDEX_BYTES))
             if route == "r4":
                 meta = doc["palette"]
@@ -573,10 +691,11 @@ class LateMotionAssets:
                     raise ValueError("unqualified bounded late motion bitmap")
             elif grade != STRICT:
                 raise ValueError("unaccepted late motion bitmap grade")
+            archive, prefix, color_route = self._frame_source(route, meta)
             path = prefix + "/" + meta["path"]
             self._frame_archive(archive, path)
             if self.color_preview:
-                color = self._color_receipt(route).get(path)
+                color = self._color_receipt(color_route).get(path)
                 expected = prefix + "-color/" + meta["path"]
                 if (color is None or color["path"] != expected
                         or color.get("grade", STRICT) != grade):
@@ -644,8 +763,8 @@ class LateMotionAssets:
             raise ValueError("late motion sequence plan changed")
         route = GROUPS[int(plan["source_id"])][0]
         meta = self._receipt(route)["motion_bitmaps"][str(plan["bitmaps"][index])]
-        spec = ROUTES[route][2]
-        gray_path = ROUTES[route][3] + "/" + meta["path"]
+        spec, prefix, color_route = self._frame_source(route, meta)
+        gray_path = prefix + "/" + meta["path"]
         gray = self._frame_archive(spec, gray_path)._read(gray_path, MAX_FRAME_BYTES)
         if sha256(gray).hexdigest() != meta["png_sha256"]:
             raise ValueError("late motion PNG digest mismatch")
@@ -655,7 +774,7 @@ class LateMotionAssets:
             raise ValueError("late motion grayscale PNG header mismatch")
         if not self.color_preview:
             return gray
-        color = self._color_receipt(route)[gray_path]
+        color = self._color_receipt(color_route)[gray_path]
         color_path = plan["paths"][index]
         raw = self._frame_archive(spec, color_path)._read(color_path, MAX_FRAME_BYTES)
         if (sha256(raw).hexdigest() != color["sha256"] or len(raw) < 33
