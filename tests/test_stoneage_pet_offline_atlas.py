@@ -222,6 +222,31 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(ix["candidate_edges"]["2"][0]["grade"],"EXACT_SEGMENT_NAME_UNRESOLVED")
         self.assertIsNone(ix["official_species_count"])
 
+    def test_resource_inheritance_and_nonpositive_geometry(self):
+        d=self.data
+        ix=d["resource_inheritance"]
+        self.assertEqual(ix["source_hash_counts"],
+                         {"tw10":124,"cn50":594,"tw85_grid":1313,"tw85_spr":514})
+        self.assertEqual((ix["tw85_union"],ix["all_union"],ix["tw85_new_over_cn50"]),
+                         (1313,1313,719))
+        self.assertEqual((ix["tw10_not_cn50"],ix["cn50_not_tw85"],ix["tw85_named_not_grid"]),
+                         (0,0,0))
+        self.assertEqual(ix["tw85_grid_hash_motion_status"],
+                         {"STRICT_COMPLETE":1223,"BOUNDED_COMPLETE":88,"NO_COMPLETE_SEQUENCE":2})
+        geom=[g for values in ix["nonpositive_geometry_by_hash"].values() for g in values]
+        self.assertEqual(len(geom),2)
+        self.assertEqual({(g["graphic"],g["bitmap"],g["width"],g["height"],g["rd_size"],g["frame"],g["frame_count"]) for g in geom},
+                         {(101685,322863,4,-263,16,0,28),(101857,344133,4,-307,16,19,20)})
+        self.assertEqual({pos for g in geom for pos in g["positions"]},
+                         {f"{p}.exe:{s}" for p in ("sa","sb","sd") for s in (483,504)})
+        self.assertTrue(all(not g["pixel_payload_present"] and not g["original_runtime_verified"] for g in geom))
+        self.assertIsNone(ix["official_species_count"])
+        self.assertFalse(ix["original_runtime_verified"])
+        for digest, values in ix["nonpositive_geometry_by_hash"].items():
+            refs=d["model_resource_index"]["resource_groups"][digest]["edges"]
+            self.assertTrue(any(e["graphic"]==values[0]["graphic"] for e in refs))
+        print("RESOURCE_INHERITANCE", json.dumps({k:v for k,v in ix.items() if k!="nonpositive_geometry_by_hash"}, sort_keys=True))
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
