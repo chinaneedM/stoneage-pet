@@ -315,6 +315,46 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(d["resource_inheritance"]["tw85_union"],1313)
         self.assertIsNone(d["official_species_count"])
 
+    def test_every_referenced_pet_has_explicit_motion_candidates(self):
+        from collections import Counter
+        from types import SimpleNamespace as NS
+        from stoneage_pet_late_motion_assets import GROUPS, R10_BOUNDED_INDICES
+        from stoneage_pet_r4_motion_acceptance import roster_cases
+        path=atlas.lookup.ROOT / "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
+        raw=path.read_bytes()
+        self.assertEqual(atlas.lookup.blob(raw),"25a37aeb134fb180e322e7dc335029b7374452d8")
+        tables=json.loads(raw)["source_rows"]
+        cases, pets, refs=roster_cases(self.data,tables)
+        local={row[1] for row in tables["spradrn_5.bin"]}
+        seen=set()
+        counts=Counter()
+        for tid,vid,graphic in cases:
+            if tid in seen:
+                continue
+            seen.add(tid)
+            actor=NS(template_id=NS(value=tid),variant_id=NS(value=vid),state={"graphic_id":graphic})
+            template=NS(tempno=tid,graphic_id=graphic,name=None)
+            reference=atlas.runtime_visual_reference(self.data,source_version="recovered25",
+                                                     actor=actor,template=template)
+            self.assertIsNone(reference["selected_resource"])
+            self.assertEqual(len(reference["candidates"]),1)
+            candidate=reference["candidates"][0]
+            self.assertFalse(candidate["same_deployment_identity_verified"])
+            counts["not_local"] += graphic not in local
+            counts["options"] += len(refs[graphic])
+            self.assertEqual(len({r[0] for r in refs[graphic]}),1)
+            counts[refs[graphic][0][0]] += 1
+            for src,key,spr,index in refs[graphic]:
+                self.assertEqual((graphic,spr),(candidate["graphic"],candidate["spr_sha256"]))
+                if src=="tw10":
+                    self.assertTrue(any(r["source"]=="tw10" for r in candidate["references"]))
+                else:
+                    self.assertEqual(GROUPS[int(key)][1:],(graphic,spr))
+                    self.assertNotIn(index,R10_BOUNDED_INDICES.get(int(key),()))
+        self.assertEqual((len(pets),len(seen),len({g for _,_,g in cases})),(495,450,379))
+        self.assertEqual(counts,dict(tw10=182,hf74=268,not_local=148,options=452))
+        self.assertEqual({k for _,k,_,_ in refs[101866]},{"1550","1551","1552"})
+
     def test_real_runtime_roster_growth_and_disk_roundtrip(self):
         from dataclasses import replace
         from tempfile import TemporaryDirectory
@@ -515,13 +555,14 @@ class AtlasTest(unittest.TestCase):
                                    for j,i in enumerate(indices)]
                     group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,
                            "all_source_sequences":n if gid in NAMED_GROUPS else len(sequences)}
-                    if gid in R10_SENTINEL_GROUPS:
-                        limited=next(s for s in sequences if s["index"]==R10_BOUNDED_INDICES[gid])
+                    for bounded_index in R10_BOUNDED_INDICES.get(gid, ()):
+                        limited=next(s for s in sequences if s["index"]==bounded_index)
                         sequences.remove(limited)
                         limited["frames"][0]=[gid+1000,0,0,0]
-                        group["bounded_sequences"]=[limited]
+                        group.setdefault("bounded_sequences",[]).append(limited)
+                    if gid in R10_SENTINEL_GROUPS:
                         group["sentinel_sequences"]=[_sentinel_header(gid, i) for i in SENTINEL_INDICES]
-                    for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 or gid in R10_SENTINEL_GROUPS else [(gid,STRICT)]:
+                    for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 or gid in R10_BOUNDED_INDICES else [(gid,STRICT)]:
                         raw=png(bitmap%256)
                         meta={"bitmap":bitmap,"path":f"motion-{bitmap}.png","width":1,"height":1,
                               "png_sha256":hashlib.sha256(raw).hexdigest(),"grade":grade,
@@ -634,7 +675,9 @@ class AtlasTest(unittest.TestCase):
                     actor=NS(template_id=NS(value=0),variant_id=NS(value=0),state={"graphic_id":graphic})
                     template=NS(tempno=0,graphic_id=graphic,name=None)
                     ref=atlas.runtime_visual_reference(self.data,source_version="recovered25",actor=actor,template=template)
-                    args=dict(source="hf74",source_id=str(gid),spr_sha256=spr,sequence_index=n-1)
+                    restricted=R10_BOUNDED_INDICES.get(gid,())
+                    last_strict=next(i for i in reversed(range(n)) if i not in restricted)
+                    args=dict(source="hf74",source_id=str(gid),spr_sha256=spr,sequence_index=last_strict)
                     plan=assets.runtime_sequence(self.data,ref,**args)
                     self.assertEqual(plan["graphic"],graphic)
                     self.assertEqual(assets.read_frame(plan,0),png(gid%256))
@@ -658,12 +701,12 @@ class AtlasTest(unittest.TestCase):
                                 adjacent=assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":neighbor})
                                 self.assertEqual(adjacent["sequence_index"],neighbor)
                                 self.assertEqual(assets.read_frame(adjacent,0),png(gid%256))
-                        if gid in R10_BOUNDED_INDICES:
-                            with self.assertRaisesRegex(ValueError,"opt-in"):
-                                assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":R10_BOUNDED_INDICES[gid]})
+                    for index in restricted:
+                        with self.assertRaisesRegex(ValueError,"opt-in"):
+                            assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":index})
                 self.assertEqual((len(NAMED_GROUPS),sum(row[2] for row in NAMED_GROUPS.values()),
-                                  sum(row[3] for row in NAMED_GROUPS.values())), (607,39542,217199))
-                print("PET_NAMED_PROVIDER_PASS 607 groups, 39542 headers, 128 sentinel-only, 217199 drawable positions; synthetic assets")
+                                  sum(row[3] for row in NAMED_GROUPS.values())), (769,48614,302320))
+                print("PET_NAMED_PROVIDER_PASS 769 groups, 48614 headers, 128 sentinel-only, 302320 drawable positions; synthetic assets")
 
                 # Counts alone cannot detect an omitted neighbor and a fake image at its sentinel.
                 def fetch(gid, index):
@@ -703,6 +746,22 @@ class AtlasTest(unittest.TestCase):
                 _,graphic,spr=GROUPS[989]
                 args=dict(source="hf74",source_id="989",graphic=graphic,spr_sha256=spr,sequence_index=0)
                 self.assertTrue(assets.sequence(**args)["paths"][0].startswith("tw85-r6/"))
+                # A direct R10 path must not be retried on another split. The
+                # earlier R9 record must agree on every field except implicit grade.
+                self.assertEqual(assets._frame_source("r10priorb3",{"path":"motion-1565.png"})[1],"tw85-r10")
+                prior=assets._receipt("r9b3a1")["motion_bitmaps"]
+                witness={"bitmap":350059,"path":"motion-350059.png","png_sha256":"a"*64}
+                new={**witness,"grade":STRICT}
+                with patch.dict(prior,{"350059":witness}):
+                    self.assertEqual(assets._frame_source("r10priorb3",new)[1],"tw85-r9")
+                    for bad in ({"grade":BOUNDED},{"png_sha256":"b"*64},{"offset":0}):
+                        with self.assertRaisesRegex(ValueError,"R9 strict"):
+                            assets._frame_source("r10priorb3",{**new,**bad})
+                    with patch.dict(assets._receipt("r9b4a1")["motion_bitmaps"],{"350059":witness}):
+                        with self.assertRaisesRegex(ValueError,"R9 strict"):
+                            assets._frame_source("r10priorb3",new)
+                with self.assertRaisesRegex(ValueError,"R9 strict"):
+                    assets._frame_source("r10priorb3",new)
                 meta=prior_rows["989"]
                 with self.assertRaises(ValueError):
                     assets._frame_source("r7reuse2",{**meta,"png_sha256":"0"*64})
@@ -723,10 +782,11 @@ class AtlasTest(unittest.TestCase):
                 plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
                 self.assertEqual(plan["frame_grades"],[BOUNDED])
                 self.assertEqual(assets.read_frame(plan,0),png(1364%256))
-                for gid,index in R10_BOUNDED_INDICES.items():
-                    bounded=fetch(gid,index)
-                    self.assertEqual(bounded["frame_grades"][0],BOUNDED)
-                    self.assertEqual(assets.read_frame(bounded,0),png((gid+1000)%256))
+                for gid,indices in R10_BOUNDED_INDICES.items():
+                    for index in indices:
+                        bounded=fetch(gid,index)
+                        self.assertEqual(bounded["frame_grades"][0],BOUNDED)
+                        self.assertEqual(assets.read_frame(bounded,0),png((gid+1000)%256))
                 self.assertFalse(plan["original_palette_verified"])
             with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
                        hashlib.sha256(palette).hexdigest()):
