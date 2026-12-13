@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Use recovered25-source-presentation-events-r1.json and existing native selector/packet evidence to join battle event to explicitly qualified visual selection without equating battle commands with SPR action codes. Prefer actual runtime battle/capture/settlement integration over fixture duplication; preserve unresolved original action mappings and tick/palette/offset rules. Expand the verified high-version motion providers from existing private indices in batches. No repeat R5 lifecycle or full private archive checks without new meaningful change. PET only; NPC locked.",
+  "next": "Continue expanding high-version complete motion providers from existing R5-R10 private indices, selecting batches whose actual asset splits are available. Reuse exact source-index identities, original counts and bounded policy, do not regenerate assets. Investigate original-client selector call sites against pinned descendant action enum/cases; keep event-to-SPR semantics unverified until direct evidence, or use explicitly labeled modern mapping if required for functional testing. Connect actual battle presentation to owned-pet UI without conflating participant and roster slots. PET only; NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -860,5 +860,149 @@
       "controlled_rebirth_eligibility": true
     },
     "qualification": "Actual reconstructed source-bound lifecycle emitted read-only state and ordered battle events, not original historical binary process or natural gameplay. Real private native fixture separately consumes same presentation contract. No guessed SPR action mapping, live original tick milliseconds, TW85 timing/palette, integrated battle framebuffer, or official identity closure."
+  },
+  "r4_named_motion_provider_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 773,
+    "accepted_head": "2613b89b8c732eb4911569a7aa72041c20d374a0",
+    "accepted_merge": "76d801c2a491890da0710e1ddd59caffdbb707dc",
+    "checks": {
+      "replay": 49113525014,
+      "cli": 49113525033,
+      "maintenance": 49113525135,
+      "bundle": 49113525016,
+      "desktop": 49113525013
+    },
+    "replay_job": 151078513122,
+    "atlas_tests": 17,
+    "desktop_tests": 3,
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "source_index": {
+      "path": "research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json",
+      "git_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+      "scope": "PET71_NAMED_FULL_MOTION",
+      "strict": true
+    },
+    "actual_private_replay": {
+      "private_archive_pins": {
+        "index": {
+          "name": "StoneAge-PET-R5-Part-1.zip",
+          "bytes": 124378895,
+          "sha256": "3468c2e3f7ab9225a4328245a1e9881e713b20e81a2b54b9a40b538d4cd4eee8"
+        },
+        "assets": {
+          "name": "StoneAge-PET-R5-Part-4.zip",
+          "bytes": 124383558,
+          "sha256": "18906ef13ccf1864246202e2719133310bf93a186d67b37577765890d246385f"
+        }
+      },
+      "new_group_ids": [
+        461,
+        462,
+        463,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        1185
+      ],
+      "new_groups": 27,
+      "source_sequences": 2451,
+      "ordered_frame_occurrences": 17370,
+      "strict_gray_unique_paths": 7413,
+      "matching_candidate_color_unique_paths": 7413,
+      "group_unique_bitmap_occurrences": 8229,
+      "single_sequence_groups": [
+        461,
+        462,
+        463
+      ],
+      "palette_sha256": "653d6fbb16ac7c48a25c8200fdb766ab7c65881182b76811a225ca928c6dc530",
+      "indexed_vertical_flip_and_zero_alpha_verified": true,
+      "public_bundle": {
+        "artifact_id": 16675792268,
+        "sha256": "5be9daf40b18a51ee5487658ddb08ab6932cea74fa105e0dac1b5202d9222ab3",
+        "manifest_entries": 21,
+        "exact_inventory_and_hashes_verified": true
+      },
+      "native": {
+        "engine": "Tk/Xvfb",
+        "comparisons": 54,
+        "exact_matches": 54,
+        "distinct_screen_hashes": 50,
+        "coverage": "first and last frame of first source sequence per group",
+        "local_report_bytes": 16448,
+        "local_report_sha256": "d2c717f1e8954503b0273ab67cb6c5e7af589740d0104fff6885b9b1b5e0b38f",
+        "report_scope": "local only; reproducible via pinned acceptance script",
+        "acceptance_script_git_blob": "6d099e2a76189d86f4b095f2abe588f833304de6",
+        "provider_git_blob": "2182a230c8fad7083e3c6e4356c133f7e085bf3e"
+      },
+      "original_timing_verified": false,
+      "original_palette_verified": false,
+      "official_identity_verified": false,
+      "private_pixels_published": false
+    },
+    "runtime_qualification": "All 27 named groups tested against actual named atlas records with synthetic image packages and controlled actor identities; actual private images independently replayed in native program. No actual original owned template or cross-carrier identity inferred.",
+    "descendant_action_evidence": {
+      "repo": "BismarckDD/stoneage",
+      "commit": "999ffdf1d220ec6666eb65339180689c9caf1876",
+      "header": {
+        "path": "client/stoneage/systeminc/loadsprbin.h",
+        "blob": "80ba80ff47d353412f7b83b961ff5e17b6f2f350",
+        "enum_ordinal_names": [
+          "attack",
+          "damage",
+          "dead",
+          "stand",
+          "walk",
+          "sit",
+          "hand",
+          "happy",
+          "angry",
+          "sad",
+          "guard",
+          "nod",
+          "throw"
+        ]
+      },
+      "character": {
+        "path": "client/stoneage/system/character.cpp",
+        "blob": "237346b5112afa23d6ee4850c1587524a7837893",
+        "observed_cases": {
+          "2": 0,
+          "4": 1,
+          "5": 2,
+          "10": 2,
+          "16": 10
+        },
+        "scope": "character action cases; not battle command numbers"
+      },
+      "pc": {
+        "path": "client/stoneage/system/pc.cpp",
+        "blob": "934cfaf17117ff84e75f8e9785df9f6633af39bd",
+        "same_cases": true
+      },
+      "qualification": "Pinned descendant lineage leads only. Original TW10/TW85 selector mapping, battle event-to-SPR mapping and sound-word semantics not promoted. No implementation mapping in this PR."
+    }
   }
 }
