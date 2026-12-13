@@ -503,6 +503,31 @@ def runtime_visual_reference(payload, *, source_version, actor, template):
     }
 
 
+def runtime_roster_visual_references(payload, *, source_version, player, templates):
+    """Read-only consumer of the persistent roster and versioned templates.
+
+    Resolve each occupied slot separately; never collapse owned individuals
+    sharing a model. Do not modify the roster or persist asset selections.
+    An invalid slot, missing template or inconsistent graphic fails closed.
+    """
+    if source_version != "recovered25":
+        raise ValueError("unqualified runtime source version")
+    if player.default_pet_slot is not None and player.default_pet_slot not in player.pets:
+        raise ValueError("default pet slot is not owned")
+    result = []
+    for slot, actor in sorted(player.pets.items()):
+        if slot != actor.slot or type(slot.value) is not int or not 0 <= slot.value < 5:
+            raise ValueError("invalid runtime roster slot")
+        tid = actor.template_id.value
+        if tid not in templates:
+            raise ValueError("missing versioned pet template")
+        reference = runtime_visual_reference(payload, source_version=source_version,
+                                             actor=actor, template=templates[tid])
+        result.append({"slot": slot.value, "default": slot == player.default_pet_slot,
+                       "reference": reference})
+    return result
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
