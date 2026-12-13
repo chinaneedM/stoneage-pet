@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. For the existing recovered25 target variant 119 / template 113 / graphic 100297, verify the independent owned-pet participation path and preserve a turn in which the pet actually acts. Inspect its source-qualified event beside a mounted-only control, save and reload the same slot. Require independent client selector evidence before mapping any command or raw field to an animation. Do not infer action numbers, timing, palette, or original identity. Reopen the 148 missing local graphics on matching source evidence. Preserve mixed and unresolved sequences. NPC locked.",
+  "next": "PET only. Accepted controlled independent owned-pet action and mounted-only comparison (#786). Next locate same-carrier original executable selector and trace actor/direction/action to graphic 100297, including hit/sound and sentinel handling; later descendant static crosswalk is a lead, not a binding. Keep native_action_code null until original source evidence. Reopen 148 same-archive missing graphic templates on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -3703,5 +3703,157 @@
     "observation": "The saved capture and two battle settlements contain player and enemy commands. Both observed attacks use ride_pet_slot=0 and controlled enemy HP. Mounted EXP is not evidence of an independently acting owned pet. The six events do not identify an SPR action.",
     "native_action_mapping_verified": false,
     "new_battle_execution_claimed": false
+  },
+  "independent_owned_pet_participation_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 786,
+    "accepted_head": "ef2f51c389012213037f0218c6715dad31b57c70",
+    "accepted_merge": "07027a00eebfa3a49866b8bd6dd10f5ef4d62f71",
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "run": 49122980045,
+    "job": 151108262948,
+    "artifact": {
+      "id": 16679688323,
+      "bytes": 2665,
+      "sha256": "4a9d7d174fea9eafa7a776cf28611e65435d83bc4a76d5023474256753978554",
+      "independent_download": true,
+      "zip_crc_verified": true,
+      "members": {
+        "pet-source-lifecycle.json": {
+          "bytes": 8261,
+          "sha256": "b1a4900ebab5d3797c3a3d26303c6376843e40b4f2abf9e0dddd0726d6d8f6cf"
+        },
+        "pet-source-presentation-events.json": {
+          "bytes": 4007,
+          "sha256": "432e5b0a73907b6c6b9d9af751c7b1230d110ad39057ed59cf87663e3ff79070"
+        }
+      }
+    },
+    "previous_event_bytes_identical": true,
+    "previous_lifecycle_prefix_checked_by_ci": true,
+    "target": {
+      "variant": 119,
+      "template": 113,
+      "graphic": 100297,
+      "owner_slot": 0,
+      "level": 1,
+      "exp": 0,
+      "max_exp": 2,
+      "hp": 1,
+      "max_hp": 19
+    },
+    "source_enemy": {
+      "variant": 120,
+      "template": 113,
+      "level": 3,
+      "controlled_hp": 1,
+      "reward_exp": 3
+    },
+    "independent": {
+      "attacker": "pet:0",
+      "battle_slot": 1,
+      "command1": 1,
+      "target_slot": 10,
+      "damage": 1,
+      "enemy_hp": [
+        1,
+        0
+      ],
+      "pet_exp_award": 3,
+      "after": {
+        "level": 2,
+        "exp": 1,
+        "max_exp": 6,
+        "max_hp": 27
+      },
+      "saved_pet_equal": true
+    },
+    "mounted_only": {
+      "attacker": "player",
+      "battle_slot": 0,
+      "command1": 1,
+      "target_slot": 10,
+      "damage": 148,
+      "enemy_hp": [
+        1,
+        0
+      ],
+      "pet_exp_award": 1,
+      "after": {
+        "level": 1,
+        "exp": 1,
+        "max_exp": 2,
+        "max_hp": 19
+      },
+      "owned_pet_action_events": 0,
+      "saved_pet_equal": true
+    },
+    "same_baseline_retained": true,
+    "controlled_commands": true,
+    "controlled_rng": true,
+    "controlled_enemy_hp": true,
+    "source_loaded": true,
+    "native_action_mapping_verified": false,
+    "natural_participation_verified": false,
+    "original_runtime_verified": false,
+    "official_identity_verified": false,
+    "npc_locked": true
+  },
+  "descendant_battle_selector_static_r1": {
+    "source_id": "SRC-CODE-DESC-STONEAGE-BISMARCKDD-999FFDF1",
+    "repository": "BismarckDD/stoneage",
+    "commit": "999ffdf1d220ec6666eb65339180689c9caf1876",
+    "qualification": "Later descendant static source, not original same-carrier deployment or runtime evidence.",
+    "files": [
+      {
+        "path": "server/gmsv/battle/battle.c",
+        "blob": "99c3ad4ccfc4210964db4f37d9e866a77a364e1d",
+        "lines": "9229-9253",
+        "finding": "Non-ranged branch emits BH with attacker slot; ranged alternatives use BB."
+      },
+      {
+        "path": "client/stoneage/oft/vg410.h",
+        "blob": "22d13b40105ebc163c2e416298a47744f4e03c53",
+        "lines": "205,242,245",
+        "finding": "ATT_HIT H, ATT_DAMAGE D, ATT_IN I."
+      },
+      {
+        "path": "client/stoneage/oft/oft.cpp",
+        "blob": "0250c9d9c4dfa1acb0ae4da075804088552e994e",
+        "lines": "4114-4131,5173-5180,5234-5260,6300-6380,6553-6558,7227-7236,10158",
+        "finding": "Decode actor and target; approach, attack and reaction states select action/direction; nonloop attack uses hit marker."
+      },
+      {
+        "path": "client/stoneage/systeminc/loadsprbin.h",
+        "blob": "80ba80ff47d353412f7b83b961ff5e17b6f2f350",
+        "lines": "21-35",
+        "finding": "Attack 0, damage 1, dead 2, stand 3, walk 4, guard 10, throw 12."
+      },
+      {
+        "path": "client/stoneage/system/pattern.cpp",
+        "blob": "222d17e63192bd3e67455f476662a43ef698f03f",
+        "lines": "64-77,93-106,165-202,230-238,285-305",
+        "finding": "Exact direction/action selection; fallback exists, missing one-shot attack may synthesize hit. Nonzero sound word below 10000 plays sound, at least 10000 sets hit state."
+      },
+      {
+        "path": "client/stoneage/system/loadsprbin.cpp",
+        "blob": "9c95e727cccdc5afdff27c8054eaad4285f3514a",
+        "lines": "40-76",
+        "finding": "Duration/count, offsets, bitmap plus nextMaxAdrnID, sound words; later hardcoded patches; no explicit sentinel skip."
+      },
+      {
+        "path": "client/stoneage/system/loadrealbin.cpp",
+        "blob": "883e653191357bea6bbc779464139f183a9dc0e4",
+        "lines": "231-250",
+        "finding": "Range guards differ by compile branch."
+      }
+    ],
+    "command_is_not_animation_index": true,
+    "descendant_attack_action": 0,
+    "replay_attack_command1": 1,
+    "original_action_mapping_verified": false,
+    "original_timing_verified": false,
+    "original_sentinel_behavior_verified": false
   }
 }
