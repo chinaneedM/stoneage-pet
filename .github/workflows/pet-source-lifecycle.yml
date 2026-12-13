@@ -166,14 +166,17 @@ jobs:
           assert b["target_template"]==113 and b["rebirth_count"]==1 and b["save_reload_verified"]
           assert not b["natural_eligibility_verified"] and not b["natural_helper_acquisition_verified"]
           events=json.loads(Path("/tmp/derived/pet-source-presentation-events.json").read_bytes())
-          assert [e["phase"] for e in events]==["capture_settled","save_reloaded","battle_settled","battle_settled","save_reloaded"]
+          assert [e["phase"] for e in events]==["capture_settled","save_reloaded","battle_settled","battle_settled","save_reloaded","rebirth_settled","save_reloaded"]
           assert len(events[0]["changes"])==1 and events[0]["changes"][0]["kind"]=="slot_added"
           assert events[0]["changes"][0]["after"]["template_id"]==113
           assert events[0]["changes"][0]["after"]["graphic_id"]==100297
           assert any(e["capture_resolution_present"] for e in events[0]["battle_events"])
           assert [(e["changes"][0]["after"]["level"],e["changes"][0]["after"]["exp"]) for e in events[2:4]]==[(1,1),(2,0)]
           assert all(e["battle_events"] for e in (events[0],events[2],events[3]))
-          assert all(not events[i]["changes"] and not events[i]["battle_events"] for i in (1,4))
+          assert all(not events[i]["changes"] and not events[i]["battle_events"] for i in (1,4,6))
+          assert [(v["slot"],v["kind"]) for v in events[5]["changes"]]==[(0,"slot_changed"),(1,"slot_removed")]
+          assert events[5]["changes"][0]["before"]["level"]==130 and events[5]["changes"][0]["after"]["level"]==1
+          assert events[5]["default_slot_before"]==1 and events[5]["default_slot_after"] is None
           assert all(e["native_action_code"] is None and not e["native_action_mapping_verified"] for e in events)
           print("PET_SOURCE_PRESENTATION_EVENTS_PASS",len(events),"actual lifecycle transitions, no inferred SPR code")
           gold=Path("evidence/source-screen/recovered25-gold-config-source-r3.json").read_bytes()
