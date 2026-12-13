@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Use enumerated private Library assets and pinned R5–R10 incremental receipts to find the actual group414/graphic100451 motion provider and other six residual groups; read only necessary index/asset parts and verify hash/CRC. Extend source-qualified on-demand loader to verified full late motion providers, preserving R123 TW10 full and TW85 preview scopes. Exercise actual runtime roster plus explicit private provider selection; local browser navigation blocked, do not claim playback without supported rendering test. PET only; NPC locked.",
+  "next": "Continue private R5–R10 full late motion provider lookup for group414/graphic100451 and six residual groups. Reuse independent native desktop rendering acceptance for real late sequences, preserve explicit source identity, then connect actual roster selection to native preview; verify original action timing/palette separately. Do not repeat R123 full CRC or pixel replay absent changed bytes. Browser independent CI still separate; Windows package after meaningful integration. PET only; NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -455,5 +455,89 @@
       "browser_verified": false
     },
     "qualification": "Derived private source assets recovered from existing verified package, not new original carrier extraction. Actual frame loading and decoded pixels verified. No original palette/timing, natural gameplay, official identity or browser render promotion. 100451 is not present as a named R67 group; do not conflate bitmap filename with model identity."
+  },
+  "native_desktop_preview_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 765,
+    "accepted_head": "f37f4bb3cac3464074c551a6beed554ae49d68f6",
+    "accepted_merge": "2dbfbab91360bc2ba6d06ec93271532f22e5239a",
+    "checks": {
+      "replay": 49108495861,
+      "cli": 49108495873,
+      "maintenance": 49108495862,
+      "desktop": 49108495907
+    },
+    "desktop_job": 151062571341,
+    "desktop_tests": 1,
+    "exact_merge_push_runs": 0,
+    "head_to_merge_file_differences": 0,
+    "desktop_code": {
+      "path": "tools/stoneage_pet_desktop_preview.py",
+      "git_blob": "4419c9c8f196997cde5798f314c0634313c88bdd",
+      "bytes": 5364,
+      "local_copy_exact": true
+    },
+    "private_loader_git_blob": "7d2594bd6fdbc7e07a05b80a59cf7767263556bd",
+    "private_package": {
+      "filename": "StoneAge-PET-R123-WAYI-Events.zip",
+      "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+      "bytes": 194908192
+    },
+    "local_actual": {
+      "engine": "Tk 8.6.16 under independent Xvfb 1280x800x24; native Canvas framebuffer captured by PIL ImageGrab",
+      "reference": "Independently decode verified PNG to RGBA, nearest-neighbor integer zoom, alpha composite on fixed background; exact RGB pixel comparison",
+      "initial_zoom2": {
+        "framebuffer_comparisons": 8,
+        "exact_matches": 8,
+        "preview_ms": 50,
+        "controlled_event_loop_ms": 260,
+        "ticks_observed": 5,
+        "pause_verified": true,
+        "wrap_verified": true,
+        "direction_switch_verified": true,
+        "invalid_tw85_sequence_refused": true
+      },
+      "expanded_zoom1": {
+        "framebuffer_comparisons": 122,
+        "exact_matches": 122,
+        "distinct_framebuffer_sha256": 98,
+        "tw10_source_id": "PET-000048",
+        "tw10_graphic": 100297,
+        "tw10_sequences": 56,
+        "tw10_first_last_comparisons": 112,
+        "tw10_action_codes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          10
+        ],
+        "tw10_direction_codes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "tw85_source_id": "sa.exe:512",
+        "tw85_graphic": 101865,
+        "tw85_preview_comparisons": 10
+      },
+      "no_private_pixels_in_git": true
+    },
+    "ci_qualification": "Dedicated native Tk/Xvfb test uses synthetic RGBA PNG only; actual framebuffer alpha, direction, wrap, timer, pause passed.",
+    "original_palette_verified": false,
+    "original_timing_verified": false,
+    "original_offsets_verified": false,
+    "original_client_playback_verified": false,
+    "browser_verified": false,
+    "windows_distribution_verified": false,
+    "integrated_game_render_verified": false,
+    "official_identity_closures": 0
   }
 }
