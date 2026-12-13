@@ -29,7 +29,8 @@ GROUPS=(100102,100297,100410)
 WINDOWS=((0x43c380,0x43c5b8),(0x40e995,0x40e9c4),
          (0x40e4e0,0x40e528),(0x441010,0x44106b),
          (0x40e690,0x40e6a6),(0x40e725,0x40e72b),
-         (0x4406c0,0x4406cd),(0x440689,0x4406ac),(0x440b20,0x440ba8))
+         (0x4406c0,0x4406cd),(0x440689,0x4406ac),(0x440b20,0x440ba8),
+         (0x4409a3,0x440a66))
 PINS={**MEMBERS,'source/data/adrn_1.bin':RD['source/data/adrn_1.bin']}
 
 
@@ -140,7 +141,8 @@ class Native:
         w={'selector':WINDOWS[:1]+WINDOWS[2:3],
            'normalize':WINDOWS[1:2],
            'forced_cache_probe':WINDOWS[3:7],
-           'render_dispatch':WINDOWS[7:],
+           'render_dispatch':WINDOWS[7:9],
+           'actor_queue':WINDOWS[9:],
            'marker_gate':((0x4374a2,0x4374ae),),
            'marker_clear':((0x43783e,0x437844),)}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
@@ -210,6 +212,21 @@ class Native:
         return dict(cache_word=int(warm),return_eax=self.reg_read('EAX'),
                     exit_va=hex(self.reg_read('EIP')),draw_continuation=warm,forced_entry=True)
 
+    def actor_queue(self):
+        # Original object-to-draw-queue insertion branch. Controlled empty queue;
+        # EAX is the object, EDI is original constant 1. No actual draw surface.
+        self.put(0x1813e30,0)
+        queue,order=OBJ+0x900,OBJ+0xa00
+        self.u.mem_write(queue,bytes(20)); self.u.mem_write(order,bytes(4))
+        for k,v in [('EAX',OBJ),('ECX',queue),('ESI',order),('EDI',1)]: self.reg_write(k,v)
+        self.run(0x4409a3,0x440a66,['actor_queue'],100)
+        n=struct.unpack('<H',self.u.mem_read(0x1813e30,2))[0]
+        require(n in (0,1),'queue count')
+        raw=bytes(self.u.mem_read(queue,20))
+        result=dict(queued=bool(n),entry=list(struct.unpack('<iiIII',raw)) if n else None)
+        require(n or raw==bytes(20),'skipped queue changed')
+        return result
+
     def render_dispatch(self,bitmap):
         self.special_draw=[]
         # Two packed draw coordinates in synthetic queue memory; actual draw call intercepted.
@@ -245,7 +262,7 @@ def run_case(machine,g,records,ticks,meta,d,a,once=1,speed=0,limit=None):
     index=pair(records,d,a); row=records[index]; frames=row['frames']; tick=ticks[index]
     machine.reset(g,d,a)
     reference=dict(bitmap=7777,index=0,countdown=0,marker=0,x=0,y=0,ret=0,sound=[],helper=[])
-    trace=[]; calls=[]; gates=[]; native_markers=[]
+    trace=[]; calls=[]; gates=[]; native_markers=[]; queue_trace=[]
     total=limit or (speed or tick)*len(frames)+1
     for number in range(1,total+1):
         want=reference_call(reference,frames,tick,meta,speed,once)
@@ -253,6 +270,11 @@ def run_case(machine,g,records,ticks,meta,d,a,once=1,speed=0,limit=None):
         require(got==want,'source replay mismatch '+str((g,d,a,number,got,want)))
         if got['helper'] or got['ret']:
             trace.append(dict(call=number,**got))
+        if got['helper']:
+            q=machine.actor_queue()
+            expected=dict(queued=got['bitmap']!=SENTINEL,entry=None if got['bitmap']==SENTINEL else [320+got['x'],240+got['y'],got['bitmap'],OBJ,0])
+            require(q==expected,'original actor queue mismatch '+str((g,d,a,number,q,expected)))
+            queue_trace.append(dict(call=number,bitmap=got['bitmap'],**q))
         if got['sound']: calls.extend([[number,*x] for x in got['sound']])
         if not got['ret']:
             gate=machine.marker_gate()
@@ -268,7 +290,7 @@ def run_case(machine,g,records,ticks,meta,d,a,once=1,speed=0,limit=None):
                 source_countdown=tick,speed_override=speed,once=once,calls=total,
                 selected_positions=sum(bool(x['helper']) for x in trace),
                 sound_calls=calls,marker_calls=native_markers,marker_gate_true=sum(gates),
-                final=reference,trace=trace)
+                final=reference,trace=trace,queue_trace=queue_trace)
 
 
 def replay(data):
@@ -292,12 +314,22 @@ def replay(data):
         else:
             cases.append(run_case(native,g,records,ticks,meta,0,0))
     require(len(cases)==14 and norm_count==264,'case coverage')
+    # Independent boundary probes after real frame-to-queue comparisons.
+    queue_boundaries=[]
+    for bitmap,state,flags,expected in [(SENTINEL,0,0,False),(0,0,0,False),(99,0,0,False),(100,0,0,True),
+                                        (0xfffffffe,0,0,True),(109539,1,0,False),(109539,0,2,False),(109539,0,0,True)]:
+        native.reset(100297,0,0)
+        native.put(OBJ+0x80,bitmap); native.put(OBJ+0x24,state); native.put(OBJ+0x84,flags)
+        q=native.actor_queue(); require(q['queued']==expected,'queue boundary')
+        queue_boundaries.append(dict(bitmap=bitmap,state=state,flags=flags,**q))
     cold=native.forced_cache_probe(False)
     warm=native.forced_cache_probe(True)
     dispatch=[native.render_dispatch(x) for x in (109539,0x80000000,SENTINEL)]
     return dict(schema='stoneage.pet.tw10.native-frame-replay.r1',inputs={n:dict(bytes=len(b),sha256=sha(b)) for n,b in data.items()},
                 group_hashes={str(g):v['sha256'] for g,v in groups.items()},normalized_headers=norm_count,
-                adr_records=len(meta),cases=cases,forced_cold_cache_probe=cold,forced_warm_pre_table_word_probe=warm,actual_render_dispatch=dispatch,
+                adr_records=len(meta),cases=cases,forced_cold_cache_probe=cold,forced_warm_pre_table_word_probe=warm,actual_render_dispatch=dispatch,actor_queue_boundaries=queue_boundaries,
+                actual_actor_queue_replays=sum(len(c['queue_trace']) for c in cases),
+                actual_actor_queue_skips=sum(not q['queued'] for c in cases for q in c['queue_trace']),
                 source_windows=[dict(start_va=s,end_va_exclusive=e,sha256=sha(exe[s-BASE:e-BASE])) for s,e in WINDOWS],
                 original_x86_bounded_execution=True,original_loader_full_execution=False,
                 sound_endpoint_intercepted=True,special_draw_endpoint_intercepted=True,actual_sound_playback=False,actual_screen_draw=False,
@@ -314,6 +346,7 @@ def main():
     report=replay(load_inputs(args))
     args.write.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
     print('TW10_NATIVE_FRAME_REPLAY_PASS',len(report['cases']),report['normalized_headers'],report['adr_records'])
+    print('ACTOR_QUEUE',report['actual_actor_queue_replays'],report['actual_actor_queue_skips'],report['actor_queue_boundaries'])
     print('RENDER_DISPATCH',report['actual_render_dispatch'])
     print('FORCED_COLD_CACHE',report['forced_cold_cache_probe'],'FORCED_WARM_PRE_TABLE',report['forced_warm_pre_table_word_probe'])
 

@@ -1,0 +1,131 @@
+{
+  "schema": "stoneage.pet.tw10.native-frame-replay.acceptance.r1",
+  "pr": 790,
+  "accepted_head": "0d586dc42b863580caae68ac60fd2737a526bc10",
+  "merge": "78ce7655712f6eed52f816d2aa9e6a764daade85",
+  "tree": "fbddde77be2bf40c73529fa18ebc3e986a889e5f",
+  "exact_pr_run": 49126624857,
+  "job": 151119766003,
+  "conclusion": "success",
+  "head_to_merge_changed_files": 0,
+  "exact_merge_push_runs": 0,
+  "source_recovery": {
+    "repo": "chinaneedM/stoneage-rebuild",
+    "commit": "dd54760ecc271bb2c3f7066cc88174836ff0e650",
+    "disc_sha256": "905ee6ad89b8ca7f55a5c1132eede99a15ee7cb1b868f9b0b398fb0c76cfd159",
+    "native_engine": "Unicorn 2.1.4",
+    "four_original_member_hashes_verified": true,
+    "source_removed_after_run": true
+  },
+  "artifact": {
+    "id": 16681845049,
+    "zip_bytes": 4793,
+    "zip_sha256": "f53a93a74fc9df8e472c84a55228934ba7a4c547c7a6166dd30b9580de9a0105",
+    "crc_verified": true,
+    "independently_downloaded": true,
+    "member": "pet-tw10-native-replay.json",
+    "member_bytes": 54248,
+    "member_sha256": "f993446ff5ce6042f5a435408bfafcbae775405d67dbb3e4099b11f3beab4408",
+    "two_ci_runs_identical": true,
+    "local_original_source_independent_reference_match": true
+  },
+  "results": {
+    "groups": [
+      100102,
+      100297,
+      100410
+    ],
+    "original_normalized_headers": 264,
+    "original_adrn_records": 572,
+    "cases": 14,
+    "selector_calls": 644,
+    "selected_positions": 100,
+    "sound_endpoint_calls": 23,
+    "marker_events": 12,
+    "attack_100297": {
+      "directions": 8,
+      "frames_each": 8,
+      "countdown": 6,
+      "complete_call": 49,
+      "sound_call_indices": [
+        [
+          19,
+          1
+        ],
+        [
+          25,
+          78
+        ]
+      ],
+      "marker_call_indices": [
+        [
+          31,
+          10000
+        ]
+      ],
+      "native_offsets_from_original_adrn": true,
+      "frame_indices_zero_based": false
+    },
+    "all_sentinel_100410": {
+      "frames": 8,
+      "countdown": 7,
+      "complete_call": 57,
+      "sound_call_indices": [
+        [
+          29,
+          3
+        ]
+      ],
+      "marker_call_indices": [
+        [
+          36,
+          10000
+        ]
+      ]
+    },
+    "mixed_100102": {
+      "sequence": 84,
+      "frames": 2,
+      "first_bitmap": 40681,
+      "second_bitmap": 4294967295,
+      "complete_call": 25
+    },
+    "all_sentinel_zero_100102": {
+      "sequence": 82,
+      "frames": 1,
+      "complete_call": 63
+    },
+    "loop_override_fallback_verified": true
+  },
+  "render_dispatch_qualification": {
+    "synthetic_conditional_dispatch_inputs": [
+      109539,
+      2147483648,
+      4294967295
+    ],
+    "sentinel_special_draw_call": {
+      "flag": 4294967295,
+      "mode": 0,
+      "rect": [
+        10,
+        30,
+        20,
+        40
+      ]
+    },
+    "sound_and_special_draw_endpoints_intercepted": true,
+    "forced_cache_probe_not_normal_sentinel_path": true,
+    "actor_queue_upstream_static": {
+      "va": "0x4409a3..0x4409b1",
+      "result": "signed -1 through 99 skip to 0x440a66; independently observed by original objdump; native queue execution not yet in #790"
+    },
+    "normal_game_screen_verified": false
+  },
+  "original_full_client_executed": false,
+  "original_server_executed": false,
+  "original_tick_milliseconds_verified": false,
+  "actual_audio_output": false,
+  "same_deployment_recovered25": false,
+  "official_pet_identity_verified": false,
+  "npc_locked": true
+}

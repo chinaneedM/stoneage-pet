@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. Original TW10 static command/state/selector/frame-word evidence accepted (#788); graphic 100297 existing private R66 source headers, 1032 frame positions and 232 raw RD/PNG indexed pixels now cross-checked. Next execute original selector in a bounded original-x86 harness against the admitted TW10 target attack sequence and all/mixed sentinel samples; verify marker ordering, controlled sound dispatch, actual invalid-bitmap renderer path and no invented timing. Use existing matching private resources instead of regenerating them. Recovered25 is a distinct carrier; keep its native_action_code null until source-qualified binding. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
+  "next": "PET only. #790 original TW10 bounded x86 selector/normalizer/metadata/marker gate and clear accepted, 14 real-source cases and 644 calls independently checked. Conditional special renderer dispatch is not normal actor queue admission. Next validate original actor queue filter 0x4409a3..0x440a66 for each real selected frame, then integrate source-qualified frame events in reconstructed presentation. Keep recovered25 native_action_code null; original real screen/audio/palette/tick milliseconds not proven. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4012,6 +4012,125 @@
     "original_game_playback": false,
     "original_instruction_execution": false,
     "original_audio_playback_verified": false,
+    "official_identity_verified": false,
+    "recovered25_same_deployment_verified": false,
+    "npc_locked": true
+  },
+  "tw10_native_frame_replay_r1": {
+    "status": "ACCEPTED_BOUNDED_ORIGINAL_X86_SOURCE_FRAME_REPLAY",
+    "receipt": "evidence/source-screen/tw10-native-frame-replay-r1-acceptance.json",
+    "pr": 790,
+    "accepted_head": "0d586dc42b863580caae68ac60fd2737a526bc10",
+    "accepted_merge": "78ce7655712f6eed52f816d2aa9e6a764daade85",
+    "exact_run": 49126624857,
+    "artifact": {
+      "id": 16681845049,
+      "zip_bytes": 4793,
+      "zip_sha256": "f53a93a74fc9df8e472c84a55228934ba7a4c547c7a6166dd30b9580de9a0105",
+      "crc_verified": true,
+      "independently_downloaded": true,
+      "member": "pet-tw10-native-replay.json",
+      "member_bytes": 54248,
+      "member_sha256": "f993446ff5ce6042f5a435408bfafcbae775405d67dbb3e4099b11f3beab4408",
+      "two_ci_runs_identical": true,
+      "local_original_source_independent_reference_match": true
+    },
+    "results": {
+      "groups": [
+        100102,
+        100297,
+        100410
+      ],
+      "original_normalized_headers": 264,
+      "original_adrn_records": 572,
+      "cases": 14,
+      "selector_calls": 644,
+      "selected_positions": 100,
+      "sound_endpoint_calls": 23,
+      "marker_events": 12,
+      "attack_100297": {
+        "directions": 8,
+        "frames_each": 8,
+        "countdown": 6,
+        "complete_call": 49,
+        "sound_call_indices": [
+          [
+            19,
+            1
+          ],
+          [
+            25,
+            78
+          ]
+        ],
+        "marker_call_indices": [
+          [
+            31,
+            10000
+          ]
+        ],
+        "native_offsets_from_original_adrn": true,
+        "frame_indices_zero_based": false
+      },
+      "all_sentinel_100410": {
+        "frames": 8,
+        "countdown": 7,
+        "complete_call": 57,
+        "sound_call_indices": [
+          [
+            29,
+            3
+          ]
+        ],
+        "marker_call_indices": [
+          [
+            36,
+            10000
+          ]
+        ]
+      },
+      "mixed_100102": {
+        "sequence": 84,
+        "frames": 2,
+        "first_bitmap": 40681,
+        "second_bitmap": 4294967295,
+        "complete_call": 25
+      },
+      "all_sentinel_zero_100102": {
+        "sequence": 82,
+        "frames": 1,
+        "complete_call": 63
+      },
+      "loop_override_fallback_verified": true
+    },
+    "render_dispatch_qualification": {
+      "synthetic_conditional_dispatch_inputs": [
+        109539,
+        2147483648,
+        4294967295
+      ],
+      "sentinel_special_draw_call": {
+        "flag": 4294967295,
+        "mode": 0,
+        "rect": [
+          10,
+          30,
+          20,
+          40
+        ]
+      },
+      "sound_and_special_draw_endpoints_intercepted": true,
+      "forced_cache_probe_not_normal_sentinel_path": true,
+      "actor_queue_upstream_static": {
+        "va": "0x4409a3..0x4409b1",
+        "result": "signed -1 through 99 skip to 0x440a66; independently observed by original objdump; native queue execution not yet in #790"
+      },
+      "normal_game_screen_verified": false
+    },
+    "original_game_playback": false,
+    "original_audio_playback": false,
+    "original_palette_verified": false,
+    "original_tick_milliseconds_verified": false,
     "official_identity_verified": false,
     "recovered25_same_deployment_verified": false,
     "npc_locked": true
