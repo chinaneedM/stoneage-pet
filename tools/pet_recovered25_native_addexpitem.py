@@ -214,6 +214,11 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, ove
                 work[who].update({77:0,192:-1})
                 flags[(who,8)]=int(who==8 and flag)
             fixed[recipient_actor][54]=typ;fixed[recipient_actor][8]=lv
+        # Supply controlled inputs before materializing the fixture. Both
+        # the accessor table and the actor bytes must start from the same data.
+        if is_follow:
+            fixed[7][87]=-1  # Test input only. The natural initial value is unknown.
+            fixed[9][18]=follow_cases[key]
         # Native setMaxExp was already executed in the accepted EXP setter
         # receipt at the exact same hash. Supply the real record layout only
         # for PvE controls; track every permitted native record write.
@@ -226,9 +231,15 @@ def derive(workdir, *, extended=False, pve=False, follow=False, items=False, ove
                 put(start,1)
                 for f,value in fixed[who].items():put(start+4+f*4,value)
                 for f,value in work[who].items():put(start+WORK+f*4,value)
-        if is_follow:
-            fixed[7][87]=-1  # reference no-ride field, native helper decides
-            fixed[9][18]=follow_cases[key]
+            if is_follow and (fixed[7].get(87)!=-1 or fixed[9].get(18)!=follow_cases[key]):
+                raise ValueError(f"{key}: incomplete controlled inputs")
+            # Independent signed readback after all records have been populated.
+            for fields,bias in ((fixed,4),(work,WORK)):
+                for who,values in fields.items():
+                    for field,want in values.items():
+                        got=signed(read(POOL+who*STRIDE+bias+4*field))
+                        if got!=want:
+                            raise ValueError((key,"initial record mismatch",who,bias,field,got,want))
         native_setmax_return=None
         native_setter_windows=((0x42d960,0x42da60),(0x42db90,0x42dbac),
             (0x42dc30,0x42dcf0),(0x42dcf0,0x42ddc0),
@@ -462,4 +473,12 @@ if __name__=="__main__":
         r["prior_probe_r2_sha256"]=hashlib.sha256(prior_raw).hexdigest()
         r["stage2_probe_rows_replayed"]=16
         r["scope"]="Exact original AddExpItem plus previously verified native item release body with controlled inventory/character accessors and RNG; full/sparse fixtures, separate slot RNG. Stop at unknown calls/writes; not production admission or final delivery."
+    # The prefix checks above do not cover the last item/overflow rows.
+    # Compare the complete observations, excluding acquisition-page metadata.
+    if a.overflow_stage3 or (a.items and not a.overflow):
+        reference="native-item-overflow-probe-r3" if a.overflow_stage3 else "native-item-routing-r1"
+        accepted=json.loads(Path(f"evidence/source-screen/recovered25-{reference}.json").read_bytes())
+        if (r["exe_sha256"]!=accepted["exe_sha256"] or
+                json.loads(json.dumps(r["cases"]))!=accepted["cases"]):
+            raise ValueError(f"{reference}: observations differ from the accepted fixture")
     print(json.dumps(r,sort_keys=True))
