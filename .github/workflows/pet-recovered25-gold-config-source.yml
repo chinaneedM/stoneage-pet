@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_gold_config_source --work /tmp/gold-config --provider-stage > /tmp/derived/gold-config-source.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_gold_config_source --work /tmp/gold-config --descriptor-stage > /tmp/derived/gold-config-source.json
           python - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -45,7 +45,13 @@ jobs:
           prior=json.loads(old)
           for field in ('battlegold_rows','setup_witness','setup_extent_sha256','static_references','config_address'):
               assert prior[field]==r[field],field
-          assert r['schema'].endswith('.r2') and 'provider_candidates' in r
+          old2=Path('evidence/source-screen/recovered25-gold-config-source-r2.json').read_bytes()
+          assert hashlib.sha256(old2).hexdigest()=='93e1aa18d5cf41fcb6123f2eafb16699e8a3d20104ab616cf0d7d4830e69bcd1'
+          assert json.loads(old2)['provider_candidates']==r['provider_candidates']
+          assert r['schema'].endswith('.r3') and 'inline_descriptor' in r
+          d=r['inline_descriptor']
+          assert d['key_address']==5626816 and d['target_slot']==5626856
+          assert d['target_offset']==40 and d['target_value']==0x61d088 and not d['loader_executed']
           assert r['setup_member_verified'] and r['setup_range_bytes']==4326
           assert r['exe_source']['member_verified'] and r['config_address']==0x61d088
           assert r['npc_locked'] and not r['natural_loader_executed'] and not r['full_native_payout'] and not r['official_closures']
