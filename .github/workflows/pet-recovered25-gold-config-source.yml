@@ -1,0 +1,53 @@
+name: PET preserved gold configuration source
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_recovered25_gold_config_source.py'
+      - '.github/workflows/pet-recovered25-gold-config-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: a038f4e5b12098c34ce4a78ab09321655e00f9f6
+          path: .shared-governance
+          sparse-checkout: |
+            tools
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C .shared-governance rev-parse HEAD)" = "a038f4e5b12098c34ce4a78ab09321655e00f9f6"
+          sudo apt-get update -qq && sudo apt-get install -y -qq unar
+          python -m pip install capstone==5.0.3 pefile==2024.8.26
+      - name: Inspect verified original members without publishing raw bytes
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/derived
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance" python -m tools.pet_recovered25_gold_config_source --work /tmp/gold-config > /tmp/derived/gold-config-source.json
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          raw=Path('/tmp/derived/gold-config-source.json').read_bytes()
+          r=json.loads(raw)
+          assert r['setup_member_verified'] and r['setup_range_bytes']==4326
+          assert r['exe_source']['member_verified'] and r['config_address']==0x61d088
+          assert r['npc_locked'] and not r['natural_loader_executed'] and not r['full_native_payout'] and not r['official_closures']
+          print('SOURCE_SHA256',hashlib.sha256(raw).hexdigest())
+          print(raw.decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gold-config-source
+          path: /tmp/derived/gold-config-source.json
+          if-no-files-found: error
