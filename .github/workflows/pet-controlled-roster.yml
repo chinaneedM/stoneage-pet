@@ -1,0 +1,50 @@
+name: PET controlled native roster bundle
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/stoneage_pet_roster_session.py'
+      - 'tools/stoneage_pet_roster_session_acceptance.py'
+      - 'tools/stoneage_pet_roster_preview_assets.py'
+      - 'tools/stoneage_pet_desktop_preview.py'
+      - 'tools/replay_pinned_atlas.py'
+      - 'imports/active-atlas-dependencies-r1.json'
+      - '.github/workflows/pet-controlled-roster.yml'
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: sparse
+        shell: bash
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python module/tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: archive
+          sparse-checkout: ${{ steps.sparse.outputs.paths }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Validate and export public code/metadata only
+        run: python module/tools/replay_pinned_atlas.py --archive archive --export-preview-runtime preview-runtime
+      - name: Validate direct exported entrypoint with no PYTHONPATH
+        run: cd preview-runtime && env -u PYTHONPATH python tools/stoneage_pet_roster_session.py --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-controlled-public-preview-runtime
+          path: preview-runtime
+          retention-days: 1
+          if-no-files-found: error

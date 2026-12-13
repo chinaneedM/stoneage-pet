@@ -35,3 +35,21 @@ Six admitted groups: 15, 18, 364, 395, 414, 417. The R4-derived route requires R
 The six admitted late motion groups also have existing P-mode color-preview PNGs in the same pinned R5/R10 asset splits. The optional `--color-preview` flag verifies the existing source palette receipt, exact per-PNG digest, dimensions, the full 256-entry candidate PNG palette digest and index-zero transparency. Keep the grayscale path and bounded opt-in policy. The candidate conversion uses row reversal; native client palette, orientation, timing and anchors are not established by this preview. Raw sequence duration and frame fields are preserved, not assigned unproven engine semantics.
 
 For a running application, construct `RuntimeRosterAssets(atlas, source_version="recovered25", player=player, templates=templates, providers=...)` with the existing real persistent player and version-qualified templates. Then construct `RosterDesktopPreview(root, assets, bindings)` with explicit source, source_id, spr_sha256 and sequence_index for each slot. Identical models do not collapse owned slots. After capture, removal, growth or save restore, call `refresh_roster(player, templates, bindings)`; it invalidates older plans, pauses playback, clears the old image and rebuilds the slot buttons. No chosen source or visual plan is written to saves. This is an integration boundary, not a full game loop, Windows package or automatic historical identity determination.
+
+## Controlled roster session and owner-local acceptance
+
+From a PET checkout and the exact sparse archive checkout specified in `imports/active-atlas-dependencies-r1.json`, run:
+
+```sh
+python tools/replay_pinned_atlas.py --archive /path/to/exact-archive --export-preview-runtime /path/to/new-preview-runtime
+```
+
+The new directory contains only already-public pinned Python code and a compact two-graphic atlas projection. It includes a manifest of per-file SHA-256 and Git blob digests. The projection is checked against the full verified atlas for both admitted templates. No image package, save file or private locator is exported. Use Python 3.12+ with Tk (and Pillow for the optional verifier):
+
+```sh
+cd /path/to/new-preview-runtime
+python tools/stoneage_pet_roster_session.py --inputs roster-preview-input.json --r123 /path/to/R123.zip --splits /path/to/private-splits --save-directory /path/to/new-isolated-fixture-saves
+python tools/stoneage_pet_roster_session_acceptance.py --r123 /path/to/R123.zip --splits /path/to/private-splits --output /path/to/new-acceptance.json
+```
+
+On Linux the automated framebuffer verifier can be run under `xvfb-run -a -s '-screen 0 1280x800x24'`. On any host this is a developer fixture, not a packaged release. The three controlled owned actors are derived from two exact numeric source templates; names, selected fixture AI and birth draws are explicit test inputs. Two +1 EXP awards exercise the attested 2 then 6 thresholds for template 113; no later thresholds are extrapolated. The add/remove helper buttons are controlled operations, not natural capture or rebirth. Only an isolated fixture save directory should be used. The native acceptance program uses temporary saves and emits only hashes and state-transition evidence, never screenshots or raw pixels. Real private playback remains distinct from CI synthetic assets and from original native engine timing, palette, deployment identity, and game flow.

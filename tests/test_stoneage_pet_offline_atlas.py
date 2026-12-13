@@ -635,6 +635,43 @@ class AtlasTest(unittest.TestCase):
                 self.assertEqual(new["roster"]["name"],"renamed")
                 self.assertEqual(roster.read_frame(new,0),raw)
                 self.assertEqual(encode_persistent_state(player),before)
+            # Controlled runtime session with the full verified atlas projection,
+            # real source-derived birth and two source-attested EXP thresholds.
+            from stoneage_pet_roster_session import ControlledRosterSession, fixture_inputs
+            from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+            inputs=fixture_inputs()
+            session=ControlledRosterSession(json.loads(json.dumps(inputs)),LocalFilesystemPersistenceStore(root/"saves"))
+            session.save("initial")
+            initial=encode_persistent_state(session.player)
+            with R123Assets(tw10,expected_bytes=len(tw10raw),expected_sha256=hashlib.sha256(tw10raw).hexdigest()) as early, LateMotionAssets(root,pins=pins) as late:
+                roster=RuntimeRosterAssets(session.atlas,source_version="recovered25",player=session.player,
+                                           templates=session.templates,providers={"tw10":early,"hf74":late})
+                plans=[roster.sequence_for_slot(slot=k,**v) for k,v in session.bindings().items()]
+                self.assertEqual(roster.read_frame(plans[0],0),roster.read_frame(plans[2],0))
+                self.assertEqual(roster.read_frame(plans[1],0),png(414%256))
+                self.assertEqual(session.award_one(0).levels_gained,0)
+                self.assertEqual(session.award_one(0).levels_gained,1)
+                pet=session.player.pets[PetSlot(0)]
+                self.assertEqual((pet.state["level"],pet.state["exp"],pet.state["max_exp"]),(2,0,6))
+                session.save("grown")
+                roster.replace_roster(session.player,session.templates)
+                with self.assertRaises(ValueError):
+                    roster.read_frame(plans[0],0)
+                grown=roster.sequence_for_slot(slot=0,**session.bindings()[0])
+                self.assertEqual(grown["roster"]["level"],2)
+                self.assertEqual(roster.read_frame(grown,0),raw)
+                session.remove(1)
+                roster.replace_roster(session.player,session.templates)
+                self.assertEqual([row["slot"] for row in roster.roster()],[0,2])
+                session.restore("initial")
+                self.assertEqual(encode_persistent_state(session.player),initial)
+                roster.replace_roster(session.player,session.templates)
+                self.assertEqual(roster.read_frame(roster.sequence_for_slot(slot=1,**session.bindings()[1]),0),png(414%256))
+                session.restore("grown")
+                self.assertEqual(session.player.pets[PetSlot(0)],pet)
+                with self.assertRaises(ValueError):
+                    session.award_one(0)
+            print("PET_CONTROLLED_ROSTER_SESSION_PASS actual source birth, two EXP awards, disk save/restore, provider selection and stale rejection; synthetic image packages")
             print("PET_ROSTER_PROVIDER_PASS actual domain objects and persistence, two synthetic providers, duplicate model, refresh and stale plan refusal")
             # Fail closed on a changed archive, even if the requested member still exists.
             name=ROUTES["r4"][2]
