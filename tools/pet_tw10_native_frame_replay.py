@@ -1,8 +1,8 @@
 """Bounded TW10 native x86 replay of real SPR records and original ADRN metadata.
 
 Only authenticated original selector, duration normalizer, bitmap-offset helper,
-and bounded cold-cache invalid bitmap paths run in Unicorn. The sound endpoint
-is intercepted, not played. No original bytes are included in the output.
+and bounded render dispatch paths run in Unicorn. Sound and final special
+rectangle draw endpoints are intercepted, not played or drawn. No original bytes are included in the output.
 """
 import argparse
 import hashlib
@@ -29,7 +29,7 @@ GROUPS=(100102,100297,100410)
 WINDOWS=((0x43c380,0x43c5b8),(0x40e995,0x40e9c4),
          (0x40e4e0,0x40e528),(0x441010,0x44106b),
          (0x40e690,0x40e6a6),(0x40e725,0x40e72b),
-         (0x4406c0,0x4406cd))
+         (0x4406c0,0x4406cd),(0x440689,0x4406ac),(0x440b20,0x440ba8))
 PINS={**MEMBERS,'source/data/adrn_1.bin':RD['source/data/adrn_1.bin']}
 
 
@@ -93,7 +93,7 @@ class Native:
         import unicorn.x86_const as reg
         self.uni=uni; self.reg=reg
         self.u=uni.Uc(uni.UC_ARCH_X86,uni.UC_MODE_32)
-        self.pages=set(); self.sound=[]; self.helper=[]; self.allowed=set(); self.stop=None
+        self.pages=set(); self.sound=[]; self.helper=[]; self.special_draw=[]; self.allowed=set(); self.stop=None
         self.map(BASE,0x70000)
         self.u.mem_write(BASE,exe)
         for start,size in ((OBJ,0x1000),(ANIMS,0x1000),(FRAMES,0x40000),(PTR,0x1000),
@@ -132,9 +132,15 @@ class Native:
             self.sound.append([n,x,y,self.word(OBJ+0x80)])
             self.reg_write('EAX',0); self.reg_write('ESP',sp+4); self.reg_write('EIP',ret)
             return
+        if address==0x40a070 and 'render_dispatch' in self.allowed:
+            sp=self.reg_read('ESP'); ret,rect,flag,mode=struct.unpack('<IIII',u.mem_read(sp,16))
+            self.special_draw.append(dict(rect=list(struct.unpack('<iiii',u.mem_read(rect,16))),flag=flag,mode=mode))
+            self.reg_write('EAX',0); self.reg_write('ESP',sp+4); self.reg_write('EIP',ret)
+            return
         w={'selector':WINDOWS[:1]+WINDOWS[2:3],
            'normalize':WINDOWS[1:2],
-           'cold_render':WINDOWS[3:],
+           'forced_cache_probe':WINDOWS[3:7],
+           'render_dispatch':WINDOWS[7:],
            'marker_gate':((0x4374a2,0x4374ae),),
            'marker_clear':((0x43783e,0x437844),)}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
@@ -184,13 +190,7 @@ class Native:
     def marker_gate(self):
         self.reg_write('ESI',OBJ); self.reg_write('EBP',0)
         # The two possible exits are selected by the original comparison.
-        self.allowed={'marker_gate'}; self.stop=None
-        reached=[]
-        def stop(u,address,size,data):
-            if address in (0x4374ae,0x43b4b8):
-                reached.append(address); u.emu_stop()
-        # Stop hook must run before the bound hook, so use one explicit branch target
-        # selected by the reference marker value. Wrong branch fails closed.
+        # The expected exit is outside the admitted block. Any other exit fails closed.
         self.run(0x4374a2,0x4374ae if self.word(OBJ+0x14c) else 0x43b4b8,['marker_gate'],10)
         return self.reg_read('EIP')
 
@@ -199,15 +199,27 @@ class Native:
         self.run(0x43783e,0x437844,['marker_clear'],2)
         require(self.word(OBJ+0x14c)==0,'native marker clear')
 
-    def render_sentinel(self,warm=False):
-        # Real draw caller, actual cache lookup and negative-index RD guard.
+    def forced_cache_probe(self,warm=False):
+        # Deliberately enter the normal-bitmap subpath, bypassing its high-bit gate.
+        # This is a negative diagnostic, NOT the sentinel's normal dispatch.
         # 0xffffffff*8 wraps to the dword immediately before the table.
         self.put(0x181de60,int(warm))
         self.reg_write('ESI',SENTINEL); self.reg_write('ESP',STACK)
         stop=0x4406cd if warm else 0x440745
-        self.run(0x4406c0,stop,['cold_render'],100)
+        self.run(0x4406c0,stop,['forced_cache_probe'],100)
         return dict(cache_word=int(warm),return_eax=self.reg_read('EAX'),
-                    exit_va=hex(self.reg_read('EIP')),draw_continuation=warm)
+                    exit_va=hex(self.reg_read('EIP')),draw_continuation=warm,forced_entry=True)
+
+    def render_dispatch(self,bitmap):
+        self.special_draw=[]
+        # Two packed draw coordinates in synthetic queue memory; actual draw call intercepted.
+        self.u.mem_write(OBJ+0x800,struct.pack('<II',0x000a0014,0x001e0028))
+        self.reg_write('EDI',OBJ+0x800); self.reg_write('ESI',bitmap); self.reg_write('ESP',STACK)
+        end=0x440745 if bitmap&0x80000000 else 0x4406ac
+        self.run(0x440689,end,['render_dispatch'],100)
+        expected=[dict(rect=[10,30,20,40],flag=SENTINEL,mode=0)] if bitmap==SENTINEL else []
+        require(self.special_draw==expected,'render dispatch mismatch')
+        return dict(bitmap=bitmap,exit_va=hex(self.reg_read('EIP')),special_draw_calls=self.special_draw[:])
 
 
 def reference_call(state,frames,tick,meta,speed,once):
@@ -280,14 +292,15 @@ def replay(data):
         else:
             cases.append(run_case(native,g,records,ticks,meta,0,0))
     require(len(cases)==14 and norm_count==264,'case coverage')
-    cold=native.render_sentinel(False)
-    warm=native.render_sentinel(True)
+    cold=native.forced_cache_probe(False)
+    warm=native.forced_cache_probe(True)
+    dispatch=[native.render_dispatch(x) for x in (109539,0x80000000,SENTINEL)]
     return dict(schema='stoneage.pet.tw10.native-frame-replay.r1',inputs={n:dict(bytes=len(b),sha256=sha(b)) for n,b in data.items()},
                 group_hashes={str(g):v['sha256'] for g,v in groups.items()},normalized_headers=norm_count,
-                adr_records=len(meta),cases=cases,cold_cache_sentinel=cold,warm_pre_table_word_probe=warm,
+                adr_records=len(meta),cases=cases,forced_cold_cache_probe=cold,forced_warm_pre_table_word_probe=warm,actual_render_dispatch=dispatch,
                 source_windows=[dict(start_va=s,end_va_exclusive=e,sha256=sha(exe[s-BASE:e-BASE])) for s,e in WINDOWS],
                 original_x86_bounded_execution=True,original_loader_full_execution=False,
-                sound_endpoint_intercepted=True,actual_sound_playback=False,actual_screen_draw=False,
+                sound_endpoint_intercepted=True,special_draw_endpoint_intercepted=True,actual_sound_playback=False,actual_screen_draw=False,
                 marker_consumer_full_execution=False,original_tick_milliseconds_verified=False,
                 same_deployment_recovered25=False,official_pet_identity_verified=False,npc_locked=True)
 
@@ -301,7 +314,8 @@ def main():
     report=replay(load_inputs(args))
     args.write.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
     print('TW10_NATIVE_FRAME_REPLAY_PASS',len(report['cases']),report['normalized_headers'],report['adr_records'])
-    print('COLD_CACHE',report['cold_cache_sentinel'],'WARM_PRE_TABLE',report['warm_pre_table_word_probe'])
+    print('RENDER_DISPATCH',report['actual_render_dispatch'])
+    print('FORCED_COLD_CACHE',report['forced_cold_cache_probe'],'FORCED_WARM_PRE_TABLE',report['forced_warm_pre_table_word_probe'])
 
 
 if __name__=='__main__':
