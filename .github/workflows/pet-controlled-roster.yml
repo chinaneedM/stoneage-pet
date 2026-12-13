@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'tools/stoneage_pet_roster_session.py'
+      - 'tools/stoneage_pet_roster_session_acceptance.py'
       - 'tools/stoneage_pet_roster_preview_assets.py'
       - 'tools/stoneage_pet_desktop_preview.py'
       - 'tools/replay_pinned_atlas.py'
@@ -39,6 +40,8 @@ jobs:
           persist-credentials: false
       - name: Validate and export public code/metadata only
         run: python module/tools/replay_pinned_atlas.py --archive archive --export-preview-runtime preview-runtime
+      - name: Validate direct exported entrypoint with no PYTHONPATH
+        run: cd preview-runtime && env -u PYTHONPATH python tools/stoneage_pet_roster_session.py --help
       - uses: actions/upload-artifact@v4
         with:
           name: pet-controlled-public-preview-runtime
