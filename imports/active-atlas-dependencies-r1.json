@@ -1340,10 +1340,22 @@
         "role": "PINNED_LOOKUP_SOURCE"
       },
       {
+        "path": "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json",
+        "git_blob_sha": "25a37aeb134fb180e322e7dc335029b7374452d8",
+        "bytes": 617556,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
         "path": "research/recovered/STONEAGE-PET39-TW10-RETAIL-CLIENT-ALBUM-R1.json",
         "git_blob_sha": "1aada81d7314769bf683b816cc5a8762c3bd9400",
         "bytes": 107876,
         "role": "PINNED_LOOKUP_SOURCE"
+      },
+      {
+        "path": "tools/stoneage_local_filesystem_persistence.py",
+        "git_blob_sha": "881139257f042f87c574c27572ba116434acfdee",
+        "bytes": 3633,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
       },
       {
         "path": "tools/stoneage_pet_detail30_base_panel.py",
@@ -1362,6 +1374,36 @@
         "git_blob_sha": "7cc480687c5f096155eacc44fb2b73b9fda412bc",
         "bytes": 4964,
         "role": "PINNED_SHARED_MODEL"
+      },
+      {
+        "path": "tools/stoneage_singleplayer_domain.py",
+        "git_blob_sha": "bf80b9fca0120f1015ea1c71d00bf0d9eb71e9bd",
+        "bytes": 17804,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
+        "path": "tools/stoneage_singleplayer_persistence.py",
+        "git_blob_sha": "35663c70bcc0430e30e97e00cd5eb37b8779d7cb",
+        "bytes": 12123,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
+        "path": "tools/stoneage_tw10_25_bridge_model.py",
+        "git_blob_sha": "4b08dba0d6f6959aa27e14537643a3f5ac1957c0",
+        "bytes": 23303,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
+        "path": "tools/stoneage_tw10_25_encounter_bridge.py",
+        "git_blob_sha": "51d4b42c0f997723312c4e56d0daf661893bd1a2",
+        "bytes": 10076,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
+        "path": "tools/stoneage_tw10_gameplay_model.py",
+        "git_blob_sha": "dd67663bb177daee2ff77041ffd5331be7f9104e",
+        "bytes": 9821,
+        "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
       }
     ]
   },
@@ -1373,13 +1415,13 @@
     },
     {
       "path": "tools/stoneage_pet_offline_atlas.py",
-      "git_blob_sha": "2588f1f5fc7f5e0d191ae3fc91b81bd02e41a494",
-      "bytes": 43520
+      "git_blob_sha": "275281bf244ae0f5dd6f1417e8a50f7560baf936",
+      "bytes": 44843
     },
     {
       "path": "tests/test_stoneage_pet_offline_atlas.py",
-      "git_blob_sha": "b747a9a8d35f8d2ef9d93a0446e9d8607134bc47",
-      "bytes": 21060
+      "git_blob_sha": "a86b24b117b37f6717bcfb36aa71ecb87027a37b",
+      "bytes": 27486
     }
   ],
   "profile_supersessions": [
@@ -1411,11 +1453,11 @@
   "expected": {
     "manifest_sources": 98,
     "tw10_profiles": 124,
-    "pinned_archive_files": 226,
+    "pinned_archive_files": 233,
     "active_code_files": 3,
     "atlas_source_positions": 5924,
     "official_species_count": null
   },
-  "archive_bytes": 19721248,
+  "archive_bytes": 20415564,
   "policy": "Frozen archive inputs referenced by exact SHA; no permanent second copy or private asset upload. Test stage is temporary. Authority unchanged until separately accepted."
 }
