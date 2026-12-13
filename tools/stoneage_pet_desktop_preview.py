@@ -8,6 +8,7 @@ import base64
 import tkinter as tk
 
 from stoneage_pet_private_assets import R123Assets
+from stoneage_pet_late_motion_assets import LateMotionAssets
 
 
 class DesktopPreview:
@@ -56,7 +57,7 @@ class DesktopPreview:
             f"{plan['source']} / {plan['source_id']} / graphic {plan['graphic']} "
             f"| action {plan['action']} direction {plan['direction']} "
             f"| frame {index+1}/{len(plan['paths'])} | raw duration {plan['duration_raw']} "
-            f"| preview {self.preview_ms} ms")
+            f"| preview {self.preview_ms} ms | {plan['scope']}")
 
     def load(self, plan):
         photo = self._decode(plan, 0)
@@ -110,15 +111,20 @@ class DesktopPreview:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive")
-    parser.add_argument("--source", choices=("tw10", "tw85_grid"), required=True)
+    parser.add_argument("--source", choices=("tw10", "tw85_grid", "hf74"), required=True)
     parser.add_argument("--source-id", required=True)
     parser.add_argument("--graphic", type=int, required=True)
     parser.add_argument("--spr-sha256", required=True)
     parser.add_argument("--sequence-index", type=int, default=0)
     parser.add_argument("--preview-ms", type=int, default=160)
     parser.add_argument("--zoom", type=int, default=2)
+    parser.add_argument("--allow-bounded", action="store_true", help="Permit explicitly bounded hf74 sequences only")
     args = parser.parse_args()
-    with R123Assets(args.archive) as assets:
+    if args.allow_bounded and args.source != "hf74":
+        parser.error("--allow-bounded applies only to hf74")
+    provider = (LateMotionAssets(args.archive, allow_bounded=args.allow_bounded)
+                if args.source == "hf74" else R123Assets(args.archive))
+    with provider as assets:
         plan = assets.sequence(source=args.source, source_id=args.source_id,
                                graphic=args.graphic, spr_sha256=args.spr_sha256,
                                sequence_index=args.sequence_index)
