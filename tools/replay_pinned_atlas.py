@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--paths", action="store_true")
     parser.add_argument("--archive", type=Path)
+    parser.add_argument("--export-preview-runtime", type=Path, help="Export public-only controlled preview code and qualified metadata")
     args = parser.parse_args()
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     archive = lock["archive"]
@@ -60,6 +61,25 @@ def main():
         for row in active:
             stage(ROOT, work, row)
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_stoneage_pet_offline_atlas.py", "-v"], cwd=work, check=True)
+        if args.export_preview_runtime is not None:
+            dest=args.export_preview_runtime.resolve()
+            dest.mkdir(parents=True, exist_ok=False)
+            for row in rows+active:
+                if row["path"].startswith("tools/") and row["path"].endswith(".py"):
+                    stage(work,dest,row)
+            subprocess.run([sys.executable,"-c",
+                "import json,sys;from pathlib import Path;sys.path.insert(0,'tools');from stoneage_pet_roster_session import fixture_inputs;Path(sys.argv[1]).write_text(json.dumps(fixture_inputs(),ensure_ascii=False,sort_keys=True)+'\\n',encoding='utf-8')",
+                str(dest/"roster-preview-input.json")],cwd=work,check=True)
+            entries=[]
+            for path in sorted(dest.rglob("*")):
+                if path.is_file():
+                    raw=path.read_bytes()
+                    entries.append({"path":path.relative_to(dest).as_posix(),
+                                    "bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"git_blob_sha":blob(raw)})
+            (dest/"bundle-manifest.json").write_text(json.dumps({"archive_commit":archive["commit"],
+                "archive_tree":archive["tree"],"scope":"PUBLIC_CODE_AND_TWO_GRAPHIC_METADATA_ONLY",
+                "files":entries},indent=2)+"\n",encoding="utf-8")
+            print("PET_PUBLIC_PREVIEW_BUNDLE_PASS",len(entries),"files; no private assets")
     print("PASS: pinned PET metadata dependency replay; no browser/private assets/authority cutover")
 
 if __name__ == "__main__":
