@@ -2,7 +2,8 @@
 
 R4/R6/R7/R8/R9/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 591 verified named R4/R6/R7/R8/R9 groups.
+Admits six residual groups and 607 named R4/R6/R7/R8/R9/R10 groups.
+Sentinel-only headers carry fields but no image or playback rule.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
@@ -41,6 +42,7 @@ ROUTES = {
     "r6b1a2": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-1-receipt.json", "StoneAge-PET-R6-Assets-2.zip", "tw85-r6"),
     "r6b2a2": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-2-receipt.json", "StoneAge-PET-R6-Assets-2.zip", "tw85-r6"),
     "r6b3a2": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-3-receipt.json", "StoneAge-PET-R6-Assets-2.zip", "tw85-r6"),
+    "r6b3a23": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-3-receipt.json", ("StoneAge-PET-R6-Assets-2.zip", "StoneAge-PET-R6-Assets-3.zip"), "tw85-r6"),
     "r6b3a3": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-3-receipt.json", "StoneAge-PET-R6-Assets-3.zip", "tw85-r6"),
     "r6b4a3": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-4-receipt.json", "StoneAge-PET-R6-Assets-3.zip", "tw85-r6"),
     "r6b4a34": ("StoneAge-PET-R6-Index.zip", "r6-source-batch-4-receipt.json", ("StoneAge-PET-R6-Assets-3.zip", "StoneAge-PET-R6-Assets-4.zip"), "tw85-r6"),
@@ -690,7 +692,51 @@ R6_NAMED_GROUPS = {
     935: (101251, "2f8a24e7176d3efc69860ae44ee411ce56e85abdc70a3bade0325d80c6ba8d78", 104, 472),
     936: (101252, "bf30b1ca8332b491702b9843d9eb9a3cab66bfac7150b3a028f88d71a16a76e6", 104, 400),
 }
-NAMED_GROUPS = {**R4_NAMED_GROUPS, **R6_NAMED_GROUPS, **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R7_PRIOR_NAMED_GROUPS, **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS}
+# R28 headers and frame rows, receipt in atlas-cross-carrier-candidates-r1-acceptance.
+# These rows count all source headers but only drawable frame occurrences.
+R6_SENTINEL_GROUPS = {
+    842: (101158, "55822d756427424d15e91d24309a2813d9370fa0960b1f95d086e1b8f9e6ebe7", 104, 688),
+    843: (101159, "376909d6de0e3b29b9d33db89e89cae51dc56f4f20f974f6064778471b6aa19a", 104, 688),
+    844: (101160, "06575fb8cf312f46b63f823a8eddd32493ae372c1a7af227dd0bcdf8e0f176a3", 104, 848),
+    845: (101161, "e9608336b4f432ba6db25bf396a7f3c831d42cd70d32c3656d69cd8b5f993744", 104, 768),
+    849: (101165, "c914f427ed352a591f547c3e01be3a0552b5334b4c897f7aa7497c8b36a0b4f7", 104, 344),
+    852: (101168, "93b536a331ecc4a0a6a82314ba17c5527e0a57c3ee09e266fc8fd0e3ac1aa030", 104, 464),
+    853: (101169, "dab1af03ce8ab95770d362c8eb0975620a21ec8afc8cf40a32bb8cb0a7f04b1d", 104, 464),
+    854: (101170, "7f5f6af0fb4ce460bea711eb2c367d7b76357c487f67d71b528e18d133cde88f", 104, 464),
+    855: (101171, "1dc8f546a022eadf256f167fe005344f30e3d49182c871835b3e281a45726dac", 104, 464),
+    857: (101173, "e696be1811ca98a1df60630686913a4110b62fbf56a74f0e5bf2ee59174540af", 104, 552),
+    858: (101174, "db3e6fcadd47a64a0bcc03ca05486151ca8a07f42d8b83f438f99407696c4b64", 104, 552),
+    859: (101175, "8e47a198186b80c052f45dff9f9ba96cb6901cd9a3a9cdab326647f04a5d135e", 104, 576),
+    860: (101176, "9f0774363c88a136cdeed837f64e51a802b64814ba2f5c2ec688edd860e6c17d", 104, 600),
+}
+R10_SENTINEL_GROUPS = {
+    847: (101163, "4e3066437b06446cbe722e39faf7f717f956fd4dbe52d0b5a6eba067ddec90a8", 104, 432),
+    848: (101164, "c9bb94928fdfb7e41950ec0c37e2eef5704ee541f0e3f11c8124dd0b26d40579", 104, 432),
+    850: (101166, "71b9a43e9059557c1c89b06cf382911d4ebbf7e0d734534964403556eae4fda5", 104, 344),
+}
+# All 128 such headers were compared with the independent SPR tables.
+# This layout applies only to the listed groups, never to an arbitrary gap.
+SENTINEL_ONLY = "TW85_SENTINEL_ONLY"
+SENTINEL_INDICES = (9, 22, 35, 48, 61, 74, 87, 100)
+_SENTINEL_LAYOUT = {
+    **dict.fromkeys((842, 843, 844, 845), (1500, 14)),
+    **dict.fromkeys((847, 848, 849, 850), (1000, 8)),
+    **dict.fromkeys((852, 853, 854, 855), (1000, 11)),
+    **dict.fromkeys((857, 858, 859, 860), (800, 6)),
+}
+R10_BOUNDED_INDICES = {847: 13, 848: 13, 850: 78}
+
+
+def _sentinel_header(gid, index):
+    duration, count = _SENTINEL_LAYOUT[gid]
+    # Raw sound_no fields only. Neither value establishes a battle or audio cue.
+    fields = [0] * (count - 3) + [4, 10006, 0]
+    return {"index": index, "direction": SENTINEL_INDICES.index(index), "action": 12,
+            "duration": duration, "count": count,
+            "frames": [[None, 0, 0, value] for value in fields]}
+
+
+NAMED_GROUPS = {**R6_SENTINEL_GROUPS, **R10_SENTINEL_GROUPS, **R4_NAMED_GROUPS, **R6_NAMED_GROUPS, **R7_NAMED_GROUPS, **R7_EXTRA_NAMED_GROUPS, **R7_PRIOR_NAMED_GROUPS, **R8_NAMED_GROUPS, **R8_EXTRA_NAMED_GROUPS, **R9_NAMED_GROUPS}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 _R6_ROUTE_IDS = {
@@ -708,6 +754,9 @@ _R6_ROUTE_IDS = {
 }
 GROUPS.update({gid: (route, R6_NAMED_GROUPS[gid][0], R6_NAMED_GROUPS[gid][1])
                for route, ids in _R6_ROUTE_IDS.items() for gid in ids})
+GROUPS.update({gid: ("r6b3a2" if gid in (842, 845) else "r6b3a23" if gid == 843 else "r6b3a3",
+                     row[0], row[1]) for gid, row in R6_SENTINEL_GROUPS.items()})
+GROUPS.update({gid: ("r10", row[0], row[1]) for gid, row in R10_SENTINEL_GROUPS.items()})
 GROUPS.update({gid: ("r7", row[0], row[1]) for gid, row in R7_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r7reuse2" if gid <= 1036 else "r7reuse3", row[0], row[1])
                for gid, row in R7_PRIOR_NAMED_GROUPS.items()})
@@ -794,18 +843,22 @@ class LateMotionAssets:
         return matches[0]
 
     def _receipt(self, route):
-        if route not in self._receipts:
-            filename, member, _, _ = ROUTES[route]
+        return self._source_receipt(*ROUTES[route][:2])
+
+    def _source_receipt(self, filename, member):
+        # Different split routes can read the same index. Keep the archive in
+        # the key and leave split and per-frame checks on the selected route.
+        key = filename, member
+        if key not in self._receipts:
             raw = self._archive(filename)._read(member, MAX_INDEX_BYTES)
-            self._receipts[route] = json.loads(raw)
-        return self._receipts[route]
+            self._receipts[key] = json.loads(raw)
+        return self._receipts[key]
 
     def _prior_bitmap_rows(self):
         if self._prior_rows is None:
             rows = {}
             for batch in (3, 4):
-                doc = json.loads(self._archive(R6_PRIOR_INDEX)._read(
-                    f"r6-source-batch-{batch}-receipt.json", MAX_INDEX_BYTES))
+                doc = self._source_receipt(R6_PRIOR_INDEX, f"r6-source-batch-{batch}-receipt.json")
                 for key, meta in doc["motion_bitmaps"].items():
                     if key in rows:
                         raise ValueError("ambiguous prior R6 bitmap receipt")
@@ -828,12 +881,13 @@ class LateMotionAssets:
         return spec, prefix, route
 
     def _color_receipt(self, route):
-        if route not in self._color_receipts:
-            if route == "r6prior":
-                filename, member = R6_PRIOR_INDEX, "r6-color-preview-receipt.json"
-            else:
-                filename = ROUTES[route][0]
-                member = f"{ROUTES[route][3].removeprefix('tw85-')}-color-preview-receipt.json"
+        if route == "r6prior":
+            filename, member = R6_PRIOR_INDEX, "r6-color-preview-receipt.json"
+        else:
+            filename = ROUTES[route][0]
+            member = f"{ROUTES[route][3].removeprefix('tw85-')}-color-preview-receipt.json"
+        key = filename, member
+        if key not in self._color_receipts:
             doc = json.loads(self._archive(filename)._read(member, MAX_INDEX_BYTES))
             if route == "r4":
                 meta = doc["palette"]
@@ -845,8 +899,8 @@ class LateMotionAssets:
                          and doc["native_runtime_palette_verified"] is False)
             if not valid:
                 raise ValueError("candidate palette receipt mismatch")
-            self._color_receipts[route] = doc["images"]
-        return self._color_receipts[route]
+            self._color_receipts[key] = doc["images"]
+        return self._color_receipts[key]
 
     def sequence(self, *, source, source_id, graphic, spr_sha256, sequence_index):
         if source != "hf74" or not isinstance(source_id, str) or not source_id.isascii() or not source_id.isdecimal():
@@ -865,20 +919,43 @@ class LateMotionAssets:
             raise ValueError("private receipt group identity mismatch")
         strict = group["sequences"]
         bounded = group.get("bounded_sequences", [])
-        if any(group.get(k) for k in ("mixed_sequences", "sentinel_sequences", "unresolved_sequences")):
+        if group.get("mixed_sequences") or group.get("unresolved_sequences"):
             raise ValueError("unaccepted incomplete source sequences")
-        sequences = {s["index"]: (s, False) for s in strict}
-        for s in bounded:
-            if s["index"] in sequences:
-                raise ValueError("duplicate bounded sequence")
-            sequences[s["index"]] = s, True
-        if len(sequences) != len(strict) + len(bounded) or set(sequences) != set(range(group["all_source_sequences"])):
+        # R6 omitted the non-drawable headers. R10 retained them explicitly.
+        # Reject every other omission, extra row, or shift of a source index.
+        holes = SENTINEL_INDICES if gid in _SENTINEL_LAYOUT else ()
+        sentinels = group.get("sentinel_sequences", [])
+        if gid in R10_SENTINEL_GROUPS:
+            if sentinels != [_sentinel_header(gid, i) for i in holes]:
+                raise ValueError("sentinel rows differ from R28")
+        elif sentinels:
+            raise ValueError("unexpected sentinel rows")
+        sequences = {}
+        for rows, limited in ((strict, False), (bounded, True)):
+            for item in rows:
+                i = item["index"]
+                if type(i) is not int or i in sequences or i in holes:
+                    raise ValueError("invalid or duplicate source sequence index")
+                sequences[i] = item, limited
+        count = group["all_source_sequences"]
+        if (type(count) is not int or count != len(sequences) + len(holes)
+                or set(sequences).union(holes) != set(range(count))):
             raise ValueError("late motion source sequence inventory mismatch")
         if gid in NAMED_GROUPS:
             _, _, expected_count, expected_frames = NAMED_GROUPS[gid]
-            if (bounded or len(sequences) != expected_count
+            allowed = [R10_BOUNDED_INDICES[gid]] if gid in R10_BOUNDED_INDICES else []
+            if ([item["index"] for item in bounded] != allowed or count != expected_count
                     or sum(len(item[0]["frames"]) for item in sequences.values()) != expected_frames):
                 raise ValueError("named source inventory differs from verified atlas")
+        if sequence_index in holes:
+            header = _sentinel_header(gid, sequence_index)
+            return {"source": source, "source_id": source_id, "graphic": graphic,
+                    "spr_sha256": spr_sha256, "sequence_index": sequence_index,
+                    "scope": SENTINEL_ONLY, "action": header["action"],
+                    "direction": header["direction"], "duration_raw": header["duration"],
+                    "paths": [], "frame_grades": [], "bitmaps": [None] * header["count"],
+                    "source_fields": [f[1:] for f in header["frames"]],
+                    "original_timing_verified": False, "original_palette_verified": False}
         if sequence_index not in sequences:
             raise ValueError("late motion source sequence missing")
         seq, is_bounded = sequences[sequence_index]
@@ -952,10 +1029,11 @@ class LateMotionAssets:
             # exact hf74 group number + digest, not only a graphic or name.
             pointers = {(r["source"], tuple(r["pointer"])) for r in matches[0]["references"]
                         if r["source"] in ("tw85_grid", "tw85_spr")}
+            grade = "BOUNDED_COMPLETE" if gid in R10_SENTINEL_GROUPS else "STRICT_COMPLETE"
             qualified = any(
                 (row["source"], tuple(row["pointer"])) in pointers and any(
                     g["group_index"] == gid and g["graphic"] == graphic
-                    and g["spr_sha256"] == spr_sha256 and g["status"] == "STRICT_COMPLETE"
+                    and g["spr_sha256"] == spr_sha256 and g["status"] == grade
                     for g in row.get("detail", {}).get("visual_reference", {}).get("motion_groups", []))
                 for row in atlas["rows"])
         else:

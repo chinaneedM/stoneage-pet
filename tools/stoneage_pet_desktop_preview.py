@@ -8,7 +8,7 @@ import base64
 import tkinter as tk
 
 from stoneage_pet_private_assets import R123Assets
-from stoneage_pet_late_motion_assets import LateMotionAssets
+from stoneage_pet_late_motion_assets import LateMotionAssets, SENTINEL_ONLY
 from stoneage_pet_preview_timing import preview_timing
 
 
@@ -71,7 +71,27 @@ class DesktopPreview:
             row = plan["roster"]
             self.info.set(f"Slot {row['slot']} / {row['name']} / Lv {row['level']} | " + self.info.get())
 
+    def _select(self, plan, index):
+        if "roster" in plan:
+            return self.assets.reselect_sequence(plan, index)
+        args = {k: plan[k] for k in ("source", "source_id", "graphic", "spr_sha256")}
+        return self.assets.sequence(**args, sequence_index=index)
+
     def load(self, plan):
+        if plan.get("scope") == SENTINEL_ONLY:
+            # A real source header with no drawable frames. Check the binding
+            # even though this path has no read_frame() to do that for us.
+            if plan["paths"] or self._select(plan, plan["sequence_index"]) != plan:
+                raise ValueError("invalid sentinel-only selection")
+            self.clear()
+            self.plan = plan
+            self.sequence_text.set(str(plan["sequence_index"]))
+            slot = f"Slot {plan['roster']['slot']} / " if "roster" in plan else ""
+            self.info.set(
+                f"{slot}{plan['source']} / {plan['source_id']} | action {plan['action']} "
+                f"direction {plan['direction']} | {len(plan['source_fields'])} sentinel positions "
+                f"| raw duration {plan['duration_raw']} | no drawable frames")
+            return
         # Validate timing before replacing the active plan or framebuffer.
         preview_timing(plan, fixed_ms=self.preview_ms, tw10_tick_ms=self.tw10_tick_ms)
         photo = self._decode(plan, 0)
@@ -84,13 +104,10 @@ class DesktopPreview:
             return
         try:
             index = int(self.sequence_text.get())
-            if "roster" in self.plan:
-                self.load(self.assets.reselect_sequence(self.plan, index))
-            else:
-                args = {k: self.plan[k] for k in ("source", "source_id", "graphic", "spr_sha256")}
-                self.load(self.assets.sequence(**args, sequence_index=index))
+            self.load(self._select(self.plan, index))
         except (ValueError, KeyError, OSError, tk.TclError) as exc:
             self.pause()
+            self.sequence_text.set(str(self.plan["sequence_index"]))
             self.info.set(f"Selection refused: {exc}")
 
     def step(self, delta):
@@ -98,12 +115,12 @@ class DesktopPreview:
         self._advance(delta)
 
     def _advance(self, delta):
-        if self.plan is not None:
+        if self.plan is not None and self.timing is not None:
             i = (self.index + delta) % len(self.plan["paths"])
             self._show(self.plan, i, self._decode(self.plan, i))
 
     def play(self):
-        if self.plan is not None and self._pending is None:
+        if self.plan is not None and self.timing is not None and self._pending is None:
             self._pending = self.root.after(self.timing["interval_ms"], self._tick)
 
     def _tick(self):
@@ -126,6 +143,7 @@ class DesktopPreview:
         self._photo = self.plan = None
         self.timing = None
         self.index = 0
+        self.sequence_text.set("0")
         self.info.set("No source selected")
 
     def close(self):

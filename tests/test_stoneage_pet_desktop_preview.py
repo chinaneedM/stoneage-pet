@@ -91,6 +91,7 @@ class DesktopPreviewTest(unittest.TestCase):
                 preview.select_sequence()
                 self.assertIn("Selection refused", preview.info.get())
                 self.assertEqual(preview.plan["sequence_index"], 1)
+                self.assertEqual(preview.sequence_text.get(), "1")
                 self.assertIsNone(preview._pending)
                 self.assertFalse(preview.plan["original_timing_verified"])
                 self.assertFalse(preview.plan["original_palette_verified"])
@@ -110,17 +111,23 @@ class DesktopPreviewTest(unittest.TestCase):
                 return self.rows
             def sequence_for_slot(self, *, slot, source, source_id, spr_sha256, sequence_index):
                 row=next((r for r in self.rows if r["slot"]==slot),None)
-                if row is None or sequence_index not in (0,1):
+                if row is None or sequence_index not in (0,1,9):
                     raise ValueError("invalid fixture selection")
-                return {"source":source,"source_id":source_id,"spr_sha256":spr_sha256,
+                result={"source":source,"source_id":source_id,"spr_sha256":spr_sha256,
                         "graphic":100451 if slot==1 else 100297,"sequence_index":sequence_index,
                         "action":0,"direction":sequence_index,"duration_raw":800,"scope":"SYNTHETIC",
                         "paths":["a","b"],"roster":{**row,"revision":self.revision}}
+                if sequence_index==9:
+                    result.update(scope="TW85_SENTINEL_ONLY",action=12,direction=0,paths=[],
+                                  source_fields=[[0,0,4],[0,0,10006],[0,0,0]])
+                return result
             def read_frame(self,plan,index):
                 if plan["roster"]["revision"]!=self.revision:
                     raise ValueError("stale")
                 return png((255,0,0) if plan["graphic"]==100297 else (0,255,0))
             def reselect_sequence(self,plan,index):
+                if plan["roster"]["revision"]!=self.revision:
+                    raise ValueError("stale")
                 return self.sequence_for_slot(slot=plan["roster"]["slot"],source=plan["source"],
                     source_id=plan["source_id"],spr_sha256=plan["spr_sha256"],sequence_index=index)
             def replace_roster(self,player,templates):
@@ -141,8 +148,31 @@ class DesktopPreviewTest(unittest.TestCase):
         p.select_sequence()
         self.assertEqual(p.plan["direction"],1)
         p.play()
+        p.sequence_text.set("9")
+        p.select_sequence()
+        empty=p.plan
+        self.assertEqual(empty["sequence_index"],9)
+        self.assertIn("no drawable frames",p.info.get())
+        self.assertEqual(p.canvas.itemcget(p.item,"image"),"")
+        self.assertIsNone(p.timing)
+        p.play()
+        p.step(-1)
+        self.assertIsNone(p._pending)
+        self.assertIsNone(p._photo)
+        self.assertEqual(p.index,0)
+        p.sequence_text.set("1")
+        p.select_sequence()
+        self.assertEqual(p.plan["direction"],1)
+        self.assertIsNotNone(p._photo)
+        with self.assertRaisesRegex(ValueError,"sentinel"):
+            p.load({**empty,"source_fields":[]})
+        self.assertEqual(p.plan["sequence_index"],1)
+        p.play()
         p.refresh_roster([{"slot":0,"name":"renamed","level":2,"default":True},
                           {"slot":2,"name":"second","level":1,"default":False}],{}, {0:early,2:early})
+        with self.assertRaisesRegex(ValueError,"stale"):
+            p.load(empty)
+        self.assertEqual(p.sequence_text.get(),"0")
         self.assertIsNone(p.plan)
         self.assertIsNone(p._pending)
         self.assertEqual(p.canvas.itemcget(p.item,"image"),"")
