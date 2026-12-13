@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 金币支线收束 / 捕获个体转生衔接**　[已通过 R3 金币证据收据](evidence/source-screen/recovered25-gold-config-source-r3-receipt.json) · [原始资料生命周期基线](evidence/source-screen/recovered25-source-lifecycle-receipt.json)。#748 双检查通过，候选48字节表结构有42条符合形状的记录，但未合格定位自然加载入口；不添加正金币默认。下一步验收同一已捕获、成长、读档的模板113/变体119个体衔接受控转生，保持等级130与辅助宠、物品输入的测试边界，非自然取得。PET 继续，NPC 未开放。
+
 **2026-12-13 同源金币配置 R2**　[最新 R2 收据](evidence/source-screen/recovered25-gold-config-source-r2-receipt.json) · [实测报告](evidence/source-screen/recovered25-gold-config-source-r2.json)。#747 双检查通过：同源 .data 区内 BATTLEGOLD 字符串与目标指针槽相距 40 字节，实际加载尚未证实。下一步限 R3 表布局和加载入口验证，不能合格则封存，转其他可运行宠物缺口。PET 继续，NPC 未开放。
 
 **2026-12-13 同保存包金币配置 R1**　[原始配置来源收据](evidence/source-screen/recovered25-gold-config-source-r1-receipt.json) · [实测报告](evidence/source-screen/recovered25-gold-config-source-r1.json)。#746 已通过原文件 CRC/SHA 检查；唯一 BATTLEGOLD 数值行 64 = 1，getter 直接读 0x61d088，但自然加载器未执行。下一步限定同源数据指针/加载路径，不将受控值当作官方默认，不改变当前单机结算默认。PET 继续，NPC 未开放。
