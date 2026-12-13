@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. Accepted #790 and #791 bounded original TW10 selector, original frame word/marker gate and clear, actual normal actor queue admission: 644 calls, 100 positions, 90 draw entries and 10 skipped sentinel positions, 8 boundary cases, independently checked artifacts. Next integrate a source-qualified TW10 frame-event playback path into the existing runnable presentation (R123/R66 exact resource hashes and source action/direction), preserving event delivery on invisible positions and separating selected native tick units from modern preview milliseconds. Verify attack completion, audio-event dispatch (no asserted original sound playback), marker and no-draw handling, no duplicate or premature gameplay damage, and roster/save isolation. Do not automatically bind recovered25 command/graphic to TW10 identity; keep native_action_code null until same-carrier evidence. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
+  "next": "PET only. Accepted #793 explicit source-qualified TW10 attack one-shot events in native desktop/roster preview, actual 8 directions and 64 playback framebuffer matches; 12 native one-shot cases and 83 positions including 10 invisible independently compared, persistent state/save unchanged. Next prioritize connecting actual settled battle events and visible action/hit/completion presentation without duplicate settlement: resolve a same-carrier recovered25 native selector/resource link from admitted source or a TW10-qualified battle data path; if unavailable, implement explicit labeled reconstructed presentation with source qualification, no false original binding. Preserve native_action_code null for recovered25 until same-carrier evidence; actual sound output and original millisecond/palette/Windows/live game remain open. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4252,6 +4252,136 @@
     "original_game_playback": false,
     "actual_screen_draw": false,
     "actual_audio_output": false,
+    "original_tick_milliseconds_verified": false,
+    "recovered25_same_deployment_verified": false,
+    "official_pet_identity_verified": false,
+    "npc_locked": true
+  },
+  "tw10_event_preview_integration_r1": {
+    "date": "2026-12-13",
+    "status": "ACCEPTED_ACTUAL_PRIVATE_SOURCE_TK_ONE_SHOT_EVENT_PREVIEW",
+    "pr": 793,
+    "accepted_head": "25cf9c496660448e2804da912f77b699ce2a37f9",
+    "accepted_merge": "e9b30ab5141b281e6d4d62065f1ceaec82ef4144",
+    "tree": "7445c56b18d2643d5920ee83a9c0ea64a511fb5e",
+    "head_to_merge_changed_files": 0,
+    "exact_merge_push_runs": 0,
+    "checks": [
+      {
+        "run": 49127974415,
+        "job": 151124120990,
+        "conclusion": "success"
+      },
+      {
+        "run": 49127974523,
+        "job": 151124121386,
+        "conclusion": "success"
+      },
+      {
+        "run": 49127974437,
+        "job": 151124121498,
+        "conclusion": "success"
+      },
+      {
+        "run": 49127974381,
+        "job": 151124120252,
+        "conclusion": "success",
+        "desktop_tests": 6,
+        "new_tests": 3
+      },
+      {
+        "run": 49127974434,
+        "job": 151124121022,
+        "conclusion": "success"
+      }
+    ],
+    "public_bundle": {
+      "artifact_id": 16681389578,
+      "zip_bytes": 153035,
+      "zip_sha256": "1ade279c33b7c1686bab39d8ea652c9df6efa79d1de742302405eeccc8285212",
+      "independently_downloaded": true,
+      "crc_verified": true,
+      "manifest_files": 21,
+      "all_file_size_sha256_git_blob_verified": true
+    },
+    "code": {
+      "provider": "0f6e385ef62580b17f3a58c13cbed01635ab70e1",
+      "timing": "77b448ca25f8b2947ccefae31d4828d298a0aa0b",
+      "desktop": "18f597208820701c43c9a4232bc6c33575e8d52b",
+      "roster_provider": "1871479abd23a3be9d9b9dbe484df8420fe1d0da",
+      "atlas_lock": "c117b3fb3b7e0001a98029c53b7667ebe8839e8f",
+      "cli_lock": "4916a9c33f9b8be6e67ecdbbf77aad64db8c2686",
+      "maintenance_lock": "506fb4dcab7b2de580d92d2f3a248ebba6019325"
+    },
+    "private_replay": {
+      "tool": "tools/pet_tw10_event_preview_acceptance.py",
+      "tool_blob": "6652186b1f2e38a15a70eac3fd992b2a5246902f",
+      "tool_sha256": "e59a9139ab496815a21ad245c581ccc53e0a49260245b06cd2caf25e14266be6",
+      "report": "evidence/source-screen/tw10-event-preview-acceptance-r1.json",
+      "report_blob": "b4d57471813da0ab0d59b4eea72563778e7f2fd7",
+      "report_sha256": "1667ff5e414adf204be982c72ff33edd16fe7a5b3f0afc2d8bd4fa847c3379b7",
+      "exact_script_executed": true,
+      "original_zip_crc_and_hash_verified": true,
+      "source_archive_sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+      "native_artifact_id": 16681845593,
+      "native_zip_sha256": "8637893990dbb51de57266c438b8fc71a8daf75f42e1d2209f4586af34975425",
+      "environment": "Local Python 3.13/Tk 8.6.16/Xvfb 1280x800x24; actual private PNG in-memory framebuffer comparisons; no private pixels written or uploaded"
+    },
+    "actual_ui": {
+      "actual_framebuffer_event_positions": 64,
+      "actual_framebuffer_total_including_load": 72,
+      "bad_bindings_refused": 3,
+      "completions": 8,
+      "cross_carrier_native_mapping_claimed": false,
+      "directions": 8,
+      "distinct_owned_slots_previewed": 2,
+      "interval_ms": 12,
+      "markers": 8,
+      "pause_stops_delayed_events": true,
+      "roster_state_and_save_unchanged": true,
+      "sounds": 16,
+      "stale_roster_rejected": true,
+      "user_tick_ms": 2
+    },
+    "native_compare": {
+      "cases": 12,
+      "completions": 12,
+      "draw": 73,
+      "invisible": 10,
+      "markers": 10,
+      "per_group": {
+        "100102": {
+          "completions": 2,
+          "draw": 1,
+          "invisible": 2,
+          "markers": 0,
+          "positions": 3,
+          "sounds": 0
+        },
+        "100297": {
+          "completions": 9,
+          "draw": 72,
+          "invisible": 0,
+          "markers": 9,
+          "positions": 72,
+          "sounds": 18
+        },
+        "100410": {
+          "completions": 1,
+          "draw": 0,
+          "invisible": 8,
+          "markers": 1,
+          "positions": 8,
+          "sounds": 1
+        }
+      },
+      "positions": 83,
+      "sounds": 19
+    },
+    "qualification": "Explicit R123/R66 100297 source-qualified one-shot attack event preview only; actual R123 8 directions and 64 playback framebuffers. Pure event scheduler compares three native source groups including 10 invisible positions; only 100297 is admitted in R123 provider. No automatic cross-carrier mapping or battle damage changes. Actual controlled persistent roster/save remained byte-identical. UI is modern centered preview, 2 ms user tick and 12 ms interval chosen for test, not original wall-clock. Sound IDs annotated, not actual audio output. No original game, Windows, original runtime palette, official species identity or module completion.",
+    "original_game_playback": false,
+    "actual_audio_output": false,
+    "original_palette_verified": false,
     "original_tick_milliseconds_verified": false,
     "recovered25_same_deployment_verified": false,
     "official_pet_identity_verified": false,
