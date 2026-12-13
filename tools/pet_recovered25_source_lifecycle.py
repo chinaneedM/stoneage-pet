@@ -236,7 +236,84 @@ def post_rebirth_growth(coordinator, session, stack, battle, common):
             "controlled_rebirth_inputs":True,"natural_eligibility_verified":False}
 
 
-def run(archive, exe, *, rebirth_stage=False, reentry_stage=False):
+def source_reward_progression(coordinator, session, stack, archive, exe):
+    """Reuse source-grant and shared growth to remove direct level/helper overrides.
+
+    The initial gate flags and EXP awards remain explicit controlled inputs.
+    No natural quest completion, item reward delivery or level-130 combat claim.
+    """
+    from tools.pet_recovered25_quest_grant_candidate import (
+        apply_ordered_source_gate_candidate, fixture_flags, REWARD_META,
+    )
+    from tools.pet_recovered25_starter_new_game_candidate import SourceStarterMasters
+    from tools.pet_recovered25_reward_rebirth_progression_probe import grow
+    from tools.pet_recovered25_rebirth_base_projection import apply_rebirth_with_base_projection
+    from tools.pet_recovered25_rebirth_shared_session import EVENT_71
+    from tools.stoneage_local_runtime_core import encode_local_runtime_session
+
+    target=session.player_state.pets[PetSlot(0)]
+    assert target.state["level"]==2 and target.template_id.value==113
+    assert target.variant_id.value==119
+    original=encode_local_runtime_session(session)
+    masters=SourceStarterMasters.load(archive,exe,additional_status_templates=(718,))
+    assert masters.exp.values==stack.exp_runtime.values
+    assert masters.templates.templates[113]==stack.enemybase_runtime.templates[113]
+    birth=EnemyBirthRolls(1,(0,0,0,0),(0,1,2,3,0,1,2,3,0,1))
+    # The earlier battle fixture uses a generic character name; bind the
+    # explicit local owner consistently before using the source-grant adapter.
+    named=replace(session,player_state=replace(session.player_state,
+        character=PlayerState(MappingProxyType({**session.player_state.character.fields,
+                                                "name":OWNER["name"]}))))
+    ready=replace(named,world_flags=named.world_flags|fixture_flags({4,69},{70}))
+    granted,helper=apply_ordered_source_gate_candidate(ready,masters=masters,owner=OWNER,
+                                                        roll_factory=lambda _:birth)
+    assert (helper.variant_id.value,helper.template_id.value,helper.slot.value)==(1479,718,1)
+    assert helper.state["level"]==1 and helper.state[REWARD_META]["source_initial_status_loaded"]
+    assert granted.player_state.pets[PetSlot(0)]==target
+    assert granted.player_state.inventory==session.player_state.inventory
+    coordinator.save_game("source-helper-granted",granted)
+    starting=coordinator.continue_game("source-helper-granted")
+    assert starting.player_state.pets==granted.player_state.pets
+    session130,target_awards=grow(starting,PetSlot(0),130,masters.exp)
+    helper78,helper_awards=grow(session130,PetSlot(1),78,masters.exp)
+    args=dict(owner=OWNER,enemybase_runtime=masters.templates,exp_runtime=masters.exp,
+              offsets=(0,0,0,0),destinations=(0,1,2,3,0,1,2,3,0,1),
+              pre_equipment_only=True)
+    refused,result,trace=apply_rebirth_with_base_projection(helper78,**args)
+    assert result==0 and not trace and refused==helper78
+    eligible,last_award=grow(helper78,PetSlot(1),79,masters.exp)
+    assert len(target_awards)==128 and len(helper_awards)+len(last_award)==78
+    assert eligible.player_state.pets[PetSlot(0)].growth.alloc_point==target.growth.alloc_point
+    assert eligible.player_state.pets[PetSlot(1)].state[REWARD_META]==helper.state[REWARD_META]
+    coordinator.save_game("source-helper-eligible",eligible)
+    eligible=coordinator.continue_game("source-helper-eligible")
+    before=encode_local_runtime_session(eligible)
+    reborn,result,trace=apply_rebirth_with_base_projection(eligible,**args)
+    assert result==1 and encode_local_runtime_session(eligible)==before
+    assert set(reborn.player_state.pets)=={PetSlot(0)} and EVENT_71 in reborn.world_flags
+    new=reborn.player_state.pets[PetSlot(0)]
+    assert (new.variant_id,new.template_id,new.skills)==(target.variant_id,target.template_id,target.skills)
+    assert new.state[META]["count"]==1 and new.state["level"]==1
+    coordinator.save_game("source-helper-reborn",reborn)
+    restored=coordinator.continue_game("source-helper-reborn")
+    assert encode_local_runtime_session(restored)==encode_local_runtime_session(reborn)
+    assert encode_local_runtime_session(coordinator.continue_game("source-helper-eligible"))==before
+    assert encode_local_runtime_session(session)==original
+    return {"target_template":113,"target_variant":119,"source_helper_template":718,
+            "source_helper_variant":1479,"target_levels_earned":len(target_awards),
+            "helper_levels_earned":len(helper_awards)+len(last_award),
+            "target_controlled_award_sum":sum(target_awards),
+            "helper_controlled_award_sum":sum(helper_awards)+sum(last_award),
+            "helper78_refused":True,"helper79_consumed":True,"rebirth_count":1,
+            "reborn_level":1,"save_reload_verified":True,"prior_save_unchanged":True,
+            "direct_level_overrides":False,"manual_helper_construction":False,
+            "controlled_gate_flags":True,"controlled_exp_awards":True,
+            "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":False}
+
+
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False):
+    if reward_stage:
+        reentry_stage=True
     if reentry_stage:
         rebirth_stage=True
     assert digest(archive) == ARCHIVE_SHA
@@ -420,7 +497,9 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False):
         assert not original.player_state.pets
         bridge = rebirth_bridge(coordinator,resumed,stack) if rebirth_stage else None
         reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common) if reentry_stage else None
-    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1"),
+        reward = source_reward_progression(coordinator,resumed,stack,archive,exe) if reward_stage else None
+    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r4" if reward_stage else ("stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1")),
+        **({"source_reward_progression":reward} if reward_stage else {}),
         **({"post_rebirth_growth":reentry} if reentry_stage else {}),
         **({"rebirth_bridge":bridge} if rebirth_stage else {}),
         archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
@@ -443,5 +522,6 @@ if __name__ == "__main__":
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--rebirth-stage",action="store_true")
     parser.add_argument("--reentry-stage",action="store_true")
+    parser.add_argument("--reward-stage",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage),sort_keys=True))
+    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,reward_stage=args.reward_stage),sort_keys=True))
