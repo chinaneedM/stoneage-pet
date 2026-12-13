@@ -90,6 +90,81 @@ def archived(revision):
     return receipt, report
 
 
+def expected_profiles(controls):
+    """Use the earlier independent R9 observations, never the R2 predictions."""
+    profiles = {}
+    for row in controls["cases"]:
+        if row["actor"] != 7:
+            continue
+        kind = row["variant"]
+        fields = {str(i): row["fixed_numeric_inputs"][str(i)] for i in range(12, 17)}
+        limit = {"baseline": 32, "higher_stats": 45}[kind]
+        assert [v["after"] for v in row["changed_words"] if v["offset"] == 8104] == [limit]
+        for tag, hp in (("low", 20), ("equal", limit), ("one_over", limit + 1), ("high", 500)):
+            profiles[kind + "_" + tag] = dict(inputs={**fields, "10": hp},
+                                               selectors=[0, 4, -1] if tag == "low" else [-1])
+        if kind == "baseline":
+            for key in ("12", "13", "14", "15"):
+                profiles["only_" + key] = dict(inputs={key: fields[key]}, selectors=[-1])
+    return profiles
+
+
+def replay_numeric(report, caller, controls, prior):
+    profiles = expected_profiles(controls)
+    assert report["profiles"] == profiles
+    live = {r["key"]: r for r in caller["cases"] if not r["returned"]}
+    previous = {(r["key"], r["selector"]): r for r in prior["cases"]}
+    target = {(label, s, key) for label, p in profiles.items() for s in p["selectors"] for key in live}
+    cases = report["cases"]
+    assert len(cases) == len(target) == 288
+    assert {(r["profile"], r["selector"], r["key"]) for r in cases} == target
+    traces = report["actor_write_traces"]
+    assert set(traces) == {r["write_trace"] for r in cases}
+    assert all(sha256(json.dumps(v, separators=(",", ":")).encode()) == k for k, v in traces.items())
+    assert report["status_call"] == prior["status_call"] == 5368494
+    assert report["caller_return"] == prior["caller_return"] == 5368482
+
+    # The two write counts and the observed HP differ independently. In particular,
+    # only_13 has no extra writes but still retains nonzero HP.
+    isolated = {"only_12": (0, ()), "only_13": (20, ()),
+                "only_14": (7, (8128,)), "only_15": (5, (8132,))}
+    for sample in cases:
+        key, label, selector = sample["key"], sample["profile"], sample["selector"]
+        values = profiles[label]["inputs"]
+        row, first = live[key], previous[key, selector]
+        body, start = rebuild(row, selector, {int(k): v for k, v in values.items()})
+
+        def read(offset):
+            return struct.unpack_from("<i", body, start + offset)[0]
+
+        assert sample["checks_passed"] is True and sample["global_writes"] == 22
+        assert sha256(body) == sample["entry_sha256"], (label, key, selector, "entry")
+        assert read(44) == sample["hp_in"] == values.get("10", 500)
+        assert sample["gold_before"] == row["controlled_gold9"]
+        assert sample["gold_entry"] == read(40) == row["gold_record_after"]
+        assert sample["pending_exp"] == read(8360) == row["pending_exp77"]
+        writes = traces[sample["write_trace"]]
+        assert len(writes) == sample["actor_writes"]
+        if label in isolated:
+            limit, extra = isolated[label]
+        else:
+            limit = 32 if label.startswith("baseline_") else 45
+            extra = (8128, 8132)
+        offsets = Counter(w[0] for w in prior["actor_write_traces"][first["write_trace"]])
+        assert Counter(w[0] for w in writes) == offsets + Counter(extra)
+        for offset, before, after in writes:
+            assert 0 <= offset < 9380 and offset % 4 == 0 and read(offset) == before
+            struct.pack_into("<i", body, start + offset, after)
+        assert sha256(body) == sample["after_sha256"], (label, key, selector, "result")
+        assert read(44) == sample["hp_out"] == min(sample["hp_in"], limit)
+        assert read(8104) == sample["work13"] == limit
+        assert read(40) == sample["gold_after"] == sample["gold_entry"]
+        assert read(8360) == sample["pending_exp"] and read(236) == sample["exp"] == 0
+        assert read(352) == selector
+        for field in ("field87_sites", "return_observed", "return_value", "slots", "boundary"):
+            assert sample[field] == first[field], (label, key, selector, field)
+
+
 class PayoutComplianceArchive(unittest.TestCase):
     def setUp(self):
         if not __debug__:
@@ -104,9 +179,14 @@ class PayoutComplianceArchive(unittest.TestCase):
         caller = json.loads(self.caller)
         self.assertEqual(caller["exe_sha256"], report["source_member_sha256"])
         replay(report, caller, json.loads(self.controls))
+        self.check_caller_delta(receipt)
+
+    def check_caller_delta(self, receipt):
         # The acquisition page changed. Retain only that delta and prove
         # the entire second report can be reconstructed byte for byte.
         delta = receipt["caller_archive_delta"]
+        self.assertTrue(delta["all_other_fields_identical"])
+        caller = json.loads(self.caller)
         page, = caller["source"]["pages"]
         page.update(bytes=delta["source_pages_0_bytes"], sha256=delta["source_pages_0_sha256"])
         fresh = (json.dumps(caller, sort_keys=True) + "\n").encode()
@@ -134,3 +214,57 @@ class PayoutComplianceArchive(unittest.TestCase):
                 report["actor_write_traces"][row["write_trace"]][0][2] += 1
             with self.subTest(fault=fault), self.assertRaises(AssertionError):
                 replay(report, json.loads(self.caller), json.loads(self.controls))
+
+    def test_288_paired_numeric_controls(self):
+        receipt, report = archived("r2")
+        prior_receipt, prior = archived("r1")
+        self.assertEqual(report["caller_sha256"], sha256(self.caller))
+        self.assertEqual(report["control_sha256"], sha256(self.controls))
+        self.assertEqual(report["prior_r1_sha256"], prior_receipt["raw_sha256"])
+        self.assertEqual(report["source_member_sha256"], prior["source_member_sha256"])
+        for field in ("raw_bytes", "raw_sha256", "raw_git_blob"):
+            self.assertEqual(receipt["prior_r1_rerun"][field], prior_receipt[field])
+        caller = json.loads(self.caller)
+        self.check_caller_delta(receipt)
+        replay_numeric(report, caller, json.loads(self.controls), prior)
+        cases = report["cases"]
+        self.assertEqual(len(cases), receipt["whole_actor_arrays_rebuilt"])
+        self.assertEqual(len(report["profiles"]), receipt["profiles"])
+        self.assertEqual(len({r["key"] for r in cases}), receipt["live_callers"])
+        self.assertEqual(sum(r["actor_writes"] for r in cases), receipt["actor_writes_replayed"])
+        self.assertEqual(receipt["controls"], {
+            "no_selection_returned": sum(r["return_observed"] for r in cases),
+            "first_empty_stopped": sum(r["slots"] == [0] for r in cases),
+            "last_empty_stopped": sum(r["slots"] == [4] for r in cases),
+        })
+        observed = receipt["observed_hp"]
+        for name in ("baseline", "higher_stats"):
+            pairs = {(r["hp_in"], r["hp_out"]) for r in cases if r["profile"].startswith(name + "_")}
+            self.assertEqual(observed[name], [list(pair) for pair in sorted(pairs)])
+        self.assertEqual(observed["input_500_one_field"], {
+            r["profile"][5:]: r["hp_out"] for r in cases if r["profile"].startswith("only_")
+        })
+
+    def test_numeric_rejects_incomplete_pairs_and_false_outcomes(self):
+        _, prior = archived("r1")
+        for fault in ("duplicate", "profile", "hp", "limit", "writes", "boundary", "gold",
+                      "pending", "exp", "slot", "entry", "after", "guard"):
+            _, report = archived("r2")
+            row = report["cases"][0]
+            if fault == "duplicate":
+                report["cases"][-1] = row
+            elif fault == "profile":
+                report["profiles"][row["profile"]]["inputs"]["12"] += 1
+            elif fault == "writes":
+                report["actor_write_traces"][row["write_trace"]][0][2] += 1
+            else:
+                field, value = {
+                    "hp": ("hp_out", 0), "limit": ("work13", 20), "gold": ("gold_after", 1),
+                    "boundary": ("boundary", []), "slot": ("slots", []),
+                    "pending": ("pending_exp", 1), "exp": ("exp", 1),
+                    "entry": ("entry_sha256", ""), "after": ("after_sha256", ""),
+                    "guard": ("checks_passed", False),
+                }[fault]
+                row[field] = value
+            with self.subTest(fault=fault), self.assertRaises(AssertionError):
+                replay_numeric(report, json.loads(self.caller), json.loads(self.controls), prior)

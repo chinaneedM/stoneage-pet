@@ -2,11 +2,13 @@
 
 ## Compact continuation
 
-**2026-12-13 复审补验**　[宠物模块复审与下一步验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [项目恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md) · [已验收的宠物模块节点 #732](evidence/source-screen/recovered25-native-player-compliance-r9-receipt.json) · [战后结算调用记录](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json)
+**2026-12-13 战后结算复验**　[最新收据及下一步](evidence/source-screen/recovered25-payout-compliance-r2-receipt.json) · [同一角色的 54 组对照](evidence/source-screen/recovered25-payout-compliance-r1-receipt.json) · [复审与验收建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [项目恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
 
-已用合成样本验证一次结算、失败重试和跨进程读档。R6 的 18 次金币写入中，5 次余额增加、11 次不变、2 次减少。详见复审第六节。
+在 [R6 战后结算记录](evidence/source-screen/recovered25-native-getexpgold-entry-r6.json) 的 18 个金币写入样本中，5 次余额增加、11 次不变、2 次减少。沿用这些样本继续执行，字段 87 设为 -1 时可以返回原调用处，选中首尾空栏时在读取无效角色前停止。两种情况均未执行后续状态发送。另有合成样本验证一次结算、失败重试和跨进程读档，详见复审第六节。
 
-恢复时先核对近期主线提交、待验收改动和最新实质收据。下方旧记录各自保留当时的 NEXT。若有更新，以远端已验收的后续收据为准。当前六组空栏对照在整数 87 取 -1 时正常返回，取 0 或 4 时保留空栏读取止点。仍待验证同一战斗中的真实结算调用和该字段的原始初值。PET 继续，NPC 未开放。
+原测试缺少基础属性，生命值由 500 降到 0。[补入两组受控属性](evidence/source-screen/recovered25-native-player-compliance-r9-receipt.json) 后，500 分别降到 32 和 45，20 均保持不变。288 组对照复用上述 18 个样本。可离线运行 `python -m unittest discover -s tests -p test_pet_payout_compliance.py` 核对两轮记录。实际初始化、有效宠物归属、状态发送和完整奖励到账仍待核验。
+
+恢复时先核对远端近期主线、待验收改动和最新实质收据。旧记录保留各自当时的 NEXT。下一步先核实字段 87 的同版本初值和有效栏位，缺少证据时保留未知。PET 继续，NPC 未开放。
 
 本次目录验算只合并重复的整数增量，所有组合仍按原出现次数累计。对照基线 6b4e7ea 的 266 次调用，119,846 条面板及其计数逐项一致。这项提速不增加历史认证范围。
 
