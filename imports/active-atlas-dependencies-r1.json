@@ -1404,6 +1404,12 @@
         "git_blob_sha": "dd67663bb177daee2ff77041ffd5331be7f9104e",
         "bytes": 9821,
         "role": "PINNED_RUNTIME_ROSTER_TEST_INPUT"
+      },
+      {
+        "path": "research/recovered/STONEAGE-TW10-ANIMATION-SELECTOR-R101.json",
+        "git_blob_sha": "4623037e3ef703ae7bf81acc9a5ba35eaa587517",
+        "bytes": 15620,
+        "role": "PINNED_NATIVE_COUNTDOWN_RECEIPT"
       }
     ]
   },
@@ -1420,8 +1426,8 @@
     },
     {
       "path": "tests/test_stoneage_pet_offline_atlas.py",
-      "git_blob_sha": "2b0bb1f75190ef234f9a055235b3964b89db1ba4",
-      "bytes": 46574
+      "git_blob_sha": "90e7c265dbaf6b8fa702c5ef5fa47da1d18651e2",
+      "bytes": 51030
     },
     {
       "path": "tools/stoneage_pet_private_assets.py",
@@ -1430,8 +1436,8 @@
     },
     {
       "path": "tools/stoneage_pet_desktop_preview.py",
-      "git_blob_sha": "1337c64eb9d712d1efbb58bad7aeb4c1d1629089",
-      "bytes": 8267
+      "git_blob_sha": "715e3f1638be059c4eefe98781f1b45b0680e80d",
+      "bytes": 9417
     },
     {
       "path": "tools/stoneage_pet_late_motion_assets.py",
@@ -1445,13 +1451,23 @@
     },
     {
       "path": "tools/stoneage_pet_roster_session.py",
-      "git_blob_sha": "7488aeebdb071a67e04391b3e890ace8e8316c3d",
-      "bytes": 12012
+      "git_blob_sha": "19cc3bbdadb8c45e9d32a00a3a71d63c1cb759fb",
+      "bytes": 12846
     },
     {
       "path": "tools/stoneage_pet_roster_session_acceptance.py",
       "git_blob_sha": "033ee1a43e42c64d8a2d94f8036e45c07cf1e808",
       "bytes": 7788
+    },
+    {
+      "path": "tools/stoneage_pet_preview_timing.py",
+      "git_blob_sha": "b552774e49c12c3859c8d16ec3f2836ebf7d645f",
+      "bytes": 1952
+    },
+    {
+      "path": "tools/stoneage_pet_presentation_events.py",
+      "git_blob_sha": "ed0fa92edec48339509ee365697a1aabac412ff6",
+      "bytes": 3027
     }
   ],
   "profile_supersessions": [
@@ -1483,11 +1499,11 @@
   "expected": {
     "manifest_sources": 98,
     "tw10_profiles": 124,
-    "pinned_archive_files": 233,
-    "active_code_files": 9,
+    "pinned_archive_files": 234,
+    "active_code_files": 11,
     "atlas_source_positions": 5924,
     "official_species_count": null
   },
-  "archive_bytes": 20415564,
+  "archive_bytes": 20431184,
   "policy": "Frozen archive inputs referenced by exact SHA; no permanent second copy or private asset upload. Test stage is temporary. Authority unchanged until separately accepted."
 }
