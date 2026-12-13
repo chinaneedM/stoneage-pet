@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 同保存包金币配置 R1**　[原始配置来源收据](evidence/source-screen/recovered25-gold-config-source-r1-receipt.json) · [实测报告](evidence/source-screen/recovered25-gold-config-source-r1.json)。#746 已通过原文件 CRC/SHA 检查；唯一 BATTLEGOLD 数值行 64 = 1，getter 直接读 0x61d088，但自然加载器未执行。下一步限定同源数据指针/加载路径，不将受控值当作官方默认，不改变当前单机结算默认。PET 继续，NPC 未开放。
+
 **2026-12-13 金币、掉落物和宠物经验联合结算**　[最新 R6 收据及下一步](evidence/source-screen/local-pet-lifecycle-r6-receipt.json) · [主仓联合用例 #836](https://github.com/chinaneedM/stoneage-rebuild/pull/836)。受控两敌战斗中偷窃扣除 100 金币，击杀另一个敌人后待结 100 宠物经验和物品 501，结算得余额 900、物品入栏 6、宠物升一级；失败写档、重试及重新读取通过。主仓合并后 319 项测试通过。合成数据不是原版奖励；正金币仍须区分 stable-descendant 基础规则与 Recovered25 受控配置，不擅自补值。PET 继续，NPC 未开放。
 
 **2026-12-13 同一宠物的结算与重读**　[最新收据和下一步](evidence/source-screen/local-pet-lifecycle-r5-receipt.json) · [经验与存档说明](https://github.com/chinaneedM/stoneage-rebuild/blob/a3980811905279c36ef12f725d32e5810ff058de/docs/LOCAL-RUNTIME-SAVE-R1.md) · [状态调用前的实测](evidence/source-screen/recovered25-payout-status-inputs-r4-receipt.json) · [复审建议](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [恢复协议](https://github.com/chinaneedM/stoneage-rebuild/blob/main/docs/PROJECT-CONTINUITY-PROTOCOL-R2.md)
