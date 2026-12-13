@@ -12,7 +12,7 @@ from pathlib import Path
 from types import MappingProxyType
 import tkinter as tk
 
-from stoneage_pet_offline_atlas import payload, runtime_visual_reference
+from stoneage_pet_offline_atlas import payload, runtime_visual_reference, runtime_roster_visual_references
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets
 from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
@@ -176,6 +176,7 @@ class ControlledRosterSession:
         for pet in candidate.pets.values():
             if pet.template_id.value not in VARIANTS or VARIANTS[pet.template_id.value]!=pet.variant_id.value:
                 raise ValueError("unsupported fixture save pet")
+        runtime_roster_visual_references(self.atlas,source_version="recovered25",player=candidate,templates=self.templates)
         self.player=candidate
 
 
@@ -186,6 +187,7 @@ def make_window(root, session, providers, **options):
     controls=tk.Frame(root)
     controls.pack()
     def transition(fn):
+        old=session.player
         try:
             slot=panel.plan["roster"]["slot"] if panel.plan else 0
             fn(slot)
@@ -193,6 +195,7 @@ def make_window(root, session, providers, **options):
             if PetSlot(slot) in session.player.pets:
                 panel.select_slot(slot)
         except (ValueError,KeyError,OSError) as exc:
+            session.player=old
             panel.info.set(f"Controlled operation refused: {exc}")
     for label,fn in (
         ("Controlled +1 EXP",session.award_one),("Remove selected",session.remove),
