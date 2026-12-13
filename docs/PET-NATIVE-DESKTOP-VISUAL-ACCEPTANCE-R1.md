@@ -19,3 +19,13 @@ python tools/stoneage_pet_desktop_preview.py /path/to/StoneAge-PET-R123-WAYI-Eve
 ```
 
 Use Previous / Next, Play / Pause and Select sequence. The status shows raw source duration and the independent modern preview interval. This is a developer acceptance utility, not the integrated game or a packaged Windows executable.
+
+## Six residual TW85 motion providers
+
+The desktop utility also accepts an owner-local directory containing the pinned R5/R10 splits. For group 414 (graphic 100451):
+
+```sh
+python tools/stoneage_pet_desktop_preview.py /path/to/private-splits --source hf74 --source-id 414 --graphic 100451 --spr-sha256 01b99009142ed6ddecdc467a324ee89b4ea5b28dfe7a8b488b8dee8a3c0d6df6
+```
+
+Six admitted groups: 15, 18, 364, 395, 414, 417. The R4-derived route requires R5 Part 1 and Part 4; the R10 route requires R10 Index and Assets 1. Each archive is SHA-256/length pinned and opened only when needed. Display remains a grayscale index preview. Group 364 sequence 0 contains the historically bounded canvas; it is refused unless `--allow-bounded` is given. Original timing, palette, offsets and mixed25 deployment identity remain unverified.
