@@ -308,6 +308,61 @@ def model_resource_index(rows, data, direct_index):
         "official_identity_closures":0}
 
 
+def cross_carrier_candidates(rows, resources):
+    """Exact segment and literal label join; do not take transitive closure.
+
+    A CN50 record may reference several segments and a TW85 grid position
+    may reference multiple candidates. Preserve the actual shared hash on
+    each edge. Matching labels add evidence, not official identity.
+    """
+    from collections import defaultdict, Counter
+    def carrier(i):
+        s=rows[i]["source"]
+        return "tw85" if s in ("tw85_spr","tw85_grid") else s
+    pairs=defaultdict(set)
+    intersections=Counter()
+    for digest, group in resources["resource_groups"].items():
+        ids=sorted({e["row"] for e in group["edges"]})
+        by_carrier=defaultdict(list)
+        for i in ids:
+            by_carrier[carrier(i)].append(i)
+        keys=sorted(by_carrier)
+        for n,a in enumerate(keys):
+            for b in keys[n+1:]:
+                intersections[a+":"+b]+=1
+                for i in by_carrier[a]:
+                    for j in by_carrier[b]:
+                        pairs[tuple(sorted((i,j)))].add(digest)
+    matches=defaultdict(list)
+    grade_counts=Counter()
+    pair_counts=defaultdict(Counter)
+    for (i,j), hashes in sorted(pairs.items()):
+        shared_names=sorted((set(rows[i]["labels"]) & set(rows[j]["labels"]))-{""})
+        grade="EXACT_SEGMENT_AND_LITERAL_NAME" if shared_names else "EXACT_SEGMENT_NAME_UNRESOLVED"
+        key=":".join(sorted((carrier(i),carrier(j))))
+        grade_counts[grade]+=1
+        pair_counts[key][grade]+=1
+        matches[str(i)].append({"row":j,"grade":grade,"shared_sha256":sorted(hashes),"shared_names":shared_names})
+        matches[str(j)].append({"row":i,"grade":grade,"shared_sha256":sorted(hashes),"shared_names":shared_names})
+    census={}
+    for s in ("tw10","cn50","tw85_grid","tw85_spr"):
+        ids=[i for i,r in enumerate(rows) if r["source"]==s]
+        with_edges=[i for i in ids if str(i) in matches]
+        with_name=[i for i in with_edges if any(x["grade"]=="EXACT_SEGMENT_AND_LITERAL_NAME" for x in matches[str(i)])]
+        multiple=[i for i in with_name if len({(carrier(x["row"]),tuple(x["shared_names"]))
+                   for x in matches[str(i)] if x["shared_names"]})>1]
+        census[s]={"positions":len(ids),"positions_with_cross_carrier_bytes":len(with_edges),
+                   "positions_with_name_and_bytes":len(with_name),
+                   "positions_with_multiple_named_carrier_label_sets":len(multiple)}
+    return {"schema":"stoneage.pet.atlas_cross_carrier_candidates.r1",
+            "scope":"Pairwise shared segment bytes and exact literal names; no transitive merge or inferred fields.",
+            "distinct_shared_hashes_by_carrier_pair":dict(sorted(intersections.items())),
+            "candidate_pair_counts_by_grade":dict(sorted(grade_counts.items())),
+            "candidate_pair_counts_by_carrier_pair":{k:dict(sorted(v.items())) for k,v in sorted(pair_counts.items())},
+            "source_position_census":census,"candidate_edges":dict(matches),
+            "official_species_count":None,"official_identity_closures":0}
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
@@ -343,10 +398,12 @@ def payload():
         profiles[profile["profile_id"]] = {"path": path, "git_blob": current_blob, "historical_audit_git_blob": audit_blob, "profile": profile}
     late = late_profiles(rows, data)
     identity = model_identity_index(rows)
+    resources = model_resource_index(rows,data,identity)
     return {
         "late_profiles": late,
         "model_identity_index": identity,
-        "model_resource_index": model_resource_index(rows,data,identity),
+        "model_resource_index": resources,
+        "cross_carrier_candidates": cross_carrier_candidates(rows,resources),
         "profiles": profiles,
         "schema": "stoneage.pet.offline_source_atlas.r1",
         "summary": lookup.summary(rows),
@@ -383,7 +440,7 @@ function json(parent,title,value){if(value===undefined||value===null)return;make
 function label(r){return r.labels.join(" / ")||"（无名称，保留来源位置）";}
 for(const [k,v] of Object.entries(d.summary.by_source)){const o=make("option",k+" · "+v,el("source"));o.value=k;}
 el("summary").textContent=d.summary.source_record_occurrences+" 个来源位置 · "+d.summary.literal_labels+" 个不同字面 · 官服正式物种数未知";
-const mi=d.model_identity_index, mr=d.model_resource_index;
+const mi=d.model_identity_index, mr=d.model_resource_index, cc=d.cross_carrier_candidates;
 make("p","各来源不同图号（不相加为物种数）： "+Object.entries(mi.source_local_census).map(([k,v])=>k+" "+v.distinct_graphic_numbers).join(" ｜ "),el("summary"));
 make("p","TW75 对 TW85 字面名称与图号候选："+Object.entries(mi.reverse_grade_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
 make("p","加入静态图鉴位置对照："+Object.entries(mr.tw75_coverage_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
@@ -454,6 +511,8 @@ function show(r){
  if(staticRef){make("h3","静态图鉴位置对照 · "+staticRef.coverage,p);
   table(p,"同名同图号静态路径（不等于执行选择器）",["名称","程序位置","头像别名"],staticRef.static_grid_exact_positions.map(i=>[label(d.rows[i]),d.rows[i].detail.program+":"+d.rows[i].detail.slot,d.rows[i].detail.portrait_alias]));
   json(p,"原有头像参考与复算差异",{prior_grade:staticRef.prior_portrait_grade,prior_positions:staticRef.prior_exact_positions,not_reproduced:staticRef.prior_positions_not_reproduced,new_static_positions:staticRef.new_static_positions});}
+ const cross=cc.candidate_edges[String(ri)]||[];
+ if(cross.length){table(p,"跨版本共享资源候选（不合并身份）",["名称","来源","匹配资格","共同指纹"],cross.map(e=>[label(d.rows[e.row]),d.rows[e.row].source,e.grade,e.shared_sha256.join(" / ")]));}
  json(p,"现存来源字段和视觉证据索引",r.detail);
  json(p,"关联来源及资格（本地仓库路径可追溯）",r.linked_records.map(x=>({source:x.source,pointer:x.pointer,qualification:x.qualification,file:d.sources[x.source]})));
 }

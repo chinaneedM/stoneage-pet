@@ -170,6 +170,58 @@ class AtlasTest(unittest.TestCase):
             "tw75_coverage_counts","prior_portrait_grade_counts","prior_exact_position_comparison",
             "official_species_count")},sort_keys=True))
 
+    def test_cross_carrier_pairs_preserve_exact_shared_bytes(self):
+        d=self.data
+        ix=d["cross_carrier_candidates"]
+        mr=d["model_resource_index"]
+        def carrier(i):
+            s=d["rows"][i]["source"]
+            return "tw85" if s in ("tw85_grid","tw85_spr") else s
+        expected=set()
+        for digest,g in mr["resource_groups"].items():
+            ids=sorted({e["row"] for e in g["edges"]})
+            expected.update((i,j,digest) for i in ids for j in ids
+                            if i<j and carrier(i)!=carrier(j))
+        actual=set()
+        total=0
+        for i,edges in ix["candidate_edges"].items():
+            i=int(i)
+            self.assertEqual(len(edges),len({e["row"] for e in edges}))
+            for e in edges:
+                j=e["row"]
+                self.assertNotEqual(carrier(i),carrier(j))
+                self.assertEqual(e["shared_names"],sorted(
+                    (set(d["rows"][i]["labels"]) & set(d["rows"][j]["labels"]))-{""}))
+                self.assertEqual(e["grade"],"EXACT_SEGMENT_AND_LITERAL_NAME" if e["shared_names"]
+                                 else "EXACT_SEGMENT_NAME_UNRESOLVED")
+                other=next(x for x in ix["candidate_edges"][str(j)] if x["row"]==i)
+                self.assertEqual(other,{**e,"row":i})
+                if i<j:
+                    actual.update((i,j,h) for h in e["shared_sha256"])
+                    total+=1
+        self.assertEqual(actual,expected)
+        self.assertEqual(total,sum(ix["candidate_pair_counts_by_grade"].values()))
+        self.assertIsNone(ix["official_species_count"])
+        self.assertEqual(ix["official_identity_closures"],0)
+        print("CROSS_CARRIER_CENSUS",json.dumps({k:ix[k] for k in (
+            "distinct_shared_hashes_by_carrier_pair","candidate_pair_counts_by_grade",
+            "candidate_pair_counts_by_carrier_pair","source_position_census",
+            "official_species_count")},sort_keys=True))
+
+    def test_shared_resource_edges_do_not_create_transitive_identity(self):
+        rows=[{"source":"tw10","labels":["A"]},
+              {"source":"cn50","labels":["A"]},
+              {"source":"tw85_grid","labels":["B"]},
+              {"source":"tw85_spr","labels":["A"]}]
+        resources={"resource_groups":{
+            "x":{"edges":[{"row":0},{"row":1},{"row":3}]},
+            "y":{"edges":[{"row":1},{"row":2}]}}}
+        ix=atlas.cross_carrier_candidates(rows,resources)
+        self.assertEqual({e["row"] for e in ix["candidate_edges"]["0"]},{1,3})
+        self.assertEqual({e["row"] for e in ix["candidate_edges"]["2"]},{1})
+        self.assertEqual(ix["candidate_edges"]["2"][0]["grade"],"EXACT_SEGMENT_NAME_UNRESOLVED")
+        self.assertIsNone(ix["official_species_count"])
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
