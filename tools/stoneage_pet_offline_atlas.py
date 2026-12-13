@@ -421,6 +421,58 @@ def resource_inheritance_summary(rows, resources, data):
     }
 
 
+def runtime_visual_reference(payload, *, source_version, actor, template):
+    """Resolve a runtime pet's graphic against the preserved atlas.
+
+    This is a read-only cross-carrier candidate resolver, not a renderer.
+    The caller supplies a loaded version-qualified template and the owned
+    actor; their identifiers and graphic values must agree. Names only
+    annotate candidate records and never select, merge, or overwrite them.
+    """
+    if source_version != "recovered25":
+        raise ValueError("unqualified runtime source version")
+    ids = (actor.template_id.value, template.tempno, actor.variant_id.value)
+    if any(type(v) is not int or v < 0 for v in ids):
+        raise ValueError("invalid runtime pet identifiers")
+    if ids[0] != ids[1]:
+        raise ValueError("runtime pet/template identity mismatch")
+    graphic = template.graphic_id
+    state_graphic = actor.state.get("graphic_id")
+    if (type(graphic) is not int or graphic <= 0 or
+            type(state_graphic) is not int or state_graphic != graphic):
+        raise ValueError("missing or inconsistent runtime graphic")
+    rows = payload["rows"]
+    resources = payload["model_resource_index"]
+    inheritance = payload["resource_inheritance"]
+    candidates = []
+    for h, group in resources["resource_groups"].items():
+        matching = [edge for edge in group["edges"] if edge["graphic"] == graphic]
+        if not matching:
+            continue
+        refs = []
+        for edge in matching:
+            row = rows[edge["row"]]
+            refs.append({
+                "source": row["source"], "pointer": row["pointer"],
+                "labels": row["labels"], "source_file": payload["sources"][row["source"]],
+                "literal_template_name_match": bool(template.name and template.name in row["labels"]),
+            })
+        candidates.append({
+            "spr_sha256": h, "graphic": graphic, "references": refs,
+            "nonpositive_geometry": inheritance["nonpositive_geometry_by_hash"].get(h, []),
+            "qualification": "CROSS_CARRIER_NUMERIC_GRAPHIC_CANDIDATE",
+            "original_pixels_available": None,
+            "same_deployment_identity_verified": False,
+        })
+    return {
+        "source_version": source_version, "template_id": ids[0],
+        "variant_id": ids[2], "graphic_id": graphic,
+        "status": ("CROSS_CARRIER_CANDIDATES" if candidates else "NO_INDEXED_CANDIDATE"),
+        "candidates": candidates, "selected_resource": None,
+        "original_runtime_verified": False, "official_identity_verified": False,
+    }
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
