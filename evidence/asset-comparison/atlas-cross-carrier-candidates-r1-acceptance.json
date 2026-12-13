@@ -127,5 +127,48 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Use TW85 unified 1313-hash scope as deduplicated resource baseline, not official roster. Join resource fingerprints to actual RD/portrait/palette and existing private asset custody/visual coverage; distinguish complete existing usable visual payload from missing files and source-route uncertainty; prioritize only material gaps. Preserve three literal name variants and all prior source rows."
+  "next": "Prioritize two source-read-unresolved frame occurrences for graphics 101685 and 101857 using existing source receipts and precise private RD custody; no re-extraction of strict complete assets. Review 88 bounded hashes only when an actual missing visual/runtime dependency is demonstrated, and verify palette/portrait/private payload availability separately. 1313 hashes are not species. Preserve three literal name variants and all source rows.",
+  "visual_metadata_replay": {
+    "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
+    "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+    "unique_spr_hashes": 1313,
+    "strict_complete": 1223,
+    "bounded_complete": 88,
+    "no_complete_sequence": 2,
+    "grid_positions": {
+      "all_canvas_complete": 1883,
+      "some_canvas_complete": 6
+    },
+    "material_residuals": [
+      {
+        "graphic": 101685,
+        "group_id": "1369",
+        "name": "布林特",
+        "sha256": "34caeafa75f4c6131d296472d6bfe1f43a4d48295a4f3f70783d958503f37f2f",
+        "frame_occurrences": 28,
+        "strict_pixel_receipt": 27,
+        "source_read_unresolved": 1,
+        "positions": [
+          "sa.exe:483",
+          "sb.exe:483",
+          "sd.exe:483"
+        ]
+      },
+      {
+        "graphic": 101857,
+        "group_id": "1541",
+        "name": "艾克夫",
+        "sha256": "33c23e29186b1b3ab3e219d42f0b033cb90f80d9290bcb25dc8afbe9c75c3013",
+        "frame_occurrences": 20,
+        "strict_pixel_receipt": 19,
+        "source_read_unresolved": 1,
+        "positions": [
+          "sa.exe:504",
+          "sb.exe:504",
+          "sd.exe:504"
+        ]
+      }
+    ],
+    "qualification": "Existing metadata classifies source read unresolved, not absent frame or original missing asset. Each group has one unresolved source frame occurrence; inspect exact original RD source dependencies before claiming closure."
+  }
 }
