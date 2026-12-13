@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. Original TW10 static battle selector and graphic 100297 source-frame/marker chain now qualified; use new private-source replay receipt. Next run bounded original selector on the actual admitted TW10 target sequences and all/mixed sentinel examples with controlled audio/bitmap dependencies. Verify marker ordering, no invented native tick milliseconds, original renderer invalid-bitmap handling, then cautiously connect a TW10-qualified presentation path; recovered25 remains different-carrier and native_action_code null. Reopen 148 same-archive missing graphic templates on matching evidence. NPC locked.",
+  "next": "PET only. Original TW10 static command/state/selector/frame-word evidence accepted (#788); graphic 100297 existing private R66 source headers, 1032 frame positions and 232 raw RD/PNG indexed pixels now cross-checked. Next execute original selector in a bounded original-x86 harness against the admitted TW10 target attack sequence and all/mixed sentinel samples; verify marker ordering, controlled sound dispatch, actual invalid-bitmap renderer path and no invented timing. Use existing matching private resources instead of regenerating them. Recovered25 is a distinct carrier; keep its native_action_code null until source-qualified binding. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -3969,6 +3969,51 @@
     "original_tick_milliseconds_verified": false,
     "recovered25_same_deployment_verified": false,
     "official_identity_verified": false,
+    "npc_locked": true,
+    "accepted_pr": 788,
+    "accepted_head": "3c6892e97f0c52fa9dca8d34c46dc9512f20cc51",
+    "accepted_merge": "0ff2c271756868710a7b138c8792d4bd67730a32",
+    "accepted_checks": {
+      "run": 49124735064,
+      "job": 151113826577,
+      "status": "success",
+      "new_tests": 5,
+      "head_to_merge_file_differences": 0
+    }
+  },
+  "tw10_original_battle_asset_join_r1": {
+    "date": "2026-12-13",
+    "status": "PRIVATE_ORIGINAL_RD_AND_R123_FRAME_PIXELS_VERIFIED",
+    "receipt": "evidence/source-screen/tw10-battle-asset-join-r1.json",
+    "receipt_git_blob": "18cc385f47310dcf73652cd85aeeb0a3730b9f23",
+    "receipt_sha256": "300486770beb4c3c37c6e1c5e60b1ba9fd15b3c7bc022a91f9e54fa21c6125d6",
+    "tool": "tools/pet_tw10_battle_asset_join.py",
+    "tool_git_blob": "ec4cbc4af0db2e132241f4f4ab458eb65e12c5ad",
+    "source_archives": {
+      "tw10": "3a4854adaebef056332cdbd7b1dc1c130c571b11704e3f199f53d03aa31cba24",
+      "r123": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5"
+    },
+    "both_zip_crc_verified": true,
+    "private_archive_members": 49414,
+    "private_archive_bytes": 194908192,
+    "graphic": 100297,
+    "source_group_sha256": "0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9",
+    "source_group_bytes": 10992,
+    "source_header_matches": 56,
+    "source_frame_field_matches": 1032,
+    "source_indexed_pixels_matches": 232,
+    "unique_attack_frame_matches": 64,
+    "vertical_flip_matches": 232,
+    "rd_flag1_images": 232,
+    "r66_album_label": "昆伊",
+    "r66_album_label_not_native_identity": true,
+    "verification": "Original SPR header and each frame number/offset/word directly compared to private R66. Original ADRN 80-byte records resolved exact RD slices; independent legacy RLE parser decoded 232 real image blocks; dimensions and vertically flipped indexed pixels matched all private PNGs, and PNG byte hashes and indexed pixel hashes independently matched R66 member. Three original/private replay runs agree. No raw source or image output in Git.",
+    "original_palette_verified": false,
+    "original_game_playback": false,
+    "original_instruction_execution": false,
+    "original_audio_playback_verified": false,
+    "official_identity_verified": false,
+    "recovered25_same_deployment_verified": false,
     "npc_locked": true
   }
 }
