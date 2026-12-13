@@ -315,6 +315,102 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(d["resource_inheritance"]["tw85_union"],1313)
         self.assertIsNone(d["official_species_count"])
 
+    def test_real_runtime_roster_growth_and_disk_roundtrip(self):
+        from dataclasses import replace
+        from tempfile import TemporaryDirectory
+        from types import MappingProxyType
+        from tools.stoneage_singleplayer_domain import (
+            PersistentPlayerState, PetActor, PetSlot, PetTemplateId, EnemyVariantId,
+            PetGrowthState, PetSkill,
+        )
+        from tools.stoneage_tw10_25_bridge_model import PetTemplateBridge, build_pet_birth_bridge
+        from tools.stoneage_pet_growth_model import (
+            advance_pet_growth, PetLevelGrowthRolls, unpack_growth_base, RANK_ROLL_RANGES,
+        )
+        from tools.stoneage_singleplayer_persistence import (
+            encode_persistent_state, decode_persistent_state,
+        )
+        from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+        # Exact pinned numeric table; names and AI below are explicit fixture
+        # inputs. No new original archive acquisition or natural capture claim.
+        path=atlas.lookup.ROOT / "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
+        raw=path.read_bytes()
+        self.assertEqual(atlas.lookup.blob(raw),"25a37aeb134fb180e322e7dc335029b7374452d8")
+        source=json.loads(raw)
+        rows={r[1]:r for r in source["source_rows"]["enemybase.txt"]}
+        variants={r[1]:r[2] for r in source["source_rows"]["enemy.txt"]}
+        templates={}
+        for tid,vid in ((113,119),(718,1479)):
+            r=rows[tid]
+            self.assertEqual(variants[vid],tid)
+            self.assertEqual(r[3],1)
+            templates[tid]=PetTemplateBridge(
+                tempno=tid,graphic_id=r[2],name="昆伊" if tid==113 else None,
+                ai=150 if tid==113 else 0,earth=int(r[10]),water=int(r[11]),
+                fire=int(r[12]),wind=int(r[13]),skill_slots=r[14],
+                skill_ids=tuple(x for x in r[15] if x is not None and x>0),
+                init_num=int(r[4]),level_up_point=int(float(r[5])),
+                base_vital=int(r[6]),base_strength=int(r[7]),
+                base_toughness=int(r[8]),base_dexterity=int(r[9]))
+        def actor(slot,tid,vid):
+            t=templates[tid]
+            birth=build_pet_birth_bridge(t,level=1,birth_offsets=(-1,0,1,2),
+                                         spawn_allocation_rolls=(0,1,2,3,3,0,1,2,3,3))
+            growth=PetGrowthState(birth.pet_rank,birth.alloc_point,birth.internal_vital,
+                                  birth.internal_strength,birth.internal_toughness,
+                                  birth.internal_dexterity,0)
+            return PetActor(PetSlot(slot),EnemyVariantId(vid),PetTemplateId(tid),None,
+                            MappingProxyType({**birth.combat_projection(),"name":"controlled name"}),
+                            tuple(PetSkill(x,{}) for x in t.skill_ids),growth)
+        a,b,c=actor(0,113,119),actor(1,718,1479),actor(2,113,119)
+        player=PersistentPlayerState(pets={x.slot:x for x in (a,b,c)},default_pet_slot=c.slot)
+        def refs(p):
+            return atlas.runtime_roster_visual_references(self.data,source_version="recovered25",
+                                                         player=p,templates=templates)
+        initial=refs(player)
+        self.assertEqual([r["slot"] for r in initial],[0,1,2])
+        self.assertEqual([r["default"] for r in initial],[False,False,True])
+        self.assertEqual(initial[0]["reference"],initial[2]["reference"])
+        self.assertEqual([r["reference"]["graphic_id"] for r in initial],[100297,100451,100297])
+        self.assertTrue(all(len(r["reference"]["candidates"])==1 and r["reference"]["selected_resource"] is None for r in initial))
+        self.assertEqual(initial[1]["reference"]["candidates"][0]["motion_status"],"STRICT_COMPLETE")
+        with TemporaryDirectory() as tmp:
+            store=LocalFilesystemPersistenceStore(Path(tmp))
+            before=encode_persistent_state(player)
+            store.save("birth",before)
+            self.assertEqual(refs(decode_persistent_state(store.load("birth"))),initial)
+            g=a.growth
+            transition=advance_pet_growth(unpack_growth_base(g.alloc_point),g.pet_rank,
+                (g.internal_vital,g.internal_strength,g.internal_toughness,g.internal_dexterity),
+                g.variable_ai,(PetLevelGrowthRolls((0,1,2,3,3,0,1,2,3,3),RANK_ROLL_RANGES[g.pet_rank][0]),))
+            self.assertEqual(transition.levels_gained,1)
+            self.assertNotEqual(transition.start_internal_stats,transition.end_internal_stats)
+            grown=replace(a,state=MappingProxyType({**a.state,"level":2,"name":"renamed"}),
+                growth=PetGrowthState(g.pet_rank,g.alloc_point,*transition.end_internal_stats,transition.end_variable_ai))
+            changed=replace(player,pets={a.slot:grown,c.slot:c},default_pet_slot=a.slot)
+            store.save("grown",encode_persistent_state(changed))
+            restored=decode_persistent_state(store.load("grown"))
+            self.assertEqual(restored.pets[a.slot],grown)
+            later=refs(restored)
+            self.assertEqual([r["slot"] for r in later],[0,2])
+            self.assertEqual([r["default"] for r in later],[True,False])
+            self.assertEqual([r["reference"] for r in later],[initial[0]["reference"],initial[2]["reference"]])
+            self.assertEqual(store.load("birth"),before)
+            self.assertEqual(encode_persistent_state(player),before)
+            self.assertEqual(refs(player),initial)
+            for bad in (replace(a,state=MappingProxyType({**a.state,"graphic_id":100451})),
+                        replace(a,template_id=PetTemplateId(999999)),replace(a,slot=PetSlot(4))):
+                invalid=replace(player,pets={a.slot:bad},default_pet_slot=a.slot)
+                with self.assertRaises(ValueError):
+                    refs(invalid)
+            with self.assertRaises(ValueError):
+                refs(replace(player,default_pet_slot=PetSlot(4)))
+            self.assertEqual(refs(PersistentPlayerState()),[])
+        print("RUNTIME_ROSTER_VISUAL",json.dumps({"source_templates":2,"owned_actors":3,
+            "birth_disk_roundtrip":True,"growth_disk_roundtrip":True,"removed_slot_absent":True,
+            "same_model_individuals_retained":True,"candidate_selection":False,
+            "natural_capture_or_rebirth_verified":False,"rendered":False},sort_keys=True))
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
