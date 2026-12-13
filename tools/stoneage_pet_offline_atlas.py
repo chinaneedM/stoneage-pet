@@ -363,6 +363,64 @@ def cross_carrier_candidates(rows, resources):
             "official_species_count":None,"official_identity_closures":0}
 
 
+def resource_inheritance_summary(rows, resources, data):
+    """Deduplicate exact segment hashes; retain original geometry exceptions.
+
+    Counts refer to preserved resources, not species or playable assets.
+    The original geometry records are evidence, not a synthetic frame policy.
+    """
+    sets = {s: set() for s in ("tw10", "cn50", "tw85_grid", "tw85_spr")}
+    for key, segments in resources["record_segments"].items():
+        source = rows[int(key)]["source"]
+        if source in sets:
+            sets[source].update(x["sha256"] for x in segments)
+    tw10, cn50, grid, named = (sets[s] for s in sets)
+    tw85 = grid | named
+    visual = data["hf74"]
+    group_ids = {i for p in visual["positions"].values() for i in p["group_ids"]}
+    by_hash = {}
+    for i in sorted(group_ids):
+        g = visual["groups"][i]
+        by_hash.setdefault(g["spr_sha256"], set()).add(g["status"])
+    assert set(by_hash) == grid
+    from collections import Counter
+    counts = Counter("+".join(sorted(s)) for s in by_hash.values())
+    exceptions = {}
+    for geom in data["hf72"]["geometry_records"]:
+        assert geom["width"] <= 0 or geom["height"] <= 0
+        assert geom["rd_status"] == "HEADER_MATCH"
+        assert geom["rd_width"] == geom["width"] and geom["rd_height"] == geom["height"]
+        assert geom["rd_size"] == geom["size"] == 16
+        assert geom["pixel_receipt_promoted"] is False
+        for f in geom["frame_references"]:
+            i = str(f["group_index"])
+            assert i in group_ids
+            g = visual["groups"][i]
+            assert g["graphic"] == f["graphic"]
+            assert g["status"] == "NO_COMPLETE_SEQUENCE"
+            record = {
+                "graphic": g["graphic"], "group_id": i, "bitmap": geom["bitmap"],
+                "width": geom["width"], "height": geom["height"],
+                "rd_size": geom["rd_size"], "rd_sha256": geom["rd_sha256"],
+                "frame": f["frame"], "frame_count": f["frame_count"],
+                "action": f["action"], "direction": f["direction"],
+                "positions": [f"{p['program']}:{p['slot']}" for p in geom["named_positions"]],
+                "geometry": geom["geometry"], "pixel_payload_present": False,
+                "original_runtime_verified": False,
+            }
+            exceptions.setdefault(g["spr_sha256"], []).append(record)
+    assert set(exceptions) == {h for h, s in by_hash.items() if "NO_COMPLETE_SEQUENCE" in s}
+    return {
+        "source_hash_counts": {s: len(v) for s, v in sets.items()},
+        "tw85_union": len(tw85), "all_union": len(tw10 | cn50 | tw85),
+        "tw10_not_cn50": len(tw10 - cn50), "cn50_not_tw85": len(cn50 - tw85),
+        "tw85_new_over_cn50": len(tw85 - cn50), "tw85_named_not_grid": len(named - grid),
+        "tw85_grid_hash_motion_status": dict(sorted(counts.items())),
+        "nonpositive_geometry_by_hash": exceptions,
+        "official_species_count": None, "original_runtime_verified": False,
+    }
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
@@ -404,6 +462,7 @@ def payload():
         "model_identity_index": identity,
         "model_resource_index": resources,
         "cross_carrier_candidates": cross_carrier_candidates(rows,resources),
+        "resource_inheritance": resource_inheritance_summary(rows,resources,data),
         "profiles": profiles,
         "schema": "stoneage.pet.offline_source_atlas.r1",
         "summary": lookup.summary(rows),
@@ -440,11 +499,13 @@ function json(parent,title,value){if(value===undefined||value===null)return;make
 function label(r){return r.labels.join(" / ")||"（无名称，保留来源位置）";}
 for(const [k,v] of Object.entries(d.summary.by_source)){const o=make("option",k+" · "+v,el("source"));o.value=k;}
 el("summary").textContent=d.summary.source_record_occurrences+" 个来源位置 · "+d.summary.literal_labels+" 个不同字面 · 官服正式物种数未知";
-const mi=d.model_identity_index, mr=d.model_resource_index, cc=d.cross_carrier_candidates;
+const mi=d.model_identity_index, mr=d.model_resource_index, cc=d.cross_carrier_candidates, riSummary=d.resource_inheritance;
 make("p","各来源不同图号（不相加为物种数）： "+Object.entries(mi.source_local_census).map(([k,v])=>k+" "+v.distinct_graphic_numbers).join(" ｜ "),el("summary"));
 make("p","TW75 对 TW85 字面名称与图号候选："+Object.entries(mi.reverse_grade_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
 make("p","加入静态图鉴位置对照："+Object.entries(mr.tw75_coverage_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
 make("p","跨载体完全相同SPR段指纹："+mr.cross_carrier_exact_segment_hashes+"；不是物种数。",el("summary"));
+make("p","资源指纹去重：台湾1.0 "+riSummary.source_hash_counts.tw10+" ｜ 大陆5.0 "+riSummary.source_hash_counts.cn50+" ｜ 台湾8.5 "+riSummary.tw85_union+" ｜ 合并 "+riSummary.all_union+"。早期未被后期覆盖数："+riSummary.tw10_not_cn50+" / "+riSummary.cn50_not_tw85+"。",el("summary"));
+make("p","台湾8.5静态图鉴动作证据："+Object.entries(riSummary.tw85_grid_hash_motion_status).map(([k,v])=>k+" "+v).join(" ｜ ")+"；非正尺寸原记录不补图，原客户端处理方式未证。",el("summary"));
 
 function table(parent,title,headers,rows){
  make("h3",title,parent);if(!rows.length){make("p","本来源无合格记录（不等于历史不存在）",parent);return;}
@@ -507,6 +568,11 @@ function show(r){
    table(p,heading,["名称","图号","来源定位"],reverse[key].map(i=>[label(d.rows[i]),d.rows[i].detail.graphic,JSON.stringify(d.rows[i].pointer)]));}}
  const segments=mr.record_segments[String(ri)]||[];
  if(segments.length){table(p,"已保存SPR资源指纹",["图号","SHA-256","载体","不同名称"],segments.map(s=>[s.graphic,s.sha256,mr.resource_groups[s.sha256].carriers.join(" / "),mr.resource_groups[s.sha256].literal_names.join(" / ")]));}
+ const geometry=[...new Set(segments.map(s=>s.sha256))].flatMap(h=>riSummary.nonpositive_geometry_by_hash[h]||[]);
+ if(geometry.length){
+  make("p","原始非正尺寸RD，只有16字节文件头，无像素负载；不是待下载图片。不补图，原客户端播放语义未证。",p);
+  table(p,"异常原始帧（从0计）",["图号","位图","宽×高","帧","原RD SHA-256","静态图鉴位置"],geometry.map(g=>[g.graphic,g.bitmap,g.width+" × "+g.height,g.frame+" / "+g.frame_count,g.rd_sha256,g.positions.join(" / ")]));
+ }
  const staticRef=mr.tw75_static_comparison[String(ri)];
  if(staticRef){make("h3","静态图鉴位置对照 · "+staticRef.coverage,p);
   table(p,"同名同图号静态路径（不等于执行选择器）",["名称","程序位置","头像别名"],staticRef.static_grid_exact_positions.map(i=>[label(d.rows[i]),d.rows[i].detail.program+":"+d.rows[i].detail.slot,d.rows[i].detail.portrait_alias]));
