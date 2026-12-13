@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. Accepted controlled independent owned-pet action and mounted-only comparison (#786). Next locate same-carrier original executable selector and trace actor/direction/action to graphic 100297, including hit/sound and sentinel handling; later descendant static crosswalk is a lead, not a binding. Keep native_action_code null until original source evidence. Reopen 148 same-archive missing graphic templates on matching evidence. NPC locked.",
+  "next": "PET only. Original TW10 static battle selector and graphic 100297 source-frame/marker chain now qualified; use new private-source replay receipt. Next run bounded original selector on the actual admitted TW10 target sequences and all/mixed sentinel examples with controlled audio/bitmap dependencies. Verify marker ordering, no invented native tick milliseconds, original renderer invalid-bitmap handling, then cautiously connect a TW10-qualified presentation path; recovered25 remains different-carrier and native_action_code null. Reopen 148 same-archive missing graphic templates on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -3855,5 +3855,120 @@
     "original_action_mapping_verified": false,
     "original_timing_verified": false,
     "original_sentinel_behavior_verified": false
+  },
+  "tw10_original_battle_selector_source_r1": {
+    "date": "2026-12-13",
+    "status": "PRIVATE_SOURCE_READ_STATIC_NATIVE_CONTROL_FLOW_AND_FULL_SPR_REPLAY",
+    "receipt": "evidence/source-screen/tw10-battle-selector-source-r1.json",
+    "receipt_git_blob": "96d1f23da4a1ad990dea37262cb4ca93d64f3cf0",
+    "receipt_sha256": "934e2bee5e46a947ac5420ed66d53122047905236424c4d83c53034f7a2635cd",
+    "replay_tool": "tools/pet_tw10_battle_selector_source.py",
+    "replay_tool_git_blob": "2f2d8a077948642eb92b29388a718a9d7653bcf6",
+    "source": "TW Waei/JSS retail 1.0 private P3H ZIP. Exact ZIP 372626292 bytes and all 379 CRCs, original sa_3.exe and both SPR members independently fingerprinted; twice replayed actual source and full report matched. No private bytes published.",
+    "prior_original_selector": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "commit": "dd54760ecc271bb2c3f7066cc88174836ff0e650",
+      "path": "docs/specs/STONEAGE-TW10-ANIMATION-SELECTOR-R101.md",
+      "blob": "02e4d3bbf397a8909387c6cb68100f6cf34778cf",
+      "qualification": "R101 had original selector and countdown but not this battle-state ingress or nonzero frame word control flow."
+    },
+    "original_code_findings": [
+      {
+        "scope": "BH received command to actor state",
+        "addresses": "0x4370b0-0x4370dd; 0x436410-0x436443; 0x4364e7-0x4364fb; H -> 0x436532; 0x4368f6-0x43691b",
+        "finding": "B scanner returns following command byte; numeric parser selects an actor from party table; H dispatch writes state 1 and joins target/flag/power parser. I enters a position-setting branch. Exact raw two-stage jump table and direct calls verified."
+      },
+      {
+        "scope": "ordinary approach, attack and direction",
+        "addresses": "0x437120-0x43714c; state 1 -> 0x437229; 0x437326; state 2 -> 0x43732e; 0x43737e-0x4373a8; 0x43745f-0x437473; 0x43abeb-0x43ac09",
+        "finding": "Approach state can set state 2; direction calculated by helper then table lookup. Ordinary attack sets object+0x12c=0 and calls original selector with speed 0, mode 1; completion checked before marker consumer. Approach uses action 4, idle state 0 sets 3."
+      },
+      {
+        "scope": "damage/guard and death",
+        "addresses": "state 10 -> 0x437b0b; 0x437b81-0x437c10; state 250 -> 0x43b3ef; state 251 -> 0x43b47e; 0x43b483-0x43b497",
+        "finding": "Reaction branch chooses action 10 or 1, reverses direction by four modulo eight, calls selector in mode 1. Death-state continuation selects action 2. These are original client compiled state paths, not server command IDs."
+      },
+      {
+        "scope": "frame words and hit path",
+        "addresses": "0x43c508-0x43c544; 0x4374a2; 0x437591-0x43766a; 0x437812-0x437844",
+        "finding": "Nonzero word less than 10000 invokes 0x446390 with word and actor coordinates; at least 10000 writes actor+0x14c. Ordinary attack consumer tests nonzero marker, distinguishes 10000..10099 and >=10100, later passes it onward and clears it. No proof of audio playback; full semantic meaning of each marker not asserted."
+      },
+      {
+        "scope": "sentinel raw path",
+        "addresses": "0x40ea1f-0x40ea84; 0x43c508-0x43c5b1; 0x40e4e0-0x40e528",
+        "finding": "Loader copies all raw bitmap bits and frame word; selector processes word before assigning bitmap and calling metadata helper. Unsigned bitmap >=0x1fbd0 (130000) makes helper zero offsets/return 0; selector ignores return and still updates frame index/countdown. No claim of actual blank rendering or skip rule."
+      }
+    ],
+    "target": {
+      "graphic": 100297,
+      "headers": 56,
+      "frame_positions": 1032,
+      "attack_directions": 8,
+      "attack_frames_each": 8,
+      "attack_sequence_indices": [
+        0,
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49
+      ],
+      "raw_duration": 800,
+      "source_countdown": 6,
+      "zero_based_nonzero_frame_words": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          78
+        ],
+        [
+          5,
+          10000
+        ]
+      ],
+      "all_attack_directions_have_same_marker_order": true,
+      "carrier_binding": "Same numerical graphic in original TW10 data and recovered25 offline sample. Not a same-deployment or official species join. Offline battle event native_action_code remains null."
+    },
+    "sentinel": {
+      "groups": 13,
+      "all_headers": 1042,
+      "mixed_headers": 1,
+      "all_positions": 3491,
+      "mixed_positions": 1,
+      "headers_with_marker_on_sentinel": 144,
+      "mixed_example": {
+        "graphic": 100102,
+        "sequence": 84,
+        "direction": 6,
+        "action": 8,
+        "frame_count": 2,
+        "sentinel_positions": [
+          1
+        ]
+      },
+      "meaning": "Preserve positions, raw words and timing even on missing bitmap; no assumption that invalid bitmap means no event."
+    },
+    "sound_number_78": {
+      "source": "O12 compiled static sound namespace",
+      "path": "research/recovered/STONEAGE-O12-NATIVE-SOUND-NAMESPACE-R1.json",
+      "blob": "1d0df7df7fa9d3527407b5282f9304fe507e7f5d",
+      "compiled_filename": "data\\se\\sae_28.wav",
+      "qualification": "Same original executable, direct frame dispatch now shown; static compiled path candidate only, actual loaded table and audio output not executed. ID1 not established by O12's 102-pair method."
+    },
+    "verification": "GNU objdump + exact PE raw jump table and rel32 reads, two full private source replays, exact receipt/code local-to-Git blob match. Local environment lacks Unicorn/Capstone; a minimal 32-bit ELF probe was refused (Exec format error). No original instruction execution claimed in this batch.",
+    "original_action_selector_static_verified": true,
+    "original_instruction_execution": false,
+    "original_runtime_verified": false,
+    "original_audio_playback_verified": false,
+    "original_sentinel_render_verified": false,
+    "original_tick_milliseconds_verified": false,
+    "recovered25_same_deployment_verified": false,
+    "official_identity_verified": false,
+    "npc_locked": true
   }
 }
