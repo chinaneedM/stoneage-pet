@@ -119,7 +119,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --completion-stage --observe-events > /tmp/derived/pet-source-lifecycle-observed.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --completion-stage --independent-pet-stage --observe-events > /tmp/derived/pet-source-lifecycle-observed.json
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -178,6 +178,28 @@ jobs:
           assert events[5]["changes"][0]["before"]["level"]==130 and events[5]["changes"][0]["after"]["level"]==1
           assert events[5]["default_slot_before"]==1 and events[5]["default_slot_after"] is None
           assert all(e["native_action_code"] is None and not e["native_action_mapping_verified"] for e in events)
+          p=r["independent_pet_participation"]
+          assert (p["variant"],p["template"],p["graphic"])==(119,113,100297)
+          assert p["same_baseline_retained"] and p["source_loaded"]
+          assert p["controlled_commands"] and p["controlled_rng"] and p["controlled_enemy_hp"]
+          assert not p["native_action_mapping_verified"] and not p["original_runtime_verified"]
+          assert not p["natural_participation_verified"] and not p["official_identity_verified"]
+          assert set(p["modes"])=={"independent","mounted_only"}
+          for mode,actor,slot in (("independent","pet:0",1),("mounted_only","player",0)):
+              m=p["modes"][mode]
+              assert (m["attacker"],m["owner_slot"],m["battle_slot"])==(actor,0,slot)
+              assert m["saved_pet_equal"] and m["pet_exp_award"]>0
+              assert (m["source_enemy_variant"],m["source_enemy_template"],m["source_enemy_level"])==(120,113,3)
+              t=m["transition"]
+              attack,=[e for e in t["battle_events"] if e["command1"]==1]
+              assert (attack["participant_id"],attack["battle_slot"],attack["resolved_target_slot"],
+                      attack["target_hp_before"],attack["target_hp_after"])==(actor,slot,10,1,0)
+              assert attack["damage"]>0
+              assert any(e["participant_id"]=="pet:0" for e in t["battle_events"])==(mode=="independent")
+              assert t["native_action_code"] is None and not t["native_action_mapping_verified"]
+              assert not m["reload_event"]["changes"] and not m["reload_event"]["battle_events"]
+          assert p["modes"]["independent"]["enemy_reward_exp"]==p["modes"]["mounted_only"]["enemy_reward_exp"]
+          print("PET_INDEPENDENT_OWNED_ACTION_PASS: independent attack vs mounted reward-only, save/reload")
           print("PET_SOURCE_PRESENTATION_EVENTS_PASS",len(events),"actual lifecycle transitions, no inferred SPR code")
           gold=Path("evidence/source-screen/recovered25-gold-config-source-r3.json").read_bytes()
           assert hashlib.sha256(gold).hexdigest()=="db9bf3e5bdb388375aeee8128c7641e487d6437a23a7d461a513f4044e5a4286"
