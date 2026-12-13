@@ -421,6 +421,23 @@ def resource_inheritance_summary(rows, resources, data):
     }
 
 
+def runtime_residual_resources(data):
+    """Retain earlier template-linked motion evidence outside named atlas rows."""
+    v = data["hf74"]
+    named = {i for p in v["positions"].values() for i in p["group_ids"]}
+    out = {}
+    for i, g in sorted(v["groups"].items()):
+        if i in named or g["scope"] != "PET68_FULL_MOTION":
+            continue
+        assert g["status"] in ("STRICT_COMPLETE", "BOUNDED_COMPLETE")
+        assert not g["geometry_indices"]
+        out.setdefault(str(g["graphic"]), []).append({
+            "group_id": i, "spr_sha256": g["spr_sha256"], "motion_status": g["status"],
+        })
+    assert sum(map(len, out.values())) == v["summary"]["residual_group_status"]["PET68_ALREADY_COVERED"]
+    return out
+
+
 def runtime_visual_reference(payload, *, source_version, actor, template):
     """Resolve a runtime pet's graphic against the preserved atlas.
 
@@ -461,6 +478,19 @@ def runtime_visual_reference(payload, *, source_version, actor, template):
             "spr_sha256": h, "graphic": graphic, "references": refs,
             "nonpositive_geometry": inheritance["nonpositive_geometry_by_hash"].get(h, []),
             "qualification": "CROSS_CARRIER_NUMERIC_GRAPHIC_CANDIDATE",
+            "original_pixels_available": None,
+            "same_deployment_identity_verified": False,
+        })
+    for g in payload["runtime_residual_resources"].get(str(graphic), []):
+        candidates.append({
+            "spr_sha256": g["spr_sha256"], "graphic": graphic,
+            "references": [{
+                "source": "hf74", "pointer": ["groups", g["group_id"]],
+                "labels": [], "source_file": payload["sources"]["hf74"],
+                "literal_template_name_match": False,
+            }],
+            "motion_status": g["motion_status"], "nonpositive_geometry": [],
+            "qualification": "CROSS_CARRIER_NUMERIC_GRAPHIC_CANDIDATE_UNNAMED_ROUTE",
             "original_pixels_available": None,
             "same_deployment_identity_verified": False,
         })
@@ -515,6 +545,7 @@ def payload():
         "model_resource_index": resources,
         "cross_carrier_candidates": cross_carrier_candidates(rows,resources),
         "resource_inheritance": resource_inheritance_summary(rows,resources,data),
+        "runtime_residual_resources": runtime_residual_resources(data),
         "profiles": profiles,
         "schema": "stoneage.pet.offline_source_atlas.r1",
         "summary": lookup.summary(rows),
