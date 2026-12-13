@@ -118,7 +118,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --reward-stage | tee /tmp/derived/pet-source-lifecycle.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --completion-stage | tee /tmp/derived/pet-source-lifecycle.json
       - name: Check preserved source lifecycle and rebirth bridge
         run: |
           python3 - <<'PY'
@@ -127,7 +127,15 @@ jobs:
           old=Path("evidence/source-screen/recovered25-source-lifecycle.json")
           r=json.loads(Path("/tmp/derived/pet-source-lifecycle.json").read_bytes())
           prev=json.loads(old.read_bytes())
-          assert r["schema"].endswith(".r4")
+          assert r["schema"].endswith(".r5")
+          prior4=json.loads(Path("evidence/source-screen/recovered25-source-lifecycle-r4.json").read_bytes())
+          assert all(r[k]==v for k,v in prior4.items() if k!="schema")
+          completed=r["completion_reward_progression"]
+          assert completed["controlled_item_identity"]==19624 and completed["item_retained_after_rebirth_and_growth"]
+          assert completed["completion_end70_retained"] and completed["repeat_reward_refused_before_rng"]
+          assert not completed["natural_item_allocation_verified"] and not completed["direct_level_overrides"]
+          assert completed["post_rebirth_growth"]["save_reload_verified"]
+          assert completed["post_rebirth_growth"]["battles"][-1]["level"]==2
           prior3=json.loads(Path("evidence/source-screen/recovered25-source-lifecycle-r3.json").read_bytes())
           assert all(r[k]==v for k,v in prior3.items() if k!="schema")
           reward=r["source_reward_progression"]
