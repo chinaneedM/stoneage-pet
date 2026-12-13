@@ -1,0 +1,567 @@
+{
+  "battlegold_rows": [
+    {
+      "line": 64,
+      "numeric": true,
+      "value": 1
+    }
+  ],
+  "candidate_unique_numeric": true,
+  "config_address": 6410376,
+  "exe_source": {
+    "extent_sha256": "5d965212d829e345b45dc04cc5a1e285cade72534d7aaf4bbcd58068c1a12140",
+    "full_archive_verified_this_run": false,
+    "header_flags": 37568,
+    "historical_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+    "member_verified": true,
+    "pages": [
+      {
+        "bytes": 319163,
+        "normal_download": "https://www.mediafire.com/file/ytaa168o5jih0lx/",
+        "part": 2,
+        "sha256": "aa10622abc3d10e67ae2b376a28961e6744fa26cad3c0d6b1a87f0292cf3e61a"
+      }
+    ],
+    "part": 2,
+    "range_bytes": 606047,
+    "range_end": 150797712,
+    "range_start": 150191666,
+    "schema": "stoneage.pet.exact_preserved_member_recovery.r1",
+    "scope": "Exact accepted compressed/header/member bytes; no new whole archive identity claim.",
+    "witness": {
+      "header_bytes": 154,
+      "header_offset": 359906866,
+      "header_sha256": "8b8d28fb487f54d93d335caeb385bfb7239b467288087ceca434ffcf29716dea",
+      "member_crc32": 1848751674,
+      "member_sha256": "d5b08dbcbf9e8736ba8598e38e5901f123d2bff544a9cae53a9ff88ce1971e00",
+      "packed_bytes": 605893,
+      "packed_sha256": "330634f8ca453ba7c60ba2df0c474a6fc6aa95d2c126586e1b61a1206d79ce05",
+      "target": "gmsv/gmsv.exe",
+      "unpacked_bytes": 1897867
+    }
+  },
+  "full_archive_verified_this_run": false,
+  "full_native_payout": false,
+  "historical_archive_sha256": "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5",
+  "inline_descriptor": {
+    "candidate_strides": [
+      {
+        "first": 5625232,
+        "last": 5627200,
+        "left": 33,
+        "right": 8,
+        "stride": 48
+      }
+    ],
+    "code_reference_count": 35,
+    "code_references": [
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_setAcWBSize"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4217705,
+        "target": 5628160
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_numstrIsKanji"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4220369,
+        "target": 5627272
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_numstrIsKanji"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4220400,
+        "target": 5627264
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_kanjistrToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4220565,
+        "target": 5627264
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_kanjistrToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4220606,
+        "target": 5627272
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_kanjistrToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4220659,
+        "target": 5627296
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_decimalstrToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221027,
+        "target": 5627296
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221316,
+        "target": 5627296
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221363,
+        "target": 5627272
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221410,
+        "target": 5627264
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221629,
+        "target": 5627272
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221664,
+        "target": 5627264
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_textToInt"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4221766,
+        "target": 5627296
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_makeCharFromEscaped"
+        ],
+        "mnemonic": "movzx",
+        "operand": 1,
+        "site": 4222660,
+        "target": 5628128
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_makeStringFromEscaped"
+        ],
+        "mnemonic": "movzx",
+        "operand": 1,
+        "site": 4222835,
+        "target": 5628128
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_makeEscapeString"
+        ],
+        "mnemonic": "cmp",
+        "operand": 1,
+        "site": 4222928,
+        "target": 5628128
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_CheckCRC"
+        ],
+        "mnemonic": "movzx",
+        "operand": 1,
+        "site": 4227563,
+        "target": 5627616
+      },
+      {
+        "access": 1,
+        "addressing": "indexed",
+        "function": [
+          "_CheckCRC"
+        ],
+        "mnemonic": "movzx",
+        "operand": 1,
+        "site": 4227578,
+        "target": 5627360
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_lsrpcClientWriteFunc"
+        ],
+        "mnemonic": "cmp",
+        "operand": 1,
+        "site": 4230870,
+        "target": 5628160
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_lsrpcClientWriteFunc"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4230968,
+        "target": 5628160
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_CONNECT_acfdInitWB"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4231561,
+        "target": 5628160
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_CONNECT_acfdInitWB"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4231666,
+        "target": 5628160
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4243840,
+        "target": 5628172
+      },
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4245105,
+        "target": 5628172
+      },
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4245154,
+        "target": 5628172
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4246507,
+        "target": 5628164
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "cmp",
+        "operand": 0,
+        "site": 4247782,
+        "target": 5628168
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "cmp",
+        "operand": 0,
+        "site": 4248479,
+        "target": 5628172
+      },
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4248499,
+        "target": 5628172
+      },
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4248541,
+        "target": 5628172
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4249761,
+        "target": 5628164
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_netloop_faster"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4249890,
+        "target": 5628164
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_sigusr1"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4251787,
+        "target": 5628164
+      },
+      {
+        "access": 2,
+        "addressing": "absolute",
+        "function": [
+          "_sigusr1"
+        ],
+        "mnemonic": "mov",
+        "operand": 0,
+        "site": 4251807,
+        "target": 5628164
+      },
+      {
+        "access": 1,
+        "addressing": "absolute",
+        "function": [
+          "_sigusr1"
+        ],
+        "mnemonic": "mov",
+        "operand": 1,
+        "site": 4251817,
+        "target": 5628164
+      }
+    ],
+    "inline_key_terminated": true,
+    "key_address": 5626816,
+    "loader_executed": false,
+    "nearby_data_symbols": [
+      {
+        "address": 5627264,
+        "name": ".data"
+      },
+      {
+        "address": 5627264,
+        "name": "_UTIL_specialchar"
+      },
+      {
+        "address": 5627272,
+        "name": "_UTIL_figurechar"
+      },
+      {
+        "address": 5627296,
+        "name": "_UTIL_decimalchar"
+      },
+      {
+        "address": 5627360,
+        "name": "_BitTable"
+      },
+      {
+        "address": 5627616,
+        "name": "_crctab16"
+      },
+      {
+        "address": 5628128,
+        "name": "_escapeChar"
+      },
+      {
+        "address": 5628160,
+        "name": ".data"
+      },
+      {
+        "address": 5628160,
+        "name": "_AC_WBSIZE"
+      },
+      {
+        "address": 5628164,
+        "name": "_cono_check"
+      },
+      {
+        "address": 5628168,
+        "name": "_bNewServer"
+      },
+      {
+        "address": 5628172,
+        "name": "flag_ac.3"
+      }
+    ],
+    "references_truncated": false,
+    "scope": "Verified inline bytes and pointer; stride, symbols and static code users are candidates, not execution.",
+    "target_offset": 40,
+    "target_slot": 5626856,
+    "target_value": 6410376,
+    "zero_padding_to_offset_32": true
+  },
+  "natural_loader_executed": false,
+  "npc_locked": true,
+  "official_closures": 0,
+  "original_assets_published": false,
+  "provider_candidates": {
+    "gold_pointer_slots": [
+      {
+        "address": 5626856,
+        "section": ".data"
+      }
+    ],
+    "key_pointer_slots": [],
+    "key_strings": [
+      {
+        "address": 5626816,
+        "section": ".data",
+        "spelling": "BATTLEGOLD"
+      }
+    ],
+    "nearby_pointer_pairs": [],
+    "scope": "Aligned initialized data pointers and bounded exact code operands; adjacency is not parser execution.",
+    "static_code_references": []
+  },
+  "reference_scope": "Complete decoded adjacent-symbol windows only; not an exhaustive xref proof.",
+  "schema": "stoneage.pet.recovered25.gold_config_source.r3",
+  "setup_extent_sha256": "61d4056c561d4a46d397e31959358291f81a8a82d927169777ac6ce09d54e4de",
+  "setup_member_verified": true,
+  "setup_pages": [
+    {
+      "bytes": 319164,
+      "normal_download": "https://www.mediafire.com/file/ytaa168o5jih0lx/",
+      "part": 2,
+      "sha256": "d339e1e3f12582b1f0cbc54a36c0267af8f5ad54e10836ad86d15f5214d1e9f5"
+    }
+  ],
+  "setup_range": [
+    150801573,
+    150805898
+  ],
+  "setup_range_bytes": 4326,
+  "setup_witness": {
+    "header_bytes": 154,
+    "header_offset": 360516773,
+    "header_sha256": "c953d11775fa19c279f71ef4380f11a6c40de5eb296e6caf785a12bc1b6d8730",
+    "member_crc32": 914480129,
+    "member_sha256": "b4936c103efb7b3cad359e5c85c7965187306883a68c0be712ece6c374e3b12d",
+    "packed_bytes": 4172,
+    "packed_sha256": "1ba77f491e170a41407062159d72c184f02b240b794cedb6ba90d3832fab0918",
+    "target": "gmsv/setup.cf",
+    "unpacked_bytes": 9715
+  },
+  "static_references": [
+    {
+      "access": 1,
+      "function": [
+        "_getBattleGold"
+      ],
+      "kind": "absolute_memory",
+      "mnemonic": "mov",
+      "operand": 1,
+      "site": 4218705
+    }
+  ]
+}
