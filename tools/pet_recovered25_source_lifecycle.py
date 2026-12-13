@@ -60,7 +60,97 @@ def receipt(stem):
     return json.loads(raw)
 
 
-def run(archive, exe):
+def rebirth_bridge(coordinator, session, stack):
+    """Join the actual captured/grown/reloaded target to the existing rebirth adapter.
+
+    The level-130 state, helper and inventory are explicitly controlled copies.
+    No claim that natural progression or helper acquisition has been completed.
+    """
+    from tools.pet_recovered25_rebirth_base_projection import apply_rebirth_with_base_projection
+    from tools.pet_recovered25_rebirth_shared_session import EVENT_71
+    from tools.stoneage_singleplayer_domain import (
+        PetActor, PetGrowthState, PetTemplateId, EnemyVariantId,
+        InventorySlot, InventoryItem, ItemTemplateId,
+    )
+    from tools.stoneage_player_growth_model import base_derived_stats
+
+    target = session.player_state.pets[PetSlot(0)]
+    assert target.state["level"] == 2 and target.state[META]["count"] == 0
+    assert (target.variant_id.value, target.template_id.value) == (119, 113)
+    base, exp = stack.enemybase_runtime, stack.exp_runtime
+    args = dict(owner=OWNER, enemybase_runtime=base, exp_runtime=exp,
+                offsets=(-2,2,-1,1), destinations=(0,1,2,3,0,1,2,3,0,1),
+                pre_equipment_only=True)
+    # The adapter currently rejects levels outside the joined native domain;
+    # this is not evidence for the original outer dialogue eligibility rule.
+    try:
+        apply_rebirth_with_base_projection(session, **args)
+    except ValueError as error:
+        assert "outside joined native caller fixture domain" in str(error)
+    else:
+        raise AssertionError("unqualified low-level rebirth accepted")
+    assert session.player_state.pets[PetSlot(0)] == target
+
+    # Maintain the actual captured individual's identity, growth allocation,
+    # owner metadata and skills; level override is only a controlled input.
+    qualified = replace(target, state=MappingProxyType({
+        **target.state, "level":130, "exp":0, "max_exp":exp.threshold(130)}))
+    no_helper = replace(session, player_state=replace(
+        session.player_state, pets={PetSlot(0):qualified}))
+    rejected, result, trace = apply_rebirth_with_base_projection(no_helper, **args)
+    assert result == 0 and not trace and rejected == no_helper
+
+    helper_template = base.templates[718]
+    assert helper_template.tempno == 718
+    helper = PetActor(PetSlot(1), EnemyVariantId(1001), PetTemplateId(718), None,
+        MappingProxyType({"level":79, "hp":900, "max_hp":900,
+            "max_skill_slots":5, "exp":0, "max_exp":exp.threshold(79),
+            "name":helper_template.name, META:dict(target.state[META])}),
+        (), PetGrowthState(1, (43<<24)|(7<<16)|(19<<8)|3, 100,200,300,400,3))
+    # Same controlled item identities as the native caller fixtures.
+    inventory = {InventorySlot(i):InventoryItem(InventorySlot(i),ItemTemplateId(v),
+                  MappingProxyType({"name":str(v)})) for i,v in enumerate((19625,19624))}
+    before = replace(no_helper, player_state=replace(no_helper.player_state,
+        pets={PetSlot(0):qualified,PetSlot(1):helper},inventory=inventory,
+        default_pet_slot=PetSlot(1)))
+    coordinator.save_game("rebirth-controlled-before",before)
+    reborn, result, trace = apply_rebirth_with_base_projection(before, **args)
+    assert result == 1 and trace[-1] == ["event",71]
+    assert set(reborn.player_state.pets) == {PetSlot(0)}
+    assert reborn.player_state.default_pet_slot is None
+    assert set(reborn.player_state.inventory) == {InventorySlot(1)}
+    assert EVENT_71 in reborn.world_flags and EVENT_71 not in before.world_flags
+    new = reborn.player_state.pets[PetSlot(0)]
+    assert (new.variant_id,new.template_id,new.skills)==(target.variant_id,target.template_id,target.skills)
+    assert new.state[META]["count"]==1
+    assert all(new.state[META][k]==target.state[META][k] for k in ("owner_key","owner_name","owner_index"))
+    assert (new.state["level"],new.state["exp"],new.state["max_exp"])==(1,0,exp.threshold(1))
+    stats=base_derived_stats(new.growth.internal_vital,new.growth.internal_strength,
+                             new.growth.internal_toughness,new.growth.internal_dexterity)
+    assert (new.state["hp"],new.state["max_hp"],new.state["attack"],new.state["defense"],new.state["quick"])==(
+        stats["max_hp"],stats["max_hp"],stats["attack_power"],stats["defence_power"],stats["quick"])
+    coordinator.save_game("rebirth-controlled-after",reborn)
+    reloaded=coordinator.continue_game("rebirth-controlled-after")
+    assert reloaded.player_state.pets[PetSlot(0)]==new
+    assert reloaded.player_state.inventory==reborn.player_state.inventory
+    assert reloaded.player_state.default_pet_slot is None and EVENT_71 in reloaded.world_flags
+    restored_before=coordinator.continue_game("rebirth-controlled-before")
+    assert restored_before.player_state.pets==before.player_state.pets
+    assert restored_before.player_state.inventory==inventory
+    assert session.player_state.pets[PetSlot(0)]==target
+    return {"actual_target_level":2,"controlled_target_level":130,
+            "controlled_helper_template":718,"controlled_helper_level":79,
+            "low_level_adapter_rejected":True,"missing_helper_no_effect":True,
+            "target_variant":119,"target_template":113,"reborn_level":1,
+            "rebirth_count":1,"next_exp":exp.threshold(1),
+            "helper_removed":True,"selected_helper_cleared":True,
+            "one_item_removed_one_retained":True,"event71_persisted":True,
+            "owner_and_identity_preserved":True,"save_reload_verified":True,
+            "input_snapshot_unchanged":True,"natural_eligibility_verified":False,
+            "natural_helper_acquisition_verified":False,"pre_equipment_projection_only":True}
+
+
+def run(archive, exe, *, rebirth_stage=False):
     assert digest(archive) == ARCHIVE_SHA
     data, setup = exe.parent / "data", exe.parent / "setup.cf"
     provenance = json.loads((SHARED / "research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json").read_bytes())
@@ -240,7 +330,9 @@ def run(archive, exe):
             pet_level=after.state["level"],modai=150,owner_transmigration=0,
             owner_valid=True,variable_ai=after.growth.variable_ai)
         assert not original.player_state.pets
-    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r1",
+        bridge = rebirth_bridge(coordinator,resumed,stack) if rebirth_stage else None
+    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1",
+        **({"rebirth_bridge":bridge} if rebirth_stage else {}),
         archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
         stable_encounter_admission=False,materializable_topology_used=True,
         changed_map_encounter_projection=True,source_floor_area_count=len(areas),
@@ -259,5 +351,6 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--archive",type=Path,required=True)
     parser.add_argument("--exe",type=Path,required=True)
+    parser.add_argument("--rebirth-stage",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(run(args.archive,args.exe),sort_keys=True))
+    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage),sort_keys=True))
