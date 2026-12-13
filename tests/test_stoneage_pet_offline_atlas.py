@@ -247,6 +247,46 @@ class AtlasTest(unittest.TestCase):
             self.assertTrue(any(e["graphic"]==values[0]["graphic"] for e in refs))
         print("RESOURCE_INHERITANCE", json.dumps({k:v for k,v in ix.items() if k!="nonpositive_geometry_by_hash"}, sort_keys=True))
 
+    def test_runtime_visual_reference_preserves_source_and_refuses_guessing(self):
+        from types import SimpleNamespace as NS
+        from copy import deepcopy
+        d=self.data
+        # Runtime-shaped input from the accepted recovered25 creation
+        # receipt: instance 119 -> template 113 -> IMGNUMBER 100297.
+        # This is a controlled projection, not another native lifecycle run.
+        actor=NS(template_id=NS(value=113),variant_id=NS(value=119),
+                 state={"graphic_id":100297,"name":"custom name","level":2})
+        template=NS(tempno=113,graphic_id=100297,name="昆伊")
+        before=deepcopy(actor.state)
+        report=atlas.runtime_visual_reference(d,source_version="recovered25",actor=actor,template=template)
+        self.assertEqual(actor.state,before)
+        self.assertEqual((report["template_id"],report["variant_id"],report["graphic_id"]),(113,119,100297))
+        self.assertEqual(report["status"],"CROSS_CARRIER_CANDIDATES")
+        candidates=report["candidates"]
+        self.assertEqual(len(candidates),1)
+        self.assertEqual(candidates[0]["spr_sha256"],"0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9")
+        self.assertEqual({x["source"] for x in candidates[0]["references"]},{"tw10","cn50","tw85_grid"})
+        self.assertTrue(any(x["literal_template_name_match"] for x in candidates[0]["references"]))
+        self.assertIsNone(candidates[0]["original_pixels_available"])
+        self.assertIsNone(report["selected_resource"])
+        self.assertFalse(report["official_identity_verified"])
+        self.assertFalse(report["original_runtime_verified"])
+        # An exact numeric graphic must not be replaced by a matching name.
+        for version, tid, graphic in (("tw10",113,100297),("recovered25",114,100297),
+                                       ("recovered25",113,100298),("recovered25",113,None),
+                                       ("recovered25",113,True),("recovered25",113,"100297")):
+            with self.subTest(version=version,tid=tid,graphic=graphic):
+                other=NS(template_id=NS(value=tid),variant_id=NS(value=119),
+                         state={"graphic_id":graphic,"name":"昆伊"})
+                with self.assertRaises(ValueError):
+                    atlas.runtime_visual_reference(d,source_version=version,actor=other,template=template)
+        unknown=NS(template_id=NS(value=113),variant_id=NS(value=119),state={"graphic_id":99999999})
+        report=atlas.runtime_visual_reference(d,source_version="recovered25",actor=unknown,
+                                                template=NS(tempno=113,graphic_id=99999999,name="昆伊"))
+        self.assertEqual(report["status"],"NO_INDEXED_CANDIDATE")
+        self.assertEqual(report["candidates"],[])
+        self.assertIsNone(report["selected_resource"])
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
