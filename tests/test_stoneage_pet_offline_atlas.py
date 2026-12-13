@@ -464,6 +464,85 @@ class AtlasTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 R123Assets(p,**build(duplicate=True))
 
+    def test_late_motion_provider_runtime_reference_and_bounded_opt_in(self):
+        import hashlib, struct, zipfile, zlib
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace as NS
+        from stoneage_pet_late_motion_assets import LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED
+        def png(level):
+            def chunk(kind,data):
+                return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+            return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,0,0,0,0))+chunk(b"IDAT",zlib.compress(bytes([0,level])))+chunk(b"IEND",b"")
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            pins={}
+            files={name:{} for name in PINS}
+            for route in ROUTES:
+                index,member,asset,prefix=ROUTES[route]
+                groups,bitmaps={},{}
+                for gid,(origin,graphic,spr) in GROUPS.items():
+                    if route!=origin:
+                        continue
+                    sequences=[{"index":0,"action":0,"direction":0,"duration":800,"count":3,
+                                "frames":[[gid,0,0,0],[gid,0,0,10000],[gid,0,0,0]]}]
+                    group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,"all_source_sequences":1}
+                    for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 else [(gid,STRICT)]:
+                        raw=png(bitmap%256)
+                        meta={"bitmap":bitmap,"path":f"motion-{bitmap}.png","width":1,"height":1,
+                              "png_sha256":hashlib.sha256(raw).hexdigest(),"grade":grade,
+                              "indexed_pixel_sha256":hashlib.sha256(bytes([bitmap%256])).hexdigest()}
+                        if grade==BOUNDED:
+                            meta["boundary"]={"excess_all_zero":True,"canvas_prefix_sha256":meta["indexed_pixel_sha256"]}
+                            meta["strict"]={"status":"STRICT_DECODE_REJECTED"}
+                            group["bounded_sequences"]=[{"index":1,"action":0,"direction":1,"duration":800,
+                                "count":1,"frames":[[bitmap,0,0,0]]}]
+                            group["all_source_sequences"]=2
+                        bitmaps[str(bitmap)]=meta
+                        files[asset][prefix+"/"+meta["path"]]=raw
+                    groups[str(gid)]=group
+                files[index][member]=json.dumps({"motion_groups":groups,"motion_bitmaps":bitmaps})
+            for name,members in files.items():
+                path=root/name
+                with zipfile.ZipFile(path,"w") as z:
+                    for member,raw in members.items():
+                        z.writestr(member,raw)
+                raw=path.read_bytes()
+                pins[name]=(len(raw),hashlib.sha256(raw).hexdigest())
+            with LateMotionAssets(root,pins=pins) as assets:
+                for gid,tid,vid in [(15,913,1816),(18,914,1818),(364,719,1481),(395,720,1483),(414,718,1479),(417,401,2547)]:
+                    _,graphic,spr=GROUPS[gid]
+                    actor=NS(template_id=NS(value=tid),variant_id=NS(value=vid),state={"graphic_id":graphic})
+                    template=NS(tempno=tid,graphic_id=graphic,name=None)
+                    ref=atlas.runtime_visual_reference(self.data,source_version="recovered25",actor=actor,template=template)
+                    args=dict(source="hf74",source_id=str(gid),spr_sha256=spr,sequence_index=0)
+                    plan=assets.runtime_sequence(self.data,ref,**args)
+                    self.assertEqual(plan["bitmaps"],[gid]*3)
+                    self.assertEqual(plan["source_fields"][1],[0,0,10000])
+                    self.assertEqual(plan["frame_grades"],[STRICT]*3)
+                    self.assertEqual(assets.read_frame(plan,1),png(gid%256))
+                    self.assertFalse(plan["original_timing_verified"])
+                    with self.assertRaises(ValueError):
+                        assets.runtime_sequence(self.data,ref,**{**args,"source_id":"999"})
+                    with self.assertRaises(ValueError):
+                        assets.read_frame({**plan,"source_fields":[]},0)
+                    if gid==364:
+                        with self.assertRaises(ValueError):
+                            assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":1})
+            with LateMotionAssets(root,pins=pins,allow_bounded=True) as assets:
+                _,graphic,spr=GROUPS[364]
+                plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
+                self.assertEqual(plan["frame_grades"],[BOUNDED])
+                self.assertEqual(assets.read_frame(plan,0),png(1364%256))
+                self.assertFalse(plan["original_palette_verified"])
+            # Fail closed on a changed archive, even if the requested member still exists.
+            name=ROUTES["r4"][2]
+            with (root/name).open("ab") as f:
+                f.write(b"changed")
+            with LateMotionAssets(root,pins=pins) as assets:
+                _,graphic,spr=GROUPS[414]
+                with self.assertRaises(ValueError):
+                    assets.sequence(source="hf74",source_id="414",graphic=graphic,spr_sha256=spr,sequence_index=0)
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
