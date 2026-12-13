@@ -4,6 +4,8 @@
 
 ## Compact continuation
 
+**2026-12-13 R7 second batch accepted:** #779 all six exact-head checks, 113 additional groups/6212 sequences/27878 occurrences/14916 paired PNGs, 226/226 native comparisons, split group 1126. R7 now 120 direct-delivery groups; remaining 72 reuse R6. All 27207 unique R6 bitmap rows match R7 metadata exactly (9069 batch 3, 18138 batch 4), with color path receipts; actual prior R6 private asset bytes pending. R8 all 192 groups admitted. No original timing/palette/combat mapping/official species closure; PET only.
+
 **2026-12-13 R8 complete delivery accepted:** #778 six exact-head checks, additional 106 groups/4286 sequences/23549 occurrences/19876 paired PNGs, 212/212 actual native comparisons; group 1236 spans both pinned splits. All 192 R8 delivery groups admitted. R7 113 additional groups/6212 sequences/27878 occurrences/14916 pairs independently verified; candidate pending native/CI. Remaining 72 R7 groups reuse R6 via exact existing HTML sequence paths, not lost assets. No original timing/palette/combat mapping or official identity closure. NPC locked.
 
 **2026-12-13 R8 first batch accepted:** #777 six exact-head checks, 86 groups/2066 sequences/12982 occurrences/10062 paired PNGs, 172/172 actual native Tk comparisons. Additional 106 groups/4286 sequences/23549 occurrences/19876 pairs verified against both R8 splits; one group 1236 requires both. New provider candidate pending runtime/CI. Original timing, palette, battle mapping and official identity remain open. NPC locked.
