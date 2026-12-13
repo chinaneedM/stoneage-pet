@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Continue expanding high-version complete motion providers from existing R5-R10 private indices, selecting batches whose actual asset splits are available. Reuse exact source-index identities, original counts and bounded policy, do not regenerate assets. Investigate original-client selector call sites against pinned descendant action enum/cases; keep event-to-SPR semantics unverified until direct evidence, or use explicitly labeled modern mapping if required for functional testing. Connect actual battle presentation to owned-pet UI without conflating participant and roster slots. PET only; NPC locked.",
+  "next": "Continue high-version full motion batches from existing private R5–R10 indices with complete available assets; actual R7 provider accepted. Keep partial split groups deferred until dependencies are available. Investigate original-client selector call sites and actual battle event to roster UI connection; do not conflate battle commands with SPR codes or roster slots. PET only; NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -1004,5 +1004,82 @@
       },
       "qualification": "Pinned descendant lineage leads only. Original TW10/TW85 selector mapping, battle event-to-SPR mapping and sound-word semantics not promoted. No implementation mapping in this PR."
     }
+  },
+  "r7_named_motion_provider_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 775,
+    "accepted_head": "919522cfd3e99b61c0fffdbdf10810047f91ef95",
+    "accepted_merge": "7cec48240f468d19c465d6e2473bde418464eac9",
+    "checks": {
+      "replay": 49114330183,
+      "cli": 49114330178,
+      "maintenance": 49114330193,
+      "bundle": 49114330233,
+      "desktop": 49114330166
+    },
+    "replay_job": 151081047907,
+    "head_to_merge_file_differences": 0,
+    "exact_merge_push_runs": 0,
+    "source_index": {
+      "path": "research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json",
+      "git_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+      "scope": "PET71_NAMED_FULL_MOTION",
+      "strict": true
+    },
+    "actual_private_replay": {
+      "private_archive_pins": {
+        "index": {
+          "name": "StoneAge-PET-R7-Index.zip",
+          "bytes": 14307842,
+          "sha256": "3633250eb0f30d1a3859edb3370a19979591901362b1f760e02d4455dd0b8cf7"
+        },
+        "assets": {
+          "name": "StoneAge-PET-R7-Assets-2.zip",
+          "bytes": 17188641,
+          "sha256": "4a9eb097c78f956d84b47b70181a31f73982ed64965f5abf05e5200523c88986"
+        }
+      },
+      "full_zip_crc_verified": true,
+      "new_group_ids": [
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1133
+      ],
+      "new_groups": 7,
+      "source_sequences": 392,
+      "ordered_frame_occurrences": 2264,
+      "strict_gray_unique_paths": 1936,
+      "matching_candidate_color_unique_paths": 1936,
+      "independent_png_and_index_sha_verified": true,
+      "palette_sha256": "653d6fbb16ac7c48a25c8200fdb766ab7c65881182b76811a225ca928c6dc530",
+      "indexed_vertical_flip_and_zero_alpha_verified": true,
+      "public_bundle": {
+        "artifact_id": 16676092939,
+        "sha256": "c7d4711c7a963de562f1fc0c50b175b0790c99cd08e6a18130864d48fb5a257c",
+        "manifest_entries": 21,
+        "exact_inventory_and_hashes_verified": true
+      },
+      "native": {
+        "engine": "Tk/Xvfb",
+        "comparisons": 14,
+        "exact_matches": 14,
+        "distinct_screen_hashes": 14,
+        "coverage": "first and last frame of first source sequence per group",
+        "local_report_bytes": 4648,
+        "local_report_sha256": "40a5528ad3d7b96adccb7cc8e190240ead8738e5387276d4176d7769cb713470",
+        "report_scope": "local only; reproducible via --batch r7",
+        "acceptance_script_git_blob": "a07d15f091f7f4a20a2ac879d4a6c706ad61ffa4",
+        "provider_git_blob": "64710bf9e501c379dcb092ec8cfc596534891e01"
+      },
+      "original_timing_verified": false,
+      "original_palette_verified": false,
+      "official_identity_verified": false,
+      "private_pixels_published": false
+    },
+    "qualification": "Actual private runtime loader replay and native desktop reference; source group identity not historical species or original combat mapping."
   }
 }

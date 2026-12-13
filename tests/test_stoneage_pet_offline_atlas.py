@@ -469,7 +469,7 @@ class AtlasTest(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from types import SimpleNamespace as NS
         from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
-                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R7_NAMED_GROUPS, NAMED_GROUPS)
+                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R7_NAMED_GROUPS, R9_NAMED_GROUPS, NAMED_GROUPS)
         from unittest.mock import patch
         palette=bytes(v for i in range(256) for v in (i,i,255-i))
         def color_png(level):
@@ -563,6 +563,9 @@ class AtlasTest(unittest.TestCase):
                 self.assertEqual(len(R7_NAMED_GROUPS),7)
                 self.assertEqual(sum(x[2] for x in R7_NAMED_GROUPS.values()),392)
                 self.assertEqual(sum(x[3] for x in R7_NAMED_GROUPS.values()),2264)
+                self.assertEqual(len(R9_NAMED_GROUPS),1)
+                self.assertEqual(sum(x[2] for x in R9_NAMED_GROUPS.values()),56)
+                self.assertEqual(sum(x[3] for x in R9_NAMED_GROUPS.values()),576)
                 for gid,(graphic,spr,n,total) in NAMED_GROUPS.items():
                     # Controlled actor identity: this checks an atlas candidate,
                     # not an original released server template or ownership.
@@ -579,7 +582,7 @@ class AtlasTest(unittest.TestCase):
                     forged={**ref,"candidates":[{**c,"references":[]} for c in ref["candidates"]]}
                     with self.assertRaises(ValueError):
                         assets.runtime_sequence(self.data,forged,**args)
-                print("PET_NAMED_PROVIDER_PASS 34 exact named atlas groups, 2843 sequences, 19634 frame positions; synthetic assets")
+                print("PET_NAMED_PROVIDER_PASS 35 exact named atlas groups, 2899 sequences, 20210 frame positions; synthetic assets")
             with LateMotionAssets(root,pins=pins,allow_bounded=True) as assets:
                 _,graphic,spr=GROUPS[364]
                 plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
@@ -589,7 +592,7 @@ class AtlasTest(unittest.TestCase):
             with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
                        hashlib.sha256(palette).hexdigest()):
                 with LateMotionAssets(root,pins=pins,color_preview=True,allow_bounded=True) as assets:
-                    for gid,index in ((414,0),(364,1),(1127,0)):
+                    for gid,index in ((414,0),(364,1),(1127,0),(1712,0)):
                         _,graphic,spr=GROUPS[gid]
                         plan=assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,spr_sha256=spr,sequence_index=index)
                         self.assertIn("CANDIDATE_COLOR",plan["scope"])
