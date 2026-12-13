@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from types import MappingProxyType, SimpleNamespace
 
 from test_stoneage_local_runtime_session_coordinator import _battle_player_state
+from tools.stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.pet_recovered25_capture_rebirth_factory import (
     CAPTURE_LOYALTY, resolve_capture_round_with_loyalty,
 )
@@ -359,7 +360,11 @@ def source_reward_progression(coordinator, session, stack, archive, exe, *, comp
             "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":complete}
 
 
-def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False):
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False, observe=None):
+    # Optional read-only presentation observer; default return receipt unchanged.
+    def emit(before, player, phase, result=None):
+        if observe is not None:
+            observe(presentation_transition(before, player, phase=phase, result=result))
     if completion_stage:
         reward_stage=True
     if reward_stage:
@@ -477,19 +482,24 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
             attack_rolls={},capture_context=OrdinaryCaptureContext(attacker_charm=100,occupied_pet_slots=()),
             capture_rolls=OrdinaryCaptureRolls(capture_roll_1_100=1),**common(ctx,BATTLE_COM_CAPTURE))
         assert result.after.result == "victory"
+        snapshot = roster_snapshot(original.player_state)
         session = coordinator.settle_persistent_group_battle_without_level_crossing(ctx)
+        emit(snapshot, session.player_state, "capture_settled", result)
         pet = session.player_state.pets[PetSlot(0)]
         assert (pet.state["level"],pet.state["exp"],pet.state["max_exp"]) == (1,0,2)
         assert pet.growth.variable_ai == row["owned"]["birth_fields"]["variable_ai"]
         assert pet.state[CAPTURE_LOYALTY]["fixed_ai"] == row["owned"]["fixed_ai"]
         coordinator.save_game("captured",session)
+        snapshot = roster_snapshot(session.player_state)
         session = coordinator.continue_game("captured")
+        emit(snapshot, session.player_state, "save_reloaded")
         assert session.player_state.pets[PetSlot(0)] == pet
         # Same source area, level-3 wild variant120 of the same template.
         # Select group89 via its original positive-weight interval.
         reports = []
         level_rolls = (0,1,2,3,0,1,2,3,0,1)
         for _ in range(8):
+            snapshot = roster_snapshot(session.player_state)
             before = session.player_state.pets[PetSlot(0)]
             group,ctx = battle(session,100,1,ride=0)
             assert (group.area_index,group.group_id) == (21,89)
@@ -520,6 +530,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
             session = coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
                 pet_level_growth_rolls_by_slot={0:tuple(PetLevelGrowthRolls(level_rolls,600)
                     for _ in range(gains))})
+            emit(snapshot, session.player_state, "battle_settled", result)
             after = session.player_state.pets[PetSlot(0)]
             assert (after.state["level"],after.state["exp"],after.state["max_exp"]) == (
                 level,remainder,exp.threshold(level))
@@ -537,7 +548,9 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                 break
         assert reports[-1]["levels_gained"] > 0
         coordinator.save_game("grown",session)
+        snapshot = roster_snapshot(session.player_state)
         resumed = coordinator.continue_game("grown")
+        emit(snapshot, resumed.player_state, "save_reloaded")
         assert resumed.player_state.pets[PetSlot(0)] == after
         loyalty = read_owned_pet_loyalty(resumed,slot=PetSlot(0),owner=OWNER,
             effective_charm=row["effective_charm"],enemybase_runtime=stack.enemybase_runtime)
@@ -576,5 +589,10 @@ if __name__ == "__main__":
     parser.add_argument("--reentry-stage",action="store_true")
     parser.add_argument("--reward-stage",action="store_true")
     parser.add_argument("--completion-stage",action="store_true")
+    parser.add_argument("--observe-events",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,reward_stage=args.reward_stage,completion_stage=args.completion_stage),sort_keys=True))
+    events=[]
+    result=run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,
+        reward_stage=args.reward_stage,completion_stage=args.completion_stage,
+        observe=events.append if args.observe_events else None)
+    print(json.dumps({"lifecycle":result,"presentation_events":events} if args.observe_events else result,sort_keys=True))
