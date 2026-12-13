@@ -9,7 +9,7 @@ import io
 import json
 from pathlib import Path
 
-from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS
+from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS, R7_NAMED_GROUPS
 
 
 def require(condition, message):
@@ -17,7 +17,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def replay(directory, *, native=False):
+def replay(directory, *, native=False, batch="r4"):
+    selected, expected_groups, expected_sequences, expected_frames, expected_png = {
+        "r4": (R4_NAMED_GROUPS, 27, 2451, 17370, 7413),
+        "r7": (R7_NAMED_GROUPS, 7, 392, 2264, 1936),
+    }[batch]
     from PIL import Image, ImageOps
     groups=[]
     seen=set()
@@ -32,7 +36,7 @@ def replay(directory, *, native=False):
                 root=tk.Tk()
                 root.geometry("+10+10")
                 preview=DesktopPreview(root,color,preview_ms=50,zoom=1)
-            for gid,(graphic,spr,n,total) in sorted(R4_NAMED_GROUPS.items()):
+            for gid,(graphic,spr,n,total) in sorted(selected.items()):
                 occurrences=0
                 own=set()
                 for seq in range(n):
@@ -81,11 +85,11 @@ def replay(directory, *, native=False):
             if root is not None:
                 preview.pause()
                 root.destroy()
-    require(len(groups)==27 and len(seen)==7413,"named R4 private group or image census changed")
-    require(sum(g["sequences"] for g in groups)==2451 and
-            sum(g["frame_occurrences"] for g in groups)==17370,"named R4 sequence census changed")
-    return {"schema":"stoneage.pet.named-r4-private-motion-replay.r1",
-            "groups":groups,"group_count":len(groups),"sequences":2451,"frame_occurrences":17370,
+    require(len(groups)==expected_groups and len(seen)==expected_png,"named R4 private group or image census changed")
+    require(sum(g["sequences"] for g in groups)==expected_sequences and
+            sum(g["frame_occurrences"] for g in groups)==expected_frames,"named R4 sequence census changed")
+    return {"schema":f"stoneage.pet.named-{batch}-private-motion-replay.r1",
+            "groups":groups,"group_count":len(groups),"sequences":expected_sequences,"frame_occurrences":expected_frames,
             "distinct_gray_png":len(seen),"distinct_candidate_color_png":len(seen),
             "paired_index_transform_verified":True,"native_comparisons":len(screens),
             "native_exact_matches":len(screens),"screens":screens,
@@ -97,14 +101,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--splits",type=Path,required=True)
     p.add_argument("--native",action="store_true")
+    p.add_argument("--batch",choices=("r4","r7"),default="r4")
     p.add_argument("--output",type=Path)
     args=p.parse_args()
-    data=replay(args.splits,native=args.native)
+    data=replay(args.splits,native=args.native,batch=args.batch)
     if args.output:
         with args.output.open("x",encoding="utf-8") as f:
             json.dump(data,f,sort_keys=True,indent=2)
             f.write("\n")
-    print("PET_R4_NAMED_ACTUAL_PASS",json.dumps({k:v for k,v in data.items()
+    print(f"PET_{args.batch.upper()}_NAMED_ACTUAL_PASS",json.dumps({k:v for k,v in data.items()
           if k not in ("groups","screens")},sort_keys=True))
 
 

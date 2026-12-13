@@ -1,8 +1,8 @@
 """Verified on-demand TW85 residual motion provider from existing private splits.
 
-R4/R10 derived grayscale indices and optional existing candidate color previews.
+R4/R7/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 27 verified named R4 groups.
+Admits six residual groups and 34 verified named R4/R7 groups.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
@@ -16,12 +16,16 @@ from stoneage_pet_private_assets import R123Assets, MAX_FRAME_BYTES, MAX_INDEX_B
 PINS = {
     "StoneAge-PET-R5-Part-1.zip": (124378895, "3468c2e3f7ab9225a4328245a1e9881e713b20e81a2b54b9a40b538d4cd4eee8"),
     "StoneAge-PET-R5-Part-4.zip": (124383558, "18906ef13ccf1864246202e2719133310bf93a186d67b37577765890d246385f"),
+    "StoneAge-PET-R7-Index.zip": (14307842, "3633250eb0f30d1a3859edb3370a19979591901362b1f760e02d4455dd0b8cf7"),
+    "StoneAge-PET-R7-Assets-2.zip": (17188641, "4a9eb097c78f956d84b47b70181a31f73982ed64965f5abf05e5200523c88986"),
     "StoneAge-PET-R10-Index.zip": (12893342, "4055cd5e245fe1fb0286c79a1e69889aa243a66d6314b7f753b5026485fc4bd8"),
     "StoneAge-PET-R10-Assets-1.zip": (108139271, "1e1b6de96d2d85ac9076d483100f2eb3974b9d8f35270c0a16f93a49701cd6ee"),
 }
 ROUTES = {
     "r4": ("StoneAge-PET-R5-Part-1.zip", "r4-private-source-receipt.json",
            "StoneAge-PET-R5-Part-4.zip", "tw85-r4"),
+    "r7": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-4-receipt.json",
+           "StoneAge-PET-R7-Assets-2.zip", "tw85-r7"),
     "r10": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-1-receipt.json",
             "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
 }
@@ -62,8 +66,20 @@ R4_NAMED_GROUPS = {
     497: (100733, "3771ae7cbcd45a6a963688512e70a4d3f193e6981509cb966b36624578b03fef", 104, 624),
     498: (100734, "4e6399859a65b40ebd9e8b41bb94e3e30e499cb89620e4f166a28d10712b977b", 104, 648),
 }
+# R7 batch 4: exact HF74 named scope; both PNG variants present in Assets-2.
+R7_NAMED_GROUPS = {
+    1127: (101443, "231e121a633d371571c2cf12390c65c98f6f93e34c69d67358d2a62acdb9a545", 56, 280),
+    1128: (101444, "341ef6a1feba296230a1c05a7ad02550987d6eb0aaa92221f2032a526d5c8626", 56, 336),
+    1129: (101445, "0830367875f84b32e4c6e060f0de755f456c5fbfe2d5e0d3f5c9289e63d0e995", 56, 336),
+    1130: (101446, "6d525faf8b1cb9076badcd360a84098be2541d5360816b1e3ad6c52adad72fbf", 56, 336),
+    1131: (101447, "e4c678fd3fb5c676b2c8205829a7bd059245e1d4a1d91b2ddf8bf330fb95a21a", 56, 336),
+    1132: (101448, "f3dc13dc0824b3cd704448cb19420c7d622cc44e8909e9c90d532ed314a5fea8", 56, 320),
+    1133: (101449, "71dacb08acc558ead7b79f1d0f5f8e53d6d1d30299a6f04df3a24e88783bc876", 56, 320),
+}
+NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
+GROUPS.update({gid: ("r7", row[0], row[1]) for gid, row in R7_NAMED_GROUPS.items()})
 STRICT = "STRICT_PIXEL_RECEIPT"
 BOUNDED = "BOUNDED_CANVAS_RECEIPT"
 SOURCE_PALETTE_SHA256 = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"
@@ -137,7 +153,7 @@ class LateMotionAssets:
     def _color_receipt(self, route):
         if route not in self._color_receipts:
             filename = ROUTES[route][0]
-            member = "r4-color-preview-receipt.json" if route == "r4" else "r10-color-preview-receipt.json"
+            member = f"{route}-color-preview-receipt.json"
             doc = json.loads(self._archive(filename)._read(member, MAX_INDEX_BYTES))
             if route == "r4":
                 meta = doc["palette"]
@@ -178,11 +194,11 @@ class LateMotionAssets:
             sequences[s["index"]] = s, True
         if len(sequences) != len(strict) + len(bounded) or set(sequences) != set(range(group["all_source_sequences"])):
             raise ValueError("late motion source sequence inventory mismatch")
-        if gid in R4_NAMED_GROUPS:
-            _, _, expected_count, expected_frames = R4_NAMED_GROUPS[gid]
+        if gid in NAMED_GROUPS:
+            _, _, expected_count, expected_frames = NAMED_GROUPS[gid]
             if (bounded or len(sequences) != expected_count
                     or sum(len(item[0]["frames"]) for item in sequences.values()) != expected_frames):
-                raise ValueError("named R4 source inventory differs from verified atlas")
+                raise ValueError("named source inventory differs from verified atlas")
         if sequence_index not in sequences:
             raise ValueError("late motion source sequence missing")
         seq, is_bounded = sequences[sequence_index]
@@ -251,7 +267,7 @@ class LateMotionAssets:
             rows = [r for r in atlas["runtime_residual_resources"].get(str(graphic), [])
                     if r["group_id"] == source_id and r["spr_sha256"] == spr_sha256]
             qualified = len(refs) == 1 and len(rows) == 1
-        elif gid in R4_NAMED_GROUPS:
+        elif gid in NAMED_GROUPS:
             # Require the candidate's actual named source row to carry the
             # exact hf74 group number + digest, not only a graphic or name.
             pointers = {(r["source"], tuple(r["pointer"])) for r in matches[0]["references"]

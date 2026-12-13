@@ -469,7 +469,7 @@ class AtlasTest(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from types import SimpleNamespace as NS
         from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
-                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS)
+                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R7_NAMED_GROUPS, NAMED_GROUPS)
         from unittest.mock import patch
         palette=bytes(v for i in range(256) for v in (i,i,255-i))
         def color_png(level):
@@ -494,8 +494,8 @@ class AtlasTest(unittest.TestCase):
                         continue
                     sequences=[{"index":0,"action":0,"direction":0,"duration":800,"count":3,
                                 "frames":[[gid,0,0,0],[gid,0,0,10000],[gid,0,0,0]]}]
-                    if gid in R4_NAMED_GROUPS:
-                        _,_,n,total=R4_NAMED_GROUPS[gid]
+                    if gid in NAMED_GROUPS:
+                        _,_,n,total=NAMED_GROUPS[gid]
                         q,rem=divmod(total,n)
                         sequences=[{"index":i,"action":i%13,"direction":i%8,"duration":800,
                                     "count":q+(i<rem),"frames":[[gid,0,0,0]]*(q+(i<rem))}
@@ -526,7 +526,7 @@ class AtlasTest(unittest.TestCase):
                         "source_palette_sha256":SOURCE_PALETTE_SHA256,
                         "native_runtime_palette_verified":False,"raw_index_pngs_retained":True},"images":colors})
                 else:
-                    files[index]["r10-color-preview-receipt.json"]=json.dumps({
+                    files[index][f"{route}-color-preview-receipt.json"]=json.dumps({
                         "palette_sha256":SOURCE_PALETTE_SHA256,"native_runtime_palette_verified":False,"images":colors})
             for name,members in files.items():
                 path=root/name
@@ -560,7 +560,10 @@ class AtlasTest(unittest.TestCase):
                 self.assertEqual(len(R4_NAMED_GROUPS),27)
                 self.assertEqual(sum(x[2] for x in R4_NAMED_GROUPS.values()),2451)
                 self.assertEqual(sum(x[3] for x in R4_NAMED_GROUPS.values()),17370)
-                for gid,(graphic,spr,n,total) in R4_NAMED_GROUPS.items():
+                self.assertEqual(len(R7_NAMED_GROUPS),7)
+                self.assertEqual(sum(x[2] for x in R7_NAMED_GROUPS.values()),392)
+                self.assertEqual(sum(x[3] for x in R7_NAMED_GROUPS.values()),2264)
+                for gid,(graphic,spr,n,total) in NAMED_GROUPS.items():
                     # Controlled actor identity: this checks an atlas candidate,
                     # not an original released server template or ownership.
                     actor=NS(template_id=NS(value=0),variant_id=NS(value=0),state={"graphic_id":graphic})
@@ -576,7 +579,7 @@ class AtlasTest(unittest.TestCase):
                     forged={**ref,"candidates":[{**c,"references":[]} for c in ref["candidates"]]}
                     with self.assertRaises(ValueError):
                         assets.runtime_sequence(self.data,forged,**args)
-                print("PET_R4_NAMED_PROVIDER_PASS 27 exact named atlas groups, 2451 sequences, 17370 frame positions; synthetic assets")
+                print("PET_NAMED_PROVIDER_PASS 34 exact named atlas groups, 2843 sequences, 19634 frame positions; synthetic assets")
             with LateMotionAssets(root,pins=pins,allow_bounded=True) as assets:
                 _,graphic,spr=GROUPS[364]
                 plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
@@ -586,7 +589,7 @@ class AtlasTest(unittest.TestCase):
             with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
                        hashlib.sha256(palette).hexdigest()):
                 with LateMotionAssets(root,pins=pins,color_preview=True,allow_bounded=True) as assets:
-                    for gid,index in ((414,0),(364,1)):
+                    for gid,index in ((414,0),(364,1),(1127,0)):
                         _,graphic,spr=GROUPS[gid]
                         plan=assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,spr_sha256=spr,sequence_index=index)
                         self.assertIn("CANDIDATE_COLOR",plan["scope"])
