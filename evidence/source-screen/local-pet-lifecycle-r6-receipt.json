@@ -1,0 +1,82 @@
+{
+  "schema": "stoneage.pet.local_lifecycle_receipt.r6",
+  "prior_accepted_main": "2edc1ff380b56556dbb70013f0573bc61b4629e3",
+  "prior_accepted_tree": "741173622a49cadad4955b6d35e06594bbefb473",
+  "previous_receipt": {
+    "path": "evidence/source-screen/local-pet-lifecycle-r5-receipt.json",
+    "blob": "0a70f0cb4931ee9b2c175f17592923e211971f71"
+  },
+  "shared": {
+    "repository": "chinaneedM/stoneage-rebuild",
+    "pr": 836,
+    "head": "6bb86e7d51e2111ff081c2f5ecdb5fb6ae6d5624",
+    "merge": "a038f4e5b12098c34ce4a78ab09321655e00f9f6",
+    "tree": "fb8e1afdc899ba5dc3941eb1ccbfb80b35cf7e9a",
+    "test_path": "tests/test_stoneage_capture_state_lifecycle.py",
+    "test_blob": "3d9d7ee1fb16f12d420e5ab79ea9b43cad73c316",
+    "test": "test_gold_loss_drop_and_pet_exp_share_working_snapshot_and_disk_retry",
+    "candidate_checks_passed": 4,
+    "candidate_run": 49097799402,
+    "candidate_job": 151028716172,
+    "main_run": 49097874292,
+    "main_job": 151028953456,
+    "main_tests_passed": 319,
+    "new_test_log_confirmed": true
+  },
+  "scope": "合成输入、真实本地代码和远端临时文件测试，不是原游戏运行。未重取原始商业素材。",
+  "assertions_passed": {
+    "round1": {
+      "gold_before": 1000,
+      "working_gold_after": 900,
+      "gold_loss": 100,
+      "battle_phase": "active",
+      "original_balance_unchanged": true,
+      "original_disk_unchanged": true
+    },
+    "round2": {
+      "terminal": "victory",
+      "pet_pending_exp": 100,
+      "pending_drop_item": 501
+    },
+    "settlement": {
+      "gold": 900,
+      "held_slots": [
+        5,
+        7
+      ],
+      "new_drop_slot": 6,
+      "pet_level_delta": 1,
+      "pet_exp": 0,
+      "pet_next_max_exp": 900
+    },
+    "failed_replace": "原档原字节保持不变，重新构造读取器得到战前玩家。",
+    "retry": "同一战后快照重新计算结果相同；实际替换成功后重读全玩家相等。"
+  },
+  "provider_boundary": {
+    "gold_loss": "敌方 Steal 通过 working_persistent_state_payload 保存当前金币；第二回合延用工作快照。",
+    "exp_and_items": "普通击杀产生待结经验和物品，显式 Recovered25 EXP 结算与物品入包后保存。",
+    "positive_gold": "当前检查的共同单机战后发奖接口未提供正金币发放。已有 stable-descendant 负面证据不能覆盖 Recovered25 的受控金币配置；禁止把历史版本差异抹平。",
+    "stable_descendant_note": {
+      "repository": "chinaneedM/stoneage-rebuild",
+      "path": "research/mechanics/STONEAGE-BATTLE-MONEY-R1.md",
+      "blob": "99d675432836f08c0ce88f021e99ecb6c6b27e4b"
+    },
+    "recovered25_archive": {
+      "path": "evidence/source-screen/recovered25-native-getexpgold-entry-r6.json",
+      "blob": "fd3efa588a9dc81c0fde61b0508307b03b7af576",
+      "scope": "28例受控调用；前次复审记录18次金币写入：5增、11不变、2减；停止于未认证下一调用，非完整发放。此次未重新执行原成员。"
+    }
+  },
+  "historical_identity": "119/113原归档与合成700/88仍分开；无同一个体连续原生运行证明。",
+  "official_closures": 0,
+  "full_native_payout": false,
+  "status_delivery_executed": false,
+  "npc_locked": true,
+  "unresolved": [
+    "Recovered25 自然金币配置及正金币变化的同源完整战斗与实际发放",
+    "原始字段87自然初值、状态送达",
+    "完整用户操作与 Windows 交付",
+    "未标记旧档的历史经验口径"
+  ],
+  "next": "先利用已保存 Recovered25 GetExpGold R6 的受控配置与调用证据，区分正常金币增加、同值写回、上限修正；仅在有可资格的同源配置提供者和真实调用路径时复原该版本正金币变化，不继承私服扩展，不给 stable-descendant 基础规则加入金币奖。无新同源证据则停止该分支，转同一可运行宠物流程中尚未闭合的来源依赖与实际操作入口；PET继续，NPC未开放。"
+}
