@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "Resolve actual private pixel package availability and source-qualified resource selection/loading for the runtime roster. Reuse existing accepted lifecycle evidence; integrate actual capture/rebirth caller only with bounded meaningful checks, not repeated full original archive acquisition. No render, same-deployment identity or official closure from numeric candidates. PET only; NPC locked.",
+  "next": "Use enumerated private Library assets and pinned R5–R10 incremental receipts to find the actual group414/graphic100451 motion provider and other six residual groups; read only necessary index/asset parts and verify hash/CRC. Extend source-qualified on-demand loader to verified full late motion providers, preserving R123 TW10 full and TW85 preview scopes. Exercise actual runtime roster plus explicit private provider selection; local browser navigation blocked, do not claim playback without supported rendering test. PET only; NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -370,5 +370,90 @@
     },
     "official_identity_closures": 0,
     "private_payload_retrieved": false
+  },
+  "private_r123_asset_loader_r1": {
+    "date": "2026-12-13",
+    "accepted_pr": 763,
+    "accepted_head": "d9397d05a253e03683cb0b6a462cc09c8e003a2c",
+    "accepted_merge": "a0110c1d19d8265b30ecbe3b81a2ad83e999a718",
+    "checks": {
+      "replay": 49107099697,
+      "cli": 49107099706,
+      "maintenance": 49107099703
+    },
+    "replay_job": 151058107356,
+    "atlas_tests": 14,
+    "exact_merge_push_runs": 0,
+    "head_to_merge_file_differences": 0,
+    "package": {
+      "filename": "StoneAge-PET-R123-WAYI-Events.zip",
+      "bytes": 194908192,
+      "sha256": "0ef83c9b85ca009aa7624492060c26ef33c948d1858cb8dd839a2929e84ea7d5",
+      "members": 49414,
+      "all_crc_pass": true,
+      "unsafe_duplicate_members": 0,
+      "source": "Owner private Library, actual authorized raw-file read; prior exact-name search miss resolved by enumerating existing files. No raw bytes, private locator or key uploaded to Git."
+    },
+    "independent_pixel_replay": {
+      "tw10": {
+        "rows": 124,
+        "original_portraits": 120,
+        "sequences": 6944,
+        "frame_positions": 70236,
+        "distinct_referenced_png": 30019,
+        "png_bytes": 80691789
+      },
+      "tw85_grid": {
+        "rows": 1889,
+        "preview_rows": 1889,
+        "preview_frame_positions": 27316,
+        "distinct_referenced_png": 5076,
+        "png_bytes": 14253450,
+        "conflicting_output_metadata": 0
+      },
+      "method": "Python ZIP CRC, exact SHA-256 for each referenced PNG, PIL mode and dimensions and decoded pixel SHA-256 compared to stored R66/R67 manifest. Counts are source-specific, not additive species counts."
+    },
+    "actual_loader_replay": {
+      "code_path": "tools/stoneage_pet_private_assets.py",
+      "code_git_blob": "7d2594bd6fdbc7e07a05b80a59cf7767263556bd",
+      "code_bytes": 8069,
+      "local_copy_git_blob_verified": true,
+      "source_sequences": [
+        {
+          "source": "tw10",
+          "source_id": "PET-000048",
+          "graphic": 100297,
+          "spr_sha256": "0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9",
+          "sequences": 56,
+          "frame_positions": 1032,
+          "distinct_png_sha256": 232,
+          "distinct_rgba_pixel_sha256": 232,
+          "scope": "FULL_TW10_SOURCE_SEQUENCE"
+        },
+        {
+          "source": "tw85_grid",
+          "source_id": "sa.exe:512",
+          "graphic": 101865,
+          "spr_sha256": "eaf4ac44241e8f7bc0664a12aba45c7748ba3a2c69a0948e43a5e7d526eb29c7",
+          "sequences": 1,
+          "frame_positions": 10,
+          "distinct_png_sha256": 10,
+          "distinct_rgba_pixel_sha256": 10,
+          "scope": "TW85_STORED_PREVIEW_ONLY"
+        }
+      ],
+      "wrong_graphic_rejected": true,
+      "unsupported_tw85_sequence_rejected": true,
+      "actual_runtime_sequence_full_atlas_call": false,
+      "synthetic_ci_runtime_reference_selection": true
+    },
+    "browser_attempt": {
+      "attempted": true,
+      "engine": "Chromium via Playwright",
+      "status": "BLOCKED_BEFORE_PAGE_LOAD",
+      "error": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+      "browser_verified": false
+    },
+    "qualification": "Derived private source assets recovered from existing verified package, not new original carrier extraction. Actual frame loading and decoded pixels verified. No original palette/timing, natural gameplay, official identity or browser render promotion. 100451 is not present as a named R67 group; do not conflate bitmap filename with model identity."
   }
 }
