@@ -469,7 +469,7 @@ class AtlasTest(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from types import SimpleNamespace as NS
         from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
-                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R7_NAMED_GROUPS, R8_NAMED_GROUPS, R8_EXTRA_NAMED_GROUPS, R9_NAMED_GROUPS, NAMED_GROUPS)
+                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS, R7_NAMED_GROUPS, R7_EXTRA_NAMED_GROUPS, R8_NAMED_GROUPS, R8_EXTRA_NAMED_GROUPS, R9_NAMED_GROUPS, NAMED_GROUPS)
         from unittest.mock import patch
         palette=bytes(v for i in range(256) for v in (i,i,255-i))
         def color_png(level):
@@ -579,6 +579,9 @@ class AtlasTest(unittest.TestCase):
                 self.assertEqual(len(R8_EXTRA_NAMED_GROUPS),106)
                 self.assertEqual(sum(x[2] for x in R8_EXTRA_NAMED_GROUPS.values()),4286)
                 self.assertEqual(sum(x[3] for x in R8_EXTRA_NAMED_GROUPS.values()),23549)
+                self.assertEqual(len(R7_EXTRA_NAMED_GROUPS),113)
+                self.assertEqual(sum(x[2] for x in R7_EXTRA_NAMED_GROUPS.values()),6212)
+                self.assertEqual(sum(x[3] for x in R7_EXTRA_NAMED_GROUPS.values()),27878)
                 for gid,(graphic,spr,n,total) in NAMED_GROUPS.items():
                     # Controlled actor identity: this checks an atlas candidate,
                     # not an original released server template or ownership.
@@ -595,7 +598,7 @@ class AtlasTest(unittest.TestCase):
                     forged={**ref,"candidates":[{**c,"references":[]} for c in ref["candidates"]]}
                     with self.assertRaises(ValueError):
                         assets.runtime_sequence(self.data,forged,**args)
-                print("PET_NAMED_PROVIDER_PASS 227 exact named atlas groups, 9251 sequences, 56741 frame positions; synthetic assets")
+                print("PET_NAMED_PROVIDER_PASS 340 exact named atlas groups, 15463 sequences, 84619 frame positions; synthetic assets")
             # A split route must reject duplicate or absent members, even with pinned archives.
             with LateMotionAssets(root,pins=pins) as assets:
                 spec=ROUTES["r8split3"][2]
@@ -614,7 +617,7 @@ class AtlasTest(unittest.TestCase):
             with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
                        hashlib.sha256(palette).hexdigest()):
                 with LateMotionAssets(root,pins=pins,color_preview=True,allow_bounded=True) as assets:
-                    for gid,index in ((414,0),(364,1),(1127,0),(1134,0),(1182,0),(1236,0),(1237,0),(1248,0),(1280,0),(1712,0)):
+                    for gid,index in ((414,0),(364,1),(937,0),(1061,0),(1085,0),(1126,0),(1127,0),(1134,0),(1182,0),(1236,0),(1237,0),(1248,0),(1280,0),(1712,0)):
                         _,graphic,spr=GROUPS[gid]
                         plan=assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,spr_sha256=spr,sequence_index=index)
                         self.assertIn("CANDIDATE_COLOR",plan["scope"])

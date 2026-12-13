@@ -4,6 +4,8 @@
 
 ## Compact continuation
 
+**2026-12-13 R8 complete delivery accepted:** #778 six exact-head checks, additional 106 groups/4286 sequences/23549 occurrences/19876 paired PNGs, 212/212 actual native comparisons; group 1236 spans both pinned splits. All 192 R8 delivery groups admitted. R7 113 additional groups/6212 sequences/27878 occurrences/14916 pairs independently verified; candidate pending native/CI. Remaining 72 R7 groups reuse R6 via exact existing HTML sequence paths, not lost assets. No original timing/palette/combat mapping or official identity closure. NPC locked.
+
 **2026-12-13 R8 first batch accepted:** #777 six exact-head checks, 86 groups/2066 sequences/12982 occurrences/10062 paired PNGs, 172/172 actual native Tk comparisons. Additional 106 groups/4286 sequences/23549 occurrences/19876 pairs verified against both R8 splits; one group 1236 requires both. New provider candidate pending runtime/CI. Original timing, palette, battle mapping and official identity remain open. NPC locked.
 
 **2026-12-13 R7 命名完整动作接入** [验收收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#775 五项精确提交检查通过；实际读取 R7 已有分卷，7组/392序列/2264帧位/1936灰彩图对，14/14 Tk画面逐像素一致。仍不证明原版配色、计时、战斗指令映射或官服种类。继续其他完整资源组与实际战斗显示接合；PET唯一、NPC锁定。
