@@ -411,6 +411,59 @@ class AtlasTest(unittest.TestCase):
             "same_model_individuals_retained":True,"candidate_selection":False,
             "natural_capture_or_rebirth_verified":False,"rendered":False},sort_keys=True))
 
+    def test_private_asset_loader_explicit_runtime_source_and_integrity(self):
+        import hashlib, struct, zlib, zipfile
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace as NS
+        from stoneage_pet_private_assets import R123Assets
+        def chunk(kind, data):
+            return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+        png=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x12\x34\x56"))+chunk(b"IEND",b"")
+        digest="0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9"
+        # Synthetic one-pixel archive only. Real asset bytes stay private.
+        seq={"action":0,"direction":0,"duration_raw":800,"frames":[1,1,2]}
+        m={"sha256":hashlib.sha256(png).hexdigest(),"size":[1,1]}
+        doc={"rows":[{"id":"PET-000048","graphic":100297,"spr_sha256":digest,"sequences":[seq]}],
+             "assets":{"images/1.png":m,"images/2.png":m}}
+        actor=NS(template_id=NS(value=113),variant_id=NS(value=119),state={"graphic_id":100297})
+        template=NS(tempno=113,graphic_id=100297,name="昆伊")
+        ref=atlas.runtime_visual_reference(self.data,source_version="recovered25",actor=actor,template=template)
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"synthetic.zip"
+            def build(*, corrupt=False, duplicate=False):
+                with zipfile.ZipFile(p,"w") as z:
+                    z.writestr("R66-tw10-all-actions-fields.json",json.dumps(doc))
+                    z.writestr("images/1.png",png)
+                    z.writestr("images/2.png",png+b"bad" if corrupt else png)
+                    if duplicate:
+                        z.writestr("../escape.png",png)
+                raw=p.read_bytes()
+                return dict(expected_sha256=hashlib.sha256(raw).hexdigest(),expected_bytes=len(raw))
+            kw=build()
+            with R123Assets(p,**kw) as assets:
+                args=dict(source="tw10",source_id="PET-000048",spr_sha256=digest,sequence_index=0)
+                plan=assets.runtime_sequence(self.data,ref,**args)
+                self.assertEqual(plan["paths"],["images/1.png","images/1.png","images/2.png"])
+                self.assertEqual([assets.read_frame(plan,i) for i in range(3)],[png,png,png])
+                self.assertFalse(plan["original_timing_verified"])
+                self.assertFalse(plan["original_palette_verified"])
+                for change in ({"source_id":"PET-000001"},{"spr_sha256":"0"*64},{"sequence_index":1}):
+                    with self.assertRaises(ValueError):
+                        assets.runtime_sequence(self.data,ref,**{**args,**change})
+                with self.assertRaises(ValueError):
+                    assets.read_frame({**plan,"paths":["images/2.png"]},0)
+                with self.assertRaises(ValueError):
+                    assets.read_frame(plan,3)
+            with self.assertRaises(ValueError):
+                R123Assets(p,**{**kw,"expected_sha256":"0"*64})
+            with R123Assets(p,**build(corrupt=True)) as assets:
+                plan=assets.runtime_sequence(self.data,ref,**args)
+                self.assertEqual(assets.read_frame(plan,0),png)
+                with self.assertRaises(ValueError):
+                    assets.read_frame(plan,2)
+            with self.assertRaises(ValueError):
+                R123Assets(p,**build(duplicate=True))
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
