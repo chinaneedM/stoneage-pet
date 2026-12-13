@@ -200,6 +200,114 @@ def model_identity_index(rows):
     }
 
 
+def model_resource_index(rows, data, direct_index):
+    """Join original static resource witnesses without equating species.
+
+    TW85 album positions are compiled selector candidates, not executed
+    selectors. TW75 graphic numbers alone never authenticate resource bytes.
+    The exact same segment can support multiple names or different graphics.
+    """
+    from collections import defaultdict, Counter
+    import re
+    fingerprints = defaultdict(list)
+    per_record = {}
+    grid_by_name = defaultdict(set)
+    grid_by_graphic = defaultdict(set)
+    grid_by_position = {}
+    record_position = {}
+    for i,row in enumerate(rows):
+        s=row["source"]
+        d=row.get("detail") or {}
+        visual=d.get("visual_reference", {})
+        if s=="tw85_grid":
+            position=f"{d['program']}:{d['slot']}"
+            assert position not in grid_by_position
+            grid_by_position[position]=i
+            record_position[str(i)]=position
+            for label in row["labels"]:
+                if label:
+                    grid_by_name[label].add(i)
+            for group in visual.get("motion_groups", []):
+                grid_by_graphic[group["graphic"]].add(i)
+        if s not in ("tw10","cn50","tw85_spr","tw85_grid"):
+            continue
+        if s=="tw10":
+            album=next(lookup.resolve(data,l["source"],l["pointer"])
+                       for l in row["linked_records"] if l["source"]=="tw10_album")
+            pairs={(d["graphic"],album["spr_original_segment_sha256"])}
+        elif s=="cn50":
+            raw=lookup.resolve(data,s,row["pointer"])
+            pairs={(g["spr_group"],g["sha256"]) for g in raw["spr_groups"]}
+        else:
+            pairs={(g["graphic"],g["spr_sha256"]) for g in visual.get("motion_groups",[])}
+        if not pairs:
+            continue
+        for graphic,digest in sorted(pairs):
+            assert type(graphic) is int and graphic>0
+            assert re.fullmatch(r"[0-9a-f]{64}",digest), (s,graphic,digest)
+            fingerprints[digest].append({"row":i,"graphic":graphic})
+        per_record[str(i)]=[{"graphic":g,"sha256":h} for g,h in sorted(pairs)]
+
+    by_hash={}
+    for digest,edges in sorted(fingerprints.items()):
+        carriers={("tw85" if rows[e["row"]]["source"] in ("tw85_spr","tw85_grid")
+                   else rows[e["row"]]["source"]) for e in edges}
+        by_hash[digest]={"edges":edges,"carriers":sorted(carriers),
+            "graphic_numbers":sorted({e["graphic"] for e in edges}),
+            "literal_names":sorted({n for e in edges for n in rows[e["row"]]["labels"] if n})}
+
+    reverse={}
+    coverage=Counter()
+    prior_grades=Counter()
+    comparison=Counter()
+    for key,edge in direct_index["tw75_to_tw85"].items():
+        row=rows[int(key)]
+        d=row["detail"]
+        g=d["graphic"]
+        name_matches={j for name in row["labels"] if name for j in grid_by_name.get(name,())}
+        graphic_matches=grid_by_graphic.get(g,set())
+        exact=name_matches & graphic_matches
+        direct=bool(edge["exact_positions"])
+        grade=("DIRECT_AND_GRID" if direct and exact else "DIRECT_ONLY" if direct
+               else "GRID_STATIC_ROUTE_ONLY" if exact else "NO_EXACT_IN_EITHER")
+        coverage[grade]+=1
+        prior=d.get("review_portrait_reference") or {}
+        prior_grade=prior.get("grade","NO_PRIOR_REFERENCE")
+        prior_grades[prior_grade]+=1
+        prior_positions=set(prior.get("exact_positions",[]))
+        positions={record_position[str(j)] for j in exact}
+        comparison["SAME_EXACT_POSITION_SET" if positions==prior_positions
+                   else "DIFFERENT_EXACT_POSITION_SET"]+=1
+        reverse[key]={"coverage":grade,"static_grid_exact_positions":sorted(exact),
+            "grid_same_name_other_graphic_positions":sorted(name_matches-exact),
+            "grid_same_graphic_other_name_positions":sorted(graphic_matches-exact),
+            "prior_portrait_grade":prior_grade,"prior_exact_positions":sorted(prior_positions),
+            "prior_positions_not_reproduced":sorted(prior_positions-positions),
+            "new_static_positions":sorted(positions-prior_positions),
+            "official_identity_verified":False}
+    # Resource counts are exact observed SPR segment hashes only, not all
+    # original art nor counts of distinct species.
+    resource_census={}
+    for s in ("tw10","cn50","tw85_grid","tw85_spr"):
+        own={h for h,edges in fingerprints.items()
+             if any(rows[e["row"]]["source"]==s for e in edges)}
+        resource_census[s]={"positions_with_segment_reference":sum(
+            rows[int(i)]["source"]==s for i in per_record),
+            "distinct_segment_sha256":len(own)}
+    return {"schema":"stoneage.pet.atlas_model_resource_index.r1",
+        "scope":"Exact preserved SPR segment bytes, static route candidates and portrait reference comparison; no live native selector or identity merge.",
+        "resource_census":resource_census,"resource_groups":by_hash,
+        "record_segments":per_record,"grid_position_count":len(grid_by_position),
+        "cross_carrier_exact_segment_hashes":sum(len(x["carriers"])>1 for x in by_hash.values()),
+        "same_segment_multiple_literal_names":sum(len(x["literal_names"])>1 for x in by_hash.values()),
+        "same_segment_multiple_graphic_numbers":sum(len(x["graphic_numbers"])>1 for x in by_hash.values()),
+        "tw75_coverage_counts":dict(sorted(coverage.items())),
+        "prior_portrait_grade_counts":dict(sorted(prior_grades.items())),
+        "prior_exact_position_comparison":dict(sorted(comparison.items())),
+        "tw75_static_comparison":reverse,"official_species_count":None,
+        "official_identity_closures":0}
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
@@ -234,9 +342,11 @@ def payload():
             assert profile["appearance"]["portrait"]["source_rd_bitmap_number"] is None
         profiles[profile["profile_id"]] = {"path": path, "git_blob": current_blob, "historical_audit_git_blob": audit_blob, "profile": profile}
     late = late_profiles(rows, data)
+    identity = model_identity_index(rows)
     return {
         "late_profiles": late,
-        "model_identity_index": model_identity_index(rows),
+        "model_identity_index": identity,
+        "model_resource_index": model_resource_index(rows,data,identity),
         "profiles": profiles,
         "schema": "stoneage.pet.offline_source_atlas.r1",
         "summary": lookup.summary(rows),
@@ -273,9 +383,11 @@ function json(parent,title,value){if(value===undefined||value===null)return;make
 function label(r){return r.labels.join(" / ")||"（无名称，保留来源位置）";}
 for(const [k,v] of Object.entries(d.summary.by_source)){const o=make("option",k+" · "+v,el("source"));o.value=k;}
 el("summary").textContent=d.summary.source_record_occurrences+" 个来源位置 · "+d.summary.literal_labels+" 个不同字面 · 官服正式物种数未知";
-const mi=d.model_identity_index;
+const mi=d.model_identity_index, mr=d.model_resource_index;
 make("p","各来源不同图号（不相加为物种数）： "+Object.entries(mi.source_local_census).map(([k,v])=>k+" "+v.distinct_graphic_numbers).join(" ｜ "),el("summary"));
 make("p","TW75 对 TW85 字面名称与图号候选："+Object.entries(mi.reverse_grade_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
+make("p","加入静态图鉴位置对照："+Object.entries(mr.tw75_coverage_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
+make("p","跨载体完全相同SPR段指纹："+mr.cross_carrier_exact_segment_hashes+"；不是物种数。",el("summary"));
 
 function table(parent,title,headers,rows){
  make("h3",title,parent);if(!rows.length){make("p","本来源无合格记录（不等于历史不存在）",parent);return;}
@@ -336,6 +448,12 @@ function show(r){
  if(reverse){make("h3","TW85 对照候选 · "+reverse.grade,p);
   for(const [key,heading] of [["exact_positions","同名同图号"],["same_name_other_graphic_positions","同名不同图号"],["same_graphic_other_name_positions","同图号不同名称"]]){
    table(p,heading,["名称","图号","来源定位"],reverse[key].map(i=>[label(d.rows[i]),d.rows[i].detail.graphic,JSON.stringify(d.rows[i].pointer)]));}}
+ const segments=mr.record_segments[String(ri)]||[];
+ if(segments.length){table(p,"已保存SPR资源指纹",["图号","SHA-256","载体","不同名称"],segments.map(s=>[s.graphic,s.sha256,mr.resource_groups[s.sha256].carriers.join(" / "),mr.resource_groups[s.sha256].literal_names.join(" / ")]));}
+ const staticRef=mr.tw75_static_comparison[String(ri)];
+ if(staticRef){make("h3","静态图鉴位置对照 · "+staticRef.coverage,p);
+  table(p,"同名同图号静态路径（不等于执行选择器）",["名称","程序位置","头像别名"],staticRef.static_grid_exact_positions.map(i=>[label(d.rows[i]),d.rows[i].detail.program+":"+d.rows[i].detail.slot,d.rows[i].detail.portrait_alias]));
+  json(p,"原有头像参考与复算差异",{prior_grade:staticRef.prior_portrait_grade,prior_positions:staticRef.prior_exact_positions,not_reproduced:staticRef.prior_positions_not_reproduced,new_static_positions:staticRef.new_static_positions});}
  json(p,"现存来源字段和视觉证据索引",r.detail);
  json(p,"关联来源及资格（本地仓库路径可追溯）",r.linked_records.map(x=>({source:x.source,pointer:x.pointer,qualification:x.qualification,file:d.sources[x.source]})));
 }

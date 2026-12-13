@@ -1,0 +1,73 @@
+{
+  "schema": "stoneage.pet.atlas_model_identity_index.acceptance.r1",
+  "date": "2026-12-13",
+  "accepted_pr": 753,
+  "accepted_head": "387be432e5c760061db4c5bd2ea957cdf99ae64f",
+  "accepted_merge": "468b98d42c5b42fab3f2888ace6902e8072e5b7a",
+  "checks": {
+    "replay": 49101636910,
+    "cli": 49101636908,
+    "maintenance": 49101636929,
+    "evidence": 49101636935
+  },
+  "replay_job": 151040863983,
+  "initial_failed_runs": [
+    49101482038,
+    49101481970
+  ],
+  "correction": "Repinned CLI and maintenance dependency manifest references; immutable archive content unchanged.",
+  "census": {
+    "compiled_only_positions_not_promoted": {
+      "cn85_original": 548,
+      "tw85_grid": 1889
+    },
+    "official_species_count": null,
+    "reverse_grade_counts": {
+      "EXACT_LITERAL_NAME_AND_GRAPHIC_CANDIDATE": 104,
+      "NAME_AND_GRAPHIC_DISAGREE": 14,
+      "NAME_ONLY": 9,
+      "NO_DIRECT_NAME_OR_GRAPHIC_MATCH": 340
+    },
+    "source_local_census": {
+      "cn50": {
+        "distinct_graphic_numbers": 594,
+        "multi_position_graphic_numbers": 0,
+        "positions_with_direct_graphic": 305,
+        "positions_without_direct_graphic": 0,
+        "same_graphic_distinct_literal_names": 0,
+        "same_literal_name_multiple_graphics": 250,
+        "source_positions": 305
+      },
+      "tw10": {
+        "distinct_graphic_numbers": 124,
+        "multi_position_graphic_numbers": 0,
+        "positions_with_direct_graphic": 124,
+        "positions_without_direct_graphic": 0,
+        "same_graphic_distinct_literal_names": 0,
+        "same_literal_name_multiple_graphics": 0,
+        "source_positions": 124
+      },
+      "tw75": {
+        "distinct_graphic_numbers": 425,
+        "multi_position_graphic_numbers": 36,
+        "positions_with_direct_graphic": 467,
+        "positions_without_direct_graphic": 0,
+        "same_graphic_distinct_literal_names": 17,
+        "same_literal_name_multiple_graphics": 6,
+        "source_positions": 467
+      },
+      "tw85_spr": {
+        "distinct_graphic_numbers": 514,
+        "multi_position_graphic_numbers": 491,
+        "positions_with_direct_graphic": 1696,
+        "positions_without_direct_graphic": 0,
+        "same_graphic_distinct_literal_names": 41,
+        "same_literal_name_multiple_graphics": 185,
+        "source_positions": 1696
+      }
+    }
+  },
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Use exact source segment SHA-256 and separately recompute TW85 static grid routes, compare prior portrait reference position sets; retain direct-route counts and distinguish asset reuse from identity merge. No new historical fields or official species closures."
+}

@@ -127,6 +127,49 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(idx["tw75_to_tw85"]["8"]["grade"],"NO_DIRECT_NAME_OR_GRAPHIC_MATCH")
         self.assertIsNone(idx["official_species_count"])
 
+    def test_original_resource_fingerprints_and_static_position_join(self):
+        d=self.data
+        ix=d["model_resource_index"]
+        direct=d["model_identity_index"]
+        self.assertIsNone(ix["official_species_count"])
+        self.assertEqual(ix["official_identity_closures"],0)
+        self.assertEqual(ix["grid_position_count"],1889)
+        self.assertEqual(len(ix["tw75_static_comparison"]),467)
+        self.assertEqual(sum(ix["tw75_coverage_counts"].values()),467)
+        self.assertEqual(ix["prior_portrait_grade_counts"],
+                         {"EXACT_NAME_GRAPHIC_UNIQUE_ALIAS":424,"NO_EXACT_NAME":28,"NAME_ONLY":15})
+        for h,g in ix["resource_groups"].items():
+            self.assertRegex(h,r"^[0-9a-f]{64}$")
+            for edge in g["edges"]:
+                i=edge["row"]
+                self.assertNotEqual(d["rows"][i]["source"],"tw75")
+                self.assertIn({"graphic":edge["graphic"],"sha256":h},ix["record_segments"][str(i)])
+        self.assertEqual(sum(len(g["edges"]) for g in ix["resource_groups"].values()),
+                         sum(len(v) for v in ix["record_segments"].values()))
+        self.assertGreater(ix["cross_carrier_exact_segment_hashes"],0)
+        grid=[(i,r) for i,r in enumerate(d["rows"]) if r["source"]=="tw85_grid"]
+        for i,e in ix["tw75_static_comparison"].items():
+            row=d["rows"][int(i)]
+            name={j for j,r in grid if (set(row["labels"])-{""}) & set(r["labels"])}
+            graphic={j for j,r in grid if any(g["graphic"]==row["detail"]["graphic"]
+                     for g in r["detail"].get("visual_reference",{}).get("motion_groups",[]))}
+            exact=name & graphic
+            self.assertEqual(set(e["static_grid_exact_positions"]),exact)
+            self.assertEqual(set(e["grid_same_name_other_graphic_positions"]),name-exact)
+            self.assertEqual(set(e["grid_same_graphic_other_name_positions"]),graphic-exact)
+            self.assertFalse(e["official_identity_verified"])
+            prior=set(e["prior_exact_positions"])
+            current={f"{d['rows'][j]['detail']['program']}:{d['rows'][j]['detail']['slot']}" for j in exact}
+            self.assertEqual(set(e["prior_positions_not_reproduced"]),prior-current)
+            self.assertEqual(set(e["new_static_positions"]),current-prior)
+            if direct["tw75_to_tw85"][i]["exact_positions"]:
+                self.assertIn(e["coverage"],("DIRECT_AND_GRID","DIRECT_ONLY"))
+        print("MODEL_RESOURCE_CENSUS",json.dumps({k:ix[k] for k in (
+            "resource_census","grid_position_count","cross_carrier_exact_segment_hashes",
+            "same_segment_multiple_literal_names","same_segment_multiple_graphic_numbers",
+            "tw75_coverage_counts","prior_portrait_grade_counts","prior_exact_position_comparison",
+            "official_species_count")},sort_keys=True))
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
