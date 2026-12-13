@@ -104,6 +104,7 @@ class AtlasTest(unittest.TestCase):
             self.assertEqual(set(edge["exact_positions"]),exact)
             self.assertEqual(set(edge["same_name_other_graphic_positions"]),expected_name-exact)
             self.assertEqual(set(edge["same_graphic_other_name_positions"]),expected_graphic-exact)
+        print("MODEL_IDENTITY_CENSUS",json.dumps({k:idx[k] for k in ("source_local_census","reverse_grade_counts","compiled_only_positions_not_promoted","official_species_count")},sort_keys=True))
 
     def test_same_model_is_not_automatically_same_pet(self):
         def row(source,name,graphic=None,groups=None):
