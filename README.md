@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 高版本资源继承与原始异常帧图鉴验收**　[实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#757 三项检查、10项图鉴测试通过，1313独立SPR指纹和原非正尺寸RD 322863/344133已经接入元数据图鉴。两条原记录实际为16字节文件头，无像素负载；不重取、不补图，原客户端处理语义未证。下一步复用既有私人资产保管与恢复配方，核实际可访问像素和单机资源绑定；不把元数据验证当真实图像/浏览器验收。PET继续，NPC锁定。
+
 **2026-12-13 跨版本资源候选与高版本继承核验**　[实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#755 四检查通过，1848逐对候选（1078同字面名称，770名称未决），独立源索引复算TW10 124⊆CN50 594⊆TW85 1313；具名TW85额外路线514全部已含于图鉴集合。保留3处TW10原名差异，不认定官方物种数。下一步对照原RD/头像/配色与现有私人资产可用性，只处理真实缺口。PET继续，NPC锁定。
 
 **2026-12-13 原始SPR指纹索引验收**　[实测统计及验收](evidence/asset-comparison/atlas-model-resource-index-r1-acceptance.json)。#754 四检查通过，跨载体完全相同SPR段594，TW75→TW85同名同图号静态候选424/467（直接104，静态补充320），467条既有参考位置集合完全复算一致。下一步按共同指纹及字面名称建立跨载体逐对候选边，不做传递身份合并，不转移历史字段，官方物种数未知。PET继续，NPC锁定。
