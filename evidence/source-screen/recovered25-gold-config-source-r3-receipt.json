@@ -1,0 +1,35 @@
+{
+  "schema": "stoneage.pet.recovered25.gold_config_source.receipt.r3",
+  "date": "2026-12-13",
+  "status": "STATIC_DESCRIPTOR_VERIFIED_GOLD_BRANCH_DEFERRED",
+  "pr": 748,
+  "merge": "93264da564910e7362b5320b1d80774ac3abcb95",
+  "candidate_head": "a2e38de74ba139099cdc3d202f9901f1ffe82b59",
+  "runs": [
+    49099782042,
+    49099782067
+  ],
+  "source_job": 151035017800,
+  "artifact": 16669747665,
+  "artifact_zip_sha256": "0a039413ed5876276ad88c51b4341fa0a0e421196ec5c2e548f508a1d217d021",
+  "source_json": "evidence/source-screen/recovered25-gold-config-source-r3.json",
+  "source_json_blob": "1d6b2d7825014715fe7ebf639a1c539571feda55",
+  "source_json_sha256": "db9bf3e5bdb388375aeee8128c7641e487d6437a23a7d461a513f4044e5a4286",
+  "source_json_custody": "Exact successful job log JSON; candidate workflow independently checks emitted SHA. Archive artifact not independently downloaded.",
+  "descriptor": {
+    "key_address": 5626816,
+    "target_slot": 5626856,
+    "target_value": 6410376,
+    "offset": 40,
+    "stride_candidate": 48,
+    "shape_rows": 42,
+    "code_references_screened": 35,
+    "qualified_loader_found": false
+  },
+  "natural_loader_executed": false,
+  "full_native_payout": false,
+  "official_closures": 0,
+  "npc_locked": true,
+  "decision": "依照R2收束条件停止正金币支线；配置与受控机制已留证，不扩展静态交叉引用、不添加未验证的运行默认。",
+  "next": "转 recovered25-source-lifecycle 原始资料绑定的捕获→成长→存档→转生衔接。优先复用已验收运行路径和真实捕获个体；等级130、辅助宠及道具输入若受控必须单列，拒绝低等级超出已验收调用域，不推定原始外层资格。继续PET，NPC锁定。"
+}
