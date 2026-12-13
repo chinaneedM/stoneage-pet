@@ -1,5 +1,7 @@
 # StoneAge PET module
 
+**2026-12-13 continuation:** R7 and R9 named motion providers accepted (8 additional groups, 448 source sequences, 2840 frame occurrences, 2416 image pairs, 16/16 native desktop comparisons). R8 preflight verifies 86 complete groups, 2066 sequences, 12982 frame occurrences, 10062 pairs; runtime candidate must pass exact-head CI and actual private replay before acceptance. Original timing, palette, battle mapping and official identity remain open. NPC locked.
+
 ## Compact continuation
 
 **2026-12-13 R7 命名完整动作接入** [验收收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#775 五项精确提交检查通过；实际读取 R7 已有分卷，7组/392序列/2264帧位/1936灰彩图对，14/14 Tk画面逐像素一致。仍不证明原版配色、计时、战斗指令映射或官服种类。继续其他完整资源组与实际战斗显示接合；PET唯一、NPC锁定。
