@@ -1,0 +1,68 @@
+name: PET TW10 original x86 frame replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_tw10_native_frame_replay.py'
+      - '.github/workflows/pet-tw10-native-frame-replay.yml'
+permissions:
+  contents: read
+jobs:
+  original-x86:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: dd54760ecc271bb2c3f7066cc88174836ff0e650
+          path: source-recovery
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install unicorn==2.1.4
+      - name: Recover admitted original disc ephemerally
+        working-directory: source-recovery
+        run: |
+          set -euo pipefail
+          python -m tools.stoneage_tw10_archive_parallel_download --output /tmp/pet-tw10-CD_DIC.rar --workers 16 --deadline 600
+          command -v 7z >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq 7zip)
+          mkdir -p /tmp/pet-tw10-disc /tmp/pet-tw10-source
+          7z x -y -o/tmp/pet-tw10-disc /tmp/pet-tw10-CD_DIC.rar STONEAGE.bin >/dev/null
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          from tools.stoneage_tw10_technical_probe import find_rows, extract_row
+          p=Path('/tmp/pet-tw10-disc/STONEAGE.bin')
+          with p.open('rb') as f:
+              assert hashlib.file_digest(f,'sha256').hexdigest()=='905ee6ad89b8ca7f55a5c1132eede99a15ee7cb1b868f9b0b398fb0c76cfd159'
+          img,rows,_,_=find_rows(p)
+          try:
+              for n in ('sa_3.exe','data/spradrn_1.bin','data/spr_1.bin','data/adrn_1.bin'):
+                  r=next(r for r in rows if r['path']=='StoneAge/'+n)
+                  out=Path('/tmp/pet-tw10-source')/n
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  extract_row(img,r,out)
+          finally:
+              img.close()
+          PY
+      - name: Execute bounded original instructions and compare every call
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_native_frame_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-native-replay.json
+          python tools/pet_tw10_native_frame_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-native-replay-second.json
+          cmp /tmp/pet-tw10-native-replay.json /tmp/pet-tw10-native-replay-second.json
+          sha256sum /tmp/pet-tw10-native-replay.json
+      - name: Remove proprietary source
+        if: always()
+        run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-tw10-native-derived-only
+          path: /tmp/pet-tw10-native-replay.json
+          if-no-files-found: error
+          retention-days: 30
