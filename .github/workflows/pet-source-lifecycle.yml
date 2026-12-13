@@ -118,7 +118,7 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --rebirth-stage | tee /tmp/derived/pet-source-lifecycle.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --reentry-stage | tee /tmp/derived/pet-source-lifecycle.json
       - name: Check preserved source lifecycle and rebirth bridge
         run: |
           python3 - <<'PY'
@@ -127,7 +127,14 @@ jobs:
           old=Path("evidence/source-screen/recovered25-source-lifecycle.json")
           r=json.loads(Path("/tmp/derived/pet-source-lifecycle.json").read_bytes())
           prev=json.loads(old.read_bytes())
-          assert r["schema"].endswith(".r2")
+          assert r["schema"].endswith(".r3")
+          prior=json.loads(Path("evidence/source-screen/recovered25-source-lifecycle-r2.json").read_bytes())
+          assert all(r[k]==v for k,v in prior.items() if k!="schema")
+          reentry=r["post_rebirth_growth"]
+          assert reentry["target_template"]==113 and reentry["rebirth_count"]==1
+          assert [(x["level"],x["exp"]) for x in reentry["battles"]]==[(1,1),(2,0)]
+          assert reentry["save_reload_verified"] and reentry["earlier_save_unchanged"]
+          assert not reentry["natural_eligibility_verified"]
           assert all(r[k]==v for k,v in prev.items() if k!="schema")
           b=r["rebirth_bridge"]
           assert b["target_template"]==113 and b["rebirth_count"]==1 and b["save_reload_verified"]

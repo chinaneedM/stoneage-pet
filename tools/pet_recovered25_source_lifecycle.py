@@ -150,7 +150,95 @@ def rebirth_bridge(coordinator, session, stack):
             "natural_helper_acquisition_verified":False,"pre_equipment_projection_only":True}
 
 
-def run(archive, exe, *, rebirth_stage=False):
+def post_rebirth_growth(coordinator, session, stack, battle, common):
+    """Resume the saved reborn individual through the existing source battle loop.
+
+    Source encounter/EXP tables and controlled battle rolls are the same as R2.
+    Unlike the original captured pet, use the new rebirth allocation and rank.
+    """
+    from tools.pet_recovered25_rebirth_shared_session import EVENT_71
+    from tools.stoneage_pet_growth_model import (
+        RANK_ROLL_RANGES, unpack_growth_base, pet_level_increments,
+        adjust_pet_variable_ai,
+    )
+    exp = stack.exp_runtime
+    original = session.player_state.pets[PetSlot(0)]
+    assert (original.state["level"], original.state["exp"], original.state["max_exp"]) == (1,0,2)
+    assert original.state[META]["count"] == 1 and EVENT_71 in session.world_flags
+    assert session.player_state.default_pet_slot is None
+    initial_inventory=dict(session.player_state.inventory)
+    rolls = (0,1,2,3,0,1,2,3,0,1)
+    rank_roll = RANK_ROLL_RANGES[original.growth.pet_rank][0]
+    fields = ("internal_vital","internal_strength","internal_toughness","internal_dexterity")
+    expected_inc = pet_level_increments(
+        unpack_growth_base(original.growth.alloc_point), original.growth.pet_rank,
+        rolls, rank_roll)
+    reports = []
+    for _ in range(2):
+        before = session.player_state.pets[PetSlot(0)]
+        group, ctx = battle(session,100,1,ride=0)
+        assert (group.area_index,group.group_id)==(21,89)
+        opponent=ctx.spawned_enemies[0]
+        assert (opponent.variant.enemy_id,opponent.birth.level)==(120,3)
+        raw=opponent.participant.reward_exp
+        assert raw==stack.enemy_exp_runtime.spawn_reward(opponent)==3
+        enemy=replace(ctx.battle.enemies[0],hp=1)
+        ctx=replace(ctx,battle=replace(ctx.battle,enemies=(enemy,)))
+        eid=enemy.participant_id
+        ctx=coordinator.begin_persistent_group_battle(ctx,slots={"player":0,eid:10})
+        ctx,result=coordinator.resolve_persistent_attack_wait_round(ctx,
+            attack_rolls={"player":OrdinaryAttackRolls(dodge_roll_1_10000=10000,
+                critical_roll_1_10000=10000,damage_roll=0,minimum_damage_roll_0_1=1)},
+            **common(ctx,BATTLE_COM_ATTACK))
+        assert result.after.result=="victory"
+        award=result.after.pending_exp_by_participant_id["pet:0"]
+        assert award==raw*60//100==1
+        level=before.state["level"]
+        remainder=before.state["exp"]+award
+        gains=0
+        while remainder>=exp.threshold(level):
+            remainder-=exp.threshold(level)
+            level+=1
+            gains+=1
+        session=coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
+            pet_level_growth_rolls_by_slot={0:tuple(PetLevelGrowthRolls(rolls,rank_roll)
+                                                    for _ in range(gains))})
+        after=session.player_state.pets[PetSlot(0)]
+        assert (after.state["level"],after.state["exp"],after.state["max_exp"])==(
+            level,remainder,exp.threshold(level))
+        assert after.growth.alloc_point==original.growth.alloc_point
+        assert after.growth.pet_rank==original.growth.pet_rank
+        assert tuple(getattr(after.growth,k)-getattr(before.growth,k) for k in fields)==tuple(
+            gains*d for d in expected_inc)
+        assert after.growth.variable_ai==adjust_pet_variable_ai(before.growth.variable_ai,500*gains)
+        assert after.state[META]==original.state[META]
+        assert (after.variant_id,after.template_id,after.skills)==(
+            original.variant_id,original.template_id,original.skills)
+        assert set(session.player_state.pets)=={PetSlot(0)}
+        assert session.player_state.inventory==initial_inventory
+        assert EVENT_71 in session.world_flags
+        reports.append({"award":award,"level":level,"exp":remainder,"levels_gained":gains,
+                        "next_exp":exp.threshold(level)})
+    assert [(r["level"],r["exp"],r["levels_gained"]) for r in reports]==[(1,1,0),(2,0,1)]
+    coordinator.save_game("rebirth-grown",session)
+    restored=coordinator.continue_game("rebirth-grown")
+    assert restored.player_state.pets[PetSlot(0)]==after
+    assert restored.player_state.inventory==session.player_state.inventory
+    assert EVENT_71 in restored.world_flags
+    assert coordinator.continue_game("rebirth-controlled-after").player_state.pets[PetSlot(0)]==original
+    return {"battles":reports,"target_template":original.template_id.value,
+            "target_variant":original.variant_id.value,"rebirth_count":after.state[META]["count"],
+            "new_rank":original.growth.pet_rank,"new_alloc_point":original.growth.alloc_point,
+            "growth_increment":list(expected_inc),"variable_ai_before":original.growth.variable_ai,
+            "variable_ai_after":after.growth.variable_ai,
+            "same_saved_identity":True,"earlier_save_unchanged":True,
+            "helper_not_restored":True,"save_reload_verified":True,
+            "controlled_rebirth_inputs":True,"natural_eligibility_verified":False}
+
+
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False):
+    if reentry_stage:
+        rebirth_stage=True
     assert digest(archive) == ARCHIVE_SHA
     data, setup = exe.parent / "data", exe.parent / "setup.cf"
     provenance = json.loads((SHARED / "research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json").read_bytes())
@@ -331,7 +419,9 @@ def run(archive, exe, *, rebirth_stage=False):
             owner_valid=True,variable_ai=after.growth.variable_ai)
         assert not original.player_state.pets
         bridge = rebirth_bridge(coordinator,resumed,stack) if rebirth_stage else None
-    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1",
+        reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common) if reentry_stage else None
+    return dict(schema="stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1"),
+        **({"post_rebirth_growth":reentry} if reentry_stage else {}),
         **({"rebirth_bridge":bridge} if rebirth_stage else {}),
         archive_sha256=ARCHIVE_SHA,source_loaded=True,shared_encounter_stack_methods=True,
         stable_encounter_admission=False,materializable_topology_used=True,
@@ -352,5 +442,6 @@ if __name__ == "__main__":
     parser.add_argument("--archive",type=Path,required=True)
     parser.add_argument("--exe",type=Path,required=True)
     parser.add_argument("--rebirth-stage",action="store_true")
+    parser.add_argument("--reentry-stage",action="store_true")
     args=parser.parse_args()
-    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage),sort_keys=True))
+    print(json.dumps(run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage),sort_keys=True))
