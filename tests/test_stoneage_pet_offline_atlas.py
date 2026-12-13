@@ -68,6 +68,65 @@ class AtlasTest(unittest.TestCase):
         self.assertTrue(all("rectangle" in r and "instance_id" in r and "area_source_line" in r for r in w["positive_routes"]))
         self.assertIsNone(w["conditional_panel_total_growth"])
 
+    def test_model_identity_index_preserves_all_source_positions(self):
+        d=self.data
+        idx=d["model_identity_index"]
+        self.assertIsNone(idx["official_species_count"])
+        self.assertEqual(idx["official_identity_closures"],0)
+        for source,census in idx["source_local_census"].items():
+            groups=idx["source_local_graphic_groups"][source]
+            observed=set()
+            for graphic,positions in groups.items():
+                self.assertTrue(positions)
+                self.assertEqual(len(set(positions)),len(positions))
+                for i in positions:
+                    row=d["rows"][i]
+                    self.assertEqual(row["source"],source)
+                    self.assertIn(int(graphic),idx["record_graphics"][str(i)])
+                    observed.add(i)
+            self.assertEqual(census["distinct_graphic_numbers"],len(groups))
+            self.assertEqual(census["positions_with_direct_graphic"],len(observed))
+            self.assertEqual(census["source_positions"],sum(r["source"]==source for r in d["rows"]))
+            self.assertEqual(census["positions_without_direct_graphic"],census["source_positions"]-len(observed))
+        self.assertEqual(idx["source_local_census"]["tw10"]["positions_with_direct_graphic"],124)
+        self.assertEqual(idx["source_local_census"]["tw75"]["positions_with_direct_graphic"],467)
+        self.assertEqual(len(idx["tw75_to_tw85"]),467)
+        self.assertEqual(sum(idx["reverse_grade_counts"].values()),467)
+        self.assertEqual(idx["compiled_only_positions_not_promoted"],{
+            s:sum(r["source"]==s for r in d["rows"]) for s in ("tw85_grid","cn85_original")})
+        native=[(j,r) for j,r in enumerate(d["rows"]) if r["source"]=="tw85_spr"
+                and str(j) in idx["record_graphics"]]
+        for i,edge in idx["tw75_to_tw85"].items():
+            row=d["rows"][int(i)]
+            expected_name={j for j,r in native if (set(row["labels"])-{""}) & set(r["labels"])}
+            expected_graphic={j for j,r in native if row["detail"]["graphic"] in idx["record_graphics"][str(j)]}
+            exact=expected_name & expected_graphic
+            self.assertEqual(set(edge["exact_positions"]),exact)
+            self.assertEqual(set(edge["same_name_other_graphic_positions"]),expected_name-exact)
+            self.assertEqual(set(edge["same_graphic_other_name_positions"]),expected_graphic-exact)
+        print("MODEL_IDENTITY_CENSUS",json.dumps({k:idx[k] for k in ("source_local_census","reverse_grade_counts","compiled_only_positions_not_promoted","official_species_count")},sort_keys=True))
+
+    def test_same_model_is_not_automatically_same_pet(self):
+        def row(source,name,graphic=None,groups=None):
+            return {"source":source,"labels":[name],"detail":
+                    {"graphic_groups":groups} if groups is not None else {"graphic":graphic}}
+        rows=[row("tw75","A",1),row("tw75","B",1),row("tw75","A",2),
+              row("tw85_spr","A",1),row("tw85_spr","A",1),
+              row("tw85_spr","C",2),row("cn50","A",groups=[1,1,3]),
+              row("cn85_original","A",1),row("tw75","Z",4)]
+        idx=atlas.model_identity_index(rows)
+        self.assertEqual(idx["source_local_census"]["tw75"]["distinct_graphic_numbers"],3)
+        self.assertEqual(idx["source_local_census"]["tw75"]["same_graphic_distinct_literal_names"],1)
+        self.assertEqual(idx["source_local_census"]["tw75"]["same_literal_name_multiple_graphics"],1)
+        self.assertEqual(idx["source_local_census"]["tw85_spr"]["multi_position_graphic_numbers"],1)
+        self.assertEqual(idx["source_local_graphic_groups"]["cn50"],{"1":[6],"3":[6]})
+        self.assertNotIn("7",idx["record_graphics"])
+        self.assertEqual(idx["tw75_to_tw85"]["0"]["exact_positions"],[3,4])
+        self.assertEqual(idx["tw75_to_tw85"]["1"]["grade"],"GRAPHIC_ONLY")
+        self.assertEqual(idx["tw75_to_tw85"]["2"]["grade"],"NAME_AND_GRAPHIC_DISAGREE")
+        self.assertEqual(idx["tw75_to_tw85"]["8"]["grade"],"NO_DIRECT_NAME_OR_GRAPHIC_MATCH")
+        self.assertIsNone(idx["official_species_count"])
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)

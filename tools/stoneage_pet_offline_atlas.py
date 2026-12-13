@@ -112,6 +112,94 @@ def late_profiles(rows, data):
             original_pixels_included=False, official_deployment_verified=False)
     return out
 
+def model_identity_index(rows):
+    """Source-local graphic-number groups and exact-name cross-version candidates.
+
+    A graphic number is not a rendered model fingerprint or an official
+    species ID. CN50 may list multiple SPR groups per record; CN85 compiled
+    rows and TW85 grid rows have no qualified direct graphic in this index.
+    Never transfer stats, count these as species, or merge any source row.
+    """
+    from collections import defaultdict, Counter
+
+    direct = ("tw10", "tw75", "tw85_spr", "cn50")
+    groups = {source: defaultdict(list) for source in direct}
+    names = {source: defaultdict(set) for source in direct}
+    record_graphics = {}
+    by_source = Counter(row["source"] for row in rows)
+    for i, row in enumerate(rows):
+        source = row["source"]
+        if source not in direct:
+            continue
+        detail = row.get("detail") or {}
+        values = detail.get("graphic_groups", []) if source == "cn50" else [detail.get("graphic")]
+        ids = sorted({v for v in values if type(v) is int and v > 0})
+        if not ids:
+            continue
+        record_graphics[str(i)] = ids
+        for g in ids:
+            groups[source][g].append(i)
+        for label in row["labels"]:
+            if label:
+                names[source][label].update(ids)
+
+    census = {}
+    for source in direct:
+        g = groups[source]
+        covered = {i for indexes in g.values() for i in indexes}
+        census[source] = {
+            "source_positions": by_source[source],
+            "positions_with_direct_graphic": len(covered),
+            "positions_without_direct_graphic": by_source[source]-len(covered),
+            "distinct_graphic_numbers": len(g),
+            "multi_position_graphic_numbers": sum(len(v)>1 for v in g.values()),
+            "same_graphic_distinct_literal_names": sum(
+                len({label for i in v for label in rows[i]["labels"] if label})>1
+                for v in g.values()),
+            "same_literal_name_multiple_graphics": sum(len(v)>1 for v in names[source].values()),
+        }
+
+    # Compare TW75 master observations to TW85 named native SPR routes.
+    # Only exact literal labels are used, not simplified/traditional folding,
+    # alias expansion or inferred position correspondence.
+    reverse = {}
+    tw85_names = defaultdict(set)
+    for graphic, indices in groups["tw85_spr"].items():
+        for i in indices:
+            for label in rows[i]["labels"]:
+                if label:
+                    tw85_names[label].add(i)
+    for i, row in enumerate(rows):
+        if row["source"] != "tw75":
+            continue
+        graphic_matches = {j for g in record_graphics.get(str(i), [])
+                           for j in groups["tw85_spr"].get(g, [])}
+        name_matches = {j for label in row["labels"] if label
+                        for j in tw85_names.get(label, ())}
+        exact = graphic_matches & name_matches
+        grade = ("EXACT_LITERAL_NAME_AND_GRAPHIC_CANDIDATE" if exact else
+                 "NAME_AND_GRAPHIC_DISAGREE" if name_matches and graphic_matches else
+                 "NAME_ONLY" if name_matches else "GRAPHIC_ONLY" if graphic_matches else
+                 "NO_DIRECT_NAME_OR_GRAPHIC_MATCH")
+        reverse[str(i)] = {
+            "grade": grade, "exact_positions": sorted(exact),
+            "same_name_other_graphic_positions": sorted(name_matches-exact),
+            "same_graphic_other_name_positions": sorted(graphic_matches-exact),
+        }
+    return {
+        "schema": "stoneage.pet.atlas_model_identity_index.r1",
+        "source_local_census": census,
+        "source_local_graphic_groups": {s:{str(g):v for g,v in sorted(gs.items())}
+                                        for s,gs in groups.items()},
+        "record_graphics": record_graphics,
+        "tw75_to_tw85": reverse,
+        "reverse_grade_counts": dict(sorted(Counter(v["grade"] for v in reverse.values()).items())),
+        "compiled_only_positions_not_promoted": {s:by_source[s] for s in ("tw85_grid","cn85_original")},
+        "official_species_count": None, "official_identity_closures": 0,
+        "scope": "Source-local graphic numbers, exact literal candidate edges only; not native selector, art deduplication or species identity.",
+    }
+
+
 def payload():
     manifest, data = lookup.load()
     rows = lookup.build(data)
@@ -148,6 +236,7 @@ def payload():
     late = late_profiles(rows, data)
     return {
         "late_profiles": late,
+        "model_identity_index": model_identity_index(rows),
         "profiles": profiles,
         "schema": "stoneage.pet.offline_source_atlas.r1",
         "summary": lookup.summary(rows),
@@ -184,6 +273,9 @@ function json(parent,title,value){if(value===undefined||value===null)return;make
 function label(r){return r.labels.join(" / ")||"（无名称，保留来源位置）";}
 for(const [k,v] of Object.entries(d.summary.by_source)){const o=make("option",k+" · "+v,el("source"));o.value=k;}
 el("summary").textContent=d.summary.source_record_occurrences+" 个来源位置 · "+d.summary.literal_labels+" 个不同字面 · 官服正式物种数未知";
+const mi=d.model_identity_index;
+make("p","各来源不同图号（不相加为物种数）： "+Object.entries(mi.source_local_census).map(([k,v])=>k+" "+v.distinct_graphic_numbers).join(" ｜ "),el("summary"));
+make("p","TW75 对 TW85 字面名称与图号候选："+Object.entries(mi.reverse_grade_counts).map(([k,v])=>k+" "+v).join(" ｜ "),el("summary"));
 
 function table(parent,title,headers,rows){
  make("h3",title,parent);if(!rows.length){make("p","本来源无合格记录（不等于历史不存在）",parent);return;}
@@ -234,6 +326,16 @@ function show(r){
   json(p,"独立同期及后期字段参考，不回填官方值",r.detail.field_reference);
   json(p,"仍需证据",f.next_evidence_gap);
  }
+ const ri=d.rows.indexOf(r), graphics=mi.record_graphics[String(ri)]||[];
+ if(graphics.length){
+  make("h3","本来源图号组（不合并身份）",p);
+  for(const g of graphics){const ids=mi.source_local_graphic_groups[r.source][String(g)];
+   table(p,"图号 "+g,["名称","来源定位"],ids.map(i=>[label(d.rows[i]),JSON.stringify(d.rows[i].pointer)]));}
+ }
+ const reverse=mi.tw75_to_tw85[String(ri)];
+ if(reverse){make("h3","TW85 对照候选 · "+reverse.grade,p);
+  for(const [key,heading] of [["exact_positions","同名同图号"],["same_name_other_graphic_positions","同名不同图号"],["same_graphic_other_name_positions","同图号不同名称"]]){
+   table(p,heading,["名称","图号","来源定位"],reverse[key].map(i=>[label(d.rows[i]),d.rows[i].detail.graphic,JSON.stringify(d.rows[i].pointer)]));}}
  json(p,"现存来源字段和视觉证据索引",r.detail);
  json(p,"关联来源及资格（本地仓库路径可追溯）",r.linked_records.map(x=>({source:x.source,pointer:x.pointer,qualification:x.qualification,file:d.sources[x.source]})));
 }
