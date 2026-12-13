@@ -1,8 +1,8 @@
 """Verified on-demand TW85 residual motion provider from existing private splits.
 
-R4/R7/R9/R10 derived grayscale indices and optional existing candidate color previews.
+R4/R7/R8/R9/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 35 verified named R4/R7/R9 groups.
+Admits six residual groups and 121 verified named R4/R7/R8/R9 groups.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
@@ -20,6 +20,8 @@ PINS = {
     "StoneAge-PET-R7-Assets-2.zip": (17188641, "4a9eb097c78f956d84b47b70181a31f73982ed64965f5abf05e5200523c88986"),
     "StoneAge-PET-R9-Index.zip": (15849385, "44e9a0ba65a2fa9f960e48d20f92e8d34f55a37873ec4cdacd12e6dbf57671fa"),
     "StoneAge-PET-R9-Assets-4.zip": (7006929, "1d0792f12419426943bf4944a640e9dcc3931205cfdf40c7e1f9bd9c57a5e285"),
+    "StoneAge-PET-R8-Index.zip": (10768331, "063736422bf9775c2553034417ee947276d5b76b9529b8788afacf69fa426751"),
+    "StoneAge-PET-R8-Assets-2.zip": (65974781, "0eb3601c354094002bfa0bdfabe39c19161f62d5ad0bee2c22fa9d35a2783b2f"),
     "StoneAge-PET-R10-Index.zip": (12893342, "4055cd5e245fe1fb0286c79a1e69889aa243a66d6314b7f753b5026485fc4bd8"),
     "StoneAge-PET-R10-Assets-1.zip": (108139271, "1e1b6de96d2d85ac9076d483100f2eb3974b9d8f35270c0a16f93a49701cd6ee"),
 }
@@ -30,6 +32,8 @@ ROUTES = {
            "StoneAge-PET-R7-Assets-2.zip", "tw85-r7"),
     "r9": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-7-receipt.json",
            "StoneAge-PET-R9-Assets-4.zip", "tw85-r9"),
+    "r8b3": ("StoneAge-PET-R8-Index.zip", "r8-source-batch-3-receipt.json", "StoneAge-PET-R8-Assets-2.zip", "tw85-r8"),
+    "r8b4": ("StoneAge-PET-R8-Index.zip", "r8-source-batch-4-receipt.json", "StoneAge-PET-R8-Assets-2.zip", "tw85-r8"),
     "r10": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-1-receipt.json",
             "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
 }
@@ -83,11 +87,100 @@ R7_NAMED_GROUPS = {
 R9_NAMED_GROUPS = {
     1712: (102024, "60d0757df30d1f5666aaabb67cb04e5bedc4dae797a7429af22b33450ee90990", 56, 576),
 }
-NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS, **R9_NAMED_GROUPS}
+R8_NAMED_GROUPS = {
+    1237: (101553, "f7874319783604086753f18ec3c7b60ba5c91c7279de7b9984ea1506069c1540", 56, 264),
+    1238: (101554, "5a630194074079402726ab4cf0a626f62d9ee17b4b5c9ac3422001c44a8f4e14", 56, 288),
+    1240: (101556, "687b6911637515ceec45b6be1e5344af26475cfbe040d69d0630006e1f77c3c8", 56, 328),
+    1241: (101557, "cc1de0809b1f5ead0b0c45fae586175eb6dbd972c9ce1189ec57278e1402b3da", 56, 328),
+    1242: (101558, "d9664a60536b8c00c1b8042626e5c61a8699237bba31b8ffc945f2ec0329d9a0", 56, 328),
+    1243: (101559, "a04c14e941c6af70d2856f419f51f0b21c72ab13eb7ebefac0298b3cdf19f0b3", 56, 328),
+    1244: (101560, "3468ac83e7e3e874d72943ca2f4d701d2e33226562404ed8bdb3a6dc12624366", 56, 296),
+    1245: (101561, "2b470d3fe406b08b6686084deade244555354e81c36c33bfc86b3787666b543f", 56, 296),
+    1246: (101562, "605081c320d90ef6828b3de9c2f338a77f6e08b04d0c768a7c9ddb0295929394", 56, 288),
+    1247: (101563, "fa18e8075413651c1883679f20532243dd612002ac92565a4fc17fd3b1478c64", 56, 288),
+    1252: (101568, "77933470e5837e55f59ffa6951d5804e2868b3b879124df3e09b0dbccabfde97", 56, 304),
+    1253: (101569, "79fe9912f70892e1351c89fbccfdbcda81e92ea50da73ce6121a17e9824f3d69", 56, 304),
+    1254: (101572, "22ea36295af36c098217fa93e904cce5d48b327ab02ee41bcc5df6b12586d420", 56, 616),
+    1255: (101573, "13a2e7b3a372029fc4484de8c5f5f60c00cb90696c3a79e2fa6491eefe5e214e", 56, 640),
+    1256: (101574, "2b0c1120bbd8d8dc3bf86b6f5fba4d65055989198f15014edeaeee4ab1ba29e9", 56, 648),
+    1257: (101575, "17aa6b851efb18374ad0f0f9803c548f7fe8ddca03536e6a3caaeee2c1bac556", 56, 632),
+    1258: (101570, "c82b61008d2702884213c842fb958a550a090fbf4b1f20a0a327760e12a84eda", 56, 320),
+    1259: (101571, "5efac7d27b3b701e5fef9026e2d4591ad0db23de9d14801fc6f1cf29684a5791", 56, 320),
+    1260: (101576, "c7749aac56ab13dafde1e304d2924ecac7ae9df6a6ec23d12ea8137013857040", 56, 312),
+    1261: (101577, "791ea9984a11ae3f22f38358ce0899d3fbc5985aec01fb49f853a37a1949f674", 56, 312),
+    1262: (101578, "edf28281412e0b8f1d35540ea17059ccb34deb38482d2fc732476562dedfe356", 56, 744),
+    1263: (101579, "3392da7ffb2bc55e11e85fafbbf88b312e45eb39a40c88a9ec226efc3c6a49b8", 1, 4),
+    1264: (101580, "8d63cad8c270dd39daee3ac9a42c5dd08b0adc47f4c6e9be08f600b32db33788", 1, 9),
+    1265: (101581, "bc2bbc7629a03ff0065b73a5a0e11bebf3eeef02cd58bab605ab75ead4475ebd", 1, 5),
+    1266: (101582, "493d18304e54179c008b77ce2afd866ed312a644e9e72efd81665d9102654725", 1, 4),
+    1267: (101583, "1b5fa33ad17f91eaf153ca4ffb106f65655d2094409afce6f957493812243d06", 1, 4),
+    1268: (101584, "2286d3dab37cafccc5894c979c25507c8fea52506a85d061a1ccf19372a8df90", 1, 4),
+    1269: (101585, "04d229cf9297d0ccb6e97aab461e3e93ac1be046b708ccbf2f086b19891bf56a", 1, 4),
+    1270: (101586, "f7470ceabb306323e2abb67d4b43cecee05b41dc9a9fe88d1fc736fcd3140b67", 1, 4),
+    1271: (101587, "274e9cb938c80d66d80f4726d80ec9a70e6edda10a01f1f1292c43e6bed1fb50", 1, 4),
+    1272: (101588, "724ac2f293613e32325bdfdcc1133cb7d73fa389e6f7ad33dbe24dc98fa9bd63", 1, 4),
+    1273: (101589, "d99f942b536861917e199c2e63960aca9c19316da8b8353436c561c14c0d37e8", 1, 4),
+    1274: (101590, "86177eee18c6593e831cc989dd0d376b43418446f86a13f5dc090532e8eaca89", 1, 4),
+    1275: (101591, "7b8b8ae73ddf8ea9db004e9e94d26eb6507ea33e223863f1e780f3265b7e6264", 1, 4),
+    1276: (101592, "c3b9572a1d6f6e2e799568b73684054b9763e3bf40cd94062dbe36014161b1bf", 1, 4),
+    1277: (101593, "1e2c19daf335f935c36c524eb04e121fb37925703040b716c68cbe4c8d686530", 1, 4),
+    1278: (101594, "b83e4b43e52d27e16b2206b62ecafb25a1bca46d286aea90deee4af9fe3b2fcc", 1, 4),
+    1279: (101595, "18096a1b5f1e4c7a2ce4bdb80abde2e87fe5b29954a33f68b4c0eef757d95eba", 1, 4),
+    1280: (101596, "c03709e483143aba481ed87f2bbf39ee2b0b0e847e03e7ec2520c7ca4a0692bf", 1, 4),
+    1281: (101597, "6fa29b4227371a1495f54564e90c78c8b3c0f418864cc56f2c97fcfe519c42d1", 1, 4),
+    1282: (101598, "dbd4477b9bc862c83bd8a51f5a83927496a41e361b9c5cd71505b5854983f2ee", 1, 4),
+    1283: (101599, "2a310301da66c1f2c1d6264b874a770131bcd53aa9c555fee439ad826457608e", 1, 4),
+    1284: (101600, "9a06dd23ff26ddda589fc667840b98158cb92acb4722cc067ee65d8576d3a7fe", 1, 4),
+    1285: (101601, "b1bd8a0e36751940795d912b4215e3b4cc385081d7fdcb4edbd4afb01170a0f8", 1, 4),
+    1286: (101602, "d5d3c5ffb6af02c3ba9995b820f06ae64c7aa96282d6e89977d89df1f67c2994", 1, 4),
+    1287: (101603, "3933d0d85a0bf279259d18ed6f58527a8e79d279b1b50191a00bdfaff4c27d8c", 1, 4),
+    1288: (101604, "01de6d4c3c3e1f52424e6dc563b5a3aa701d0017fc5cbfe8b7339bcd461b1e24", 1, 4),
+    1289: (101605, "60d6e2eb384907b3ecc1e40725e691766e2a0a390b3b365c41d272cfe250291a", 1, 4),
+    1290: (101606, "a0e8bc674d30f25770351235fa45833d6e4b2c70431e7dc13882aa712901eccd", 1, 6),
+    1291: (101607, "77d448036e4038bccc4f5338c94d1394e32267b2c026bd14241f624701d47067", 56, 256),
+    1292: (101608, "99c2c3caf10cdd4f529ca03ca4218d34f2a53b6f881882dda0a296b878eea6b5", 56, 256),
+    1293: (101609, "b13b0eca8c25a7fc4fcfe91811ec774dd2a31feb4d0693ec8403c536c526b6f1", 56, 264),
+    1294: (101610, "ba3f6ec936915ce90e96ffb3be5535d975f6116a45363c421470e0fc19f2e652", 56, 264),
+    1295: (101611, "b3f98f97018b04ebfea76418ec7650561cda03208d9612ad8f09a031bbec4500", 1, 6),
+    1296: (101612, "a747ea29d4cd5784c69b17de1a3d27440a728f0f022ae7ef5aae396b5b4b184b", 56, 288),
+    1297: (101613, "58f6696a404ff683016edf6eebc80c6c7c609f8c14257c2cb0ee01c592088f46", 56, 288),
+    1298: (101614, "1c08b93a800ce2493c94dd2f6a146c1c4eb08695fe77b494906cd6308d1c0fd0", 56, 288),
+    1299: (101615, "61bf1e857ea4136b4043ac78830904d019f4eade7dd0f67043c2602654767126", 56, 288),
+    1300: (101616, "20bae51c3689a9313ae0eb15da9082c25f613799d2546992968ac22efb7b738b", 56, 296),
+    1301: (101618, "c1047678d75e683bc0707488cd0c110e434bb9ae197f34302e294e37592b34fc", 56, 288),
+    1302: (101619, "2b2986bc30be07c9c63ab54e197151776e28433b6c41b8aca543b66139ebb7d7", 56, 304),
+    1303: (101620, "685f481bfcb81da1e8adf3ca2219332ac9e3443f394c77f77a001eb999b71955", 56, 304),
+    1304: (101621, "00c46d8b76cf67ad8cad0e5b0c0bd334b3e99a347eda6ba08b3c974830c1cac0", 56, 320),
+    1305: (101622, "73cecf210d4110849b0606aa005c20432f3596d80c3e619f02ccb158f0bac94e", 56, 320),
+    1306: (101617, "c6aa7c57f37f6711cace36e3bff7497b8a64eb17882f3de3f0f8f8e7fe081705", 56, 328),
+    1307: (101623, "24f8ca79928993663bfa34856afbddd16e5f881fc917b1e60951220664173d70", 1, 10),
+    1308: (101624, "f15966c418ef795f2d1bcbee6d5c1218884467927e7f79753af7b0ed4accf54f", 1, 6),
+    1309: (101625, "37fd68970c4bdf008a547b6beb3186f2925deced3b5bad3e6ebbc3a766f8aac5", 1, 5),
+    1310: (101626, "864c88511dd6b01e1710c05c0ab36dcd94864ec37c58fddffd8932d02e4d5825", 1, 6),
+    1311: (101627, "c58f80d2518f676bac81b8d116b23a3e0b04e0d99b35d8d7baef00e4c5591fba", 1, 9),
+    1312: (101628, "35f18778c64b8b4c1fc491cda0d82591c4735e7e8987c5f80f6e0a768de1b35f", 1, 9),
+    1313: (101629, "ffd58b6aee2f3baca196a7439f279777a1e4f21185cb156ee74ff2ebf95d64d0", 1, 8),
+    1314: (101630, "7fa9890a69d6becb5cd25eea63345ea16944ed053e849d642728eca85e1c2089", 1, 10),
+    1315: (101631, "00684b3e3c2dad913438ba2296fff009af0dfb5fa0e22955d2da884f74a2d459", 1, 9),
+    1316: (101632, "39883eee1ce29921f22833709d7d91cb2d6e32932e3a41a1c92819ae93af5229", 1, 9),
+    1317: (101633, "a40b09da187d14c54bda97b359a47559118e738dfcbf61819d7d5fa88ef27662", 1, 18),
+    1318: (101634, "9d0d0f0a4fb1523a6a9ecf4dbae238407ce355b208e94441f43cf151e754344e", 1, 28),
+    1319: (101635, "35add61d2a01ead6acd609bb7a3d618619158599ffb7bfef4a4a9325bb03d9a2", 1, 28),
+    1320: (101636, "da2f86f75fd4f29da1262ea241266cf32226793afd40161c48eb12c5f568ae3b", 1, 14),
+    1321: (101637, "9d4ea7122862202150bcfbb6ec97d024dea284837a89ac2edb372e61d11afc8c", 1, 11),
+    1322: (101638, "47a6f05b9c0149c2d810e3d94395a68b4db9f6564a957d7fb870c1aef98f4e1e", 1, 7),
+    1323: (101639, "24b3592026f764507d27cd192f040b7db3dd85ec677b4722547dbced9a665d3c", 1, 30),
+    1324: (101640, "bf3862c378a887e289a8003a7d3d72d9cf5bef2569345c7c8b806b55ce8c1203", 1, 30),
+    1325: (101641, "6c594e87f11679a9a0668da171cddf78550156d4180cdf139caaaca39838043d", 1, 28),
+    1326: (101642, "88b0ef10929be17a620612d87266b32489c0cb007bfc26c1cb9900516cd4a6ec", 1, 28),
+    1327: (101643, "4c07f415bdbaf534e2691b3e1b3635002bf6ae007898b22cd8606c2ac60f0471", 1, 17),
+}
+NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS, **R8_NAMED_GROUPS, **R9_NAMED_GROUPS}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r7", row[0], row[1]) for gid, row in R7_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r9", row[0], row[1]) for gid, row in R9_NAMED_GROUPS.items()})
+GROUPS.update({gid: ("r8b3" if gid < 1280 else "r8b4", row[0], row[1]) for gid, row in R8_NAMED_GROUPS.items()})
 STRICT = "STRICT_PIXEL_RECEIPT"
 BOUNDED = "BOUNDED_CANVAS_RECEIPT"
 SOURCE_PALETTE_SHA256 = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"
@@ -161,7 +254,7 @@ class LateMotionAssets:
     def _color_receipt(self, route):
         if route not in self._color_receipts:
             filename = ROUTES[route][0]
-            member = f"{route}-color-preview-receipt.json"
+            member = f"{ROUTES[route][3].removeprefix('tw85-')}-color-preview-receipt.json"
             doc = json.loads(self._archive(filename)._read(member, MAX_INDEX_BYTES))
             if route == "r4":
                 meta = doc["palette"]
