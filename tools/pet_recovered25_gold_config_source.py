@@ -39,7 +39,88 @@ def setup_rows(raw):
     return rows
 
 
-def derive(work):
+def data_provider_candidates(pe, cs, syms):
+    """Find exact key strings and initialized data pointers, then code users.
+
+    A descriptor is only a static candidate until the actual parser and
+    loader are qualified. No guessed offset or adjacent-value semantics.
+    """
+    base = pe.OPTIONAL_HEADER.ImageBase
+    regions = []
+    for sec in pe.sections:
+        data = sec.get_data()
+        regions.append((base + sec.VirtualAddress, data,
+                        bool(sec.Characteristics & 0x20000000),
+                        sec.Name.rstrip(b"\0").decode("ascii", "replace")))
+    key_sites = []
+    for begin, data, executable, name in regions:
+        if executable:
+            continue
+        for m in re.finditer(rb"(?i)battlegold\x00", data):
+            if m.start() == 0 or data[m.start()-1] == 0:
+                key_sites.append({"address": begin+m.start(), "section": name,
+                                  "spelling": m.group()[:-1].decode("ascii")})
+    key_addresses = {k["address"] for k in key_sites}
+
+    def slots(target):
+        found = []
+        needle = target.to_bytes(4, "little")
+        for begin, data, executable, name in regions:
+            if executable:
+                continue
+            for offset in range((-begin) % 4, len(data)-3, 4):
+                if data[offset:offset+4] == needle:
+                    found.append({"address": begin+offset, "section": name})
+        return found
+
+    gold_slots = slots(ADDRESS)
+    key_slots = [{"key_address": a, **v}
+                 for a in sorted(key_addresses) for v in slots(a)]
+    pairs = []
+    for g in gold_slots:
+        for k in key_slots:
+            if g["section"] == k["section"] and abs(g["address"]-k["address"]) <= 32:
+                pairs.append({"target_slot": g["address"], "key_slot": k["address"],
+                              "key_address": k["key_address"],
+                              "distance": g["address"]-k["address"]})
+    targets = key_addresses | {x["address"] for x in gold_slots+key_slots}
+    # Scan complete code windows with exact operand matches, no inference
+    # about unobserved writes via indexed pointers or a native file parser.
+    refs = []
+    from capstone.x86_const import X86_OP_MEM, X86_OP_IMM
+    for section, starts in sorted(syms.items()):
+        sec = pe.sections[section-1]
+        begin = base + sec.VirtualAddress
+        data = sec.get_data()
+        addresses = sorted(starts)
+        for lo, hi in zip(addresses, addresses[1:]):
+            if not 0 < hi-lo <= 65536 or not begin <= lo < hi <= begin+len(data):
+                continue
+            body = data[lo-begin:hi-begin]
+            if not any(t.to_bytes(4, "little") in body for t in targets):
+                continue
+            instructions = list(cs.disasm(body, lo))
+            if not instructions or instructions[-1].address + instructions[-1].size != hi:
+                continue
+            for inst in instructions:
+                for i, op in enumerate(inst.operands):
+                    if op.type == X86_OP_IMM:
+                        target = op.imm & 0xffffffff
+                    elif op.type == X86_OP_MEM and not op.mem.base and not op.mem.index:
+                        target = op.mem.disp & 0xffffffff
+                    else:
+                        continue
+                    if target in targets:
+                        refs.append({"function": sorted(starts[lo]), "site": inst.address,
+                                     "mnemonic": inst.mnemonic, "operand": i,
+                                     "target": target, "access": int(op.access)})
+    return {"key_strings": key_sites, "gold_pointer_slots": gold_slots,
+            "key_pointer_slots": key_slots, "nearby_pointer_pairs": pairs,
+            "static_code_references": refs,
+            "scope": "Aligned initialized data pointers and bounded exact code operands; adjacency is not parser execution."}
+
+
+def derive(work, *, provider_stage=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_MEM, X86_OP_IMM
     from tools.pet_recovered25_wild_birth_preflight import code_symbols
@@ -105,7 +186,8 @@ def derive(work):
                                      "access": int(op.access)})
     assert any(any(n.lstrip("_") == "getBattleGold" for n in r["function"]) for r in refs)
     return {
-        "schema": "stoneage.pet.recovered25.gold_config_source.r1",
+        "schema": "stoneage.pet.recovered25.gold_config_source.r2" if provider_stage else "stoneage.pet.recovered25.gold_config_source.r1",
+        **({"provider_candidates": data_provider_candidates(pe, cs, syms)} if provider_stage else {}),
         "historical_archive_sha256": ARCHIVE_SHA,
         "full_archive_verified_this_run": False,
         "setup_witness": SETUP, "setup_member_verified": True,
@@ -122,5 +204,6 @@ def derive(work):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--work", required=True)
+    p.add_argument("--provider-stage", action="store_true")
     args = p.parse_args()
-    print(json.dumps(derive(args.work), indent=2, sort_keys=True))
+    print(json.dumps(derive(args.work, provider_stage=args.provider_stage), indent=2, sort_keys=True))
