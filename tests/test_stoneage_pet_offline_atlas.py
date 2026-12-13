@@ -469,7 +469,7 @@ class AtlasTest(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from types import SimpleNamespace as NS
         from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
-                                                     SOURCE_PALETTE_SHA256)
+                                                     SOURCE_PALETTE_SHA256, R4_NAMED_GROUPS)
         from unittest.mock import patch
         palette=bytes(v for i in range(256) for v in (i,i,255-i))
         def color_png(level):
@@ -494,7 +494,13 @@ class AtlasTest(unittest.TestCase):
                         continue
                     sequences=[{"index":0,"action":0,"direction":0,"duration":800,"count":3,
                                 "frames":[[gid,0,0,0],[gid,0,0,10000],[gid,0,0,0]]}]
-                    group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,"all_source_sequences":1}
+                    if gid in R4_NAMED_GROUPS:
+                        _,_,n,total=R4_NAMED_GROUPS[gid]
+                        q,rem=divmod(total,n)
+                        sequences=[{"index":i,"action":i%13,"direction":i%8,"duration":800,
+                                    "count":q+(i<rem),"frames":[[gid,0,0,0]]*(q+(i<rem))}
+                                   for i in range(n)]
+                    group={"graphic":graphic,"spr_sha256":spr,"sequences":sequences,"all_source_sequences":len(sequences)}
                     for bitmap,grade in [(gid,STRICT),(gid+1000,BOUNDED)] if gid==364 else [(gid,STRICT)]:
                         raw=png(bitmap%256)
                         meta={"bitmap":bitmap,"path":f"motion-{bitmap}.png","width":1,"height":1,
@@ -549,6 +555,28 @@ class AtlasTest(unittest.TestCase):
                     if gid==364:
                         with self.assertRaises(ValueError):
                             assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":1})
+                # All 27 named R4 groups must match the full source-qualified
+                # atlas, not a hand-constructed name or numeric-only reference.
+                self.assertEqual(len(R4_NAMED_GROUPS),27)
+                self.assertEqual(sum(x[2] for x in R4_NAMED_GROUPS.values()),2451)
+                self.assertEqual(sum(x[3] for x in R4_NAMED_GROUPS.values()),17370)
+                for gid,(graphic,spr,n,total) in R4_NAMED_GROUPS.items():
+                    # Controlled actor identity: this checks an atlas candidate,
+                    # not an original released server template or ownership.
+                    actor=NS(template_id=NS(value=0),variant_id=NS(value=0),state={"graphic_id":graphic})
+                    template=NS(tempno=0,graphic_id=graphic,name=None)
+                    ref=atlas.runtime_visual_reference(self.data,source_version="recovered25",actor=actor,template=template)
+                    args=dict(source="hf74",source_id=str(gid),spr_sha256=spr,sequence_index=n-1)
+                    plan=assets.runtime_sequence(self.data,ref,**args)
+                    self.assertEqual(plan["graphic"],graphic)
+                    self.assertEqual(assets.read_frame(plan,0),png(gid%256))
+                    self.assertFalse(plan["original_palette_verified"])
+                    with self.assertRaises(ValueError):
+                        assets.runtime_sequence(self.data,ref,**{**args,"sequence_index":n})
+                    forged={**ref,"candidates":[{**c,"references":[]} for c in ref["candidates"]]}
+                    with self.assertRaises(ValueError):
+                        assets.runtime_sequence(self.data,forged,**args)
+                print("PET_R4_NAMED_PROVIDER_PASS 27 exact named atlas groups, 2451 sequences, 17370 frame positions; synthetic assets")
             with LateMotionAssets(root,pins=pins,allow_bounded=True) as assets:
                 _,graphic,spr=GROUPS[364]
                 plan=assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)

@@ -2,7 +2,8 @@
 
 R4/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Only six accepted residual groups are admitted. Bounded canvases require opt-in.
+Admits six residual groups and 27 verified named R4 groups.
+Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
 from hashlib import sha256
@@ -30,6 +31,39 @@ GROUPS = {15: ("r4", 100015, "5c0ee051075500b27707f13b3d57326b8719acf2b21a7b4cc6
           395: ("r4", 100432, "d5e4f229a3f71457d000c8d07e7406423d97b321be00d587c671836d656690d1"),
           414: ("r4", 100451, "01b99009142ed6ddecdc467a324ee89b4ea5b28dfe7a8b488b8dee8a3c0d6df6"),
           417: ("r4", 100454, "13d1f6017a55d85d57af7b5a14b577ec30c50c9e48625c8b565e71d09325119a")}
+# Verified against exact hf74 unified visual index (8c69875806d9dff353c60bc3834ec98197d1059d).
+# (graphic, full SPR digest, source sequence count, frame occurrences)
+R4_NAMED_GROUPS = {
+    1185: (101501, "bec9cabbc4555eb49804d7047f07ae8033522d854420586c2eff951a84058956", 56, 448),
+    461: (100650, "8e4cf461956756ec70e5808d96494eabb7838e7f72b0c6d9539189f3ecb3f359", 1, 3),
+    462: (100651, "65b3c84395929eb320277c87257e368da82c3a3815c3cbe769364c1fe33fcf1a", 1, 9),
+    463: (100652, "ca831a82199e1cf6677631687b21aeebdbdc6b2487ea5e623c90dbe25071f6e3", 1, 6),
+    472: (100708, "8535c6af88004a70bfb3dda75fdeeb145c51c74d8af3c81262a7cf97a809fe93", 104, 488),
+    473: (100709, "1b2eff18ff82663d5e19f46a01789f9eee30dd4fb62197203bee68319733ccbc", 104, 504),
+    474: (100710, "c70a7f3f661114a686772cea53dafb447ca4e0a0eee0d4153afcdbede96c2806", 104, 800),
+    475: (100711, "921922d7b55c107bc8e94997738d56f3fb2137953c28f15d55f1aeb39b4602f5", 104, 800),
+    476: (100712, "69fe8fd1df08af8913719cabcc311a5f4da9b5bf6aaac94b8633daa03279da3e", 104, 800),
+    477: (100713, "62ae20f1b257d0b34f13177f24e85becb4278cc6dee98af62367b6be4260d636", 104, 960),
+    478: (100714, "b864ad36a6aa42911196c5e5fd66ac8b21f1f4da7d4c25ded038c2537809c54a", 104, 880),
+    479: (100715, "49bf74e025128ae977c0ca88aeb8bcdca99c700ce4917ae5873721b0b4313bc0", 104, 800),
+    480: (100716, "430af3c2ca7dd4d3c5417cd6b9c2c9317c5b626941750f17d0536466852ae57e", 104, 800),
+    481: (100717, "11d3940bdef2abe299cc1189ac4575f7c829bda5e406921ecefa7c0d08d9982c", 104, 800),
+    482: (100718, "d359a34f640a38aefa732de71916e2de6674644e55e474265fcb6ef4cc2160d9", 104, 960),
+    483: (100719, "3c39b7e86e79328597bf6645fc3ce504f1634f3ffe300407a1ad1a37ac795a34", 104, 880),
+    488: (100724, "4ed83b71e3a702a3129f143660ff3000f9eccaf3a0032cf6fa3282f410e900cd", 104, 784),
+    489: (100725, "be1b1cbc6aac07076243dc0d9b219deb0e26b297a9f4b8c3b3f1273270d8babd", 104, 712),
+    490: (100726, "39a03880b60c89a1ef0cae1f55f8470a4467ff9d6a5f1abf83f0486c9d1d923d", 104, 712),
+    491: (100727, "0af36bc5114ab750eb61995bb0b9a45add8aad3225d526ceb0479c1bec774c2f", 104, 712),
+    492: (100728, "c058f2835500a117ecd97f18fd73738d9f0903b4b56d648e3986b83f9146494b", 104, 696),
+    493: (100729, "534e1cbe5809cc43124226a46632e382902a454ca4bfb3a0d532f7b2198025e0", 104, 784),
+    494: (100730, "da60a55418acb416a5d9395320557c81b06af5c631820b5c528258380b0e82ae", 104, 560),
+    495: (100731, "4b174e0350dccc84473e1de2b602fcc7e4e45d34e310f87d98ccc05560bc2cc8", 104, 600),
+    496: (100732, "1c1b71e9e7d5eaf01f585f7a4ee66b09fc944dcfb01637b234fb89c4d7cbb4ab", 104, 600),
+    497: (100733, "3771ae7cbcd45a6a963688512e70a4d3f193e6981509cb966b36624578b03fef", 104, 624),
+    498: (100734, "4e6399859a65b40ebd9e8b41bb94e3e30e499cb89620e4f166a28d10712b977b", 104, 648),
+}
+RESIDUAL_GROUP_IDS = frozenset(GROUPS)
+GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 STRICT = "STRICT_PIXEL_RECEIPT"
 BOUNDED = "BOUNDED_CANVAS_RECEIPT"
 SOURCE_PALETTE_SHA256 = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"
@@ -144,6 +178,11 @@ class LateMotionAssets:
             sequences[s["index"]] = s, True
         if len(sequences) != len(strict) + len(bounded) or set(sequences) != set(range(group["all_source_sequences"])):
             raise ValueError("late motion source sequence inventory mismatch")
+        if gid in R4_NAMED_GROUPS:
+            _, _, expected_count, expected_frames = R4_NAMED_GROUPS[gid]
+            if (bounded or len(sequences) != expected_count
+                    or sum(len(item[0]["frames"]) for item in sequences.values()) != expected_frames):
+                raise ValueError("named R4 source inventory differs from verified atlas")
         if sequence_index not in sequences:
             raise ValueError("late motion source sequence missing")
         seq, is_bounded = sequences[sequence_index]
@@ -203,13 +242,30 @@ class LateMotionAssets:
         gid = int(source_id)
         graphic = reference["graphic_id"]
         matches = [c for c in reference["candidates"] if c["graphic"] == graphic
-                   and c["spr_sha256"] == spr_sha256 and any(
-                       r["source"] == "hf74" and r["pointer"] == ["groups", source_id]
-                       for r in c["references"])]
-        rows = [r for r in atlas["runtime_residual_resources"].get(str(graphic), [])
-                if r["group_id"] == source_id and r["spr_sha256"] == spr_sha256]
-        if len(matches) != 1 or len(rows) != 1:
+                   and c["spr_sha256"] == spr_sha256]
+        if len(matches) != 1:
             raise ValueError("runtime late motion provider not an exact candidate")
+        if gid in RESIDUAL_GROUP_IDS:
+            refs = [r for r in matches[0]["references"] if r["source"] == "hf74"
+                    and r["pointer"] == ["groups", source_id]]
+            rows = [r for r in atlas["runtime_residual_resources"].get(str(graphic), [])
+                    if r["group_id"] == source_id and r["spr_sha256"] == spr_sha256]
+            qualified = len(refs) == 1 and len(rows) == 1
+        elif gid in R4_NAMED_GROUPS:
+            # Require the candidate's actual named source row to carry the
+            # exact hf74 group number + digest, not only a graphic or name.
+            pointers = {(r["source"], tuple(r["pointer"])) for r in matches[0]["references"]
+                        if r["source"] in ("tw85_grid", "tw85_spr")}
+            qualified = any(
+                (row["source"], tuple(row["pointer"])) in pointers and any(
+                    g["group_index"] == gid and g["graphic"] == graphic
+                    and g["spr_sha256"] == spr_sha256 and g["status"] == "STRICT_COMPLETE"
+                    for g in row.get("detail", {}).get("visual_reference", {}).get("motion_groups", []))
+                for row in atlas["rows"])
+        else:
+            qualified = False
+        if not qualified:
+            raise ValueError("runtime late motion provider lacks exact source group reference")
         return self.sequence(source=source, source_id=source_id, graphic=graphic,
                              spr_sha256=spr_sha256, sequence_index=sequence_index)
 

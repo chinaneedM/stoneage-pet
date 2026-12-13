@@ -57,3 +57,13 @@ On Linux the automated framebuffer verifier can be run under `xvfb-run -a -s '-s
 ## R101 source-qualified timing and presentation events
 
 The pinned original TW1 selector R101 receipt (Git blob `4623037e3ef703ae7bf81acc9a5ba35eaa587517`) establishes positive-frame countdown `max(1, duration // (16 * frame_count))`, with the zero-frame arithmetic boundary preserved for the helper but not playable. The desktop defaults to a modern fixed interval. An explicit `--tw10-tick-ms 20` chooses a modern illustrative tick scale for TW10 sequences only; 20 is not an authenticated original tick duration. TW85 and unknown scopes retain fixed timing. The local verifier can exercise the same option. Source state-transition presentation reports owned-slot additions/removals/changes and ordered actual battle events, not a mapping from battle commands to SPR animation codes. The existing source lifecycle may emit a separate observed-event receipt while retaining the original R5 result. Controlled eligibility and RNG remain labeled; no new native historical gameplay claim.
+
+## Expanded R4 named full-motion provider
+
+The same pinned R5 Part 1 and Part 4 archives support 27 additional named hf74 groups (2,451 sequence records, 17,370 ordered frame occurrences, 7,413 distinct gray PNG paths plus 7,413 matching candidate-color paths). The provider checks the complete source sequence census and exact graphic/group/SPR identity against the public hf74 index. Runtime selection additionally requires the reference's actual named atlas row to identify that exact group and digest. Three groups contain only one sequence in the source; no synthetic direction or action is added. A complete stored group is not an official released species or proof of original runtime semantics. Use the existing desktop hf74 source selector, or replay the batch locally from the exported public runtime:
+
+```sh
+python -B tools/stoneage_pet_r4_motion_acceptance.py --splits /path/to/private-splits --native --output /path/to/new-r4-acceptance.json
+```
+
+Omit `--native` for a headless private sequence/image replay. The optional native test requires Tk, Pillow and a display; only digests are emitted, never private screenshots. TW85 timing and native palette remain unverified. The candidate-color conversion keeps the recorded indexed-pixel transform. No mixed or bounded sequence is admitted in these 27 named R4 groups.
