@@ -9,7 +9,7 @@ import tkinter as tk
 
 from stoneage_pet_private_assets import R123Assets
 from stoneage_pet_late_motion_assets import LateMotionAssets, SENTINEL_ONLY
-from stoneage_pet_preview_timing import preview_timing
+from stoneage_pet_preview_timing import preview_timing, Tw10FrameEvents
 
 
 class DesktopPreview:
@@ -29,6 +29,9 @@ class DesktopPreview:
         self.displayed = 0
         self._pending = None
         self._photo = None
+        self._event_cursor = None
+        self._event_plan = None
+        self.event_trace = []
         root.title("StoneAge PET - source preview")
         self.canvas = tk.Canvas(root, width=640, height=480, bg="#243648",
                                 highlightthickness=0)
@@ -41,6 +44,7 @@ class DesktopPreview:
         controls.pack()
         for title, command in (("Previous", lambda: self.step(-1)),
                                ("Play", self.play), ("Pause", self.pause),
+                               ("Attack events (once)", self.play_attack_events),
                                ("Next", lambda: self.step(1))):
             tk.Button(controls, text=title, command=command).pack(side="left")
         self.sequence_text = tk.StringVar(value="0")
@@ -119,7 +123,64 @@ class DesktopPreview:
             i = (self.index + delta) % len(self.plan["paths"])
             self._show(self.plan, i, self._decode(self.plan, i))
 
+    def play_attack_events(self):
+        """Explicit source preview; never a battle command or damage operation."""
+        if self._event_cursor is not None or self.plan is None:
+            return
+        try:
+            if not hasattr(self.assets, "event_frames"):
+                raise ValueError("no original-qualified event source")
+            frames = self.assets.event_frames(self.plan)
+            cursor = Tw10FrameEvents(frames, self.plan["duration_raw"])
+            timing = preview_timing(self.plan, fixed_ms=self.preview_ms,
+                                    tw10_tick_ms=self.tw10_tick_ms)
+            if len(frames) != len(self.plan["paths"]):
+                raise ValueError("event/display position mismatch")
+        except (ValueError, KeyError, OSError, tk.TclError) as exc:
+            self.pause()
+            self.info.set(f"Event preview refused: {exc}")
+            return
+        self.pause()
+        self._event_cursor, self._event_plan = cursor, self.plan
+        self.event_trace = []
+        self.timing = timing
+        self._event_tick()
+
+    def _event_tick(self):
+        self._pending = None
+        cursor, plan = self._event_cursor, self._event_plan
+        if cursor is None:
+            return
+        try:
+            if self.plan != plan or self._select(plan, plan["sequence_index"]) != plan:
+                raise ValueError("event preview source changed")
+            event = cursor.advance()
+            if event is None:
+                raise ValueError("event preview already completed")
+            if event["kind"] == "complete":
+                self.event_trace.append(event)
+                self._event_cursor = self._event_plan = None
+                self.info.set(self.info.get() + f" | complete at source call {event['call']}")
+                return
+            i = event["index"]
+            if event["draw"]:
+                self._show(plan, i, self._decode(plan, i))
+            else:
+                self.canvas.itemconfigure(self.item, image="")
+                self._photo = None
+                self.index = i
+                self.info.set(f"Source position {i+1}: no actor draw")
+            self.event_trace.append(event)
+            self.info.set(self.info.get() + f" | source call {event['call']}"
+                          + f" | sound event {event['sound_id']} | marker {event['marker']}")
+            self._pending = self.root.after(self.timing["interval_ms"], self._event_tick)
+        except (ValueError, KeyError, OSError, tk.TclError) as exc:
+            self.pause()
+            self.info.set(f"Event preview stopped: {exc}")
+
     def play(self):
+        if self._event_cursor is not None:
+            return
         if self.plan is not None and self.timing is not None and self._pending is None:
             self._pending = self.root.after(self.timing["interval_ms"], self._tick)
 
@@ -133,6 +194,7 @@ class DesktopPreview:
         self.play()
 
     def pause(self):
+        self._event_cursor = self._event_plan = None
         if self._pending is not None:
             self.root.after_cancel(self._pending)
             self._pending = None

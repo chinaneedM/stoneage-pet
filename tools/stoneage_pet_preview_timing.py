@@ -34,3 +34,39 @@ def preview_timing(plan, *, fixed_ms, tw10_tick_ms=None):
         result.update(mode="TW10_R101_COUNTDOWN_USER_TICK_PREVIEW",
                       interval_ms=interval, user_tick_ms=tw10_tick_ms)
     return result
+
+
+class Tw10FrameEvents:
+    """One-shot source-position schedule, independent of gameplay and drawing.
+
+    Call indices reproduce source countdown, not wall-clock time. The consumer
+    must qualify the source first. No damage, save or audio API exists here.
+    """
+    def __init__(self, frames, duration):
+        self.frames = tuple(tuple(f) for f in frames)
+        if not self.frames:
+            raise ValueError("empty frame event sequence")
+        for f in self.frames:
+            if (len(f) != 4 or any(type(v) is not int for v in f)
+                    or not (100 <= f[0] < 130000 or f[0] == 0xffffffff)
+                    or not all(-32768 <= v <= 32767 for v in f[1:3])
+                    or not 0 <= f[3] <= 65535):
+                raise ValueError("invalid TW10 source frame")
+        self.ticks = tw10_countdown(duration, len(self.frames))
+        self._position = 0
+        self._finished = False
+
+    def advance(self):
+        if self._finished:
+            return None
+        i = self._position
+        call = 1+i*self.ticks
+        if i == len(self.frames):
+            self._finished = True
+            return {"kind": "complete", "call": call}
+        b, x, y, word = self.frames[i]
+        self._position += 1
+        return {"kind": "frame", "call": call, "index": i, "bitmap": b,
+                "sprite_offset": [x, y], "draw": b != 0xffffffff,
+                "sound_id": word if 0 < word < 10000 else None,
+                "marker": word if word >= 10000 else None}

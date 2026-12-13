@@ -82,6 +82,13 @@ class RuntimeRosterAssets:
             source_id=plan["source_id"], spr_sha256=plan["spr_sha256"],
             sequence_index=sequence_index)
 
+    def event_frames(self, plan):
+        checked = self._revalidate(plan)
+        provider = self.providers[checked["source"]]
+        if not hasattr(provider, "event_frames"):
+            raise ValueError("no original-qualified event source")
+        return provider.event_frames(checked)
+
     def read_frame(self, plan, index):
         checked = self._revalidate(plan)
         return self.providers[checked["source"]].read_frame(checked, index)

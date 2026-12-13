@@ -221,5 +221,65 @@ class DesktopPreviewTest(unittest.TestCase):
         print("PET_SOURCE_TICK_PREVIEW_PASS TW10 R101 user-tick scheduling; later carrier fixed fallback")
 
 
+class SourceEventTests(unittest.TestCase):
+    def test_source_position_schedule(self):
+        from stoneage_pet_preview_timing import Tw10FrameEvents
+        frames = [(109539+i, 0, 0, word) for i, word in
+                  enumerate((0,0,0,1,78,10000,0,0))]
+        c = Tw10FrameEvents(frames, 800)
+        events = [c.advance() for _ in range(9)]
+        self.assertEqual([e["call"] for e in events], list(range(1,50,6)))
+        self.assertEqual([(e["call"],e["sound_id"]) for e in events[:-1]
+                          if e["sound_id"]], [(19,1),(25,78)])
+        self.assertEqual([(e["call"],e["marker"]) for e in events[:-1]
+                          if e["marker"]], [(31,10000)])
+        self.assertEqual(events[-1], {"kind":"complete","call":49})
+        self.assertIsNone(c.advance())
+
+    def test_invisible_events_and_invalid_source(self):
+        from stoneage_pet_preview_timing import Tw10FrameEvents
+        c = Tw10FrameEvents([(0xffffffff,0,0,3),(0xffffffff,0,0,10000)],64)
+        a,b,end = c.advance(),c.advance(),c.advance()
+        self.assertFalse(a["draw"]); self.assertFalse(b["draw"])
+        self.assertEqual((a["sound_id"],b["marker"],end["call"]),(3,10000,5))
+        for bad in ([],[(0,0,0,1)],[(100000,0,0,65536)],[(100000,0,0,True)]):
+            with self.assertRaises(ValueError):
+                Tw10FrameEvents(bad,64)
+
+    def test_native_tk_one_shot_events_and_cancel(self):
+        class Fixture:
+            def __init__(self):
+                self.plan = dict(source="tw10",source_id="fixture",graphic=100297,
+                    spr_sha256="a"*64,sequence_index=0,scope="FULL_TW10_SOURCE_SEQUENCE",
+                    action=0,direction=0,duration_raw=96,paths=["a",None,"b"])
+                self.reads=[]
+            def sequence(self,**kwargs): return dict(self.plan)
+            def event_frames(self,p):
+                if p != self.plan: raise ValueError("changed")
+                return ((109539,0,0,1),(0xffffffff,0,0,10000),(109540,0,0,0))
+            def read_frame(self,p,i):
+                if i == 1: raise AssertionError("invisible frame must not decode")
+                self.reads.append(i)
+                return png((255,0,0) if i==0 else (0,255,0))
+        root=tk.Tk()
+        try:
+            f=Fixture()
+            p=DesktopPreview(root,f,preview_ms=50,zoom=1,tw10_tick_ms=5)
+            p.load(f.plan)
+            p.play_attack_events(); pending=p._pending
+            p.play_attack_events()
+            self.assertEqual(p._pending,pending)
+            root.after(120,root.quit); root.mainloop()
+            self.assertEqual([e["call"] for e in p.event_trace],[1,3,5,7])
+            self.assertEqual([e.get("marker") for e in p.event_trace],[None,10000,None,None])
+            self.assertEqual(f.reads,[0,0,2])
+            self.assertIsNone(p._pending)
+            p.play_attack_events(); p.pause()
+            root.after(80,root.quit); root.mainloop()
+            self.assertEqual(len(p.event_trace),1)
+            self.assertIsNone(p._pending)
+        finally:
+            root.destroy()
+
 if __name__ == "__main__":
     unittest.main()

@@ -34,10 +34,12 @@ class R123Assets:
             self._file.seek(0)
             if file_digest(self._file, "sha256").hexdigest() != _digest(expected_sha256):
                 raise ValueError("private package SHA-256 mismatch")
+            self._archive_sha256 = expected_sha256
             self._file.seek(0)
             self._zip = zipfile.ZipFile(self._file)
             self._members = {}
             self._indexes = {}
+            self._index_sha256 = {}
             for info in self._zip.infolist():
                 path = PurePosixPath(info.filename)
                 if (path.is_absolute() or ".." in path.parts or "\\" in info.filename
@@ -73,7 +75,9 @@ class R123Assets:
         if source not in INDEX:
             raise ValueError("unsupported private visual source")
         if source not in self._indexes:
-            data = json.loads(self._read(INDEX[source], MAX_INDEX_BYTES))
+            raw = self._read(INDEX[source], MAX_INDEX_BYTES)
+            data = json.loads(raw)
+            self._index_sha256[source] = sha256(raw).hexdigest()
             rows = {r["id"]: r for r in data["rows"]}
             if len(rows) != len(data["rows"]):
                 raise ValueError("duplicate private source position")
@@ -125,6 +129,43 @@ class R123Assets:
                 "action": seq["action"], "direction": seq["direction"],
                 "duration_raw": seq["duration_raw"], "paths": list(paths),
                 "original_timing_verified": False, "original_palette_verified": False}
+
+    def event_frames(self, plan):
+        """Original-qualified 100297 attack frames only, not a recovered25 mapping."""
+        verified = self.sequence(**{k: plan[k] for k in
+            ("source", "source_id", "graphic", "spr_sha256", "sequence_index")})
+        if verified != plan:
+            raise ValueError("private sequence plan changed")
+        if (self._archive_sha256 != R123_SHA256
+                or plan["source"] != "tw10" or plan["source_id"] != "PET-000048"
+                or plan["graphic"] != 100297
+                or plan["spr_sha256"] != "0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9"
+                or self._index_sha256["tw10"] != "26456efa5980dcb677b50b14ff0926a776c9b31783d395d72f77cd4274425436"
+                or plan["action"] != 0 or not 0 <= plan["direction"] < 8
+                or plan["sequence_index"] != 7*plan["direction"]):
+            raise ValueError("no original-qualified TW10 attack event binding")
+        rows, _ = self._index("tw10")
+        seq = rows[plan["source_id"]]["sequences"][plan["sequence_index"]]
+        if len(seq["frames"]) != len(seq["source_fields"]) or len(seq["frames"]) != 8:
+            raise ValueError("invalid original frame positions")
+        frames = tuple((b, *f) for b, f in zip(seq["frames"], seq["source_fields"]))
+        if any(len(f) != 4 for f in frames):
+            raise ValueError("invalid original frame fields")
+        raw = struct.pack("<HHII", plan["direction"], plan["action"], plan["duration_raw"], len(frames))
+        raw += b"".join(struct.pack("<IhhH", *f) for f in frames)
+        digests = (
+            "eb89d40c8bb5b0ba8816c5207853be3806e5a7a9d78445ae0c785da247aa7e21",
+            "42572b0d8ea5f2385c6c057bb247406d536df9ce6939022a1b073c7f1778ab58",
+            "9c27510e2ed1aae3959f70d317c0b6516902756eaf09425025fc4949cb2f360d",
+            "a853876d6ea6fa8a3309e4552a68138826de9d85ec6447282a44ddc17eb004ea",
+            "665c42491cd6a4cdc5d4eb6a5b33d40532f594e0bd37238eb79a0d6a8475d73b",
+            "79aab4d1c2ae84d30d1524833b62154d2e41410b1dd271daa4cad300f2aedb2a",
+            "05a0dc978cc842fbc768caad87bb3301a3590c739bbde2e924583e8f514beef1",
+            "676660c6eec29d95d58c4fd81cb3de07f0710fd0d22e131c2c8aaa83cfbab52f",
+        )
+        if sha256(raw).hexdigest() != digests[plan["direction"]]:
+            raise ValueError("original attack segment hash mismatch")
+        return frames
 
     def runtime_sequence(self, atlas, reference, *, source, source_id, spr_sha256, sequence_index):
         """Require an explicit provider backed by the runtime candidate references."""
