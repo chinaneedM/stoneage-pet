@@ -9,7 +9,7 @@ import io
 import json
 from pathlib import Path
 
-from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS, R7_NAMED_GROUPS, R7_EXTRA_NAMED_GROUPS, R7_PRIOR_NAMED_GROUPS, R8_NAMED_GROUPS, R8_EXTRA_NAMED_GROUPS, R9_NAMED_GROUPS
+from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS, R6_NAMED_GROUPS, R7_NAMED_GROUPS, R7_EXTRA_NAMED_GROUPS, R7_PRIOR_NAMED_GROUPS, R8_NAMED_GROUPS, R8_EXTRA_NAMED_GROUPS, R9_NAMED_GROUPS
 
 
 def require(condition, message):
@@ -20,6 +20,7 @@ def require(condition, message):
 def replay(directory, *, native=False, batch="r4"):
     selected, expected_groups, expected_sequences, expected_frames, expected_png = {
         "r4": (R4_NAMED_GROUPS, 27, 2451, 17370, 7413),
+        "r6": (R6_NAMED_GROUPS, 179, 14927, 92292, 54746),
         "r7": (R7_NAMED_GROUPS, 7, 392, 2264, 1936),
         "r7-extra": (R7_EXTRA_NAMED_GROUPS, 113, 6212, 27878, 14916),
         "r7-prior": (R7_PRIOR_NAMED_GROUPS, 72, 7488, 31608, 27216),
@@ -106,7 +107,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--splits",type=Path,required=True)
     p.add_argument("--native",action="store_true")
-    p.add_argument("--batch",choices=("r4","r7","r7-extra","r7-prior","r8","r8-extra","r9"),default="r4")
+    p.add_argument("--batch",choices=("r4","r6","r7","r7-extra","r7-prior","r8","r8-extra","r9"),default="r4")
     p.add_argument("--output",type=Path)
     args=p.parse_args()
     data=replay(args.splits,native=args.native,batch=args.batch)
