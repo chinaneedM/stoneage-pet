@@ -14,7 +14,7 @@ import zlib
 from PIL import Image, ImageChops, ImageGrab
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from stoneage_pet_desktop_preview import DesktopPreview
+from stoneage_pet_desktop_preview import DesktopPreview, RosterDesktopPreview
 from stoneage_pet_private_assets import R123Assets
 
 
@@ -96,6 +96,67 @@ class DesktopPreviewTest(unittest.TestCase):
                 self.assertFalse(preview.plan["original_palette_verified"])
                 print("PET_DESKTOP_PREVIEW_PASS synthetic native framebuffer, alpha, direction, wrap, timer and pause")
                 preview.pause()
+
+    def test_roster_panel_refresh_and_explicit_selection(self):
+        # UI boundary only: actual domain and private provider switch are
+        # independently exercised by the pinned atlas replay.
+        class FixtureRoster:
+            def __init__(self):
+                self.rows=[{"slot":0,"name":"first","level":1,"default":False},
+                           {"slot":1,"name":"late","level":1,"default":True},
+                           {"slot":2,"name":"second","level":1,"default":False}]
+                self.revision=1
+            def roster(self):
+                return self.rows
+            def sequence_for_slot(self, *, slot, source, source_id, spr_sha256, sequence_index):
+                row=next((r for r in self.rows if r["slot"]==slot),None)
+                if row is None or sequence_index not in (0,1):
+                    raise ValueError("invalid fixture selection")
+                return {"source":source,"source_id":source_id,"spr_sha256":spr_sha256,
+                        "graphic":100451 if slot==1 else 100297,"sequence_index":sequence_index,
+                        "action":0,"direction":sequence_index,"duration_raw":800,"scope":"SYNTHETIC",
+                        "paths":["a","b"],"roster":{**row,"revision":self.revision}}
+            def read_frame(self,plan,index):
+                if plan["roster"]["revision"]!=self.revision:
+                    raise ValueError("stale")
+                return png((255,0,0) if plan["graphic"]==100297 else (0,255,0))
+            def reselect_sequence(self,plan,index):
+                return self.sequence_for_slot(slot=plan["roster"]["slot"],source=plan["source"],
+                    source_id=plan["source_id"],spr_sha256=plan["spr_sha256"],sequence_index=index)
+            def replace_roster(self,player,templates):
+                self.rows=player
+                self.revision+=1
+        root=tk.Tk()
+        self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        assets=FixtureRoster()
+        early={"source":"tw10","source_id":"fixture","spr_sha256":"a"*64,"sequence_index":0}
+        late={"source":"hf74","source_id":"414","spr_sha256":"b"*64,"sequence_index":0}
+        p=RosterDesktopPreview(root,assets,{0:early,1:late,2:early},preview_ms=50,zoom=1)
+        root.update()
+        self.assertEqual(len(p.roster_panel.winfo_children()),3)
+        p.roster_panel.winfo_children()[1].invoke()
+        self.assertEqual(p.plan["roster"]["slot"],1)
+        self.assertIn("late",p.info.get())
+        p.sequence_text.set("1")
+        p.select_sequence()
+        self.assertEqual(p.plan["direction"],1)
+        p.play()
+        p.refresh_roster([{"slot":0,"name":"renamed","level":2,"default":True},
+                          {"slot":2,"name":"second","level":1,"default":False}],{}, {0:early,2:early})
+        self.assertIsNone(p.plan)
+        self.assertIsNone(p._pending)
+        self.assertEqual(p.canvas.itemcget(p.item,"image"),"")
+        self.assertEqual(len(p.roster_panel.winfo_children()),2)
+        p.select_slot(1)
+        self.assertIsNone(p.plan)
+        self.assertIn("refused",p.info.get())
+        p.roster_panel.winfo_children()[0].invoke()
+        self.assertIn("renamed",p.info.get())
+        self.assertEqual(p.plan["roster"]["level"],2)
+        p.roster_panel.winfo_children()[1].invoke()
+        self.assertEqual(p.plan["roster"]["slot"],2)
+        self.assertIn("second",p.info.get())
+        print("PET_DESKTOP_ROSTER_PANEL_PASS synthetic selection, refresh, removed slot and duplicate model")
 
 
 if __name__ == "__main__":

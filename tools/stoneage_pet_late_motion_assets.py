@@ -1,6 +1,7 @@
 """Verified on-demand TW85 residual motion provider from existing private splits.
 
-R4/R10 derived grayscale index images, not original runtime palette or timing.
+R4/R10 derived grayscale indices and optional existing candidate color previews.
+Neither establishes original runtime palette or timing.
 Only six accepted residual groups are admitted. Bounded canvases require opt-in.
 """
 from contextlib import ExitStack
@@ -31,20 +32,46 @@ GROUPS = {15: ("r4", 100015, "5c0ee051075500b27707f13b3d57326b8719acf2b21a7b4cc6
           417: ("r4", 100454, "13d1f6017a55d85d57af7b5a14b577ec30c50c9e48625c8b565e71d09325119a")}
 STRICT = "STRICT_PIXEL_RECEIPT"
 BOUNDED = "BOUNDED_CANVAS_RECEIPT"
+SOURCE_PALETTE_SHA256 = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"
+PREVIEW_PALETTE_SHA256 = "653d6fbb16ac7c48a25c8200fdb766ab7c65881182b76811a225ca928c6dc530"
+
+
+def _verify_preview_palette(raw):
+    """Check the historical candidate's PNG palette and index-zero transparency."""
+    pos, palette, transparency = 8, [], []
+    while pos + 12 <= len(raw):
+        size, kind = struct.unpack_from(">I4s", raw, pos)
+        end = pos + 12 + size
+        if end > len(raw):
+            raise ValueError("truncated candidate PNG chunk")
+        data = raw[pos+8:pos+8+size]
+        if kind == b"PLTE":
+            palette.append(data)
+        elif kind == b"tRNS":
+            transparency.append(data)
+        pos = end
+        if kind == b"IEND":
+            break
+    if (pos != len(raw) or len(palette) != 1 or len(palette[0]) != 768
+            or sha256(palette[0]).hexdigest() != PREVIEW_PALETTE_SHA256
+            or transparency != [b"\x00"]):
+        raise ValueError("candidate palette or transparency mismatch")
 
 
 class LateMotionAssets:
-    def __init__(self, directory, *, allow_bounded=False, pins=None):
-        if type(allow_bounded) is not bool:
-            raise ValueError("bounded policy must be boolean")
+    def __init__(self, directory, *, allow_bounded=False, color_preview=False, pins=None):
+        if type(allow_bounded) is not bool or type(color_preview) is not bool:
+            raise ValueError("bounded and color preview policies must be boolean")
         self.directory = Path(directory)
         self.allow_bounded = allow_bounded
+        self.color_preview = color_preview
         self.pins = dict(PINS if pins is None else pins)
         if set(self.pins) != set(PINS):
             raise ValueError("incomplete late motion package pins")
         self._stack = ExitStack()
         self._archives = {}
         self._receipts = {}
+        self._color_receipts = {}
 
     def __enter__(self):
         return self
@@ -56,6 +83,7 @@ class LateMotionAssets:
         self._stack.close()
         self._archives.clear()
         self._receipts.clear()
+        self._color_receipts.clear()
 
     def _archive(self, filename):
         if filename not in self._archives:
@@ -71,6 +99,24 @@ class LateMotionAssets:
             raw = self._archive(filename)._read(member, MAX_INDEX_BYTES)
             self._receipts[route] = json.loads(raw)
         return self._receipts[route]
+
+    def _color_receipt(self, route):
+        if route not in self._color_receipts:
+            filename = ROUTES[route][0]
+            member = "r4-color-preview-receipt.json" if route == "r4" else "r10-color-preview-receipt.json"
+            doc = json.loads(self._archive(filename)._read(member, MAX_INDEX_BYTES))
+            if route == "r4":
+                meta = doc["palette"]
+                valid = (meta["source_palette_sha256"] == SOURCE_PALETTE_SHA256
+                         and meta["native_runtime_palette_verified"] is False
+                         and meta["raw_index_pngs_retained"] is True)
+            else:
+                valid = (doc["palette_sha256"] == SOURCE_PALETTE_SHA256
+                         and doc["native_runtime_palette_verified"] is False)
+            if not valid:
+                raise ValueError("candidate palette receipt mismatch")
+            self._color_receipts[route] = doc["images"]
+        return self._color_receipts[route]
 
     def sequence(self, *, source, source_id, graphic, spr_sha256, sequence_index):
         if source != "hf74" or not isinstance(source_id, str) or not source_id.isascii() or not source_id.isdecimal():
@@ -124,18 +170,32 @@ class LateMotionAssets:
             path = prefix + "/" + meta["path"]
             if path not in self._archive(archive)._members:
                 raise ValueError("private late motion frame missing")
+            if self.color_preview:
+                color = self._color_receipt(route).get(path)
+                expected = prefix + "-color/" + meta["path"]
+                if (color is None or color["path"] != expected
+                        or color.get("grade", STRICT) != grade
+                        or expected not in self._archive(archive)._members):
+                    raise ValueError("unqualified candidate color frame")
+                path = expected
             paths.append(path)
             grades.append(grade)
             bitmaps.append(bitmap)
         if not paths or len(paths) != seq["count"] or is_bounded != (BOUNDED in grades):
             raise ValueError("late motion frame count or grade mismatch")
-        return {"source": source, "source_id": source_id, "graphic": graphic,
+        result = {"source": source, "source_id": source_id, "graphic": graphic,
                 "spr_sha256": spr_sha256, "sequence_index": sequence_index,
                 "scope": "TW85_BOUNDED_GRAYSCALE_SEQUENCE" if is_bounded else "TW85_STRICT_GRAYSCALE_SEQUENCE",
                 "action": seq["action"], "direction": seq["direction"], "duration_raw": seq["duration"],
                 "paths": paths, "bitmaps": bitmaps, "frame_grades": grades,
                 "source_fields": [f[1:] for f in seq["frames"]],
                 "original_timing_verified": False, "original_palette_verified": False}
+        if self.color_preview:
+            result["scope"] = ("TW85_BOUNDED_CANDIDATE_COLOR_SEQUENCE" if is_bounded
+                               else "TW85_STRICT_CANDIDATE_COLOR_SEQUENCE")
+            result["preview_palette_sha256"] = PREVIEW_PALETTE_SHA256
+            result["source_palette_sha256"] = SOURCE_PALETTE_SHA256
+        return result
 
     def runtime_sequence(self, atlas, reference, *, source, source_id, spr_sha256, sequence_index):
         if source != "hf74" or not isinstance(source_id, str) or not source_id.isdecimal():
@@ -162,11 +222,21 @@ class LateMotionAssets:
             raise ValueError("late motion sequence plan changed")
         route = GROUPS[int(plan["source_id"])][0]
         meta = self._receipt(route)["motion_bitmaps"][str(plan["bitmaps"][index])]
-        raw = self._archive(ROUTES[route][2])._read(plan["paths"][index], MAX_FRAME_BYTES)
-        if sha256(raw).hexdigest() != meta["png_sha256"]:
+        archive = self._archive(ROUTES[route][2])
+        gray_path = ROUTES[route][3] + "/" + meta["path"]
+        gray = archive._read(gray_path, MAX_FRAME_BYTES)
+        if sha256(gray).hexdigest() != meta["png_sha256"]:
             raise ValueError("late motion PNG digest mismatch")
-        if (len(raw) < 33 or raw[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
-                or struct.unpack(">II", raw[16:24]) != (meta["width"], meta["height"])
-                or raw[24:26] != b"\x08\x00"):
+        if (len(gray) < 33 or gray[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                or struct.unpack(">II", gray[16:24]) != (meta["width"], meta["height"])
+                or gray[24:26] != b"\x08\x00"):
             raise ValueError("late motion grayscale PNG header mismatch")
+        if not self.color_preview:
+            return gray
+        color = self._color_receipt(route)[gray_path]
+        raw = archive._read(plan["paths"][index], MAX_FRAME_BYTES)
+        if (sha256(raw).hexdigest() != color["sha256"] or len(raw) < 33
+                or raw[:24] != gray[:24] or raw[24:26] != b"\x08\x03"):
+            raise ValueError("late motion candidate color PNG mismatch")
+        _verify_preview_palette(raw)
         return raw

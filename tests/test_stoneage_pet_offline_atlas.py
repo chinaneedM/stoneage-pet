@@ -468,7 +468,16 @@ class AtlasTest(unittest.TestCase):
         import hashlib, struct, zipfile, zlib
         from tempfile import TemporaryDirectory
         from types import SimpleNamespace as NS
-        from stoneage_pet_late_motion_assets import LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED
+        from stoneage_pet_late_motion_assets import (LateMotionAssets, GROUPS, ROUTES, PINS, STRICT, BOUNDED,
+                                                     SOURCE_PALETTE_SHA256)
+        from unittest.mock import patch
+        palette=bytes(v for i in range(256) for v in (i,i,255-i))
+        def color_png(level):
+            def chunk(kind,data):
+                return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+            return (b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",1,1,8,3,0,0,0))
+                    +chunk(b"PLTE",palette)+chunk(b"tRNS",b"\x00")
+                    +chunk(b"IDAT",zlib.compress(bytes([0,level])))+chunk(b"IEND",b""))
         def png(level):
             def chunk(kind,data):
                 return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
@@ -479,7 +488,7 @@ class AtlasTest(unittest.TestCase):
             files={name:{} for name in PINS}
             for route in ROUTES:
                 index,member,asset,prefix=ROUTES[route]
-                groups,bitmaps={},{}
+                groups,bitmaps,colors={},{},{}
                 for gid,(origin,graphic,spr) in GROUPS.items():
                     if route!=origin:
                         continue
@@ -499,8 +508,20 @@ class AtlasTest(unittest.TestCase):
                             group["all_source_sequences"]=2
                         bitmaps[str(bitmap)]=meta
                         files[asset][prefix+"/"+meta["path"]]=raw
+                        color=color_png(bitmap%256)
+                        color_path=prefix+"-color/"+meta["path"]
+                        colors[prefix+"/"+meta["path"]]={"path":color_path,
+                            "sha256":hashlib.sha256(color).hexdigest(),"grade":grade}
+                        files[asset][color_path]=color
                     groups[str(gid)]=group
                 files[index][member]=json.dumps({"motion_groups":groups,"motion_bitmaps":bitmaps})
+                if route=="r4":
+                    files[index]["r4-color-preview-receipt.json"]=json.dumps({"palette":{
+                        "source_palette_sha256":SOURCE_PALETTE_SHA256,
+                        "native_runtime_palette_verified":False,"raw_index_pngs_retained":True},"images":colors})
+                else:
+                    files[index]["r10-color-preview-receipt.json"]=json.dumps({
+                        "palette_sha256":SOURCE_PALETTE_SHA256,"native_runtime_palette_verified":False,"images":colors})
             for name,members in files.items():
                 path=root/name
                 with zipfile.ZipFile(path,"w") as z:
@@ -534,6 +555,87 @@ class AtlasTest(unittest.TestCase):
                 self.assertEqual(plan["frame_grades"],[BOUNDED])
                 self.assertEqual(assets.read_frame(plan,0),png(1364%256))
                 self.assertFalse(plan["original_palette_verified"])
+            with patch("stoneage_pet_late_motion_assets.PREVIEW_PALETTE_SHA256",
+                       hashlib.sha256(palette).hexdigest()):
+                with LateMotionAssets(root,pins=pins,color_preview=True,allow_bounded=True) as assets:
+                    for gid,index in ((414,0),(364,1)):
+                        _,graphic,spr=GROUPS[gid]
+                        plan=assets.sequence(source="hf74",source_id=str(gid),graphic=graphic,spr_sha256=spr,sequence_index=index)
+                        self.assertIn("CANDIDATE_COLOR",plan["scope"])
+                        self.assertFalse(plan["original_palette_verified"])
+                        bitmap=gid if index==0 else gid+1000
+                        self.assertEqual(assets.read_frame(plan,0),color_png(bitmap%256))
+                with LateMotionAssets(root,pins=pins,color_preview=True) as assets:
+                    _,graphic,spr=GROUPS[364]
+                    with self.assertRaises(ValueError):
+                        assets.sequence(source="hf74",source_id="364",graphic=graphic,spr_sha256=spr,sequence_index=1)
+            with LateMotionAssets(root,pins=pins,color_preview=True) as assets:
+                _,graphic,spr=GROUPS[414]
+                plan=assets.sequence(source="hf74",source_id="414",graphic=graphic,spr_sha256=spr,sequence_index=0)
+                with self.assertRaises(ValueError):
+                    assets.read_frame(plan,0)  # synthetic palette does not match production pin
+
+            # Actual shared domain objects and persistent JSON, with synthetic
+            # private packages, exercise the provider switch and stale plans.
+            from dataclasses import replace
+            from types import MappingProxyType
+            from tools.stoneage_singleplayer_domain import (
+                PersistentPlayerState, PetActor, PetSlot, PetTemplateId, EnemyVariantId,
+            )
+            from tools.stoneage_singleplayer_persistence import encode_persistent_state, decode_persistent_state
+            from tools.stoneage_tw10_25_bridge_model import PetTemplateBridge
+            from stoneage_pet_private_assets import R123Assets
+            from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
+            tw10spr="0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9"
+            tw10=root/"tw10-fixture.zip"
+            raw=png(7)
+            with zipfile.ZipFile(tw10,"w") as z:
+                z.writestr("R66-tw10-all-actions-fields.json",json.dumps({"rows":[{
+                    "id":"PET-000048","graphic":100297,"spr_sha256":tw10spr,
+                    "sequences":[{"action":0,"direction":0,"duration_raw":800,"frames":[1,1]}]}],
+                    "assets":{"images/1.png":{"sha256":hashlib.sha256(raw).hexdigest(),"size":[1,1]}}}))
+                z.writestr("images/1.png",raw)
+            tw10raw=tw10.read_bytes()
+            templates={tid:PetTemplateBridge(tempno=tid,graphic_id=graphic,name=None,ai=0,earth=0,
+                       water=0,fire=0,wind=0,skill_slots=0,skill_ids=())
+                       for tid,graphic in ((113,100297),(718,100451))}
+            def owned(slot,tid,vid,name):
+                return PetActor(PetSlot(slot),EnemyVariantId(vid),PetTemplateId(tid),None,
+                    MappingProxyType({"graphic_id":templates[tid].graphic_id,"name":name,"level":1}),())
+            a,b,c=owned(0,113,119,"first"),owned(1,718,1479,"late"),owned(2,113,119,"second")
+            player=PersistentPlayerState(pets={x.slot:x for x in (a,b,c)},default_pet_slot=c.slot)
+            before=encode_persistent_state(player)
+            with R123Assets(tw10,expected_bytes=len(tw10raw),expected_sha256=hashlib.sha256(tw10raw).hexdigest()) as early, LateMotionAssets(root,pins=pins) as late:
+                roster=RuntimeRosterAssets(self.data,source_version="recovered25",player=player,
+                                           templates=templates,providers={"tw10":early,"hf74":late})
+                first=dict(source="tw10",source_id="PET-000048",spr_sha256=tw10spr,sequence_index=0)
+                second=dict(source="hf74",source_id="414",spr_sha256=GROUPS[414][2],sequence_index=0)
+                p0=roster.sequence_for_slot(slot=0,**first)
+                p1=roster.sequence_for_slot(slot=1,**second)
+                p2=roster.sequence_for_slot(slot=2,**first)
+                self.assertEqual(roster.read_frame(p0,0),roster.read_frame(p2,0))
+                self.assertNotEqual(p0["roster"],p2["roster"])
+                self.assertEqual(roster.read_frame(p1,0),png(414%256))
+                self.assertEqual(roster.reselect_sequence(p1,0),p1)
+                self.assertEqual([r["default"] for r in roster.roster()],[False,False,True])
+                with self.assertRaises(ValueError):
+                    roster.sequence_for_slot(slot=0,**second)
+                self.assertEqual(encode_persistent_state(player),before)
+                changed=replace(player,pets={a.slot:replace(a,state=MappingProxyType(
+                    {**a.state,"level":2,"name":"renamed"})),c.slot:c},default_pet_slot=a.slot)
+                restored=decode_persistent_state(encode_persistent_state(changed))
+                roster.replace_roster(restored,templates)
+                self.assertEqual([r["slot"] for r in roster.roster()],[0,2])
+                with self.assertRaises(ValueError):
+                    roster.read_frame(p0,0)
+                with self.assertRaises(ValueError):
+                    roster.sequence_for_slot(slot=1,**second)
+                new=roster.sequence_for_slot(slot=0,**first)
+                self.assertEqual(new["roster"]["level"],2)
+                self.assertEqual(new["roster"]["name"],"renamed")
+                self.assertEqual(roster.read_frame(new,0),raw)
+                self.assertEqual(encode_persistent_state(player),before)
+            print("PET_ROSTER_PROVIDER_PASS actual domain objects and persistence, two synthetic providers, duplicate model, refresh and stale plan refusal")
             # Fail closed on a changed archive, even if the requested member still exists.
             name=ROUTES["r4"][2]
             with (root/name).open("ab") as f:

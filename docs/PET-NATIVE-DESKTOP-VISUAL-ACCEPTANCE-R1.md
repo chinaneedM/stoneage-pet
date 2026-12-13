@@ -29,3 +29,9 @@ python tools/stoneage_pet_desktop_preview.py /path/to/private-splits --source hf
 ```
 
 Six admitted groups: 15, 18, 364, 395, 414, 417. The R4-derived route requires R5 Part 1 and Part 4; the R10 route requires R10 Index and Assets 1. Each archive is SHA-256/length pinned and opened only when needed. Display remains a grayscale index preview. Group 364 sequence 0 contains the historically bounded canvas; it is refused unless `--allow-bounded` is given. Original timing, palette, offsets and mixed25 deployment identity remain unverified.
+
+## Candidate color and roster binding
+
+The six admitted late motion groups also have existing P-mode color-preview PNGs in the same pinned R5/R10 asset splits. The optional `--color-preview` flag verifies the existing source palette receipt, exact per-PNG digest, dimensions, the full 256-entry candidate PNG palette digest and index-zero transparency. Keep the grayscale path and bounded opt-in policy. The candidate conversion uses row reversal; native client palette, orientation, timing and anchors are not established by this preview. Raw sequence duration and frame fields are preserved, not assigned unproven engine semantics.
+
+For a running application, construct `RuntimeRosterAssets(atlas, source_version="recovered25", player=player, templates=templates, providers=...)` with the existing real persistent player and version-qualified templates. Then construct `RosterDesktopPreview(root, assets, bindings)` with explicit source, source_id, spr_sha256 and sequence_index for each slot. Identical models do not collapse owned slots. After capture, removal, growth or save restore, call `refresh_roster(player, templates, bindings)`; it invalidates older plans, pauses playback, clears the old image and rebuilds the slot buttons. No chosen source or visual plan is written to saves. This is an integration boundary, not a full game loop, Windows package or automatic historical identity determination.
