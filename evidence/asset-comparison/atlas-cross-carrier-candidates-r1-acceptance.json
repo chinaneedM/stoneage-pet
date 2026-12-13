@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #790 original TW10 bounded x86 selector/normalizer/metadata/marker gate and clear accepted, 14 real-source cases and 644 calls independently checked. Conditional special renderer dispatch is not normal actor queue admission. Next validate original actor queue filter 0x4409a3..0x440a66 for each real selected frame, then integrate source-qualified frame events in reconstructed presentation. Keep recovered25 native_action_code null; original real screen/audio/palette/tick milliseconds not proven. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
+  "next": "PET only. Accepted #790 and #791 bounded original TW10 selector, original frame word/marker gate and clear, actual normal actor queue admission: 644 calls, 100 positions, 90 draw entries and 10 skipped sentinel positions, 8 boundary cases, independently checked artifacts. Next integrate a source-qualified TW10 frame-event playback path into the existing runnable presentation (R123/R66 exact resource hashes and source action/direction), preserving event delivery on invisible positions and separating selected native tick units from modern preview milliseconds. Verify attack completion, audio-event dispatch (no asserted original sound playback), marker and no-draw handling, no duplicate or premature gameplay damage, and roster/save isolation. Do not automatically bind recovered25 command/graphic to TW10 identity; keep native_action_code null until same-carrier evidence. Reopen 148 same-archive missing graphics on matching evidence. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4133,6 +4133,128 @@
     "original_tick_milliseconds_verified": false,
     "official_identity_verified": false,
     "recovered25_same_deployment_verified": false,
+    "npc_locked": true
+  },
+  "tw10_native_actor_queue_r1": {
+    "date": "2026-12-13",
+    "status": "ACCEPTED_BOUNDED_ORIGINAL_X86_ACTOR_QUEUE_REPLAY",
+    "pr": 791,
+    "accepted_head": "12d3522cc7b2c60b668e1f4ef5317d002809dce8",
+    "accepted_merge": "802e821d3dc20d0773db43d728a290f47eb8ffe4",
+    "tree": "e70e0b7f0ee6a72973447d27ba36dc263a9d8c34",
+    "head_to_merge_changed_files": 0,
+    "exact_merge_push_runs": 0,
+    "checks": [
+      {
+        "run": 49126974595,
+        "job": 151120913392,
+        "conclusion": "success"
+      },
+      {
+        "run": 49126974630,
+        "job": 151120913378,
+        "conclusion": "success"
+      }
+    ],
+    "replay_tool": "tools/pet_tw10_native_frame_replay.py",
+    "replay_tool_blob": "606491320bf29738b3eb7cf5786171e9d3b68d93",
+    "artifact": {
+      "id": 16681845593,
+      "zip_bytes": 6390,
+      "zip_sha256": "8637893990dbb51de57266c438b8fc71a8daf75f42e1d2209f4586af34975425",
+      "member": "pet-tw10-native-replay.json",
+      "member_bytes": 77025,
+      "member_sha256": "435756dfe574002f2231ec3a06041e94745b3a411351a9455ac2b3160685f42e",
+      "independently_downloaded": true,
+      "zip_crc_verified": true,
+      "two_ci_replays_byte_identical": true,
+      "all_prior_case_fields_match_790": true,
+      "all_queue_entries_independently_checked": true
+    },
+    "source_window": {
+      "start_va": "0x4409a3",
+      "end_va_exclusive": "0x440a66",
+      "sha256": "734eca39996df3ac0a419b84fb6d160637044beae3e8b32112f773bf7462d545"
+    },
+    "results": {
+      "selector_calls": 644,
+      "selected_frame_positions": 100,
+      "draw_entries": 90,
+      "sentinel_queue_skips": 10,
+      "skip_by_group": {
+        "100102": 2,
+        "100410": 8
+      },
+      "sound_endpoint_calls": 23,
+      "marker_events": 12,
+      "boundary_cases": 8,
+      "actual_sentinel_marker_without_draw": {
+        "graphic": 100410,
+        "action": 0,
+        "direction": 0,
+        "call": 36,
+        "bitmap": 4294967295,
+        "marker": 10000,
+        "queued": false
+      }
+    },
+    "queue_boundaries": [
+      {
+        "bitmap": 4294967295,
+        "state": 0,
+        "flags": 0,
+        "queued": false
+      },
+      {
+        "bitmap": 0,
+        "state": 0,
+        "flags": 0,
+        "queued": false
+      },
+      {
+        "bitmap": 99,
+        "state": 0,
+        "flags": 0,
+        "queued": false
+      },
+      {
+        "bitmap": 100,
+        "state": 0,
+        "flags": 0,
+        "queued": true
+      },
+      {
+        "bitmap": 4294967294,
+        "state": 0,
+        "flags": 0,
+        "queued": true
+      },
+      {
+        "bitmap": 109539,
+        "state": 1,
+        "flags": 0,
+        "queued": false
+      },
+      {
+        "bitmap": 109539,
+        "state": 0,
+        "flags": 2,
+        "queued": false
+      },
+      {
+        "bitmap": 109539,
+        "state": 0,
+        "flags": 0,
+        "queued": true
+      }
+    ],
+    "interpretation": "Signed -1..99 rejected at normal actor queue ingress. Separate state 1 or flag bit 2 reject. Other negative special IDs can be admitted. Frame events and image admission are independent: preserve positions, sound and marker even where no sprite enters draw queue. Conditional downstream high-bit special rectangle branch from #790 is not reached by this normal actor sentinel path; forced cache probe is diagnostic only. Actual renderer surface, full battle consumer, original game, palette, audio output and wall-clock tick remain unverified.",
+    "original_game_playback": false,
+    "actual_screen_draw": false,
+    "actual_audio_output": false,
+    "original_tick_milliseconds_verified": false,
+    "recovered25_same_deployment_verified": false,
+    "official_pet_identity_verified": false,
     "npc_locked": true
   }
 }
