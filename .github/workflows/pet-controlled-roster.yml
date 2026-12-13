@@ -41,7 +41,17 @@ jobs:
       - name: Validate and export public code/metadata only
         run: python module/tools/replay_pinned_atlas.py --archive archive --export-preview-runtime preview-runtime
       - name: Validate direct exported entrypoint with no PYTHONPATH
-        run: cd preview-runtime && env -u PYTHONPATH python tools/stoneage_pet_roster_session.py --help
+        run: cd preview-runtime && env -u PYTHONPATH python -B tools/stoneage_pet_roster_session.py --help
+      - name: Check bundle contains only manifest-listed public files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('preview-runtime')
+          expected={r['path'] for r in json.loads((root/'bundle-manifest.json').read_bytes())['files']}
+          actual={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          assert actual==expected|{'bundle-manifest.json'}
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: pet-controlled-public-preview-runtime
