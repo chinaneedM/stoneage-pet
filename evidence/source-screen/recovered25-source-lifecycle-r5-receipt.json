@@ -1,0 +1,86 @@
+{
+  "schema": "stoneage.pet.recovered25.source_lifecycle.receipt.r5",
+  "date": "2026-12-13",
+  "status": "SOURCE_REWARD_COMPLETION_REBIRTH_REENTRY_VERIFIED",
+  "pr": 752,
+  "merge": "125fba1106a4640565c1fbd6fc6803c2aacdf528",
+  "candidate_head": "4481fbbfdd34d151dd6396c9c406aa715479b245",
+  "runs": [
+    49101065555,
+    49101065569
+  ],
+  "source_job": 151039073229,
+  "artifact": 16670553969,
+  "artifact_zip_sha256": "e2aa4115bfe91738db105195d15057890be30273a373947526c5adfb0d9a3e7e",
+  "source_json": "evidence/source-screen/recovered25-source-lifecycle-r5.json",
+  "source_json_blob": "0f0fe70432360c22ce52e4beae8165a3e8c307ab",
+  "custody": "Successful job log JSON; uploaded ZIP digest recorded, archive not independently downloaded.",
+  "qualification": {
+    "completion_end70_retained": true,
+    "controlled_exp_awards": true,
+    "controlled_gate_flags": true,
+    "controlled_item_identity": 19624,
+    "direct_level_overrides": false,
+    "helper78_refused": true,
+    "helper79_consumed": true,
+    "helper_controlled_award_sum": 5108207,
+    "helper_levels_earned": 78,
+    "item_retained_after_rebirth_and_growth": true,
+    "item_reward_delivered": true,
+    "manual_helper_construction": false,
+    "natural_item_allocation_verified": false,
+    "natural_quest_or_combat_leveling_verified": false,
+    "post_rebirth_growth": {
+      "battles": [
+        {
+          "award": 1,
+          "exp": 1,
+          "level": 1,
+          "levels_gained": 0,
+          "next_exp": 2
+        },
+        {
+          "award": 1,
+          "exp": 0,
+          "level": 2,
+          "levels_gained": 1,
+          "next_exp": 6
+        }
+      ],
+      "controlled_rebirth_inputs": true,
+      "earlier_save_unchanged": true,
+      "growth_increment": [
+        95,
+        127,
+        111,
+        153
+      ],
+      "helper_not_restored": true,
+      "natural_eligibility_verified": false,
+      "new_alloc_point": 253039387,
+      "new_rank": 4,
+      "rebirth_count": 1,
+      "same_saved_identity": true,
+      "save_reload_verified": true,
+      "target_template": 113,
+      "target_variant": 119,
+      "variable_ai_after": 10000,
+      "variable_ai_before": 10000
+    },
+    "prior_save_unchanged": true,
+    "rebirth_count": 1,
+    "reborn_level": 1,
+    "repeat_reward_refused_before_rng": true,
+    "save_reload_verified": true,
+    "source_helper_template": 718,
+    "source_helper_variant": 1479,
+    "target_controlled_award_sum": 525609998,
+    "target_levels_earned": 128,
+    "target_template": 113,
+    "target_variant": 119
+  },
+  "official_closures": 0,
+  "npc_locked": true,
+  "full_original_process_started": false,
+  "next": "正常复原转向用户要求的外观资源主索引与跨版本身份去重。复用固定依赖的离线图鉴，动态统计源内图号与同名/同图号冲突并核对TW75→TW85候选边；不把图号或同名位置认作正式物种，不转移历史字段。已通过的生命周期保持回归，只有新来源或实际缺口才继续追加，不重复受控转生测试。"
+}
