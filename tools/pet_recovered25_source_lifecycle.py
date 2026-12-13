@@ -365,7 +365,7 @@ def source_reward_progression(coordinator, session, stack, archive, exe, *, comp
             "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":complete}
 
 
-def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False, observe=None):
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False, independent_pet_stage=False, observe=None):
     # Optional read-only presentation observer; default return receipt unchanged.
     def emit(before, player, phase, result=None):
         if observe is not None:
@@ -450,11 +450,11 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
     row = next(c for c in captures["cases"] if c["case"] == "ordinary_success")
     with TemporaryDirectory() as tmp:
         coordinator = LocalRuntimeSessionCoordinator(stack,LocalFilesystemPersistenceStore(Path(tmp)))
-        def battle(session, group_roll, level_roll, ride=None):
+        def battle(session, group_roll, level_roll, ride=None, allies=()):
             group = stack.request_encounter_group(session,group_roll=group_roll)
             ctx = coordinator.start_group_battle(session,group,entry_count_roll=1,
                 selection_rolls=(0,),birth_rolls=(EnemyBirthRolls(level_roll,offsets,rolls),),
-                ride_pet_slot=ride)
+                ride_pet_slot=ride,allied_pet_slots=allies)
             return group,ctx
         def common(ctx, command):
             eid = ctx.battle.enemies[0].participant_id
@@ -499,6 +499,112 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
         session = coordinator.continue_game("captured")
         emit(snapshot, session.player_state, "save_reloaded")
         assert session.player_state.pets[PetSlot(0)] == pet
+        # Isolate both participation modes from the identical captured save.
+        # The existing mounted progression and presentation event stream must
+        # remain unchanged. The optional report is a controlled offline replay,
+        # not proof of native selection, natural eligibility or SPR playback.
+        participation = None
+        if independent_pet_stage:
+            coordinator.save_game("participation-baseline",session)
+            baseline = roster_snapshot(session.player_state)
+            modes = {}
+            for mode in ("independent","mounted_only"):
+                mounted = mode == "mounted_only"
+                trial = coordinator.continue_game("participation-baseline")
+                assert roster_snapshot(trial.player_state) == baseline
+                before = trial.player_state.pets[PetSlot(0)]
+                assert (before.variant_id.value,before.template_id.value,
+                        before.state["graphic_id"]) == (119,113,100297)
+                assert before == pet and before.state["hp"] > 0
+                group,ctx = battle(trial,100,1,ride=0 if mounted else None,
+                                   allies=() if mounted else (0,))
+                assert (group.area_index,group.group_id) == (21,89)
+                opponent = ctx.spawned_enemies[0]
+                assert (opponent.variant.enemy_id,opponent.template.tempno,
+                        opponent.birth.level) == (120,113,3)
+                raw = stack.enemy_exp_runtime.spawn_reward(opponent)
+                assert opponent.participant.reward_exp == raw
+                if mounted:
+                    assert not ctx.battle.allied_pets
+                    actor = ctx.battle.ride_pet
+                    assert actor is not None
+                else:
+                    assert ctx.battle.ride_pet is None
+                    actor, = ctx.battle.allied_pets
+                assert (actor.participant_id,actor.source_pet_slot,
+                        actor.source_variant_id,actor.source_template_id) == ("pet:0",0,119,113)
+                enemy = replace(ctx.battle.enemies[0],hp=1)
+                ctx = replace(ctx,battle=replace(ctx.battle,enemies=(enemy,)))
+                eid = enemy.participant_id
+                slots = {"player":0,eid:10}
+                kwargs = common(ctx,BATTLE_COM_ATTACK if mounted else BATTLE_COM_WAIT)
+                attacker = "player" if mounted else "pet:0"
+                if not mounted:
+                    slots["pet:0"] = 1
+                    kwargs["commands"]["pet:0"] = BattleCommand(BATTLE_COM_ATTACK,command2=10)
+                    kwargs["initiative_random_subtracts"]["pet:0"] = 0
+                    kwargs["profiles"]["pet:0"] = BattleCombatProfile(
+                        fixed_dex=80,fixed_luck=0,earth=0,water=0,fire=0,wind=0)
+                ctx = coordinator.begin_persistent_group_battle(ctx,slots=slots)
+                ctx,result = coordinator.resolve_persistent_attack_wait_round(ctx,
+                    attack_rolls={attacker:OrdinaryAttackRolls(
+                        dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+                        damage_roll=0,minimum_damage_roll_0_1=1)},**kwargs)
+                assert result.after.result == "victory"
+                attacks = [e for e in result.round.events if e.command1 == BATTLE_COM_ATTACK]
+                attack, = attacks
+                assert attack.participant_id == attacker
+                assert attack.slot == (0 if mounted else 1)
+                assert (attack.resolved_target_slot,attack.target_hp_before,
+                        attack.target_hp_after) == (10,1,0)
+                assert attack.damage > 0
+                assert any(e.participant_id == "pet:0" for e in result.round.events) == (not mounted)
+                award = result.after.pending_exp_by_participant_id["pet:0"]
+                assert award > 0
+                if mounted:
+                    assert award == raw*60//100
+                level = before.state["level"]
+                remaining = before.state["exp"] + award
+                while remaining >= exp.threshold(level):
+                    remaining -= exp.threshold(level)
+                    level += 1
+                rolls_for_levels = tuple(PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1),600)
+                                         for _ in range(level-before.state["level"]))
+                settled = coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
+                    pet_level_growth_rolls_by_slot={0:rolls_for_levels})
+                owned = settled.player_state.pets[PetSlot(0)]
+                assert (owned.state["level"],owned.state["exp"],owned.state["max_exp"]) == (
+                    level,remaining,exp.threshold(level))
+                assert (owned.variant_id,owned.template_id,owned.state["graphic_id"]) == (
+                    before.variant_id,before.template_id,before.state["graphic_id"])
+                assert owned.state[META] == before.state[META]
+                assert owned.state[CAPTURE_LOYALTY] == before.state[CAPTURE_LOYALTY]
+                transition = presentation_transition(baseline,settled.player_state,
+                                                     phase="battle_settled",result=result)
+                coordinator.save_game("participation-"+mode,settled)
+                restored = coordinator.continue_game("participation-"+mode)
+                assert restored.player_state.pets[PetSlot(0)] == owned
+                reload_event = presentation_transition(roster_snapshot(settled.player_state),
+                    restored.player_state,phase="save_reloaded")
+                assert not reload_event["changes"]
+                assert not reload_event["battle_events"]
+                assert roster_snapshot(restored.player_state) == roster_snapshot(settled.player_state)
+                modes[mode] = dict(source_enemy_variant=120,source_enemy_template=113,
+                    source_enemy_level=3,enemy_reward_exp=raw,pet_exp_award=award,
+                    attacker=attacker,owner_slot=0,battle_slot=attack.slot,
+                    controlled_enemy_hp=1,transition=transition,reload_event=reload_event,
+                    saved_pet_equal=True)
+            assert modes["independent"]["enemy_reward_exp"] == modes["mounted_only"]["enemy_reward_exp"]
+            unchanged = coordinator.continue_game("participation-baseline")
+            assert unchanged.player_state.pets[PetSlot(0)] == pet
+            assert roster_snapshot(unchanged.player_state) == baseline
+            assert roster_snapshot(session.player_state) == baseline
+            participation = dict(schema="stoneage.pet.recovered25.independent-participation.r1",
+                variant=119,template=113,graphic=100297,baseline=baseline,modes=modes,
+                same_baseline_retained=True,source_loaded=True,controlled_commands=True,
+                controlled_rng=True,controlled_enemy_hp=True,native_action_mapping_verified=False,
+                original_runtime_verified=False,natural_participation_verified=False,
+                official_identity_verified=False,npc_locked=True)
         # Same source area, level-3 wild variant120 of the same template.
         # Select group89 via its original positive-weight interval.
         reports = []
@@ -568,6 +674,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
         reward = source_reward_progression(coordinator,resumed,stack,archive,exe) if reward_stage else None
         completion = source_reward_progression(coordinator,resumed,stack,archive,exe,complete=True,battle=battle,common=common) if completion_stage else None
     return dict(schema="stoneage.pet.recovered25.source_lifecycle.r5" if completion_stage else ("stoneage.pet.recovered25.source_lifecycle.r4" if reward_stage else ("stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1"))),
+        **({"independent_pet_participation":participation} if independent_pet_stage else {}),
         **({"completion_reward_progression":completion} if completion_stage else {}),
         **({"source_reward_progression":reward} if reward_stage else {}),
         **({"post_rebirth_growth":reentry} if reentry_stage else {}),
@@ -594,10 +701,12 @@ if __name__ == "__main__":
     parser.add_argument("--reentry-stage",action="store_true")
     parser.add_argument("--reward-stage",action="store_true")
     parser.add_argument("--completion-stage",action="store_true")
+    parser.add_argument("--independent-pet-stage",action="store_true")
     parser.add_argument("--observe-events",action="store_true")
     args=parser.parse_args()
     events=[]
     result=run(args.archive,args.exe,rebirth_stage=args.rebirth_stage,reentry_stage=args.reentry_stage,
         reward_stage=args.reward_stage,completion_stage=args.completion_stage,
+        independent_pet_stage=args.independent_pet_stage,
         observe=events.append if args.observe_events else None)
     print(json.dumps({"lifecycle":result,"presentation_events":events} if args.observe_events else result,sort_keys=True))
