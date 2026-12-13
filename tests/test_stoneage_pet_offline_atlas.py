@@ -287,6 +287,34 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(report["candidates"],[])
         self.assertIsNone(report["selected_resource"])
 
+    def test_runtime_residual_resources_reuse_prior_motion_without_identity_merge(self):
+        from types import SimpleNamespace as NS
+        d=self.data
+        # Source-qualified numeric template/instance projections from
+        # the preserved mixed25 active enemybase/enemy tables.
+        source_rows=((913,1816,100015),(914,1818,100018),(719,1481,100401),
+                     (720,1483,100432),(718,1479,100451),(401,2547,100454))
+        self.assertEqual(set(d["runtime_residual_resources"]),{str(x[2]) for x in source_rows})
+        for tid,vid,graphic in source_rows:
+            with self.subTest(graphic=graphic):
+                actor=NS(template_id=NS(value=tid),variant_id=NS(value=vid),
+                         state={"graphic_id":graphic})
+                template=NS(tempno=tid,graphic_id=graphic,name=None)
+                report=atlas.runtime_visual_reference(d,source_version="recovered25",
+                                                        actor=actor,template=template)
+                self.assertEqual(report["status"],"CROSS_CARRIER_CANDIDATES")
+                self.assertEqual(len(report["candidates"]),1)
+                c=report["candidates"][0]
+                self.assertEqual(c["qualification"],"CROSS_CARRIER_NUMERIC_GRAPHIC_CANDIDATE_UNNAMED_ROUTE")
+                self.assertEqual(c["motion_status"],"BOUNDED_COMPLETE" if graphic==100401 else "STRICT_COMPLETE")
+                self.assertEqual(c["references"][0]["source"],"hf74")
+                self.assertEqual(c["references"][0]["labels"],[])
+                self.assertIsNone(c["original_pixels_available"])
+                self.assertIsNone(report["selected_resource"])
+                self.assertFalse(c["same_deployment_identity_verified"])
+        self.assertEqual(d["resource_inheritance"]["tw85_union"],1313)
+        self.assertIsNone(d["official_species_count"])
+
     def test_safe_offline_serialization(self):
         hostile={"name":"</script><script>alert(1)</script>&"}
         encoded=atlas.safe_json(hostile)
