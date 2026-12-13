@@ -9,7 +9,7 @@ import io
 import json
 from pathlib import Path
 
-from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS, R7_NAMED_GROUPS
+from stoneage_pet_late_motion_assets import LateMotionAssets, R4_NAMED_GROUPS, R7_NAMED_GROUPS, R9_NAMED_GROUPS
 
 
 def require(condition, message):
@@ -21,6 +21,7 @@ def replay(directory, *, native=False, batch="r4"):
     selected, expected_groups, expected_sequences, expected_frames, expected_png = {
         "r4": (R4_NAMED_GROUPS, 27, 2451, 17370, 7413),
         "r7": (R7_NAMED_GROUPS, 7, 392, 2264, 1936),
+        "r9": (R9_NAMED_GROUPS, 1, 56, 576, 480),
     }[batch]
     from PIL import Image, ImageOps
     groups=[]
@@ -101,7 +102,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--splits",type=Path,required=True)
     p.add_argument("--native",action="store_true")
-    p.add_argument("--batch",choices=("r4","r7"),default="r4")
+    p.add_argument("--batch",choices=("r4","r7","r9"),default="r4")
     p.add_argument("--output",type=Path)
     args=p.parse_args()
     data=replay(args.splits,native=args.native,batch=args.batch)

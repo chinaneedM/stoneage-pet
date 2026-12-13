@@ -1,8 +1,8 @@
 """Verified on-demand TW85 residual motion provider from existing private splits.
 
-R4/R7/R10 derived grayscale indices and optional existing candidate color previews.
+R4/R7/R9/R10 derived grayscale indices and optional existing candidate color previews.
 Neither establishes original runtime palette or timing.
-Admits six residual groups and 34 verified named R4/R7 groups.
+Admits six residual groups and 35 verified named R4/R7/R9 groups.
 Bounded canvases require opt-in; a source with one sequence stays one sequence.
 """
 from contextlib import ExitStack
@@ -18,6 +18,8 @@ PINS = {
     "StoneAge-PET-R5-Part-4.zip": (124383558, "18906ef13ccf1864246202e2719133310bf93a186d67b37577765890d246385f"),
     "StoneAge-PET-R7-Index.zip": (14307842, "3633250eb0f30d1a3859edb3370a19979591901362b1f760e02d4455dd0b8cf7"),
     "StoneAge-PET-R7-Assets-2.zip": (17188641, "4a9eb097c78f956d84b47b70181a31f73982ed64965f5abf05e5200523c88986"),
+    "StoneAge-PET-R9-Index.zip": (15849385, "44e9a0ba65a2fa9f960e48d20f92e8d34f55a37873ec4cdacd12e6dbf57671fa"),
+    "StoneAge-PET-R9-Assets-4.zip": (7006929, "1d0792f12419426943bf4944a640e9dcc3931205cfdf40c7e1f9bd9c57a5e285"),
     "StoneAge-PET-R10-Index.zip": (12893342, "4055cd5e245fe1fb0286c79a1e69889aa243a66d6314b7f753b5026485fc4bd8"),
     "StoneAge-PET-R10-Assets-1.zip": (108139271, "1e1b6de96d2d85ac9076d483100f2eb3974b9d8f35270c0a16f93a49701cd6ee"),
 }
@@ -26,6 +28,8 @@ ROUTES = {
            "StoneAge-PET-R5-Part-4.zip", "tw85-r4"),
     "r7": ("StoneAge-PET-R7-Index.zip", "r7-source-batch-4-receipt.json",
            "StoneAge-PET-R7-Assets-2.zip", "tw85-r7"),
+    "r9": ("StoneAge-PET-R9-Index.zip", "r9-source-batch-7-receipt.json",
+           "StoneAge-PET-R9-Assets-4.zip", "tw85-r9"),
     "r10": ("StoneAge-PET-R10-Index.zip", "r10-source-batch-1-receipt.json",
             "StoneAge-PET-R10-Assets-1.zip", "tw85-r10"),
 }
@@ -76,10 +80,14 @@ R7_NAMED_GROUPS = {
     1132: (101448, "f3dc13dc0824b3cd704448cb19420c7d622cc44e8909e9c90d532ed314a5fea8", 56, 320),
     1133: (101449, "71dacb08acc558ead7b79f1d0f5f8e53d6d1d30299a6f04df3a24e88783bc876", 56, 320),
 }
-NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS}
+R9_NAMED_GROUPS = {
+    1712: (102024, "60d0757df30d1f5666aaabb67cb04e5bedc4dae797a7429af22b33450ee90990", 56, 576),
+}
+NAMED_GROUPS = {**R4_NAMED_GROUPS, **R7_NAMED_GROUPS, **R9_NAMED_GROUPS}
 RESIDUAL_GROUP_IDS = frozenset(GROUPS)
 GROUPS.update({gid: ("r4", row[0], row[1]) for gid, row in R4_NAMED_GROUPS.items()})
 GROUPS.update({gid: ("r7", row[0], row[1]) for gid, row in R7_NAMED_GROUPS.items()})
+GROUPS.update({gid: ("r9", row[0], row[1]) for gid, row in R9_NAMED_GROUPS.items()})
 STRICT = "STRICT_PIXEL_RECEIPT"
 BOUNDED = "BOUNDED_CANVAS_RECEIPT"
 SOURCE_PALETTE_SHA256 = "32870080c47537a59beaf770b6df7bd79820fd52a23825058460900494f0b4b0"

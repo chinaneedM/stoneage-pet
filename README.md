@@ -2,6 +2,8 @@
 
 ## Compact continuation
 
+**2026-12-13 R7 命名完整动作接入** [验收收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#775 五项精确提交检查通过；实际读取 R7 已有分卷，7组/392序列/2264帧位/1936灰彩图对，14/14 Tk画面逐像素一致。仍不证明原版配色、计时、战斗指令映射或官服种类。继续其他完整资源组与实际战斗显示接合；PET唯一、NPC锁定。
+
 **2026-12-13 R4命名完整动作批量接入**　[验收收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)。#773五检查通过，27组/2451序列/17370帧位、7413灰度+7413彩色PNG实际新加载器读取，真实窗口首序列首尾54/54逐像素一致；三组原始仅一序列如实保留。已定位后代客户端固定提交的动作枚举及character/pc分支，未认定原版战斗映射。下一步继续R5–R10可用分卷的完整动作批量接入与原客户端选择调用验证，PET继续、NPC锁定。
 
 **2026-12-13 原计时与实际生命周期显示事件验收**　[实测收据](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json) · [实际七事件](evidence/source-screen/recovered25-source-presentation-events-r1.json)。#770四检查、最终私包同进程11次画面全等。#771六检查，17图鉴/3桌面测试；TW10 R101原计时十例与6944序列/70236帧位1–75 ticks；实际私包新程序12次画面对照通过，20ms仅用户选择示范，不证原时钟。原始数据捕获、两战结算、读档、受控转生七事件原件已存，R5原结果不变；不猜战斗命令→SPR动作映射。下一步实际战斗显示事件接入及高版本完整动作批量提供者，原始语义独立确认。PET继续，NPC锁定。
