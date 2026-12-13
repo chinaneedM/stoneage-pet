@@ -118,7 +118,23 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" | tee /tmp/derived/pet-source-lifecycle.json
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --rebirth-stage | tee /tmp/derived/pet-source-lifecycle.json
+      - name: Check preserved source lifecycle and rebirth bridge
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          old=Path("evidence/source-screen/recovered25-source-lifecycle.json")
+          r=json.loads(Path("/tmp/derived/pet-source-lifecycle.json").read_bytes())
+          prev=json.loads(old.read_bytes())
+          assert r["schema"].endswith(".r2")
+          assert all(r[k]==v for k,v in prev.items() if k!="schema")
+          b=r["rebirth_bridge"]
+          assert b["target_template"]==113 and b["rebirth_count"]==1 and b["save_reload_verified"]
+          assert not b["natural_eligibility_verified"] and not b["natural_helper_acquisition_verified"]
+          gold=Path("evidence/source-screen/recovered25-gold-config-source-r3.json").read_bytes()
+          assert hashlib.sha256(gold).hexdigest()=="db9bf3e5bdb388375aeee8128c7641e487d6437a23a7d461a513f4044e5a4286"
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: pet-source-lifecycle-derived
