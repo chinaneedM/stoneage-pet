@@ -1,0 +1,55 @@
+{
+  "schema": "stoneage.pet.atlas_model_resource_index.acceptance.r1",
+  "date": "2026-12-13",
+  "accepted_pr": 754,
+  "accepted_head": "0b829bccf2e08515204cc7bc42cc9db822318042",
+  "accepted_merge": "ec65cb9a4445c94a85c451a91315b262d69704f8",
+  "checks": {
+    "replay": 49102008650,
+    "cli": 49102008645,
+    "maintenance": 49102008627,
+    "evidence": 49102008624
+  },
+  "replay_job": 151042055704,
+  "census": {
+    "cross_carrier_exact_segment_hashes": 594,
+    "grid_position_count": 1889,
+    "official_species_count": null,
+    "prior_exact_position_comparison": {
+      "SAME_EXACT_POSITION_SET": 467
+    },
+    "prior_portrait_grade_counts": {
+      "EXACT_NAME_GRAPHIC_UNIQUE_ALIAS": 424,
+      "NAME_ONLY": 15,
+      "NO_EXACT_NAME": 28
+    },
+    "resource_census": {
+      "cn50": {
+        "distinct_segment_sha256": 594,
+        "positions_with_segment_reference": 305
+      },
+      "tw10": {
+        "distinct_segment_sha256": 124,
+        "positions_with_segment_reference": 124
+      },
+      "tw85_grid": {
+        "distinct_segment_sha256": 1313,
+        "positions_with_segment_reference": 1889
+      },
+      "tw85_spr": {
+        "distinct_segment_sha256": 514,
+        "positions_with_segment_reference": 1696
+      }
+    },
+    "same_segment_multiple_graphic_numbers": 0,
+    "same_segment_multiple_literal_names": 376,
+    "tw75_coverage_counts": {
+      "DIRECT_AND_GRID": 104,
+      "GRID_STATIC_ROUTE_ONLY": 320,
+      "NO_EXACT_IN_EITHER": 43
+    }
+  },
+  "official_closures": 0,
+  "npc_locked": true,
+  "next": "Pairwise exact shared SPR segment and literal name evidence across TW10/CN50/TW85; retain source position and shared hashes on each edge. Never infer transitive species identity from multi-segment records. Use candidate coverage to prioritize real conflicts and missing evidence."
+}
