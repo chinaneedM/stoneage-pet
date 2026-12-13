@@ -58,6 +58,9 @@ class DesktopPreview:
             f"| action {plan['action']} direction {plan['direction']} "
             f"| frame {index+1}/{len(plan['paths'])} | raw duration {plan['duration_raw']} "
             f"| preview {self.preview_ms} ms | {plan['scope']}")
+        if "roster" in plan:
+            row = plan["roster"]
+            self.info.set(f"Slot {row['slot']} / {row['name']} / Lv {row['level']} | " + self.info.get())
 
     def load(self, plan):
         photo = self._decode(plan, 0)
@@ -70,8 +73,11 @@ class DesktopPreview:
             return
         try:
             index = int(self.sequence_text.get())
-            args = {k: self.plan[k] for k in ("source", "source_id", "graphic", "spr_sha256")}
-            self.load(self.assets.sequence(**args, sequence_index=index))
+            if "roster" in self.plan:
+                self.load(self.assets.reselect_sequence(self.plan, index))
+            else:
+                args = {k: self.plan[k] for k in ("source", "source_id", "graphic", "spr_sha256")}
+                self.load(self.assets.sequence(**args, sequence_index=index))
         except (ValueError, KeyError, OSError, tk.TclError) as exc:
             self.pause()
             self.info.set(f"Selection refused: {exc}")
@@ -103,9 +109,56 @@ class DesktopPreview:
             self.root.after_cancel(self._pending)
             self._pending = None
 
+    def clear(self):
+        self.pause()
+        self.canvas.itemconfigure(self.item, image="")
+        self._photo = self.plan = None
+        self.index = 0
+        self.info.set("No source selected")
+
     def close(self):
         self.pause()
         self.root.destroy()
+
+
+class RosterDesktopPreview(DesktopPreview):
+    """Native roster panel driven by explicit per-slot provider selections.
+
+    Caller supplies real RuntimeRosterAssets and a slot->source binding map.
+    The bindings are UI choices, never persisted or guessed from a name.
+    """
+    def __init__(self, root, assets, bindings, **kwargs):
+        super().__init__(root, assets, **kwargs)
+        self.roster_panel = tk.Frame(root)
+        self.roster_panel.pack()
+        self._bindings = {slot: dict(value) for slot, value in bindings.items()}
+        self._build_roster()
+
+    def _build_roster(self):
+        for child in self.roster_panel.winfo_children():
+            child.destroy()
+        for row in self.assets.roster():
+            slot = row["slot"]
+            mark = "*" if row["default"] else ""
+            text = f"{mark} {slot}: {row['name']} Lv {row['level']}"
+            tk.Button(self.roster_panel, text=text,
+                      command=lambda s=slot: self.select_slot(s)).pack(side="left")
+
+    def select_slot(self, slot):
+        try:
+            if slot not in self._bindings:
+                raise ValueError("no explicit source bound to this pet slot")
+            self.load(self.assets.sequence_for_slot(slot=slot, **self._bindings[slot]))
+        except (ValueError, KeyError, OSError, tk.TclError) as exc:
+            self.clear()
+            self.info.set(f"Pet selection refused: {exc}")
+
+    def refresh_roster(self, player, templates, bindings):
+        choices = {slot: dict(value) for slot, value in bindings.items()}
+        self.assets.replace_roster(player, templates)
+        self.clear()
+        self._bindings = choices
+        self._build_roster()
 
 
 def main():
@@ -119,10 +172,12 @@ def main():
     parser.add_argument("--preview-ms", type=int, default=160)
     parser.add_argument("--zoom", type=int, default=2)
     parser.add_argument("--allow-bounded", action="store_true", help="Permit explicitly bounded hf74 sequences only")
+    parser.add_argument("--color-preview", action="store_true", help="Use historical candidate palette, not original runtime color")
     args = parser.parse_args()
-    if args.allow_bounded and args.source != "hf74":
-        parser.error("--allow-bounded applies only to hf74")
-    provider = (LateMotionAssets(args.archive, allow_bounded=args.allow_bounded)
+    if (args.allow_bounded or args.color_preview) and args.source != "hf74":
+        parser.error("--allow-bounded and --color-preview apply only to hf74")
+    provider = (LateMotionAssets(args.archive, allow_bounded=args.allow_bounded,
+                                 color_preview=args.color_preview)
                 if args.source == "hf74" else R123Assets(args.archive))
     with provider as assets:
         plan = assets.sequence(source=args.source, source_id=args.source_id,
