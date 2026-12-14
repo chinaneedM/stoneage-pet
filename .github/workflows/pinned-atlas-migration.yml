@@ -5,6 +5,8 @@ on:
     paths:
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/replay_pinned_atlas.py'
+      - 'tools/stoneage_pet_model_field_dossiers.py'
+      - 'tests/test_stoneage_pet_model_field_dossiers.py'
       - 'tools/stoneage_pet_source_lookup.py'
       - 'tools/stoneage_pet_offline_atlas.py'
       - 'tests/test_stoneage_pet_offline_atlas.py'
@@ -40,3 +42,17 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Verify exact input bytes and run existing tests
         run: python module/tools/replay_pinned_atlas.py --archive archive
+      - name: Build exact resource field dossiers twice
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s module/tests -p test_stoneage_pet_model_field_dossiers.py
+          for pass in first second; do
+            python module/tools/stoneage_pet_model_field_dossiers.py --archive archive --write "/tmp/pet-model-field-$pass.json"
+          done
+          cmp /tmp/pet-model-field-first.json /tmp/pet-model-field-second.json
+          sha256sum /tmp/pet-model-field-first.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-model-resource-field-dossiers
+          path: /tmp/pet-model-field-first.json
+          if-no-files-found: error
