@@ -73,71 +73,99 @@ class SavedRosterPreview:
             raise ValueError("preview changed authoritative save state")
 
 
-def open_selector(controller):
-    import tkinter as tk
-    from tkinter import ttk, messagebox
-    from tools.pet_framebuffer_window import FramebufferWindow
-    root=tk.Tk()
-    root.title("石器时代 · 宠物存档预览")
-    tk.Label(root,text="只读存档 · 现代预览 · 原版调色与计时未确认").pack()
-    slots=controller.slots()
-    slot_box=ttk.Combobox(root,state="readonly",width=62,
-        values=[f"栏位 {r['slot']+1} | 模板 {r['template_id']} | 模型 {r['graphic_id']}"+
-                (" | 默认参战" if r["default"] else "") for r in slots])
-    slot_box.pack(padx=10,pady=4)
-    sequence_box=ttk.Combobox(root,state="readonly",width=70)
-    sequence_box.pack(padx=10,pady=4)
-    bounded=tk.BooleanVar(root,value=False)
-    tk.Checkbutton(root,text="允许已限定的兼容解码",variable=bounded).pack()
-    status=tk.StringVar(root,value="请选择宠物栏位" if slots else "存档中没有宠物")
-    tk.Label(root,textvariable=status,wraplength=560).pack()
-    child=[None]
+class SavedRosterSelector:
+    """Explicit, read-only desktop selection; no implicit resource fallback."""
+    def __init__(self,root,controller,*,dialogs=None):
+        import tkinter as tk
+        from tkinter import ttk,messagebox
+        self.root,self.controller=root,controller
+        self.dialogs=messagebox if dialogs is None else dialogs
+        self.slots=controller.slots()
+        self.child=None
+        self.closed=False
+        self.root.title("石器时代 · 宠物存档预览")
+        tk.Label(root,text="只读存档 · 现代预览 · 原版调色与计时未确认").pack()
+        self.slot_box=ttk.Combobox(root,state="readonly",width=62,
+            values=[f"栏位 {r['slot']+1} | 模板 {r['template_id']} | 模型 {r['graphic_id']}"+
+                    (" | 默认参战" if r["default"] else "") for r in self.slots])
+        self.slot_box.pack(padx=10,pady=4)
+        self.sequence_box=ttk.Combobox(root,state="readonly",width=70)
+        self.sequence_box.pack(padx=10,pady=4)
+        self.bounded=tk.BooleanVar(root,value=False)
+        tk.Checkbutton(root,text="允许已限定的兼容解码",variable=self.bounded,
+                       command=self.close_child).pack()
+        self.status=tk.StringVar(root,value="请选择宠物栏位" if self.slots else "存档中没有宠物")
+        tk.Label(root,textvariable=self.status,wraplength=560).pack()
+        self.slot_box.bind("<<ComboboxSelected>>",self.choose_slot)
+        self.open_button=tk.Button(root,text="打开动作预览",command=self.open_preview,state="disabled")
+        self.open_button.pack(pady=8)
+        self.sequence_box.bind("<<ComboboxSelected>>",self.choose_sequence)
+        root.protocol("WM_DELETE_WINDOW",self.close)
 
-    def close_child():
-        if child[0] is not None:
-            child[0].close()
-            child[0]=None
+    def close_child(self):
+        child,self.child=self.child,None
+        if child is not None and not child.closed:
+            child.close()
 
-    def choose_slot(event=None):
-        close_child()
-        sequence_box.set("")
-        sequence_box["values"]=()
-        i=slot_box.current()
-        if i<0:
+    def choose_slot(self,event=None):
+        self.close_child()
+        self.sequence_box.set("")
+        self.sequence_box["values"]=()
+        self.open_button.configure(state="disabled")
+        i=self.slot_box.current()
+        if not 0<=i<len(self.slots):
+            self.status.set("请选择宠物栏位")
             return
-        options=controller.options(slots[i]["slot"])
-        sequence_box["values"]=[f"记录 {r['record_index']} | 序列 {r['sequence_index']} | "
+        try:
+            options=self.controller.options(self.slots[i]["slot"])
+        except (ValueError,KeyError) as exc:
+            self.status.set(f"资源不可用：{exc}")
+            return
+        self.sequence_box["values"]=[f"记录 {r['record_index']} | 序列 {r['sequence_index']} | "
             f"方向 {r['direction']} | 动作 {r['action']} | {r['frame_count']} 帧"
             for r in options["local"]]
-        status.set(f"同来源序列 {len(options['local'])}；跨版本候选 {len(options['compatible_metadata'])}（仅索引，未自动选用）")
+        self.status.set(f"同来源序列 {len(options['local'])}；跨版本候选 {len(options['compatible_metadata'])}（仅索引，未自动选用）")
 
-    def play():
-        i,j=slot_box.current(),sequence_box.current()
-        if i<0 or j<0:
-            messagebox.showinfo("宠物预览","请选择宠物及明确动作序列",parent=root)
+    def choose_sequence(self,event=None):
+        self.close_child()
+        self.open_button.configure(state="normal" if self.sequence_box.current()>=0 else "disabled")
+
+    def open_preview(self):
+        import tkinter as tk
+        from tools.pet_framebuffer_window import FramebufferWindow
+        i,j=self.slot_box.current(),self.sequence_box.current()
+        self.close_child()
+        if not 0<=i<len(self.slots) or j<0:
+            self.dialogs.showinfo("宠物预览","请选择宠物及明确动作序列",parent=self.root)
             return
-        close_child()
+        top=None
         try:
             policy=PreviewPolicy(384,384,grayscale_table(),0,False,100)
-            player=controller.playback(slots[i]["slot"],j,allow_bounded=bounded.get(),policy=policy)
-            # Decode before creating a new window; failure never displays an old image.
+            player=self.controller.playback(self.slots[i]["slot"],j,
+                allow_bounded=self.bounded.get(),policy=policy)
             player.current()
-            top=tk.Toplevel(root)
-            window=FramebufferWindow(top,player)
-            child[0]=window
-            window.load()
-        except (ValueError,KeyError) as exc:
-            close_child()
-            messagebox.showerror("宠物预览",str(exc),parent=root)
+            top=tk.Toplevel(self.root)
+            self.child=FramebufferWindow(top,player)
+            top.protocol("WM_DELETE_WINDOW",self.close_child)
+            self.child.load()
+        except (ValueError,KeyError,tk.TclError) as exc:
+            self.close_child()
+            if top is not None and top.winfo_exists():
+                top.destroy()
+            self.dialogs.showerror("宠物预览",str(exc),parent=self.root)
 
-    def close():
-        close_child()
-        controller.assert_unchanged()
-        root.destroy()
+    def close(self):
+        if not self.closed:
+            self.close_child()
+            self.controller.assert_unchanged()
+            self.closed=True
+            self.root.destroy()
 
-    slot_box.bind("<<ComboboxSelected>>",choose_slot)
-    tk.Button(root,text="打开动作预览",command=play).pack(pady=8)
-    root.protocol("WM_DELETE_WINDOW",close)
+
+def open_selector(controller):
+    import tkinter as tk
+    root=tk.Tk()
+    SavedRosterSelector(root,controller)
     root.mainloop()
 
 
