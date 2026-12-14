@@ -1,0 +1,107 @@
+name: PET source-backed application loop
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_source_application_smoke.py'
+      - 'tools/pet_application_facade.py'
+      - 'tools/pet_default_entry_runtime.py'
+      - '.github/workflows/pet-source-application-loop.yml'
+permissions:
+  contents: read
+jobs:
+  source-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 21955ecf0c4f3dd07bf6037fc181114e329a77c4
+          path: .runtime-governance
+          sparse-checkout: |
+            tools
+            game
+            research/recovered
+            research/mechanics
+          persist-credentials: false
+      - name: Confirm pinned shared runtime and compile PET entry
+        run: |
+          set -euo pipefail
+          test "$(git -C .runtime-governance rev-parse HEAD)" = 21955ecf0c4f3dd07bf6037fc181114e329a77c4
+          python3 -m py_compile tools/pet_source_application_smoke.py
+      - name: Install extractor
+        run: sudo apt-get update && sudo apt-get install -y unar
+      - name: Recover verified preservation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sa25
+          python3 - <<'PY'
+          import hashlib,html,json,re,http.cookiejar,urllib.parse,urllib.request
+          from pathlib import Path
+          ua='Mozilla/5.0'
+          expected={
+            'ev7l29fw77891go':'7cb7acdecd56617132e6f284c468158917c91d542cad5b2e7b3c7774fb5630d5',
+            'ytaa168o5jih0lx':'567e1ec0aeff9ea6a9ada791a339aa8f8bb8ffba83cf762e4b445fc0f1cb16bb',
+          }
+          op=urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+          )
+          def get(key,suffix):
+            data=urllib.parse.urlencode({'quick_key':key,'response_format':'json'}).encode()
+            req=urllib.request.Request(
+              'https://www.mediafire.com/api/1.5/file/get_info.php',
+              data=data,headers={'User-Agent':ua}
+            )
+            with op.open(req,timeout=60) as r:
+              info=json.load(r)['response']['file_info']
+            if str(info.get('hash','')).lower()!=expected[key]:
+              raise SystemExit('metadata hash changed')
+            with op.open(
+              urllib.request.Request(info['links']['normal_download'],headers={'User-Agent':ua}),
+              timeout=60
+            ) as r:
+              page=r.read().decode('utf-8','replace'); ref=r.geturl()
+            m=re.search(r'id="downloadButton"[^>]*href="([^"]+)"',page,re.I|re.S) or re.search(r'(https://download\d+\.mediafire\.com/[^"\'<> ]+)',page,re.I)
+            if not m:
+              raise SystemExit('no direct link')
+            path=Path('/tmp/sa25')/('part.'+suffix); h=hashlib.sha256()
+            request=urllib.request.Request(
+              html.unescape(m.group(1)),headers={'User-Agent':ua,'Referer':ref}
+            )
+            with op.open(request,timeout=300) as r,path.open('wb') as out:
+              while True:
+                block=r.read(1048576)
+                if not block: break
+                out.write(block); h.update(block)
+            if h.hexdigest()!=expected[key]:
+              raise SystemExit('hash mismatch')
+          get('ev7l29fw77891go','001')
+          get('ytaa168o5jih0lx','002')
+          PY
+          cat /tmp/sa25/part.001 /tmp/sa25/part.002 >/tmp/sa25/bundle.rar
+          test "$(sha256sum /tmp/sa25/bundle.rar|awk '{print $1}')" = "d71e2e6766e8eac9f3fd1a8d3ab910b4b903daaf5f26f4077f07660d0102faa5"
+          mkdir -p /tmp/sa25/out
+          ulimit -c 0
+          unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Verify source-backed PET application loop
+        run: |
+          set -euo pipefail
+          D="$(find /tmp/sa25/out -type d -path '*/SA2.5主程式/stoneage2.5/map' -print -quit)"
+          N="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/npc' -print -quit)"
+          G="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data' -print -quit)"
+          C="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/setup.cf' -print -quit)"
+          S="$(find /tmp/sa25/out -type d -path '*/SA2.5服務端/gmsv/data/map' -print -quit)"
+          M="$(find /tmp/sa25/out -type f -path '*/SA2.5服務端/gmsv/data/map/mapset.txt' -print -quit)"
+          A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
+          test -n "$D"; test -n "$N"; test -n "$G"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance"
+          # Shared topology/evidence loaders resolve paths relative to governance.
+          cd "$GITHUB_WORKSPACE/.runtime-governance"
+          test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
+          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json > /tmp/pet-source-app.txt
+          cat /tmp/pet-source-app.txt
+          grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
