@@ -1,0 +1,67 @@
+{
+  "schema": "stoneage.pet.settlement-delivery-recovery.r1",
+  "producer": {
+    "pr": 801,
+    "head": "22847814ef83978a89c5605d10331d3ed1838c98",
+    "merge": "a350b39895339f8e1b3ff29680f2303b30c3cae1",
+    "tree": "81efd7c1c16607e23c5dd400162763ca46b8d24b",
+    "run": 49211278432,
+    "job": 151391332628,
+    "artifact": 16717250434,
+    "zip_bytes": 4219,
+    "zip_sha256": "5436cf8eda7af2bee22cd3fb49710c11bec079d5c8aa245dc00dbb4e9fd83595",
+    "zip_crc_verified": true,
+    "qualification": "Controlled offline results. Reconstruct the four exact members from this metadata and the archived #786 inputs. No saves, live actors, or client assets."
+  },
+  "common": {
+    "checks": {
+      "accepted": 4,
+      "adjacent_unchanged": 4,
+      "closed": 8,
+      "duplicate": 4,
+      "foreign_run": 4,
+      "reload_unchanged": 3
+    },
+    "control_and_observed_calls_each": {
+      "reload": 23,
+      "resolve": 8,
+      "settle": 8,
+      "write": 15
+    },
+    "exact_archived_members_equal": true,
+    "exact_call_values_equal": true,
+    "legacy_phases": 7,
+    "native_action_code": null,
+    "native_action_mapping_verified": false,
+    "original_game_executed": false,
+    "schema": "stoneage.pet.delivery-audit.r1"
+  },
+  "instances": {
+    "delivery-comparison.json": {
+      "run_id": "fbfd38de350a4aa6aa7ec759711c6f8b",
+      "shared_commit": "dd54760ecc271bb2c3f7066cc88174836ff0e650"
+    },
+    "delivery-observed.json": {
+      "run_id": "7bc85e2ac9d54d75a1bde2563eafb789",
+      "shared_commit": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+    }
+  },
+  "members": {
+    "delivery-comparison.json": {
+      "bytes": 1498,
+      "sha256": "21dc87ae4a3f78e5d7324bc1718f60c32302fd8e912d897f53e6713cb6d48b81"
+    },
+    "delivery-observed.json": {
+      "bytes": 1498,
+      "sha256": "cd7ddc06c4f5c787c0e39e5446b9d38e0d6f32ad231943939eb83f6317621daa"
+    },
+    "pet-source-lifecycle.json": {
+      "bytes": 8261,
+      "sha256": "b1a4900ebab5d3797c3a3d26303c6376843e40b4f2abf9e0dddd0726d6d8f6cf"
+    },
+    "pet-source-presentation-events.json": {
+      "bytes": 4007,
+      "sha256": "432e5b0a73907b6c6b9d9af751c7b1230d110ad39057ed59cf87663e3ff79070"
+    }
+  }
+}
