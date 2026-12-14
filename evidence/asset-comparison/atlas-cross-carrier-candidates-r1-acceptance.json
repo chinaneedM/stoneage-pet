@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #809 verifies all 43 native default-entry/ride cases; 16 default-entry normal returns, six stopped at BATTLE_NewEntry, 21 ride returns. Preserve actual field23 clearing and separate ride lookup. NEXT recover complete BATTLE_NewEntry operand stream and bounded argument/global dependency probes, then qualify battle-table setup from the same carrier before allowing any mutation. Keep #803/#804 eight controlled EXP settlements, #807 placement evidence, #808 static witnesses. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #810 verified BATTLE_NewEntry 375 instructions and 20 normal returns (8 code3,12 code7), zero writes; third argument initial unsigned bound <=1, second compared against global 33752080, record stride 1096 and pointer 33757840. NEXT qualify same-carrier data symbols and initialization/entry caller candidates; then validate actual table fixture before admitting state mutation. Preserve #809 43 cases (exact report archived in candidate), #808 static evidence, #807 placement and #803/#804 controlled settlement. Do not equate the third argument with the 20-position local representation. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4934,5 +4934,60 @@
     "official_identity_closures": 0,
     "npc_locked": true,
     "scope": "Isolated native functions and admitted original helpers; six stopped before BATTLE_NewEntry. No live gameplay, no full entry or original formation."
+  },
+  "native_new_entry_preflight_r1": {
+    "accepted_pr": 810,
+    "accepted_head": "5978100fda0d16e1ef9364f3f338f46913cfbe0a",
+    "accepted_merge": "26f0abfe06ba00ea8a587bca6b6c6abe91e21d13",
+    "runs": [
+      49220381057,
+      49220381073
+    ],
+    "job": 151420408092,
+    "artifact": {
+      "id": 16720372204,
+      "zip_bytes": 23426,
+      "zip_sha256": "ddad3437da4bbfd366e82afbd8a2d5fe7f2170274b6894b04115e2729f50106b",
+      "crc_verified": true,
+      "raw_bytes": 184101,
+      "raw_sha256": "b0ba95f61ba50271086daeff35f0fb617469f85bf22e01548af3f9616a5f065c",
+      "raw_git_blob_identity": "f6a731c72f4976499935923dc324553de210ec21",
+      "full_raw_committed": false
+    },
+    "prior_boundary_archive": {
+      "path": "evidence/source-screen/recovered25-native-entry-boundary-r1.json",
+      "blob": "126e3719f6947404dcff7e8ef3ca7cde0eaa5387",
+      "bytes": 33943,
+      "raw_sha256": "fac52eaae1aa3b3a1af55ea45a8308fbca79816d071f758164b42e63800bf2ca",
+      "exact_readback": true,
+      "archive_commit": "b3ada8e50b13d01f6840a876fd73a2f9dd25f8b2",
+      "transport": "59 sequential base64 chunks from job 151420408092; Git identity matches independent #809 ZIP member"
+    },
+    "original_instruction_count": 375,
+    "cases": 20,
+    "normal_returns": 20,
+    "return_codes": {
+      "3": 8,
+      "7": 12
+    },
+    "character_writes": 0,
+    "static_candidates": {
+      "argument_stack_displacements": [
+        8,
+        12,
+        16
+      ],
+      "third_arg_unsigned_max": 1,
+      "second_arg_limit_global": 33752080,
+      "record_pointer_global": 33757840,
+      "record_stride": 1096,
+      "actor_field": 54
+    },
+    "scope": "Original isolated entry function rejects all 20 fixtures before table admission; static argument and table dependencies are not verified field names or formation. No successful entry.",
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
   }
 }
