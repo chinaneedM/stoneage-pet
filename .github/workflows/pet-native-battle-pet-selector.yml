@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_native_battle_pet_selector.py'
+      - 'tools/pet_default_entry_runtime.py'
+      - 'tests/test_pet_default_entry_runtime.py'
       - '.github/workflows/pet-native-battle-pet-selector.yml'
 permissions:
   contents: read
@@ -1023,6 +1025,35 @@ jobs:
           name: pet-default-entry-composition
           path: /tmp/derived/pet-default-entry-composition.json
           if-no-files-found: ignore
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 93c80edda9eb04ef7b9baee47157afffdd396d91
+          path: .runtime-governance
+          sparse-checkout: |
+            tools
+            research/recovered
+            research/mechanics
+          persist-credentials: false
+      - name: Anchor direct entry and verify actual single-player default entry bridge
+        run: |
+          set -euo pipefail
+          test "$(git -C .runtime-governance rev-parse HEAD)" = 93c80edda9eb04ef7b9baee47157afffdd396d91
+          test "$(git hash-object evidence/source-screen/recovered25-entry-tail-r1.json)" = 649f98e20375c103c0b3065cbcd09279d7d0e4ea
+          cmp evidence/source-screen/recovered25-entry-tail-r1.json /tmp/derived/pet-entry-tail.json
+          test "$(sha256sum /tmp/derived/pet-default-entry-composition.json | awk '{print $1}')" = 859c7adcd9fba480b674277b301b9fc62202ef5ca6577e8b4785ba6b9ed6ffbb
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-default-entry-composition.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_DEFAULT_ENTRY_COMPOSITION_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance"
+          export PET_DEFAULT_ENTRY_WITNESS=/tmp/derived/pet-default-entry-composition.json
+          export PET_DIRECT_ENTRY_WITNESS=/tmp/derived/pet-entry-tail.json
+          python3 tests/test_pet_default_entry_runtime.py -v
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
