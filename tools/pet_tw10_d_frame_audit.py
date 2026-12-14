@@ -75,7 +75,8 @@ def check_matrix(rows, baseline):
 
 
 class FrameAudit:
-    def __init__(self, warm):
+    def __init__(self, warm, after_return=None):
+        self.after_return = after_return
         self.warm = warm
         self.pending = None
 
@@ -159,9 +160,11 @@ class FrameAudit:
                    prior_countdown=self.fields[0x140], no_d_countdown=self.control,
                    position=[m.signed(actor + 24), m.signed(actor + 28)])
         self.pending = None
+        if self.after_return is not None:
+            self.after_return(m, row)
 
 
-def replay(data, baseline_bytes):
+def replay(data, baseline_bytes, *, after_return=None):
     require(sha(baseline_bytes) == R1_SHA, "R1 receipt changed")
     from pet_tw10_d_frame_join import replay as join
     accepted = json.loads(baseline_bytes)
@@ -172,7 +175,7 @@ def replay(data, baseline_bytes):
             set(baseline) == {(n, i) for n in (0, 16) for i in range(SLOTS)}, "R1 coverage")
     cases = []
     for warm in (False, True):
-        audit = FrameAudit(warm)
+        audit = FrameAudit(warm, after_return)
         rows = join(data, audit=audit)
         require(audit.pending is None and all(r["warm"] is warm for r in rows), "D audit scope")
         check_matrix(rows, baseline)
@@ -192,9 +195,18 @@ if __name__ == "__main__":
     g.add_argument("--source-dir", type=Path)
     p.add_argument("--baseline", type=Path, required=True)
     p.add_argument("--write", type=Path, required=True)
+    p.add_argument("--return-report", type=Path)
     args = p.parse_args()
-    result = replay(load_inputs(args), args.baseline.read_bytes())
-    args.write.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+    data = load_inputs(args)
+    trace = None
+    if args.return_report:
+        from pet_tw10_d_return_trace import ReturnTrace
+        trace = ReturnTrace(data["source/sa_3.exe"])
+    result = replay(data, args.baseline.read_bytes(), after_return=trace)
+    encoded = (json.dumps(result, sort_keys=True, indent=2) + "\n").encode()
+    args.write.write_bytes(encoded)
+    if trace is not None:
+        trace.write(args.return_report, sha(encoded))
     for warm in (False, True):
         for amount in AMOUNTS:
             group = [r for r in result["cases"] if r["warm"] == warm and r["amount"] == amount]

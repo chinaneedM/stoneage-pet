@@ -2,7 +2,7 @@
 
 ## 2026-12-14 · D 指令与动作首帧复审
 
-[#877 首帧接合](docs/continuity/PET-TW10-D-FRAME-JOIN-R1.md) 已验收 40 组受控样本。后续的[零值与动作中断对照](docs/continuity/PET-TW10-D-FRAME-AUDIT-R1.md)记录复验方法、适用范围与下一步。按最新合并提交和对应检查判定结果。图号与方向仍由测试提供。
+[#877 首帧接合](docs/continuity/PET-TW10-D-FRAME-JOIN-R1.md) 已验收 40 组受控样本。[#878 零值与动作中断对照](docs/continuity/PET-TW10-D-FRAME-AUDIT-R1.md) 120 组双次通过。[首帧返回后的实际路径](docs/continuity/PET-TW10-D-RETURN-TRACE-R1.md)记录后续检查与边界。按最新合并提交和对应检查判定结果。图号与方向仍由测试提供。
 
 ## 2026-12-14 · 宠物参战与结算复审
 

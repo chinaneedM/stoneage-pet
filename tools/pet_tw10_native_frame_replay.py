@@ -175,6 +175,9 @@ class Native:
            'battle_first_command_helper':((0x4362f0,0x4362f5),(0x4370b0,0x4370de)),
            'battle_first_table_and_reader':((0x4362cd,0x4362f0),(0x4362f5,0x43631b)),
            'battle_d_handler_probe':((0x436607,0x436754),),
+           # Only direct, decoded successors of the D selector return. Stop
+           # at common processing, any nested call or any earlier reader.
+           'battle_d_return':((0x436754,0x436ee9),),
            'battle_d_object_helper_entry':((0x433590,0x43359d),),
            'battle_d_allocator':((0x4010a0,0x401167),),
            'battle_d_recalc':((0x433af0,0x433d00),)}

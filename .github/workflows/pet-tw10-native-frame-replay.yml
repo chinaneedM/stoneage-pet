@@ -27,6 +27,8 @@ on:
       - 'tools/pet_tw10_d_frame_join.py'
       - 'tools/pet_tw10_dispatch_layout.py'
       - 'tools/pet_tw10_d_frame_audit.py'
+      - 'tools/pet_tw10_d_return_trace.py'
+      - 'tests/test_pet_tw10_d_return_trace.py'
       - 'tests/test_pet_tw10_d_frame_audit.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
@@ -58,6 +60,7 @@ jobs:
           python -m unittest discover -s tests -p test_pet_tw10_state2_action_source.py -v
           python -m unittest discover -s tests -p test_pet_tw10_state2_helper_boundaries.py -v
           python -m unittest discover -s tests -p test_pet_tw10_d_frame_audit.py -v
+          python -m unittest discover -s tests -p test_pet_tw10_d_return_trace.py -v
       - name: Recover admitted original disc ephemerally
         working-directory: source-recovery
         run: |
@@ -242,10 +245,12 @@ jobs:
           set -euo pipefail
           for pass in first second; do
             python tools/pet_tw10_d_frame_audit.py --source-dir /tmp/pet-tw10-source \
+              --return-report "/tmp/pet-tw10-d-return-$pass.json" \
               --baseline /tmp/pet-tw10-d-frame-join.json --write "/tmp/pet-tw10-d-audit-$pass.json"
           done
           cmp /tmp/pet-tw10-d-audit-first.json /tmp/pet-tw10-d-audit-second.json
-          sha256sum /tmp/pet-tw10-d-audit-first.json
+          cmp /tmp/pet-tw10-d-return-first.json /tmp/pet-tw10-d-return-second.json
+          sha256sum /tmp/pet-tw10-d-audit-first.json /tmp/pet-tw10-d-return-first.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -276,5 +281,6 @@ jobs:
             /tmp/pet-tw10-d-selector-entry.json
             /tmp/pet-tw10-d-frame-join.json
             /tmp/pet-tw10-d-audit-first.json
+            /tmp/pet-tw10-d-return-first.json
           if-no-files-found: error
           retention-days: 30

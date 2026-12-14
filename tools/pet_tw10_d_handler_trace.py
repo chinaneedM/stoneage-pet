@@ -21,7 +21,7 @@ SELECTOR=0x43c380
 REGS=("EAX","EBX","ECX","EDX","ESI","EDI","EBP","ESP","EFLAGS")
 
 
-def replay(data, *, extra_variants=(), boundary_probe=None, prepare_actor=None):
+def replay(data, *, extra_variants=(), boundary_probe=None, prepare_actor=None, log_inputs=False):
     exe=data["source/sa_3.exe"]
     require(native_tables(exe)["command_dispatch_va"]["D"]==ENTRY,"original D entry")
     nodes=walk(exe,BASE,[ENTRY],low=ENTRY,high=END,budget=2048)
@@ -83,10 +83,12 @@ def replay(data, *, extra_variants=(), boundary_probe=None, prepare_actor=None):
                     want,end=parse_ref(payload[:terminal+1],before)
                     # Execute actual CALL and RET within one emulator run,
                     # rather than restarting a count-limited emulation mid-call.
-                    print("TW10_D_PARSER_INPUT",variant,actor,hex(pc),before,terminal,want,end)
+                    if log_inputs:
+                        print("TW10_D_PARSER_INPUT",variant,actor,hex(pc),before,terminal,want,end)
                     machine.run(pc,succ[0],["battle_d_handler_probe","state2_stream_parser"],limit=4000)
                     require(machine.reg_read("EAX")==want and machine.word(CURSOR)==end and
-                        machine.reg_read("ESP")==regs["ESP"],"D parser/reference/stack mismatch")
+                        machine.reg_read("ESP")==regs["ESP"],f"D parser/reference/stack mismatch {variant} slot={actor} pc={pc:#x} "
+                        f"start={before} terminal={terminal} expected={want} end={end}")
                     row.update(parser_value=want,parser_expected_end=end)
                 else:
                     machine.u.emu_start(pc,0,count=1)
@@ -134,7 +136,8 @@ if __name__=="__main__":
     g.add_argument("--archive",type=Path)
     g.add_argument("--source-dir",type=Path)
     p.add_argument("--write",type=Path,required=True)
-    a=p.parse_args();r=replay(load_inputs(a))
+    p.add_argument("--log-inputs",action="store_true",help="print parser input diagnostics")
+    a=p.parse_args();r=replay(load_inputs(a),log_inputs=a.log_inputs)
     a.write.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
     q=r["graph"]
     print("TW10_D_HANDLER_GRAPH",q["reachable_instructions"],len(q["selector_corridor"]),
