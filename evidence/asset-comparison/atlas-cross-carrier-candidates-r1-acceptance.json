@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #811 verified 2632 windows, 111 confirmed, 457 references, 9 entry calls; exact COFF symbols BATTLE_battlenum and BattleArray, sole detected direct writer BATTLE_initBattleArray (1096-byte count scaling and pointer write). #809 full 43-case raw is permanently archived. NEXT bounded original initializer execution with explicit controlled allocator return and record-write boundary, then qualify record helper and actual entry. Preserve #810 preflight, #808 static screen and #807 placement/#803/#804 settlement. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #812 verifies eight initializer cases, two allocation failures return 0, five positive-count allocation cases stop at memset, one zero-count allocation stops at getreent. All eight requested sizes and globals match. NEXT execute native memset window with strict record-write bounds; separately label controlled clear comparator and stop before logging. Preserve original versus controlled evidence. #809 full 43-case report archived; #810 entry preflight, #811 battle-table provenance and #807 placement/#803/#804 settlement preserved. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -5040,6 +5040,49 @@
     "prior_boundary_archived": true,
     "scope": "Static direct references; only one detected direct writer; not exhaustive indirect dataflow, no initialized table or original formation claim.",
     "original_cpu_execution": false,
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
+  },
+  "native_battle_initializer_r1": {
+    "accepted_pr": 812,
+    "accepted_head": "60a4aa688ced998b943b5444fe423569e53632e0",
+    "accepted_merge": "0dd0524c5f492cdd45c564dc9d66954bad34e131",
+    "runs": [
+      49221401284,
+      49221401286
+    ],
+    "job": 151423626544,
+    "artifact": {
+      "id": 16721540368,
+      "zip_bytes": 4260,
+      "zip_sha256": "9143ecfee3f6752ef552cd408d54ca9b568fecb0559e4b51554ed5c5e9269993",
+      "crc_verified": true,
+      "raw_bytes": 28844,
+      "raw_sha256": "943e060052222c22c6887ffbc2554df378bb7087ae56ecf0e9b06802836df775",
+      "raw_git_blob_identity": "13b556bf5871d94f41c0c47c0a93eb0c76b1a926",
+      "full_raw_committed": false
+    },
+    "cases": 8,
+    "allocation_failures_normal_return_zero": 2,
+    "positive_count_success_stops_at_memset": 5,
+    "zero_count_success_stops_at_getreent": 1,
+    "matching_size_and_global_writes": 8,
+    "original_clear_calls_completed": 0,
+    "allocator_controlled": true,
+    "original_allocator_verified": false,
+    "original_initializer_success_return_verified": false,
+    "original_clear": {
+      "name": "memset",
+      "address": 5615456,
+      "call_site": 5337576,
+      "return_site": 5337581,
+      "record_length": 1096,
+      "fill": 0
+    },
+    "scope": "Original initializer and controlled allocation return; no native clear or logging continuation executed. Actual allocation not verified.",
     "original_formation_verified": false,
     "automatic_entry_verified": false,
     "native_action_code": null,
