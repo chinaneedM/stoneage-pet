@@ -7,8 +7,12 @@
 在仓库根目录运行以下命令，生成可离线打开的中文对照页。它只读取已归档的结果，切换记录不会重新结算或写入存档。
 
 ```sh
-python3 tools/pet_settlement_review.py --html > pet-settlement-review.html
+python3 tools/pet_settlement_review.py --html --delivery > pet-settlement-review.html
 ```
+
+[结算通知实测 #803](https://github.com/chinaneedM/stoneage-pet/pull/803)覆盖这组流程全部 8 次经验结算和 5 个读档节点。两个共享版本分别关闭和开启观察器对跑，同一版本内核对回合生命与经验、逐次结算、15 次写档和 23 次读档。重复通知、取消后及读档后送达的通知均未追加结算。该检查没有模拟重复提交战斗指令，也没有验证断电恢复。复验使用普通 Python 启动，省略 `--delivery` 可生成原四场对照页。
+
+[两条转生路径的记录](evidence/source-screen/recovered25-settlement-delivery-r2.json)均在第二战升至 2 级，生命上限分别为 30 和 29。增量表列出内部数值。受控输入和结果须分开保存，不能仅用图号合并个体状态。
 
 前两条记录各自从同一存档开始，后两条是连续两战。两次攻击的事件内容可以完全一致，第二次却刚好升级。核对时保留各自的来源和场次。页面已通过 Chrome 离线检查。新版桌面预览另用合成画面验证了换栏和取消计时，尚未用私人资源重跑。
 
