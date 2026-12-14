@@ -138,5 +138,68 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
             decide_default_entry(d,observation=PetEntryObservation(p,1,False,3),
                                  record=EntryRecordObservation(0,1,0))
 
+    def test_admitted_pet_executes_real_rounds_and_terminal_settlement(self):
+        from tools.stoneage_battle_round_model import (
+            BATTLE_COM_ATTACK,BATTLE_COM_WAIT,BattleCommand,BattleCombatProfile,OrdinaryAttackRolls,
+        )
+        from tools.stoneage_battle_state_model import resolve_persistent_ordinary_round,FINISHED,PLAYER_WIN
+        from tools.stoneage_singleplayer_domain import PetGrowthState
+        from tools.stoneage_singleplayer_runtime import SinglePlayerHistoricalRuntime
+        from tools.stoneage_singleplayer_world import HistoricalWorldTopology,HistoricalMapDefinition
+
+        d,req,enemy=fixture()
+        slot=PetSlot(2)
+        pet=replace(d.persistent.pets[slot],
+            growth=PetGrowthState(4,0x12131516,1800,1900,2100,2200,0))
+        d.persistent.pets[slot]=pet
+        enemy=replace(enemy,hp=300,max_hp=300,attack=55,reward_exp=100)
+        start=start_default_entry_battle(d,req,enemies=(enemy,),
+            base_slots={"player":0,enemy.participant_id:10},local_pet_position=5,
+            observation=PetEntryObservation(pet,1,False,2),record=EntryRecordObservation(0,1,0))
+        state=start.state
+        pid="pet:2"
+        eid=enemy.participant_id
+        ids=("player",pid,eid)
+        profiles={i:BattleCombatProfile(fixed_dex=100,fixed_luck=0,earth=0,water=0,fire=0,wind=0) for i in ids}
+        rolls=OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,damage_roll=0)
+        first=resolve_persistent_ordinary_round(state,
+            commands={"player":BattleCommand(BATTLE_COM_WAIT),
+                      pid:BattleCommand(BATTLE_COM_ATTACK,10),
+                      eid:BattleCommand(BATTLE_COM_ATTACK,5)},
+            initiative_random_subtracts={i:0 for i in ids},profiles=profiles,
+            attack_rolls={pid:rolls,eid:rolls},defense_profile="newpower_70pct",
+            tie_break_order=ids).after
+        self.assertEqual(first.turn,1)
+        self.assertGreater(first.hp_by_participant_id[eid],0)
+        self.assertLess(first.hp_by_participant_id[eid],300)
+        self.assertGreater(first.hp_by_participant_id[pid],0)
+        self.assertLess(first.hp_by_participant_id[pid],60)
+        self.assertEqual(d.persistent.pets[slot].state["hp"],60)
+        pet_hp=first.hp_by_participant_id[pid]
+        state=first
+        for _ in range(12):
+            if state.phase==FINISHED:
+                break
+            state=resolve_persistent_ordinary_round(state,
+                commands={"player":BattleCommand(BATTLE_COM_ATTACK,10),
+                          pid:BattleCommand(BATTLE_COM_WAIT),eid:BattleCommand(BATTLE_COM_WAIT)},
+                initiative_random_subtracts={i:0 for i in ids},profiles=profiles,
+                attack_rolls={"player":rolls},defense_profile="newpower_70pct",
+                tie_break_order=ids).after
+        self.assertEqual(state.phase,FINISHED)
+        self.assertEqual(state.result,PLAYER_WIN)
+        self.assertGreater(state.turn,1)
+        self.assertEqual(state.hp_by_participant_id[pid],pet_hp)
+        runtime=SinglePlayerHistoricalRuntime(d,HistoricalWorldTopology(
+            maps={2000:HistoricalMapDefinition(2000,30,30)}))
+        result=runtime.finish_persistent_battle_without_level_crossing(state)
+        self.assertEqual(result.result,PLAYER_WIN)
+        self.assertEqual(d.persistent.pets[slot].state["hp"],pet_hp)
+        self.assertEqual(d.persistent.default_pet_slot,slot)
+        self.assertEqual(d.persistent.character.fields["exp"],state.pending_exp_by_participant_id["player"])
+        self.assertGreater(d.persistent.character.fields["exp"],0)
+        with self.assertRaisesRegex(ValueError,"already settled"):
+            runtime.finish_persistent_battle_without_level_crossing(state)
+
 if __name__=="__main__":
     unittest.main()

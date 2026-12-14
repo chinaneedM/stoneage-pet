@@ -1042,14 +1042,8 @@ jobs:
           test "$(git hash-object evidence/source-screen/recovered25-entry-tail-r1.json)" = 649f98e20375c103c0b3065cbcd09279d7d0e4ea
           cmp evidence/source-screen/recovered25-entry-tail-r1.json /tmp/derived/pet-entry-tail.json
           test "$(sha256sum /tmp/derived/pet-default-entry-composition.json | awk '{print $1}')" = 859c7adcd9fba480b674277b301b9fc62202ef5ca6577e8b4785ba6b9ed6ffbb
-          python3 - <<'PY'
-          import base64
-          from pathlib import Path
-          raw=Path('/tmp/derived/pet-default-entry-composition.json').read_bytes()
-          enc=base64.b64encode(raw).decode('ascii')
-          for i in range(0,len(enc),768):
-              print('PET_DEFAULT_ENTRY_COMPOSITION_ARCHIVE',i//768,enc[i:i+768])
-          PY
+          test "$(git hash-object evidence/source-screen/recovered25-default-entry-composition-r1.json)" = 4f6cd519eacb9c362abf232db241ff7e044f1f15
+          cmp evidence/source-screen/recovered25-default-entry-composition-r1.json /tmp/derived/pet-default-entry-composition.json
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance"
           export PET_DEFAULT_ENTRY_WITNESS=/tmp/derived/pet-default-entry-composition.json
           export PET_DIRECT_ENTRY_WITNESS=/tmp/derived/pet-entry-tail.json
