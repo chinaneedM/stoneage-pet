@@ -438,6 +438,10 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
             pass
         else:
             raise AssertionError("read-only preview allowed save write")
+        if desktop_preview_check:
+            from tools.pet_saved_selector_acceptance import verify_saved_selector
+            verify_saved_selector(selector,selected_index)
+            print("PET_SAVED_SELECTOR_GUI|explicit_slot=1|explicit_sequence=1|actual_pixels=1|switch_closes=1|child_reopens=1|save_unchanged=1")
         selector.assert_unchanged()
         assert save_file.read_bytes()==grown_bytes
         print("PET_SAVED_ROSTER_PREVIEW|real_disk_load=1|owned_slot=1|explicit_choice=1|compatible_metadata=1|invalid_refused=1|save_write_refused=1|framebuffer_equal=1")
