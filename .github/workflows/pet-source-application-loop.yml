@@ -13,6 +13,8 @@ on:
       - 'tools/pet_source_window_acceptance.py'
       - 'tools/pet_saved_roster_preview.py'
       - 'tools/pet_compatible_playback.py'
+      - 'tools/pet_compatible_action_catalog.py'
+      - 'tests/test_pet_compatible_action_catalog.py'
       - 'tools/pet_missing_compatible_batch.py'
       - 'tests/test_pet_missing_compatible_batch.py'
       - 'tests/test_pet_compatible_playback.py'
@@ -128,6 +130,8 @@ jobs:
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
       - name: Check compatible preview adapter
         run: PYTHONPATH=. /usr/bin/python3 tests/test_pet_compatible_playback.py -v
+      - name: Check explicit compatible action catalog
+        run: PYTHONPATH=. /usr/bin/python3 tests/test_pet_compatible_action_catalog.py -v
       - name: Check missing compatible package inventory
         run: PYTHONPATH=. /usr/bin/python3 tests/test_pet_missing_compatible_batch.py -v
       - name: Verify source-backed PET application loop

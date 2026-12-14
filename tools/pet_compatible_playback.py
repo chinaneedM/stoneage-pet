@@ -12,8 +12,10 @@ from tools.pet_indexed_framebuffer_preview import FramebufferPlayback,rgba_png
 
 
 @contextmanager
-def compatible_providers(directory):
+def compatible_providers(directory,*,allow_bounded=False):
     """Open only owner-supplied packages, without downloading or writing assets."""
+    if type(allow_bounded) is not bool:
+        raise ValueError("explicit boolean bounded policy required")
     if directory is None:
         yield {}
         return
@@ -28,7 +30,7 @@ def compatible_providers(directory):
         if tw.is_file():
             providers["tw10"]=stack.enter_context(R123Assets(tw))
         # Late provider verifies exact receipt/package when a group is requested.
-        providers["hf74"]=stack.enter_context(LateMotionAssets(root,color_preview=True))
+        providers["hf74"]=stack.enter_context(LateMotionAssets(root,color_preview=True,allow_bounded=allow_bounded))
         yield providers
 
 
@@ -42,12 +44,17 @@ class CompatiblePlan:
 
 
 class CompatiblePlayback(FramebufferPlayback):
-    def __init__(self,assets,*,slot,option,policy):
+    def __init__(self,assets,*,slot,option,policy,allow_bounded=False):
+        if type(allow_bounded) is not bool:
+            raise ValueError("explicit boolean bounded policy required")
         self.assets=assets
         self.binding=assets.sequence_for_slot(slot=slot,**option)
         b=self.binding
-        if b["scope"] not in ("FULL_TW10_SOURCE_SEQUENCE","TW85_STRICT_CANDIDATE_COLOR_SEQUENCE"):
-            raise ValueError("strict drawable compatible sample required")
+        admitted=("FULL_TW10_SOURCE_SEQUENCE","TW85_STRICT_CANDIDATE_COLOR_SEQUENCE")
+        if allow_bounded:
+            admitted+=("TW85_BOUNDED_CANDIDATE_COLOR_SEQUENCE",)
+        if b["scope"] not in admitted:
+            raise ValueError("drawable compatible sequence requires explicit qualification")
         if b["original_timing_verified"] or b["original_palette_verified"] or not b["paths"]:
             raise ValueError("unexpected compatible sample qualification")
         plan=CompatiblePlan(tuple(b["paths"]),slot,b["source"],b["source_id"],b["scope"])
@@ -68,7 +75,9 @@ class CompatiblePlayback(FramebufferPlayback):
         y=(canvas.height-image.height)//2
         canvas.alpha_composite(image,(x,y))
         rgba=canvas.tobytes()
-        event={"grade":"compatible_strict_preview","source":self.plan.source,
+        grade=("compatible_bounded_preview" if self.plan.scope=="TW85_BOUNDED_CANDIDATE_COLOR_SEQUENCE"
+               else "compatible_strict_preview")
+        event={"grade":grade,"source":self.plan.source,
                "source_id":self.plan.source_id,"scope":self.plan.scope}
         return {"index":self.index,"event":event,"rgba":rgba,
                 "png":rgba_png(rgba,self.policy),"native_render_verified":False,
