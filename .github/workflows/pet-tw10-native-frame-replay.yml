@@ -19,6 +19,7 @@ on:
       - 'tools/pet_tw10_dispatch_prelude.py'
       - 'tools/pet_tw10_command_dispatch_replay.py'
       - 'tools/pet_tw10_first_command_helper.py'
+      - 'tools/pet_tw10_reader_dispatch_join.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -185,6 +186,13 @@ jobs:
           python tools/pet_tw10_first_command_helper.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-first-command-helper-second.json
           cmp /tmp/pet-tw10-first-command-helper.json /tmp/pet-tw10-first-command-helper-second.json
           sha256sum /tmp/pet-tw10-first-command-helper.json
+      - name: Join original command reader and numeric parser without injected command
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_reader_dispatch_join.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-reader-dispatch-join.json
+          python tools/pet_tw10_reader_dispatch_join.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-reader-dispatch-join-second.json
+          cmp /tmp/pet-tw10-reader-dispatch-join.json /tmp/pet-tw10-reader-dispatch-join-second.json
+          sha256sum /tmp/pet-tw10-reader-dispatch-join.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -208,5 +216,6 @@ jobs:
             /tmp/pet-tw10-dispatch-prelude.json
             /tmp/pet-tw10-command-dispatch.json
             /tmp/pet-tw10-first-command-helper.json
+            /tmp/pet-tw10-reader-dispatch-join.json
           if-no-files-found: error
           retention-days: 30
