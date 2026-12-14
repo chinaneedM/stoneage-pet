@@ -103,6 +103,7 @@ class SameBundleSprites:
                 else:
                     bitmaps.add(bitmap)
         counts["pairs"]=len(pairs)
+        counts["unique_bitmaps"]=len(bitmaps)
         with self.real.open("rb") as handle:
             for bitmap in bitmaps:
                 matches=self.bitmaps.get(bitmap,())
@@ -149,11 +150,47 @@ class SameBundleSprites:
                 "group_sha256":hashlib.sha256(self.spr[start:cursor]).hexdigest(),
                 "trailing_bytes":end-cursor}
 
-    def census(self,cases):
+    @staticmethod
+    def coverage_class(row):
+        """All referenced non-sentinel indexed images, not native playback."""
+        if row["status"]!="parsed":
+            return row["status"]
+        c=row["counts"]
+        unique=c["unique_bitmaps"]
+        decoded=c.get("strict_indexed_decoded",0)
+        if not unique:
+            return "no_image_frames"
+        if decoded==unique:
+            return "all_referenced_bitmaps_decoded"
+        if decoded:
+            return "some_referenced_bitmaps_decoded"
+        return "no_referenced_bitmaps_decoded"
+
+    def coverage_routes(self,motion_index):
+        """Keep same-bundle coverage and explicit compatible options separate.
+
+        Coverage is by graphic, while every template and variant remains a
+        separate reference. No fallback selection or native action mapping.
+        """
+        cases,refs=motion_index
+        graphics={g for _,_,g in cases}
+        rows={}
+        for graphic in sorted(graphics):
+            local=self.inspect(graphic)
+            status=self.coverage_class(local)
+            options=tuple(sorted(set(refs[graphic])))
+            if not options:
+                raise ValueError("missing explicit motion fallback options")
+            rows[graphic]={"coverage":status,"local":local,
+                "compatible_options":options,"selected_resource":None,
+                "native_playback_verified":False}
+        return rows
+
+    def census(self,cases,*,inspected=None):
         graphics={g for _,_,g in cases}
         counts=Counter()
         for graphic in sorted(graphics):
-            row=self.inspect(graphic)
+            row=self.inspect(graphic) if inspected is None else inspected[graphic]["local"]
             counts[row["status"]]+=1
             if row["status"]=="parsed":
                 c=row["counts"]

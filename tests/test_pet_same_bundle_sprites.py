@@ -53,6 +53,21 @@ class SpriteJoinTests(unittest.TestCase):
             obj.spr=obj.spr[:-1]
             self.assertEqual(obj.inspect(100001)["status"],"bad_span")
 
+    def test_coverage_routes_and_partial_decode(self):
+        with TemporaryDirectory() as root:
+            obj=self.make(root)
+            cases={(1,2,100001),(2,3,100002)}
+            refs={100001:[("tw10","test-a","fixture-hash",0)],
+                  100002:[("hf74","test-b","fixture-hash",1)]}
+            rows=obj.coverage_routes((cases,refs))
+            self.assertEqual(rows[100001]["coverage"],"all_referenced_bitmaps_decoded")
+            self.assertEqual(rows[100002]["coverage"],"absent")
+            self.assertIsNone(rows[100002]["selected_resource"])
+            self.assertEqual(rows[100002]["compatible_options"],tuple(refs[100002]))
+            obj.spr=struct.pack("<HHII",0,0,8,2)+struct.pack("<IhhH",7,0,0,0)+struct.pack("<IhhH",8,0,0,0)
+            obj.groups[100001][0]=({"offset":0,"anim_size":1},len(obj.spr))
+            self.assertEqual(obj.coverage_class(obj.inspect(100001)),"some_referenced_bitmaps_decoded")
+
     def test_sentinel_is_not_an_image(self):
         with TemporaryDirectory() as root:
             obj=self.make(root,bitmap=0xffffffff)
