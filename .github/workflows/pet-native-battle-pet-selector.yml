@@ -953,6 +953,76 @@ jobs:
           name: pet-entry-tail
           path: /tmp/derived/pet-entry-tail.json
           if-no-files-found: ignore
+      - name: Archive function-table evidence and compose original default pet entry
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-entry-functable-r1.json)" = f704d8778d9f456bf218702804f5512b750fa7de
+          cmp evidence/source-screen/recovered25-entry-functable-r1.json /tmp/derived/pet-entry-functable.json
+          test "$(sha256sum /tmp/derived/pet-entry-tail.json | awk '{print $1}')" = 818d2392e82fcebc8db0807026bd24c9991327a539672d1b6fdc50126a5e9579
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-entry-tail.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_TAIL_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-compose-only >/tmp/derived/pet-default-entry-composition.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          direct=json.loads((p/'pet-entry-tail.json').read_bytes())['cases']
+          control=json.loads(Path('evidence/source-screen/recovered25-native-entry-boundary-r1.json').read_bytes())['cases']
+          new=json.loads((p/'pet-default-entry-composition.json').read_bytes())
+          assert new['case_count']==len(new['cases'])==57
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified'] and not new['original_crt_executed']
+          success=reject=filtered=caller_returns=0
+          for k,b in new['cases'].items():
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              assert all(x[0]==2 or (x[0],x[1],x[3])==(1,96,-1) for x in b['writes']),k
+              if b['baseline_key']:
+                  a=direct[b['baseline_key']]
+                  assert b['downstream_calls']==[{'return_site':5347537,'args':b['args']}],(k,b['boundary'])
+                  assert b['downstream_returns']==[{'site':5347537,'eax':a['eax']}],(k,b['boundary'])
+                  for f in ('record_before_sha256','record_after_sha256','record_writes','slots_after','work_setter_calls','table_writes','table_returns','status_returns','copy_writes','property_after_hex'):
+                      assert b[f]==a[f],(k,f)
+                  assert [x for x in b['writes'] if x[0]==2]==a['writes'],k
+                  assert [{f:v for f,v in x.items() if f!='before'} for x in b['flag_writes']]==[{f:v for f,v in x.items() if f!='before'} for x in a['flag_writes']],k
+                  if a['eax']==0:
+                      success+=1
+                      assert b['owner_field23_after']==b['seed'] and not b['owner_clear_calls'],k
+                  else:
+                      reject+=1
+                  if b['returned']:
+                      caller_returns+=1
+                      assert not b['boundary'],k
+                  else:
+                      assert b['boundary'],(k,b['eip'])
+              else:
+                  filtered+=1
+                  assert not b['downstream_calls'] and not b['downstream_returns'],(k,b['boundary'])
+                  assert b['returned'] and not b['boundary'],k
+                  assert not b['record_writes'] and b['record_before_sha256']==b['record_after_sha256'],k
+                  assert not b['flag_writes'] and not b['table_writes'] and not b['copy_writes'],k
+                  if b['control_key']:
+                      a=control[b['control_key']]
+                      for f in ('returned','eax','writes','owner_field23_after','owner_roster'):
+                          assert b[f]==a[f],(k,f)
+              print(k,'delegated',b['downstream_returns'],'caller return',b['returned'],'code',b['eax'],'boundary',b['boundary'])
+          assert (success,reject,filtered)==(11,20,26)
+          print('delegated success/reject/filtered',success,reject,filtered,'outer returns',caller_returns,'of 31 delegated calls')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-default-entry-composition
+          path: /tmp/derived/pet-default-entry-composition.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |

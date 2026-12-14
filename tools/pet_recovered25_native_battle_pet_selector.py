@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False, entry_functable_only=False, entry_tail_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False, entry_functable_only=False, entry_tail_only=False, entry_compose_only=False):
+    entry_tail_only = entry_tail_only or entry_compose_only
     entry_functable_only = entry_functable_only or entry_tail_only
     entry_property_compat_only = entry_property_compat_only or entry_functable_only
     entry_property_copy_only = entry_property_copy_only or entry_property_compat_only
@@ -541,7 +542,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         hi, _, _ = window(a)
         windows.append((a, hi))
     entry, ride, downstream = 5347328, 5439712, 5339888
-    if entry_probe_only:
+    if entry_probe_only or entry_compose_only:
         for address, name, digest in (
             (entry, "BATTLE_PetDefaultEntry", "237aa43db888874efcc0d9ccbf62a08e8483cdd195ec8e4237e699b5b24a095c"),
             (ride, "BATTLE_getRidePet", "cc7911b03f1df73d950a7c4e8a303d986375a0d0f003013183c4624b4cd90013"),
@@ -672,6 +673,15 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             raise ValueError("connection dependency differs")
         connection_static=static(connection_address)
         connection_static["instructions"]=[row(i) for i in window(connection_address)[2]]
+    if entry_compose_only:
+        caller_static=static(entry)
+        caller_static["instructions"]=[row(i) for i in window(entry)[2]]
+        if caller_static["sha256"]!="237aa43db888874efcc0d9ccbf62a08e8483cdd195ec8e4237e699b5b24a095c":
+            raise ValueError("accepted default entry differs")
+        if not any(e["target"]==downstream and e["return_site"]==5347537 for e in caller_static["calls"]):
+            raise ValueError("default entry downstream call differs")
+        if not any("CHAR_setInt" in e["names"] and e["return_site"]==5347447 for e in caller_static["calls"]):
+            raise ValueError("default selection clear call differs")
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -679,7 +689,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
 
     assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
 
-    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None, new_args=None, pet54=0, record_fixture=None):
+    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None, new_args=None, pet54=0, record_fixture=None, compose_flag8=False):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -756,7 +766,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         put(sp,STOP,OWNER,slot,-1,-1,-1)
         if probe == "new-entry":
             put(pet+4+54*4,pet54)
-            put(sp,STOP,*new_args,-1,-1)
+            if entry_compose_only:
+                put(sp,STOP,OWNER,new_args[1],new_args[2],-1,-1)
+            else:
+                put(sp,STOP,*new_args,-1,-1)
         if probe == "entry":
             # The two trailing arguments are explicit sentinels; their original
             # meanings and formation mapping are not asserted by this probe.
@@ -767,7 +780,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         if entry_dirty_status_only:
             for field in dirty_fields:
                 put(pet+work+4*field,1000+field)
-            cpu.mem_write(pet+1213,b"\x81")
+            cpu.mem_write(pet+1213,b"\x80" if entry_compose_only and not compose_flag8 else b"\x81")
         if entry_property_only:
             cpu.mem_write(pet+8020,property_seed)
         if entry_functable_only:
@@ -788,8 +801,13 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         compat_calls=[]
         table_calls,table_returns,lookup_calls,lookup_returns,table_writes=[],[],[],[],[]
         active_table=False
+        downstream_calls,downstream_returns,owner_clear_calls=[],[],[]
+        active_downstream=False
         def dispatch(machine,address,size,_):
-            nonlocal active_setter, active_flag, active_status, active_copy, active_table
+            nonlocal active_setter, active_flag, active_status, active_copy, active_table, active_downstream
+            if entry_compose_only and active_downstream and address==5347537:
+                active_downstream=False
+                downstream_returns.append({"site":address,"eax":struct.unpack("<i",struct.pack("<I",machine.reg_read(UC_X86_REG_EAX)))[0]})
             if entry_functable_only and active_table and address==4388061:
                 value=machine.reg_read(UC_X86_REG_EAX)
                 if len(lookup_calls)!=len(lookup_returns)+1 or value!=0:
@@ -846,7 +864,27 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                                  "return_site":ret,"stack_args":args})
                 machine.emu_stop()
                 return
-            if entry_work_only and probe == "new-entry" and "CHAR_setWorkInt" in names.get(address, ()):
+            if entry_compose_only and address==downstream:
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),4)
+                if (ret!=5347537 or args!=list(new_args) or args[0]!=PET
+                        or active_downstream or downstream_calls or not owned or field10<=0 or compose_flag8):
+                    boundary.append({"kind":"unadmitted_default_entry_arguments","address":address,
+                                     "return_site":ret,"stack_args":args})
+                    machine.emu_stop()
+                    return
+                active_downstream=True
+                downstream_calls.append({"return_site":ret,"args":args})
+            if entry_compose_only and "CHAR_setInt" in names.get(address, ()):
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
+                if (ret!=5347447 or args[2:5]!=[OWNER,23,-1] or active_setter is not None
+                        or active_downstream or owner_clear_calls):
+                    boundary.append({"kind":"unadmitted_default_clear_arguments","address":address,
+                                     "return_site":ret,"stack_args":args})
+                    machine.emu_stop()
+                    return
+                active_setter={"return_site":ret,"actor":OWNER,"field":23,"value":-1,"offset":96}
+                owner_clear_calls.append(dict(active_setter))
+            elif entry_work_only and probe == "new-entry" and "CHAR_setWorkInt" in names.get(address, ()):
                 ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
                 direct_sites={edge["return_site"] for edge in new_entry_static["calls"]
                               if edge["target"]==address}
@@ -992,6 +1030,8 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
 
         def write(machine,access,address,size,value,_):
             if record_fixture is not None and table<=address and address+size<=table+1096:
+                if entry_compose_only and not active_downstream:
+                    raise RuntimeError("record write outside delegated entry")
                 record_writes.append({"offset":address-table,"size":size,"site":machine.reg_read(UC_X86_REG_EIP),
                                       "before":int.from_bytes(machine.mem_read(address,size),"little"),
                                       "value":value&((1<<(8*size))-1)})
@@ -1066,7 +1106,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             cpu.hook_add(UC_HOOK_MEM_INVALID,invalid)
         error=None
         try:
-            cpu.emu_start(downstream if probe == 'new-entry' else entry if probe == 'entry' else ride if probe == 'ride' else SELECTOR,STOP,count=20000)
+            cpu.emu_start(entry if entry_compose_only else downstream if probe == 'new-entry' else entry if probe == 'entry' else ride if probe == 'ride' else SELECTOR,STOP,count=20000)
         except Exception as exc:
             error=type(exc).__name__+": "+str(exc)
         eip=cpu.reg_read(UC_X86_REG_EIP)
@@ -1131,6 +1171,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 result.update(table_calls=table_calls,table_returns=table_returns,
                               lookup_calls=lookup_calls,lookup_returns=lookup_returns,
                               table_writes=table_writes,table_after=list(get(pet+9304,19)))
+            if entry_compose_only:
+                result.update(downstream_calls=downstream_calls,downstream_returns=downstream_returns,
+                              owner_clear_calls=owner_clear_calls,field10=field10,compose_flag8=compose_flag8,
+                              ride_slot=ride_slot,other_slot=other_slot)
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -1147,6 +1191,38 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                           slots_before=slots_before,slots_after=slots_after,guard_unchanged=True)
         return result
 
+    if entry_compose_only:
+        probes={}
+        def composed(key,slot,side,state=1,*,occupied=(),owned=True,field10=1,flag8=False,
+                     baseline=None,control=None,ride_slot=-1,other_slot=None):
+            states=[0,0]
+            states[side]=state
+            c=trial(slot,slot,owned,0,probe="new-entry",new_args=(PET,0,side),
+                    pet54=2,record_fixture=(states,list(occupied),1,0),
+                    field10=field10,compose_flag8=flag8,ride_slot=ride_slot,other_slot=other_slot)
+            c.update(baseline_key=baseline,control_key=control)
+            probes[key]=c
+        for slot in range(5):
+            for side in (0,1):
+                composed(f"success:{slot}:{side}",slot,side,baseline=f"kind:2:side:{side}:state:1")
+                composed(f"reject-state:{slot}:{side}",slot,side,0,baseline=f"kind:2:side:{side}:state:0")
+                composed(f"reject-full:{slot}:{side}",slot,side,occupied=[(side,i) for i in range(10)],
+                         baseline=f"occupied:2:{side}:10")
+                composed(f"flag8:{slot}:{side}",slot,side,flag8=True)
+            for value in (-1,0):
+                composed(f"unusable:{slot}:{value}",slot,0,field10=value,control=f"entry:{slot}:field10:{value}")
+            composed(f"missing:{slot}",slot,0,owned=False,control=f"entry:missing:{slot}")
+        composed("clear",-1,0,owned=False,control="entry:clear")
+        composed("distinct-ride",4,0,ride_slot=0,other_slot=0,baseline="kind:2:side:0:state:1")
+        return {"schema":"stoneage.pet.recovered25.default_entry_composition.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "prior_tail_sha256":"818d2392e82fcebc8db0807026bd24c9991327a539672d1b6fdc50126a5e9579",
+                "cases":probes,"case_count":len(probes),"caller_static":caller_static,
+                "table_seed":table_seed,"table_offset":9304,"property_seed_hex":property_seed.hex(),
+                "property_offset":8020,"work_offset":work,"stride":stride,
+                "automatic_entry_verified":False,"original_formation_verified":False,
+                "original_crt_executed":False,"official_closures":0,"npc_locked":True,
+                "scope":"Original BATTLE_PetDefaultEntry on isolated owner roster and battle record, delegated original NewEntry, explicit empty-string CRT compatibility. Controls distinguish absent/unusable and flag8 pets. No claim of full battle-start orchestration or live deployment."}
     if entry_record_only or entry_work_only:
         probes={}
         def test(key,kind,side,states,occupied=(),active=1,actor=2,battle_arg=0,work83=0):
@@ -1347,5 +1423,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-property-compat-only",action="store_true")
     modes.add_argument("--entry-functable-only",action="store_true")
     modes.add_argument("--entry-tail-only",action="store_true")
+    modes.add_argument("--entry-compose-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only,entry_functable_only=a.entry_functable_only,entry_tail_only=a.entry_tail_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only,entry_functable_only=a.entry_functable_only,entry_tail_only=a.entry_tail_only,entry_compose_only=a.entry_compose_only),sort_keys=True))
