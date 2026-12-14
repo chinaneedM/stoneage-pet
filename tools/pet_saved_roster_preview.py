@@ -1,7 +1,7 @@
 """Read-only preview of owned pets from a reconstructed runtime save.
 
 Requires the authenticated source and pinned atlas inputs. Local same-bundle
-sequences are playable; compatible cross-carrier options are metadata only.
+sequences are playable; compatible options require owner-supplied private packages.
 No automatic source selection or writes to the selected save.
 """
 import argparse
@@ -31,12 +31,18 @@ class ReadOnlySaveStore:
 
 
 class SavedRosterPreview:
-    def __init__(self,app,save_key,sprites,atlas,data,templates,motion_index):
+    def __init__(self,app,save_key,sprites,atlas,data,templates,motion_index,providers=None):
         self.session=app.continue_game(save_key)
         self.snapshot=encode_persistent_state(self.session.player_state)
         self.rows={r["slot"]:r for r in visual_roster(atlas,data,self.session.player_state,templates)}
         self.reader=SameBundleRosterPreview(sprites,atlas,data,self.session.player_state,templates)
         self.motion_index=motion_index
+        self.providers=dict(providers or {})
+        self.compatible_assets=None
+        if self.providers:
+            from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
+            self.compatible_assets=RuntimeRosterAssets(data,source_version="recovered25",
+                player=self.session.player_state,templates=templates,providers=self.providers)
 
     def slots(self):
         return tuple({"slot":slot,"default":row["default"],
@@ -68,6 +74,17 @@ class SavedRosterPreview:
         self.assert_unchanged()
         return FramebufferPlayback(self.reader,plan,policy)
 
+    def compatible_playback(self,slot,choice,*,policy):
+        from tools.pet_compatible_playback import CompatiblePlayback
+        options=self.options(slot)["compatible_metadata"]
+        if type(choice) is not int or not 0<=choice<len(options):
+            raise ValueError("explicit compatible choice outside list")
+        option=options[choice]
+        if self.compatible_assets is None or option["source"] not in self.providers:
+            raise ValueError("owner-supplied compatible resource package required")
+        self.assert_unchanged()
+        return CompatiblePlayback(self.compatible_assets,slot=slot,option=option,policy=policy)
+
     def assert_unchanged(self):
         if encode_persistent_state(self.session.player_state)!=self.snapshot:
             raise ValueError("preview changed authoritative save state")
@@ -89,6 +106,10 @@ class SavedRosterSelector:
             values=[f"栏位 {r['slot']+1} | 模板 {r['template_id']} | 模型 {r['graphic_id']}"+
                     (" | 默认参战" if r["default"] else "") for r in self.slots])
         self.slot_box.pack(padx=10,pady=4)
+        self.source_box=ttk.Combobox(root,state="readonly",values=("同来源","跨版本候选"))
+        self.source_box.current(0)
+        self.source_box.pack(padx=10,pady=4)
+        self.source_box.bind("<<ComboboxSelected>>",self.choose_slot)
         self.sequence_box=ttk.Combobox(root,state="readonly",width=70)
         self.sequence_box.pack(padx=10,pady=4)
         self.bounded=tk.BooleanVar(root,value=False)
@@ -121,10 +142,14 @@ class SavedRosterSelector:
         except (ValueError,KeyError) as exc:
             self.status.set(f"资源不可用：{exc}")
             return
-        self.sequence_box["values"]=[f"记录 {r['record_index']} | 序列 {r['sequence_index']} | "
-            f"方向 {r['direction']} | 动作 {r['action']} | {r['frame_count']} 帧"
-            for r in options["local"]]
-        self.status.set(f"同来源序列 {len(options['local'])}；跨版本候选 {len(options['compatible_metadata'])}（仅索引，未自动选用）")
+        if self.source_box.current()==1:
+            self.sequence_box["values"]=[f"{r['source']} | {r['source_id']} | 样本 {r['sequence_index']}"
+                for r in options["compatible_metadata"]]
+        else:
+            self.sequence_box["values"]=[f"记录 {r['record_index']} | 序列 {r['sequence_index']} | "
+                f"方向 {r['direction']} | 动作 {r['action']} | {r['frame_count']} 帧"
+                for r in options["local"]]
+        self.status.set(f"同来源序列 {len(options['local'])}；跨版本候选 {len(options['compatible_metadata'])}（需私有资源包，未自动选用）")
 
     def choose_sequence(self,event=None):
         self.close_child()
@@ -141,14 +166,17 @@ class SavedRosterSelector:
         top=None
         try:
             policy=PreviewPolicy(384,384,grayscale_table(),0,False,100)
-            player=self.controller.playback(self.slots[i]["slot"],j,
-                allow_bounded=self.bounded.get(),policy=policy)
+            if self.source_box.current()==1:
+                player=self.controller.compatible_playback(self.slots[i]["slot"],j,policy=policy)
+            else:
+                player=self.controller.playback(self.slots[i]["slot"],j,
+                    allow_bounded=self.bounded.get(),policy=policy)
             player.current()
             top=tk.Toplevel(self.root)
             self.child=FramebufferWindow(top,player)
             top.protocol("WM_DELETE_WINDOW",self.close_child)
             self.child.load()
-        except (ValueError,KeyError,tk.TclError) as exc:
+        except (ValueError,KeyError,OSError,tk.TclError) as exc:
             self.close_child()
             if top is not None and top.winfo_exists():
                 top.destroy()
@@ -178,6 +206,7 @@ def main():
                 "mapset","client-adrn","bootstrap","atlas-archive","same-bundle-client-root","save-root"):
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--save-key",required=True)
+    p.add_argument("--private-motion-dir",type=Path,help="Owner-supplied verified compatible packages")
     p.add_argument("--list",action="store_true",help="Read-only metadata, no display")
     a=p.parse_args()
     store=ReadOnlySaveStore(a.save_root)
@@ -189,14 +218,17 @@ def main():
     sprites=SameBundleSprites(a.same_bundle_client_root,a.client_adrn)
     atlas,data,motion_index=load_atlas(a.atlas_archive)
     app=PetApplicationFacade(LocalRuntimeSessionCoordinator(stack=stack,persistence=store))
-    controller=SavedRosterPreview(app,a.save_key,sprites,atlas,data,stack.enemybase_runtime.templates,motion_index)
-    if a.list:
-        import json
-        print(json.dumps([dict(row,options=controller.options(row["slot"])) for row in controller.slots()],
-                         ensure_ascii=False))
-    else:
-        open_selector(controller)
-    controller.assert_unchanged()
+    from tools.pet_compatible_playback import compatible_providers
+    with compatible_providers(a.private_motion_dir) as providers:
+        controller=SavedRosterPreview(app,a.save_key,sprites,atlas,data,
+            stack.enemybase_runtime.templates,motion_index,providers=providers)
+        if a.list:
+            import json
+            print(json.dumps([dict(row,options=controller.options(row["slot"])) for row in controller.slots()],
+                             ensure_ascii=False))
+        else:
+            open_selector(controller)
+        controller.assert_unchanged()
 
 
 if __name__=="__main__":
