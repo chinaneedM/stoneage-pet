@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -77,6 +77,83 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                        o.type == X86_OP_MEM and o.mem.base == X86_REG_EBP and not o.mem.index and o.mem.disp >= 8})
         return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
                 "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
+
+    if table_screen_only:
+        from capstone import CS_AC_WRITE, CS_AC_READ
+        from tools.pet_recovered25_wild_birth_preflight import sections as pe_sections
+        from tools.pet_recovered25_native_follow_callers import raw_rel32_sites
+        globals_seen = {33752080,33757840}
+        entry_address=5339888
+        base, pe_rows=pe_sections(raw)
+        pe=struct.unpack_from("<I",raw,60)[0]
+        ptr,count=struct.unpack_from("<II",raw,pe+12)
+        strings=ptr+18*count
+        data_symbols=[]
+        i=0
+        while i<count:
+            p=ptr+18*i
+            sym=raw[p:p+8]
+            if sym[:4]==bytes(4):
+                off=strings+struct.unpack_from("<I",sym,4)[0]
+                sym=raw[off:raw.index(bytes(1),off)]
+            value,section,typ,storage,aux=struct.unpack_from("<IhHBB",raw,p+8)
+            if 0<section<=len(pe_rows):
+                sec,rva,size,_,flags=pe_rows[section-1]
+                addr=base+rva+value
+                if addr in globals_seen and not flags&0x20000000:
+                    data_symbols.append({"name":sym.rstrip(bytes(1)).decode("ascii","strict"),
+                                         "address":addr,"section":sec,"storage":storage,"type":typ})
+            i+=1+aux
+        result=[]
+        skipped=[]
+        scanned=0
+        for section, bounds in sorted(starts.items()):
+            ordered=sorted(bounds)
+            for lo,hi in zip(ordered,ordered[1:]):
+                if not 0<hi-lo<=65536:
+                    skipped.append({"start":lo,"end":hi,"reason":"size"})
+                    continue
+                try:
+                    body=take(lo,hi-lo)
+                except ValueError:
+                    skipped.append({"start":lo,"end":hi,"reason":"raw section unavailable"})
+                    continue
+                global_prefilter=sorted(v for v in globals_seen if struct.pack("<I",v) in body)
+                call_prefilter=raw_rel32_sites(body,lo,{entry_address})
+                scanned+=1
+                if not global_prefilter and not call_prefilter:
+                    continue
+                ins=list(cs.disasm(body,lo))
+                refs=[]
+                calls=[]
+                for pos,op in enumerate(ins):
+                    for o in op.operands:
+                        if o.type==X86_OP_MEM and not o.mem.base and not o.mem.index and o.mem.disp in globals_seen:
+                            refs.append({"address":o.mem.disp,"read":bool(o.access&CS_AC_READ),
+                                         "write":bool(o.access&CS_AC_WRITE),"instruction":row(op),
+                                         "preceding":[row(k) for k in ins[max(0,pos-8):pos]] if o.access&CS_AC_WRITE else []})
+                    if (op.mnemonic in ("call","jmp") and op.operands and
+                        op.operands[0].type==X86_OP_IMM and op.operands[0].imm==entry_address):
+                        calls.append({"instruction":row(op),"preceding":[row(k) for k in ins[max(0,pos-12):pos]]})
+                decoded_end=ins[-1].address+ins[-1].size if ins else lo
+                result.append({"start":lo,"end":hi,"names":sorted(names[lo]),"sha256":sha256(body).hexdigest(),
+                               "decoded_end":decoded_end,"global_prefilter":global_prefilter,
+                               "call_prefilter":sorted(call_prefilter),"global_refs":refs,"entry_edges":calls})
+        # The entry routine itself must corroborate the prior exact source.
+        self_rows=[w for w in result if w["start"]==entry_address]
+        if len(self_rows)!=1 or self_rows[0]["sha256"]!="01533fa55154aac781eca6c42283f14749e88342aa6177449ceb14c3bbe0086a":
+            raise ValueError("entry lineage mismatch")
+        if {r["address"] for r in self_rows[0]["global_refs"]}!=globals_seen:
+            raise ValueError("entry global reference mismatch")
+        return {"schema":"stoneage.pet.recovered25.native_battle_table_screen.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "data_symbols":data_symbols,"windows":result,"scanned_windows":scanned,
+                "skipped_windows":skipped,"globals":sorted(globals_seen),"entry_address":entry_address,
+                "prior_entry_sha256":"b0ba95f61ba50271086daeff35f0fb617469f85bf22e01548af3f9616a5f065c",
+                "scope":"Bounded direct absolute global references and relative entry call candidates; linear decode and local operands only. Not exhaustive dataflow or initialized battle table.",
+                "original_cpu_execution":False,"automatic_entry_verified":False,
+                "original_formation_verified":False,"native_action_code":None,
+                "official_closures":0,"npc_locked":True}
 
     if entry_screen_only:
         # Same exact preserved carrier and existing screen, not a later header
@@ -379,5 +456,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-screen-only",action="store_true")
     modes.add_argument("--entry-probe-only",action="store_true")
     modes.add_argument("--new-entry-probe-only",action="store_true")
+    modes.add_argument("--table-screen-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only),sort_keys=True))
