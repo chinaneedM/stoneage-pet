@@ -230,6 +230,7 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         RANK_ROLL_RANGES[pet.growth.pet_rank][0])
     attack=OrdinaryAttackRolls(critical_roll_1_10000=10000,dodge_roll_1_10000=10000,
         damage_roll=0,minimum_damage_roll_0_1=1)
+    attack_handoffs=0
     for number in range(1,battle_count+1):
         route=route[::-1]
         actor=current.player_state.pets[slot]
@@ -245,6 +246,7 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         battle_profiles={"player":profiles["player"],pid:profiles[target.participant_id],
                          eid:profiles[target.participant_id]}
         for _ in range(enemy.hp):
+            previous_context=ctx
             ctx,result=coordinator.resolve_persistent_attack_wait_round(ctx,
                 commands={"player":BattleCommand(BATTLE_COM_WAIT),
                           pid:BattleCommand(BATTLE_COM_ATTACK,command2=15),
@@ -252,6 +254,26 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
                 initiative_random_subtracts=dict.fromkeys(battle_profiles,0),
                 profiles=battle_profiles,attack_rolls={pid:attack},
                 defense_profile="newpower_70pct",tie_break_order=("player",pid,eid))
+            handoffs=app.observe_owned_attacks(previous_context,ctx,result)
+            eligible=[(i,e) for i,e in enumerate(result.round.events)
+                      if e.participant_id==pid and e.command1==BATTLE_COM_ATTACK
+                      and e.result=="normal" and not e.is_counter and not e.is_combo]
+            assert len(handoffs)==len(eligible)
+            for handoff,(i,event) in zip(handoffs,eligible,strict=True):
+                assert (handoff.sequence,handoff.participant_id,handoff.owner_slot,
+                        handoff.battle_slot,handoff.template_id,handoff.variant_id,
+                        handoff.graphic_id,handoff.target_slot,handoff.damage)==(
+                        i,pid,0,5,actor.template_id.value,actor.variant_id.value,
+                        actor.state["graphic_id"],event.resolved_target_slot,event.damage)
+                assert handoff.native_action_code is None and handoff.native_direction is None
+                assert not handoff.native_action_mapping_verified
+                attack_handoffs+=1
+            try:
+                app.observe_owned_attacks(ctx,ctx,result)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("resolved context reused as pre-round authority")
             if result.after.phase=="finished":
                 break
         assert result.after.result=="victory"
@@ -263,6 +285,8 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert encode_persistent_state(current.player_state)==before
         assert trained.player_position==route[2] and trained.player_state.default_pet_slot==slot
         current=trained
+    assert attack_handoffs>0
+    print("PET_OWNED_ATTACK_HANDOFF|actual_round=1|owner_slot_distinct=1|identity_bound=1|stale_context_refused=1|native_action_unmapped=1|save_unchanged=1")
     grown=current.player_state.pets[slot]
     assert (grown.state["level"],grown.state["exp"])==(expected_level,expected_exp)
     assert grown.state["max_exp"]==stack.exp_runtime.threshold(expected_level)

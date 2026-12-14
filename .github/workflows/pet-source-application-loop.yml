@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/pet_source_application_smoke.py'
       - 'tools/pet_application_facade.py'
+      - 'tools/pet_battle_visual_handoff.py'
+      - 'tests/test_pet_battle_visual_handoff.py'
       - 'tools/pet_source_visual_bridge.py'
       - 'tools/pet_same_bundle_sprites.py'
       - 'tools/pet_same_bundle_roster_preview.py'
@@ -130,6 +132,8 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Check battle actor identity and refusal controls
+        run: PYTHONPATH=. python3 tests/test_pet_battle_visual_handoff.py -v
       - name: Check compatible preview adapter
         run: PYTHONPATH=. /usr/bin/python3 tests/test_pet_compatible_playback.py -v
       - name: Check explicit compatible action catalog
@@ -153,6 +157,7 @@ jobs:
           test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
           xvfb-run -a -s '-screen 0 1920x1080x24' /usr/bin/python3 -m tools.pet_source_application_smoke --desktop-preview-check --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --same-bundle-client-root "$(dirname "$D")" > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
+          grep -Fx 'PET_OWNED_ATTACK_HANDOFF|actual_round=1|owner_slot_distinct=1|identity_bound=1|stale_context_refused=1|native_action_unmapped=1|save_unchanged=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_VISUAL_LIFECYCLE|capture=1|selection=1|growth=1|disk_reload=1|battle_reentry=1|graphic_identity=1|atlas_candidate=1|presentation_events=1|native_action_unmapped=1|pixels_unverified=1' /tmp/pet-source-app.txt

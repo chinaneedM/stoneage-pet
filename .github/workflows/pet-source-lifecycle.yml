@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_source_lifecycle.py'
+      - 'tools/pet_battle_visual_handoff.py'
+      - 'tests/test_pet_battle_visual_handoff.py'
       - 'tools/pet_verify_settlement_delivery.py'
       - 'tools/pet_settlement_observer.py'
       - 'tests/test_pet_delivery_probe.py'
@@ -34,6 +36,7 @@ jobs:
       - name: Check data-only delivery and negative controls
         run: |
           python3 -m unittest discover -s tests -p test_pet_delivery_probe.py -v
+          python3 -OO -m unittest discover -s tests -p test_pet_battle_visual_handoff.py -v
           python3 -OO -m unittest discover -s tests -p 'test_pet_settlement_*.py' -v
       - uses: actions/checkout@v4
         with:

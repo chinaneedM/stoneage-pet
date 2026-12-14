@@ -574,6 +574,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                     kwargs["profiles"]["pet:0"] = BattleCombatProfile(
                         fixed_dex=80,fixed_luck=0,earth=0,water=0,fire=0,wind=0)
                 ctx = coordinator.begin_persistent_group_battle(ctx,slots=slots)
+                previous_context = ctx
                 ctx,result = coordinator.resolve_persistent_attack_wait_round(ctx,
                     attack_rolls={attacker:OrdinaryAttackRolls(
                         dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
@@ -587,6 +588,18 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                         attack.target_hp_after) == (10,1,0)
                 assert attack.damage > 0
                 assert any(e.participant_id == "pet:0" for e in result.round.events) == (not mounted)
+                from tools.pet_battle_visual_handoff import owned_attack_events
+                handoffs=owned_attack_events(previous_context,ctx,result)
+                if mounted:
+                    if handoffs:
+                        raise ValueError("mounted owner attack attributed to pet")
+                else:
+                    handoff,=handoffs
+                    if (handoff.owner_slot,handoff.battle_slot,handoff.template_id,
+                        handoff.variant_id,handoff.graphic_id,handoff.target_slot,
+                        handoff.damage,handoff.native_action_code,
+                        handoff.native_action_mapping_verified)!=(0,1,113,119,100297,10,1,None,False):
+                        raise ValueError("independent attack identity differs")
                 award = result.after.pending_exp_by_participant_id["pet:0"]
                 assert award > 0
                 if mounted:
