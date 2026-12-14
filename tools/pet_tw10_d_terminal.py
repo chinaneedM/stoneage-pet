@@ -8,12 +8,13 @@ import json
 import struct
 
 from pet_tw10_d_return_trace import COMMON, follow
-from pet_tw10_dispatch_layout import ACTORS, LINKS, SLOTS, STRIDE, TABLE
+from pet_tw10_dispatch_layout import ACTORS, LINKS, SLOTS, STRIDE, TABLE, FIRST_TABLE
 from pet_tw10_native_frame_replay import BASE, STACK, Native, require
 
 RETURN_SHA = "6874298dcffb5636572c42a3d54fb1814e8e5d9ce3c863c03370688c007c836b"
 READER_CALL = 0x436763
 READER_RETURN = 0x436768
+OUTER_ENTRY = 0x436d65
 MODE = 0x465190
 LINK_ADD = 0x436f22
 NEXT_CALL = 0x436f28
@@ -110,10 +111,21 @@ def link_controls(exe):
 
 
 class TerminalAudit:
-    def __init__(self, trace):
+    def __init__(self, trace, exe):
         from pet_tw10_first_command_helper import HELPER
         from pet_tw10_reader_dispatch_join import BUFFER, SIZE
 
+        # The previous probe caught an undeclared access at the second
+        # first-level target. Pin both independent witnesses. No stack range
+        # is added, and this instruction is never executed in the D replay.
+        require(struct.unpack_from("<I", exe, FIRST_TABLE - BASE + 4)[0] == OUTER_ENTRY,
+                "first-table target changed")
+        entry = trace.describe(trace.nodes[OUTER_ENTRY][0])
+        require(entry["mnemonic"] == "mov" and entry["operands"] == [
+                {"kind": "register", "name": "edx"},
+                {"kind": "memory", "base": "esp", "index": None,
+                 "scale": 1, "displacement": 32}], "unproven caller input changed")
+        self.before_outer = {pc: node for pc, node in trace.nodes.items() if pc != OUTER_ENTRY}
         self.trace = trace
         self.buffer = BUFFER
         self.size = SIZE
@@ -141,7 +153,9 @@ class TerminalAudit:
         require(m.reg_read("EAX") == (eax | 255) and m.word(trace.cursor) == cursor + 1
                 and all(m.reg_read(k) == v for k, v in saved.items())
                 and bytes(m.u.mem_read(self.buffer, self.size)) == payload, "D terminal read/return")
-        steps, accesses, stop = follow(m, trace.nodes, trace.ranges, READER_RETURN)
+        steps, accesses, stop = follow(m, self.before_outer, trace.ranges, READER_RETURN)
+        require(stop == OUTER_ENTRY and m.reg_read("ESP") == STACK and OUTER_ENTRY not in steps,
+                f"terminal path did not reach expected outer boundary {stop:#x}")
         callee = trace.nodes[stop][3] if stop in trace.nodes else None
         require(m.word(actor + 12) == link and m.word(TABLE + 4 * slot) == actor
                 and m.word(actor + 0x124) == row["graphic"]
@@ -161,6 +175,7 @@ class TerminalAudit:
                       frontier=nodes[a][2], callee=nodes[a][3]) for a in sorted(visited)]
         receipt = dict(schema="stoneage.pet.tw10.d-terminal-and-link.r1", return_sha256=digest,
                        exe_sha256=self.trace.digest, cases=self.cases, visited_graph=graph,
+                       first_table_index=1, outer_stack_offset=32, outer_entry_executed=False,
                        separate_common_entry_controls=controls, controlled_global_and_objects=True,
                        actual_d_to_controlled_common_cases=False, full_client_executed=False,
                        original_packet_schema_verified=False, wall_clock_verified=False,

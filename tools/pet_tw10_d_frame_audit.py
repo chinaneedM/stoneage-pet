@@ -208,7 +208,7 @@ if __name__ == "__main__":
     terminal = None
     if args.terminal_report:
         from pet_tw10_d_terminal import TerminalAudit
-        terminal = TerminalAudit(trace)
+        terminal = TerminalAudit(trace, data["source/sa_3.exe"])
     result = replay(data, args.baseline.read_bytes(), after_return=terminal or trace)
     encoded = (json.dumps(result, sort_keys=True, indent=2) + "\n").encode()
     args.write.write_bytes(encoded)

@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from pet_tw10_d_return_trace import START, COMMON, validate_path, admitted, state_ranges
 from pet_tw10_dispatch_layout import ACTORS, LINKS, STRIDE, TABLE
+from pet_tw10_native_frame_replay import STACK
 
 
 class ReturnTraceTests(unittest.TestCase):
@@ -35,5 +36,5 @@ class ReturnTraceTests(unittest.TestCase):
         for address, size in ((ACTORS, STRIDE), (LINKS + 20*STRIDE, STRIDE), (TABLE+76, 4)):
             self.assertTrue(admitted(address, size, ranges))
         for address, size in ((ACTORS-1, 2), (LINKS + 21*STRIDE, 1), (0x465190, 4),
-                              (0x1000, 0), (0x1000, 5), (0x2000, -1), (TABLE+77, 4)):
+                              (STACK + 32, 4), (0x1000, 0), (0x1000, 5), (0x2000, -1), (TABLE+77, 4)):
             self.assertFalse(admitted(address, size, ranges))
