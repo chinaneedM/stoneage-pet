@@ -6,6 +6,8 @@ on:
       - 'tools/pet_tw10_native_frame_replay.py'
       - 'tools/pet_tw10_battle_object_trace.py'
       - 'tools/pet_tw10_battle_selector_handoff.py'
+      - 'tools/pet_tw10_state2_action_source.py'
+      - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
       - '.github/workflows/pet-tw10-native-frame-replay.yml'
 permissions:
@@ -29,7 +31,9 @@ jobs:
           python-version: '3.12'
       - run: pip install unicorn==2.1.4 capstone==5.0.6
       - name: Check bounded static trace controls
-        run: python -m unittest discover -s tests -p test_pet_tw10_battle_object_trace.py -v
+        run: |
+          python -m unittest discover -s tests -p test_pet_tw10_battle_object_trace.py -v
+          python -m unittest discover -s tests -p test_pet_tw10_state2_action_source.py -v
       - name: Recover admitted original disc ephemerally
         working-directory: source-recovery
         run: |
@@ -76,6 +80,13 @@ jobs:
           python tools/pet_tw10_battle_selector_handoff.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-battle-selector-handoff-second.json
           cmp /tmp/pet-tw10-battle-selector-handoff.json /tmp/pet-tw10-battle-selector-handoff-second.json
           sha256sum /tmp/pet-tw10-battle-selector-handoff.json
+      - name: Recover state 2 upstream action parameter candidates
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_state2_action_source.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-state2-action-source.json
+          python tools/pet_tw10_state2_action_source.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-state2-action-source-second.json
+          cmp /tmp/pet-tw10-state2-action-source.json /tmp/pet-tw10-state2-action-source-second.json
+          sha256sum /tmp/pet-tw10-state2-action-source.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -86,5 +97,6 @@ jobs:
             /tmp/pet-tw10-native-replay.json
             /tmp/pet-tw10-battle-object-trace.json
             /tmp/pet-tw10-battle-selector-handoff.json
+            /tmp/pet-tw10-state2-action-source.json
           if-no-files-found: error
           retention-days: 30
