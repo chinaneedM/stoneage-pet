@@ -231,6 +231,7 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
     attack=OrdinaryAttackRolls(critical_roll_1_10000=10000,dodge_roll_1_10000=10000,
         damage_roll=0,minimum_damage_roll_0_1=1)
     attack_handoffs=0
+    reviewed_round=None
     for number in range(1,battle_count+1):
         route=route[::-1]
         actor=current.player_state.pets[slot]
@@ -268,6 +269,8 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
                 assert handoff.native_action_code is None and handoff.native_direction is None
                 assert not handoff.native_action_mapping_verified
                 attack_handoffs+=1
+                if reviewed_round is None:
+                    reviewed_round=(previous_context,ctx,result,handoff.sequence)
             try:
                 app.observe_owned_attacks(ctx,ctx,result)
             except ValueError:
@@ -430,6 +433,35 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
                 lambda:preview.replace_roster(restored.player_state,templates))==len(fresh_plan.frames)
             print("PET_SOURCE_DESKTOP_WINDOW|actual_x11_pixels=1|all_sample_frames=1|timer_wrap=1|pause=1|stale_refused=1|native_render=0|screenshots_written=0")
         print("PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0")
+        # Actual prior-round event -> pre-round owned slot -> exact local SPR
+        # selection -> original indexed RD comparison. Do not infer the native
+        # animation from the attack command or choose a candidate implicitly.
+        earlier,later,round_result,event_sequence=reviewed_round
+        review=app.review_battle_round(earlier,later,round_result,sprites=same_bundle,
+            atlas=atlas,atlas_data=atlas_data,templates=templates)
+        try:
+            r=next(r for r in review.events() if r.sequence==event_sequence)
+            assert (r.owner_slot,r.battle_slot,r.graphic_id)==(0,5,ref["graphic_id"])
+            assert any(all(o[k]==choice[k] for k in choice) for o in review.options(event_sequence))
+            for seq,opt in ((-1,choice),(event_sequence,dict(choice,segment_sha256="0"*64))):
+                try:
+                    review.playback(seq,opt,policy=policy,allow_bounded=True)
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("unqualified battle comparison admitted")
+            row,round_play=review.playback(event_sequence,choice,policy=policy,allow_bounded=True)
+            assert row==r and rendered_sequence(round_play)==rendered_before
+            if desktop_preview_check:
+                from tools.pet_battle_round_window_acceptance import verify_battle_round_window
+                n=verify_battle_round_window(review,event_sequence,choice,policy,allow_bounded=True)
+                assert n==len(round_play.plan.frames)
+                print("PET_BATTLE_ROUND_SOURCE_WINDOW|actual_round=1|explicit_event=1|explicit_sequence=1|all_source_frames=1|actual_x11_pixels=1|switch_cancels=1|close_revokes=1|native_mapping=0|screenshots_written=0")
+        finally:
+            review.close()
+        assert save_file.read_bytes()==grown_bytes
+        assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
+        print("PET_BATTLE_ROUND_LOCAL_COMPARISON|actual_round=1|pre_round_roster=1|same_bundle_rd=1|framebuffer_equal=1|invalid_refused=1|save_unchanged=1|native_mapping=0")
         from tools.pet_saved_roster_preview import ReadOnlySaveStore,SavedRosterPreview
         read_only=ReadOnlySaveStore(save_root)
         readonly_app=PetApplicationFacade(LocalRuntimeSessionCoordinator(stack=stack,persistence=read_only))
