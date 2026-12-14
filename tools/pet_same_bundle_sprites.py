@@ -28,7 +28,7 @@ class SameBundleSprites:
         # Search the admitted client root, not arbitrary other deployments.
         # Index presence is independent of the corresponding SPR payload.
         candidates=[p for p in Path(client_root).rglob("*")
-                    if p.is_file() and p.name.lower()=="spr_5.bin"]
+                    if p.is_file() and p.name.lower()=="spr_4.bin"]
         self.payload_status=("present" if len(candidates)==1 else
                              "missing" if not candidates else "ambiguous")
         self.payload_matches=len(candidates)
@@ -40,6 +40,11 @@ class SameBundleSprites:
         rows,remainder=load_spreadrn(index)
         if remainder:
             raise ValueError("non-integral SPR index")
+        # Pinned inventory 78e8260e89928df76513799511d45c14a9e24dfc records
+        # spradrn_5.bin alongside spr_4.bin, not spr_5.bin. Same-bundle
+        # structural compatibility only; native file selection unproven.
+        if spr is not None:
+            authenticate(spr,5588120,"865b58860c7fe025850bf942f6ce6a5deb4464993ceeecbc20a034c99e159749")
         self.spr=spr.read_bytes() if spr is not None else None
         authenticate(Path(adrn_path),ADRN_SIZE,ADRN_SHA)
         authenticate(real,REAL_SIZE,REAL_SHA)

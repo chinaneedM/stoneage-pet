@@ -53,6 +53,13 @@ jobs:
           set -euo pipefail
           test "$(git -C .runtime-governance rev-parse HEAD)" = 21955ecf0c4f3dd07bf6037fc181114e329a77c4
           python3 -m py_compile tools/pet_source_application_smoke.py
+      - name: Verify preserved inventory pairing provenance
+        run: |
+          set -euo pipefail
+          F=.runtime-governance/research/recovered/STONEAGE-25-PRESERVED-BUNDLE-STATIC-INVENTORY-R1.txt
+          test "$(git hash-object "$F")" = 78e8260e89928df76513799511d45c14a9e24dfc
+          grep -q '865b58860c7fe025850bf942f6ce6a5deb4464993ceeecbc20a034c99e159749.*spr_4.bin' "$F"
+          grep -q '5f13c956cf013e073298ab91667d3aaa17767b26ba94d696514726950ce94de6.*spradrn_5.bin' "$F"
       - name: Check structural decoder boundaries
         run: PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance" python3 tests/test_pet_same_bundle_sprites.py -v
       - name: Install extractor
