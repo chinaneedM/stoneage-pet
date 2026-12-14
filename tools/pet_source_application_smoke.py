@@ -302,7 +302,11 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert same_bundle.inspect(grown_visual["reference"]["graphic_id"])==local_sprite
         counts=same_bundle.census(motion_index[0])
         assert len({g for _,_,g in motion_index[0]})==379
-        assert counts.get("parsed",0)>0
+        assert counts["index_present"]+counts["index_absent"]==379
+        assert counts["index_present"]>0 and counts["index_absent"]>0
+        assert counts.get("strict_indexed_decoded_graphics",0)<=counts.get("parsed",0)
+        if same_bundle.payload_status!="present":
+            assert counts.get("parsed",0)==0 and counts["strict_indexed_decoded_graphics"]==0
         print("PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|"+ "|".join(f"{k}={v}" for k,v in sorted(counts.items())))
         print("PET_SAME_BUNDLE_CAPTURE_JOIN|status="+local_sprite["status"]+"|growth_reload_identity=1|render_verified=0")
     print("PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0")

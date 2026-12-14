@@ -11,6 +11,8 @@ import struct
 
 from tools.stoneage_spr_probe import load_spreadrn, SENTINEL_BITMAP
 from tools.stoneage_tw10_resource_metadata import parse_adrn_record
+from tools.stoneage_rd_codec import decode_rd_block, parse_rd_header, RDDecodeError
+from tools.stoneage_private_scene_graphic_join_r1 import authenticate, ADRN_SIZE, ADRN_SHA, REAL_SIZE, REAL_SHA
 
 
 def unique_file(root, name):
@@ -23,21 +25,37 @@ def unique_file(root, name):
 class SameBundleSprites:
     def __init__(self,client_root,adrn_path):
         index=unique_file(client_root,"spradrn_5.bin")
-        spr=unique_file(client_root,"spr_5.bin")
+        # Search the admitted client root, not arbitrary other deployments.
+        # Index presence is independent of the corresponding SPR payload.
+        candidates=[p for p in Path(client_root).rglob("*")
+                    if p.is_file() and p.name.lower()=="spr_5.bin"]
+        self.payload_status=("present" if len(candidates)==1 else
+                             "missing" if not candidates else "ambiguous")
+        self.payload_matches=len(candidates)
+        spr=candidates[0] if len(candidates)==1 else None
+        authenticate(index,10164,"5f13c956cf013e073298ab91667d3aaa17767b26ba94d696514726950ce94de6")
         real=unique_file(client_root,"real_15.bin")
         if Path(adrn_path).resolve()!=unique_file(client_root,"adrn_15.bin").resolve():
             raise ValueError("ADRN path outside admitted client resource set")
         rows,remainder=load_spreadrn(index)
         if remainder:
             raise ValueError("non-integral SPR index")
-        self.spr=spr.read_bytes()
+        self.spr=spr.read_bytes() if spr is not None else None
+        authenticate(Path(adrn_path),ADRN_SIZE,ADRN_SHA)
+        authenticate(real,REAL_SIZE,REAL_SHA)
         self.real=real
         self.real_size=real.stat().st_size
         self.groups=defaultdict(list)
-        offsets=sorted({r["offset"] for r in rows}|{len(self.spr)})
+        assert len(rows)==847 and len({r["spr_no"] for r in rows})==841
+        offsets=sorted({r["offset"] for r in rows}|({len(self.spr)} if self.spr is not None else set()))
         ends=dict(zip(offsets,offsets[1:]))
         for row in rows:
             self.groups[row["spr_no"]].append((row,ends.get(row["offset"])))
+        # Without the sprite payload there is no frame-to-bitmap join.
+        # Do not load a 234k-row ADRN table needlessly.
+        self.bitmaps=defaultdict(list)
+        if self.spr is None:
+            return
         raw=Path(adrn_path).read_bytes()
         if len(raw)%80:
             raise ValueError("non-integral ADRN index")
@@ -52,6 +70,8 @@ class SameBundleSprites:
             return {"status":"absent"}
         if len(groups)!=1:
             return {"status":"ambiguous_group"}
+        if self.spr is None:
+            return {"status":"sprite_payload_"+self.payload_status}
         row,end=groups[0]
         cursor=row["offset"]
         start=cursor
@@ -94,6 +114,32 @@ class SameBundleSprites:
                     counts["invalid_rd_magic"]+=1
                     continue
                 counts["rd_joined"]+=1
+                # Decode only bounded original indexed images, never a guessed palette.
+                if size>16*1024*1024:
+                    counts["decode_size_limit"]+=1
+                    continue
+                handle.seek(off)
+                block=handle.read(size)
+                try:
+                    header=parse_rd_header(block)
+                    w,h=header["width_s"],header["height_s"]
+                    if w<=0 or h<=0:
+                        counts["non_image"]+=1
+                        continue
+                    if w*h>8_000_000:
+                        counts["decode_size_limit"]+=1
+                        continue
+                    if header["flag"] not in (0,1):
+                        counts["unsupported_flag"]+=1
+                        continue
+                    header,pixels=decode_rd_block(block,authoritative_block_size=size)
+                except RDDecodeError:
+                    counts["decode_rejected"]+=1
+                    continue
+                if (w,h)!=(meta["width"],meta["height"]) or len(pixels)!=w*h:
+                    counts["decode_geometry_mismatch"]+=1
+                    continue
+                counts["strict_indexed_decoded"]+=1
         return {"status":"parsed","counts":dict(counts),
                 "group_sha256":hashlib.sha256(self.spr[start:cursor]).hexdigest(),
                 "trailing_bytes":end-cursor}
@@ -108,5 +154,12 @@ class SameBundleSprites:
                 c=row["counts"]
                 counts["fully_rd_joined"]+=int(c.get("rd_joined",0)>0 and not any(
                     c.get(k,0) for k in ("unresolved","invalid_rd_span","invalid_rd_magic")))
-        assert sum(counts[k] for k in ("absent","ambiguous_group","bad_span","bad_header","bad_frames","parsed"))==len(graphics)
+        assert sum(counts[k] for k in ("absent","ambiguous_group","sprite_payload_missing",
+            "sprite_payload_ambiguous","bad_span","bad_header","bad_frames","parsed"))==len(graphics)
+        counts["index_present"]=sum(g in self.groups for g in graphics)
+        counts["index_absent"]=len(graphics)-counts["index_present"]
+        counts["sprite_payload_matches"]=self.payload_matches
+        counts["strict_indexed_decoded_graphics"]=sum(
+            self.inspect(g).get("counts",{}).get("strict_indexed_decoded",0)>0
+            for g in graphics)
         return dict(counts)
