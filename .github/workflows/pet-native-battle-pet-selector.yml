@@ -437,6 +437,40 @@ jobs:
           name: pet-native-battle-cursor
           path: /tmp/derived/pet-native-battle-cursor.json
           if-no-files-found: ignore
+      - name: Probe entry on qualified created record and test side and slot capacity
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-battle-cursor.json | awk '{print $1}')" = 62a911954e0c7053d1fb728524eb0138a7559055041809c8a7841df04dae3c0b
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-record-only >/tmp/derived/pet-native-entry-record.json
+          python3 - <<'PY'
+          import json,base64
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-entry-record.json').read_bytes())
+          assert r['case_count']==len(r['cases'])==32
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          for k,c in sorted(r['cases'].items()):
+              assert c['guard_unchanged'] and not c['pool_changed'] and not c['writes']
+              assert all(0<=w['offset']<=1096-w['size'] for w in c['record_writes'])
+              if c['returned']:
+                  assert not c['boundary'] and c['error'] is None
+              print(k,'returned',c['returned'],'eax',c['eax'],'slots',c['slots_after'],'record writes',len(c['record_writes']),'boundary',c['boundary'],'error',c['error'])
+          for k in ('inactive','invalid-actor','invalid-battle','invalid-side'):
+              c=r['cases'][k]
+              assert c['returned'] and not c['record_writes'] and c['record_before_sha256']==c['record_after_sha256'], k
+          raw=Path('/tmp/derived/pet-native-create-battle.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_CREATE_ARCHIVE_VERIFIED',i//768,enc[i:i+768])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-record
+          path: /tmp/derived/pet-native-entry-record.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
