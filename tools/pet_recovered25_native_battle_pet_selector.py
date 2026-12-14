@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False):
+    entry_work_only = entry_work_only or entry_flag_only
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -554,6 +555,15 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         # globals. No battle table allocation or initialization is invented.
         new_entry_static = static(downstream)
         new_entry_static["instructions"] = [row(i) for i in ins]
+    if entry_flag_only:
+        flag_address=4383248
+        if "CHAR_setFlg" not in names[flag_address]:
+            raise ValueError("flag helper symbol differs")
+        hi,body,ins=window(flag_address)
+        windows.append((flag_address,hi))
+        admitted_entries.add(flag_address)
+        flag_static=static(flag_address)
+        flag_static["instructions"]=[row(i) for i in ins]
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -641,8 +651,12 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         external_reads, seen_reads = [], set()
         active_setter = None
         work_calls = []
+        flag_calls, flag_writes = [], []
+        active_flag = None
         def dispatch(machine,address,size,_):
-            nonlocal active_setter
+            nonlocal active_setter, active_flag
+            if entry_flag_only and active_flag is not None and address == active_flag["return_site"]:
+                active_flag = None
             if entry_work_only and active_setter is not None and address == active_setter["return_site"]:
                 active_setter = None
             if address == STOP:
@@ -668,6 +682,14 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_flag_only and probe == "new-entry" and address == flag_address and not flag_calls:
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
+                if ret!=5341053 or args[2:5]!=[PET,1,1] or active_setter is not None or active_flag is not None:
+                    boundary.append({"kind":"unadmitted_flag_arguments","address":address,"return_site":ret,"stack_args":args})
+                    machine.emu_stop()
+                    return
+                active_flag={"return_site":ret,"actor":PET,"field":1,"value":1}
+                flag_calls.append(dict(active_flag))
             elif probe == "new-entry" and any(n in names.get(address, ()) for n in
                     ("CHAR_setWorkInt", "CHAR_setInt", "CHAR_setFlg", "BATTLE_BadStatusAllClr")):
                 ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
@@ -693,6 +715,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 return
             if POOL <= address and address+size <= POOL+pool_bytes:
                 actor, offset=divmod(address-POOL,stride)
+                if entry_flag_only and active_flag is not None:
+                    old=int.from_bytes(machine.mem_read(address,size),"little")
+                    val=value&((1<<(8*size))-1)
+                    delta=old^val
+                    if (actor!=PET or size not in (1,2,4) or offset+size>stride or flag_writes
+                            or (delta and (delta&(delta-1) or not val&delta))):
+                        boundary.append({"kind":"unadmitted_flag_write","address":address,"size":size,"before":old,"value":val})
+                        raise RuntimeError("flag setter write boundary")
+                    flag_writes.append({"actor":actor,"offset":offset,"size":size,"site":machine.reg_read(UC_X86_REG_EIP),"before":old,"value":val})
+                    return
                 if (actor in (OWNER,PET) or (probe is not None and actor==3)) and size==4:
                     signed=struct.unpack("<i",struct.pack("<I",value&0xffffffff))[0]
                     if entry_work_only and (active_setter is None or
@@ -751,6 +783,14 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 if struct.unpack_from("<i",expected,pos)[0]!=old:
                     raise ValueError("character write before value mismatch")
                 struct.pack_into("<i",expected,pos,value)
+            if entry_flag_only:
+                for change in flag_writes:
+                    pos=change["actor"]*stride+change["offset"]
+                    size=change["size"]
+                    if int.from_bytes(expected[pos:pos+size],"little")!=change["before"]:
+                        raise ValueError("flag write before value mismatch")
+                    expected[pos:pos+size]=change["value"].to_bytes(size,"little")
+                result.update(flag_setter_calls=flag_calls,flag_writes=flag_writes)
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -786,6 +826,14 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_flag_only:
+            return {"schema":"stoneage.pet.recovered25.native_entry_flag.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_work_sha256":"978879b1d6070a670ceb49cc41299dda4dfcab52b0f6d650d3078b50b4960a0b",
+                    "cases":probes,"case_count":len(probes),"flag_static":flag_static,
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"official_closures":0,"npc_locked":True,
+                    "scope":"First original direct flag setter for isolated actor, numeric field 1 value 1. One bounded actor-local bit-setting write; no inferred flag name or downstream native completion."}
         if entry_work_only:
             return {"schema":"stoneage.pet.recovered25.native_entry_work_setters.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -883,5 +931,6 @@ if __name__=="__main__":
     modes.add_argument("--battle-cursor-probe-only",action="store_true")
     modes.add_argument("--entry-record-only",action="store_true")
     modes.add_argument("--entry-work-only",action="store_true")
+    modes.add_argument("--entry-flag-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only),sort_keys=True))
