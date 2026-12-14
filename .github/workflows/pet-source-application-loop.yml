@@ -7,6 +7,7 @@ on:
       - 'tools/pet_application_facade.py'
       - 'tools/pet_source_visual_bridge.py'
       - 'tools/pet_same_bundle_sprites.py'
+      - 'tools/pet_same_bundle_roster_preview.py'
       - 'tests/test_pet_same_bundle_sprites.py'
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/stoneage_pet_offline_atlas.py'
@@ -143,3 +144,4 @@ jobs:
           grep -E '^PET_DUPLICATE_SPR_OCCURRENCES\|graphics=4\|occurrences=8\|.*\|native_choice=0$' /tmp/pet-source-app.txt
           grep -F 'PET_PARTIAL_RD_GAPS|graphics=9|' /tmp/pet-source-app.txt
           grep -E '^PET_BOUNDED_RD_DIAGNOSTICS\|graphics=9\|rejected=10\|.*\|strict_promoted=0$' /tmp/pet-source-app.txt
+          grep -Fx 'PET_SOURCE_LOCAL_FRAME_READER|owned_slot=1|explicit_sequence=1|all_sample_frames=1|growth_reload=1|stale_refused=1|native_render=0|pixels_written=0' /tmp/pet-source-app.txt
