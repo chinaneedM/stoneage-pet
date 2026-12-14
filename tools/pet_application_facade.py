@@ -6,13 +6,14 @@ formation, random values or historical species configuration.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Sequence
 
 from tools.stoneage_local_application_facade import LocalApplicationFacade
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
 from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeEncounterWalkResult
-from tools.stoneage_singleplayer_domain import EncounterRolls, MapPosition
+from tools.stoneage_singleplayer_domain import EncounterRolls, MapPosition, PetActor, PetSlot
+from tools.stoneage_singleplayer_persistence import decode_persistent_state, encode_persistent_state
 from tools.stoneage_map_collision_model import DynamicOccupant
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.pet_default_entry_runtime import (
@@ -44,8 +45,54 @@ class PetApplicationStep:
         return self.movement.session
 
 
+@dataclass(frozen=True)
+class PetSelectionResult:
+    session: LocalRuntimeSessionState
+    accepted: bool
+    reason: str
+
+
 class PetApplicationFacade(LocalApplicationFacade):
     """Explicit move/encounter command for the local reconstructed reference."""
+
+    def select_default_pet(
+        self, session: LocalRuntimeSessionState, *, slot: PetSlot | None,
+        battle_work0: int, actor: PetActor | None = None, flag8: bool | None = None,
+    ) -> PetSelectionResult:
+        """Bounded recovered25 selector semantics, not native UI delivery.
+
+        R2 witness: 54bf58948d4a2d97ab0bc501ab8e8d022c9877f5.
+        Only observed battle-work values 0/1 admitted. Flag8 is an explicit
+        observation, not inferred from HP, status counters or slot identity.
+        The flag8 rejection is supported by the static branch, not a replay
+        of the true-flag selector case. Local invalid inputs raise, rather
+        than claiming an original native invalid-index return.
+        """
+        if not isinstance(session, LocalRuntimeSessionState):
+            raise TypeError("authoritative local session required")
+        if type(battle_work0) is not int or battle_work0 not in (0, 1):
+            raise ValueError("explicit admitted battle-work observation required")
+        if slot is not None and type(slot) is not PetSlot:
+            raise ValueError("selection requires PetSlot or None")
+        if battle_work0 == 1:
+            return PetSelectionResult(session, False, "battle_active")
+        if slot is None:
+            if actor is not None or flag8 is not None:
+                raise ValueError("clear does not inspect a pet")
+        else:
+            owned = session.player_state.pets.get(slot)
+            if owned is None:
+                if actor is not None or flag8 is not None:
+                    raise ValueError("observation for absent pet")
+                return PetSelectionResult(session, False, "missing")
+            if owned.slot != slot or actor is not owned or type(flag8) is not bool:
+                raise ValueError("exact selected actor and flag observation required")
+            if flag8:
+                return PetSelectionResult(session, False, "flag8")
+        snapshot = decode_persistent_state(encode_persistent_state(session.player_state))
+        snapshot.default_pet_slot = slot
+        return PetSelectionResult(replace(session, player_state=snapshot), True,
+                                  "cleared" if slot is None else "selected")
 
     def move_with_pet_encounter(
         self, session: LocalRuntimeSessionState, *,
