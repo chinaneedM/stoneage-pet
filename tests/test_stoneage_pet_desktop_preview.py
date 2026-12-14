@@ -281,5 +281,122 @@ class SourceEventTests(unittest.TestCase):
         finally:
             root.destroy()
 
+
+class TraceIsolationTests(unittest.TestCase):
+    """Two legitimate slots share the same model. No real asset is needed."""
+    def setUp(self):
+        from stoneage_pet_roster_preview_assets import RuntimeRosterAssets
+
+        class Roster(RuntimeRosterAssets):
+            def replace_roster(self, player, templates):
+                self.revision += 1
+                self._rows = {i: dict(slot=i, name=f"pet {i}", level=1, default=False,
+                                      reference=dict(graphic_id=900, template_id=7, variant_id=11))
+                              for i in (0, 2)}
+
+        class Provider:
+            reject = False
+
+            def runtime_sequence(self, atlas, ref, **args):
+                return dict(args, graphic=ref["graphic_id"], duration_raw=32, action=0,
+                            direction=0, scope="FULL_TW10_SOURCE_SEQUENCE", paths=["a", "b"])
+
+            def event_frames(self, plan):
+                if self.reject:
+                    raise ValueError("unqualified")
+                return ((110, 0, 0, 0), (111, 0, 0, 0))
+
+            def read_frame(self, plan, index):
+                return png((10, 10, 10))
+
+        self.provider = Provider()
+        self.assets = Roster({}, source_version="synthetic", player=None, templates={},
+                             providers={"tw10": self.provider})
+        self.binding = dict(source="tw10", source_id="fixture", spr_sha256="b"*64, sequence_index=0)
+
+    def plan(self, slot):
+        return self.assets.sequence_for_slot(slot=slot, **self.binding)
+
+    def test_real_tk_selection_clear_refresh_and_refusal(self):
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        bindings = {slot: self.binding for slot in (0, 2)}
+        panel = RosterDesktopPreview(root, self.assets, bindings, zoom=1, tw10_tick_ms=5)
+        panel.select_slot(0)
+        panel.play_attack_events()
+        root.after(120, root.quit)
+        root.mainloop()
+        self.assertEqual(panel.event_trace[-1]["kind"], "complete")
+        panel.select_slot(2)
+        self.assertEqual(panel.plan["roster"]["slot"], 2)
+        self.assertEqual(panel.event_trace, [])
+        panel.play_attack_events()
+        root.after(120, root.quit)
+        root.mainloop()
+        self.assertEqual(panel.event_trace[-1]["kind"], "complete")
+        self.provider.reject = True
+        panel.play_attack_events()
+        self.assertIn("refused", panel.info.get())
+        self.assertEqual(panel.event_trace, [])
+        self.provider.reject = False
+        panel.play_attack_events()
+        panel.refresh_roster(None, {}, bindings)
+        root.after(80, root.quit)
+        root.mainloop()
+        self.assertEqual(panel.event_trace, [])
+        self.assertIsNone(panel._pending)
+        self.assertIsNone(panel.plan)
+
+    def test_late_and_duplicate_callbacks_cannot_advance_another_run(self):
+        # Deliberately deliver callbacks out of order even after cancellation.
+        from functools import partial
+        from unittest.mock import Mock
+        panel = DesktopPreview.__new__(DesktopPreview)
+        panel.assets, panel.preview_ms, panel.tw10_tick_ms = self.assets, 50, 1
+        panel._event_cursor = panel._event_plan = panel._pending = None
+        panel.displayed = 0
+        panel.event_trace = []
+        panel.root, panel.canvas, panel.info, panel.sequence_text = (Mock() for _ in range(4))
+        panel.item = 0
+        panel._decode = Mock(return_value="photo")
+        panel.info.get.return_value = ""
+        panel.root.after.side_effect = lambda ms, fn, *args: partial(fn, *args)
+        supplied = self.plan(0)
+        panel.load(supplied)
+        panel.play()
+        old_loop = panel._pending
+        panel.play_attack_events()
+        old_event = panel._pending
+        panel.pause()
+        self.assertEqual(len(panel.event_trace), 1)
+        panel.load(self.plan(2))
+        panel.play_attack_events()
+        first = panel._pending
+        old_loop()
+        old_event()
+        self.assertIs(panel._pending, first)
+        self.assertEqual(len(panel.event_trace), 1)
+        first()
+        last = panel._pending
+        first()
+        self.assertIs(panel._pending, last)
+        self.assertEqual(len(panel.event_trace), 2)
+        last()
+        last()
+        self.assertEqual([e["kind"] for e in panel.event_trace], ["frame", "frame", "complete"])
+        panel.load(supplied)
+        panel.play_attack_events()
+        supplied["roster"].update(self.plan(2)["roster"])
+        self.assertEqual(panel.plan["roster"]["slot"], 0)
+        panel._pending()
+        # A valid second binding must not relabel a running first-slot trace.
+        panel.plan["roster"].update(self.plan(2)["roster"])
+        panel._pending()
+        self.assertIsNone(panel._pending)
+        self.assertIsNone(panel.plan)
+        self.assertEqual(panel.event_trace, [])
+        self.assertIn("source changed", panel.info.set.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()
