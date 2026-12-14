@@ -99,6 +99,9 @@ jobs:
           A="$(find /tmp/sa25/out -type f -iname 'adrn_15.bin' -print -quit)"
           test -n "$D"; test -n "$N"; test -n "$G"; test -n "$C"; test -n "$S"; test -n "$M"; test -n "$A"
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance"
-          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap .runtime-governance/game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json > /tmp/pet-source-app.txt
+          # Shared topology/evidence loaders resolve paths relative to governance.
+          cd "$GITHUB_WORKSPACE/.runtime-governance"
+          test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
+          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
