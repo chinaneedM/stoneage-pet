@@ -15,7 +15,7 @@ from types import MappingProxyType
 
 import test_stoneage_local_runtime_session_coordinator as fixture
 import test_stoneage_singleplayer_battle as actors
-from tools.stoneage_battle_state_model import selected_default_pet_participant_id
+from tools.stoneage_battle_state_model import active_participants, selected_default_pet_participant_id
 from tools.stoneage_local_runtime_core import encode_local_runtime_session
 from tools.stoneage_singleplayer_battle import BattleOutcome, apply_battle_outcome, begin_battle
 from tools.stoneage_singleplayer_domain import PetSlot
@@ -204,9 +204,69 @@ def reassignment():
     return results
 
 
+def boundaries(case):
+    """Separate explicit placement, default validation and action eligibility."""
+    state, ctx = make_context(case, default=4, allies=(4,), ride=2)
+    source = encode_local_runtime_session(state)
+    c = case.coordinator
+    enemy = ctx.battle.enemies[0].participant_id
+    # Select the same owned pet at two explicit positions. These are test
+    # inputs, never a claim that a source automatically places it at either.
+    valid = {"player": 0, "pet:4": 1, enemy: 10}
+    for pos in (1, 5, 9):
+        mapping = {**valid, "pet:4": pos}
+        ready = c.begin_persistent_group_battle(ctx, slots=mapping).persistent_battle_state
+        mapping["pet:4"] = -1
+        check(ready.slots["pet:4"] == pos and selected_default_pet_participant_id(ready) == "pet:4",
+              "default identity moved with placement")
+    checks = {}
+    for name, mapping in (
+            ("false_player", {**valid, "player": False}), ("true_ally", {**valid, "pet:4": True}),
+            ("fraction", {**valid, "pet:4": 1.9}), ("text", {**valid, enemy: "10"}),
+            ("swapped_side", {**valid, enemy: 8}), ("overlap", {**valid, "pet:4": 0}),
+            ("extra_mount", {**valid, "pet:2": 2}), ("missing_ally", {"player": 0, enemy: 10})):
+        try:
+            c.begin_persistent_group_battle(ctx, slots=mapping)
+        except ValueError:
+            checks[name] = "refused"
+        else:
+            raise ValueError("invalid formation admitted: " + name)
+    check(encode_local_runtime_session(state) == source, "placement changed source")
+    # Controlled zero-HP observation: the second model-identical pet (slot 2)
+    # must never silently substitute for the selected slot 4.
+    state.player_state.pets[PetSlot(4)] = replace(state.player_state.pets[PetSlot(4)],
+        state=MappingProxyType(dict(state.player_state.pets[PetSlot(4)].state, hp=0)))
+    group = case.stack.request_encounter_group(state, group_roll=0)
+    original = encode_local_runtime_session(state)
+    zero = c.start_group_battle(state, group, entry_count_roll=1, selection_rolls=(0,),
+        birth_rolls=(fixture.EnemyBirthRolls(level_roll=1, birth_offsets=(0, 0, 0, 0),
+            spawn_allocation_rolls=(0, 1, 2, 3, 0, 1, 2, 3, 0, 1)),), allied_pet_slots=(4,))
+    zero = c.begin_persistent_group_battle(zero, slots=valid)
+    s = zero.persistent_battle_state
+    check(s.hp_by_participant_id["pet:4"] == 0 and "pet:2" not in s.slots, "unexpected substitute")
+    active = tuple(a.participant_id for a in active_participants(s))
+    check(set(active) == {"player", enemy}, "zero-HP actor incorrectly active")
+    _, outcome = c.resolve_persistent_attack_wait_round(zero,
+        commands={k: fixture.BattleCommand(fixture.BATTLE_COM_WAIT) for k in active},
+        profiles={k: fixture.BattleCombatProfile(fixed_dex=60, fixed_luck=0,
+            earth=0, water=0, fire=0, wind=0) for k in active},
+        initiative_random_subtracts={k: 0 for k in active}, attack_rolls={},
+        tie_break_order=active, defense_profile="newpower_70pct")
+    pet_events = [(e.participant_id, e.result) for e in outcome.round.events
+                  if e.participant_id.startswith("pet:")]
+    check(not any(pid != "pet:4" or result == "wait" for pid, result in pet_events),
+          "inactive pet or its substitute received a normal wait event")
+    check(encode_local_runtime_session(state) == original, "inactive case mutated source")
+    return dict(explicit_positions=[1, 5, 9], default_owned_slot=4, distinct_mount=2, invalid=checks,
+                zero_hp=dict(before_default=selected_default_pet_participant_id(s),
+                             after_default=selected_default_pet_participant_id(outcome.after),
+                             active_ids=active, pet_events=pet_events, fallback_to_slot2=False))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--head", required=True)
+    parser.add_argument("--boundaries", action="store_true")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     check(subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == args.head,
@@ -218,6 +278,8 @@ def main():
                 synthetic=True, actual_game=False, automatic_selection_verified=False,
                 native_action_code=None, role_matrix=role_matrix(case),
                 coerced_inputs=input_controls(case), reassignment=reassignment())
+    if args.boundaries:
+        data["boundaries"] = boundaries(case)
     print(json.dumps(data, sort_keys=True))
 
 
