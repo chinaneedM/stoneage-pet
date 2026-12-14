@@ -55,6 +55,11 @@ class PetSelectionResult:
 class PetApplicationFacade(LocalApplicationFacade):
     """Explicit move/encounter command for the local reconstructed reference."""
 
+    def observe_owned_attacks(self, before_context, after_context, result):
+        """Read-only handoff from an already resolved ordinary battle round."""
+        from tools.pet_battle_visual_handoff import owned_attack_events
+        return owned_attack_events(before_context, after_context, result)
+
     def select_default_pet(
         self, session: LocalRuntimeSessionState, *, slot: PetSlot | None,
         battle_work0: int, actor: PetActor | None = None, flag8: bool | None = None,

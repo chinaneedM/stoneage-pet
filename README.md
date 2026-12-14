@@ -2,7 +2,7 @@
 
 ## 2026-12-14 · 宠物参战与结算复审
 
-[当前复原断点：存档宠物原攻击事件接合](docs/continuity/PET-SAVED-ROSTER-TW10-ATTACK-R1.md)。[源计时接合](docs/continuity/PET-SAVED-ROSTER-TW10-TIMING-R1.md) 已经 #851 三项精确候选检查通过。[旧图鉴验收记录](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)为历史证据，其 `next` 不覆盖 #850 之后的当前断点。下文按日期保留历次记录。独立参战和骑乘对照已完成，见 [#786](https://github.com/chinaneedM/stoneage-pet/pull/786)。
+[当前复原断点：真实战斗宠物身份与视觉交接](docs/continuity/PET-BATTLE-VISUAL-HANDOFF-R1.md)。[存档宠物原攻击事件接合](docs/continuity/PET-SAVED-ROSTER-TW10-ATTACK-R1.md) 已经 #852 两项精确候选检查通过。[源计时接合](docs/continuity/PET-SAVED-ROSTER-TW10-TIMING-R1.md) 已经 #851 三项精确候选检查通过。[旧图鉴验收记录](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)为历史证据，其 `next` 不覆盖 #850 之后的当前断点。下文按日期保留历次记录。独立参战和骑乘对照已完成，见 [#786](https://github.com/chinaneedM/stoneage-pet/pull/786)。
 
 在仓库根目录运行以下命令，生成可离线打开的中文对照页。它只读取已归档的结果，切换记录不会重新结算或写入存档。
 
