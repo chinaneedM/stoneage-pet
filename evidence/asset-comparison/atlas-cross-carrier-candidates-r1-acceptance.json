@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #815 validated all 19 native CreateBattle cases (15 allocations, four -1 returns, 2595 record writes), complete record hashes and cursor/counter transitions. NEXT actual BATTLE_NewEntry on byte-exact template, explicitly vary side field160, actor field54, slot occupancy and rejection cases; stop before unverified state-change helpers. Preserve #814 preflight exact report in candidate and #813/#812/#809 archived evidence. Do not over-expand external system runtime. Keep native_action_code null absent same-carrier evidence, reopen 148 same-archive gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #816 verified 32 entry cases, 20 rejection returns and 12 partial placements (96 record writes), exact independent before/after hashes. NEXT original character state setters and default-entry chain on qualified controlled record; retain exact write traces and stop unknown helpers. Distinguish completed isolated entry from live participation and renderer position. #814 preflight archived; #815/#816 full raw reports still require durable archival. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -5234,6 +5234,56 @@
     },
     "scope": "Original game BATTLE_CreateBattle executes on controlled zero table; full 1096-byte record hash independently compared from expected field writes. No live battle, full original initializer or placement conclusion.",
     "original_initializer_verified": false,
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
+  },
+  "native_entry_record_r1": {
+    "accepted_pr": 816,
+    "accepted_head": "fb2197f12e9f6e31100382304dae6fe7b17b5228",
+    "accepted_merge": "e223a990c29ba761086696e5367ad564156331db",
+    "runs": [
+      49223752630,
+      49223752540
+    ],
+    "job": 151431122000,
+    "artifact": {
+      "id": 16721837940,
+      "zip_bytes": 26484,
+      "zip_sha256": "a1a002c6cc19d35c4de11be54ef35cf82a283efc1a98abdafec6a71c533800a0",
+      "crc_verified": true,
+      "raw_bytes": 229735,
+      "raw_sha256": "43234a37afd02d61f7965249cbf52ac9622a45a8d14b2060c53286e020754dac",
+      "raw_git_blob_identity": "2c070714c5a603e1a0fb476b0cac1b80a3bfb690",
+      "full_raw_committed": false
+    },
+    "cases": 32,
+    "normal_rejection_returns": 20,
+    "rejection_codes": {
+      "2": 1,
+      "3": 1,
+      "4": 10,
+      "5": 6,
+      "6": 1,
+      "7": 1
+    },
+    "partial_record_placements": 12,
+    "record_writes": 96,
+    "independent_complete_record_replay_passed": 32,
+    "character_writes": 0,
+    "first_state_helper": {
+      "name": "CHAR_setWorkInt",
+      "address": 4382256,
+      "call_site": 5340446
+    },
+    "observations": [
+      "field54=2, side-state1: first vacant slot on either side in tested cases",
+      "field54=3, side0/state0: slot4 when vacant; first five occupied rejects; side1 rejected in tested fixtures",
+      "field54=1, state0: slot0 on either side in empty fixture"
+    ],
+    "scope": "Original entry code on qualified controlled record and explicit side/occupancy fixture; complete record replay passed but 12 cases stopped before first character setter. No full native entry or screen position conclusion.",
     "original_formation_verified": false,
     "automatic_entry_verified": false,
     "native_action_code": null,
