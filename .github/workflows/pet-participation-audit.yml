@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_participation_audit.py'
+      - 'tools/pet_participation_sources.py'
+      - 'tests/test_pet_participation_sources.py'
+      - 'evidence/source-screen/recovered25-native-battle-pet-selector-r2.json'
+      - 'evidence/source-screen/recovered25-native-field23-source-screen.json'
+      - 'evidence/source-screen/recovered25-native-follow-field23-matrix.json'
+      - 'evidence/source-screen/recovered25-independent-participation-r1.json'
       - '.github/workflows/pet-participation-audit.yml'
 permissions:
   contents: read
@@ -41,22 +47,47 @@ jobs:
             game
             specs
           persist-credentials: false
-      - name: Exercise the same public fixtures on both revisions
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 454da82e6bbb2920ed0c5a5dd6840a78102e1a62
+          path: corrected
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /tests/
+            /game/
+            /specs/
+            /research/recovered/STONEAGE-PARTY-PET-ENTRY-FUNCTION-RUNTIME-ACCEPTANCE-R1.json
+            /research/recovered/STONEAGE-PARTY-PET-REALHEADER-ACCEPTANCE-R1.json
+          persist-credentials: false
+      - name: Cross-check the archived selector and separate source profiles
+        run: |
+          mkdir derived
+          python -OO -m unittest discover -s module/tests -p test_pet_participation_sources.py -v
+          python -OO module/tools/pet_participation_sources.py --shared corrected > derived/sources.json
+          cat derived/sources.json
+      - name: Compare the same public fixtures across the three immutable revisions
         run: |
           set -euo pipefail
-          mkdir derived
           audit_revision() {
             local dir="$GITHUB_WORKSPACE/$1"
-            (cd "$dir" && PYTHONPATH="$dir:$dir/tests" python -B "$GITHUB_WORKSPACE/module/tools/pet_participation_audit.py" --head "$2") > "derived/$1.json"
+            (cd "$dir" && PYTHONPATH="$dir:$dir/tests" python -B "$GITHUB_WORKSPACE/module/tools/pet_participation_audit.py" --head "$2" "${@:3}") > "derived/$1.json"
             cat "derived/$1.json"
           }
           audit_revision historical 46eb236dc5722b808f5d3f8a8ecba273fc924e3f
           audit_revision reviewed dd54760ecc271bb2c3f7066cc88174836ff0e650
+          audit_revision corrected 454da82e6bbb2920ed0c5a5dd6840a78102e1a62 --boundaries
+          echo '736f5b3ce9986e00e96585e53861f2c24b37b00bcf410dc0796b61db1e09334b  derived/historical.json' | sha256sum -c -
+          echo '575fccd28aa933197edacc0c9b4fdfc45aae5f1cc333ec2fd5716b2489457452  derived/reviewed.json' | sha256sum -c -
           python - <<'PY'
           import json
           from pathlib import Path
           old, reviewed = [json.loads(Path("derived", k+".json").read_bytes()) for k in ("historical", "reviewed")]
-          if old["role_matrix"] != reviewed["role_matrix"]:
+          fixed = json.loads(Path("derived/corrected.json").read_bytes())
+          if any(fixed["coerced_inputs"].values()) or fixed["reassignment"] != reviewed["reassignment"]:
+              raise ValueError("invalid position accepted or ownership protections changed")
+          if not old["role_matrix"] == reviewed["role_matrix"] == fixed["role_matrix"]:
               raise ValueError("valid participation or rejection cases differ")
           for role in ("ally", "ride"):
               if reviewed["coerced_inputs"][role] or reviewed["reassignment"][role+"/unchanged"] != "applied":
