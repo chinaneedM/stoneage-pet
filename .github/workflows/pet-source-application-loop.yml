@@ -169,3 +169,4 @@ jobs:
           grep -E '^PET_MISSING_COMPATIBLE_ROUTES\|graphics=145\|.*\|package_required=1\|auto_selected=0$' /tmp/pet-source-app.txt
           grep -E '^PET_MISSING_PACKAGE_INVENTORY\|graphics=145\|options=[0-9]+\|receipt_families=[0-9]+\|.*\|actual_private_reads=0$' /tmp/pet-source-app.txt
           grep -Fx 'PET_MISSING_DISK_WITNESS|graphics=145|options=147|disk_reload=147|framebuffer_equal=147|stale_refused=147|independent_slots=147|save_unchanged=147|synthetic_pixels=1|actual_private_reads=0' /tmp/pet-source-app.txt
+          grep -Fx 'PET_COMPATIBLE_SELECTOR_GUI|missing_package=1|explicit_direction=1|bounded_toggle=1|slot_switch=1|source_switch=1|actual_x11_pixels=1|synthetic_pixels=1' /tmp/pet-source-app.txt

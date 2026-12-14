@@ -128,8 +128,9 @@ class SavedRosterSelector:
         self.sequence_box=ttk.Combobox(root,state="readonly",width=70)
         self.sequence_box.pack(padx=10,pady=4)
         self.bounded=tk.BooleanVar(root,value=False)
-        tk.Checkbutton(root,text="允许已限定的兼容解码",variable=self.bounded,
-                       command=self.close_child).pack()
+        self.bounded_box=tk.Checkbutton(root,text="允许已限定的兼容解码",variable=self.bounded,
+                       command=self.choose_sequence)
+        self.bounded_box.pack()
         self.status=tk.StringVar(root,value="请选择宠物栏位" if self.slots else "存档中没有宠物")
         tk.Label(root,textvariable=self.status,wraplength=560).pack()
         self.slot_box.bind("<<ComboboxSelected>>",self.choose_slot)
@@ -146,6 +147,7 @@ class SavedRosterSelector:
     def choose_slot(self,event=None):
         self.close_child()
         self.compatible_rows=()
+        self.bounded.set(False)
         self.sequence_box.set("")
         self.sequence_box["values"]=()
         self.open_button.configure(state="disabled")
@@ -172,17 +174,47 @@ class SavedRosterSelector:
         self.status.set(f"同来源序列 {len(options['local'])}；跨版本候选组 {len(options['compatible_metadata'])}；"
                         f"当前跨版本目录 {len(self.compatible_rows)}（无自动选择；动作编号未作语义映射）")
 
+    def _selection_error(self):
+        i,j=self.slot_box.current(),self.sequence_box.current()
+        if not 0<=i<len(self.slots) or j<0:
+            return "请选择宠物及明确动作序列"
+        if self.source_box.current()==1:
+            if j>=len(self.compatible_rows):
+                return "跨版本序列不存在"
+            grade=self.compatible_rows[j]["grade"]
+            if grade=="PACKAGE_REQUIRED":
+                return "需要已验证的私有资源包"
+            if grade=="SENTINEL":
+                return "非绘制序列，不可播放"
+            if grade=="BOUNDED" and not self.bounded.get():
+                return "限定兼容序列须明确允许后播放"
+            if grade not in ("STRICT","BOUNDED"):
+                return "未验收的资源序列"
+        return None
+
     def choose_sequence(self,event=None):
         self.close_child()
-        self.open_button.configure(state="normal" if self.sequence_box.current()>=0 else "disabled")
+        error=self._selection_error()
+        self.open_button.configure(state="disabled" if error else "normal")
+        if error:
+            self.status.set(error)
+        elif self.source_box.current()==1:
+            row=self.compatible_rows[self.sequence_box.current()]
+            self.status.set(f"动作 {row['action']} / 方向 {row['direction']} / "
+                            f"{row['frame_count']} 帧 / {row['grade']}；现代预览，非原版语义")
+        else:
+            self.status.set("已明确选择同来源序列；现代预览")
 
     def open_preview(self):
         import tkinter as tk
         from tools.pet_framebuffer_window import FramebufferWindow
         i,j=self.slot_box.current(),self.sequence_box.current()
         self.close_child()
-        if not 0<=i<len(self.slots) or j<0:
-            self.dialogs.showinfo("宠物预览","请选择宠物及明确动作序列",parent=self.root)
+        error=self._selection_error()
+        if error:
+            self.dialogs.showinfo("宠物预览",error,parent=self.root)
+            self.open_button.configure(state="disabled")
+            self.status.set(error)
             return
         top=None
         try:

@@ -503,8 +503,12 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         else:
             raise AssertionError("read-only preview allowed save write")
         if desktop_preview_check:
-            from tools.pet_saved_selector_acceptance import verify_saved_selector
+            from tools.pet_saved_selector_acceptance import (verify_saved_selector,
+                verify_compatible_selector,verify_controlled_compatible_window)
             verify_saved_selector(selector,selected_index)
+            verify_compatible_selector(selector,missing_index=0)
+            verify_controlled_compatible_window()
+            print("PET_COMPATIBLE_SELECTOR_GUI|missing_package=1|explicit_direction=1|bounded_toggle=1|slot_switch=1|source_switch=1|actual_x11_pixels=1|synthetic_pixels=1")
             print("PET_SAVED_SELECTOR_GUI|explicit_slot=1|explicit_sequence=1|actual_pixels=1|switch_closes=1|child_reopens=1|save_unchanged=1")
         selector.assert_unchanged()
         assert save_file.read_bytes()==grown_bytes
