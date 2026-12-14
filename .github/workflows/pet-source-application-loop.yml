@@ -142,3 +142,4 @@ jobs:
           grep -E '^PET_RESOURCE_COVERAGE_ROUTES\|graphics=379\|.*\|explicit_compatible_options=379\|auto_selected=0$' /tmp/pet-source-app.txt
           grep -E '^PET_DUPLICATE_SPR_OCCURRENCES\|graphics=4\|occurrences=8\|.*\|native_choice=0$' /tmp/pet-source-app.txt
           grep -F 'PET_PARTIAL_RD_GAPS|graphics=9|' /tmp/pet-source-app.txt
+          grep -E '^PET_BOUNDED_RD_DIAGNOSTICS\|graphics=9\|rejected=10\|.*\|strict_promoted=0$' /tmp/pet-source-app.txt
