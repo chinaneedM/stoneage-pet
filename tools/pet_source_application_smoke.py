@@ -327,6 +327,24 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert sum(totals.values())==sum(c["unique_bitmaps"]-c.get("strict_indexed_decoded",0) for c in partial)
         print("PET_PARTIAL_RD_GAPS|graphics=9|"+
               "|".join(f"{k}={v}" for k,v in sorted(totals.items())))
+        rejected=Counter()
+        bounded=0
+        bounded_complete=0
+        for r in routes.values():
+            if r["coverage"]!="some_referenced_bitmaps_decoded":
+                continue
+            local=r["local"]
+            c=local["counts"]
+            rejected.update(local["decode_rejection_classes"])
+            n=c.get("bounded_terminal_zero_candidate",0)
+            bounded+=n
+            bounded_complete+=int(c["strict_indexed_decoded"]+n==c["unique_bitmaps"])
+        assert sum(rejected.values())==totals["decode_rejected"]==10
+        assert 0<=bounded<=rejected["output_overflow"]<=10
+        assert 0<=bounded_complete<=9
+        print("PET_BOUNDED_RD_DIAGNOSTICS|graphics=9|rejected=10|"+
+              "|".join(f"{k}={v}" for k,v in sorted(rejected.items()))+
+              f"|bounded_candidates={bounded}|candidate_complete_graphics={bounded_complete}|strict_promoted=0")
         current_route=routes[ref["graphic_id"]]
         assert current_route["local"]==local_sprite
         assert {tuple(o[k] for k in ("source","source_id","spr_sha256","sequence_index"))

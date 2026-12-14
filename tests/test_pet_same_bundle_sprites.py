@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.pet_same_bundle_sprites import SameBundleSprites
+from tools.pet_same_bundle_sprites import SameBundleSprites, bounded_terminal_zero
 
 
 class SpriteJoinTests(unittest.TestCase):
@@ -84,6 +84,30 @@ class SpriteJoinTests(unittest.TestCase):
             self.assertIsNone(r["selected_resource"])
             self.assertEqual([o["exact_physical_segment_candidate_match"] for o in r["occurrences"]],[False,True])
             self.assertTrue(all(o["coverage"]=="all_referenced_bitmaps_decoded" for o in r["occurrences"]))
+
+    def test_narrow_terminal_zero_is_not_strict_or_general_truncation(self):
+        with TemporaryDirectory() as root:
+            obj=self.make(root)
+            def block(payload):
+                return b"RD"+bytes([1,0])+struct.pack("<III",2,2,16+len(payload))+payload
+            good=block(bytes([3,1,2,3,0xc2]))
+            meta={"width":2,"height":2}
+            self.assertEqual(bounded_terminal_zero(good,meta),bytes([1,2,3,0]))
+            for bad in (block(bytes([3,1,2,3,0xc3])),
+                        block(bytes([2,1,2,0xc2])),
+                        block(bytes([4,1,2,3,4,0xc2])),
+                        block(bytes([3,1,2,3,0xc2,0])),
+                        block(bytes([3,1,2,3,0x82,0]))):
+                self.assertIsNone(bounded_terminal_zero(bad,meta))
+            self.assertIsNone(bounded_terminal_zero(good,{"width":1,"height":4}))
+            obj.real.write_bytes(good)
+            obj.real_size=len(good)
+            obj.bitmaps[7][0]["size"]=len(good)
+            row=obj.inspect(100001)
+            self.assertEqual(row["counts"]["decode_rejected"],1)
+            self.assertEqual(row["counts"]["bounded_terminal_zero_candidate"],1)
+            self.assertEqual(row["decode_rejection_classes"],{"output_overflow":1})
+            self.assertEqual(obj.coverage_class(row),"no_referenced_bitmaps_decoded")
 
     def test_sentinel_is_not_an_image(self):
         with TemporaryDirectory() as root:

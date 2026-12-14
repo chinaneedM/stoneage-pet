@@ -11,7 +11,8 @@ import struct
 
 from tools.stoneage_spr_probe import load_spreadrn, SENTINEL_BITMAP
 from tools.stoneage_tw10_resource_metadata import parse_adrn_record
-from tools.stoneage_rd_codec import decode_rd_block, parse_rd_header, RDDecodeError
+from tools.stoneage_rd_codec import decode_rd_block, decode_legacy_rle, parse_rd_header, RDDecodeError
+from tools.stoneage_pet11_tw10_capture_sprite_source import rd_indices
 from tools.stoneage_private_scene_graphic_join_r1 import authenticate, ADRN_SIZE, ADRN_SHA, REAL_SIZE, REAL_SHA
 
 
@@ -20,6 +21,29 @@ def unique_file(root, name):
     if len(paths)!=1:
         raise ValueError("missing or ambiguous recovered client resource: "+name)
     return paths[0]
+
+
+def bounded_terminal_zero(block,meta):
+    """Separate historically observed terminal-zero candidate, never strict.
+
+    Require a complete valid prefix yielding exactly N-1 pixels and the
+    single final 0xc2 control. The independent prior source decoder must
+    agree on both geometry and bytes. No generic truncation or zero padding.
+    """
+    header=parse_rd_header(block)
+    w,h=header["width_s"],header["height_s"]
+    if header["flag"]!=1 or not (0<w<=1024 and 0<h<=1024):
+        return None
+    if (w,h)!=(meta["width"],meta["height"]) or len(block)<=16 or block[-1]!=0xc2:
+        return None
+    try:
+        prefix=decode_legacy_rle(block[16:-1],w*h-1)
+        iw,ih,pixels,expanded,strict=rd_indices(block)
+    except (RDDecodeError,ValueError):
+        return None
+    if (iw,ih,expanded,strict)!=(w,h,w*h+1,False) or pixels!=prefix+b"\x00":
+        return None
+    return pixels
 
 
 class SameBundleSprites:
@@ -90,6 +114,7 @@ class SameBundleSprites:
         counts=Counter()
         pairs=set()
         bitmaps=set()
+        rejections=Counter()
         for _ in range(row["anim_size"]):
             if cursor+12>end:
                 return {"status":"bad_header"}
@@ -144,14 +169,25 @@ class SameBundleSprites:
                         counts["unsupported_flag"]+=1
                         continue
                     header,pixels=decode_rd_block(block,authoritative_block_size=size)
-                except RDDecodeError:
+                except RDDecodeError as exc:
                     counts["decode_rejected"]+=1
+                    message=str(exc)
+                    reason=next((k for prefix,k in (
+                        ("decoded output exceeds expected length","output_overflow"),
+                        ("decoded length mismatch","length_mismatch"),
+                        ("truncated","truncated"),
+                        ("invalid control","invalid_control"))
+                        if message.startswith(prefix)),"other")
+                    rejections[reason]+=1
+                    if reason=="output_overflow" and bounded_terminal_zero(block,meta) is not None:
+                        counts["bounded_terminal_zero_candidate"]+=1
                     continue
                 if (w,h)!=(meta["width"],meta["height"]) or len(pixels)!=w*h:
                     counts["decode_geometry_mismatch"]+=1
                     continue
                 counts["strict_indexed_decoded"]+=1
         return {"status":"parsed","counts":dict(counts),
+                "decode_rejection_classes":dict(rejections),
                 "group_sha256":hashlib.sha256(self.spr[start:cursor]).hexdigest(),
                 "physical_segment_sha256":hashlib.sha256(self.spr[start:end]).hexdigest(),
                 "trailing_bytes":end-cursor}
