@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #812 verifies eight initializer cases, two allocation failures return 0, five positive-count allocation cases stop at memset, one zero-count allocation stops at getreent. All eight requested sizes and globals match. NEXT execute native memset window with strict record-write bounds; separately label controlled clear comparator and stop before logging. Preserve original versus controlled evidence. #809 full 43-case report archived; #810 entry preflight, #811 battle-table provenance and #807 placement/#803/#804 settlement preserved. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #813 validates 18 paired cases; original memset is an indirect thunk and all six positive native cases stopped before mutation, six controlled cases clear 14 records. Do not spend pet-module effort reproducing external runtime; preserve call contract and controlled/native distinction. NEXT probe BATTLE_CreateBattle on controlled zero table with explicit field-zero perturbations; stop at unknown helpers. Prior #812 exact initializer report archived in candidate. Preserve #809/#810/#811 and #807 placement/#803/#804 settlement; keep native_action_code null absent same-carrier evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -5083,6 +5083,56 @@
       "fill": 0
     },
     "scope": "Original initializer and controlled allocation return; no native clear or logging continuation executed. Actual allocation not verified.",
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
+  },
+  "native_battle_clear_r1": {
+    "accepted_pr": 813,
+    "accepted_head": "417f8b7cc71f11e2736aa137737cfce24b8550be",
+    "accepted_merge": "a8cc9d55aa382396e0b783fa4d59bc7fe19812ea",
+    "runs": [
+      49221939132,
+      49221939134
+    ],
+    "job": 151425331288,
+    "artifact": {
+      "id": 16721023743,
+      "zip_bytes": 4989,
+      "zip_sha256": "648798c65baec895171d3ca4e4402725034721c46fd32e9ffd2937a0d1e3bdc9",
+      "crc_verified": true,
+      "raw_bytes": 44586,
+      "raw_sha256": "44a901325359b6dad4c221b7dfddd65aec02457bafb62a370e98fae218e83556",
+      "raw_git_blob_identity": "0f3bf6befc499affd293b8be8345af6870f4e628",
+      "full_raw_committed": false
+    },
+    "cases": 18,
+    "original_positive_count_cases_stopped_at_indirect_target": 6,
+    "controlled_positive_count_cases_cleared": 6,
+    "controlled_records_cleared": 14,
+    "zero_count_cases": 2,
+    "allocation_failure_cases": 4,
+    "original_clear_calls_completed": 0,
+    "import_thunk": {
+      "start": 5615456,
+      "end": 5615472,
+      "sha256": "ab50ae2669496db382c5da571a73cf0fc8c47f3f0d39b8c96dd75e9e638ddd94",
+      "indirect_slot": 33760012,
+      "isolated_image_target": 29566492,
+      "external_implementation_verified": false
+    },
+    "prior_initializer_archive": {
+      "path": "evidence/source-screen/recovered25-native-battle-initializer-r1.json",
+      "blob": "13b556bf5871d94f41c0c47c0a93eb0c76b1a926",
+      "bytes": 28844,
+      "exact_readback": true,
+      "archive_commit": "323e33519e47005df6ede0e3baf83a3434e71a73"
+    },
+    "scope": "Native game loop with controlled allocator and explicit reference clearing; actual imported helper not executed to return. Controlled zero record table may be used as a separate fixture for native game code; no original initializer success claim.",
+    "original_allocator_verified": false,
+    "original_initializer_success_return_verified": false,
     "original_formation_verified": false,
     "automatic_entry_verified": false,
     "native_action_code": null,
