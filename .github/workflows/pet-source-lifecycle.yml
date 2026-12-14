@@ -74,7 +74,16 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Install archive extractor and real display dependencies
-        run: sudo apt-get update && sudo apt-get install -y unar binutils python3-tk python3-pil python3-pil.imagetk xvfb xauth
+        run: |
+          set -euo pipefail
+          # This job needs only Ubuntu packages. Ignore unrelated preinstalled
+          # third-party mirrors (Microsoft 403 on the 26.04 image), without
+          # disabling APT repository signatures or changing host source files.
+          source=/etc/apt/sources.list.d/ubuntu.sources
+          test -s "$source"
+          apt_options=(-o "Dir::Etc::sourcelist=$source" -o "Dir::Etc::sourceparts=-" -o "Acquire::Retries=3")
+          sudo apt-get "${apt_options[@]}" update
+          sudo apt-get "${apt_options[@]}" install -y unar binutils python3-tk python3-pil python3-pil.imagetk xvfb xauth
       # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
       - name: Recover verified preservation bundle
         run: |
