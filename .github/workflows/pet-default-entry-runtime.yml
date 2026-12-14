@@ -1,0 +1,44 @@
+name: PET focused default-entry runtime
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_default_entry_runtime.py'
+      - 'tests/test_pet_default_entry_runtime.py'
+      - 'tests/test_pet_entry_growth_runtime.py'
+      - 'evidence/source-screen/recovered25-default-entry-composition-r1.json'
+      - 'evidence/source-screen/recovered25-entry-tail-r1.json'
+      - '.github/workflows/pet-default-entry-runtime.yml'
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 21955ecf0c4f3dd07bf6037fc181114e329a77c4
+          path: .runtime-governance
+          sparse-checkout: |
+            tools
+            tests
+            game
+            research/recovered
+            research/mechanics
+          persist-credentials: false
+      - name: Verify immutable evidence and run the actual shared runtime
+        run: |
+          set -euo pipefail
+          test "$(git -C .runtime-governance rev-parse HEAD)" = 21955ecf0c4f3dd07bf6037fc181114e329a77c4
+          export PET_DEFAULT_ENTRY_WITNESS="$GITHUB_WORKSPACE/evidence/source-screen/recovered25-default-entry-composition-r1.json"
+          export PET_DIRECT_ENTRY_WITNESS="$GITHUB_WORKSPACE/evidence/source-screen/recovered25-entry-tail-r1.json"
+          test "$(git hash-object "$PET_DEFAULT_ENTRY_WITNESS")" = 4f6cd519eacb9c362abf232db241ff7e044f1f15
+          test "$(git hash-object "$PET_DIRECT_ENTRY_WITNESS")" = 649f98e20375c103c0b3065cbcd09279d7d0e4ea
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance:$GITHUB_WORKSPACE/.runtime-governance/tests"
+          python3 tests/test_pet_default_entry_runtime.py -v
+          python3 tests/test_pet_entry_growth_runtime.py -v
