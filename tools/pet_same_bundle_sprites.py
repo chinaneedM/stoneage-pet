@@ -77,7 +77,12 @@ class SameBundleSprites:
             return {"status":"ambiguous_group"}
         if self.spr is None:
             return {"status":"sprite_payload_"+self.payload_status}
-        row,end=groups[0]
+        return self.inspect_occurrence(*groups[0])
+
+    def inspect_occurrence(self,row,end):
+        """Read one physical occurrence; no native duplicate selector assumed."""
+        if self.spr is None:
+            return {"status":"sprite_payload_"+self.payload_status}
         cursor=row["offset"]
         start=cursor
         if end is None or not 0<=start<end<=len(self.spr):
@@ -148,7 +153,22 @@ class SameBundleSprites:
                 counts["strict_indexed_decoded"]+=1
         return {"status":"parsed","counts":dict(counts),
                 "group_sha256":hashlib.sha256(self.spr[start:cursor]).hexdigest(),
+                "physical_segment_sha256":hashlib.sha256(self.spr[start:end]).hexdigest(),
                 "trailing_bytes":end-cursor}
+
+    def duplicate_occurrences(self,graphic,compatible_options):
+        rows=self.groups.get(graphic,())
+        if len(rows)<2:
+            raise ValueError("graphic is not a duplicate")
+        hashes={o[2] for o in compatible_options}
+        result=[]
+        for row,end in rows:
+            local=self.inspect_occurrence(row,end)
+            result.append({"index":row["index"],"offset":row["offset"],
+                "animation_count":row["anim_size"],"coverage":self.coverage_class(local),
+                "local":local,"exact_physical_segment_candidate_match":
+                    local.get("physical_segment_sha256") in hashes})
+        return result
 
     @staticmethod
     def coverage_class(row):
@@ -184,6 +204,8 @@ class SameBundleSprites:
             rows[graphic]={"coverage":status,"local":local,
                 "compatible_options":options,"selected_resource":None,
                 "native_playback_verified":False}
+            if status=="ambiguous_group":
+                rows[graphic]["occurrences"]=self.duplicate_occurrences(graphic,options)
         return rows
 
     def census(self,cases,*,inspected=None):
