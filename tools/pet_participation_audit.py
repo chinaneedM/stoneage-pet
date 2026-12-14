@@ -88,15 +88,23 @@ def exercise(case, default, allies, ride):
         recipients.add(f"pet:{ride}")
     check(set(s.pending_exp_by_participant_id) == recipients, "wrong EXP recipient keys")
     # A wait-only command for each actual actor tests who reaches the round.
-    _, result = case.coordinator.resolve_persistent_attack_wait_round(
-        ready, commands={k: fixture.BattleCommand(fixture.BATTLE_COM_WAIT) for k in slots},
+    # Same-model fixture pets also tie in action value. Check both supplied
+    # tie orders without inferring the historical order of equal values.
+    args = dict(commands={k: fixture.BattleCommand(fixture.BATTLE_COM_WAIT) for k in slots},
         profiles={k: fixture.BattleCombatProfile(fixed_dex=60-i, fixed_luck=0,
             earth=0, water=0, fire=0, wind=0) for i, k in enumerate(slots)},
         initiative_random_subtracts={k: 0 for k in slots}, attack_rolls={},
         defense_profile="newpower_70pct")
-    events = [(e.participant_id, e.slot) for e in result.round.events]
-    check(len(events) == len(slots) and dict(events) == slots, "actor set or position changed")
-    check(all(e.result == "wait" for e in result.round.events), "non-wait event")
+    orders = (tuple(slots), tuple(reversed(slots))) if len(allies) == 2 else (tuple(slots),)
+    for order in orders:
+        _, result = case.coordinator.resolve_persistent_attack_wait_round(
+            ready, tie_break_order=order, **args)
+        events = [(e.participant_id, e.slot) for e in result.round.events]
+        check(len(events) == len(slots) and dict(events) == slots, "actor set or position changed")
+        check(all(e.result == "wait" for e in result.round.events), "non-wait event")
+        if len(allies) == 2:
+            check([k for k, _ in events if k in names] == [k for k in order if k in names],
+                  "explicit tie order was not applied")
     check(encode_local_runtime_session(state) == before, "round touched source session")
     return [default, allies, ride, selected, sorted(recipients), sorted(events)]
 
@@ -137,8 +145,8 @@ def role_matrix(case):
             rejection(case, **args)
             negative[reason] += 1
     check(len(rows) == 56 and sum(negative.values()) == 35, "incomplete role coverage")
-    return dict(wait_rounds=len(rows), matrix_sha256=digest(rows),
-                actor_events=sum(len(row[-1]) for row in rows), refusals=dict(negative))
+    return dict(valid_combinations=len(rows), wait_rounds=len(rows)+20, reverse_ties=20, matrix_sha256=digest(rows),
+                actor_events=sum(len(row[-1]) * (2 if len(row[1])==2 else 1) for row in rows), refusals=dict(negative))
 
 
 def input_controls(case):
