@@ -84,7 +84,7 @@ if __name__=="__main__":
     p.add_argument("--write",type=Path,required=True)
     a=p.parse_args()
     r=report(a.exe.read_bytes())
-    a.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+    a.write.write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
     for g in r["graphs"]:
         print("TW10_DISPATCH_PRELUDE",hex(g["entry"]),json.dumps({k:g[k] for k in
             ("reachable_instructions","nested_calls","returns","unresolved_frontiers","cursor_sites","buffer_sites")},
