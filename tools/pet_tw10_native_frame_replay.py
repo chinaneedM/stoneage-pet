@@ -152,7 +152,11 @@ class Native:
            # State 2 direct, no-helper path. The other branches are stops,
            # not silently stubbed calls or executed gameplay.
            'state2_no_helper':((0x43732e,0x43735b),(0x437420,0x437428),
-                               (0x43745f,0x43746e))}
+                               (0x43745f,0x43746e)),
+           'state2_coordinate_helper':((0x43fe10,0x43fed3),),
+           # Only the branch with the optional object/stream helpers bypassed.
+           'state2_coordinate_path':((0x43732e,0x4373b6),(0x4373c3,0x4373d4),
+                                     (0x4373d9,0x437428),(0x43745f,0x43746e))}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
