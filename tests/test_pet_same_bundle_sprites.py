@@ -109,6 +109,31 @@ class SpriteJoinTests(unittest.TestCase):
             self.assertEqual(row["decode_rejection_classes"],{"output_overflow":1})
             self.assertEqual(obj.coverage_class(row),"no_referenced_bitmaps_decoded")
 
+    def test_explicit_local_preview_revision_and_frames(self):
+        from tools.pet_same_bundle_roster_preview import SameBundleRosterPreview
+        with TemporaryDirectory() as root:
+            obj=self.make(root)
+            obj.groups[100001][0][0]["index"]=4
+            preview=SameBundleRosterPreview.__new__(SameBundleRosterPreview)
+            preview.sprites=obj
+            preview.revision=1
+            preview.rows={0:{"graphic_id":100001,"template_id":10,"variant_id":20}}
+            option,=preview.sequence_options(0)
+            choice={k:option[k] for k in ("record_index","segment_sha256","sequence_index")}
+            plan=preview.sequence_for_slot(slot=0,**choice)
+            frame=preview.read_frame(plan,0)
+            self.assertEqual(frame["pixel_indices"],bytes([1,2,3,4]))
+            self.assertEqual(frame["grade"],"strict_indexed")
+            for bad in (dict(choice,record_index=5),dict(choice,sequence_index=-1),
+                        dict(choice,segment_sha256="wrong")):
+                with self.assertRaises(ValueError):
+                    preview.sequence_for_slot(slot=0,**bad)
+            with self.assertRaises(ValueError):
+                preview.read_frame(plan,1)
+            preview.revision+=1
+            with self.assertRaisesRegex(ValueError,"stale"):
+                preview.read_frame(plan,0)
+
     def test_sentinel_is_not_an_image(self):
         with TemporaryDirectory() as root:
             obj=self.make(root,bitmap=0xffffffff)
