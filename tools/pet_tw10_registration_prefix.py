@@ -37,9 +37,8 @@ def alloc(m, ret, obj, link):
         m.run(resume, following, ["battle_d_allocator"], limit=256)
     require(m.reg_read("EAX") == obj and m.reg_read("ESP") == sp+4
             and all(m.reg_read(k) == v for k,v in saved.items()), "allocator return")
-    require(m.word(obj+12) == link and m.word(obj+0x80) == 0xffffffff
-            and m.word(obj+0x20) == 0xfffffffe
-            and m.u.mem_read(obj+20, 1) == b"\\x64", "allocator fields")
+    actual = (m.word(obj+12), m.word(obj+0x80), m.word(obj+0x20), m.u.mem_read(obj+20, 1)[0])
+    require(actual == (link, 0xffffffff, 0xfffffffe, 100), "allocator fields " + repr(actual))
     require(bytes(m.u.mem_read(link, 384)) == bytes(384), "linked calloc fixture")
 
 
@@ -68,7 +67,7 @@ def case(exe, delta, dirty):
     for ptr, val in ((HEAD_GLOBAL,head),(TAIL_GLOBAL,tail),(head+4,existing),
                      (existing,head),(existing+4,tail),(tail,existing),(tail+4,tail)):
         m.put(ptr,val)
-    m.u.mem_write(existing+20,b"\\xc8")
+    m.u.mem_write(existing+20,bytes([200]))
     for ptr,size in (*ZERO_RANGES, (0x17f6f88,16)):
         m.map(ptr,size)
         m.u.mem_write(ptr, bytes([dirty])*size)
