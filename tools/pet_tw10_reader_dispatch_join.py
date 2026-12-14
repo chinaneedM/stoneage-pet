@@ -167,8 +167,18 @@ def reader_boundaries(machine):
             "battle_first_command_helper"],limit=4000)
         require(machine.reg_read("EDI")==signed&0xffffffff,"signed command mismatch")
         require(machine.word(CURSOR)==(0 if byte==255 else end),"caller cursor mismatch")
-        require(machine.word(CURRENT_LINK)==(4 if byte==255 else 0x12345678),
-            "end marker state mismatch")
+        # 436300..436303 is a three-byte MOV [EAX],imm8; preserve
+        # the adjacent three bytes, rather than treating state as a dword.
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+        md=Cs(CS_ARCH_X86,CS_MODE_32);md.detail=True
+        ins=next(md.disasm(bytes(machine.u.mem_read(0x436300,3)),0x436300))
+        require(ins.size==3 and ins.mnemonic=="mov" and ins.operands[0].size==1
+            and ins.operands[1].imm==4,"source state write width")
+        want=bytearray(STRIDE)
+        struct.pack_into("<I",want,0,0x12345678)
+        if byte==255: want[0]=4
+        actual=bytes(machine.u.mem_read(CURRENT_LINK,STRIDE))
+        require(actual==want,"end marker state mismatch "+str((raw.hex(),start,byte,actual[:4].hex(),want[:4].hex())))
         require(bytes(machine.u.mem_read(BUFFER,SIZE))==payload and
             machine.reg_read("ESP")==STACK,"reader input or stack changed")
         rows.append(dict(input_hex=raw.hex(),start=start,command_byte=byte,
