@@ -129,8 +129,15 @@ def audit(report, stream):
         check_origin(t)
         if t["phase"] == "save_reloaded":
             check_reload(t)
-    baseline = p["baseline"]["slots"]["0"]
-    require(p["baseline"] == {"default_slot": None, "slots": {"0": baseline}}
+    # The runtime indexes slots by int. JSON object keys are strings.
+    # Require exactly one unambiguous zero key, including its exact type.
+    slots = p["baseline"]["slots"]
+    require(type(slots) is dict and len(slots) == 1, "ambiguous baseline slot")
+    key, = slots
+    require((type(key) is int and key == 0) or (type(key) is str and key == "0"),
+            "invalid baseline slot")
+    baseline = slots[key]
+    require(p["baseline"] == {"default_slot": None, "slots": {key: baseline}}
             and stream[0]["changes"] == [{"slot": 0, "kind": "slot_added", "before": None, "after": baseline}]
             and (p["variant"], p["template"], p["graphic"]) ==
                 (baseline["variant_id"], baseline["template_id"], baseline["graphic_id"]) == (119, 113, 100297)

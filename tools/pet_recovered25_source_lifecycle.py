@@ -365,11 +365,28 @@ def source_reward_progression(coordinator, session, stack, archive, exe, *, comp
             "natural_quest_or_combat_leveling_verified":False,"item_reward_delivered":complete}
 
 
-def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False, independent_pet_stage=False, observe=None):
-    # Optional read-only presentation observer; default return receipt unchanged.
-    def emit(before, player, phase, result=None):
+def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False,
+        independent_pet_stage=False, observe=None, settlement_observer=None):
+    if not __debug__:
+        raise RuntimeError("controlled source replay requires Python assertions enabled")
+
+    # Keep the seven legacy phases and the two alternative trials separate.
+    # Only the immutable projection crosses this boundary, after settlement.
+    def notify(branch, number, transition):
+        if settlement_observer is not None:
+            from tools.pet_settlement_observer import SettlementNotice
+            settlement_observer.receive(SettlementNotice.capture(
+                settlement_observer.run, branch, number, transition))
+
+    def emit(before, player, phase, result=None, *, number=None):
+        if observe is None and settlement_observer is None:
+            return
+        transition = presentation_transition(before, player, phase=phase, result=result)
+        if number is not None:
+            notify("progression", number, transition)
         if observe is not None:
-            observe(presentation_transition(before, player, phase=phase, result=result))
+            observe(transition)
+
     if completion_stage:
         reward_stage=True
     if reward_stage:
@@ -581,8 +598,11 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                 assert owned.state[CAPTURE_LOYALTY] == before.state[CAPTURE_LOYALTY]
                 transition = presentation_transition(baseline,settled.player_state,
                                                      phase="battle_settled",result=result)
+                notify(mode, 1, transition)
                 coordinator.save_game("participation-"+mode,settled)
                 restored = coordinator.continue_game("participation-"+mode)
+                if settlement_observer is not None:
+                    settlement_observer.close(mode)
                 assert restored.player_state.pets[PetSlot(0)] == owned
                 reload_event = presentation_transition(roster_snapshot(settled.player_state),
                     restored.player_state,phase="save_reloaded")
@@ -609,7 +629,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
         # Select group89 via its original positive-weight interval.
         reports = []
         level_rolls = (0,1,2,3,0,1,2,3,0,1)
-        for _ in range(8):
+        for battle_number in range(1, 9):
             snapshot = roster_snapshot(session.player_state)
             before = session.player_state.pets[PetSlot(0)]
             group,ctx = battle(session,100,1,ride=0)
@@ -641,7 +661,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
             session = coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
                 pet_level_growth_rolls_by_slot={0:tuple(PetLevelGrowthRolls(level_rolls,600)
                     for _ in range(gains))})
-            emit(snapshot, session.player_state, "battle_settled", result)
+            emit(snapshot, session.player_state, "battle_settled", result, number=battle_number)
             after = session.player_state.pets[PetSlot(0)]
             assert (after.state["level"],after.state["exp"],after.state["max_exp"]) == (
                 level,remainder,exp.threshold(level))
@@ -661,6 +681,8 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
         coordinator.save_game("grown",session)
         snapshot = roster_snapshot(session.player_state)
         resumed = coordinator.continue_game("grown")
+        if settlement_observer is not None:
+            settlement_observer.close("progression")
         emit(snapshot, resumed.player_state, "save_reloaded")
         assert resumed.player_state.pets[PetSlot(0)] == after
         loyalty = read_owned_pet_loyalty(resumed,slot=PetSlot(0),owner=OWNER,

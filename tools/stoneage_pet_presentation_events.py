@@ -39,7 +39,10 @@ def presentation_transition(before, player, *, phase, result=None):
         if a == b:
             continue
         kind = "slot_added" if a is None else "slot_removed" if b is None else "slot_changed"
-        changes.append({"slot": slot, "kind": kind, "before": a, "after": b})
+        # roster_snapshot holds flat integer/None rows. The before snapshot can
+        # be reused by another trial. Never expose its row to the consumer.
+        changes.append({"slot": slot, "kind": kind,
+                        "before": None if a is None else a.copy(), "after": b})
     events = []
     if result is not None:
         if phase not in ("capture_settled", "battle_settled"):

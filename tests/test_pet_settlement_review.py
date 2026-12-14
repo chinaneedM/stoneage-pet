@@ -45,6 +45,17 @@ class SettlementReviewTests(unittest.TestCase):
         self.assertEqual([(r.attacker, r.battle_slot, r.sequence, r.damage, r.hp_lost, r.pet_exp)
                           for r in rows], [("pet:0", 1, 2, 1, 1, 3)] + [("player", 0, 0, 148, 1, 1)] * 3)
 
+    def test_in_memory_and_json_slot_keys_are_equivalent_but_not_ambiguous(self):
+        expected = review.audit(self.report, self.stream)
+        baseline = self.p["baseline"]
+        row = baseline["slots"]["0"]
+        baseline["slots"] = {0: row}
+        self.assertEqual(review.audit(self.report, self.stream), expected)
+        for keys in ((0, "0"), (False,), (0.0,), ("00",), (1,), ()):
+            baseline["slots"] = dict.fromkeys(keys, row)
+            with self.subTest(keys=keys), self.assertRaisesRegex(ValueError, "baseline slot"):
+                review.audit(self.report, self.stream)
+
     def test_mutations_rejected_even_after_parsing(self):
         hit = self.first["transition"]["battle_events"][-1]
         series = self.stream[3]["changes"][0]
