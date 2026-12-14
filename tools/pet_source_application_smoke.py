@@ -135,7 +135,7 @@ def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
     return ctx
 
 
-def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None,same_bundle=None):
+def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None,same_bundle=None,desktop_preview_check=False):
     def reopen():
         return LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(save_root))
     coordinator=reopen()
@@ -400,6 +400,11 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
             ref["template_id"],ref["variant_id"],ref["graphic_id"])
         assert tuple(preview.read_frame(fresh_plan,i) for i in range(len(fresh_plan.frames)))==before_frames
         assert rendered_sequence(FramebufferPlayback(preview,fresh_plan,policy))==rendered_before
+        if desktop_preview_check:
+            from tools.pet_source_window_acceptance import verify_source_window
+            assert verify_source_window(preview,fresh_plan,policy,
+                lambda:preview.replace_roster(restored.player_state,templates))==len(fresh_plan.frames)
+            print("PET_SOURCE_DESKTOP_WINDOW|actual_x11_pixels=1|all_sample_frames=1|timer_wrap=1|pause=1|stale_refused=1|native_render=0|screenshots_written=0")
         print("PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0")
         assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
         assert save_file.read_bytes()==grown_bytes
@@ -417,7 +422,10 @@ def main():
     p.add_argument("--atlas-archive",type=Path,required=True)
     p.add_argument("--private-motion-dir",type=Path,help="Optional owner-local verified private packages; never used in public CI")
     p.add_argument("--same-bundle-client-root",type=Path)
+    p.add_argument("--desktop-preview-check",action="store_true",help="Verify actual window pixels on a local or virtual display")
     a=p.parse_args()
+    if a.desktop_preview_check and not a.same_bundle_client_root:
+        p.error("--desktop-preview-check requires same-bundle client resources")
     same_bundle=SameBundleSprites(a.same_bundle_client_root,a.client_adrn) if a.same_bundle_client_root else None
     atlas,atlas_data,motion_index=load_atlas(a.atlas_archive)
     profile=load_runtime_bootstrap_file(a.bootstrap)
@@ -426,7 +434,7 @@ def main():
         setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     with TemporaryDirectory(prefix="pet-source-save-") as directory:
-        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir,same_bundle)
+        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir,same_bundle,a.desktop_preview_check)
 
 
 if __name__=="__main__":

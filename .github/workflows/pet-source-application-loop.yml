@@ -9,6 +9,8 @@ on:
       - 'tools/pet_same_bundle_sprites.py'
       - 'tools/pet_same_bundle_roster_preview.py'
       - 'tools/pet_indexed_framebuffer_preview.py'
+      - 'tools/pet_framebuffer_window.py'
+      - 'tools/pet_source_window_acceptance.py'
       - 'tests/test_pet_same_bundle_sprites.py'
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/stoneage_pet_offline_atlas.py'
@@ -65,7 +67,7 @@ jobs:
       - name: Check structural decoder boundaries
         run: PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance" python3 tests/test_pet_same_bundle_sprites.py -v
       - name: Install extractor
-        run: sudo apt-get update && sudo apt-get install -y unar
+        run: sudo apt-get update && sudo apt-get install -y unar python3-tk python3-pil xvfb xauth
       - name: Recover verified preservation bundle
         run: |
           set -euo pipefail
@@ -133,7 +135,7 @@ jobs:
           # Shared topology/evidence loaders resolve paths relative to governance.
           cd "$GITHUB_WORKSPACE/.runtime-governance"
           test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
-          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --same-bundle-client-root "$(dirname "$D")" > /tmp/pet-source-app.txt
+          xvfb-run -a -s '-screen 0 1920x1080x24' /usr/bin/python3 -m tools.pet_source_application_smoke --desktop-preview-check --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --same-bundle-client-root "$(dirname "$D")" > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1' /tmp/pet-source-app.txt
@@ -147,3 +149,4 @@ jobs:
           grep -E '^PET_BOUNDED_RD_DIAGNOSTICS\|graphics=9\|rejected=10\|.*\|strict_promoted=0$' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_LOCAL_FRAME_READER|owned_slot=1|explicit_sequence=1|all_sample_frames=1|growth_reload=1|stale_refused=1|native_render=0|pixels_written=0' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0' /tmp/pet-source-app.txt
+          grep -Fx 'PET_SOURCE_DESKTOP_WINDOW|actual_x11_pixels=1|all_sample_frames=1|timer_wrap=1|pause=1|stale_refused=1|native_render=0|screenshots_written=0' /tmp/pet-source-app.txt
