@@ -6,6 +6,7 @@ on:
       - 'tools/pet_recovered25_source_lifecycle.py'
       - 'tools/pet_battle_visual_handoff.py'
       - 'tools/pet_saved_battle_compatible_acceptance.py'
+      - 'tools/pet_export_joint_acceptance_dependencies.py'
       - 'tests/test_pet_battle_visual_handoff.py'
       - 'tools/pet_verify_settlement_delivery.py'
       - 'tools/pet_settlement_observer.py'
@@ -281,9 +282,12 @@ jobs:
           set -euo pipefail
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
-          PYTHONPATH="$GITHUB_WORKSPACE:$PWD:$PWD/tests" xvfb-run -a /usr/bin/python3 \
-            -m tools.pet_saved_battle_compatible_acceptance --archive /tmp/sa25/bundle.rar \
-            --exe "${files[0]}" --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --synthetic \
+          PYTHONPATH="$GITHUB_WORKSPACE:$PWD:$PWD/tests" xvfb-run -a /usr/bin/python3 -B \
+            "$GITHUB_WORKSPACE/tools/pet_export_joint_acceptance_dependencies.py" \
+            --export /tmp/pet-public-joint --pet-root "$GITHUB_WORKSPACE" \
+            --shared-root "$PWD" --atlas-root "$GITHUB_WORKSPACE/.atlas-archive" -- \
+            --archive /tmp/sa25/bundle.rar --exe "${files[0]}" \
+            --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --synthetic \
             | tee /tmp/derived/saved-battle-compatible-window.json
           python3 - <<'PY'
           import json
@@ -303,3 +307,31 @@ jobs:
             /tmp/derived/delivery-comparison.json
             /tmp/derived/saved-battle-compatible-window.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-public-joint-dependencies
+          path: /tmp/pet-public-joint/
+          if-no-files-found: error
+          retention-days: 7
+  debian13-unar-transport:
+    runs-on: ubuntu-latest
+    container: debian:13-slim
+    timeout-minutes: 12
+    steps:
+      - name: Obtain authenticated Debian extractor packages without game data
+        run: |
+          set -eu
+          apt-get update
+          apt-get -y --no-install-recommends --download-only install unar
+          mkdir -p /tmp/pet-unar-debs
+          cp /var/cache/apt/archives/*.deb /tmp/pet-unar-debs/
+          (cd /tmp/pet-unar-debs && sha256sum *.deb > SHA256SUMS)
+          apt-get -y --no-install-recommends install unar
+          unar -v
+          dpkg-query -W unar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-debian13-unar-debs
+          path: /tmp/pet-unar-debs/
+          if-no-files-found: error
+          retention-days: 7
