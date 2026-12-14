@@ -12,6 +12,8 @@ import struct
 
 from pet_tw10_native_frame_replay import Native, BASE, STACK, HALT, load_inputs, require, sha
 from pet_tw10_battle_selector_source import native_tables
+from pet_tw10_dispatch_layout import (TABLE, ACTORS, LINKS, STRIDE, CURRENT, CURRENT_LINK,
+    FIRST_TABLE, COMMAND_TABLE, CLASSIFIER)
 from pet_tw10_allocator_receive_bridge import RECEIVE, RECEIVE_RING, RECEIVE_WRITE_INDEX, BUFFER, CURSOR
 from pet_tw10_receive_ring_replay import SOURCE, SIZE, COUNT, CONSUMER, REGS
 from pet_tw10_receive_consumer_parser import READ_INDEX, COPY_COUNT, COPY_FLAG, STOP
@@ -20,17 +22,8 @@ from pet_tw10_state2_real_stream_parser import parse_ref, PARSER
 ENTRY=0x4362cd
 READER=0x4362f0
 PARSER_CALL=0x436410
-TABLE=0x1b21154
-ACTORS=0x290000
-LINKS=0x2a0000
-STRIDE=0x200
-CURRENT=ACTORS+20*STRIDE
-CURRENT_LINK=LINKS+20*STRIDE
-FIRST_TABLE=0x436fd8
-COMMAND_TABLE=0x436fec
-CLASSIFIER=0x437050
 
-def replay(data, *, d_probe=None, d_suffix=None):
+def replay(data, *, d_probe=None, d_suffix=None, prepare_actor=None):
     exe=data["source/sa_3.exe"]
     pins=native_tables(exe)["command_dispatch_va"]
     first=list(struct.unpack_from("<5I",exe,FIRST_TABLE-BASE))
@@ -95,6 +88,10 @@ def replay(data, *, d_probe=None, d_suffix=None):
                 for off in (0x60,0x64,0xb0): machine.put(link+off,0x12345678)
                 for off in (0x11a,0x11f): machine.u.mem_write(link+off,b"\x7f")
                 if i<20: machine.put(TABLE+4*i,a)
+            # Optional fixture completes the actor before any command reader,
+            # parser or D handler. The full dispatch checks below still apply.
+            if k=="D" and prepare_actor is not None:
+                prepare_actor(machine,actor)
             before_actors=bytes(machine.u.mem_read(ACTORS,21*STRIDE))
             expected=bytearray(machine.u.mem_read(LINKS,21*STRIDE))
             def set_word(i,off,v): struct.pack_into("<I",expected,i*STRIDE+off,v)

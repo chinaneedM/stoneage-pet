@@ -25,6 +25,9 @@ on:
       - 'tools/pet_tw10_d_allocator_join.py'
       - 'tools/pet_tw10_d_selector_entry.py'
       - 'tools/pet_tw10_d_frame_join.py'
+      - 'tools/pet_tw10_dispatch_layout.py'
+      - 'tools/pet_tw10_d_frame_audit.py'
+      - 'tests/test_pet_tw10_d_frame_audit.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -54,6 +57,7 @@ jobs:
           python -m unittest discover -s tests -p test_pet_tw10_battle_object_trace.py -v
           python -m unittest discover -s tests -p test_pet_tw10_state2_action_source.py -v
           python -m unittest discover -s tests -p test_pet_tw10_state2_helper_boundaries.py -v
+          python -m unittest discover -s tests -p test_pet_tw10_d_frame_audit.py -v
       - name: Recover admitted original disc ephemerally
         working-directory: source-recovery
         run: |
@@ -233,6 +237,15 @@ jobs:
           python tools/pet_tw10_d_frame_join.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-d-frame-join-second.json
           cmp /tmp/pet-tw10-d-frame-join.json /tmp/pet-tw10-d-frame-join-second.json
           sha256sum /tmp/pet-tw10-d-frame-join.json
+      - name: Check D exact zero and interrupted action against accepted first frames
+        run: |
+          set -euo pipefail
+          for pass in first second; do
+            python tools/pet_tw10_d_frame_audit.py --source-dir /tmp/pet-tw10-source \
+              --baseline /tmp/pet-tw10-d-frame-join.json --write "/tmp/pet-tw10-d-audit-$pass.json"
+          done
+          cmp /tmp/pet-tw10-d-audit-first.json /tmp/pet-tw10-d-audit-second.json
+          sha256sum /tmp/pet-tw10-d-audit-first.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -262,5 +275,6 @@ jobs:
             /tmp/pet-tw10-d-allocator-join.json
             /tmp/pet-tw10-d-selector-entry.json
             /tmp/pet-tw10-d-frame-join.json
+            /tmp/pet-tw10-d-audit-first.json
           if-no-files-found: error
           retention-days: 30
