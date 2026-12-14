@@ -21,7 +21,7 @@ SELECTOR=0x43c380
 REGS=("EAX","EBX","ECX","EDX","ESI","EDI","EBP","ESP","EFLAGS")
 
 
-def replay(data):
+def replay(data, *, extra_variants=(), boundary_probe=None):
     exe=data["source/sa_3.exe"]
     require(native_tables(exe)["command_dispatch_va"]["D"]==ENTRY,"original D entry")
     nodes=walk(exe,BASE,[ENTRY],low=ENTRY,high=END,budget=2048)
@@ -102,10 +102,13 @@ def replay(data):
         require(steps or reason in ("unresolved_call_boundary","indirect_boundary"),
                 "no original D evidence")
         pc=machine.reg_read("EIP")
+        stop_regs={k:machine.reg_read(k) for k in REGS}
+        if boundary_probe is not None:
+            boundary_probe(machine,variant,actor,pc,reason,steps)
         probes.append(dict(variant=variant,actor_index=actor,entry=entry,stop=pc,reason=reason,
             completed_steps=sum(s["instruction_completed"] for s in steps),
             actor_pointer=ACTORS+actor*STRIDE,current_actor=CURRENT,
-            current_link=CURRENT_LINK,registers_at_stop={k:machine.reg_read(k) for k in REGS},
+            current_link=CURRENT_LINK,registers_at_stop=stop_regs,
             steps=steps,selector_executed=False,handler_completed=False))
     receipt=join(data,d_probe=probe)
     require(len(probes)==20 and len(receipt["cases"])==80 and len(receipt["reader_boundary_cases"])==260,
@@ -114,8 +117,12 @@ def replay(data):
     receipt2=join(data,d_probe=probe,d_suffix=b" 10 0 1 0 0 0 0 0 0 0 0 0 0 0 0\0")
     require(len(probes)==40 and len(receipt2["cases"])==80 and len(receipt2["reader_boundary_cases"])==260,
         "extended joined D coverage")
+    for variant,suffix in extra_variants:
+        extra=join(data,d_probe=probe,d_suffix=suffix)
+        require(len(extra["cases"])==80 and len(extra["reader_boundary_cases"])==260,"extra joined coverage")
+    require(len(probes)==40+20*len(extra_variants),"total joined D coverage")
     return dict(schema="stoneage.pet.tw10.d-handler-trace.r1",exe_sha256=sha(exe),
-        graph=graph,probes=probes,synthetic_stream_variants=["short","extended"],stop_counts=dict(Counter(p["reason"] for p in probes)),
+        graph=graph,probes=probes,synthetic_stream_variants=["short","extended"]+[v for v,_ in extra_variants],stop_counts=dict(Counter(p["reason"] for p in probes)),
         original_decoded_d_entry_verified=True,synthetic_actor_records=True,
         original_selector_execution_claimed=False,full_handler_verified=False,
         real_packet_schema_verified=False,full_client_executed=False,npc_locked=True)

@@ -21,6 +21,7 @@ on:
       - 'tools/pet_tw10_first_command_helper.py'
       - 'tools/pet_tw10_reader_dispatch_join.py'
       - 'tools/pet_tw10_d_handler_trace.py'
+      - 'tools/pet_tw10_d_object_entry.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -201,6 +202,13 @@ jobs:
           python tools/pet_tw10_d_handler_trace.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-d-handler-trace-second.json
           cmp /tmp/pet-tw10-d-handler-trace.json /tmp/pet-tw10-d-handler-trace-second.json
           sha256sum /tmp/pet-tw10-d-handler-trace.json
+      - name: Execute original D object helper entry with all four decoded branches
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_d_object_entry.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-d-object-entry.json
+          python tools/pet_tw10_d_object_entry.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-d-object-entry-second.json
+          cmp /tmp/pet-tw10-d-object-entry.json /tmp/pet-tw10-d-object-entry-second.json
+          sha256sum /tmp/pet-tw10-d-object-entry.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -226,5 +234,6 @@ jobs:
             /tmp/pet-tw10-first-command-helper.json
             /tmp/pet-tw10-reader-dispatch-join.json
             /tmp/pet-tw10-d-handler-trace.json
+            /tmp/pet-tw10-d-object-entry.json
           if-no-files-found: error
           retention-days: 30
