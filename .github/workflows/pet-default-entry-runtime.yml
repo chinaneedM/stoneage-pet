@@ -6,6 +6,8 @@ on:
       - 'tools/pet_default_entry_runtime.py'
       - 'tools/pet_application_facade.py'
       - 'tests/test_pet_application_facade.py'
+      - 'tests/test_pet_application_selection.py'
+      - 'evidence/source-screen/recovered25-native-battle-pet-selector-r2.json'
       - 'tests/test_pet_default_entry_runtime.py'
       - 'tests/test_pet_entry_growth_runtime.py'
       - 'evidence/source-screen/recovered25-default-entry-composition-r1.json'
@@ -45,3 +47,5 @@ jobs:
           python3 tests/test_pet_default_entry_runtime.py -v
           python3 tests/test_pet_entry_growth_runtime.py -v
           python3 tests/test_pet_application_facade.py -v
+          test "$(git hash-object evidence/source-screen/recovered25-native-battle-pet-selector-r2.json)" = 54bf58948d4a2d97ab0bc501ab8e8d022c9877f5
+          python3 tests/test_pet_application_selection.py -v

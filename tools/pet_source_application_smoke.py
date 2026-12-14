@@ -169,8 +169,14 @@ def run(profile,stack):
     assert pet.skills==skills and pet.growth.alloc_point==spawn.birth.alloc_point
     assert pet.growth.pet_rank==spawn.birth.pet_rank
     assert pet.state["max_exp"]==stack.exp_runtime.threshold(target.level)
-    # Explicit local roster selection; no claim about native select-UI command.
-    settled.player_state.default_pet_slot=slot
+    # The app command consumes explicit native observations; it does not infer
+    # raw battle-work/flag8 from recovered template or visible battle status.
+    selected=app.select_default_pet(settled,slot=slot,battle_work0=0,
+        actor=pet,flag8=False)
+    assert selected.accepted and selected.reason=="selected"
+    assert settled.player_state.default_pet_slot is None
+    assert selected.session.player_state.default_pet_slot==slot
+    settled=selected.session
     app.save_game("source-capture",settled)
     current=app.continue_game("source-capture")
     assert current.player_state.pets[slot]==pet
