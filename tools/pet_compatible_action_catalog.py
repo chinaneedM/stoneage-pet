@@ -5,6 +5,7 @@ Listing is metadata-only; the existing provider validates every selected plan
 and its pixels on playback. No private asset is copied to the save or Git.
 """
 from collections import Counter
+from tools.pet_tw10_attack_preview import attack_group,source_events
 
 OPTION_KEYS=("source","source_id","spr_sha256","sequence_index")
 
@@ -58,6 +59,23 @@ def catalog_for_samples(assets,slot,samples):
             continue
         anchor=assets.sequence_for_slot(slot=slot,**sample)
         if source!="hf74":
+            if attack_group(anchor):
+                key=tuple(sample[k] for k in OPTION_KEYS[:-1])
+                if key in seen:
+                    continue
+                seen.add(key)
+                # Preserve the explicit sample, then add only the eight
+                # hash-qualified attack positions, not other inferred actions.
+                indices=sorted({sample["sequence_index"],*(7*d for d in range(8))})
+                for index in indices:
+                    option=dict(sample,sequence_index=index)
+                    plan=assets.sequence_for_slot(slot=slot,**option)
+                    if index in range(0,56,7):
+                        source_events(assets,plan)
+                    rows.append(_entry(option,dict(index=index,action=plan["action"],
+                        direction=plan["direction"],duration=plan["duration_raw"],
+                        count=len(plan["paths"])),"STRICT",sample=index not in range(0,56,7)))
+                continue
             rows.append(_entry(sample,dict(index=sample["sequence_index"],
                 action=anchor["action"],direction=anchor["direction"],
                 duration=anchor["duration_raw"],count=len(anchor["paths"])),

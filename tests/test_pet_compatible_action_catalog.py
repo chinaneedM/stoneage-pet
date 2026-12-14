@@ -37,6 +37,32 @@ class ActionCatalogTests(unittest.TestCase):
         self.group["all_source_sequences"]=4
         with self.assertRaisesRegex(ValueError,"inventory"):
             receipt_catalog(SAMPLE,self.group)
+    def test_tw10_exact_group_expands_only_eight_attacks(self):
+        from tools.pet_tw10_attack_preview import SOURCE_ID,SPR_SHA
+        sample=dict(source="tw10",source_id=SOURCE_ID,spr_sha256=SPR_SHA,sequence_index=1)
+        class Assets:
+            providers={"tw10":object()}
+            def sequence_for_slot(self,*,slot,**option):
+                i=option["sequence_index"]
+                return dict(option,graphic=100297,scope="FULL_TW10_SOURCE_SEQUENCE",
+                    direction=i//7,action=i%7,duration_raw=800,paths=tuple(range(8)))
+            def event_frames(self,plan):
+                return tuple((100+i,0,0,{3:1,4:78,5:10000}.get(i,0)) for i in range(8))
+        assets=Assets()
+        rows=catalog_for_samples(assets,0,[sample,dict(sample,sequence_index=0)])
+        self.assertEqual([r["option"]["sequence_index"] for r in rows],[0,1,7,14,21,28,35,42,49])
+        self.assertEqual([r["direction"] for r in rows if r["action"]==0],list(range(8)))
+        self.assertTrue(all(r["native_action_mapping_verified"] is False for r in rows))
+        self.assertTrue(rows[1]["sample_only"])
+        self.assertTrue(all(not r["sample_only"] for r in rows if r["action"]==0))
+        other=dict(sample,source_id="other")
+        row,=catalog_for_samples(assets,0,[other])
+        self.assertTrue(row["sample_only"])
+        self.assertEqual(row["option"],other)
+        assets.event_frames=lambda plan: ()
+        with self.assertRaisesRegex(ValueError,"positions"):
+            catalog_for_samples(assets,0,[sample])
+
     def test_missing_package(self):
         row,=catalog_for_samples(None,0,[SAMPLE])
         self.assertEqual(row["grade"],"PACKAGE_REQUIRED")

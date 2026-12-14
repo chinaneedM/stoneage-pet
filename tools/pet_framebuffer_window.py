@@ -31,6 +31,11 @@ class FramebufferWindow:
         for title,command in (("Previous",lambda:self.step(-1)),("Play",self.play),
                               ("Pause",self.pause),("Next",lambda:self.step(1))):
             tk.Button(controls,text=title,command=command).pack(side="left")
+        self.attack_button=None
+        if getattr(playback,"attack_available",False):
+            self.attack_button=tk.Button(controls,text="TW1.0 attack events (once)",
+                command=self.play_attack_once)
+            self.attack_button.pack(side="left")
         root.protocol("WM_DELETE_WINDOW",self.close)
 
     def show(self,view):
@@ -50,8 +55,13 @@ class FramebufferWindow:
         if timing.get("mode")=="TW10_R101_COUNTDOWN_USER_TICK_PREVIEW":
             clock=(f"TW1.0 R101 {timing['source_frame_ticks']} ticks/frame"
                    f" × chosen {timing['user_tick_ms']} ms/tick = {interval} ms (preview)")
+        suffix=""
+        event=view.get("attack_event")
+        if event is not None:
+            suffix=(f" | source call {event['call']} | sound ID {event['sound_id']}"
+                    f" | marker {event['marker']} (metadata only)")
         self.info.set(f"Frame {self.last_index+1} / {len(self.playback.plan.frames)}"
-                      f" | {view['event']['grade']} | {clock}")
+                      f" | {view['event']['grade']} | {clock}{suffix}")
 
     def load(self):
         self.pause()
@@ -70,6 +80,15 @@ class FramebufferWindow:
         except Exception as exc:
             self._fail(exc)
 
+    def play_attack_once(self):
+        if self.closed or self.attack_button is None or self.pending is not None:
+            return
+        try:
+            self.show(self.playback.play_attack_once())
+            self._schedule()
+        except Exception as exc:
+            self._fail(exc)
+
     def _tick(self):
         self.pending=None
         if self.closed or not self.playback.playing:
@@ -77,6 +96,8 @@ class FramebufferWindow:
         try:
             for view in self.playback.advance(self.playback.interval_ms):
                 self.show(view)
+            if getattr(self.playback,"attack_completed",False):
+                self.info.set(self.info.get()+" | source complete at call 49 (preview only)")
             self._schedule()
         except Exception as exc:
             self._fail(exc)
