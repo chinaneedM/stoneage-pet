@@ -36,14 +36,14 @@ def direct_report(exe,sections,entry):
     return summarize_helper(nodes,entry,bounds["low"],bounds["high"])
 
 
-def candidate_xrefs(exe,sections):
+def candidate_xrefs(exe,sections,globals_=None):
     # Search exact little-endian address operands, then decode every possible
     # preceding instruction start up to 15 bytes. This is deliberately
     # conservative: overlapping candidates remain unverified, not discarded
     # by arbitrary alignment. Classify exact decoded operands, never raw hits.
     md=Cs(CS_ARCH_X86,CS_MODE_32);md.detail=True
     out={}
-    for name,target in GLOBALS.items():
+    for name,target in (GLOBALS if globals_ is None else globals_).items():
         rows={}
         needle=struct.pack("<I",target)
         for sec in sections:
