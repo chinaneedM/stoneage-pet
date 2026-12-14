@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
+from uuid import UUID
 import sys
 
 if __package__:
@@ -193,19 +194,62 @@ def load_observations(root=SOURCE):
     return audit(*(json.loads(b) for b in source_members(root)))
 
 
+DELIVERY_RECEIPT = "recovered25-settlement-delivery-r1.json"
+DELIVERY_SHA256 = "611d755ded705ba24e0aef7d3125060ef6e33f8c95c8c1dbf241f79016d63d77"
+
+
+def delivery_members(receipt, original):
+    """Reconstruct the two distinct run receipts using the four existing source paths."""
+    report, events = map(json.loads, original)
+    members = dict(zip(("pet-source-lifecycle.json", "pet-source-presentation-events.json"),
+                       original, strict=True))
+    expected = {"delivery-observed.json", "delivery-comparison.json"}
+    require(set(receipt["instances"]) == expected, "missing or unknown delivery trial")
+    ids = set()
+    rows = []
+    for (branch, number), source in SOURCES.items():
+        t = (events[number + 1] if branch == "progression"
+             else report[FIELD]["modes"][branch]["transition"])
+        payload = json.dumps(t, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+        rows.append(dict(branch=branch, ordinal=number, source=source,
+                         event_sequences=[e["sequence"] for e in t["battle_events"]],
+                         payload_sha256=sha256(payload).hexdigest()))
+    for name, instance in receipt["instances"].items():
+        run = UUID(hex=instance["run_id"])
+        require(run.version == 4 and run.hex == instance["run_id"], "invalid run identifier")
+        ids.update((run, row["branch"], row["ordinal"], seq)
+                   for row in rows for seq in row["event_sequences"])
+        members[name] = canonical({**receipt["common"], **instance, "settlements": rows})
+    require(len(ids) == 18, "run or event identity collision")
+    require({k: {"bytes": len(v), "sha256": sha256(v).hexdigest()} for k, v in members.items()}
+            == receipt["members"], "archived delivery member mismatch")
+    return members
+
+
+def load_delivery(root=SOURCE):
+    data = (root / DELIVERY_RECEIPT).read_bytes()
+    require(sha256(data).hexdigest() == DELIVERY_SHA256, "unreviewed delivery receipt")
+    receipt = json.loads(data)
+    delivery_members(receipt, source_members(root))
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", action="store_true", help="write the offline review to stdout")
+    parser.add_argument("--delivery", action="store_true", help="include the verified #801 comparison")
     args = parser.parse_args()
+    delivery = load_delivery() if args.delivery else None
     records = load_observations()
     if args.html:
         if __package__:
             from .pet_settlement_report import render
         else:
             from pet_settlement_report import render
-        sys.stdout.buffer.write(render(records).encode("utf-8"))
+        sys.stdout.buffer.write(render(records, delivery=delivery).encode("utf-8"))
     else:
-        print(json.dumps([dict(asdict(r), hp_lost=r.hp_lost) for r in records], indent=2))
+        rows = [dict(asdict(r), hp_lost=r.hp_lost) for r in records]
+        print(json.dumps(rows if delivery is None else dict(observations=rows, delivery=delivery), indent=2))
 
 
 if __name__ == "__main__":

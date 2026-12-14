@@ -39,6 +39,13 @@ def exercise(page, path, width):
     page.locator("input").nth(2).focus()
     page.keyboard.press("ArrowDown")
     check(card.locator("h2").inner_text() == labels[3], "keyboard selection")
+    proof = page.locator(".delivery")
+    check(proof.is_visible() and "两版复验通过" in proof.inner_text(), "verified delivery summary")
+    check(proof.locator(".counts strong").all_inner_texts() == ["8 次", "8 次", "15 次", "23 次"],
+          "per-run totals")
+    proof.locator("summary").click()
+    check(len(set(proof.locator("code").all_inner_texts())) == 2, "distinct run IDs")
+    check(page.evaluate("document.documentElement.scrollWidth") <= width, "delivery overflow")
     page.emulate_media(media="print")
     check(card.count() == 4, "print all observations")
     check(requests == [path.as_uri()] and not errors, f"unexpected request or error {requests} {errors}")

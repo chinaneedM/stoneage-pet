@@ -89,6 +89,44 @@ class SettlementReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.audit(self.report, self.stream[:3] + self.stream[2:])
 
+    def test_archived_observer_recovery_and_html(self):
+        receipt = review.load_delivery()
+        members = review.delivery_members(receipt, self.raw)
+        self.assertEqual(len(members), 4)
+        self.assertEqual(sorted(map(len, members.values())), [1498, 1498, 4007, 8261])
+        restored = [json.loads(members[k]) for k in receipt["instances"]]
+        self.assertNotEqual(restored[0]["run_id"], restored[1]["run_id"])
+        self.assertEqual(restored[0]["settlements"], restored[1]["settlements"])
+        for sample in restored:
+            self.assertEqual(sum(len(r["event_sequences"]) for r in sample["settlements"]), 9)
+        rows = review.load_observations()
+        html = render(rows, delivery=receipt)
+        self.assertEqual(html, render(rows[::-1], delivery=receipt))
+        for sample in restored:
+            self.assertIn(sample["run_id"], html)
+        self.assertNotIn("复验通过", render(rows))
+        self.assertNotIn("<script", html.lower())
+        actual = subprocess.check_output([sys.executable, "-OO", review.__file__,
+                                          "--html", "--delivery"], timeout=10)
+        self.assertEqual(actual, html.encode())
+
+    def test_observer_receipt_cannot_be_relabelled(self):
+        receipt = review.load_delivery()
+        source, other = receipt["instances"].values()
+        other["run_id"] = source["run_id"]
+        with self.assertRaisesRegex(ValueError, "collision"):
+            review.delivery_members(receipt, self.raw)
+        for field in ("native_action_mapping_verified", "original_game_executed", "exact_call_values_equal"):
+            receipt = review.load_delivery()
+            receipt["common"][field] = not receipt["common"][field]
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "member mismatch"):
+                review.delivery_members(receipt, self.raw)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / review.DELIVERY_RECEIPT).write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "unreviewed"):
+                review.load_delivery(root)
+
     def test_repeat_view_is_pure_and_cli_matches(self):
         original = deepcopy((self.report, self.stream))
         rows = review.audit(self.report, self.stream)

@@ -39,7 +39,47 @@ def card(index, record):
     </article>"""
 
 
-def render(records):
+def delivery_panel(receipt):
+    common = receipt["common"]
+    counts = common["control_and_observed_calls_each"]
+    checks = common["checks"]
+    paths = receipt["instances"]
+    names = [("原固定版本", "delivery-observed.json"), ("对照版本", "delivery-comparison.json")]
+    origins = "".join(
+        f'<p>{label}　{escape(paths[name]["shared_commit"][:10])}</p>'
+        f'<code>{escape(paths[name]["run_id"])}</code>' for label, name in names)
+    metrics = (("回合处理", counts["resolve"]), ("经验结算", counts["settle"]),
+               ("写入存档", counts["write"]), ("读回存档", counts["reload"]))
+    totals = "".join(f"<div><span>{title}</span><strong>{value} 次</strong></div>"
+                     for title, value in metrics)
+    return f"""
+<section class="delivery">
+<header><h2>重复通知会多发经验吗？</h2><b>两版复验通过</b></header>
+<p>这组试验中没有多发。每个版本分别关闭和开启观察器，各跑一次完整流程。同一版本的两次运行中，逐次结算结果、存档内容和读档状态都相同。</p>
+<h3>每次完整流程的记录</h3>
+<div class="counts">{totals}</div>
+<p>上方四场战斗是完整流程的一部分。每个版本中，观察器都接收了 {checks["accepted"]} 条有效通知。另送入的 {checks["duplicate"]} 条重复通知、{checks["closed"]} 条取消或读档后的通知和 {checks["foreign_run"]} 条其他轮次的通知均被拒绝。</p>
+<details><summary>查看复验版本和运行编号</summary>
+<p>每条事件用运行编号、试验分支、场次和事件序号区分。两次受控运行各有 9 条事件。存档内容只在同一版本内逐项比对。</p>
+<div class="ids">{origins}</div>
+<p>来源　stoneage-pet · #801 · 运行 {receipt["producer"]["run"]} · 归档 {receipt["producer"]["artifact"]}。已核对四份结果文件的字节数及 SHA-256。</p>
+<p>本页展示受控离线试验的记录。打开页面不会运行原版客户端或访问你的游戏存档。</p></details>
+</section>"""
+
+
+DELIVERY_STYLE = """
+.delivery{background:#fff;border:1px solid #d8ded9;border-radius:14px;padding:20px 26px;margin-top:20px;break-inside:avoid}
+.delivery>p{margin:12px 0 0;font-size:15px}.delivery h3{margin:18px 0 8px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.counts div{background:#edf3ee;padding:12px 16px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.counts span{color:#405e55;font-size:14px}.counts strong{color:#16594e;white-space:nowrap}
+.delivery .ids{padding:6px 0}.ids code{color:#193e36;padding:0 0 6px}
+@media(max-width:820px){.delivery{padding:16px}.counts{grid-template-columns:1fr 1fr}.counts div{padding:10px 8px}
+.counts strong{font-size:16px}.counts span{font-size:13px}.delivery header{flex-wrap:wrap;gap:7px}.delivery h2{font-size:18px}}
+"""
+
+
+def render(records, *, delivery=None):
     by_source = {r.key: r for r in records}
     if len(records) != len(SOURCES) or set(by_source) != set(SOURCES.values()):
         raise ValueError("expected the four distinct source pointers")
@@ -53,7 +93,11 @@ def render(records):
         choices.append(f'<label><input type="radio" name="record" value="{i}"{checked}>'
                        f'<span>{LABELS[i]}</span><b>+{r.pet_exp} 经验</b></label>')
         panels.append(card(i, r))
-    return HEAD + "".join(choices) + "</fieldset><section>" + "".join(panels) + "</section>" + FOOT
+    head, foot = HEAD, FOOT
+    if delivery is not None:
+        head = head.replace("</style>", DELIVERY_STYLE + "</style>")
+        foot = foot.replace("<footer>", delivery_panel(delivery) + "<footer>")
+    return head + "".join(choices) + "</fieldset><section>" + "".join(panels) + "</section>" + foot
 
 
 HEAD = """<!doctype html>
