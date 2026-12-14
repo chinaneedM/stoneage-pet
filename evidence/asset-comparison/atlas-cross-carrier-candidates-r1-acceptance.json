@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #808 verified same-carrier static default-entry and ride paths; field 23 is read by default-entry and default-exit, fields 54/87 by ride lookup. Next isolate actual native default-entry and ride lookup with distinct owned slots, missing/cleared selections and field10 branches, stop before downstream BATTLE_NewEntry until its fixture is justified. Preserve #803/#804 eight controlled EXP settlements and #807 placement/selector evidence. Keep native_action_code null absent same-carrier action/resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #809 verifies all 43 native default-entry/ride cases; 16 default-entry normal returns, six stopped at BATTLE_NewEntry, 21 ride returns. Preserve actual field23 clearing and separate ride lookup. NEXT recover complete BATTLE_NewEntry operand stream and bounded argument/global dependency probes, then qualify battle-table setup from the same carrier before allowing any mutation. Keep #803/#804 eight controlled EXP settlements, #807 placement evidence, #808 static witnesses. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4875,5 +4875,64 @@
     "native_action_code": null,
     "official_identity_closures": 0,
     "npc_locked": true
+  },
+  "native_entry_boundary_r1": {
+    "accepted_pr": 809,
+    "accepted_head": "4b7914e2db904e7e7a94f438fc9dc0648d20d690",
+    "accepted_merge": "85edda0b7f27a500321c538dbe72ae0f91b2f6b0",
+    "runs": [
+      49219670652,
+      49219670700
+    ],
+    "job": 151418163182,
+    "artifact": {
+      "id": 16720750385,
+      "zip_bytes": 1859,
+      "zip_sha256": "7fde2f3fdd16264299e8e1424e9860d51d70f302e3c8212d9cf79964ffdef86e",
+      "crc_verified": true,
+      "raw_bytes": 33943,
+      "raw_sha256": "fac52eaae1aa3b3a1af55ea45a8308fbca79816d071f758164b42e63800bf2ca",
+      "raw_git_blob_identity": "126e3719f6947404dcff7e8ef3ca7cde0eaa5387",
+      "full_raw_committed": false
+    },
+    "independent_semantic_cases": 43,
+    "entry": {
+      "cases": 22,
+      "normal_returns": 16,
+      "clear_writes": 15,
+      "already_clear": 1,
+      "downstream_boundaries": 6,
+      "field10_tested_values": [
+        -1,
+        0,
+        1
+      ],
+      "observed_downstream_args": [
+        2,
+        41,
+        42
+      ]
+    },
+    "ride": {
+      "cases": 21,
+      "normal_returns": 21,
+      "actor2_returns": 5,
+      "minus1_returns": 16,
+      "writes": 0,
+      "field54_tested_values": [
+        0,
+        1,
+        2
+      ],
+      "distinct_actor_fixture": true
+    },
+    "prior_selector_and_screen_hashes_match": true,
+    "source_field_name_verified": false,
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true,
+    "scope": "Isolated native functions and admitted original helpers; six stopped before BATTLE_NewEntry. No live gameplay, no full entry or original formation."
   }
 }
