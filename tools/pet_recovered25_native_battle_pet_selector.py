@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable):
+def derive(archive, executable, *, entry_screen_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -77,6 +77,72 @@ def derive(archive, executable):
                        o.type == X86_OP_MEM and o.mem.base == X86_REG_EBP and not o.mem.index and o.mem.disp >= 8})
         return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
                 "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
+
+    if entry_screen_only:
+        # Same exact preserved carrier and existing screen, not a later header
+        # or the controlled placement fixture. Retain all decoded call edges.
+        from hashlib import sha1
+        screen_raw = (ROOT / "evidence/source-screen/recovered25-native-field23-source-screen.json").read_bytes()
+        if sha1(b"blob %d\\0" % len(screen_raw) + screen_raw).hexdigest() != "ede5793c7dc3e6171b222a2dc45c3406534687d5":
+            raise ValueError("changed archived source screen")
+        screen = json.loads(screen_raw)
+        if (screen["archive_sha256"], screen["executable_sha256"]) != (capture.ARCHIVE_SHA, capture.EXE_SHA):
+            raise ValueError("source carrier mismatch")
+        targets = {"BATTLE_NewEntry", "BATTLE_PetDefaultEntry", "BATTLE_PetDefaultExit",
+                   "BATTLE_PartyNewEntry", "BATTLE_RescueEntry", "BATTLE_getRidePet",
+                   "BATTLE_PetIn", "BATTLE_PetOut"}
+        result = {}
+        for prior in screen["selected_windows"]:
+            matching = targets.intersection(prior["names"])
+            if not matching:
+                continue
+            name, = matching
+            if name in result:
+                raise ValueError("ambiguous entry window: " + name)
+            lo = prior["start"]
+            hi, body, ins = window(lo)
+            digest = sha256(body).hexdigest()
+            if (hi, digest) != (prior["end"], prior["window_sha256"]):
+                raise ValueError("entry window changed: " + name)
+            direct = []
+            indirect = []
+            offset_candidates = []
+            for pos, i in enumerate(ins):
+                if i.mnemonic in ("call", "jmp") and i.operands:
+                    op = i.operands[0]
+                    if op.type == X86_OP_IMM:
+                        target = op.imm
+                        # Internal jumps are not inter-function edges.
+                        if i.mnemonic == "call" or not lo <= target < hi:
+                            labels = sorted(names.get(target, ()))
+                            edge = {"site": i.address, "kind": i.mnemonic,
+                                    "target": target, "names": labels,
+                                    "instruction_sha256": sha256(bytes(i.bytes)).hexdigest()}
+                            if any(n.startswith(("CHAR_", "BATTLE_", "PET_")) for n in labels):
+                                edge["preceding"] = [row(k) for k in ins[max(0,pos-12):pos]]
+                                edge["following"] = [row(k) for k in ins[pos+1:pos+4]]
+                            direct.append(edge)
+                    else:
+                        indirect.append(row(i))
+                if any(o.type == X86_OP_MEM and o.mem.disp == 96 for o in i.operands):
+                    # A displacement is not a verified character-record base.
+                    offset_candidates.append(row(i))
+            prior_edges = {(e["site"], e["target"], e["kind"]) for e in prior["edges"]}
+            all_edges = {(e["site"], e["target"], e["kind"]) for e in direct}
+            if not prior_edges <= all_edges:
+                raise ValueError("lost previously decoded edge: " + name)
+            result[name] = {"start":lo, "end":hi, "sha256":digest, "direct_edges":direct,
+                            "indirect_transfers":indirect, "offset96_candidates":offset_candidates,
+                            "prior_edges_retained":len(prior_edges)}
+        if set(result) != targets:
+            raise ValueError("missing entry windows")
+        return {"schema":"stoneage.pet.recovered25.native_entry_chain_screen.r1",
+                "archive_sha256":capture.ARCHIVE_SHA, "executable_sha256":capture.EXE_SHA,
+                "windows":result, "prior_screen_blob":"ede5793c7dc3e6171b222a2dc45c3406534687d5",
+                "source_field_name_verified":False, "automatic_entry_verified":False,
+                "original_cpu_execution":False, "native_action_code":None,
+                "official_closures":0, "npc_locked":True,
+                "scope":"Same-carrier linear static call edges and displacement candidates; no reaching-definition, dynamic eligibility, execution or official deployment claim."}
 
     receiver, selector = static(KS_RECV), static(SELECTOR)
     assert any(e["site"] == KS_SITE and e["target"] == SELECTOR for e in receiver["calls"])
@@ -194,5 +260,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
+    p.add_argument("--entry-screen-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only),sort_keys=True))
