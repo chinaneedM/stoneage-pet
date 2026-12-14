@@ -6,6 +6,8 @@ The shared runtime's admitted progression seam takes explicit fixture rolls.
 from dataclasses import replace
 from types import MappingProxyType, SimpleNamespace
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from test_pet_default_entry_runtime import actor
 from test_stoneage_local_runtime_session_coordinator import _FakeStack, _battle_player_state, ROOT
@@ -20,6 +22,8 @@ from tools.stoneage_singleplayer_domain import MapPosition, PetSlot, PetGrowthSt
 from tools.stoneage_map_collision_model import CollisionDecision
 from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
 from tools.stoneage_singleplayer_persistence import encode_persistent_state
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+from tools.stoneage_encounter_frequency_model import EncounterFrequencyState
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_battle_round_model import (
     BATTLE_COM_ATTACK, BATTLE_COM_WAIT, BattleCommand, BattleCombatProfile, OrdinaryAttackRolls,
@@ -35,11 +39,20 @@ class PetEntryGrowthRuntimeTests(unittest.TestCase):
     def test_application_walk_battle_growth_save_and_walk_reentry(self):
         self._exercise(via_application=True)
 
-    def _exercise(self, *, via_application):
+    def test_application_growth_disk_reopen(self):
+        self._exercise(via_application=True, disk=True)
+
+    def _exercise(self, *, via_application, disk=False):
         profile = load_runtime_bootstrap_file(ROOT/"game"/"RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
         stack = _FakeStack(profile)
-        coordinator = LocalRuntimeSessionCoordinator(
-            stack=stack, persistence=InMemoryLocalPersistenceStore())
+        if disk:
+            directory=TemporaryDirectory(prefix="pet-growth-")
+            self.addCleanup(directory.cleanup)
+            root=Path(directory.name)
+            store=LocalFilesystemPersistenceStore(root)
+        else:
+            store=InMemoryLocalPersistenceStore()
+        coordinator = LocalRuntimeSessionCoordinator(stack=stack, persistence=store)
         app = PetApplicationFacade(coordinator)
         if via_application:
             stack.collision_router = SimpleNamespace(
@@ -134,7 +147,20 @@ class PetEntryGrowthRuntimeTests(unittest.TestCase):
         self.assertEqual(settled.player_position,ctx.origin_position)
         command = app if via_application else coordinator
         command.save_game("pet-growth",settled)
+        if disk:
+            files=list(root.iterdir())
+            self.assertEqual(len(files),1)
+            self.assertTrue(files[0].name.endswith(".save.json"))
+            raw=files[0].read_bytes()
+            coordinator=LocalRuntimeSessionCoordinator(
+                stack=stack,persistence=LocalFilesystemPersistenceStore(root))
+            app=PetApplicationFacade(coordinator)
+            command=app
         restored=command.continue_game("pet-growth")
+        if disk:
+            self.assertEqual(coordinator.encounter_frequency,EncounterFrequencyState())
+            self.assertEqual(files[0].read_bytes(),raw)
+            self.assertEqual(list(root.iterdir()),files)
         self.assertEqual(restored.player_position,settled.player_position)
         self.assertEqual(encode_persistent_state(restored.player_state),
                          encode_persistent_state(settled.player_state))

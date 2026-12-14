@@ -105,3 +105,4 @@ jobs:
           python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
+          grep -Fx 'PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1' /tmp/pet-source-app.txt

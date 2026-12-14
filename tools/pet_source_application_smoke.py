@@ -6,6 +6,7 @@ official deployment, native eligibility field identities or native execution.
 from __future__ import annotations
 
 import argparse
+from tempfile import TemporaryDirectory
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -19,12 +20,14 @@ from tools.stoneage_recovered25_local_runtime_stack_smoke import (
 )
 from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
 from tools.stoneage_local_runtime_session_coordinator import (
-    LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore,
+    LocalRuntimeSessionCoordinator,
 )
 from tools.stoneage_singleplayer_domain import (
     EncounterRolls, MapPosition, PetSlot, PersistentPlayerState, PlayerState,
 )
 from tools.stoneage_singleplayer_persistence import encode_persistent_state
+from tools.stoneage_local_filesystem_persistence import LocalFilesystemPersistenceStore
+from tools.stoneage_encounter_frequency_model import EncounterFrequencyState
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls, build_ordinary_spawn_capture
 from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
 from tools.stoneage_battle_round_model import (
@@ -127,8 +130,10 @@ def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
     return ctx
 
 
-def run(profile,stack):
-    coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
+def run(profile,stack,save_root):
+    def reopen():
+        return LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(save_root))
+    coordinator=reopen()
     app=PetApplicationFacade(coordinator)
     fields=dict(_battle_ready_player_state().character.fields)
     fields["max_exp"]=stack.exp_runtime.threshold(fields["level"])
@@ -177,8 +182,19 @@ def run(profile,stack):
     assert settled.player_state.default_pet_slot is None
     assert selected.session.player_state.default_pet_slot==slot
     settled=selected.session
-    app.save_game("source-capture",settled)
-    current=app.continue_game("source-capture")
+    # A single logical save slot is replaced later, not appended per victory.
+    app.save_game("source-pet",settled)
+    files=list(save_root.iterdir())
+    assert len(files)==1 and files[0].name.endswith(".save.json")
+    save_file=files[0]
+    captured_bytes=save_file.read_bytes()
+    assert captured_bytes
+    coordinator=reopen()
+    app=PetApplicationFacade(coordinator)
+    current=app.continue_game("source-pet")
+    assert coordinator.encounter_frequency==EncounterFrequencyState()
+    assert encode_persistent_state(current.player_state)==encode_persistent_state(settled.player_state)
+    assert current.player_position==settled.player_position and current.world_flags==settled.world_flags
     assert current.player_state.pets[slot]==pet
     assert current.player_state.default_pet_slot==slot
     reward=target.reward_exp
@@ -231,8 +247,15 @@ def run(profile,stack):
     assert grown.state["max_exp"]==stack.exp_runtime.threshold(expected_level)
     assert grown.growth.internal_vital>pet.growth.internal_vital
     assert grown.skills==pet.skills and grown.growth.alloc_point==pet.growth.alloc_point
-    app.save_game("source-growth",current)
-    restored=app.continue_game("source-growth")
+    app.save_game("source-pet",current)
+    grown_bytes=save_file.read_bytes()
+    assert grown_bytes and grown_bytes!=captured_bytes
+    assert list(save_root.iterdir())==[save_file]
+    coordinator=reopen()
+    app=PetApplicationFacade(coordinator)
+    restored=app.continue_game("source-pet")
+    assert coordinator.encounter_frequency==EncounterFrequencyState()
+    assert restored.world_flags==current.world_flags
     assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
     assert restored.player_position==current.player_position
     final=enter(app,restored,route[::-1],area,rolls,selection,birth_roll,expected,
@@ -240,7 +263,9 @@ def run(profile,stack):
     ally,=final.battle.allied_pets
     assert (ally.level,ally.max_hp,ally.attack,ally.defense,ally.quick)==tuple(
         grown.state[key] for key in ("level","max_hp","attack","defense","quick"))
+    assert save_file.read_bytes()==grown_bytes
     print("PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1")
+    print("PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1")
 
 
 def main():
@@ -253,7 +278,8 @@ def main():
         player_state_factory=_player_state,client_dat_dir=a.client_dat_dir,npc_dir=a.npc_dir,
         setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
-    run(profile,stack)
+    with TemporaryDirectory(prefix="pet-source-save-") as directory:
+        run(profile,stack,Path(directory))
 
 
 if __name__=="__main__":
