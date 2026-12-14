@@ -567,6 +567,58 @@ jobs:
           name: pet-native-entry-flag
           path: /tmp/derived/pet-native-entry-flag.json
           if-no-files-found: ignore
+      - name: Verify permanent work report and probe original status-clear dependency
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-work-setters-r1.json)" = d876ccf53b4d268a06967e4ab977b575b0c929f5
+          cmp evidence/source-screen/recovered25-native-entry-work-setters-r1.json /tmp/derived/pet-native-entry-work.json
+          test "$(sha256sum /tmp/derived/pet-native-entry-flag.json | awk '{print $1}')" = 96daa726667a2220a9d97225128afd46c000c77d463d0efa13c4b5a407630b22
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-entry-flag.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_FLAG_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-status-only >/tmp/derived/pet-native-entry-status.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-native-entry-flag.json').read_bytes())
+          new=json.loads((p/'pet-native-entry-status.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys() and new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified']
+          entered=0
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert b['pool_before_sha256']==a['pool_before_sha256'],k
+              assert b['writes'][:len(a['writes'])]==a['writes'],k
+              assert b['flag_writes'][:len(a['flag_writes'])]==a['flag_writes'],k
+              assert b['record_writes'][:len(a['record_writes'])]==a['record_writes'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              if a['boundary'] and a['boundary'][0]['names']==['BATTLE_BadStatusAllClr']:
+                  entered+=1
+                  assert b['status_calls']==[{'return_site':5341061,'actor':2}],k
+                  assert b['status_returns'] or b['boundary']!=a['boundary'],(k,b['boundary'])
+              else:
+                  assert not b['status_calls'] and not b['status_returns'],k
+                  for field in ('returned','eax','boundary','writes','flag_writes','record_writes','pool_after_sha256'):
+                      assert b[field]==a[field],(k,field)
+              print(k,'status',b['status_returns'],'work delta',len(b['writes'])-len(a['writes']),'flag delta',len(b['flag_writes'])-len(a['flag_writes']),'boundary',b['boundary'],'returned',b['returned'])
+          assert entered==10
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-status
+          path: /tmp/derived/pet-native-entry-status.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
