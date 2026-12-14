@@ -26,7 +26,7 @@ TAIL_GLOBAL=0x465188
 MASK=0xffffffff
 
 
-def replay(data):
+def replay(data, *, continuation_probe=None):
     exe=data["source/sa_3.exe"]
     graph=walk(exe,BASE,[ALLOCATOR],low=ALLOCATOR,high=0x401167,budget=128)
     require(graph[0x4010a8][3]==graph[0x4010dc][3]==HEAP,
@@ -123,6 +123,8 @@ def replay(data):
             original_link_insertion=True,original_helper_return=True,
             adjusted_y=adjusted,stop=stop,value_64=m.signed(actor+0x64),
             value_6c=m.signed(actor+0x6c),selector_executed=False))
+        if continuation_probe is not None:
+            continuation_probe(m,rows[-1])
     prior=entry(data,allocation_probe=probe)
     require(len(rows)==len(prior["cases"])==160,"coverage")
     return dict(schema="stoneage.pet.tw10.d-allocator-join.r1",exe_sha256=sha(exe),
