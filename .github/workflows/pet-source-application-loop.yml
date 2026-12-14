@@ -6,6 +6,7 @@ on:
       - 'tools/pet_source_application_smoke.py'
       - 'tools/pet_application_facade.py'
       - 'tools/pet_source_visual_bridge.py'
+      - 'tools/pet_same_bundle_sprites.py'
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/stoneage_pet_offline_atlas.py'
       - 'tools/stoneage_pet_presentation_events.py'
@@ -120,9 +121,11 @@ jobs:
           # Shared topology/evidence loaders resolve paths relative to governance.
           cd "$GITHUB_WORKSPACE/.runtime-governance"
           test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
-          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" > /tmp/pet-source-app.txt
+          python3 -m tools.pet_source_application_smoke --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --same-bundle-client-root "$(dirname "$D")" > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_VISUAL_LIFECYCLE|capture=1|selection=1|growth=1|disk_reload=1|battle_reentry=1|graphic_identity=1|atlas_candidate=1|presentation_events=1|native_action_unmapped=1|pixels_unverified=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0' /tmp/pet-source-app.txt
+          grep -F 'PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|' /tmp/pet-source-app.txt
+          grep -E '^PET_SAME_BUNDLE_CAPTURE_JOIN\|status=[a-z_]+\|growth_reload_identity=1\|render_verified=0$' /tmp/pet-source-app.txt
