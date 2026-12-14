@@ -1,6 +1,11 @@
 """Offline Chinese inspection view. No scripts, network, or writable game state."""
 from html import escape
 
+if __package__:
+    from .pet_settlement_observer import SOURCES
+else:
+    from pet_settlement_observer import SOURCES
+
 
 LABELS = ("宠物独立参战", "玩家骑乘出手", "连续培养 · 第一战", "连续培养 · 第二战")
 NOTES = (
@@ -35,8 +40,10 @@ def card(index, record):
 
 
 def render(records):
-    if len(records) != 4 or len({r.key for r in records}) != 4:
-        raise ValueError("expected four distinct observations")
+    by_source = {r.key: r for r in records}
+    if len(records) != len(SOURCES) or set(by_source) != set(SOURCES.values()):
+        raise ValueError("expected the four distinct source pointers")
+    records = tuple(by_source[key] for key in SOURCES.values())
     choices = []
     panels = []
     for i, r in enumerate(records):

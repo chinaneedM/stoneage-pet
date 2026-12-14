@@ -11,6 +11,11 @@ import json
 from pathlib import Path
 import sys
 
+if __package__:
+    from .pet_settlement_observer import SOURCES
+else:
+    from pet_settlement_observer import SOURCES
+
 SOURCE = Path(__file__).resolve().parents[1] / "evidence/source-screen"
 LIFECYCLE = "b1a4900ebab5d3797c3a3d26303c6376843e40b4f2abf9e0dddd0726d6d8f6cf"
 EVENTS = "432e5b0a73907b6c6b9d9af751c7b1230d110ad39057ed59cf87663e3ff79070"
@@ -140,7 +145,7 @@ def audit(report, stream):
                 (m["source_enemy_variant"], m["source_enemy_template"], m["source_enemy_level"],
                  m["controlled_enemy_hp"], m["enemy_reward_exp"]) == (120, 113, 3, 1, 3), "trial context")
         check_reload(m["reload_event"])
-        record = observe(f"pet-source-lifecycle.json#/{FIELD}/modes/{name}/transition",
+        record = observe(SOURCES[name, 1],
                          m["transition"], baseline, m["pet_exp_award"], independent=name == "independent")
         require((record.attacker, record.battle_slot) == (m["attacker"], m["battle_slot"]),
                 "summary disagrees with actual actor")
@@ -149,7 +154,7 @@ def audit(report, stream):
     before = baseline
     for pos, result in enumerate(report["battle_results"], start=2):
         t = stream[pos]
-        record = observe(f"pet-source-presentation-events.json#/{pos}", t, before, result["ride_award"],
+        record = observe(SOURCES["progression", pos-1], t, before, result["ride_award"],
                          independent=False)
         require(record.after == (result["level"], result["remaining_exp"], result["next_threshold"])
                 and record.after[0] - record.before[0] == result["levels_gained"]
@@ -158,6 +163,23 @@ def audit(report, stream):
         observations.append(record)
         before = t["changes"][0]["after"]
     return tuple(observations)
+
+
+def audit_inbox(inbox, report, stream):
+    """Consume the actual notices and verify them against their producer paths."""
+    from copy import deepcopy
+    notices = inbox.snapshot()
+    require(tuple((n.branch, n.number) for n in notices) == tuple(SOURCES), "incomplete observation")
+    trial_copy, stream_copy = deepcopy(report), deepcopy(stream)
+    for notice in notices:
+        value = notice.transition()
+        if notice.branch == "progression":
+            stream_copy[notice.number + 1] = value
+        else:
+            trial_copy[FIELD]["modes"][notice.branch]["transition"] = value
+    require(canonical(trial_copy) == canonical(report) and canonical(stream_copy) == canonical(stream),
+            "settlement delivery disagrees with its producer")
+    return audit(trial_copy, stream_copy)
 
 
 def load_observations(root=SOURCE):

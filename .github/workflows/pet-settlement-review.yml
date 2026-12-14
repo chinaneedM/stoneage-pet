@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_settlement_review.py'
+      - 'tools/pet_settlement_observer.py'
+      - 'tests/test_pet_settlement_observer.py'
       - 'tools/pet_settlement_report.py'
       - 'tests/test_pet_settlement_review.py'
       - 'tests/check_pet_settlement_browser.py'
@@ -26,7 +28,7 @@ jobs:
           python-version: '3.12'
       - name: Recover the two pinned members and check independent trials and consecutive battles
         run: |
-          python -m unittest discover -s tests -p test_pet_settlement_review.py -v
+          python -m unittest discover -s tests -p 'test_pet_settlement_*.py' -v
           python -OO tools/pet_settlement_review.py --html > "$RUNNER_TEMP/review.html"
       - name: Check visible results offline in Chrome
         run: |
