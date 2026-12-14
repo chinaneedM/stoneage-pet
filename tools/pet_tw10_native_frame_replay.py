@@ -130,7 +130,7 @@ class Native:
             u.emu_stop(); return
         if address==SOUND and 'selector' in self.allowed:
             sp=self.reg_read('ESP'); ret,n,x,y=struct.unpack('<IIII',u.mem_read(sp,16))
-            self.sound.append([n,x,y,self.word(OBJ+0x80)])
+            self.sound.append([n,x,y,self.word(getattr(self,'selector_actor',OBJ)+0x80)])
             self.reg_write('EAX',0); self.reg_write('ESP',sp+4); self.reg_write('EIP',ret)
             return
         if address==0x40a070 and 'render_dispatch' in self.allowed:
@@ -181,7 +181,7 @@ class Native:
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
-            self.helper.append([self.word(sp+4),self.word(OBJ+0x14c)])
+            self.helper.append([self.word(sp+4),self.word(getattr(self,'selector_actor',OBJ)+0x14c)])
 
     def run(self,start,end,allowed,limit=4000):
         self.allowed=set(allowed); self.stop=end
