@@ -196,17 +196,26 @@ if __name__ == "__main__":
     p.add_argument("--baseline", type=Path, required=True)
     p.add_argument("--write", type=Path, required=True)
     p.add_argument("--return-report", type=Path)
+    p.add_argument("--terminal-report", type=Path)
     args = p.parse_args()
+    if args.terminal_report and not args.return_report:
+        p.error("--terminal-report also requires --return-report")
     data = load_inputs(args)
     trace = None
     if args.return_report:
         from pet_tw10_d_return_trace import ReturnTrace
         trace = ReturnTrace(data["source/sa_3.exe"])
-    result = replay(data, args.baseline.read_bytes(), after_return=trace)
+    terminal = None
+    if args.terminal_report:
+        from pet_tw10_d_terminal import TerminalAudit
+        terminal = TerminalAudit(trace)
+    result = replay(data, args.baseline.read_bytes(), after_return=terminal or trace)
     encoded = (json.dumps(result, sort_keys=True, indent=2) + "\n").encode()
     args.write.write_bytes(encoded)
     if trace is not None:
         trace.write(args.return_report, sha(encoded))
+    if terminal is not None:
+        terminal.write(args.terminal_report, data["source/sa_3.exe"], sha(args.return_report.read_bytes()))
     for warm in (False, True):
         for amount in AMOUNTS:
             group = [r for r in result["cases"] if r["warm"] == warm and r["amount"] == amount]
