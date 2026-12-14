@@ -49,8 +49,8 @@ class ActionCatalogTests(unittest.TestCase):
             def event_frames(self,plan):
                 return tuple((100+i,0,0,{3:1,4:78,5:10000}.get(i,0)) for i in range(8))
         assets=Assets()
-        rows=catalog_for_samples(assets,0,[sample,dict(sample,sequence_index=0)])
-        self.assertEqual([r["option"]["sequence_index"] for r in rows],[0,1,7,14,21,28,35,42,49])
+        rows=catalog_for_samples(assets,0,[sample,dict(sample,sequence_index=0),dict(sample,sequence_index=2)])
+        self.assertEqual([r["option"]["sequence_index"] for r in rows],[0,1,2,7,14,21,28,35,42,49])
         self.assertEqual([r["direction"] for r in rows if r["action"]==0],list(range(8)))
         self.assertTrue(all(r["native_action_mapping_verified"] is False for r in rows))
         self.assertTrue(rows[1]["sample_only"])

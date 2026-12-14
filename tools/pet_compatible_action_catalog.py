@@ -45,11 +45,12 @@ def receipt_catalog(sample,group,*,sentinel_headers=()):
 
 def catalog_for_samples(assets,slot,samples):
     """Expand only explicitly qualified source groups for this owned slot."""
+    samples=tuple(samples)
+    if any(set(sample)!=set(OPTION_KEYS) for sample in samples):
+        raise ValueError("invalid explicit source option")
     rows=[]
     seen=set()
     for sample in samples:
-        if set(sample)!=set(OPTION_KEYS):
-            raise ValueError("invalid explicit source option")
         source=sample["source"]
         provider=None if assets is None else assets.providers.get(source)
         if provider is None:
@@ -66,7 +67,8 @@ def catalog_for_samples(assets,slot,samples):
                 seen.add(key)
                 # Preserve the explicit sample, then add only the eight
                 # hash-qualified attack positions, not other inferred actions.
-                indices=sorted({sample["sequence_index"],*(7*d for d in range(8))})
+                indices=sorted({*(s["sequence_index"] for s in samples
+                    if tuple(s[k] for k in OPTION_KEYS[:-1])==key),*(7*d for d in range(8))})
                 for index in indices:
                     option=dict(sample,sequence_index=index)
                     plan=assets.sequence_for_slot(slot=slot,**option)
