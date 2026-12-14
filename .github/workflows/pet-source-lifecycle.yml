@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_recovered25_source_lifecycle.py'
+      - 'tools/pet_verify_settlement_delivery.py'
+      - 'tools/pet_settlement_observer.py'
+      - 'tests/test_pet_delivery_probe.py'
       - 'tools/stoneage_pet_presentation_events.py'
       - '.github/workflows/pet-source-lifecycle.yml'
 permissions:
@@ -28,11 +31,31 @@ jobs:
             game
             research/recovered
           persist-credentials: false
+      - name: Check data-only delivery and negative controls
+        run: |
+          python3 -m unittest discover -s tests -p test_pet_delivery_probe.py -v
+          python3 -OO -m unittest discover -s tests -p 'test_pet_settlement_*.py' -v
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: dd54760ecc271bb2c3f7066cc88174836ff0e650
+          path: .shared-comparison
+          sparse-checkout: |
+            tools
+            tests
+            specs
+            game
+            research/recovered
+          persist-credentials: false
       - name: Verify governance dependency
         run: |
           test "$(git -C .shared-governance rev-parse HEAD)" = "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-25-EXP-PROBE-R1.txt)" = "81198c2c52e8eeb0cc4ff48337bb646ff124227c"
           test "$(git -C .shared-governance hash-object research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json)" = "a25ae72eb2bf8fc8be7d83be9badb3e74f56d37c"
+          test "$(git -C .shared-comparison rev-parse HEAD)" = "dd54760ecc271bb2c3f7066cc88174836ff0e650"
+          for f in research/recovered/STONEAGE-25-EXP-PROBE-R1.txt research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json; do
+            cmp ".shared-governance/$f" ".shared-comparison/$f"
+          done
       - name: Install archive extractor
         run: sudo apt-get update && sudo apt-get install -y unar binutils
       # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
@@ -119,7 +142,29 @@ jobs:
           mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
           test "${#files[@]}" = 1
           mkdir -p /tmp/derived
-          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance:$GITHUB_WORKSPACE/.shared-governance/tests" python3 -m tools.pet_recovered25_source_lifecycle --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --completion-stage --independent-pet-stage --observe-events > /tmp/derived/pet-source-lifecycle-observed.json
+          measure() {
+            local shared="$GITHUB_WORKSPACE/$1" revision="$2" label="$3"
+            (cd "$shared" && PYTHONPATH="$GITHUB_WORKSPACE:$shared:$shared/tests" \
+              python3 -m tools.pet_verify_settlement_delivery --archive /tmp/sa25/bundle.rar \
+              --exe "${files[0]}" --shared-commit "$revision" --audit "/tmp/derived/delivery-$label.json" \
+              > "/tmp/derived/pet-source-lifecycle-$label.json")
+          }
+          measure .shared-governance 46eb236dc5722b808f5d3f8a8ecba273fc924e3f observed
+          measure .shared-comparison dd54760ecc271bb2c3f7066cc88174836ff0e650 comparison
+          cmp /tmp/derived/pet-source-lifecycle-observed.json /tmp/derived/pet-source-lifecycle-comparison.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rows = [json.loads(Path("/tmp/derived/delivery-"+k+".json").read_bytes())
+                  for k in ("observed", "comparison")]
+          if rows[0]["run_id"] == rows[1]["run_id"]:
+              raise ValueError("run identity reused")
+          for row in rows:
+              print("PET_DELIVERY_AUDIT", row.pop("shared_commit"), row["control_and_observed_calls_each"], row["checks"])
+              del row["run_id"]
+          if rows[0] != rows[1]:
+              raise ValueError("different observed outcomes or call counts")
+          PY
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -210,4 +255,6 @@ jobs:
           path: |
             /tmp/derived/pet-source-lifecycle.json
             /tmp/derived/pet-source-presentation-events.json
+            /tmp/derived/delivery-observed.json
+            /tmp/derived/delivery-comparison.json
           if-no-files-found: error
