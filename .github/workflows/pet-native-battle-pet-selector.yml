@@ -471,6 +471,37 @@ jobs:
           name: pet-native-entry-record
           path: /tmp/derived/pet-native-entry-record.json
           if-no-files-found: ignore
+      - name: Verify native entry state writes and default-entry chain
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-entry-record.json | awk '{print $1}')" = 43234a37afd02d61f7965249cbf52ac9622a45a8d14b2060c53286e020754dac
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-state-only >/tmp/derived/pet-native-entry-state.json
+          python3 - <<'PY'
+          import json,hashlib,struct
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-entry-state.json').read_bytes())
+          assert r['case_count']==len(r['cases'])==24
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          for k,c in sorted(r['cases'].items()):
+              assert c['guard_unchanged'] and c['character_write_replay_verified']
+              assert all(w['actor']==2 or (c['default_chain'] and w['actor']==1 and w['offset']==96 and w['size']==4) for w in c['state_writes'])
+              assert all(0<=w['offset']<=1096-w['size'] for w in c['record_writes'])
+              assert all(x['args']==[2,0,0] for x in c['downstream_calls'] if c['default_chain'])
+              if c['returned']:
+                  assert not c['boundary'] and c['error'] is None
+              if k=='default:missing' or (k.startswith('default:') and k.endswith(':0')):
+                  assert c['returned'] and not c['record_writes'] and not c['downstream_calls'] and c['owner_field23_after']==-1, k
+              print(k,'returned',c['returned'],'eax',c['eax'],'state calls',len(c['state_calls']),'state writes',len(c['state_writes']),'record writes',len(c['record_writes']),'boundary',c['boundary'],'error',c['error'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-state
+          path: /tmp/derived/pet-native-entry-state.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
