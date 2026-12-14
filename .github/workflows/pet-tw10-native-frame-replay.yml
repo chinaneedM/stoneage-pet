@@ -14,6 +14,7 @@ on:
       - 'tools/pet_tw10_state2_stream_wrapper_replay.py'
       - 'tools/pet_tw10_state2_real_stream_parser.py'
       - 'tools/pet_tw10_allocator_receive_bridge.py'
+      - 'tools/pet_tw10_receive_ring_replay.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -145,6 +146,13 @@ jobs:
           python tools/pet_tw10_allocator_receive_bridge.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-allocator-receive-bridge-second.json
           cmp /tmp/pet-tw10-allocator-receive-bridge.json /tmp/pet-tw10-allocator-receive-bridge-second.json
           sha256sum /tmp/pet-tw10-allocator-receive-bridge.json
+      - name: Execute original battle receive ring and trace consumer candidate
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_receive_ring_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-receive-ring.json
+          python tools/pet_tw10_receive_ring_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-receive-ring-second.json
+          cmp /tmp/pet-tw10-receive-ring.json /tmp/pet-tw10-receive-ring-second.json
+          sha256sum /tmp/pet-tw10-receive-ring.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -163,5 +171,6 @@ jobs:
             /tmp/pet-tw10-state2-stream-wrapper.json
             /tmp/pet-tw10-state2-real-stream-parser.json
             /tmp/pet-tw10-allocator-receive-bridge.json
+            /tmp/pet-tw10-receive-ring.json
           if-no-files-found: error
           retention-days: 30

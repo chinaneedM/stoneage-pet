@@ -164,7 +164,11 @@ class Native:
            # controlled stop, never admitted to this execution window.
            'state2_stream_wrapper':((0x43b700,0x43b72f),),
            'state2_stream_parser':((0x435f30,0x435fb1),),
-           'state2_stream_call':((0x4373d4,0x4373d9),)}
+           'state2_stream_call':((0x4373d4,0x4373d9),),
+           # Original B callback ordinary/control ring copies and U flag.
+           # P/A formatted-reader call paths are deliberately not admitted.
+           'battle_receive_copy':((0x432c70,0x432cbe),(0x432ce2,0x432ce6),
+                                  (0x432d25,0x432d73))}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
