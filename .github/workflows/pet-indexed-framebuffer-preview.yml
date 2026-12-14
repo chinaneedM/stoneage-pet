@@ -1,0 +1,19 @@
+name: PET indexed framebuffer preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_indexed_framebuffer_preview.py'
+      - 'tests/test_pet_indexed_framebuffer_preview.py'
+      - '.github/workflows/pet-indexed-framebuffer-preview.yml'
+permissions:
+  contents: read
+jobs:
+  framebuffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: PYTHONPATH=. python3 tests/test_pet_indexed_framebuffer_preview.py -v
