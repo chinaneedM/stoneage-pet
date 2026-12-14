@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_recovered25_source_lifecycle.py'
       - 'tools/pet_battle_visual_handoff.py'
+      - 'tools/pet_saved_battle_compatible_acceptance.py'
       - 'tests/test_pet_battle_visual_handoff.py'
       - 'tools/pet_verify_settlement_delivery.py'
       - 'tools/pet_settlement_observer.py'
@@ -16,7 +17,7 @@ permissions:
 jobs:
   source-lifecycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,8 +60,21 @@ jobs:
           for f in research/recovered/STONEAGE-25-EXP-PROBE-R1.txt research/recovered/STONEAGE-O21-ENCOUNTER-TWO-NAMED-PET-SOURCE-R1.json research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json; do
             cmp ".shared-governance/$f" ".shared-comparison/$f"
           done
-      - name: Install archive extractor
-        run: sudo apt-get update && sudo apt-get install -y unar binutils
+      - id: atlas-paths
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python3 tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: .atlas-archive
+          sparse-checkout: ${{ steps.atlas-paths.outputs.paths }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Install archive extractor and real display dependencies
+        run: sudo apt-get update && sudo apt-get install -y unar binutils python3-tk python3-pil python3-pil.imagetk xvfb xauth
       # Use the accepted preservation bytes. The recorded public pages also work when the metadata service times out.
       - name: Recover verified preservation bundle
         run: |
@@ -252,6 +266,24 @@ jobs:
           gold=Path("evidence/source-screen/recovered25-gold-config-source-r3.json").read_bytes()
           assert hashlib.sha256(gold).hexdigest()=="db9bf3e5bdb388375aeee8128c7641e487d6437a23a7d461a513f4044e5a4286"
           PY
+      - name: Verify actual captured save round to compatible window (synthetic pixels only)
+        working-directory: .shared-governance
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          PYTHONPATH="$GITHUB_WORKSPACE:$PWD:$PWD/tests" xvfb-run -a /usr/bin/python3 \
+            -m tools.pet_saved_battle_compatible_acceptance --archive /tmp/sa25/bundle.rar \
+            --exe "${files[0]}" --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --synthetic \
+            | tee /tmp/derived/saved-battle-compatible-window.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("/tmp/derived/saved-battle-compatible-window.json").read_bytes())
+          assert (r["frames"],r["directions"],r["independent"],r["mounted_refused"],r["stale_refused"])==(64,8,1,1,1)
+          assert r["actual_source_round"] and r["actual_save_reload"] and r["actual_x11"] and r["save_bytes_unchanged"]
+          assert r["synthetic_pixels"] and not r["private_R123_verified"] and not r["native_action_mapping_verified"]
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: pet-source-lifecycle-derived
@@ -260,4 +292,5 @@ jobs:
             /tmp/derived/pet-source-presentation-events.json
             /tmp/derived/delivery-observed.json
             /tmp/derived/delivery-comparison.json
+            /tmp/derived/saved-battle-compatible-window.json
           if-no-files-found: error
