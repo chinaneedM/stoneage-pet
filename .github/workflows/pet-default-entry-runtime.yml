@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_default_entry_runtime.py'
+      - 'tools/pet_application_facade.py'
+      - 'tests/test_pet_application_facade.py'
       - 'tests/test_pet_default_entry_runtime.py'
       - 'tests/test_pet_entry_growth_runtime.py'
       - 'evidence/source-screen/recovered25-default-entry-composition-r1.json'
@@ -42,3 +44,4 @@ jobs:
           export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance:$GITHUB_WORKSPACE/.runtime-governance/tests"
           python3 tests/test_pet_default_entry_runtime.py -v
           python3 tests/test_pet_entry_growth_runtime.py -v
+          python3 tests/test_pet_application_facade.py -v
