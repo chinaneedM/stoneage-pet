@@ -406,6 +406,41 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
                 lambda:preview.replace_roster(restored.player_state,templates))==len(fresh_plan.frames)
             print("PET_SOURCE_DESKTOP_WINDOW|actual_x11_pixels=1|all_sample_frames=1|timer_wrap=1|pause=1|stale_refused=1|native_render=0|screenshots_written=0")
         print("PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0")
+        from tools.pet_saved_roster_preview import ReadOnlySaveStore,SavedRosterPreview
+        read_only=ReadOnlySaveStore(save_root)
+        readonly_app=PetApplicationFacade(LocalRuntimeSessionCoordinator(stack=stack,persistence=read_only))
+        selector=SavedRosterPreview(readonly_app,"source-pet",same_bundle,atlas,atlas_data,templates,motion_index)
+        row,=selector.slots()
+        assert row=={"slot":0,"default":True,"template_id":ref["template_id"],
+                     "variant_id":ref["variant_id"],"graphic_id":ref["graphic_id"]}
+        choices=selector.options(0)
+        assert choices["selected"] is None and choices["compatible_metadata"]==options
+        selected_index=next(i for i,o in enumerate(choices["local"])
+                            if all(o[k]==v for k,v in choice.items()))
+        selected_play=selector.playback(0,selected_index,allow_bounded=True,policy=policy)
+        assert rendered_sequence(selected_play)==rendered_before
+        for invalid in (-1,len(choices["local"])):
+            try:
+                selector.playback(0,invalid,allow_bounded=True,policy=policy)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("invalid explicit sequence accepted")
+        try:
+            selector.options(1)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unowned slot accepted")
+        try:
+            read_only.save("source-pet","forbidden")
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("read-only preview allowed save write")
+        selector.assert_unchanged()
+        assert save_file.read_bytes()==grown_bytes
+        print("PET_SAVED_ROSTER_PREVIEW|real_disk_load=1|owned_slot=1|explicit_choice=1|compatible_metadata=1|invalid_refused=1|save_write_refused=1|framebuffer_equal=1")
         assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
         assert save_file.read_bytes()==grown_bytes
         print("PET_SOURCE_LOCAL_FRAME_READER|owned_slot=1|explicit_sequence=1|all_sample_frames=1|growth_reload=1|stale_refused=1|native_render=0|pixels_written=0")
