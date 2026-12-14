@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -78,7 +78,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
                 "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
 
-    if initializer_probe_only:
+    if initializer_probe_only or initializer_clear_only:
         from unicorn import UC_HOOK_MEM_INVALID
         init, allocator = 5337424,4254720
         count_global, pointer_global = 33752080,33757840
@@ -92,7 +92,18 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         if len(matching)!=1 or matching[0]["return_site"]!=5337455:
             raise ValueError("allocation call mismatch")
 
-        def init_trial(count,success,fill):
+        clear_target=5615456
+        if initializer_clear_only:
+            if "memset" not in names[clear_target]:
+                raise ValueError("clear symbol changed")
+            clear_hi,clear_body,clear_ins=window(clear_target)
+            clear_static=static(clear_target)
+            clear_static["instructions"]=[row(i) for i in clear_ins]
+            if not any(c["site"]==5337576 and c["target"]==clear_target and
+                       c["return_site"]==5337581 for c in st["calls"]):
+                raise ValueError("clear call changed")
+
+        def init_trial(count,success,fill,*,clear_mode=None):
             cpu=Uc(UC_ARCH_X86,UC_MODE_32)
             map_image(cpu,raw)
             table=POOL
@@ -109,6 +120,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             cpu.reg_write(UC_X86_REG_ESP,sp)
             cpu.reg_write(UC_X86_REG_EFLAGS,2)
             trace, writes, boundary=[],[],[]
+            clear_calls=[]
             def dispatch(machine,address,size,_):
                 if address==STOP:
                     machine.emu_stop()
@@ -126,6 +138,35 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                     machine.reg_write(UC_X86_REG_ESP,cur+4)
                     machine.reg_write(UC_X86_REG_EIP,ret)
                     return
+                if clear_mode is not None and address==clear_target:
+                    cur=machine.reg_read(UC_X86_REG_ESP)
+                    ret,dst,fill_arg,length=get(cur,4)
+                    expected=table+len(clear_calls)*1096
+                    if (not success or len(clear_calls)>=count or
+                            (ret,dst,fill_arg,length)!=(5337581,expected,0,1096)):
+                        raise ValueError("unexpected clear call arguments")
+                    call={"destination_offset":dst-table,"fill":fill_arg,"length":length,
+                          "return_site":ret,"mode":clear_mode,"returned_to_initializer":False}
+                    clear_calls.append(call)
+                    if clear_mode=="controlled":
+                        # Explicit comparator, NOT execution of the original helper.
+                        machine.mem_write(dst,bytes(length))
+                        machine.reg_write(UC_X86_REG_EAX,dst)
+                        machine.reg_write(UC_X86_REG_ESP,cur+4)
+                        machine.reg_write(UC_X86_REG_EIP,ret)
+                        return
+                if clear_mode is not None and address==5337581:
+                    if not clear_calls or clear_calls[-1]["returned_to_initializer"]:
+                        raise ValueError("unexpected clear return")
+                    call=clear_calls[-1]
+                    dst=table+call["destination_offset"]
+                    call["returned_to_initializer"]=True
+                    call["returned_pointer"]=machine.reg_read(UC_X86_REG_EAX)
+                    call["record_zero_after"]=not any(machine.mem_read(dst,1096))
+                    if not call["record_zero_after"] or call["returned_pointer"]!=dst:
+                        raise ValueError("clear helper postcondition mismatch")
+                if clear_mode=="native" and clear_target<=address and address+size<=clear_hi:
+                    return
                 if not init<=address or address+size>hi:
                     boundary.append({"kind":"unadmitted_code","address":address,
                                      "names":sorted(names.get(address,()))})
@@ -135,6 +176,12 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                     return
                 if ((address in (count_global,pointer_global) and size==4) or
                     (success and table<=address and address+size<=table+count*1096)):
+                    if clear_mode is not None and table<=address<table+count*1096:
+                        if not clear_calls or clear_calls[-1]["returned_to_initializer"]:
+                            raise RuntimeError("record write outside clear call")
+                        dst=table+clear_calls[-1]["destination_offset"]
+                        if not dst<=address or address+size>dst+1096:
+                            raise RuntimeError("record write outside current record")
                     writes.append({"address":address,"size":size,
                                    "before":int.from_bytes(machine.mem_read(address,size),"little"),
                                    "value":value&((1<<(8*size))-1)})
@@ -157,13 +204,37 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             after=bytes(cpu.mem_read(table,capacity))
             if after[count*1096:]!=bytes([fill])*(capacity-count*1096):
                 raise ValueError("out-of-fixture table changes")
-            return {"count":count,"controlled_success":success,"initial_fill":fill,
+            result={"count":count,"controlled_success":success,"initial_fill":fill,
                     "allocator_calls":trace,"writes":writes,"boundary":boundary,"error":error,
                     "returned":eip==STOP and not boundary and error is None,
                     "eax":cpu.reg_read(UC_X86_REG_EAX),"eip":eip,
                     "count_after":get(count_global)[0],"pointer_after":get(pointer_global)[0],
                     "record_hashes":[sha256(after[i*1096:(i+1)*1096]).hexdigest() for i in range(count)],
                     "changed_record_bytes":sum(v!=fill for v in after[:count*1096])}
+            if clear_mode is not None:
+                result.update(clear_calls=clear_calls,clear_mode=clear_mode,
+                              all_records_zero=not any(after[:count*1096]),
+                              cleared_records=sum(c["returned_to_initializer"] and c.get("record_zero_after",False)
+                                                  for c in clear_calls),
+                              original_clear_calls_completed=sum(c["returned_to_initializer"] and c["mode"]=="native"
+                                                                 for c in clear_calls),
+                              reached_logging_boundary=any(b.get("address")==5614896 for b in boundary))
+            return result
+        if initializer_clear_only:
+            cases={}
+            for count,success,fill in ((0,True,165),(1,True,0),(2,True,0),(4,True,0),
+                                       (1,True,165),(2,True,165),(4,True,165),(1,False,165),(2,False,165)):
+                for mode in ("native","controlled"):
+                    cases[f"{mode}:{count}:{int(success)}:{fill}"]=init_trial(count,success,fill,clear_mode=mode)
+            return {"schema":"stoneage.pet.recovered25.native_battle_clear.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_initializer_sha256":"943e060052222c22c6887ffbc2554df378bb7087ae56ecf0e9b06802836df775",
+                    "initializer_static":st,"clear_static":clear_static,"cases":cases,"case_count":len(cases),
+                    "allocator_controlled":True,"original_allocator_verified":False,
+                    "automatic_entry_verified":False,"original_formation_verified":False,
+                    "original_initializer_success_return_verified":False,
+                    "native_action_code":None,"official_closures":0,"npc_locked":True,
+                    "scope":"Paired original clear window versus explicitly controlled clear return. Both use controlled allocator; stop at unadmitted dependencies and logging. Only original helper returns count as native clear evidence."}
         cases={}
         for count,success,fill in ((0,True,0),(1,True,0),(2,True,0),(4,True,0),
                                    (1,True,165),(2,True,165),(1,False,0),(2,False,0)):
@@ -558,5 +629,6 @@ if __name__=="__main__":
     modes.add_argument("--new-entry-probe-only",action="store_true")
     modes.add_argument("--table-screen-only",action="store_true")
     modes.add_argument("--initializer-probe-only",action="store_true")
+    modes.add_argument("--initializer-clear-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only),sort_keys=True))
