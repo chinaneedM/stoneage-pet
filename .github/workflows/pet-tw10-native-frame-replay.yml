@@ -17,6 +17,7 @@ on:
       - 'tools/pet_tw10_receive_ring_replay.py'
       - 'tools/pet_tw10_receive_consumer_parser.py'
       - 'tools/pet_tw10_dispatch_prelude.py'
+      - 'tools/pet_tw10_command_dispatch_replay.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -169,6 +170,13 @@ jobs:
           python tools/pet_tw10_dispatch_prelude.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-dispatch-prelude-second.json
           cmp /tmp/pet-tw10-dispatch-prelude.json /tmp/pet-tw10-dispatch-prelude-second.json
           sha256sum /tmp/pet-tw10-dispatch-prelude.json
+      - name: Execute original parser to command dispatch entry
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_command_dispatch_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-command-dispatch.json
+          python tools/pet_tw10_command_dispatch_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-command-dispatch-second.json
+          cmp /tmp/pet-tw10-command-dispatch.json /tmp/pet-tw10-command-dispatch-second.json
+          sha256sum /tmp/pet-tw10-command-dispatch.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -190,5 +198,6 @@ jobs:
             /tmp/pet-tw10-receive-ring.json
             /tmp/pet-tw10-receive-consumer-parser.json
             /tmp/pet-tw10-dispatch-prelude.json
+            /tmp/pet-tw10-command-dispatch.json
           if-no-files-found: error
           retention-days: 30
