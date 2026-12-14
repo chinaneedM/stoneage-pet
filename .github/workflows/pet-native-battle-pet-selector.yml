@@ -471,6 +471,49 @@ jobs:
           name: pet-native-entry-record
           path: /tmp/derived/pet-native-entry-record.json
           if-no-files-found: ignore
+      - name: Probe original entry character work setters against exact prior cases
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-entry-record.json | awk '{print $1}')" = 43234a37afd02d61f7965249cbf52ac9622a45a8d14b2060c53286e020754dac
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-work-only >/tmp/derived/pet-native-entry-work.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-native-entry-record.json').read_bytes())
+          new=json.loads((p/'pet-native-entry-work.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys()
+          assert new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified']
+          rejected=advanced=0
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert b['record_before_sha256']==a['record_before_sha256'],k
+              assert b['record_writes'][:len(a['record_writes'])]==a['record_writes'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              if a['returned']:
+                  rejected+=1
+                  assert b['returned'] and b['eax']==a['eax'] and not b['writes'] and not b['work_setter_calls'],k
+                  assert b['record_after_sha256']==a['record_after_sha256'],k
+                  assert b['pool_before_sha256']==b['pool_after_sha256'],k
+              else:
+                  advanced+=1
+                  assert b['work_setter_calls'] and b['writes'],(k,b['boundary'])
+                  assert all([actor,off,value] in [[c['actor'],c['offset'],c['value']] for c in b['work_setter_calls']] for actor,off,_,value in b['writes']),k
+                  assert all(x['kind'] in ('state_change_helper_not_executed','unadmitted_code','unmapped_dependency') for x in b['boundary']),(k,b['boundary'])
+              print(k,'writes',b['writes'],'calls',b['work_setter_calls'],'boundary',b['boundary'],'returned',b['returned'])
+          assert (rejected,advanced)==(20,12)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-work
+          path: /tmp/derived/pet-native-entry-work.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
