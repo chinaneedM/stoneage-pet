@@ -173,7 +173,8 @@ class Native:
            'battle_receive_consume':((0x404f54,0x404fa3),),
            'battle_command_preparation':((0x436410,0x436502),),
            'battle_first_command_helper':((0x4362f0,0x4362f5),(0x4370b0,0x4370de)),
-           'battle_first_table_and_reader':((0x4362cd,0x4362f0),(0x4362f5,0x43631b))}
+           'battle_first_table_and_reader':((0x4362cd,0x4362f0),(0x4362f5,0x43631b)),
+           'battle_d_handler_probe':((0x436607,0x436754),)}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')

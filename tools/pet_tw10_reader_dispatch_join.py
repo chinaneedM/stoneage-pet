@@ -30,7 +30,7 @@ FIRST_TABLE=0x436fd8
 COMMAND_TABLE=0x436fec
 CLASSIFIER=0x437050
 
-def replay(data):
+def replay(data, *, d_probe=None, d_suffix=None):
     exe=data["source/sa_3.exe"]
     pins=native_tables(exe)["command_dispatch_va"]
     first=list(struct.unpack_from("<5I",exe,FIRST_TABLE-BASE))
@@ -59,7 +59,9 @@ def replay(data):
     cases=[]; counts=Counter()
     for k,stop in sorted(pins.items()):
         for actor in range(20):
-            raw=b"B"+k.encode()+b" "+format(actor,"X").encode()+b" 10\0"
+            suffix=d_suffix if k=="D" and d_suffix is not None else b" 10\0"
+            require(suffix.endswith(b"\0") and b"\0" not in suffix[:-1],"synthetic suffix bounds")
+            raw=b"B"+k.encode()+b" "+format(actor,"X").encode()+suffix
             pos=actor%COUNT
             machine.u.mem_write(RECEIVE_RING,b"\x73"*(COUNT*SIZE))
             machine.u.mem_write(BUFFER,b"\x6d"*SIZE)
@@ -124,6 +126,8 @@ def replay(data):
                 machine.reg_read("ESP")==STACK and
                 machine.reg_read("EDI")==ord(k) and machine.reg_read("EBP")==CURRENT,
                 "buffer/stack/register mismatch")
+            if k=="D" and d_probe is not None:
+                d_probe(machine,actor,stop)
             counts[k]+=1
             cases.append(dict(command=k,actor_index=actor,ring_slot=pos,
                 initial_reader_cursor=0,parser_start=parser_entries[0],parser_end=end,classifier=dispatch_entries[0],target=stop,
