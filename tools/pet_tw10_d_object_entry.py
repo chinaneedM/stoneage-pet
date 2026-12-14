@@ -21,7 +21,7 @@ BRANCHES={(0,0):(0x436707,6),(0,1):(0x4366dc,14),
           (1,0):(0x4366a4,16),(1,1):(0x436668,15)}
 
 
-def replay(data):
+def replay(data, *, allocation_probe=None):
     exe=data["source/sa_3.exe"]
     helper=walk(exe,BASE,[HELPER],low=HELPER,high=RETURN,budget=32)
     require([v[3] for v in helper.values() if v[3] is not None]==[ALLOCATOR],
@@ -73,6 +73,8 @@ def replay(data):
             parsed=[first,second,amount],helper_call=pc,helper_kind=kind,
             helper_entry=HELPER,allocator_entry=ALLOCATOR,stack=list(stack),
             original_helper_prologue_executed=True,allocator_executed=False))
+        if allocation_probe is not None:
+            allocation_probe(machine,rows[-1])
     previous=trace(data,extra_variants=inputs,boundary_probe=at_boundary)
     require(len(rows)==160 and len(previous["probes"])==200,"coverage")
     counts={key:sum(r["variant"]==key for r in rows) for key in variants}
