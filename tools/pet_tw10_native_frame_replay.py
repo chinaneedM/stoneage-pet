@@ -180,6 +180,8 @@ class Native:
            'battle_d_return':((0x436754,0x436ee9),),
            # Independent index-1 controls. No implicit D continuation.
            'battle_outer_control':((0x436d65,0x436dbd),),
+           'battle_outer_prefix':((0x4362b0,0x4362cd),),
+           'battle_outer_helper':((0x436110,0x436230),),
            # Separate synthetic shared-entry controls. Never call the next
            # helper or the later queue/sort operations.
            'battle_common_link':((0x436ee9,0x436f28),(0x436f30,0x436f3b)),
