@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #803 verified observer delivery for all eight controlled EXP settlements. #804 preserves the four primary paths and both post-rebirth pairs. Next audit the source of participation decisions before settlement. Trace owned slot, default and rider selection to the actual acting participant, including empty, changed or same-model slots and invalid combinations. Distinguish controlled commands from natural eligibility. Keep recovered25 native_action_code null absent same-carrier selector and resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #808 verified same-carrier static default-entry and ride paths; field 23 is read by default-entry and default-exit, fields 54/87 by ride lookup. Next isolate actual native default-entry and ride lookup with distinct owned slots, missing/cleared selections and field10 branches, stop before downstream BATTLE_NewEntry until its fixture is justified. Preserve #803/#804 eight controlled EXP settlements and #807 placement/selector evidence. Keep native_action_code null absent same-carrier action/resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4799,5 +4799,81 @@
       "utc": "First observation 04:06:44. Exact branch, policy and prior NEXT restored by 04:07:14. Merge readbacks 04:12:54, 04:19:49, 04:24:39, 04:28:53 and 04:31:59. Overlapping CI and local work, retries and waits included. No pure model-time inference.",
       "local_review_closed_utc": "2026-12-14T04:32:57+00:00"
     }
+  },
+  "native_entry_chain_screen_r1": {
+    "accepted_pr": 808,
+    "accepted_head": "4ad94037ead13363ba99f076161a7748908c3f28",
+    "accepted_merge": "b1c7b189784f55c0d71ca35d5084017c015bc22c",
+    "run": 49218662650,
+    "job": 151414928396,
+    "artifact": {
+      "id": 16719064191,
+      "zip_bytes": 45925,
+      "zip_sha256": "eac7827a1bb548185e1b5734443041753584ea168b4fb07b9289b57d4a1555f7",
+      "crc_verified": true,
+      "raw_bytes": 457474,
+      "raw_sha256": "9fcbd672f4b2b1ca5f7fbb7cc02ba3086cf8018c6609718033961997e40f1326",
+      "raw_git_blob_identity": "91b48f85b793b1d4affd59050d85f92ea2cebf36",
+      "full_raw_committed": false
+    },
+    "selector_regression": {
+      "artifact": 16719203854,
+      "zip_sha256": "e73d2044a74b92df255e00c7d060cb71da504780615af73f9c96911d20acf27b",
+      "crc_verified": true,
+      "raw_sha256": "346facc18662f5b616873cbccd9b711e589ac51730716f08e0bc81d825ab3a58",
+      "raw_git_blob": "54bf58948d4a2d97ab0bc501ab8e8d022c9877f5",
+      "identical_to_existing_archive": true,
+      "cases": 32,
+      "returned": 29
+    },
+    "scope": "Same Recovered25 carrier, static bounded call edges and independently inspected operands; not actual natural battle participation. Numeric fields not symbolic names.",
+    "direct_transfers": {
+      "BATTLE_NewEntry": 30,
+      "BATTLE_PartyNewEntry": 33,
+      "BATTLE_PetDefaultEntry": 7,
+      "BATTLE_PetDefaultExit": 5,
+      "BATTLE_PetIn": 24,
+      "BATTLE_PetOut": 17,
+      "BATTLE_RescueEntry": 40,
+      "BATTLE_getRidePet": 4
+    },
+    "prior_edges_preserved": 12,
+    "static_witnesses": {
+      "default_entry": {
+        "get_field23": "0x519817",
+        "get_pet": "0x519828",
+        "clear_field23": "0x519872",
+        "flag8": "0x51989d",
+        "field10": "0x5198b2",
+        "new_entry": "0x5198cc"
+      },
+      "default_exit": {
+        "get_field23": "0x5197ac",
+        "get_pet": "0x5197c3",
+        "exit": "0x5197de"
+      },
+      "ride": {
+        "field54": "0x5300f6",
+        "field87": "0x53010f",
+        "get_pet": "0x530125"
+      },
+      "party": {
+        "field23": [
+          "0x51a5f7",
+          "0x51a805"
+        ],
+        "clear_field23": [
+          "0x51a686",
+          "0x51a88e"
+        ]
+      },
+      "pet_in_default_exit": "0x539504",
+      "pet_out_default_entry": "0x539754"
+    },
+    "source_field_name_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
   }
 }
