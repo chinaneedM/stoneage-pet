@@ -189,6 +189,34 @@ jobs:
           name: pet-native-entry-chain-screen
           path: /tmp/derived/pet-native-entry-chain-screen.json
           if-no-files-found: ignore
+      - name: Probe native default entry and ride lookup with distinct roster actors
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-entry-chain-screen.json | awk '{print $1}')" = 9fcbd672f4b2b1ca5f7fbb7cc02ba3086cf8018c6609718033961997e40f1326
+          test "$(sha256sum /tmp/derived/pet-native-battle-pet-selector.json | awk '{print $1}')" = 346facc18662f5b616873cbccd9b711e589ac51730716f08e0bc81d825ab3a58
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-probe-only >/tmp/derived/pet-native-entry-boundary.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-entry-boundary.json').read_bytes())
+          assert len(r['cases']) == r['case_count'] == 43
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          for k,c in sorted(r['cases'].items()):
+              print(k,c['returned'],c['eax'],c['owner_field23_after'],c['boundary'],c['error'])
+              if c['returned']:
+                  assert not c['boundary'] and c['error'] is None
+              if k.startswith('ride:') and c['returned']:
+                  assert not c['pool_changed'] and not c['writes']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-boundary
+          path: /tmp/derived/pet-native-entry-boundary.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
