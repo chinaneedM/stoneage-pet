@@ -156,7 +156,14 @@ def rebirth_bridge(coordinator, session, stack, *, observe=None):
             "natural_helper_acquisition_verified":False,"pre_equipment_projection_only":True}
 
 
-def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_save='rebirth-controlled-after', grown_save='rebirth-grown'):
+def notify(observer, branch, number, transition):
+    if observer is not None:
+        from tools.pet_settlement_observer import SettlementNotice
+        observer.receive(SettlementNotice.capture(observer.run, branch, number, transition))
+
+
+def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_save='rebirth-controlled-after',
+                        grown_save='rebirth-grown', settlement_observer=None, branch="rebirth"):
     """Resume the saved reborn individual through the existing source battle loop.
 
     Source encounter/EXP tables and controlled battle rolls are the same as R2.
@@ -180,7 +187,8 @@ def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_
         unpack_growth_base(original.growth.alloc_point), original.growth.pet_rank,
         rolls, rank_roll)
     reports = []
-    for _ in range(2):
+    for number in (1, 2):
+        snapshot = roster_snapshot(session.player_state) if settlement_observer is not None else None
         before = session.player_state.pets[PetSlot(0)]
         group, ctx = battle(session,100,1,ride=0)
         assert (group.area_index,group.group_id)==(21,89)
@@ -223,11 +231,19 @@ def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_
         assert set(session.player_state.pets)=={PetSlot(0)}
         assert session.player_state.inventory==initial_inventory
         assert EVENT_71 in session.world_flags
+        if settlement_observer is not None:
+            event = presentation_transition(snapshot, session.player_state, phase="battle_settled", result=result)
+            event["growth"] = dict(rank=after.growth.pet_rank, allocation=after.growth.alloc_point,
+                ai_before=before.growth.variable_ai, ai_after=after.growth.variable_ai,
+                increments=[getattr(after.growth, k)-getattr(before.growth, k) for k in fields])
+            notify(settlement_observer, branch, number, event)
         reports.append({"award":award,"level":level,"exp":remainder,"levels_gained":gains,
                         "next_exp":exp.threshold(level)})
     assert [(r["level"],r["exp"],r["levels_gained"]) for r in reports]==[(1,1,0),(2,0,1)]
     coordinator.save_game(grown_save,session)
     restored=coordinator.continue_game(grown_save)
+    if settlement_observer is not None:
+        settlement_observer.close(branch)
     assert restored.player_state.pets[PetSlot(0)]==after
     assert restored.player_state.inventory==session.player_state.inventory
     assert EVENT_71 in restored.world_flags
@@ -242,7 +258,7 @@ def post_rebirth_growth(coordinator, session, stack, battle, common, *, earlier_
             "controlled_rebirth_inputs":True,"natural_eligibility_verified":False}
 
 
-def source_reward_progression(coordinator, session, stack, archive, exe, *, complete=False, battle=None, common=None):
+def source_reward_progression(coordinator, session, stack, archive, exe, *, complete=False, battle=None, common=None, settlement_observer=None):
     """Reuse source-grant and shared growth to remove direct level/helper overrides.
 
     The initial gate flags and EXP awards remain explicit controlled inputs.
@@ -345,7 +361,8 @@ def source_reward_progression(coordinator, session, stack, archive, exe, *, comp
         reject_repeat(starting)
         reject_repeat(restored)
         post=post_rebirth_growth(coordinator,restored,stack,battle,common,
-             earlier_save=prefix+"-reborn",grown_save=prefix+"-grown")
+             earlier_save=prefix+"-reborn", grown_save=prefix+"-grown",
+             settlement_observer=settlement_observer, branch="completion")
         final=coordinator.continue_game(prefix+"-grown")
         assert read_ordered_fixture_flags(final)==({4,69,70},{70})
         assert final.player_state.inventory==granted.player_state.inventory
@@ -372,18 +389,12 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
 
     # Keep the seven legacy phases and the two alternative trials separate.
     # Only the immutable projection crosses this boundary, after settlement.
-    def notify(branch, number, transition):
-        if settlement_observer is not None:
-            from tools.pet_settlement_observer import SettlementNotice
-            settlement_observer.receive(SettlementNotice.capture(
-                settlement_observer.run, branch, number, transition))
-
     def emit(before, player, phase, result=None, *, number=None):
         if observe is None and settlement_observer is None:
             return
         transition = presentation_transition(before, player, phase=phase, result=result)
         if number is not None:
-            notify("progression", number, transition)
+            notify(settlement_observer, "progression", number, transition)
         if observe is not None:
             observe(transition)
 
@@ -598,7 +609,7 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                 assert owned.state[CAPTURE_LOYALTY] == before.state[CAPTURE_LOYALTY]
                 transition = presentation_transition(baseline,settled.player_state,
                                                      phase="battle_settled",result=result)
-                notify(mode, 1, transition)
+                notify(settlement_observer, mode, 1, transition)
                 coordinator.save_game("participation-"+mode,settled)
                 restored = coordinator.continue_game("participation-"+mode)
                 if settlement_observer is not None:
@@ -692,9 +703,11 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
             owner_valid=True,variable_ai=after.growth.variable_ai)
         assert not original.player_state.pets
         bridge = rebirth_bridge(coordinator,resumed,stack,observe=observe) if rebirth_stage else None
-        reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common) if reentry_stage else None
+        reentry = post_rebirth_growth(coordinator,coordinator.continue_game("rebirth-controlled-after"),stack,battle,common,
+            settlement_observer=settlement_observer) if reentry_stage else None
         reward = source_reward_progression(coordinator,resumed,stack,archive,exe) if reward_stage else None
-        completion = source_reward_progression(coordinator,resumed,stack,archive,exe,complete=True,battle=battle,common=common) if completion_stage else None
+        completion = source_reward_progression(coordinator,resumed,stack,archive,exe,complete=True,battle=battle,common=common,
+            settlement_observer=settlement_observer) if completion_stage else None
     return dict(schema="stoneage.pet.recovered25.source_lifecycle.r5" if completion_stage else ("stoneage.pet.recovered25.source_lifecycle.r4" if reward_stage else ("stoneage.pet.recovered25.source_lifecycle.r3" if reentry_stage else ("stoneage.pet.recovered25.source_lifecycle.r2" if rebirth_stage else "stoneage.pet.recovered25.source_lifecycle.r1"))),
         **({"independent_pet_participation":participation} if independent_pet_stage else {}),
         **({"completion_reward_progression":completion} if completion_stage else {}),

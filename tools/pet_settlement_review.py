@@ -175,8 +175,12 @@ def audit(report, stream):
 
 def audit_inbox(inbox, report, stream):
     """Consume the actual notices and verify them against their producer paths."""
+    return audit_primary_notices(inbox.snapshot(), report, stream)
+
+
+def audit_primary_notices(notices, report, stream):
+    """The four source paths admitted by the #796 offline report."""
     from copy import deepcopy
-    notices = inbox.snapshot()
     require(tuple((n.branch, n.number) for n in notices) == tuple(SOURCES), "incomplete observation")
     trial_copy, stream_copy = deepcopy(report), deepcopy(stream)
     for notice in notices:

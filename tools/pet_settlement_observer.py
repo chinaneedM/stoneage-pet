@@ -1,7 +1,7 @@
-"""Read-only, in-memory receipt of the four controlled #786 settlements.
+"""Read-only, in-memory receipt of the controlled #786 settlements.
 
 IDs come from the producer, never from arrival order, damage, or content.
-One run has two alternative trials and a separate pair of consecutive battles.
+A full run also contains two pairs of post-rebirth settlements.
 The inbox has no engine, persistence or playback dependencies.
 """
 from dataclasses import dataclass
@@ -21,6 +21,17 @@ SOURCES = MappingProxyType({
 })
 
 
+# The four primary paths still address the original report and HTML.
+# The other four #786 paths contain growth summaries, not action lists.
+POST_REBIRTH = MappingProxyType({
+    (branch, number): f"pet-source-lifecycle.json#/{path}/battles/{number - 1}"
+    for branch, path in (("rebirth", "post_rebirth_growth"),
+                         ("completion", "completion_reward_progression/post_rebirth_growth"))
+    for number in (1, 2)
+})
+ALL_KEYS = (*SOURCES, *POST_REBIRTH)
+
+
 @dataclass(frozen=True, slots=True)
 class SettlementNotice:
     run: UUID
@@ -35,7 +46,7 @@ class SettlementNotice:
 
     def __post_init__(self):
         if (type(self.run) is not UUID or type(self.branch) is not str
-                or type(self.number) is not int or (self.branch, self.number) not in SOURCES
+                or type(self.number) is not int or (self.branch, self.number) not in ALL_KEYS
                 or type(self.payload) is not bytes):
             raise ValueError("unknown settlement identity or mutable payload")
         t = self.transition()
@@ -63,7 +74,7 @@ class SettlementNotice:
 
 
 class SettlementInbox:
-    """Admit whole batches atomically. Keep at most four, including closed branches."""
+    """Admit whole batches atomically. Keep at most eight, including closed branches."""
 
     def __init__(self, run=None):
         if run is not None and type(run) is not UUID:
@@ -98,11 +109,11 @@ class SettlementInbox:
 
     def close(self, branch):
         """Cancel or finish one branch after reload. A new run needs a fresh inbox."""
-        if (branch, 1) not in SOURCES:
+        if (branch, 1) not in ALL_KEYS:
             raise ValueError("unknown settlement branch")
         with self._lock:
             self._closed.add(branch)
 
     def snapshot(self):
         with self._lock:
-            return tuple(self._accepted[k] for k in SOURCES if k in self._accepted)
+            return tuple(self._accepted[k] for k in ALL_KEYS if k in self._accepted)
