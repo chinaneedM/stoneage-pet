@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'tools/pet_tw10_native_frame_replay.py'
+      - 'tools/pet_tw10_battle_object_trace.py'
+      - 'tests/test_pet_tw10_battle_object_trace.py'
       - '.github/workflows/pet-tw10-native-frame-replay.yml'
 permissions:
   contents: read
@@ -24,7 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install unicorn==2.1.4
+      - run: pip install unicorn==2.1.4 capstone==5.0.6
+      - name: Check bounded static trace controls
+        run: python -m unittest discover -s tests -p test_pet_tw10_battle_object_trace.py -v
       - name: Recover admitted original disc ephemerally
         working-directory: source-recovery
         run: |
@@ -57,12 +61,21 @@ jobs:
           python tools/pet_tw10_native_frame_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-native-replay-second.json
           cmp /tmp/pet-tw10-native-replay.json /tmp/pet-tw10-native-replay-second.json
           sha256sum /tmp/pet-tw10-native-replay.json
+      - name: Trace authenticated battle states to object field candidates
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_battle_object_trace.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-battle-object-trace.json
+          python tools/pet_tw10_battle_object_trace.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-battle-object-trace-second.json
+          cmp /tmp/pet-tw10-battle-object-trace.json /tmp/pet-tw10-battle-object-trace-second.json
+          sha256sum /tmp/pet-tw10-battle-object-trace.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
       - uses: actions/upload-artifact@v4
         with:
           name: pet-tw10-native-derived-only
-          path: /tmp/pet-tw10-native-replay.json
+          path: |
+            /tmp/pet-tw10-native-replay.json
+            /tmp/pet-tw10-battle-object-trace.json
           if-no-files-found: error
           retention-days: 30
