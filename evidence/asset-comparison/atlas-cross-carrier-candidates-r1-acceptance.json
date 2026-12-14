@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #810 verified BATTLE_NewEntry 375 instructions and 20 normal returns (8 code3,12 code7), zero writes; third argument initial unsigned bound <=1, second compared against global 33752080, record stride 1096 and pointer 33757840. NEXT qualify same-carrier data symbols and initialization/entry caller candidates; then validate actual table fixture before admitting state mutation. Preserve #809 43 cases (exact report archived in candidate), #808 static evidence, #807 placement and #803/#804 controlled settlement. Do not equate the third argument with the 20-position local representation. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #811 verified 2632 windows, 111 confirmed, 457 references, 9 entry calls; exact COFF symbols BATTLE_battlenum and BattleArray, sole detected direct writer BATTLE_initBattleArray (1096-byte count scaling and pointer write). #809 full 43-case raw is permanently archived. NEXT bounded original initializer execution with explicit controlled allocator return and record-write boundary, then qualify record helper and actual entry. Preserve #810 preflight, #808 static screen and #807 placement/#803/#804 settlement. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4984,6 +4984,62 @@
       "actor_field": 54
     },
     "scope": "Original isolated entry function rejects all 20 fixtures before table admission; static argument and table dependencies are not verified field names or formation. No successful entry.",
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
+  },
+  "native_battle_table_screen_r1": {
+    "accepted_pr": 811,
+    "accepted_head": "8c4f530efe87326997fcd7f29ddd0ff15bd47ae4",
+    "accepted_merge": "f5aa860163602c45e9db5ece89f7fb379d7c4e9e",
+    "runs": [
+      49220891163,
+      49220891209
+    ],
+    "job": 151422029056,
+    "artifact": {
+      "id": 16720922474,
+      "zip_bytes": 18644,
+      "zip_sha256": "9cb9a0e19ea4bd1a3a136ca0b62d48ca2d392fc9fc21c05a1983ca76baf420e4",
+      "crc_verified": true,
+      "raw_bytes": 208483,
+      "raw_sha256": "7d68625f47888d222c220a8dfb0cafabbe05fcfacda818a9bcd484493d23c8de",
+      "raw_git_blob_identity": "ae90a9cae99c809c865b1d37793705b3f77771c2",
+      "full_raw_committed": false
+    },
+    "scanned_windows": 2632,
+    "skipped_windows": 0,
+    "confirmed_windows": 111,
+    "complete_confirmed_windows": 111,
+    "global_references": 457,
+    "entry_calls": 9,
+    "global_symbols": {
+      "BATTLE_battlenum": 33752080,
+      "BattleArray": 33757840
+    },
+    "initializer": {
+      "name": "BATTLE_initBattleArray",
+      "start": 5337424,
+      "end": 5337600,
+      "sha256": "7dbb18fb3acb57fbde17c775336c7bbb7e02c0dd84b74f7daa88498d6da2572a",
+      "count_write_site": 5337435,
+      "pointer_write_site": 5337455,
+      "allocation_call_site": 5337450,
+      "allocation_target": 4254720,
+      "record_stride": 1096
+    },
+    "entry_callers": {
+      "BATTLE_PetDefaultEntry": 1,
+      "BATTLE_RescueEntry": 2,
+      "BATTLE_PartyNewEntry": 4,
+      "BATTLE_CreateVsEnemy": 1,
+      "BATTLE_E_ENEMYHELP": 1
+    },
+    "prior_boundary_archived": true,
+    "scope": "Static direct references; only one detected direct writer; not exhaustive indirect dataflow, no initialized table or original formation claim.",
+    "original_cpu_execution": false,
     "original_formation_verified": false,
     "automatic_entry_verified": false,
     "native_action_code": null,
