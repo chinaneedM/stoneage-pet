@@ -1,0 +1,89 @@
+"""PET-owned application command over the canonical local runtime.
+
+Movement and encounter frequency come from the shared coordinator; PET entry
+uses its existing source-qualified adapter. No inferred native eligibility,
+formation, random values or historical species configuration.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Sequence
+
+from tools.stoneage_local_application_facade import LocalApplicationFacade
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState
+from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeEncounterWalkResult
+from tools.stoneage_singleplayer_domain import EncounterRolls, MapPosition
+from tools.stoneage_map_collision_model import DynamicOccupant
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+from tools.pet_default_entry_runtime import (
+    CoordinatedDefaultEntry, EntryRecordObservation, PetEntryObservation,
+    start_coordinated_default_entry,
+)
+
+
+@dataclass(frozen=True)
+class PetEncounterEntryInputs:
+    entry_count_roll: int
+    selection_rolls: tuple[int, ...]
+    birth_rolls: tuple[EnemyBirthRolls, ...]
+    player_position: int
+    enemy_positions: tuple[int, ...]
+    local_pet_position: int | None = None
+    ride_pet_slot: int | None = None
+    observation: PetEntryObservation | None = None
+    record: EntryRecordObservation | None = None
+
+
+@dataclass(frozen=True)
+class PetApplicationStep:
+    movement: LocalRuntimeEncounterWalkResult
+    battle: CoordinatedDefaultEntry | None = None
+
+    @property
+    def session(self) -> LocalRuntimeSessionState:
+        return self.movement.session
+
+
+class PetApplicationFacade(LocalApplicationFacade):
+    """Explicit move/encounter command for the local reconstructed reference."""
+
+    def move_with_pet_encounter(
+        self, session: LocalRuntimeSessionState, *,
+        destination: MapPosition,
+        frequency_roll: int | None,
+        encounter_rolls: EncounterRolls,
+        entry: PetEncounterEntryInputs | None = None,
+        destination_occupants: Sequence[DynamicOccupant] = (),
+        map_objmove_ok: bool = True,
+        encounter_eligible: bool = True,
+    ) -> PetApplicationStep:
+        if entry is not None and not isinstance(entry, PetEncounterEntryInputs):
+            raise TypeError("explicit PET encounter entry inputs required")
+        previous_frequency = self.coordinator.encounter_frequency
+        try:
+            movement = self.coordinator.walk_one_cell_with_runtime_collision_and_encounter_frequency(
+                session, destination=destination, frequency_roll=frequency_roll,
+                encounter_rolls=encounter_rolls, destination_occupants=destination_occupants,
+                map_objmove_ok=map_objmove_ok, encounter_eligible=encounter_eligible,
+            )
+            triggered = movement.frequency is not None and movement.frequency.encounter_triggered
+            if not triggered:
+                if movement.group_encounter is not None:
+                    raise ValueError("unexpected group without encounter trigger")
+                return PetApplicationStep(movement)
+            if movement.group_encounter is None or entry is None:
+                raise ValueError("triggered encounter requires explicit group and entry inputs")
+            battle = start_coordinated_default_entry(
+                self.coordinator, movement.session, movement.group_encounter,
+                entry_count_roll=entry.entry_count_roll,
+                selection_rolls=entry.selection_rolls, birth_rolls=entry.birth_rolls,
+                player_position=entry.player_position, enemy_positions=entry.enemy_positions,
+                local_pet_position=entry.local_pet_position, ride_pet_slot=entry.ride_pet_slot,
+                observation=entry.observation, record=entry.record,
+            )
+            return PetApplicationStep(movement, battle)
+        except Exception:
+            # The step did not return a new authoritative session. Restore
+            # the shared transient frequency state for a valid retry.
+            self.coordinator.encounter_frequency = previous_frequency
+            raise
