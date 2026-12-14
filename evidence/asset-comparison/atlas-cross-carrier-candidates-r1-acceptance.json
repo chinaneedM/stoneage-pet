@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #813 validates 18 paired cases; original memset is an indirect thunk and all six positive native cases stopped before mutation, six controlled cases clear 14 records. Do not spend pet-module effort reproducing external runtime; preserve call contract and controlled/native distinction. NEXT probe BATTLE_CreateBattle on controlled zero table with explicit field-zero perturbations; stop at unknown helpers. Prior #812 exact initializer report archived in candidate. Preserve #809/#810/#811 and #807 placement/#803/#804 settlement; keep native_action_code null absent same-carrier evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
+  "next": "PET only. #814 verified 11 create-battle cases, 4 normal -1 returns and 7 stopped at cursor write. Static original loop uses globals 6408368/6408352 and initializes two groups of ten 36-byte entries plus two 20-word arrays. NEXT admit only exact cursor/counter writes, compare circular allocation and whole-record hashes in 19 controlled fixtures; if accepted, move to actual BATTLE_NewEntry rather than unrelated allocator/logging helpers. #813 clear report exactly archived in candidate; #812 and #809 reports archived. Preserve #807 placement/#803/#804 settlement. Keep native_action_code null absent same-carrier resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -5133,6 +5133,63 @@
     "scope": "Native game loop with controlled allocator and explicit reference clearing; actual imported helper not executed to return. Controlled zero record table may be used as a separate fixture for native game code; no original initializer success claim.",
     "original_allocator_verified": false,
     "original_initializer_success_return_verified": false,
+    "original_formation_verified": false,
+    "automatic_entry_verified": false,
+    "native_action_code": null,
+    "official_identity_closures": 0,
+    "npc_locked": true
+  },
+  "native_create_battle_preflight_r1": {
+    "accepted_pr": 814,
+    "accepted_head": "c0208b3f382b07f79b31f2122956e6738127823f",
+    "accepted_merge": "e6fad46f41db5731fd059fdd11ef9c13504a9e70",
+    "runs": [
+      49222678578,
+      49222678519
+    ],
+    "job": 151427702507,
+    "artifact": {
+      "id": 16722036055,
+      "zip_bytes": 5920,
+      "zip_sha256": "08e48d610616f84ddfbb4d800de324f20d37b0d60e60f0811ad616afcf2288fc",
+      "crc_verified": true,
+      "raw_bytes": 29837,
+      "raw_sha256": "5408ff31db7a120413b6feeccff27f8b79a1aa75ce5c18b6bcb80ce771bd1fe5",
+      "raw_git_blob_identity": "db30072e9266662f0075d76fb866e94fdf3930c3",
+      "full_raw_committed": false
+    },
+    "cases": 11,
+    "normal_minus1_returns": 4,
+    "cursor_write_boundaries": 7,
+    "record_writes": 0,
+    "static": {
+      "start": 5337600,
+      "end": 5338000,
+      "sha256": "c72787911b521ad680aae2d72c7b17b24d156c54159cc06cf5c9cc075442eb34",
+      "calls": 0,
+      "cursor_global": 6408368,
+      "cursor_write_site": 5337701,
+      "counter_global": 6408352,
+      "counter_increment_site": 5337966,
+      "record_stride": 1096,
+      "side_count": 2,
+      "slots_per_side": 10,
+      "side_stride": 372,
+      "slot_stride": 36,
+      "slot_first_offset": 172,
+      "twenty_word_arrays": [
+        920,
+        1000
+      ]
+    },
+    "prior_clear_archive": {
+      "path": "evidence/source-screen/recovered25-native-battle-clear-r1.json",
+      "blob": "0f3bf6befc499affd293b8be8345af6870f4e628",
+      "bytes": 44586,
+      "exact_readback": true,
+      "archive_commit": "af27a7245105d0dbd58e562a59383a1727e133bd"
+    },
+    "scope": "Original create routine on controlled table; no successful allocation in this preflight; cursor and record-layout candidates from exact operands. No participant placement, renderer position, or symbolic field meanings asserted.",
     "original_formation_verified": false,
     "automatic_entry_verified": false,
     "native_action_code": null,
