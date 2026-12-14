@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False):
+    entry_flag_only = entry_flag_only or entry_status_only
     entry_work_only = entry_work_only or entry_flag_only
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
@@ -564,6 +565,17 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         admitted_entries.add(flag_address)
         flag_static=static(flag_address)
         flag_static["instructions"]=[row(i) for i in ins]
+    if entry_status_only:
+        status_address=5334944
+        if "BATTLE_BadStatusAllClr" not in names[status_address]:
+            raise ValueError("status helper symbol differs")
+        if flag_static["sha256"]!="f4c55f925de72100ca1b2d9a70319a33d40d955e902b115ab17d6ddd4c2ef7b0":
+            raise ValueError("accepted flag window differs")
+        hi,body,ins=window(status_address)
+        windows.append((status_address,hi))
+        admitted_entries.add(status_address)
+        status_static=static(status_address)
+        status_static["instructions"]=[row(i) for i in ins]
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -653,8 +665,13 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         work_calls = []
         flag_calls, flag_writes = [], []
         active_flag = None
+        active_status = False
+        status_calls, status_returns = [], []
         def dispatch(machine,address,size,_):
-            nonlocal active_setter, active_flag
+            nonlocal active_setter, active_flag, active_status
+            if entry_status_only and active_status and address == 5341061:
+                active_status=False
+                status_returns.append({"site":address,"work_writes":len(writes),"flag_writes":len(flag_writes)})
             if entry_flag_only and active_flag is not None and address == active_flag["return_site"]:
                 active_flag = None
             if entry_work_only and active_setter is not None and address == active_setter["return_site"]:
@@ -672,6 +689,8 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
                 direct_sites={edge["return_site"] for edge in new_entry_static["calls"]
                               if edge["target"]==address}
+                if entry_status_only and active_status:
+                    direct_sites={edge["return_site"] for edge in status_static["calls"] if edge["target"]==address}
                 actor,field,value=args[2:5]
                 if (active_setter is not None or ret not in direct_sites or actor != PET
                         or not 0 <= field < (stride-work)//4):
@@ -682,6 +701,25 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_status_only and probe == "new-entry" and address == status_address and not status_calls:
+                ret,actor=get(machine.reg_read(UC_X86_REG_ESP),2)
+                if ret!=5341061 or actor!=PET or active_setter is not None or active_flag is not None:
+                    boundary.append({"kind":"unadmitted_status_arguments","address":address,"return_site":ret,"actor":actor})
+                    machine.emu_stop()
+                    return
+                active_status=True
+                status_calls.append({"return_site":ret,"actor":actor})
+            elif entry_status_only and probe == "new-entry" and address == flag_address and active_status:
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
+                actor,field,value=args[2:5]
+                direct_sites={edge["return_site"] for edge in status_static["calls"] if edge["target"]==address}
+                if (ret not in direct_sites or actor!=PET or not 0<=field<32 or value not in (0,1)
+                        or active_setter is not None or active_flag is not None):
+                    boundary.append({"kind":"unadmitted_status_flag_arguments","address":address,"return_site":ret,"stack_args":args})
+                    machine.emu_stop()
+                    return
+                active_flag={"return_site":ret,"actor":actor,"field":field,"value":value}
+                flag_calls.append(dict(active_flag))
             elif entry_flag_only and probe == "new-entry" and address == flag_address and not flag_calls:
                 ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
                 if ret!=5341053 or args[2:5]!=[PET,1,1] or active_setter is not None or active_flag is not None:
@@ -719,8 +757,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                     old=int.from_bytes(machine.mem_read(address,size),"little")
                     val=value&((1<<(8*size))-1)
                     delta=old^val
-                    if (actor!=PET or size not in (1,2,4) or offset+size>stride or flag_writes
-                            or (delta and (delta&(delta-1) or not val&delta))):
+                    if entry_status_only:
+                        field=active_flag["field"]
+                        bit=1<<(field%8)
+                        expected=(old|bit) if active_flag["value"] else (old&~bit)
+                        allowed=(actor==PET and size==1 and offset==1212+field//8 and val==expected
+                                 and len(flag_writes)<len(flag_calls))
+                    else:
+                        allowed=(actor==PET and size in (1,2,4) and offset+size<=stride and not flag_writes
+                                 and (not delta or (not delta&(delta-1) and bool(val&delta))))
+                    if not allowed:
                         boundary.append({"kind":"unadmitted_flag_write","address":address,"size":size,"before":old,"value":val})
                         raise RuntimeError("flag setter write boundary")
                     flag_writes.append({"actor":actor,"offset":offset,"size":size,"site":machine.reg_read(UC_X86_REG_EIP),"before":old,"value":val})
@@ -791,6 +837,8 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                         raise ValueError("flag write before value mismatch")
                     expected[pos:pos+size]=change["value"].to_bytes(size,"little")
                 result.update(flag_setter_calls=flag_calls,flag_writes=flag_writes)
+            if entry_status_only:
+                result.update(status_calls=status_calls,status_returns=status_returns)
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -826,6 +874,14 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_status_only:
+            return {"schema":"stoneage.pet.recovered25.native_entry_status.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_flag_sha256":"96daa726667a2220a9d97225128afd46c000c77d463d0efa13c4b5a407630b22",
+                    "cases":probes,"case_count":len(probes),"status_static":status_static,
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"official_closures":0,"npc_locked":True,
+                    "scope":"Exact native status helper and direct work/flag calls only. All fixtures initially zero except established entry fields; no proof of all nonzero statuses cleared or completed original participation."}
         if entry_flag_only:
             return {"schema":"stoneage.pet.recovered25.native_entry_flag.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -932,5 +988,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-record-only",action="store_true")
     modes.add_argument("--entry-work-only",action="store_true")
     modes.add_argument("--entry-flag-only",action="store_true")
+    modes.add_argument("--entry-status-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only),sort_keys=True))
