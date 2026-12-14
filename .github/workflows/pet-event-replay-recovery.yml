@@ -1,0 +1,61 @@
+name: PET archived event verifier inputs
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pet-event-replay-recovery.yml'
+      - 'tools/rebuild_pet_preview_archive.mjs'
+      - 'tools/pet_tw10_event_preview_acceptance.py'
+      - 'evidence/source-screen/tw10-native-replay-r1.zip'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e9b30ab5141b281e6d4d62065f1ceaec82ef4144
+          path: accepted
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - id: sparse
+        run: |
+          echo 'paths<<PINNED_PATHS' >> "$GITHUB_OUTPUT"
+          python accepted/tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo PINNED_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: archive
+          sparse-checkout: ${{ steps.sparse.outputs.paths }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Export public files from Git and recover the exact original Actions ZIP
+        run: |
+          python accepted/tools/replay_pinned_atlas.py --archive archive --export-preview-runtime runtime
+          node module/tools/rebuild_pet_preview_archive.mjs runtime recovered.zip
+          PYTHONPATH=module python -OO - <<'PY'
+          from pathlib import Path
+          from tools.pet_tw10_event_preview_acceptance import PINS, verify_zip
+          verify_zip(Path("recovered.zip"), PINS["bundle"])
+          verify_zip(Path("module/evidence/source-screen/tw10-native-replay-r1.zip"), PINS["native"])
+          print("Verified both public ZIP digests and CRCs without expired artifact URLs")
+          PY
+      - name: Reject a changed member before any output
+        run: |
+          printf ' ' >> runtime/tools/stoneage_pet_desktop_preview.py
+          if node module/tools/rebuild_pet_preview_archive.mjs runtime invalid.zip 2> log; then exit 1; fi
+          grep -F 'Changed tools/stoneage_pet_desktop_preview.py' log
+          test ! -e invalid.zip
