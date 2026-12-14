@@ -4,7 +4,7 @@ No synthetic terminal profit, no guessed historical threshold or RNG tables.
 The shared runtime's admitted progression seam takes explicit fixture rolls.
 """
 from dataclasses import replace
-from types import MappingProxyType
+from types import MappingProxyType, SimpleNamespace
 import unittest
 
 from test_pet_default_entry_runtime import actor
@@ -16,7 +16,9 @@ from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_run
 from tools.stoneage_local_runtime_session_coordinator import (
     LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore,
 )
-from tools.stoneage_singleplayer_domain import MapPosition, PetSlot, PetGrowthState
+from tools.stoneage_singleplayer_domain import MapPosition, PetSlot, PetGrowthState, EncounterRolls
+from tools.stoneage_map_collision_model import CollisionDecision
+from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
 from tools.stoneage_singleplayer_persistence import encode_persistent_state
 from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
 from tools.stoneage_battle_round_model import (
@@ -28,10 +30,23 @@ from tools.stoneage_player_growth_model import LEGACY_CUMULATIVE_EXP
 
 class PetEntryGrowthRuntimeTests(unittest.TestCase):
     def test_pet_earns_exp_levels_and_reenters_after_save(self):
+        self._exercise(via_application=False)
+
+    def test_application_walk_battle_growth_save_and_walk_reentry(self):
+        self._exercise(via_application=True)
+
+    def _exercise(self, *, via_application):
         profile = load_runtime_bootstrap_file(ROOT/"game"/"RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
         stack = _FakeStack(profile)
         coordinator = LocalRuntimeSessionCoordinator(
             stack=stack, persistence=InMemoryLocalPersistenceStore())
+        app = PetApplicationFacade(coordinator)
+        if via_application:
+            stack.collision_router = SimpleNamespace(
+                routed_step_verdict=lambda **kw: SimpleNamespace(
+                    decision=CollisionDecision(True, "fixture"),
+                    route=SimpleNamespace(provider_kind="TEST_STATIC", evidence_class="TEST",
+                        semantic_profile="TEST_STATIC_R1", exact_recovered25_binary_proof=False)))
         player = _battle_player_state()
         slot = PetSlot(2)
         original = actor(2)
@@ -52,10 +67,20 @@ class PetEntryGrowthRuntimeTests(unittest.TestCase):
             spawn_allocation_rolls=(0,1,2,3,0,1,2,3,0,1)),),
             player_position=0,enemy_positions=(10,),local_pet_position=5,
             record=EntryRecordObservation(0,1,0))
-        start=start_coordinated_default_entry(
-            coordinator,session,stack.request_encounter_group(session,group_roll=0),
-            observation=PetEntryObservation(pet,1,False,2),**spawn)
+        if via_application:
+            step = app.move_with_pet_encounter(
+                session, destination=MapPosition(1,0,1), frequency_roll=0,
+                encounter_rolls=EncounterRolls(0,0,1),
+                entry=PetEncounterEntryInputs(observation=PetEntryObservation(pet,1,False,2), **spawn))
+            self.assertTrue(step.movement.frequency.encounter_triggered)
+            self.assertEqual(step.session.player_position,MapPosition(1,0,1))
+            start=step.battle
+        else:
+            start=start_coordinated_default_entry(
+                coordinator,session,stack.request_encounter_group(session,group_roll=0),
+                observation=PetEntryObservation(pet,1,False,2),**spawn)
         ctx=start.context
+        self.assertEqual(ctx.origin_position,MapPosition(1,0,1) if via_application else session.player_position)
         eid=ctx.battle.enemies[0].participant_id
         self.assertEqual(ctx.battle.enemies[0].level,4)
         self.assertEqual(ctx.battle.enemies[0].reward_exp,100)
@@ -106,13 +131,27 @@ class PetEntryGrowthRuntimeTests(unittest.TestCase):
         self.assertEqual(settled.player_state.default_pet_slot,slot)
         self.assertEqual(settled.player_state.character.fields["exp"],0)
         self.assertEqual(encode_persistent_state(player),before)
-        coordinator.save_game("pet-growth",settled)
-        restored=coordinator.continue_game("pet-growth")
+        self.assertEqual(settled.player_position,ctx.origin_position)
+        command = app if via_application else coordinator
+        command.save_game("pet-growth",settled)
+        restored=command.continue_game("pet-growth")
+        self.assertEqual(restored.player_position,settled.player_position)
         self.assertEqual(encode_persistent_state(restored.player_state),
                          encode_persistent_state(settled.player_state))
-        reentered=start_coordinated_default_entry(coordinator,restored,
-            stack.request_encounter_group(restored,group_roll=0),
-            observation=PetEntryObservation(restored.player_state.pets[slot],1,False,2),**spawn)
+        if via_application:
+            second = app.move_with_pet_encounter(
+                restored,destination=MapPosition(1,0,2),frequency_roll=0,
+                encounter_rolls=EncounterRolls(0,0,1),
+                entry=PetEncounterEntryInputs(
+                    observation=PetEntryObservation(restored.player_state.pets[slot],1,False,2),**spawn))
+            self.assertTrue(second.movement.frequency.encounter_triggered)
+            self.assertEqual(second.session.player_position,MapPosition(1,0,2))
+            reentered=second.battle
+            self.assertEqual(reentered.context.origin_position,second.session.player_position)
+        else:
+            reentered=start_coordinated_default_entry(coordinator,restored,
+                stack.request_encounter_group(restored,group_roll=0),
+                observation=PetEntryObservation(restored.player_state.pets[slot],1,False,2),**spawn)
         ally=reentered.context.battle.allied_pets[0]
         self.assertEqual((ally.level,ally.hp,ally.max_hp,ally.attack,ally.defense,ally.quick),
                          (5,60,142,25,27,23))
