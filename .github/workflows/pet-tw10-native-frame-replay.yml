@@ -29,6 +29,8 @@ on:
       - 'tools/pet_tw10_d_frame_audit.py'
       - 'tools/pet_tw10_d_return_trace.py'
       - 'tools/pet_tw10_d_terminal.py'
+      - 'tools/pet_tw10_outer_identity.py'
+      - 'tests/test_pet_tw10_outer_identity.py'
       - 'tools/pet_tw10_outer_table.py'
       - 'tests/test_pet_tw10_outer_table.py'
       - 'tools/pet_tw10_outer_dispatch_audit.py'
@@ -73,6 +75,7 @@ jobs:
           python -m unittest discover -s tests -p test_pet_tw10_outer_dispatch_audit.py -v
           python -m unittest discover -s tests -p test_pet_tw10_outer_callback.py -v
           python -m unittest discover -s tests -p test_pet_tw10_outer_table.py -v
+          python -m unittest discover -s tests -p test_pet_tw10_outer_identity.py -v
       - name: Recover admitted original disc ephemerally
         working-directory: source-recovery
         run: |
@@ -291,6 +294,14 @@ jobs:
           done
           cmp /tmp/pet-tw10-outer-table-first.json /tmp/pet-tw10-outer-table-second.json
           sha256sum /tmp/pet-tw10-outer-table-first.json
+      - name: Join the original callback to D and compare isolated wrong-pointer controls
+        run: |
+          set -euo pipefail
+          for pass in first second; do
+            python tools/pet_tw10_outer_identity.py --source-dir /tmp/pet-tw10-source --write "/tmp/pet-tw10-outer-identity-$pass.json"
+          done
+          cmp /tmp/pet-tw10-outer-identity-first.json /tmp/pet-tw10-outer-identity-second.json
+          sha256sum /tmp/pet-tw10-outer-identity-first.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -325,6 +336,7 @@ jobs:
             /tmp/pet-tw10-d-terminal-first.json
             /tmp/pet-tw10-outer-first.json
             /tmp/pet-tw10-controller-first.json
+            /tmp/pet-tw10-outer-identity-first.json
             /tmp/pet-tw10-outer-table-first.json
           if-no-files-found: error
           retention-days: 30

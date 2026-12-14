@@ -90,8 +90,9 @@ def replay(data, *, d_probe=None, d_suffix=None, prepare_actor=None):
                 if i<20: machine.put(TABLE+4*i,a)
             # Optional fixture completes the actor before any command reader,
             # parser or D handler. The full dispatch checks below still apply.
+            prefix = None
             if k=="D" and prepare_actor is not None:
-                prepare_actor(machine,actor)
+                prefix = prepare_actor(machine,actor)
             before_actors=bytes(machine.u.mem_read(ACTORS,21*STRIDE))
             expected=bytearray(machine.u.mem_read(LINKS,21*STRIDE))
             def set_word(i,off,v): struct.pack_into("<I",expected,i*STRIDE+off,v)
@@ -106,10 +107,18 @@ def replay(data, *, d_probe=None, d_suffix=None, prepare_actor=None):
             machine.put(CURSOR,0)
             value,end=parse_ref(copied,2)
             require(value==actor,"synthetic actor token")
-            machine.u.mem_write(STACK,bytes(64))
-            for reg,v in (("ESP",STACK),("EBP",CURRENT),("EDI",0xdeadbeef),("EAX",0),("EBX",0x12345678),
-                          ("ESI",0x23456789),("EFLAGS",2)):
-                machine.reg_write(reg,v)
+            if prefix is None:
+                machine.u.mem_write(STACK,bytes(64))
+                for reg,v in (("ESP",STACK),("EBP",CURRENT),("EDI",0xdeadbeef),("EAX",0),("EBX",0x12345678),
+                              ("ESI",0x23456789),("EFLAGS",2)):
+                    machine.reg_write(reg,v)
+            else:
+                # The callback establishes EBP, ESP and the low selector byte.
+                # No synthetic dispatch registers may replace its outputs.
+                prefix(machine)
+                require(machine.reg_read("EIP")==ENTRY and machine.reg_read("EBP")==CURRENT and
+                        machine.reg_read("ESP")==STACK and machine.reg_read("EAX") & 255 == 0 and
+                        machine.word(CURSOR)==0, "callback did not reach reader setup")
             parser_entries.clear(); dispatch_entries.clear(); reader_entries.clear(); first_entries.clear()
             machine.run(ENTRY,stop,["battle_first_table_and_reader","battle_first_command_helper",
                 "battle_command_preparation","state2_stream_parser"],limit=4000)
