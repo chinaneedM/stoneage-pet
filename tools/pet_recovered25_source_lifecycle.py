@@ -383,9 +383,11 @@ def source_reward_progression(coordinator, session, stack, archive, exe, *, comp
 
 
 def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=False, completion_stage=False,
-        independent_pet_stage=False, observe=None, settlement_observer=None):
+        independent_pet_stage=False, observe=None, settlement_observer=None, round_review=None):
     if not __debug__:
         raise RuntimeError("controlled source replay requires Python assertions enabled")
+    if round_review is not None and (not independent_pet_stage or not callable(round_review)):
+        raise ValueError("round review requires the explicit participation stage")
 
     # Keep the seven legacy phases and the two alternative trials separate.
     # Only the immutable projection crosses this boundary, after settlement.
@@ -633,6 +635,20 @@ def run(archive, exe, *, rebirth_stage=False, reentry_stage=False, reward_stage=
                 assert not reload_event["changes"]
                 assert not reload_event["battle_events"]
                 assert roster_snapshot(restored.player_state) == roster_snapshot(settled.player_state)
+                if round_review is not None:
+                    from tools.stoneage_singleplayer_persistence import encode_persistent_state
+                    def saved_bytes():
+                        return {f.name: f.read_bytes() for f in Path(tmp).iterdir() if f.is_file()}
+                    persisted_before = saved_bytes()
+                    owned_before = encode_persistent_state(trial.player_state)
+                    owned_after = encode_persistent_state(restored.player_state)
+                    round_review(mode,previous_context,ctx,result,
+                        templates=stack.enemybase_runtime.templates,
+                        pre_player=trial.player_state,post_player=restored.player_state)
+                    if (saved_bytes()!=persisted_before
+                            or encode_persistent_state(trial.player_state)!=owned_before
+                            or encode_persistent_state(restored.player_state)!=owned_after):
+                        raise ValueError("round review modified owned state or actual save bytes")
                 modes[mode] = dict(source_enemy_variant=120,source_enemy_template=113,
                     source_enemy_level=3,enemy_reward_exp=raw,pet_exp_award=award,
                     attacker=attacker,owner_slot=0,battle_slot=attack.slot,
