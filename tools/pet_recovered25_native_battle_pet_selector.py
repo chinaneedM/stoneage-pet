@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False):
+    entry_property_copy_only = entry_property_copy_only or entry_property_compat_only
     entry_property_only = entry_property_only or entry_property_copy_only
     entry_dirty_status_only = entry_dirty_status_only or entry_property_only
     entry_status_only = entry_status_only or entry_dirty_status_only
@@ -627,6 +628,20 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             if address!=functable_address:
                 windows.append((address,hi))
                 admitted_entries.add(address)
+    if entry_property_compat_only:
+        # Explicit synthetic ABI adapters for the single verified empty-source
+        # call, not recovered CRT implementations. Original IAT thunks execute.
+        length_iat, copy_iat=33760148,33760140
+        adapter_base=0x2d000000
+        adapter_code={adapter_base:bytes.fromhex("31c0c3"),
+                      adapter_base+16:bytes.fromhex("8b442404c60000c3")}
+        for address,iat,digest in ((strlen_address,length_iat,"0a55c8a07bdc5e5548b712e81926a95f043efb5d81d3e0ce13b0c656645396a9"),
+                                   (strcpy_address,copy_iat,"c5f0fa829f83718389a6719d57b84da3b9ee17a4e3168a5ecf59b18f8241eea9")):
+            d=dependency_static[str(address)]
+            if d["sha256"]!=digest or take(address,6)!=b"\xff\x25"+struct.pack("<I",iat):
+                raise ValueError("accepted import thunk differs")
+        for address,code in adapter_code.items():
+            windows.append((address,address+len(code)))
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -646,6 +661,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         def get(a,n=1):
             return struct.unpack(f"<{n}i",cpu.mem_read(a,4*n))
 
+        if entry_property_compat_only:
+            original_iat={"strlen":get(length_iat)[0],"strcpy":get(copy_iat)[0]}
+            if original_iat["strlen"]!=29566872:
+                raise ValueError("original length import target differs")
+            cpu.mem_map(adapter_base,4096)
+            for addr,code in adapter_code.items():
+                cpu.mem_write(addr,code)
+            cpu.mem_protect(adapter_base,4096,5)
+            put(length_iat,adapter_base)
+            put(copy_iat,adapter_base+16)
         # Explicit isolated owner/pet fixture, not a native character grant.
         put(0x5AB500,4)
         put(0x6C63F0,POOL)
@@ -728,6 +753,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         copy_calls, copy_returns, copy_writes = [], [], []
         active_copy=False
         length_calls,length_returns,tail_calls=[],[],[]
+        compat_calls=[]
         def dispatch(machine,address,size,_):
             nonlocal active_setter, active_flag, active_status, active_copy
             if entry_property_copy_only and active_copy and address==4219592 and length_calls:
@@ -784,6 +810,25 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_property_compat_only and address in adapter_code:
+                sp=machine.reg_read(UC_X86_REG_ESP)
+                if address==adapter_base:
+                    ret,source=get(sp,2)
+                    valid=(active_copy and active_status and ret==4219592 and source==5926929
+                           and len(length_calls)==1 and not compat_calls
+                           and bytes(machine.mem_read(source,1))==b"\x00")
+                    kind="strlen_empty"
+                else:
+                    ret,dest,source=get(sp,3)
+                    valid=(active_copy and active_status and ret==5335625 and dest==pet+8020
+                           and source==5926929 and len(tail_calls)==1 and len(compat_calls)==1
+                           and len(length_returns)==1 and bytes(machine.mem_read(source,1))==b"\x00")
+                    kind="strcpy_empty"
+                if not valid:
+                    boundary.append({"kind":"unadmitted_compat_call","address":address})
+                    machine.emu_stop()
+                    return
+                compat_calls.append(kind)
             elif entry_property_copy_only and address==strlen_address:
                 ret,source=get(machine.reg_read(UC_X86_REG_ESP),2)
                 if (not active_copy or not active_status or ret!=4219592 or source!=5926929
@@ -982,6 +1027,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             if entry_property_copy_only:
                 result.update(length_calls=length_calls,length_returns=length_returns,
                               tail_calls=tail_calls)
+            if entry_property_compat_only:
+                if get(length_iat)[0]!=adapter_base or get(copy_iat)[0]!=adapter_base+16:
+                    raise ValueError("compat IAT changed")
+                result.update(compat_calls=compat_calls,original_iat=original_iat)
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -1017,6 +1066,17 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_property_compat_only:
+            return {"schema":"stoneage.pet.recovered25.entry_property_compat.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "native_import_failure_sha256":"ce17257bd6fc43b58d61482ce8fc81a81fc5b08f1c7578eab7b0ff139bd1976f",
+                    "cases":probes,"case_count":len(probes),"dependency_static":dependency_static,
+                    "property_seed_hex":property_seed.hex(),"property_offset":8020,
+                    "adapter_code_hex":{str(a):b.hex() for a,b in adapter_code.items()},
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"original_crt_executed":False,
+                    "official_closures":0,"npc_locked":True,
+                    "scope":"Original import thunks and enclosing code execute with two explicit empty-string-only synthetic ABI adapters. Original external CRT not executed; no historical full-runtime claim."}
         if entry_property_copy_only:
             return {"schema":"stoneage.pet.recovered25.native_entry_property_copy.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -1162,5 +1222,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-dirty-status-only",action="store_true")
     modes.add_argument("--entry-property-only",action="store_true")
     modes.add_argument("--entry-property-copy-only",action="store_true")
+    modes.add_argument("--entry-property-compat-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only),sort_keys=True))
