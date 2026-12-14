@@ -60,6 +60,12 @@ class PetApplicationFacade(LocalApplicationFacade):
         from tools.pet_battle_visual_handoff import owned_attack_events
         return owned_attack_events(before_context, after_context, result)
 
+    def review_battle_round(self,before_context,after_context,result,*,sprites,atlas,atlas_data,templates):
+        """Actual round event -> explicit same-bundle resource comparison."""
+        from tools.pet_battle_round_review import BattleRoundReview
+        return BattleRoundReview(before_context,after_context,result,sprites=sprites,
+                                 atlas=atlas,atlas_data=atlas_data,templates=templates)
+
     def select_default_pet(
         self, session: LocalRuntimeSessionState, *, slot: PetSlot | None,
         battle_work0: int, actor: PetActor | None = None, flag8: bool | None = None,

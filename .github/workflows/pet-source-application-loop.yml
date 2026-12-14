@@ -6,6 +6,8 @@ on:
       - 'tools/pet_source_application_smoke.py'
       - 'tools/pet_application_facade.py'
       - 'tools/pet_battle_visual_handoff.py'
+      - 'tools/pet_battle_round_review.py'
+      - 'tools/pet_battle_round_window_acceptance.py'
       - 'tests/test_pet_battle_visual_handoff.py'
       - 'tools/pet_source_visual_bridge.py'
       - 'tools/pet_same_bundle_sprites.py'
@@ -157,6 +159,8 @@ jobs:
           test -s research/recovered/STONEAGE-TW10-FIELDMAP-LINEAGE-R1.txt
           xvfb-run -a -s '-screen 0 1920x1080x24' /usr/bin/python3 -m tools.pet_source_application_smoke --desktop-preview-check --client-dat-dir "$D" --npc-dir "$N" --setup "$C" --server-data-dir "$G" --server-map-root "$S" --mapset "$M" --client-adrn "$A" --bootstrap game/RUNTIME-BOOTSTRAP-RECOVERED25-R1.json --atlas-archive "$GITHUB_WORKSPACE/.atlas-archive" --same-bundle-client-root "$(dirname "$D")" > /tmp/pet-source-app.txt
           cat /tmp/pet-source-app.txt
+          grep -Fx 'PET_BATTLE_ROUND_LOCAL_COMPARISON|actual_round=1|pre_round_roster=1|same_bundle_rd=1|framebuffer_equal=1|invalid_refused=1|save_unchanged=1|native_mapping=0' /tmp/pet-source-app.txt
+          grep -Fx 'PET_BATTLE_ROUND_SOURCE_WINDOW|actual_round=1|explicit_event=1|explicit_sequence=1|all_source_frames=1|actual_x11_pixels=1|switch_cancels=1|close_revokes=1|native_mapping=0|screenshots_written=0' /tmp/pet-source-app.txt
           grep -Fx 'PET_OWNED_ATTACK_HANDOFF|actual_round=1|owner_slot_distinct=1|identity_bound=1|stale_context_refused=1|native_action_unmapped=1|save_unchanged=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1' /tmp/pet-source-app.txt
