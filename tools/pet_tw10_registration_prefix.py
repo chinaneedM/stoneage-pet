@@ -57,7 +57,7 @@ def expected(controller, clink, aux, alink):
                  x=608, y=416, graphic=0, direction=0, action=0, flags=2))
 
 
-def case(exe, delta, dirty):
+def case(exe, delta, dirty, *, continuation=None):
     m = Native(exe, {})
     c, cl, a, al = (0x260000+delta, 0x270000+delta, 0x260200+delta, 0x270200+delta)
     head, tail, existing = (0x280000+delta, 0x280200+delta, 0x280400+delta)
@@ -100,10 +100,13 @@ def case(exe, delta, dirty):
     args = tuple(struct.unpack("<III",m.u.mem_read(sp,12)))
     require(args == (a,0,1) and fields(m,c,cl) == normal[0]
             and fields(m,a,al) == normal[1], "registered pair selector boundary")
-    return dict(delta=delta, dirty=dirty, controller=normal[0], auxiliary=normal[1],
+    row = dict(delta=delta, dirty=dirty, controller=normal[0], auxiliary=normal[1],
                 controller_pointer=c, auxiliary_pointer=a, calloc_returns=4,
                 registered_selector_args=list(args), selector_input_graphic=m.word(a+0x124),
                 stop=SELECT_CALL, state_after=m.u.mem_read(cl,1)[0])
+    if continuation is not None:
+        continuation(m, row)
+    return row
 
 
 def validate(rows):

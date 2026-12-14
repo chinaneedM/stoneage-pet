@@ -311,6 +311,15 @@ jobs:
           done
           cmp /tmp/pet-tw10-registration-prefix-first.json /tmp/pet-tw10-registration-prefix-second.json
           sha256sum /tmp/pet-tw10-registration-prefix-first.json
+      - name: Trace the registered auxiliary graphic zero without substitution
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_pet_tw10_registered_selector_zero.py
+          for pass in first second; do
+            python tools/pet_tw10_registered_selector_zero.py --source-dir /tmp/pet-tw10-source --write "/tmp/pet-tw10-registered-zero-$pass.json"
+          done
+          cmp /tmp/pet-tw10-registered-zero-first.json /tmp/pet-tw10-registered-zero-second.json
+          sha256sum /tmp/pet-tw10-registered-zero-first.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -347,6 +356,7 @@ jobs:
             /tmp/pet-tw10-controller-first.json
             /tmp/pet-tw10-outer-identity-first.json
             /tmp/pet-tw10-registration-prefix-first.json
+            /tmp/pet-tw10-registered-zero-first.json
             /tmp/pet-tw10-outer-table-first.json
           if-no-files-found: error
           retention-days: 30
