@@ -12,6 +12,7 @@ on:
       - 'tools/pet_tw10_state2_coordinate_replay.py'
       - 'tools/pet_tw10_state2_object_init_replay.py'
       - 'tools/pet_tw10_state2_stream_wrapper_replay.py'
+      - 'tools/pet_tw10_state2_real_stream_parser.py'
       - 'tests/test_pet_tw10_state2_helper_boundaries.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
@@ -129,6 +130,13 @@ jobs:
           python tools/pet_tw10_state2_stream_wrapper_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-state2-stream-wrapper-second.json
           cmp /tmp/pet-tw10-state2-stream-wrapper.json /tmp/pet-tw10-state2-stream-wrapper-second.json
           sha256sum /tmp/pet-tw10-state2-stream-wrapper.json
+      - name: Execute original parser wrapper and state 2 stream flag handoff
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_state2_real_stream_parser.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-state2-real-stream-parser.json
+          python tools/pet_tw10_state2_real_stream_parser.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-state2-real-stream-parser-second.json
+          cmp /tmp/pet-tw10-state2-real-stream-parser.json /tmp/pet-tw10-state2-real-stream-parser-second.json
+          sha256sum /tmp/pet-tw10-state2-real-stream-parser.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -145,5 +153,6 @@ jobs:
             /tmp/pet-tw10-state2-coordinate.json
             /tmp/pet-tw10-state2-object-init.json
             /tmp/pet-tw10-state2-stream-wrapper.json
+            /tmp/pet-tw10-state2-real-stream-parser.json
           if-no-files-found: error
           retention-days: 30
