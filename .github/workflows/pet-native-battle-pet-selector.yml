@@ -277,6 +277,35 @@ jobs:
           name: pet-native-battle-table-screen
           path: /tmp/derived/pet-native-battle-table-screen.json
           if-no-files-found: ignore
+      - name: Verify native battle initializer with explicit allocator boundary
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-battle-table-screen.json | awk '{print $1}')" = 7d68625f47888d222c220a8dfb0cafabbe05fcfacda818a9bcd484493d23c8de
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --initializer-probe-only >/tmp/derived/pet-native-battle-initializer.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-battle-initializer.json').read_bytes())
+          assert r['case_count']==len(r['cases'])==8
+          assert r['allocator_controlled'] and not r['original_allocator_verified']
+          assert not r['original_formation_verified'] and not r['automatic_entry_verified']
+          for k,c in sorted(r['cases'].items()):
+              assert len(c['allocator_calls'])==1
+              assert c['allocator_calls'][0]['bytes']==1096*c['count']
+              assert c['count_after']==c['count']
+              if c['returned']:
+                  assert not c['boundary'] and c['error'] is None
+              print(k,'returned',c['returned'],'count',c['count_after'],'ptr',c['pointer_after'],'changed',c['changed_record_bytes'],'boundary',c['boundary'],'error',c['error'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-battle-initializer
+          path: /tmp/derived/pet-native-battle-initializer.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
