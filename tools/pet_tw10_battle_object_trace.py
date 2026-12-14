@@ -115,6 +115,25 @@ def trace(exe):
     entries={"command:"+k:v for k,v in native["command_dispatch_va"].items()}
     entries.update({"state:"+k:v for k,v in native["state_dispatch_va"].items()})
     nodes=walk(exe,BASE,entries.values(),low=LOW,high=HIGH)
+    writes,calls,frontiers=summarize(nodes,entries,low=LOW,high=HIGH)
+    # Independent exact source call pins, even when a bounded direct walk
+    # cannot get through an intervening indirect branch. Never promote them
+    # to a reached call just because the original call instruction exists.
+    for addr in KNOWN_CALLS:
+        require(native["direct_calls_va"][hex(addr)]==SELECTOR,"known selector call changed")
+    return {"schema":"stoneage.pet.tw10.battle-object-write-trace.r1",
+            "exe_sha256":digest,"bounds":[LOW,HIGH],"entry_roots":entries,
+            "reachable_instructions":len(nodes),"candidate_field_writes":writes,
+            "reached_selector_calls":calls,"known_selector_calls":list(KNOWN_CALLS),
+            "unreached_known_calls":[a for a in KNOWN_CALLS if a not in {c["va"] for c in calls}],
+            "unresolved_frontiers":frontiers,
+            "field_offsets_from_native_selector":{"graphic":0x124,"action":0x12c,"direction":0x134},
+            "candidate_displacements_only":True,"object_alias_proven":False,
+            "packet_to_action_mapping_verified":False,"original_instruction_execution":False,
+            "same_deployment_recovered25":False,"npc_locked":True}
+
+
+def summarize(nodes,entries,*,low,high):
     reach=roots_reaching(nodes,entries)
     predecessors={a:[] for a in nodes}
     for addr,(_,successors,_,_) in nodes.items():
@@ -143,21 +162,7 @@ def trace(exe):
         if frontier=="indirect_branch" or any(not low<=s<high for s in successors):
             frontiers.append({"va":addr,"kind":frontier or "out_of_scope_direct",
                               "direct_successors_outside":[s for s in successors if not low<=s<high]})
-    # Independent exact source call pins, even when a bounded direct walk
-    # cannot get through an intervening indirect branch. Never promote them
-    # to a reached call just because the original call instruction exists.
-    for addr in KNOWN_CALLS:
-        require(native["direct_calls_va"][hex(addr)]==SELECTOR,"known selector call changed")
-    return {"schema":"stoneage.pet.tw10.battle-object-write-trace.r1",
-            "exe_sha256":digest,"bounds":[LOW,HIGH],"entry_roots":entries,
-            "reachable_instructions":len(nodes),"candidate_field_writes":writes,
-            "reached_selector_calls":calls,"known_selector_calls":list(KNOWN_CALLS),
-            "unreached_known_calls":[a for a in KNOWN_CALLS if a not in {c["va"] for c in calls}],
-            "unresolved_frontiers":frontiers,
-            "field_offsets_from_native_selector":{"graphic":0x124,"action":0x12c,"direction":0x134},
-            "candidate_displacements_only":True,"object_alias_proven":False,
-            "packet_to_action_mapping_verified":False,"original_instruction_execution":False,
-            "same_deployment_recovered25":False,"npc_locked":True}
+    return writes,calls,frontiers
 
 
 if __name__=="__main__":
@@ -170,3 +175,9 @@ if __name__=="__main__":
     print("TW10_BATTLE_OBJECT_TRACE",report["reachable_instructions"],
           len(report["candidate_field_writes"]),len(report["reached_selector_calls"]),
           len(report["unresolved_frontiers"]))
+    # Numeric/operand facts only, bounded in log; full report is the artifact.
+    for row in report["candidate_field_writes"][:80]:
+        print("TW10_FIELD_WRITE",json.dumps(row,sort_keys=True,separators=(",",":")))
+    for row in report["reached_selector_calls"][:16]:
+        print("TW10_SELECTOR_CALL",json.dumps(row,sort_keys=True,separators=(",",":")))
+    print("TW10_UNREACHED_SELECTOR_CALLS",report["unreached_known_calls"])

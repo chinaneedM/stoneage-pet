@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from pet_tw10_battle_object_trace import walk, candidate_writes, roots_reaching
+from pet_tw10_battle_object_trace import walk, candidate_writes, roots_reaching, summarize, SELECTOR
 
 
 class TraceTests(unittest.TestCase):
@@ -38,3 +38,19 @@ class TraceTests(unittest.TestCase):
             walk(code,0x1000,[0x1000,0x1001],low=0x1000,high=0x1006)
         with self.assertRaises(ValueError):
             walk(code,0x1000,[0x1000],low=0x1000,high=0x1006,budget=1)
+
+    def test_summary_with_out_of_scope_and_selector_frontiers(self):
+        # call exact selector then jmp beyond bounded range.
+        import struct
+        base=0x1000
+        code=b"\xc7\x86\x2c\x01\x00\x00\x02\x00\x00\x00"
+        code+=b"\xe8"+struct.pack("<i",SELECTOR-(base+15))
+        code+=b"\xeb\x20"
+        entries={"state:2":base}
+        nodes=walk(code,base,entries.values(),low=base,high=base+len(code))
+        writes,calls,frontiers=summarize(nodes,entries,low=base,high=base+len(code))
+        self.assertEqual([r["va"] for r in writes],[base])
+        self.assertEqual([r["va"] for r in calls],[base+10])
+        self.assertEqual(calls[0]["unique_contiguous_predecessors"][0]["va"],base)
+        self.assertEqual(frontiers,[{"va":base+15,"kind":"out_of_scope_direct",
+                                     "direct_successors_outside":[base+49]}])
