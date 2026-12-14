@@ -306,6 +306,45 @@ jobs:
           name: pet-native-battle-initializer
           path: /tmp/derived/pet-native-battle-initializer.json
           if-no-files-found: ignore
+      - name: Compare original and controlled battle record clearing
+        run: |
+          set -euo pipefail
+          test "$(sha256sum /tmp/derived/pet-native-battle-initializer.json | awk '{print $1}')" = 943e060052222c22c6887ffbc2554df378bb7087ae56ecf0e9b06802836df775
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --initializer-clear-only >/tmp/derived/pet-native-battle-clear.json
+          python3 - <<'PY'
+          import json,base64
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-battle-clear.json').read_bytes())
+          assert r['case_count']==len(r['cases'])==18
+          assert not r['original_allocator_verified'] and not r['original_initializer_success_return_verified']
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          for k,c in sorted(r['cases'].items()):
+              assert len(c['allocator_calls'])==1
+              assert c['allocator_calls'][0]['bytes']==1096*c['count']
+              if c['clear_mode']=='controlled':
+                  assert c['original_clear_calls_completed']==0
+                  if c['controlled_success']:
+                      assert c['cleared_records']==c['count'] and c['all_records_zero']
+                      assert c['reached_logging_boundary'] and c['error'] is None
+                  else:
+                      assert c['returned'] and c['eax']==0 and not c['clear_calls']
+              elif c['reached_logging_boundary']:
+                  assert c['original_clear_calls_completed']==c['count'] and c['all_records_zero']
+              print(k,'completed',c['cleared_records'],'native',c['original_clear_calls_completed'],'zero',c['all_records_zero'],'logging',c['reached_logging_boundary'],'boundary',c['boundary'],'error',c['error'])
+          raw=Path('/tmp/derived/pet-native-battle-initializer.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_INITIALIZER_ARCHIVE',i//768,enc[i:i+768])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-battle-clear
+          path: /tmp/derived/pet-native-battle-clear.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
