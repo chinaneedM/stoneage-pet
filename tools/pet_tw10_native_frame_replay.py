@@ -170,7 +170,8 @@ class Native:
            'battle_receive_copy':((0x432c70,0x432cbe),(0x432ce2,0x432ce6),
                                   (0x432d25,0x432d73)),
            # Original consumer copy slice; stop before unrelated UI code.
-           'battle_receive_consume':((0x404f54,0x404fa3),)}
+           'battle_receive_consume':((0x404f54,0x404fa3),),
+           'battle_command_preparation':((0x436410,0x436502),)}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
