@@ -894,6 +894,65 @@ jobs:
           name: pet-entry-functable
           path: /tmp/derived/pet-entry-functable.json
           if-no-files-found: ignore
+      - name: Archive compatibility witness and complete bounded original entry tail
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-entry-property-compat-r1.json)" = 0763f6af8b376ec33b32c0b997295651adb87103
+          cmp evidence/source-screen/recovered25-entry-property-compat-r1.json /tmp/derived/pet-entry-property-compat.json
+          test "$(sha256sum /tmp/derived/pet-entry-functable.json | awk '{print $1}')" = 74bba042da7bde90fc184cd72fa2f14f1b8ef0122dddfab9cb997c0cef1cdfb0
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-entry-functable.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_TABLE_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-tail-only >/tmp/derived/pet-entry-tail.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-entry-functable.json').read_bytes())
+          new=json.loads((p/'pet-entry-tail.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys() and new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified'] and not new['original_crt_executed']
+          success=reject=blocked=0
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              for f in ('pool_before_sha256','record_before_sha256','record_after_sha256','record_writes','flag_writes','dirty_work_after','dirty_flag_after','pointer_returns','copy_calls','copy_writes','copy_returns','compat_calls','property_after_hex','table_writes','table_after','table_returns','lookup_returns','status_returns'):
+                  assert b[f]==a[f],(k,f)
+              assert b['writes'][:len(a['writes'])]==a['writes'],k
+              assert b['work_setter_calls'][:len(a['work_setter_calls'])]==a['work_setter_calls'],k
+              if a['status_returns']:
+                  success+=1
+                  assert b['returned'] and b['eax']==0 and not b['boundary'],(k,b['boundary'],b['eax'])
+                  tail=b['work_setter_calls'][len(a['work_setter_calls']):]
+                  assert [(c['return_site'],c['actor'],c['field'],c['value']) for c in tail]==[(5341101,2,8,0),(5341136,2,191,0),(5341174,2,192,-1)],k
+                  assert [(x[0],x[1],x[3]) for x in b['writes'][len(a['writes']):]]==[(2,new['work_offset']+4*f,v) for f,v in ((8,0),(191,0),(192,-1))],k
+              else:
+                  for f in ('returned','eax','boundary','writes','work_setter_calls','pool_after_sha256'):
+                      assert b[f]==a[f],(k,f)
+                  if b['returned']:
+                      reject+=1
+                      assert b['eax']!=0,k
+                  else:
+                      blocked+=1
+                      assert b['boundary'][0]['address']==4235280,k
+              print(k,'return',b['returned'],'code',b['eax'],'boundary',b['boundary'])
+          assert (success,reject,blocked)==(10,20,2),(success,reject,blocked)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-entry-tail
+          path: /tmp/derived/pet-entry-tail.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
