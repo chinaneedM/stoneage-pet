@@ -12,7 +12,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
-from tools.pet_source_visual_bridge import load_atlas, visual_roster
+from tools.pet_source_visual_bridge import load_atlas, visual_roster, motion_options, owner_local_motion_check
 from tools.stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.pet_default_entry_runtime import PetEntryObservation, EntryRecordObservation
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
@@ -132,7 +132,7 @@ def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
     return ctx
 
 
-def run(profile,stack,save_root,atlas,atlas_data):
+def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None):
     def reopen():
         return LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(save_root))
     coordinator=reopen()
@@ -186,6 +186,8 @@ def run(profile,stack,save_root,atlas,atlas_data):
     assert ref["graphic_id"]==pet.state["graphic_id"]==templates[pet.template_id.value].graphic_id
     assert ref["status"]=="CROSS_CARRIER_CANDIDATES" and ref["candidates"]
     assert not captured_visual["default"]
+    options=motion_options(ref,motion_index)
+    assert options and ref["selected_resource"] is None
     # The app command consumes explicit native observations; it does not infer
     # raw battle-work/flag8 from recovered template or visible battle status.
     selected=app.select_default_pet(settled,slot=slot,battle_work0=0,
@@ -264,6 +266,7 @@ def run(profile,stack,save_root,atlas,atlas_data):
     assert grown.skills==pet.skills and grown.growth.alloc_point==pet.growth.alloc_point
     grown_visual,=visual_roster(atlas,atlas_data,current.player_state,templates)
     assert grown_visual==selected_visual
+    assert motion_options(grown_visual["reference"],motion_index)==options
     grown_view=presentation_transition(training_start_view,current.player_state,phase="battle_settled",result=result)
     assert [(r["slot"],r["kind"]) for r in grown_view["changes"]]==[(0,"slot_changed")]
     assert grown_view["changes"][0]["before"]["level"]<grown_view["changes"][0]["after"]["level"]
@@ -280,6 +283,10 @@ def run(profile,stack,save_root,atlas,atlas_data):
     assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
     assert restored.player_position==current.player_position
     assert visual_roster(atlas,atlas_data,restored.player_state,templates)==[grown_visual]
+    assert motion_options(grown_visual["reference"],motion_index)==options
+    if private_motion_dir is not None:
+        owner_local_motion_check(atlas_data,restored.player_state,templates,options,private_motion_dir)
+        print("PET_OWNER_LOCAL_MOTION|frame_read=1|stale_refused=1|private_pixels_written=0")
     reloaded_view=presentation_transition(roster_snapshot(current.player_state),restored.player_state,phase="save_reloaded")
     assert not reloaded_view["changes"] and reloaded_view["default_slot_after"]==0
     final=enter(app,restored,route[::-1],area,rolls,selection,birth_roll,expected,
@@ -289,6 +296,7 @@ def run(profile,stack,save_root,atlas,atlas_data):
         grown.state[key] for key in ("level","max_hp","attack","defense","quick"))
     assert save_file.read_bytes()==grown_bytes
     assert ally.source_template_id==pet.template_id.value and ally.source_pet_slot==slot.value
+    print("PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0")
     print("PET_SOURCE_VISUAL_LIFECYCLE|capture=1|selection=1|growth=1|disk_reload=1|battle_reentry=1|graphic_identity=1|atlas_candidate=1|presentation_events=1|native_action_unmapped=1|pixels_unverified=1")
     print("PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1")
     print("PET_DURABLE_SOURCE_SAVE|disk=1|fresh_coordinator=1|same_slot_replace=1|selection=1|growth=1|transient_cep_reset=1|reentry=1|no_temp_residue=1")
@@ -299,15 +307,16 @@ def main():
     for key in ("client-dat-dir","npc-dir","setup","server-data-dir","server-map-root","mapset","client-adrn","bootstrap"):
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--atlas-archive",type=Path,required=True)
+    p.add_argument("--private-motion-dir",type=Path,help="Optional owner-local verified private packages; never used in public CI")
     a=p.parse_args()
-    atlas,atlas_data=load_atlas(a.atlas_archive)
+    atlas,atlas_data,motion_index=load_atlas(a.atlas_archive)
     profile=load_runtime_bootstrap_file(a.bootstrap)
     stack=Recovered25LocalRuntimeStack.from_verified_bundle(profile=profile,
         player_state_factory=_player_state,client_dat_dir=a.client_dat_dir,npc_dir=a.npc_dir,
         setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     with TemporaryDirectory(prefix="pet-source-save-") as directory:
-        run(profile,stack,Path(directory),atlas,atlas_data)
+        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir)
 
 
 if __name__=="__main__":
