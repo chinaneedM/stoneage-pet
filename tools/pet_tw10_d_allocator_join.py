@@ -10,7 +10,7 @@ from pathlib import Path
 import struct
 
 from pet_tw10_native_frame_replay import load_inputs,require,sha
-from pet_tw10_d_object_entry import replay as entry,ALLOCATOR,RETURN
+from pet_tw10_d_object_entry import replay as entry,ALLOCATOR,RETURN,DEFAULT_INPUTS
 from pet_tw10_state2_object_init_replay import table_reference,ADJUST
 from pet_tw10_reader_dispatch_join import CURSOR
 from pet_tw10_battle_object_trace import BASE,walk
@@ -26,7 +26,7 @@ TAIL_GLOBAL=0x465188
 MASK=0xffffffff
 
 
-def replay(data, *, continuation_probe=None):
+def replay(data, *, continuation_probe=None, triples=DEFAULT_INPUTS, prepare_actor=None):
     exe=data["source/sa_3.exe"]
     graph=walk(exe,BASE,[ALLOCATOR],low=ALLOCATOR,high=0x401167,budget=128)
     require(graph[0x4010a8][3]==graph[0x4010dc][3]==HEAP,
@@ -101,7 +101,7 @@ def replay(data, *, continuation_probe=None):
         require(bytes(m.u.mem_read(actor,0x200))==original_actor and
             bytes(m.u.mem_read(src_link,0x200))==original_link,"helper source changed")
         # Continue the actual D return into a meaningful next branch,
-        # stopping at unverified sound/recalc calls or common branch end.
+        # stopping at sound/second-effect calls or common branch end.
         stop=0x43671b if (first,second)==(0,0) else 0x43675d if (first,second)==(1,0) else 0x436692
         m.run(caller_return,stop,["battle_d_handler_probe"],limit=256)
         expected=bytearray(original_actor)
@@ -125,8 +125,8 @@ def replay(data, *, continuation_probe=None):
             value_6c=m.signed(actor+0x6c),selector_executed=False))
         if continuation_probe is not None:
             continuation_probe(m,rows[-1])
-    prior=entry(data,allocation_probe=probe)
-    require(len(rows)==len(prior["cases"])==160,"coverage")
+    prior=entry(data,allocation_probe=probe,triples=triples,prepare_actor=prepare_actor)
+    require(len(rows)==len(prior["cases"])==20*len(triples),"coverage")
     return dict(schema="stoneage.pet.tw10.d-allocator-join.r1",exe_sha256=sha(exe),
         cases=rows,original_allocator_executed=True,original_helper_executed=True,
         original_d_numeric_continuation_executed=True,crt_heap_execution=False,

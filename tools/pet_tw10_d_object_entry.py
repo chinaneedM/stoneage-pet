@@ -21,7 +21,10 @@ BRANCHES={(0,0):(0x436707,6),(0,1):(0x4366dc,14),
           (1,0):(0x4366a4,16),(1,1):(0x436668,15)}
 
 
-def replay(data, *, allocation_probe=None):
+DEFAULT_INPUTS=tuple((a,b,n) for a,b in sorted(BRANCHES) for n in (0,16))
+
+
+def replay(data, *, allocation_probe=None, triples=DEFAULT_INPUTS, prepare_actor=None):
     exe=data["source/sa_3.exe"]
     helper=walk(exe,BASE,[HELPER],low=HELPER,high=RETURN,budget=32)
     require([v[3] for v in helper.values() if v[3] is not None]==[ALLOCATOR],
@@ -30,11 +33,10 @@ def replay(data, *, allocation_probe=None):
         require(exe[call-BASE]==0xe8 and
             call+5+struct.unpack_from("<i",exe,call-BASE+1)[0]==HELPER,
             "original D helper call pin")
-    variants={}
-    for first,second in sorted(BRANCHES):
-        for amount in (0,16):
-            key=f"d_{first}_{second}_{amount}"
-            variants[key]=(first,second,amount)
+    variants={f"d_{a}_{b}_{n}":(a,b,n) for a,b,n in triples}
+    require(variants and len(variants)==len(triples) and
+        all((a,b) in BRANCHES and n in (0,1,16) for a,b,n in triples),
+        "invalid D input matrix")
     inputs=[(key,(" %X %X %X\0"%values).encode("ascii"))
         for key,values in variants.items()]
     rows=[]
@@ -75,8 +77,8 @@ def replay(data, *, allocation_probe=None):
             original_helper_prologue_executed=True,allocator_executed=False))
         if allocation_probe is not None:
             allocation_probe(machine,rows[-1])
-    previous=trace(data,extra_variants=inputs,boundary_probe=at_boundary)
-    require(len(rows)==160 and len(previous["probes"])==200,"coverage")
+    previous=trace(data,extra_variants=inputs,boundary_probe=at_boundary,prepare_actor=prepare_actor)
+    require(len(rows)==20*len(triples) and len(previous["probes"])==40+len(rows),"coverage")
     counts={key:sum(r["variant"]==key for r in rows) for key in variants}
     require(set(counts.values())=={20},"variant coverage")
     return dict(schema="stoneage.pet.tw10.d-object-entry.r1",exe_sha256=sha(exe),

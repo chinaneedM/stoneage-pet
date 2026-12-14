@@ -212,14 +212,28 @@ class Native:
         for k,v in {0x18:320,0x1c:240,0x80:7777,0x124:g,0x128:0,0x12c:a,0x134:d}.items():
             self.put(OBJ+k,v)
 
-    def selector_call(self,speed,once):
+    def selector_call(self,speed,once,*,actor=OBJ,stack=STACK):
+        # Controlled call only. A real caller uses selector_from_stack directly.
+        self.u.mem_write(stack,struct.pack('<IIII',HALT,actor,speed,once))
+        self.reg_write('ESP',stack)
+        return self.selector_from_stack(actor,HALT)
+
+    def selector_from_stack(self,actor,ret):
+        sp=self.reg_read('ESP')
+        require((self.word(sp),self.word(sp+4))==(ret,actor),'selector stack identity')
+        saved={k:self.reg_read(k) for k in ('ESI','EBX','EDI','EBP')}
+        previous=getattr(self,'selector_actor',OBJ)
+        self.selector_actor=actor
         self.sound=[]; self.helper=[]
-        self.u.mem_write(STACK,struct.pack('<IIII',HALT,OBJ,speed,once))
-        self.reg_write('ESP',STACK)
-        self.run(0x43c380,HALT,['selector'])
-        return dict(bitmap=self.word(OBJ+0x80),index=self.word(OBJ+0x13c),
-                    countdown=self.word(OBJ+0x140),marker=self.word(OBJ+0x14c),
-                    x=self.signed(OBJ+0x144),y=self.signed(OBJ+0x148),
+        try:
+            self.run(0x43c380,ret,['selector'])
+        finally:
+            self.selector_actor=previous
+        require(self.reg_read('ESP')==sp+4 and all(self.reg_read(k)==v for k,v in saved.items()),
+                'selector return stack/registers')
+        return dict(bitmap=self.word(actor+0x80),index=self.word(actor+0x13c),
+                    countdown=self.word(actor+0x140),marker=self.word(actor+0x14c),
+                    x=self.signed(actor+0x144),y=self.signed(actor+0x148),
                     ret=self.reg_read('EAX'),sound=self.sound[:],helper=self.helper[:])
 
     def marker_gate(self):

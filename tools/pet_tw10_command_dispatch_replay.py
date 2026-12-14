@@ -12,21 +12,14 @@ import struct
 
 from pet_tw10_native_frame_replay import Native, BASE, STACK, HALT, load_inputs, require, sha
 from pet_tw10_battle_selector_source import native_tables
+from pet_tw10_dispatch_layout import (TABLE, ACTORS, LINKS, STRIDE, CURRENT, CURRENT_LINK,
+    FIRST_TABLE, COMMAND_TABLE, CLASSIFIER)
 from pet_tw10_allocator_receive_bridge import RECEIVE, RECEIVE_RING, RECEIVE_WRITE_INDEX, BUFFER, CURSOR
 from pet_tw10_receive_ring_replay import SOURCE, SIZE, COUNT, CONSUMER, REGS
 from pet_tw10_receive_consumer_parser import READ_INDEX, COPY_COUNT, COPY_FLAG, STOP
 from pet_tw10_state2_real_stream_parser import parse_ref, PARSER
 
 ENTRY=0x436410
-TABLE=0x1b21154
-ACTORS=0x290000
-LINKS=0x2a0000
-STRIDE=0x200
-CURRENT=ACTORS+20*STRIDE
-CURRENT_LINK=LINKS+20*STRIDE
-FIRST_TABLE=0x436fd8
-COMMAND_TABLE=0x436fec
-CLASSIFIER=0x437050
 
 def replay(data):
     exe=data["source/sa_3.exe"]

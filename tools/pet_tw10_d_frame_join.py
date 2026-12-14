@@ -11,7 +11,7 @@ from pathlib import Path
 import struct
 
 from pet_tw10_native_frame_replay import (Native,load_inputs,require,sha,parse_groups,
-    source_metadata,reference_call,pair,ADRN,OBJ)
+    source_metadata,reference_call,pair,ADRN)
 from pet_tw10_d_allocator_join import replay as allocator,HEAP,DEST,LINK,HEAD,EXISTING,TAIL
 from pet_tw10_d_selector_entry import CALL,RECALC,RETURN,SELECTOR,SELECTOR_CALL,COUNTER
 from pet_tw10_d_object_entry import ALLOCATOR
@@ -25,7 +25,7 @@ GRAPHIC=100297
 MASK=0xffffffff
 
 
-def replay(data):
+def replay(data, *, audit=None):
     exe=data["source/sa_3.exe"]
     nodes=walk(exe,BASE,[RECALC],low=RECALC,high=0x433b3d,budget=64)
     require(nodes[0x433af7][3]==ALLOCATOR and 0x433b3c in nodes,
@@ -36,21 +36,31 @@ def replay(data):
     normalizer=Native(exe,{})
     ticks=[normalizer.normalize(r["duration"],len(r["frames"])) for r in records]
     rows=[]
-    def probe(m,row):
-        if row["variant"] not in ("d_0_0_0","d_0_0_16"):
-            return
-        actor=row["source_actor"]; actor_link=m.word(actor+12)
-        sp=m.reg_read("ESP"); cursor=m.word(CURSOR)
-        value=m.signed(actor+0x64);direction=row["actor_index"]%8
-        require(row["stop"]==CALL and m.word(sp)==actor and m.reg_read("EBX")==0,
-            "same D actor and original call boundary")
-        # Explicit fixture fields for animation source, not derived identity.
-        for off,v in ((0x80,7777),(0x124,GRAPHIC),(0x128,0),(0x134,direction)):
-            m.put(actor+off,v)
+    def install(m):
         for addr,raw in meta.items():
             p=ADRN+addr*80;m.map(p,80);m.u.mem_write(p,raw)
         m.install_group(GRAPHIC,records,ticks)
         m.map(COUNTER,4);m.put(COUNTER,5)
+
+    def prepare(m,slot):
+        install(m)
+        audit.prepare(m,slot,GRAPHIC,records,ticks,meta)
+
+    def probe(m,row):
+        if audit is None and row["variant"] not in ("d_0_0_0","d_0_0_16"):
+            return
+        actor=row["source_actor"]; actor_link=m.word(actor+12)
+        sp=m.reg_read("ESP"); cursor=m.word(CURSOR)
+        value=m.signed(actor+0x64);direction=row["actor_index"]%8
+        require(row["stop"]==m.reg_read("EIP")==CALL and m.word(sp)==actor and m.reg_read("EBX")==0,
+            "same D actor and original call boundary")
+        if audit is None:
+            # Preserve the R1 late fixture and its accepted receipt exactly.
+            for off,v in ((0x80,7777),(0x124,GRAPHIC),(0x128,0),(0x134,direction)):
+                m.put(actor+off,v)
+            install(m)
+        else:
+            audit.check_numeric(m,row,COUNTER)
         for addr in (EFFECT,EFFECT_LINK):
             m.map(addr,0x200);m.u.mem_write(addr,bytes(0x200))
         source_before=bytes(m.u.mem_read(actor,0x200))
@@ -94,6 +104,8 @@ def replay(data):
             bytes(m.u.mem_read(LINK,0x200))==first_link_before and
             m.word(HEAD+4)==EFFECT and m.word(EXISTING)==DEST and m.word(TAIL)==EXISTING,
             "two effects list and first effect preserved")
+        if audit is not None:
+            audit.guard_effects(m,(HEAD,TAIL,EXISTING,DEST,LINK,EFFECT,EFFECT_LINK))
         m.run(RETURN,SELECTOR,["battle_d_handler_probe"],limit=128)
         ret,obj,speed,once=struct.unpack("<IIII",m.u.mem_read(m.reg_read("ESP"),16))
         require((ret,obj,speed,once)==(SELECTOR_CALL+5,actor,0,0) and
@@ -106,15 +118,9 @@ def replay(data):
             x=0,y=0,ret=0,sound=[],helper=[]),record["frames"],ticks[index],meta,0,0)
         for event in expected_frame["sound"]:
             event[1]=m.signed(actor+24);event[2]=m.signed(actor+28)
-        m.selector_actor=actor;m.sound=[];m.helper=[]
-        try:
-            m.run(SELECTOR,ret,["selector"],limit=4000)
-        finally:
-            m.selector_actor=OBJ
-        actual=dict(bitmap=m.word(actor+0x80),index=m.word(actor+0x13c),
-            countdown=m.word(actor+0x140),marker=m.word(actor+0x14c),
-            x=m.signed(actor+0x144),y=m.signed(actor+0x148),
-            ret=m.reg_read("EAX"),sound=m.sound[:],helper=m.helper[:])
+        if audit is not None:
+            audit.check_entry(m,actor,SELECTOR)
+        actual=m.selector_from_stack(actor,ret)
         require(actual==expected_frame,"original first frame "+str((row["variant"],direction,actual,expected_frame)))
         require(m.word(actor+12)==actor_link and m.word(CURSOR)==cursor and
             m.signed(actor+0x64)==max(0,value) and m.word(COUNTER)==5+(value<=0),
@@ -126,6 +132,13 @@ def replay(data):
             value_before_clamp=value,value_after_clamp=m.signed(actor+0x64),
             counter=m.word(COUNTER),controlled_crt_returns_total=4,
             controlled_graphic_direction=True,original_selector_executed=True))
+        if audit is not None:
+            audit.check_return(m,rows[-1])
+    if audit is not None:
+        prior=allocator(data,continuation_probe=probe,triples=((0,0,0),(0,0,1),(0,0,16)),
+                        prepare_actor=prepare)
+        require(len(rows)==len(prior["cases"])==60,"D boundary coverage")
+        return rows
     prior=allocator(data,continuation_probe=probe)
     require(len(rows)==40 and len(prior["cases"])==160,"D joined frame coverage")
     return dict(schema="stoneage.pet.tw10.d-frame-join.r1",exe_sha256=sha(exe),
