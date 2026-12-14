@@ -167,6 +167,28 @@ jobs:
           name: pet-native-battle-pet-selector
           path: /tmp/derived/pet-native-battle-pet-selector.json
           if-no-files-found: ignore
+      - name: Recover complete same-carrier entry call edges
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-screen-only >/tmp/derived/pet-native-entry-chain-screen.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-entry-chain-screen.json').read_bytes())
+          if len(r['windows']) != 8 or r['automatic_entry_verified'] or r['original_cpu_execution']:
+              raise ValueError("incorrect entry screen scope")
+          for name,w in sorted(r['windows'].items()):
+              print(name, 'direct',len(w['direct_edges']), 'indirect',len(w['indirect_transfers']), 'offset96',len(w['offset96_candidates']), 'prior',w['prior_edges_retained'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-chain-screen
+          path: /tmp/derived/pet-native-entry-chain-screen.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
