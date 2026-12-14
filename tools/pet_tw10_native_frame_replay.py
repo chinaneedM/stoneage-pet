@@ -178,6 +178,9 @@ class Native:
            # Only direct, decoded successors of the D selector return. Stop
            # at common processing, any nested call or any earlier reader.
            'battle_d_return':((0x436754,0x436ee9),),
+           # Separate synthetic shared-entry controls. Never call the next
+           # helper or the later queue/sort operations.
+           'battle_common_link':((0x436ee9,0x436f28),(0x436f30,0x436f3b)),
            'battle_d_object_helper_entry':((0x433590,0x43359d),),
            'battle_d_allocator':((0x4010a0,0x401167),),
            'battle_d_recalc':((0x433af0,0x433d00),)}
