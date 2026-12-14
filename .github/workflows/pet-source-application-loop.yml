@@ -12,6 +12,8 @@ on:
       - 'tools/pet_framebuffer_window.py'
       - 'tools/pet_source_window_acceptance.py'
       - 'tools/pet_saved_roster_preview.py'
+      - 'tools/pet_compatible_playback.py'
+      - 'tests/test_pet_compatible_playback.py'
       - 'tools/pet_saved_selector_acceptance.py'
       - 'tests/test_pet_same_bundle_sprites.py'
       - 'imports/active-atlas-dependencies-r1.json'
@@ -122,6 +124,8 @@ jobs:
           mkdir -p /tmp/sa25/out
           ulimit -c 0
           unar -f -o /tmp/sa25/out /tmp/sa25/bundle.rar >/dev/null 2>&1
+      - name: Check compatible preview adapter
+        run: PYTHONPATH=. /usr/bin/python3 tests/test_pet_compatible_playback.py -v
       - name: Verify source-backed PET application loop
         run: |
           set -euo pipefail
@@ -154,3 +158,4 @@ jobs:
           grep -Fx 'PET_SOURCE_DESKTOP_WINDOW|actual_x11_pixels=1|all_sample_frames=1|timer_wrap=1|pause=1|stale_refused=1|native_render=0|screenshots_written=0' /tmp/pet-source-app.txt
           grep -Fx 'PET_SAVED_ROSTER_PREVIEW|real_disk_load=1|owned_slot=1|explicit_choice=1|compatible_metadata=1|invalid_refused=1|save_write_refused=1|framebuffer_equal=1' /tmp/pet-source-app.txt
           grep -Fx 'PET_SAVED_SELECTOR_GUI|explicit_slot=1|explicit_sequence=1|actual_pixels=1|switch_closes=1|child_reopens=1|save_unchanged=1' /tmp/pet-source-app.txt
+          grep -E '^PET_MISSING_COMPATIBLE_ROUTES\|graphics=145\|.*\|package_required=1\|auto_selected=0$' /tmp/pet-source-app.txt

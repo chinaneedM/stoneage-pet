@@ -415,6 +415,17 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
                      "variant_id":ref["variant_id"],"graphic_id":ref["graphic_id"]}
         choices=selector.options(0)
         assert choices["selected"] is None and choices["compatible_metadata"]==options
+        try:
+            selector.compatible_playback(0,0,policy=policy)
+        except ValueError as exc:
+            assert "package required" in str(exc)
+        else:
+            raise AssertionError("compatible resource selected without private package")
+        absent={g:r for g,r in routes.items() if r["coverage"]=="absent"}
+        assert len(absent)==145 and all(r["compatible_options"] for r in absent.values())
+        from collections import Counter
+        source_counts=Counter(src for r in absent.values() for src in {o[0] for o in r["compatible_options"]})
+        print("PET_MISSING_COMPATIBLE_ROUTES|graphics=145|"+ "|".join(f"{k}={v}" for k,v in sorted(source_counts.items()))+"|package_required=1|auto_selected=0")
         selected_index=next(i for i,o in enumerate(choices["local"])
                             if all(o[k]==v for k,v in choice.items()))
         selected_play=selector.playback(0,selected_index,allow_bounded=True,policy=policy)
