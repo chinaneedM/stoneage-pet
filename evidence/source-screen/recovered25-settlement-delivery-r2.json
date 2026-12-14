@@ -1,0 +1,165 @@
+{
+  "schema": "stoneage.pet.settlement-delivery-recovery.r2",
+  "producer": {
+    "pr": 803,
+    "head": "a2135f000a648f8f1214247e6516f2d14fe6def0",
+    "merge": "84fcf035ade3445e4d70ce68be496683f84d1370",
+    "tree": "10f55e56785a1184f25e4d310e6681032c375ef1",
+    "run": 49212369484,
+    "job": 151394802394,
+    "artifact": 16717645728,
+    "zip_bytes": 5612,
+    "zip_sha256": "d2de3b15eda4320cca2937fbb4ec38d6f32970c11af4c2ba98f2eed31972465d",
+    "zip_crc_verified": true,
+    "qualification": "Both pairs reuse the exact corresponding #786 progression actions. Only the verified HP fields and growth differ. No game saves or private resources."
+  },
+  "common": {
+    "checks": {
+      "accepted": 8,
+      "adjacent_unchanged": 8,
+      "closed": 16,
+      "duplicate": 8,
+      "foreign_run": 8,
+      "reload_unchanged": 5
+    },
+    "control_and_observed_calls_each": {
+      "reload": 23,
+      "resolve": 8,
+      "settle": 8,
+      "write": 15
+    },
+    "exact_archived_members_equal": true,
+    "exact_call_values_equal": true,
+    "legacy_phases": 7,
+    "native_action_code": null,
+    "native_action_mapping_verified": false,
+    "original_game_executed": false,
+    "schema": "stoneage.pet.delivery-audit.r2"
+  },
+  "instances": {
+    "delivery-comparison.json": {
+      "run_id": "b297ff91edf649f1bdf52bc4a6693e65",
+      "shared_commit": "dd54760ecc271bb2c3f7066cc88174836ff0e650"
+    },
+    "delivery-observed.json": {
+      "run_id": "89134475d8af4755bc89b37b4a2571e4",
+      "shared_commit": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f"
+    }
+  },
+  "members": {
+    "delivery-comparison.json": {
+      "bytes": 6842,
+      "sha256": "99a8d119cbc5049325d2e89d0b55216e5ae39a857cb1c1d321b616be49841031"
+    },
+    "delivery-observed.json": {
+      "bytes": 6842,
+      "sha256": "2fa21630d67d9eaa7ce6d02fbadcf3f7644238eed493d49674da5638bd57a8a2"
+    },
+    "pet-source-lifecycle.json": {
+      "bytes": 8261,
+      "sha256": "b1a4900ebab5d3797c3a3d26303c6376843e40b4f2abf9e0dddd0726d6d8f6cf"
+    },
+    "pet-source-presentation-events.json": {
+      "bytes": 4007,
+      "sha256": "432e5b0a73907b6c6b9d9af751c7b1230d110ad39057ed59cf87663e3ff79070"
+    }
+  },
+  "post_rebirth_deltas": [
+    {
+      "branch": "rebirth",
+      "ordinal": 1,
+      "growth": {
+        "ai_after": -3500,
+        "ai_before": -3500,
+        "allocation": 286593561,
+        "increments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "before": {
+        "hp": 22,
+        "max_hp": 22
+      },
+      "after": {
+        "hp": 22,
+        "max_hp": 22
+      }
+    },
+    {
+      "branch": "rebirth",
+      "ordinal": 2,
+      "growth": {
+        "ai_after": -3000,
+        "ai_before": -3500,
+        "allocation": 286593561,
+        "increments": [
+          106,
+          127,
+          106,
+          143
+        ],
+        "rank": 4
+      },
+      "before": {
+        "hp": 22,
+        "max_hp": 22
+      },
+      "after": {
+        "hp": 22,
+        "max_hp": 30
+      }
+    },
+    {
+      "branch": "completion",
+      "ordinal": 1,
+      "growth": {
+        "ai_after": 10000,
+        "ai_before": 10000,
+        "allocation": 253039387,
+        "increments": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank": 4
+      },
+      "before": {
+        "hp": 21,
+        "max_hp": 21
+      },
+      "after": {
+        "hp": 21,
+        "max_hp": 21
+      }
+    },
+    {
+      "branch": "completion",
+      "ordinal": 2,
+      "growth": {
+        "ai_after": 10000,
+        "ai_before": 10000,
+        "allocation": 253039387,
+        "increments": [
+          95,
+          127,
+          111,
+          153
+        ],
+        "rank": 4
+      },
+      "before": {
+        "hp": 21,
+        "max_hp": 21
+      },
+      "after": {
+        "hp": 21,
+        "max_hp": 29
+      }
+    }
+  ]
+}

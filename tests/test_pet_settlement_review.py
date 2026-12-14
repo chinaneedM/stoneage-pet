@@ -108,7 +108,43 @@ class SettlementReviewTests(unittest.TestCase):
         self.assertNotIn("<script", html.lower())
         actual = subprocess.check_output([sys.executable, "-OO", review.__file__,
                                           "--html", "--delivery"], timeout=10)
-        self.assertEqual(actual, html.encode())
+        self.assertEqual(review.sha256(html.encode()).hexdigest(),
+                         "d926bc21e14787334b6b00acc833e6142f40e7762374e920a2d50b1853f1e937")
+        full = render(rows, delivery=review.load_delivery(full=True))
+        self.assertEqual(actual, full.encode())
+        self.assertIn("各有 17 条事件", full)
+        self.assertIn("22 → 30", full)
+        self.assertIn("21 → 29", full)
+
+    def test_rebirth_coverage_and_falsification(self):
+        receipt = review.load_delivery(full=True)
+        members = review.delivery_members(receipt, self.raw)
+        self.assertEqual(sorted(map(len, members.values())), [4007, 6842, 6842, 8261])
+        earlier = review.load_delivery()
+        prior = review.delivery_members(earlier, self.raw)
+        for name in receipt["instances"]:
+            after = json.loads(members[name])
+            self.assertEqual(after["settlements"], json.loads(prior[name])["settlements"])
+            self.assertEqual(after["checks"]["accepted"], after["control_and_observed_calls_each"]["settle"])
+            rows = after["post_rebirth"]
+            self.assertEqual(len(rows), 4)
+            self.assertEqual([r["transition"]["changes"][0]["after"]["max_hp"] for r in rows],
+                             [22, 30, 21, 29])
+            self.assertEqual(rows[1]["transition"]["battle_events"], rows[3]["transition"]["battle_events"])
+            self.assertNotEqual(rows[1]["payload_sha256"], rows[3]["payload_sha256"])
+        for change in ("ai", "hp", "branch", "replace"):
+            sample = deepcopy(receipt)
+            extra = sample["post_rebirth_deltas"]
+            if change == "ai":
+                extra[0]["growth"]["ai_after"] += 1
+            elif change == "hp":
+                extra[1]["after"]["max_hp"] += 1
+            elif change == "branch":
+                extra[0]["branch"] = "completion"
+            else:
+                extra[0]["after"]["exp"] = 3
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review.delivery_members(sample, self.raw)
 
     def test_observer_receipt_cannot_be_relabelled(self):
         receipt = review.load_delivery()

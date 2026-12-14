@@ -39,6 +39,45 @@ def card(index, record):
     </article>"""
 
 
+def growth_comparison(common):
+    """Use the measured post-level rows, with no derived gameplay formula."""
+    parts = []
+    for label, example in zip(("受控转生", "任务奖励流程"), common["post_rebirth"][1::2], strict=True):
+        g = example["transition"]["growth"]
+        cells = "".join(f"<td>{value}</td>" for value in g["increments"])
+        parts.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
+    return f"""
+<section class="delivery growth">
+<header><h2>同样升到 2 级，成长增量相同吗？</h2></header>
+<p>两条转生路径分别从 1 级开始。每场获得 1 点经验，都是第二场升级，四项内部增量中有三项不同。升级后，生命上限分别为 {common["post_rebirth"][1]["transition"]["changes"][0]["after"]["max_hp"]} 和 {common["post_rebirth"][3]["transition"]["changes"][0]["after"]["max_hp"]}。</p>
+<table><thead><tr><th scope="col">转生路径</th><th scope="col">体力</th><th scope="col">力量</th>
+<th scope="col">韧性</th><th scope="col">敏捷</th></tr></thead><tbody>{"".join(parts)}</tbody></table>
+<p>两条记录的成长参数不同。表中是这次升级的内部增量，不能直接当成面板属性，也不能凭这两个样本断定哪条路径更强。</p>
+<details><summary>查看两条路径的参数</summary>
+{growth_parameters(common)}
+<p>四列依次对应内部字段 vital、strength、toughness、dexterity。AI 按原记录显示，未换算成界面数值。</p>
+</details></section>"""
+
+
+def growth_parameters(common):
+    result = []
+    for title, item in zip(("受控转生", "任务奖励流程"), common["post_rebirth"][1::2], strict=True):
+        g = item["transition"]["growth"]
+        change = item["transition"]["changes"][0]
+        result.append(f'<p>{title}　生命上限 {change["before"]["max_hp"]} → {change["after"]["max_hp"]}　成长档位 {g["rank"]}　分配值 {g["allocation"]}　'
+                      f'AI {g["ai_before"]} → {g["ai_after"]}</p>')
+    return "".join(result)
+
+
+GROWTH_STYLE = """
+.growth table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:14px 0 0}
+.growth td,.growth th{font-weight:560;text-align:right;padding:10px 13px;border-bottom:1px solid #d8e0dc}
+.growth thead th{color:#166352;font-size:14px;background:#edf3ee}
+.growth th:first-child{text-align:left}
+@media(max-width:550px){.growth td,.growth th,.growth thead th{font-size:13px;padding:8px 4px}}
+"""
+
+
 def delivery_panel(receipt):
     common = receipt["common"]
     counts = common["control_and_observed_calls_each"]
@@ -60,9 +99,9 @@ def delivery_panel(receipt):
 <div class="counts">{totals}</div>
 <p>上方四场战斗是完整流程的一部分。每个版本中，观察器都接收了 {checks["accepted"]} 条有效通知。另送入的 {checks["duplicate"]} 条重复通知、{checks["closed"]} 条取消或读档后的通知和 {checks["foreign_run"]} 条其他轮次的通知均被拒绝。</p>
 <details><summary>查看复验版本和运行编号</summary>
-<p>每条事件用运行编号、试验分支、场次和事件序号区分。两次受控运行各有 9 条事件。存档内容只在同一版本内逐项比对。</p>
+<p>每条事件用运行编号、试验分支、场次和事件序号区分。两次受控运行各有 {17 if "post_rebirth" in common else 9} 条事件。存档内容只在同一版本内逐项比对。</p>
 <div class="ids">{origins}</div>
-<p>来源　stoneage-pet · #801 · 运行 {receipt["producer"]["run"]} · 归档 {receipt["producer"]["artifact"]}。已核对四份结果文件的字节数及 SHA-256。</p>
+<p>来源　stoneage-pet · #{receipt["producer"]["pr"]} · 运行 {receipt["producer"]["run"]} · 归档 {receipt["producer"]["artifact"]}。已核对四份结果文件的字节数及 SHA-256。</p>
 <p>本页展示受控离线试验的记录。打开页面不会运行原版客户端或访问你的游戏存档。</p></details>
 </section>"""
 
@@ -95,8 +134,10 @@ def render(records, *, delivery=None):
         panels.append(card(i, r))
     head, foot = HEAD, FOOT
     if delivery is not None:
-        head = head.replace("</style>", DELIVERY_STYLE + "</style>")
-        foot = foot.replace("<footer>", delivery_panel(delivery) + "<footer>")
+        full = "post_rebirth" in delivery["common"]
+        head = head.replace("</style>", DELIVERY_STYLE + (GROWTH_STYLE if full else "") + "</style>")
+        growth = growth_comparison(delivery["common"]) if full else ""
+        foot = foot.replace("<footer>", delivery_panel(delivery) + growth + "<footer>")
     return head + "".join(choices) + "</fieldset><section>" + "".join(panels) + "</section>" + foot
 
 

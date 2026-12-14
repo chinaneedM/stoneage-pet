@@ -39,7 +39,13 @@ def exercise(page, path, width):
     page.locator("input").nth(2).focus()
     page.keyboard.press("ArrowDown")
     check(card.locator("h2").inner_text() == labels[3], "keyboard selection")
-    proof = page.locator(".delivery")
+    growth = page.locator(".growth")
+    check(growth.locator("tbody td").all_inner_texts() ==
+          ["106", "127", "106", "143", "95", "127", "111", "153"], "growth columns")
+    growth.locator("summary").click()
+    check("22 → 30" in growth.inner_text() and "21 → 29" in growth.inner_text(), "max HP")
+    proof = page.locator(".delivery:not(.growth)")
+    check("8 条有效通知" in proof.inner_text(), "eight settlements")
     check(proof.is_visible() and "两版复验通过" in proof.inner_text(), "verified delivery summary")
     check(proof.locator(".counts strong").all_inner_texts() == ["8 次", "8 次", "15 次", "23 次"],
           "per-run totals")
