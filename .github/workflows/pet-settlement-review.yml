@@ -1,0 +1,45 @@
+name: PET read-only settlement review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_settlement_review.py'
+      - 'tools/pet_settlement_report.py'
+      - 'tests/test_pet_settlement_review.py'
+      - 'tests/check_pet_settlement_browser.py'
+      - 'evidence/source-screen/recovered25-independent-participation-r1.json'
+      - 'evidence/source-screen/recovered25-source-lifecycle-r5.json'
+      - 'evidence/source-screen/recovered25-source-presentation-events-r1.json'
+      - '.github/workflows/pet-settlement-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover the two pinned members and check independent trials and consecutive battles
+        run: |
+          python -m unittest discover -s tests -p test_pet_settlement_review.py -v
+          python -OO tools/pet_settlement_review.py --html > "$RUNNER_TEMP/review.html"
+      - name: Check visible results offline in Chrome
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python tests/check_pet_settlement_browser.py "$RUNNER_TEMP/review.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-settlement-review
+          path: |
+            ${{ runner.temp }}/review.html
+            ${{ runner.temp }}/review-1100.png
+            ${{ runner.temp }}/review-390.png
+          retention-days: 1
+          if-no-files-found: error
