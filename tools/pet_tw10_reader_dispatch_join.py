@@ -30,7 +30,7 @@ FIRST_TABLE=0x436fd8
 COMMAND_TABLE=0x436fec
 CLASSIFIER=0x437050
 
-def replay(data):
+def replay(data, *, d_probe=None):
     exe=data["source/sa_3.exe"]
     pins=native_tables(exe)["command_dispatch_va"]
     first=list(struct.unpack_from("<5I",exe,FIRST_TABLE-BASE))
@@ -124,6 +124,8 @@ def replay(data):
                 machine.reg_read("ESP")==STACK and
                 machine.reg_read("EDI")==ord(k) and machine.reg_read("EBP")==CURRENT,
                 "buffer/stack/register mismatch")
+            if k=="D" and d_probe is not None:
+                d_probe(machine,actor,stop)
             counts[k]+=1
             cases.append(dict(command=k,actor_index=actor,ring_slot=pos,
                 initial_reader_cursor=0,parser_start=parser_entries[0],parser_end=end,classifier=dispatch_entries[0],target=stop,
