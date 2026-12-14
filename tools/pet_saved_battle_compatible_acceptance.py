@@ -182,4 +182,10 @@ if __name__=="__main__":
     mode.add_argument("--synthetic",action="store_true")
     mode.add_argument("--r123",type=Path)
     args=parser.parse_args()
-    print(json.dumps(replay(args.archive,args.exe,args.atlas_archive,r123=args.r123),sort_keys=True))
+    # The pinned atlas verifier emits diagnostic summaries on stdout. Keep
+    # those on stderr so stdout contains exactly one machine-readable receipt.
+    import sys
+    from contextlib import redirect_stdout
+    with redirect_stdout(sys.stderr):
+        receipt=replay(args.archive,args.exe,args.atlas_archive,r123=args.r123)
+    print(json.dumps(receipt,sort_keys=True))
