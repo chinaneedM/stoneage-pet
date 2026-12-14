@@ -1,5 +1,21 @@
 # StoneAge PET module
 
+## 2026-12-14 · 宠物参战与结算复审
+
+[验收记录与下一步](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json)中的 `next` 是当前入口。下文按日期保留历次记录。独立参战和骑乘对照已完成，见 [#786](https://github.com/chinaneedM/stoneage-pet/pull/786)。
+
+在仓库根目录运行以下命令，生成可离线打开的中文对照页。它只读取已归档的结果，切换记录不会重新结算或写入存档。
+
+```sh
+python3 tools/pet_settlement_review.py --html > pet-settlement-review.html
+```
+
+前两条记录各自从同一存档开始，后两条是连续两战。两次攻击的事件内容可以完全一致，第二次却刚好升级。核对时保留各自的来源和场次。页面已通过 Chrome 离线检查。新版桌面预览另用合成画面验证了换栏和取消计时，尚未用私人资源重跑。
+
+旧版 #793 的公开复验输入可按[固定版本重建流程](.github/workflows/pet-event-replay-recovery.yml)恢复。原有校验程序的 `--bundle` 使用重建出的 ZIP，`--native` 使用[派生记录](evidence/source-screen/tw10-native-replay-r1.zip)。原始资源与 R123 仍须在本地提供。跨版本动作编号、原版播放和模块总验收继续保留待核状态。
+
+## Earlier checkpoints
+
 **2026-12-13 · Accepted through [#784](https://github.com/chinaneedM/stoneage-pet/pull/784)** — [Review and next experiment](docs/continuity/STONEAGE-PET-INTEGRATION-REVIEW-20261212.md) · [Verification record and NEXT](evidence/asset-comparison/atlas-cross-carrier-candidates-r1-acceptance.json). The controlled roster now reads strict frame samples for all 450 referenced mixed25 pet templates, across 1,466 variants and 379 graphic IDs. 148 templates lack a matching graphic number in the same archive's SPR index. Preserve cross-carrier candidates and 128 non-drawable source headers. The next experiment needs an independently acting pet. Original battle animation selection, official identities and module acceptance remain open. PET active, NPC locked.
 
 To reproduce the controlled roster check, run the following command from the public runtime bundle. Use the five pinned metadata files in their original paths under the archive root at `stoneage-rebuild@7bf545da9fc0c82253682c1f542c49ffe6e71ca3`. Keep your private R123 and R5–R10 ZIPs in the same local directory. The check reads the archives in place and emits only a summary.
