@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False):
+    entry_status_only = entry_status_only or entry_dirty_status_only
     entry_flag_only = entry_flag_only or entry_status_only
     entry_work_only = entry_work_only or entry_flag_only
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
@@ -576,6 +577,18 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         admitted_entries.add(status_address)
         status_static=static(status_address)
         status_static["instructions"]=[row(i) for i in ins]
+    if entry_dirty_status_only:
+        if status_static["sha256"]!="e46cc442c9db0571de73335747084ad8d92374d0d0c24fa05f08348b7dd11c55":
+            raise ValueError("accepted status window differs")
+        pointer_address=4384288
+        if "CHAR_getCharPointer" not in names[pointer_address]:
+            raise ValueError("pointer helper symbol differs")
+        hi,body,ins=window(pointer_address)
+        windows.append((pointer_address,hi))
+        admitted_entries.add(pointer_address)
+        pointer_static=static(pointer_address)
+        pointer_static["instructions"]=[row(i) for i in ins]
+        dirty_fields=(41,42,43,44,45,46,47,48,49,50,131,132,133,134,135,136,137,138,139,142,143,144,177,178,179,186,187,188,189)
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -658,6 +671,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         cpu.reg_write(UC_X86_REG_ESP,sp)
         cpu.reg_write(UC_X86_REG_EFLAGS,2)
         accesses, writes, boundary = [], [], []
+        if entry_dirty_status_only:
+            for field in dirty_fields:
+                put(pet+work+4*field,1000+field)
+            cpu.mem_write(pet+1213,b"\x81")
         before = bytes(cpu.mem_read(POOL,pool_bytes))
 
         external_reads, seen_reads = [], set()
@@ -667,8 +684,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         active_flag = None
         active_status = False
         status_calls, status_returns = [], []
+        pointer_calls, pointer_returns = [], []
         def dispatch(machine,address,size,_):
             nonlocal active_setter, active_flag, active_status
+            if entry_dirty_status_only and active_status and address == 5335585 and pointer_calls:
+                value=machine.reg_read(UC_X86_REG_EAX)
+                if value!=pet:
+                    boundary.append({"kind":"unexpected_pointer_return","address":address,"value":value})
+                    machine.emu_stop()
+                    return
+                pointer_returns.append({"site":address,"value":value})
             if entry_status_only and active_status and address == 5341061:
                 active_status=False
                 status_returns.append({"site":address,"work_writes":len(writes),"flag_writes":len(flag_writes)})
@@ -701,6 +726,13 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_dirty_status_only and active_status and address == pointer_address:
+                ret,actor=get(machine.reg_read(UC_X86_REG_ESP),2)
+                if ret!=5335585 or actor!=PET or pointer_calls:
+                    boundary.append({"kind":"unadmitted_pointer_arguments","address":address,"return_site":ret,"actor":actor})
+                    machine.emu_stop()
+                    return
+                pointer_calls.append({"return_site":ret,"actor":actor})
             elif entry_status_only and probe == "new-entry" and address == status_address and not status_calls:
                 ret,actor=get(machine.reg_read(UC_X86_REG_ESP),2)
                 if ret!=5341061 or actor!=PET or active_setter is not None or active_flag is not None:
@@ -839,6 +871,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 result.update(flag_setter_calls=flag_calls,flag_writes=flag_writes)
             if entry_status_only:
                 result.update(status_calls=status_calls,status_returns=status_returns)
+            if entry_dirty_status_only:
+                result.update(pointer_calls=pointer_calls,pointer_returns=pointer_returns,
+                              dirty_work_after={str(f):get(pet+work+4*f)[0] for f in dirty_fields},
+                              dirty_flag_after=int.from_bytes(cpu.mem_read(pet+1213,1),"little"))
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -874,6 +910,15 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_dirty_status_only:
+            return {"schema":"stoneage.pet.recovered25.native_entry_dirty_status.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_status_sha256":"a8acefaef5d8bc6ef5f2bde8281b1654d0238d57eb27dac0475765d9381d225e",
+                    "cases":probes,"case_count":len(probes),"pointer_static":pointer_static,
+                    "dirty_seed":{"fields":list(dirty_fields),"value_rule":"1000+field","flag_offset":1213,"flag_byte":129},
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"official_closures":0,"npc_locked":True,
+                    "scope":"Nonzero fixtures for all 29 observed work fields and flag8 with adjacent bit preserved; bounded original pointer lookup; stop at unadmitted dependencies. Numeric fields only."}
         if entry_status_only:
             return {"schema":"stoneage.pet.recovered25.native_entry_status.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -989,5 +1034,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-work-only",action="store_true")
     modes.add_argument("--entry-flag-only",action="store_true")
     modes.add_argument("--entry-status-only",action="store_true")
+    modes.add_argument("--entry-dirty-status-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only),sort_keys=True))
