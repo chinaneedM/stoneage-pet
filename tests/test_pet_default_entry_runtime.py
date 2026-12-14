@@ -1,0 +1,142 @@
+"""Execute the PET bridge against exact accepted native witnesses and shared runtime."""
+import hashlib
+import json
+import os
+from dataclasses import replace
+from pathlib import Path
+import unittest
+from types import MappingProxyType
+
+from tools.pet_default_entry_runtime import (
+    PetEntryObservation, EntryRecordObservation, decide_default_entry,
+    start_default_entry_battle, WITNESS_SHA256, DIRECT_TAIL_SHA256,
+)
+from tools.stoneage_singleplayer_domain import (
+    EncounterRequest, EnemyVariantId, MapPosition, PetActor, PetSlot,
+    PetTemplateId, PlayerState, SinglePlayerHistoricalDomain,
+)
+from tools.stoneage_singleplayer_battle import BattleParticipant, BattleOutcome, apply_battle_outcome
+
+
+def actor(slot):
+    return PetActor(PetSlot(slot), EnemyVariantId(701), PetTemplateId(89), None,
+        MappingProxyType(dict(hp=60,max_hp=60,level=4,attack=50,defense=45,quick=40,
+                              name="Ally",exp=0,max_exp=500)), ())
+
+
+def fixture(slot=2, owned=True, ride=None):
+    d=SinglePlayerHistoricalDomain()
+    d.persistent.character=PlayerState(MappingProxyType(dict(
+        hp=100,max_hp=100,level=5,attack=100,defense=80,quick=60,name="Hero",exp=0,max_exp=1000)))
+    d.move_player(floor_id=2000,x=10,y=11)
+    if slot>=0:
+        d.persistent.default_pet_slot=PetSlot(slot)
+        if owned:
+            d.persistent.pets[PetSlot(slot)]=actor(slot)
+    if ride is not None:
+        d.persistent.pets[PetSlot(ride)]=actor(ride)
+    request=EncounterRequest(area_index=21,position=MapPosition(2000,10,11),group_id=100,
+        enemy_variant_id=EnemyVariantId(700),pet_template_id=PetTemplateId(88),level=4,max_enemy_count=2)
+    enemy=BattleParticipant("enemy:700:0","enemy","enemy",4,100,100,40,40,30,"Wolf",
+        source_variant_id=700,source_template_id=88)
+    return d,request,enemy
+
+
+def checked_json(path, digest):
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=digest:
+        raise AssertionError("witness digest mismatch")
+    return json.loads(raw)
+
+
+class DefaultEntryRuntimeTests(unittest.TestCase):
+    def test_57_original_composition_cases_through_shared_battle(self):
+        j=checked_json(os.environ["PET_DEFAULT_ENTRY_WITNESS"],WITNESS_SHA256)
+        counts=[0,0,0]
+        for key,c in j["cases"].items():
+            with self.subTest(case=key):
+                d,req,enemy=fixture(c["slot"],c["owned"],c["other_slot"])
+                selected=d.persistent.default_pet_slot
+                pet=d.persistent.pets.get(selected)
+                obs=None if pet is None else PetEntryObservation(pet,c["field10"],c["compose_flag8"],c["pet54"])
+                side=c["args"][2]
+                states,occupied,active,work83=c["record_fixture"]
+                used=sorted(i for s,i in occupied if s==side)
+                self.assertEqual(used,list(range(len(used))))
+                record=EntryRecordObservation(side,states[side],len(used))
+                code=c["downstream_returns"][0]["eax"] if c["downstream_returns"] else None
+                admitted=code==0
+                start=start_default_entry_battle(d,req,enemies=(enemy,),
+                    base_slots={"player":0,"enemy:700:0":10},local_pet_position=5 if admitted else None,
+                    ride_pet_slot=c["other_slot"],observation=obs,record=record)
+                dec,state=start.decision,start.state
+                self.assertEqual(dec.delegated_code,code)
+                self.assertEqual(-1 if d.persistent.default_pet_slot is None else d.persistent.default_pet_slot.value,
+                                 c["owner_field23_after"])
+                self.assertEqual(dec.selected_before,selected)
+                self.assertEqual(state.default_pet_slot,c["slot"] if admitted else None)
+                self.assertEqual(len(state.session.allied_pets),int(admitted))
+                if admitted:
+                    counts[0]+=1
+                    self.assertEqual(dec.native_index,c["slots_after"][side].index(2))
+                    self.assertEqual(state.slots[f"pet:{c['slot']}"],5)
+                    self.assertEqual(state.session.allied_pets[0].source_pet_slot,c["slot"])
+                    apply_battle_outcome(d,state.session,BattleOutcome("test",{}, {c["slot"]:{"hp":59}}))
+                    self.assertEqual(d.persistent.pets[PetSlot(c["slot"])].state["hp"],59)
+                elif code is not None:
+                    counts[1]+=1
+                    self.assertEqual(d.persistent.default_pet_slot,selected)
+                else:
+                    counts[2]+=1
+                    self.assertIsNone(dec.native_index)
+                if c["other_slot"] is not None:
+                    self.assertEqual(state.session.ride_pet.source_pet_slot,c["other_slot"])
+        self.assertEqual(counts,[11,20,26])
+
+    def test_direct_first_vacant_prefix_evidence(self):
+        j=checked_json(os.environ["PET_DIRECT_ENTRY_WITNESS"],DIRECT_TAIL_SHA256)
+        for side in (0,1):
+            for count in (1,5,9):
+                with self.subTest(side=side,count=count):
+                    c=j["cases"][f"occupied:2:{side}:{count}"]
+                    self.assertEqual(c["eax"],0)
+                    d,_,_=fixture()
+                    dec=decide_default_entry(d,observation=PetEntryObservation(d.persistent.pets[PetSlot(2)],1,False,2),
+                          record=EntryRecordObservation(side,1,count))
+                    self.assertEqual(dec.native_index,c["slots_after"][side].index(2))
+
+    def test_failure_and_stale_evidence_are_atomic(self):
+        d,req,enemy=fixture()
+        selected=d.persistent.default_pet_slot
+        pet=d.persistent.pets[selected]
+        obs=PetEntryObservation(pet,1,False,2)
+        rec=EntryRecordObservation(0,1,0)
+        with self.assertRaises(ValueError):
+            start_default_entry_battle(d,req,enemies=(enemy,),base_slots={"player":0,"enemy:700:0":10},
+                local_pet_position=0,observation=obs,record=rec)
+        self.assertEqual(d.persistent.default_pet_slot,selected)
+        bad=PetEntryObservation(pet,0,False,2)
+        with self.assertRaises(ValueError):
+            start_default_entry_battle(d,req,enemies=(),base_slots={"player":0},
+                observation=bad,record=rec)
+        self.assertEqual(d.persistent.default_pet_slot,selected)
+        d.persistent.pets[selected]=replace(pet)
+        with self.assertRaises(ValueError):
+            decide_default_entry(d,observation=obs,record=rec)
+        self.assertEqual(d.persistent.default_pet_slot,selected)
+
+    def test_fail_closed_on_unverified_record_and_raw_identity(self):
+        for args in ((False,1,0),(0,True,0),(0,1,2),(0,0,1),(2,1,0)):
+            with self.subTest(args=args),self.assertRaises(ValueError):
+                EntryRecordObservation(*args)
+        d,_,_=fixture()
+        p=d.persistent.pets[PetSlot(2)]
+        for a in ((True,False,2),(1,0,2),(1,False,True)):
+            with self.subTest(args=a),self.assertRaises(ValueError):
+                PetEntryObservation(p,*a)
+        with self.assertRaises(ValueError):
+            decide_default_entry(d,observation=PetEntryObservation(p,1,False,3),
+                                 record=EntryRecordObservation(0,1,0))
+
+if __name__=="__main__":
+    unittest.main()
