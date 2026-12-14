@@ -148,7 +148,11 @@ class Native:
            # Exact contiguous original predecessors + their direct selector call,
            # independently located by #857. These are slices, not full states.
            'battle_selector_handoff':((0x436738,0x436754),(0x43745f,0x43746e),
-                                      (0x43abeb,0x43abff),(0x43b47e,0x43b492))}
+                                      (0x43abeb,0x43abff),(0x43b47e,0x43b492)),
+           # State 2 direct, no-helper path. The other branches are stops,
+           # not silently stubbed calls or executed gameplay.
+           'state2_no_helper':((0x43732e,0x43735b),(0x437420,0x437428),
+                               (0x43745f,0x43746e))}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')

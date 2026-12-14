@@ -7,6 +7,7 @@ on:
       - 'tools/pet_tw10_battle_object_trace.py'
       - 'tools/pet_tw10_battle_selector_handoff.py'
       - 'tools/pet_tw10_state2_action_source.py'
+      - 'tools/pet_tw10_state2_no_helper_replay.py'
       - 'tests/test_pet_tw10_state2_action_source.py'
       - 'tests/test_pet_tw10_battle_object_trace.py'
       - '.github/workflows/pet-tw10-native-frame-replay.yml'
@@ -87,6 +88,13 @@ jobs:
           python tools/pet_tw10_state2_action_source.py --exe /tmp/pet-tw10-source/sa_3.exe --write /tmp/pet-tw10-state2-action-source-second.json
           cmp /tmp/pet-tw10-state2-action-source.json /tmp/pet-tw10-state2-action-source-second.json
           sha256sum /tmp/pet-tw10-state2-action-source.json
+      - name: Execute original state 2 no-helper entry and gate matrix
+        run: |
+          set -euo pipefail
+          python tools/pet_tw10_state2_no_helper_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-state2-no-helper.json
+          python tools/pet_tw10_state2_no_helper_replay.py --source-dir /tmp/pet-tw10-source --write /tmp/pet-tw10-state2-no-helper-second.json
+          cmp /tmp/pet-tw10-state2-no-helper.json /tmp/pet-tw10-state2-no-helper-second.json
+          sha256sum /tmp/pet-tw10-state2-no-helper.json
       - name: Remove proprietary source
         if: always()
         run: rm -rf /tmp/pet-tw10-CD_DIC.rar /tmp/pet-tw10-disc /tmp/pet-tw10-source
@@ -98,5 +106,6 @@ jobs:
             /tmp/pet-tw10-battle-object-trace.json
             /tmp/pet-tw10-battle-selector-handoff.json
             /tmp/pet-tw10-state2-action-source.json
+            /tmp/pet-tw10-state2-no-helper.json
           if-no-files-found: error
           retention-days: 30
