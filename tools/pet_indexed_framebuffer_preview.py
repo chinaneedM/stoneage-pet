@@ -126,7 +126,7 @@ class FramebufferPlayback:
             return ()
         total=self.elapsed+elapsed_ms
         n,remainder=divmod(total,self.policy.interval_ms)
-        if n>256:
+        if n>256 or n*self.policy.width*self.policy.height*9>64*1024*1024:
             raise ValueError("bounded preview advance exceeded")
         previous=self.index
         frames=[]

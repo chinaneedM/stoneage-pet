@@ -74,6 +74,14 @@ class PreviewTests(unittest.TestCase):
         self.assertFalse(play.playing)
         self.assertEqual(play.index,0)
 
+    def test_advance_memory_budget(self):
+        reader=Reader()
+        play=FramebufferPlayback(reader,SimpleNamespace(frames=(0,1,2)),self.policy(width=1024,height=1024))
+        play.playing=True
+        with self.assertRaisesRegex(ValueError,"bounded"):
+            play.advance(1000)
+        self.assertEqual(play.index,0)
+
     def test_fail_closed_on_invalid_policy_or_frame(self):
         for change in ({"interval_ms":1},{"width":0},{"palette":b""},{"flip_vertical":1},{"transparent_index":256}):
             with self.assertRaises(ValueError):

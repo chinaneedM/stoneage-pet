@@ -14,6 +14,8 @@ from types import MappingProxyType
 from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
 from tools.pet_source_visual_bridge import load_atlas, visual_roster, motion_options, owner_local_motion_check
 from tools.pet_same_bundle_sprites import SameBundleSprites
+from tools.pet_same_bundle_roster_preview import SameBundleRosterPreview
+from tools.pet_indexed_framebuffer_preview import PreviewPolicy,grayscale_table,FramebufferPlayback
 from tools.stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.pet_default_entry_runtime import PetEntryObservation, EntryRecordObservation
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
@@ -362,6 +364,46 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert counts["strict_indexed_decoded_graphics"]>0
         print("PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|"+ "|".join(f"{k}={v}" for k,v in sorted(counts.items())))
         print("PET_SAME_BUNDLE_CAPTURE_JOIN|status="+local_sprite["status"]+"|growth_reload_identity=1|render_verified=0")
+        # Explicit sample sequence choice is a test input, not native action selection.
+        preview=SameBundleRosterPreview(same_bundle,atlas,atlas_data,settled.player_state,templates)
+        sample=next(o for o in preview.sequence_options(0) if o["frame_count"]>0)
+        choice={k:sample[k] for k in ("record_index","segment_sha256","sequence_index")}
+        plan=preview.sequence_for_slot(slot=0,allow_bounded=True,**choice)
+        before_frames=tuple(preview.read_frame(plan,i) for i in range(len(plan.frames)))
+        assert any(f["pixel_indices"] for f in before_frames)
+        # Explicit modern display policy: no native palette, offset, alpha or tick claim.
+        from hashlib import sha256
+        images=[f for f in before_frames if f["pixel_indices"] is not None]
+        policy=PreviewPolicy(max(f["width"] for f in images),max(f["height"] for f in images),
+            grayscale_table(),0,False,100)
+        def rendered_sequence(play):
+            views=[]
+            for i in range(len(play.plan.frames)):
+                view=play.play() if i==0 else play.advance(policy.interval_ms)[0]
+                assert view["index"]==i and view["png"][:8]==b"\x89PNG\r\n\x1a\n"
+                assert not view["native_render_verified"] and not view["native_timing_verified"]
+                views.append((sha256(view["rgba"]).hexdigest(),sha256(view["png"]).hexdigest(),view["event"]))
+            play.pause()
+            assert play.advance(policy.interval_ms)==()
+            return tuple(views)
+        rendered_before=rendered_sequence(FramebufferPlayback(preview,plan,policy))
+        assert any(x[0]!=sha256(bytes(policy.width*policy.height*4)).hexdigest() for x in rendered_before)
+        preview.replace_roster(restored.player_state,templates)
+        try:
+            preview.read_frame(plan,0)
+        except ValueError as exc:
+            assert "stale" in str(exc)
+        else:
+            raise AssertionError("old local frame plan accepted after reload")
+        fresh_plan=preview.sequence_for_slot(slot=0,allow_bounded=True,**choice)
+        assert (fresh_plan.template_id,fresh_plan.variant_id,fresh_plan.graphic)==(
+            ref["template_id"],ref["variant_id"],ref["graphic_id"])
+        assert tuple(preview.read_frame(fresh_plan,i) for i in range(len(fresh_plan.frames)))==before_frames
+        assert rendered_sequence(FramebufferPlayback(preview,fresh_plan,policy))==rendered_before
+        print("PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0")
+        assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
+        assert save_file.read_bytes()==grown_bytes
+        print("PET_SOURCE_LOCAL_FRAME_READER|owned_slot=1|explicit_sequence=1|all_sample_frames=1|growth_reload=1|stale_refused=1|native_render=0|pixels_written=0")
     print("PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0")
     print("PET_SOURCE_VISUAL_LIFECYCLE|capture=1|selection=1|growth=1|disk_reload=1|battle_reentry=1|graphic_identity=1|atlas_candidate=1|presentation_events=1|native_action_unmapped=1|pixels_unverified=1")
     print("PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1")
