@@ -1028,23 +1028,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinaneedM/stoneage-rebuild
-          ref: 93c80edda9eb04ef7b9baee47157afffdd396d91
+          ref: 21955ecf0c4f3dd07bf6037fc181114e329a77c4
           path: .runtime-governance
           sparse-checkout: |
             tools
+            tests
+            game
             research/recovered
             research/mechanics
           persist-credentials: false
       - name: Anchor direct entry and verify actual single-player default entry bridge
         run: |
           set -euo pipefail
-          test "$(git -C .runtime-governance rev-parse HEAD)" = 93c80edda9eb04ef7b9baee47157afffdd396d91
+          test "$(git -C .runtime-governance rev-parse HEAD)" = 21955ecf0c4f3dd07bf6037fc181114e329a77c4
           test "$(git hash-object evidence/source-screen/recovered25-entry-tail-r1.json)" = 649f98e20375c103c0b3065cbcd09279d7d0e4ea
           cmp evidence/source-screen/recovered25-entry-tail-r1.json /tmp/derived/pet-entry-tail.json
           test "$(sha256sum /tmp/derived/pet-default-entry-composition.json | awk '{print $1}')" = 859c7adcd9fba480b674277b301b9fc62202ef5ca6577e8b4785ba6b9ed6ffbb
           test "$(git hash-object evidence/source-screen/recovered25-default-entry-composition-r1.json)" = 4f6cd519eacb9c362abf232db241ff7e044f1f15
           cmp evidence/source-screen/recovered25-default-entry-composition-r1.json /tmp/derived/pet-default-entry-composition.json
-          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance"
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance:$GITHUB_WORKSPACE/.runtime-governance/tests"
           export PET_DEFAULT_ENTRY_WITNESS=/tmp/derived/pet-default-entry-composition.json
           export PET_DIRECT_ENTRY_WITNESS=/tmp/derived/pet-entry-tail.json
           python3 tests/test_pet_default_entry_runtime.py -v

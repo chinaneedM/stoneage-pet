@@ -9,7 +9,8 @@ from types import MappingProxyType
 
 from tools.pet_default_entry_runtime import (
     PetEntryObservation, EntryRecordObservation, decide_default_entry,
-    start_default_entry_battle, WITNESS_SHA256, DIRECT_TAIL_SHA256,
+    start_default_entry_battle, start_coordinated_default_entry,
+    WITNESS_SHA256, DIRECT_TAIL_SHA256,
 )
 from tools.stoneage_singleplayer_domain import (
     EncounterRequest, EnemyVariantId, MapPosition, PetActor, PetSlot,
@@ -86,6 +87,7 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
                 elif code is not None:
                     counts[1]+=1
                     self.assertEqual(d.persistent.default_pet_slot,selected)
+                    self.assertEqual(state.session.retained_inactive_default_pet_slot,selected.value)
                 else:
                     counts[2]+=1
                     self.assertIsNone(dec.native_index)
@@ -200,6 +202,92 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
         self.assertGreater(d.persistent.character.fields["exp"],0)
         with self.assertRaisesRegex(ValueError,"already settled"):
             runtime.finish_persistent_battle_without_level_crossing(state)
+
+    def test_coordinator_entry_round_settlement_and_save_restore(self):
+        from test_stoneage_local_runtime_session_coordinator import (
+            _FakeStack, _battle_player_state, ROOT,
+        )
+        from tools.stoneage_local_runtime_core import (
+            LocalRuntimeSessionState, load_runtime_bootstrap_file,
+        )
+        from tools.stoneage_local_runtime_session_coordinator import (
+            LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore,
+        )
+        from tools.stoneage_singleplayer_persistence import (
+            decode_persistent_state, encode_persistent_state,
+        )
+        from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+        from tools.stoneage_battle_round_model import (
+            BATTLE_COM_ATTACK,BATTLE_COM_WAIT,BattleCommand,BattleCombatProfile,OrdinaryAttackRolls,
+        )
+        profile=load_runtime_bootstrap_file(ROOT/"game"/"RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+        for label,side_state,prefix,field10,expected,owned in (
+            ("admitted",1,0,1,2,True),
+            ("rejected_state",0,0,1,2,True),
+            ("rejected_full",1,10,1,2,True),
+            ("filtered",1,0,0,None,True),
+            ("missing",1,0,1,None,False),
+        ):
+            with self.subTest(label=label):
+                stack=_FakeStack(profile)
+                coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
+                player=_battle_player_state()
+                slot=PetSlot(2)
+                if owned:
+                    player.pets[slot]=actor(2)
+                player.default_pet_slot=slot
+                session=LocalRuntimeSessionState(
+                    contract_id=profile.contract_id,world_profile=profile.runtime_world_profile,
+                    hometown_ordinal=1,player_position=MapPosition(1,0,0),
+                    player_state=player,world_flags=frozenset({"entry-test"}))
+                before=encode_persistent_state(player)
+                group=stack.request_encounter_group(session,group_roll=0)
+                obs=PetEntryObservation(player.pets[slot],field10,False,2) if owned else None
+                args=dict(entry_count_roll=1,selection_rolls=(0,),birth_rolls=(EnemyBirthRolls(
+                    level_roll=1,birth_offsets=(0,0,0,0),
+                    spawn_allocation_rolls=(0,1,2,3,0,1,2,3,0,1)),),
+                    player_position=0,enemy_positions=(10,),
+                    local_pet_position=5 if label=="admitted" else None,
+                    observation=obs,record=EntryRecordObservation(0,side_state,prefix))
+                # A failed placement must not mutate the authoritative snapshot.
+                with self.assertRaises(ValueError):
+                    start_coordinated_default_entry(coordinator,session,group,**(args|{"enemy_positions":()}))
+                self.assertEqual(encode_persistent_state(player),before)
+                start=start_coordinated_default_entry(coordinator,session,group,**args)
+                context=start.context
+                state=context.persistent_battle_state
+                self.assertEqual(len(state.session.allied_pets),int(label=="admitted"))
+                self.assertEqual(state.default_pet_slot,2 if label=="admitted" else None)
+                self.assertEqual(state.session.retained_inactive_default_pet_slot,
+                                 2 if label.startswith("rejected") else None)
+                working=decode_persistent_state(context.working_persistent_state_payload)
+                self.assertEqual(working.default_pet_slot,None if expected is None else PetSlot(expected))
+                self.assertEqual(context.persistent_state_payload,before)
+                eid=context.battle.enemies[0].participant_id
+                ids=tuple(state.slots)
+                profiles={i:BattleCombatProfile(fixed_dex=100,fixed_luck=0,earth=0,water=0,fire=0,wind=0) for i in ids}
+                rolls=OrdinaryAttackRolls(dodge_roll_1_10000=10000,critical_roll_1_10000=10000,
+                                          damage_roll=0,minimum_damage_roll_0_1=1)
+                for _ in range(40):
+                    if context.persistent_battle_state.phase=="finished":
+                        break
+                    commands={i:BattleCommand(BATTLE_COM_WAIT) for i in ids}
+                    commands["player"]=BattleCommand(BATTLE_COM_ATTACK,10)
+                    context,_result=coordinator.resolve_persistent_attack_wait_round(
+                        context,commands=commands,initiative_random_subtracts={i:0 for i in ids},
+                        profiles=profiles,attack_rolls={"player":rolls},
+                        defense_profile="newpower_70pct",tie_break_order=ids)
+                self.assertEqual(context.persistent_battle_state.result,"victory")
+                settled=coordinator.settle_persistent_group_battle_without_level_crossing(context)
+                self.assertEqual(settled.player_state.default_pet_slot,None if expected is None else PetSlot(expected))
+                self.assertEqual(settled.player_state.character.fields["exp"],100)
+                self.assertEqual(encode_persistent_state(player),before)
+                coordinator.save_game(label,settled)
+                restored=coordinator.continue_game(label)
+                self.assertEqual(encode_persistent_state(restored.player_state),
+                                 encode_persistent_state(settled.player_state))
+                self.assertEqual(restored.world_flags,session.world_flags)
+                self.assertEqual(restored.player_position,session.player_position)
 
 if __name__=="__main__":
     unittest.main()
