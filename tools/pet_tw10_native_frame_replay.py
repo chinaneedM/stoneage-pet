@@ -144,7 +144,11 @@ class Native:
            'render_dispatch':WINDOWS[7:9],
            'actor_queue':WINDOWS[9:],
            'marker_gate':((0x4374a2,0x4374ae),),
-           'marker_clear':((0x43783e,0x437844),)}
+           'marker_clear':((0x43783e,0x437844),),
+           # Exact contiguous original predecessors + their direct selector call,
+           # independently located by #857. These are slices, not full states.
+           'battle_selector_handoff':((0x436738,0x436754),(0x43745f,0x43746e),
+                                      (0x43abeb,0x43abff),(0x43b47e,0x43b492))}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
