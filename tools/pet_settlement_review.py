@@ -13,9 +13,9 @@ from uuid import UUID
 import sys
 
 if __package__:
-    from .pet_settlement_observer import SOURCES
+    from .pet_settlement_observer import POST_REBIRTH, SOURCES
 else:
-    from pet_settlement_observer import SOURCES
+    from pet_settlement_observer import POST_REBIRTH, SOURCES
 
 SOURCE = Path(__file__).resolve().parents[1] / "evidence/source-screen"
 LIFECYCLE = "b1a4900ebab5d3797c3a3d26303c6376843e40b4f2abf9e0dddd0726d6d8f6cf"
@@ -202,6 +202,29 @@ DELIVERY_RECEIPT = "recovered25-settlement-delivery-r1.json"
 DELIVERY_SHA256 = "611d755ded705ba24e0aef7d3125060ef6e33f8c95c8c1dbf241f79016d63d77"
 
 
+FULL_RECEIPT = "recovered25-settlement-delivery-r2.json"
+FULL_SHA256 = "ad322e0cf5437269b15e3d3817740942f87d91aa4da0a480aa77b82d949bde0d"
+
+
+def post_rebirth_members(receipt, stream):
+    """#803 matched each earlier action list byte for byte. Restore only measured differences."""
+    from copy import deepcopy
+    rows = []
+    for key, diff in zip(POST_REBIRTH, receipt["post_rebirth_deltas"], strict=True):
+        require((diff["branch"], diff["ordinal"]) == key, "misdirected rebirth record")
+        branch, ordinal = key
+        t = deepcopy(stream[ordinal + 1])
+        for point in ("before", "after"):
+            require(set(diff[point]) == {"hp", "max_hp"}, "unexpected rebirth override")
+            t["changes"][0][point].update(diff[point])
+        t["growth"] = diff["growth"]
+        payload = json.dumps(t, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+        rows.append(dict(branch=branch, ordinal=ordinal, source_summary=POST_REBIRTH[key],
+                         event_sequences=[e["sequence"] for e in t["battle_events"]],
+                         payload_sha256=sha256(payload).hexdigest(), transition=t))
+    return rows
+
+
 def delivery_members(receipt, original):
     """Reconstruct the two distinct run receipts using the four existing source paths."""
     report, events = map(json.loads, original)
@@ -218,32 +241,39 @@ def delivery_members(receipt, original):
         rows.append(dict(branch=branch, ordinal=number, source=source,
                          event_sequences=[e["sequence"] for e in t["battle_events"]],
                          payload_sha256=sha256(payload).hexdigest()))
+    extra = receipt["common"].get("post_rebirth", [])
+    if "post_rebirth_deltas" in receipt:
+        require(extra == post_rebirth_members(receipt, events), "unverified rebirth projection")
     for name, instance in receipt["instances"].items():
         run = UUID(hex=instance["run_id"])
         require(run.version == 4 and run.hex == instance["run_id"], "invalid run identifier")
         ids.update((run, row["branch"], row["ordinal"], seq)
-                   for row in rows for seq in row["event_sequences"])
+                   for row in rows + extra for seq in row["event_sequences"])
         members[name] = canonical({**receipt["common"], **instance, "settlements": rows})
-    require(len(ids) == 18, "run or event identity collision")
+    require(len(ids) == (34 if extra else 18), "run or event identity collision")
     require({k: {"bytes": len(v), "sha256": sha256(v).hexdigest()} for k, v in members.items()}
             == receipt["members"], "archived delivery member mismatch")
     return members
 
 
-def load_delivery(root=SOURCE):
-    data = (root / DELIVERY_RECEIPT).read_bytes()
-    require(sha256(data).hexdigest() == DELIVERY_SHA256, "unreviewed delivery receipt")
+def load_delivery(root=SOURCE, *, full=False):
+    path, digest = (FULL_RECEIPT, FULL_SHA256) if full else (DELIVERY_RECEIPT, DELIVERY_SHA256)
+    data = (root / path).read_bytes()
+    require(sha256(data).hexdigest() == digest, "unreviewed delivery receipt")
     receipt = json.loads(data)
-    delivery_members(receipt, source_members(root))
+    original = source_members(root)
+    if full:
+        receipt["common"]["post_rebirth"] = post_rebirth_members(receipt, json.loads(original[1]))
+    delivery_members(receipt, original)
     return receipt
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", action="store_true", help="write the offline review to stdout")
-    parser.add_argument("--delivery", action="store_true", help="include the verified #801 comparison")
+    parser.add_argument("--delivery", action="store_true", help="include the eight verified #803 settlements")
     args = parser.parse_args()
-    delivery = load_delivery() if args.delivery else None
+    delivery = load_delivery(full=True) if args.delivery else None
     records = load_observations()
     if args.html:
         if __package__:
