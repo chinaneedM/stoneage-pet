@@ -15,6 +15,7 @@ from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntry
 from tools.pet_source_visual_bridge import load_atlas, visual_roster, motion_options, owner_local_motion_check
 from tools.pet_same_bundle_sprites import SameBundleSprites
 from tools.pet_same_bundle_roster_preview import SameBundleRosterPreview
+from tools.pet_indexed_framebuffer_preview import PreviewPolicy,grayscale_table,FramebufferPlayback
 from tools.stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.pet_default_entry_runtime import PetEntryObservation, EntryRecordObservation
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
@@ -370,6 +371,23 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         plan=preview.sequence_for_slot(slot=0,allow_bounded=True,**choice)
         before_frames=tuple(preview.read_frame(plan,i) for i in range(len(plan.frames)))
         assert any(f["pixel_indices"] for f in before_frames)
+        # Explicit modern display policy: no native palette, offset, alpha or tick claim.
+        from hashlib import sha256
+        images=[f for f in before_frames if f["pixel_indices"] is not None]
+        policy=PreviewPolicy(max(f["width"] for f in images),max(f["height"] for f in images),
+            grayscale_table(),0,False,100)
+        def rendered_sequence(play):
+            views=[]
+            for i in range(len(play.plan.frames)):
+                view=play.play() if i==0 else play.advance(policy.interval_ms)[0]
+                assert view["index"]==i and view["png"][:8]==b"\x89PNG\r\n\x1a\n"
+                assert not view["native_render_verified"] and not view["native_timing_verified"]
+                views.append((sha256(view["rgba"]).hexdigest(),sha256(view["png"]).hexdigest(),view["event"]))
+            play.pause()
+            assert play.advance(policy.interval_ms)==()
+            return tuple(views)
+        rendered_before=rendered_sequence(FramebufferPlayback(preview,plan,policy))
+        assert any(x[0]!=sha256(bytes(policy.width*policy.height*4)).hexdigest() for x in rendered_before)
         preview.replace_roster(restored.player_state,templates)
         try:
             preview.read_frame(plan,0)
@@ -381,6 +399,8 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert (fresh_plan.template_id,fresh_plan.variant_id,fresh_plan.graphic)==(
             ref["template_id"],ref["variant_id"],ref["graphic_id"])
         assert tuple(preview.read_frame(fresh_plan,i) for i in range(len(fresh_plan.frames)))==before_frames
+        assert rendered_sequence(FramebufferPlayback(preview,fresh_plan,policy))==rendered_before
+        print("PET_SOURCE_FRAMEBUFFER_PREVIEW|owned_slot=1|all_sample_frames=1|rgba_png=1|modern_clock=1|pause=1|growth_reload=1|original_render=0|pixels_written=0")
         assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
         assert save_file.read_bytes()==grown_bytes
         print("PET_SOURCE_LOCAL_FRAME_READER|owned_slot=1|explicit_sequence=1|all_sample_frames=1|growth_reload=1|stale_refused=1|native_render=0|pixels_written=0")
