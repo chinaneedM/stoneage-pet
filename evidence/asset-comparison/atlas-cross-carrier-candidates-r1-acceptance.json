@@ -127,7 +127,7 @@
   "official_species_count": null,
   "official_identity_closures": 0,
   "npc_locked": true,
-  "next": "PET only. #786 trials are available. #796 reviews four settled observations offline. Next verify the live observer for both trial branches and consecutive battles. Preserve run, branch, settlement and event IDs. Distinguish genuine repeats from duplicate delivery. Check reload, cancellation and late delivery without reapplying HP or EXP. Retain the seven-phase record. Keep recovered25 native_action_code null until a same-carrier selector and resource link or a TW10-qualified battle source is admitted. No cross-binding by graphic number. New #797 private playback, original audio, clock, palette, Windows and live game remain open. Reopen 148 missing graphics only on matching evidence. NPC locked.",
+  "next": "PET only. #803 verified observer delivery for all eight controlled EXP settlements. #804 preserves the four primary paths and both post-rebirth pairs. Next audit the source of participation decisions before settlement. Trace owned slot, default and rider selection to the actual acting participant, including empty, changed or same-model slots and invalid combinations. Distinguish controlled commands from natural eligibility. Keep recovered25 native_action_code null absent same-carrier selector and resource evidence. Reopen 148 same-archive graphic gaps on matching sources. #797 private replay, original audio, clock, palette, Windows and live play remain open. No new official identities. NPC locked.",
   "visual_metadata_replay": {
     "status": "PINNED_DERIVED_METADATA_ONLY_NOT_NEW_PIXEL_OR_PRIVATE_PAYLOAD_ACCEPTANCE",
     "source_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
@@ -4587,6 +4587,217 @@
       "calibration": "High-complexity work. Prior #790, #791 and #793 share source and runtime checks but differ in scope. Counts and elapsed intervals are not comparable throughput measures.",
       "clock": "First tool time unrecorded. First reliable UTC sample 03:34:57. Recovered open receipt by 03:38:54. Merge readbacks 03:38:54, 03:42:51, 03:49:18, 03:52:37 and 03:58:20 UTC. CI and local work overlap. No pure reasoning time inferred.",
       "local_review_closed_utc": "2026-12-14T03:59:41+00:00"
+    }
+  },
+  "controlled_settlement_delivery_review_r1": {
+    "date": "2026-12-14",
+    "mode": "High-model review of the controlled settlement observer",
+    "governance": "dd54760ecc271bb2c3f7066cc88174836ff0e650",
+    "previous": "7d97a8cd003c36f65d1088b96233182c98d837fc",
+    "status": "ACCEPTED_CONTROLLED_READ_ONLY_DELIVERY",
+    "pull_requests": [
+      {
+        "pr": 800,
+        "head": "286e1b0a0fe738ffc2f1d3958a69839d7969c3b0",
+        "merge": "1a2935ecce03b7767cecbbc8cd9b875c77187599",
+        "tree": "d49e4268f67f141073eda862370a5639ad5a89d1",
+        "accepted_runs": [
+          [
+            49210519971,
+            151388907232
+          ]
+        ],
+        "main_runs": 0
+      },
+      {
+        "pr": 801,
+        "head": "22847814ef83978a89c5605d10331d3ed1838c98",
+        "merge": "a350b39895339f8e1b3ff29680f2303b30c3cae1",
+        "tree": "81efd7c1c16607e23c5dd400162763ca46b8d24b",
+        "accepted_runs": [
+          [
+            49211278391,
+            151391332398
+          ],
+          [
+            49211278473,
+            151391332600
+          ],
+          [
+            49211278414,
+            151391333076
+          ],
+          [
+            49211278347,
+            151391332231
+          ],
+          [
+            49211278356,
+            151391332553
+          ],
+          [
+            49211278432,
+            151391332628
+          ]
+        ],
+        "main_runs": 0
+      },
+      {
+        "pr": 802,
+        "head": "462fd17e15e21bb99cfc129cc7f5502f38d2487f",
+        "merge": "e5a0fbb5f5e4f3cb68600303e4f82127b11d0473",
+        "tree": "fb9d807f0538ee6fbe157072cbb4ae1304d84749",
+        "accepted_runs": [
+          [
+            49211772286,
+            151392891557
+          ],
+          [
+            49211772319,
+            151392892081
+          ]
+        ],
+        "main_runs": 0
+      },
+      {
+        "pr": 803,
+        "head": "a2135f000a648f8f1214247e6516f2d14fe6def0",
+        "merge": "84fcf035ade3445e4d70ce68be496683f84d1370",
+        "tree": "10f55e56785a1184f25e4d310e6681032c375ef1",
+        "accepted_runs": [
+          [
+            49212369599,
+            151394802811
+          ],
+          [
+            49212369484,
+            151394802394
+          ]
+        ],
+        "main_runs": 0
+      },
+      {
+        "pr": 804,
+        "head": "f0f34357c8d7a5a622443bf216c6070edf14ef9e",
+        "merge": "08059c1193abe6db21078ebffebd89f60b44ec6f",
+        "tree": "2250d8f69342dc9999f16c4cba98d08edc712c89",
+        "accepted_runs": [
+          [
+            49212795994,
+            151396184739
+          ],
+          [
+            49212795928,
+            151396184403
+          ]
+        ],
+        "main_runs": 0
+      }
+    ],
+    "checks": "Accepted [run, job] pairs succeeded on exact PR heads. Verified merge parents and identical trees. main_runs denotes separately queried runs on the merge SHA. Earlier failures below remain failures.",
+    "defects_and_repairs": {
+      "before_alias": "Changing the removed row in a notification set the prior snapshot EXP to 101. A detached row preserves 0. Verified against the actual #797 and corrected #801 public modules. This was a snapshot alias, not proof of a mutated save.",
+      "ordering": "Reversing observations displayed a player hit under the independent pet heading. Source pointers now determine order. All 24 permutations reproduce the original four-record HTML. Twelve simultaneous duplicate deliveries admitted exactly one batch.",
+      "key_type": {
+        "failed_head": "ea7550e9a91101c23128e660f22683d9496c50ca",
+        "failed_run": 49210986210,
+        "failed_job": 151390394081,
+        "reason": "The archived JSON uses the string key 0. An in-memory snapshot uses integer 0. First live run stopped with KeyError before acceptance.",
+        "repair": "Require exactly one integer zero or one string zero. Reproduced locally and rejected empty, mixed, Boolean, float, padded and wrong keys. All six checks passed on the corrected PR head."
+      },
+      "optimization": "The source experiment uses historical assertions. Refuse optimized Python there. The review and record verification commands also passed under -OO."
+    },
+    "controlled_comparison": {
+      "source": "independent_owned_pet_participation_r1 plus existing rebirth and completion growth paths",
+      "pinned": "46eb236dc5722b808f5d3f8a8ecba273fc924e3f",
+      "comparison": "dd54760ecc271bb2c3f7066cc88174836ff0e650",
+      "policy": "Retain the existing shared pin and compare the second pinned revision. No blanket dependency upgrade.",
+      "contract": "Fresh inbox for each observed run. Identity is [run UUID, branch, producer ordinal, event sequence]. Bounded in memory. No save field added. Only accept a whole immutable batch. Test duplicate, gap, conflict, wrong run, cancelled receiver, late after matching reload and mutation of a detached view.",
+      "findings": "Per revision run once with the new observer disabled and once with it enabled. Compared watched round HP and EXP ledgers, settlement sessions, file writes and reloaded sessions byte for byte within each revision. Compared public results and counts across revisions, not raw saves between versions. Initial #801 scope was 4 of 8 EXP settlements. #803 covers all 8 and checks 5 reload boundaries.",
+      "per_execution": {
+        "attack_wait_rounds": 8,
+        "exp_settlements": 8,
+        "save_writes": 15,
+        "reloads": 23
+      },
+      "per_observed_execution": {
+        "distinct_branches": 5,
+        "accepted": 8,
+        "events": 17,
+        "duplicate": 8,
+        "cancelled_before_delivery": 8,
+        "late_after_reload": 8,
+        "foreign_run": 8
+      },
+      "post_rebirth": "Two more pairs share the corresponding progression action lists. Both reach level 2 with 0/6 after two awards of 1. Same template 113, variant 119 and graphic 100297. Distinct measured allocations and internal increments. Max HP 22 to 30 and 21 to 29. Retain independent identities of observations without inferring different species, a superior route or a universal growth law.",
+      "unchanged": "Original #786 lifecycle and seven-phase stream remain byte-identical. The alternative trials stay in the lifecycle member only. No live duplicate command or crash recovery guarantee. No damage, EXP or save operation in the receiver."
+    },
+    "durable_recovery": [
+      {
+        "path": "evidence/source-screen/recovered25-settlement-delivery-r1.json",
+        "blob": "49c3224ae524b61e275206a882374adbe06f1067",
+        "bytes": 2183,
+        "artifact": 16717250434,
+        "zip_sha256": "5436cf8eda7af2bee22cd3fb49710c11bec079d5c8aa245dc00dbb4e9fd83595",
+        "verified": "ZIP SHA-256, CRC, all four raw members and exact repository reconstruction. Producer, run, job and member SHA-256 in the referenced receipt."
+      },
+      {
+        "path": "evidence/source-screen/recovered25-settlement-delivery-r2.json",
+        "blob": "2107b4c7b897c02012d0b011624b10f52a66a0a1",
+        "bytes": 3869,
+        "artifact": 16717645728,
+        "zip_sha256": "d2de3b15eda4320cca2937fbb4ec38d6f32970c11af4c2ba98f2eed31972465d",
+        "verified": "ZIP SHA-256, CRC, all four raw members and exact repository reconstruction. Producer, run, job and member SHA-256 in the referenced receipt."
+      }
+    ],
+    "bundle801": {
+      "id": 16716976995,
+      "sha256": "a44188a23524c3d2af1670fa996ab53f7b22e460f963b22882630ef15921da4c",
+      "delta_vs_797": [
+        "bundle-manifest.json",
+        "tools/stoneage_pet_presentation_events.py"
+      ],
+      "verified": "All 22 archive members matched the initial candidate. All 21 public files checked by length, SHA-256 and Git hash."
+    },
+    "offline_review": {
+      "command": "python3 tools/pet_settlement_review.py --html --delivery",
+      "artifact_id": 16716928592,
+      "zip_sha256": "da1aa6b835efcabb2e3709f5ab004d9e930a4ab146da939a2a84d81c0f9fea3e",
+      "html_sha256": "397a5dea28e45409aa189f6238a9f79d19d36934f1b17b5e0a2e5b26d033e3ad",
+      "tests": 15,
+      "chrome": "158.0.8127.88",
+      "widths": [
+        1100,
+        821,
+        390,
+        320
+      ],
+      "checks": "Verified disconnected local page, 8 selections and origins per width, keyboard, print, growth table and run IDs. Inspected desktop and narrow screenshots. Downloaded HTML matched local bytes. Standard CLI and module launches work. Python -I disables sibling imports for direct script execution."
+    },
+    "official_identity_closures": 0,
+    "original_game_playback": false,
+    "original_palette_and_wall_clock_verified": false,
+    "actual_audio_output": false,
+    "windows_verified": false,
+    "natural_pet_participation_verified": false,
+    "native_action_code": null,
+    "npc_locked": true,
+    "work": {
+      "effective_units": 9,
+      "scope": [
+        "immutable run and settlement identity",
+        "pointer-based report correction",
+        "snapshot isolation",
+        "controlled trial and series delivery",
+        "shared-revision and live slot-key differential",
+        "exact four-case receipt recovery",
+        "two additional rebirth branches and all-eight coverage",
+        "exact extended receipt recovery",
+        "offline growth comparison and independent Chrome acceptance"
+      ],
+      "calibration": "High-complexity integration with one corrective head. #793, #795 and #797 focused on narrower preview checks. Keep future scope evidence-led rather than treating case counts as throughput.",
+      "utc": "First observation 04:06:44. Exact branch, policy and prior NEXT restored by 04:07:14. Merge readbacks 04:12:54, 04:19:49, 04:24:39, 04:28:53 and 04:31:59. Overlapping CI and local work, retries and waits included. No pure model-time inference.",
+      "local_review_closed_utc": "2026-12-14T04:32:57+00:00"
     }
   }
 }
