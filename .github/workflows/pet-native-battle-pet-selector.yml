@@ -249,6 +249,34 @@ jobs:
           name: pet-native-new-entry-preflight
           path: /tmp/derived/pet-native-new-entry-preflight.json
           if-no-files-found: ignore
+      - name: Qualify original battle table symbols and entry callers
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-boundary-r1.json)" = 126e3719f6947404dcff7e8ef3ca7cde0eaa5387
+          test "$(sha256sum /tmp/derived/pet-native-new-entry-preflight.json | awk '{print $1}')" = b0ba95f61ba50271086daeff35f0fb617469f85bf22e01548af3f9616a5f065c
+          cmp evidence/source-screen/recovered25-native-entry-boundary-r1.json /tmp/derived/pet-native-entry-boundary.json
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --table-screen-only >/tmp/derived/pet-native-battle-table-screen.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-battle-table-screen.json').read_bytes())
+          assert r['globals']==[33752080,33757840] and not r['original_cpu_execution']
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          print('symbols',r['data_symbols'],'scanned',r['scanned_windows'],'skipped',len(r['skipped_windows']))
+          for w in r['windows']:
+              writes=[(x['address'],x['instruction']['site']) for x in w['global_refs'] if x['write']]
+              if writes or w['entry_edges']:
+                  print(w['names'],'writes',writes,'entry calls',len(w['entry_edges']),'partial',w['decoded_end']!=w['end'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-battle-table-screen
+          path: /tmp/derived/pet-native-battle-table-screen.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
