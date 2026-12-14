@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -163,6 +163,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             windows.append((address, hi))
         if "BATTLE_NewEntry" not in names[downstream]:
             raise ValueError("wrong downstream boundary")
+    if new_entry_probe_only:
+        hi, body, ins = window(downstream)
+        if ("BATTLE_NewEntry" not in names[downstream] or
+                sha256(body).hexdigest() != "01533fa55154aac781eca6c42283f14749e88342aa6177449ceb14c3bbe0086a"):
+            raise ValueError("downstream window changed")
+        windows.append((downstream,hi))
+        # Full local operand stream permits later review of arguments and
+        # globals. No battle table allocation or initialization is invented.
+        new_entry_static = static(downstream)
+        new_entry_static["instructions"] = [row(i) for i in ins]
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -170,7 +180,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
 
     assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
 
-    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None):
+    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None, new_args=None, pet54=0):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -205,6 +215,9 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 put(owner+ROSTER+other_slot*4,3)
         sp = STACK+0xD000
         put(sp,STOP,OWNER,slot,-1,-1,-1)
+        if probe == "new-entry":
+            put(pet+4+54*4,pet54)
+            put(sp,STOP,*new_args,-1,-1)
         if probe == "entry":
             # The two trailing arguments are explicit sentinels; their original
             # meanings and formation mapping are not asserted by this probe.
@@ -214,6 +227,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         accesses, writes, boundary = [], [], []
         before = bytes(cpu.mem_read(POOL,pool_bytes))
 
+        external_reads, seen_reads = [], set()
         def dispatch(machine,address,size,_):
             if address == STOP:
                 machine.emu_stop()
@@ -222,6 +236,13 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 ret,*args=get(machine.reg_read(UC_X86_REG_ESP),4)
                 boundary.append({"kind":"downstream_entry_not_executed","address":address,
                                  "return_site":ret,"stack_args":args})
+                machine.emu_stop()
+                return
+            if probe == "new-entry" and any(n in names.get(address, ()) for n in
+                    ("CHAR_setWorkInt", "CHAR_setInt", "CHAR_setFlg", "BATTLE_BadStatusAllClr")):
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),6)
+                boundary.append({"kind":"state_change_helper_not_executed","address":address,
+                                 "names":sorted(names[address]),"return_site":ret,"stack_args":args})
                 machine.emu_stop()
                 return
             if address in admitted_entries:
@@ -248,22 +269,58 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
 
         cpu.hook_add(UC_HOOK_CODE,dispatch)
         cpu.hook_add(UC_HOOK_MEM_WRITE,write)
+        if probe == "new-entry":
+            from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_INVALID
+            def read(machine,access,address,size,value,_):
+                if (POOL <= address and address+size <= POOL+pool_bytes) or (STACK <= address and address+size <= STACK+0x10000):
+                    return
+                key=(machine.reg_read(UC_X86_REG_EIP),address,size)
+                if key not in seen_reads:
+                    seen_reads.add(key)
+                    if len(external_reads)<128:
+                        external_reads.append(list(key))
+            def invalid(machine,access,address,size,value,_):
+                boundary.append({"kind":"unmapped_dependency","address":address,"size":size,
+                                 "access":access,"eip":machine.reg_read(UC_X86_REG_EIP)})
+                return False
+            cpu.hook_add(UC_HOOK_MEM_READ,read)
+            cpu.hook_add(UC_HOOK_MEM_INVALID,invalid)
         error=None
         try:
-            cpu.emu_start(entry if probe == 'entry' else ride if probe == 'ride' else SELECTOR,STOP,count=20000)
+            cpu.emu_start(downstream if probe == 'new-entry' else entry if probe == 'entry' else ride if probe == 'ride' else SELECTOR,STOP,count=20000)
         except Exception as exc:
             error=type(exc).__name__+": "+str(exc)
         eip=cpu.reg_read(UC_X86_REG_EIP)
         returned=eip==STOP and not boundary and error is None
         field23=[a for a in accesses if set(a["names"]) & ACCESSORS and
                  a["stack_args"][2]==OWNER and a["stack_args"][3]==FIELD]
-        return {"slot":slot,"seed":seed,"owned":owned,"battle_work0":battle,"returned":returned,
+        result = {"slot":slot,"seed":seed,"owned":owned,"battle_work0":battle,"returned":returned,
                 "eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0],
                 "eip":eip,"error":error,"boundary":boundary,"field23_accessor_calls":field23,
                 "admitted_calls":accesses,"writes":writes,
                 "owner_field23_after":get(owner+4+FIELD*4)[0],
                 "owner_roster":list(get(owner+ROSTER,5)),
                 "pool_changed":before!=bytes(cpu.mem_read(POOL,pool_bytes))}
+        if probe == "new-entry":
+            result.update(args=list(new_args),pet54=pet54,external_reads=external_reads,
+                          external_read_unique_count=len(seen_reads))
+        return result
+
+    if new_entry_probe_only:
+        probes = {}
+        for actor,battle_arg,position_arg in ((-1,0,0),(4,0,0),(2,-1,0),(2,0,-1),
+                                             (2,0,0),(2,0,1),(2,0,19),(2,0,20),
+                                             (2,1,0),(2,41,42)):
+            for kind in (1,2):
+                label=f"{actor}:{battle_arg}:{position_arg}:field54:{kind}"
+                probes[label]=trial(0,0,True,0,probe="new-entry",new_args=(actor,battle_arg,position_arg),pet54=kind)
+        return {"schema":"stoneage.pet.recovered25.native_new_entry_preflight.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "static":new_entry_static,"cases":probes,"case_count":len(probes),
+                "prior_boundary_sha256":"fac52eaae1aa3b3a1af55ea45a8308fbca79816d071f758164b42e63800bf2ca",
+                "original_formation_verified":False,"automatic_entry_verified":False,
+                "official_closures":0,"native_action_code":None,"npc_locked":True,
+                "scope":"Original three-argument call candidates and bounded execution against isolated character fixtures; no synthetic battle table, no state-change helper or unadmitted dependency execution. Argument meanings remain candidates."}
 
     if entry_probe_only:
         probes = {}
@@ -321,5 +378,6 @@ if __name__=="__main__":
     modes=p.add_mutually_exclusive_group()
     modes.add_argument("--entry-screen-only",action="store_true")
     modes.add_argument("--entry-probe-only",action="store_true")
+    modes.add_argument("--new-entry-probe-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only),sort_keys=True))
