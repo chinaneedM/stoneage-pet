@@ -1,0 +1,260 @@
+"""Source-backed PET application loop, with controlled commands and rolls.
+
+Source data stay transient; emit only aggregate results. No assertion of
+official deployment, native eligibility field identities or native execution.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import replace
+from pathlib import Path
+from types import MappingProxyType
+
+from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
+from tools.pet_default_entry_runtime import PetEntryObservation, EntryRecordObservation
+from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
+from tools.stoneage_recovered25_local_runtime_stack_smoke import (
+    _player_state, _battle_ready_player_state, _first_weighted_roll,
+    _find_ordinary_walk_route,
+)
+from tools.stoneage_local_runtime_core import LocalRuntimeSessionState, load_runtime_bootstrap_file
+from tools.stoneage_local_runtime_session_coordinator import (
+    LocalRuntimeSessionCoordinator, InMemoryLocalPersistenceStore,
+)
+from tools.stoneage_singleplayer_domain import (
+    EncounterRolls, MapPosition, PetSlot, PersistentPlayerState, PlayerState,
+)
+from tools.stoneage_singleplayer_persistence import encode_persistent_state
+from tools.stoneage_enemy_spawn_model import EnemyBirthRolls, build_ordinary_spawn_capture
+from tools.stoneage_encounter_frequency_model import ROLL_MODULUS
+from tools.stoneage_battle_round_model import (
+    BATTLE_COM_ATTACK, BATTLE_COM_CAPTURE, BATTLE_COM_WAIT,
+    BattleCommand, BattleCombatProfile, OrdinaryAttackRolls,
+    OrdinaryCaptureContext, OrdinaryCaptureRolls,
+)
+from tools.stoneage_pet_growth_model import PetLevelGrowthRolls, RANK_ROLL_RANGES
+
+
+def select_route(profile, stack, coordinator, player, birth_roll):
+    """Reuse the existing route finder; admit one ordinary implicit-EXP target."""
+    adapter = stack.encounter_runtime
+    for area in adapter.encounter_areas:
+        if area.index in adapter.specimen_defect_area_indices:
+            continue
+        try:
+            groups = tuple((g, int(w)) for g,w in
+                area.resolved_group_choices(adapter.groups, ()) if int(w)>0)
+        except (KeyError, ValueError):
+            continue
+        if not groups:
+            continue
+        session = LocalRuntimeSessionState(
+            contract_id=profile.contract_id, world_profile=profile.runtime_world_profile,
+            hometown_ordinal=1, player_position=MapPosition(area.floor,area.min_x,area.min_y),
+            player_state=player, world_flags=frozenset({"pet-app-source-witness"}))
+        route = _find_ordinary_walk_route(coordinator,session,area,adapter.encounter_areas)
+        if route is None:
+            continue
+        for group,_ in groups:
+            group_roll = _first_weighted_roll(groups,lambda g:g.group_id==group.group_id)
+            try:
+                choices = group.resolved_enemy_choices(adapter.enemies)
+            except (KeyError, ValueError):
+                continue
+            slots = tuple((int(i),int(w)) for i,w in group.enemy_slots
+                          if int(i) in adapter.enemies and int(w)>0)
+            for variant_id,_ in slots:
+                v = adapter.enemies[variant_id]
+                t = stack.enemybase_runtime.templates.get(int(v.tempno))
+                if (not v.capturable or t is None or t.capture_default is None
+                        or not t.name or not t.skill_ids or v.exp_override != -1
+                        or v.duel_point > 0 or stack.petskill_runtime.unresolved_skill_ids(t.skill_ids)
+                        or not 1 <= v.choose_level(0) <= int(player.character.fields["level"])+5):
+                    continue
+                if (stack.capture_items is not None
+                        and v.tempno in stack.capture_items.required_by_template_id):
+                    continue
+                selection = _first_weighted_roll(slots,lambda i:i==variant_id)
+                enemy_roll = _first_weighted_roll(choices,lambda x:x.enemy_id==variant_id)
+                if selection is None or enemy_roll is None:
+                    continue
+                end = replace(session,player_position=route[2])
+                try:
+                    request=stack.request_encounter_group(end,group_roll=group_roll)
+                    if request is None or request.group_id!=group.group_id:
+                        continue
+                    ctx=coordinator.start_group_battle(end,request,entry_count_roll=1,
+                        selection_rolls=(selection,)*100,birth_rolls=(birth_roll,))
+                except (KeyError,ValueError):
+                    continue
+                if len(ctx.spawned_enemies)!=1:
+                    continue
+                spawn=ctx.spawned_enemies[0]
+                if (spawn.variant.enemy_id!=variant_id or not spawn.participant.capturable
+                        or not spawn.participant.name or spawn.participant.hp<=0
+                        or not spawn.participant.reward_exp or spawn.participant.reward_exp<=0):
+                    continue
+                return (replace(session,player_position=route[0]),route,area,
+                        EncounterRolls(group_roll,enemy_roll,0),selection,spawn)
+    raise ValueError("no qualified bounded source encounter")
+
+
+def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
+    assert session.player_position==route[0]
+    miss=app.move_with_pet_encounter(session,destination=route[1],
+        frequency_roll=ROLL_MODULUS-1,encounter_rolls=rolls)
+    assert miss.battle is None and miss.movement.frequency is not None
+    assert not miss.movement.frequency.roll_hit
+    assert miss.session.player_position==route[1]
+    inputs=PetEncounterEntryInputs(1,(selection,)*100,(birth_roll,),0,(15,),
+        None if pet is None else 5,
+        observation=None if pet is None else PetEntryObservation(pet,1,False,2),
+        record=None if pet is None else EntryRecordObservation(0,1,0))
+    hit=app.move_with_pet_encounter(miss.session,destination=route[2],
+        frequency_roll=0,encounter_rolls=rolls,entry=inputs)
+    assert hit.battle is not None and hit.movement.frequency.encounter_triggered
+    assert hit.movement.frequency.before==miss.movement.frequency.after
+    assert hit.movement.frequency.after.current==area.probability_min
+    assert hit.session.player_position==route[2]
+    assert hit.movement.group_encounter.area_index==area.index
+    ctx=hit.battle.context
+    spawn,=ctx.spawned_enemies
+    assert ctx.origin_position==route[2]
+    assert spawn.variant.enemy_id==expected.variant.enemy_id
+    assert spawn.participant.level==expected.participant.level
+    assert spawn.birth==expected.birth
+    assert hit.battle.decision.reason==("unselected" if pet is None else "admitted")
+    return ctx
+
+
+def run(profile,stack):
+    coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
+    app=PetApplicationFacade(coordinator)
+    fields=dict(_battle_ready_player_state().character.fields)
+    fields["max_exp"]=stack.exp_runtime.threshold(fields["level"])
+    player=PersistentPlayerState(character=PlayerState(MappingProxyType(fields)))
+    birth_roll=EnemyBirthRolls(0,(0,0,0,0),(0,1,2,3,0,1,2,3,0,1))
+    session,route,area,rolls,selection,expected=select_route(
+        profile,stack,coordinator,player,birth_roll)
+    context=enter(app,session,route,area,rolls,selection,birth_roll,expected)
+    spawn,=context.spawned_enemies
+    target=spawn.participant
+    eid=target.participant_id
+    profiles={"player":BattleCombatProfile(100,0,0,0,0,0),
+              eid:BattleCombatProfile(max(0,target.quick-20),0,
+                  spawn.birth.earth,spawn.birth.water,spawn.birth.fire,spawn.birth.wind)}
+    skills=stack.petskill_runtime.capture_skill_views(spawn.birth.skill_ids)
+    calls=[]
+    def factory(current,slot):
+        calls.append(slot)
+        return build_ordinary_spawn_capture(spawn,current,slot,unchanged_birth_state=True,
+            mp=0,max_mp=0,rename_flag=0,free_name="",skills=skills,
+            status_counters=dict.fromkeys(("poison","paralysis","sleep","stone","drunk","confusion"),0))
+    def attempt(roll):
+        return coordinator.resolve_persistent_capture_round(context,
+            commands={"player":BattleCommand(BATTLE_COM_CAPTURE,command2=15),
+                      eid:BattleCommand(BATTLE_COM_WAIT)},
+            initiative_random_subtracts={"player":0,eid:0},profiles=profiles,
+            attack_rolls={},defense_profile="newpower_70pct",tie_break_order=("player",eid),
+            capture_context=OrdinaryCaptureContext(attacker_charm=100,
+                temporary_capture_modifier=2*target.hp+10000,occupied_pet_slots=()),
+            capture_rolls=OrdinaryCaptureRolls(roll),captured_pet_factory=factory)
+    attempt(100)
+    assert not calls
+    captured,result=attempt(1)
+    assert calls==[0] and result.after.pending_exp_by_participant_id["player"]==0
+    settled=coordinator.settle_persistent_group_battle_without_level_crossing(captured)
+    slot=PetSlot(0)
+    pet=settled.player_state.pets[slot]
+    assert pet.skills==skills and pet.growth.alloc_point==spawn.birth.alloc_point
+    assert pet.growth.pet_rank==spawn.birth.pet_rank
+    assert pet.state["max_exp"]==stack.exp_runtime.threshold(target.level)
+    # The app command consumes explicit native observations; it does not infer
+    # raw battle-work/flag8 from recovered template or visible battle status.
+    selected=app.select_default_pet(settled,slot=slot,battle_work0=0,
+        actor=pet,flag8=False)
+    assert selected.accepted and selected.reason=="selected"
+    assert settled.player_state.default_pet_slot is None
+    assert selected.session.player_state.default_pet_slot==slot
+    settled=selected.session
+    app.save_game("source-capture",settled)
+    current=app.continue_game("source-capture")
+    assert current.player_state.pets[slot]==pet
+    assert current.player_state.default_pet_slot==slot
+    reward=target.reward_exp
+    battle_count=(pet.state["max_exp"]+reward-1)//reward
+    assert 1<=battle_count<=100
+    expected_level=target.level
+    expected_exp=battle_count*reward
+    while expected_exp>=stack.exp_runtime.threshold(expected_level):
+        expected_exp-=stack.exp_runtime.threshold(expected_level)
+        expected_level+=1
+    growth=PetLevelGrowthRolls((0,1,2,3,0,1,2,3,0,1),
+        RANK_ROLL_RANGES[pet.growth.pet_rank][0])
+    attack=OrdinaryAttackRolls(critical_roll_1_10000=10000,dodge_roll_1_10000=10000,
+        damage_roll=0,minimum_damage_roll_0_1=1)
+    for number in range(1,battle_count+1):
+        route=route[::-1]
+        actor=current.player_state.pets[slot]
+        before=encode_persistent_state(current.player_state)
+        ctx=enter(app,current,route,area,rolls,selection,birth_roll,expected,actor)
+        ally,=ctx.battle.allied_pets
+        assert ally.source_pet_slot==0 and ally.source_template_id==target.source_template_id
+        assert ally.hp==actor.state["hp"] and ally.attack==actor.state["attack"]
+        pid=ally.participant_id
+        enemy,=ctx.battle.enemies
+        eid=enemy.participant_id
+        assert enemy.reward_exp==reward
+        battle_profiles={"player":profiles["player"],pid:profiles[target.participant_id],
+                         eid:profiles[target.participant_id]}
+        for _ in range(enemy.hp):
+            ctx,result=coordinator.resolve_persistent_attack_wait_round(ctx,
+                commands={"player":BattleCommand(BATTLE_COM_WAIT),
+                          pid:BattleCommand(BATTLE_COM_ATTACK,command2=15),
+                          eid:BattleCommand(BATTLE_COM_WAIT)},
+                initiative_random_subtracts=dict.fromkeys(battle_profiles,0),
+                profiles=battle_profiles,attack_rolls={pid:attack},
+                defense_profile="newpower_70pct",tie_break_order=("player",pid,eid))
+            if result.after.phase=="finished":
+                break
+        assert result.after.result=="victory"
+        assert result.after.pending_exp_by_participant_id[pid]==reward
+        assert result.after.pending_exp_by_participant_id["player"]==0
+        trained=coordinator.settle_persistent_group_battle_with_recovered25_exp(ctx,
+            pet_level_growth_rolls_by_slot={0:(growth,)*(expected_level-target.level)}
+                if number==battle_count else None)
+        assert encode_persistent_state(current.player_state)==before
+        assert trained.player_position==route[2] and trained.player_state.default_pet_slot==slot
+        current=trained
+    grown=current.player_state.pets[slot]
+    assert (grown.state["level"],grown.state["exp"])==(expected_level,expected_exp)
+    assert grown.state["max_exp"]==stack.exp_runtime.threshold(expected_level)
+    assert grown.growth.internal_vital>pet.growth.internal_vital
+    assert grown.skills==pet.skills and grown.growth.alloc_point==pet.growth.alloc_point
+    app.save_game("source-growth",current)
+    restored=app.continue_game("source-growth")
+    assert encode_persistent_state(restored.player_state)==encode_persistent_state(current.player_state)
+    assert restored.player_position==current.player_position
+    final=enter(app,restored,route[::-1],area,rolls,selection,birth_roll,expected,
+        restored.player_state.pets[slot])
+    ally,=final.battle.allied_pets
+    assert (ally.level,ally.max_hp,ally.attack,ally.defense,ally.quick)==tuple(
+        grown.state[key] for key in ("level","max_hp","attack","defense","quick"))
+    print("PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1")
+
+
+def main():
+    p=argparse.ArgumentParser()
+    for key in ("client-dat-dir","npc-dir","setup","server-data-dir","server-map-root","mapset","client-adrn","bootstrap"):
+        p.add_argument("--"+key,type=Path,required=True)
+    a=p.parse_args()
+    profile=load_runtime_bootstrap_file(a.bootstrap)
+    stack=Recovered25LocalRuntimeStack.from_verified_bundle(profile=profile,
+        player_state_factory=_player_state,client_dat_dir=a.client_dat_dir,npc_dir=a.npc_dir,
+        setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
+        mapset_path=a.mapset,client_adrn_path=a.client_adrn)
+    run(profile,stack)
+
+
+if __name__=="__main__":
+    main()
