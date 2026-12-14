@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -544,7 +544,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             windows.append((address, hi))
         if "BATTLE_NewEntry" not in names[downstream]:
             raise ValueError("wrong downstream boundary")
-    if new_entry_probe_only:
+    if new_entry_probe_only or entry_record_only:
         hi, body, ins = window(downstream)
         if ("BATTLE_NewEntry" not in names[downstream] or
                 sha256(body).hexdigest() != "01533fa55154aac781eca6c42283f14749e88342aa6177449ceb14c3bbe0086a"):
@@ -561,7 +561,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
 
     assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
 
-    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None, new_args=None, pet54=0):
+    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None, new_args=None, pet54=0, record_fixture=None):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -594,6 +594,36 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 put(other+4,1)
                 put(other+4+10*4,field10)
                 put(owner+ROSTER+other_slot*4,3)
+        if record_fixture is not None:
+            # Byte-exact template independently checked against #815 original
+            # CreateBattle result; the later side/slot perturbations are fixtures.
+            table=0x2C000000
+            cpu.mem_map(table,4096)
+            record=bytearray(1096)
+            for off,val in ((0,1),(4,0),(8,1)):
+                struct.pack_into("<i",record,off,val)
+            for side in range(2):
+                for i in range(10):
+                    for delta in (0,4,24,28,32):
+                        struct.pack_into("<i",record,172+side*372+i*36+delta,-1)
+            for off in (920,1000):
+                for i in range(20):
+                    struct.pack_into("<i",record,off+i*4,-1)
+            if sha256(record).hexdigest()!="ff13746a575a0401bc7cc4eacec804ddcbd0ea6852f9b1a50ff3a124cda439f9":
+                raise ValueError("record template differs from accepted original")
+            side_state, occupied, active, owner_work83=record_fixture
+            for side,kind in enumerate(side_state):
+                struct.pack_into("<i",record,160+372*side,kind)
+            for side,i in occupied:
+                # Explicit occupancy discriminator only; not a complete actor.
+                struct.pack_into("<i",record,172+372*side+36*i,3)
+            struct.pack_into("<i",record,0,active)
+            put(pet+work+83*4,owner_work83)
+            put(33752080,1)
+            put(33757840,table)
+            cpu.mem_write(table,bytes(record)+bytes([165])*(4096-1096))
+            record_before=bytes(cpu.mem_read(table,4096))
+            record_writes=[]
         sp = STACK+0xD000
         put(sp,STOP,OWNER,slot,-1,-1,-1)
         if probe == "new-entry":
@@ -637,6 +667,11 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 machine.emu_stop()
 
         def write(machine,access,address,size,value,_):
+            if record_fixture is not None and table<=address and address+size<=table+1096:
+                record_writes.append({"offset":address-table,"size":size,"site":machine.reg_read(UC_X86_REG_EIP),
+                                      "before":int.from_bytes(machine.mem_read(address,size),"little"),
+                                      "value":value&((1<<(8*size))-1)})
+                return
             if POOL <= address and address+size <= POOL+pool_bytes:
                 actor, offset=divmod(address-POOL,stride)
                 if (actor in (OWNER,PET) or (probe is not None and actor==3)) and size==4:
@@ -685,7 +720,45 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         if probe == "new-entry":
             result.update(args=list(new_args),pet54=pet54,external_reads=external_reads,
                           external_read_unique_count=len(seen_reads))
+        if record_fixture is not None:
+            after=bytes(cpu.mem_read(table,4096))
+            if after[1096:]!=record_before[1096:]:
+                raise ValueError("guard changed")
+            slots_before=[[struct.unpack_from("<i",record_before,172+372*side+36*i)[0] for i in range(10)] for side in range(2)]
+            slots_after=[[struct.unpack_from("<i",after,172+372*side+36*i)[0] for i in range(10)] for side in range(2)]
+            result.update(record_fixture=record_fixture,record_writes=record_writes,
+                          record_before_sha256=sha256(record_before[:1096]).hexdigest(),
+                          record_after_sha256=sha256(after[:1096]).hexdigest(),
+                          slots_before=slots_before,slots_after=slots_after,guard_unchanged=True)
         return result
+
+    if entry_record_only:
+        probes={}
+        def test(key,kind,side,states,occupied=(),active=1,actor=2,battle_arg=0,work83=0):
+            probes[key]=trial(0,0,True,0,probe="new-entry",new_args=(actor,battle_arg,side),
+                              pet54=kind,record_fixture=(states,list(occupied),active,work83))
+        for kind in (1,2,3):
+            for side in (0,1):
+                for state in (0,1):
+                    states=[0,0];states[side]=state
+                    test(f"kind:{kind}:side:{side}:state:{state}",kind,side,states)
+        for side in (0,1):
+            for count in (1,5,9,10):
+                for kind in (2,3):
+                    states=[0,0];states[side]=1 if kind==2 else 0
+                    test(f"occupied:{kind}:{side}:{count}",kind,side,states,[(side,i) for i in range(count)])
+        test("inactive",3,0,[0,0],active=0)
+        test("invalid-actor",3,0,[0,0],actor=4)
+        test("invalid-battle",3,0,[0,0],battle_arg=1)
+        test("invalid-side",3,2,[0,0])
+        return {"schema":"stoneage.pet.recovered25.native_entry_record.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "prior_create_cursor_sha256":"62a911954e0c7053d1fb728524eb0138a7559055041809c8a7841df04dae3c0b",
+                "template_sha256":"ff13746a575a0401bc7cc4eacec804ddcbd0ea6852f9b1a50ff3a124cda439f9",
+                "cases":probes,"case_count":len(probes),"static":new_entry_static,
+                "original_formation_verified":False,"automatic_entry_verified":False,
+                "native_action_code":None,"official_closures":0,"npc_locked":True,
+                "scope":"Original entry on byte-exact accepted created-record template plus explicitly controlled field perturbations; stop at first state-change helper; do not treat partial placement or numeric field values as completed original participation."}
 
     if new_entry_probe_only:
         probes = {}
@@ -765,5 +838,6 @@ if __name__=="__main__":
     modes.add_argument("--initializer-clear-only",action="store_true")
     modes.add_argument("--create-battle-probe-only",action="store_true")
     modes.add_argument("--battle-cursor-probe-only",action="store_true")
+    modes.add_argument("--entry-record-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only),sort_keys=True))
