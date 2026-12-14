@@ -742,6 +742,92 @@ jobs:
           name: pet-native-entry-property
           path: /tmp/derived/pet-native-entry-property.json
           if-no-files-found: ignore
+      - name: Archive dirty-state evidence and execute original length and copy tail together
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-dirty-status-r1.json)" = 20808ddaf0c3fd07008e1d88aa503447a7464bbe
+          cmp evidence/source-screen/recovered25-native-entry-dirty-status-r1.json /tmp/derived/pet-native-entry-dirty-status.json
+          test "$(sha256sum /tmp/derived/pet-native-entry-property.json | awk '{print $1}')" = 76477aa356e5154ffe162c0036302dd991ceacd8f8509096694914f33b2b8234
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-entry-property.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_PROPERTY_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-property-copy-only >/tmp/derived/pet-native-entry-property-copy.json
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-property-r1.json)" = a915388e6243c5bf34eddbb64f73ed0d2c4aea85
+          cmp evidence/source-screen/recovered25-native-entry-property-r1.json /tmp/derived/pet-native-entry-property.json
+          test "$(sha256sum /tmp/derived/pet-native-entry-property-copy.json | awk '{print $1}')" = ce17257bd6fc43b58d61482ce8fc81a81fc5b08f1c7578eab7b0ff139bd1976f
+          python3 - <<'PY'
+          import json,base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-entry-property-copy.json').read_bytes()
+          j=json.loads(raw)
+          cases=j['cases']
+          assert len(cases)==32
+          blocked=[c for c in cases.values() if c['length_calls']]
+          assert len(blocked)==10
+          assert all(c['boundary']==[{'address':29566872,'kind':'unadmitted_code','names':[],'return_site':4219592}]
+                     and not c['length_returns'] and not c['copy_writes'] for c in blocked)
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_IMPORT_FAILURE_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-property-compat-only >/tmp/derived/pet-entry-property-compat.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-native-entry-property.json').read_bytes())
+          new=json.loads((p/'pet-entry-property-compat.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys() and new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified'] and not new['original_crt_executed']
+          assert set(new['dependency_static'])=={'5615600','5615216','4387936'}
+          seed=bytes.fromhex(new['property_seed_hex'])
+          entered=returned=0
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              for f in ('pool_before_sha256','record_before_sha256','record_after_sha256','record_writes','writes','flag_writes','dirty_work_after','dirty_flag_after','pointer_returns','copy_calls'):
+                  assert b[f]==a[f],(k,f)
+              if a['copy_calls']:
+                  entered+=1
+                  assert b['compat_calls']==['strlen_empty','strcpy_empty'],k
+                  assert b['length_calls']==[{'return_site':4219592,'source':5926929}],k
+                  assert b['length_returns']==[{'site':4219592,'value':0}],(k,b['boundary'])
+                  assert b['tail_calls']==[{'return_site':5335625,'actor':2,'offset':8020,'source':5926929}],k
+                  assert b['copy_returns'] and len(b['copy_returns'])==1,(k,b['boundary'])
+                  returned+=1
+                  assert bytes.fromhex(b['property_after_hex'])==b'\x00'+seed[1:],k
+                  assert len(b['copy_writes'])==1,k
+                  change=b['copy_writes'][0]
+                  assert (change['actor'],change['offset'],change['size'],change['before'],change['value'])==(2,8020,1,seed[0],0),k
+                  assert b['boundary'] and b['boundary'][0]['address']==4387936 and b['boundary'][0]['return_site']==5335633,(k,b['boundary'])
+              else:
+                  for f in ('copy_returns','copy_writes','property_after_hex','boundary','returned','pool_after_sha256'):
+                      assert b[f]==a[f],(k,f)
+                  assert not b['length_calls'] and not b['length_returns'] and not b['tail_calls'] and not b['compat_calls'],k
+              print(k,'length',b['length_returns'],'copy',b['copy_returns'],'boundary',b['boundary'])
+          assert entered==returned==10
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-property-copy
+          path: /tmp/derived/pet-native-entry-property-copy.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-entry-property-compat
+          path: /tmp/derived/pet-entry-property-compat.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
