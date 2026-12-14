@@ -22,6 +22,8 @@ class DeliveryProbeTests(unittest.TestCase):
 
     def test_branch_capture_same_report_and_reload_guards(self):
         doc, stream = map(json.loads, source_members())
+        slots = doc[FIELD]["baseline"]["slots"]
+        slots[0] = slots.pop("0")
         modes = doc[FIELD]["modes"]
         p = Probe()
         p.current = lambda: (42,)
@@ -38,7 +40,8 @@ class DeliveryProbeTests(unittest.TestCase):
         self.assertEqual(summary["checks"]["closed"], 8)
         self.assertEqual(summary["checks"]["adjacent_unchanged"], 4)
         self.assertEqual(summary["checks"]["reload_unchanged"], 3)
-        self.assertEqual((doc, stream), tuple(map(json.loads, source_members())))
+        self.assertEqual((json.loads(json.dumps(doc)), stream), tuple(map(json.loads, source_members())))
+        self.assertEqual(list(slots), [0])
 
     def test_wrong_boundary_and_mutated_state_are_detected(self):
         _, stream = map(json.loads, source_members())
