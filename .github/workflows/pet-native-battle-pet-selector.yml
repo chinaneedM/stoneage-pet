@@ -677,6 +677,71 @@ jobs:
           name: pet-native-entry-dirty-status
           path: /tmp/derived/pet-native-entry-dirty-status.json
           if-no-files-found: ignore
+      - name: Archive status evidence and probe original property string clear
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-status-r1.json)" = e12f89fdb626b70c9c37bf006dd81bb3de57c510
+          cmp evidence/source-screen/recovered25-native-entry-status-r1.json /tmp/derived/pet-native-entry-status.json
+          test "$(sha256sum /tmp/derived/pet-native-entry-dirty-status.json | awk '{print $1}')" = 0e014859326e37835f6ca1c1bab46e0d785c0b6c1f609d007c2d97eb6fdb9afe
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-native-entry-dirty-status.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_DIRTY_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-property-only >/tmp/derived/pet-native-entry-property.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-native-entry-dirty-status.json').read_bytes())
+          new=json.loads((p/'pet-native-entry-property.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys() and new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified']
+          seed=bytes.fromhex(new['property_seed_hex'])
+          assert len(seed)==32 and seed[0]!=0
+          entered=returned=0
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              for f in ('record_before_sha256','record_after_sha256','record_writes','writes','flag_writes','dirty_work_after','dirty_flag_after','pointer_returns'):
+                  assert b[f]==a[f],(k,f)
+              cell=bytearray(seed)
+              for x in b['copy_writes']:
+                  off=x['offset']-8020
+                  size=x['size']
+                  assert x['actor']==2 and 0<=off<off+size<=32 and x['value']==0,k
+                  assert int.from_bytes(cell[off:off+size],'little')==x['before'],k
+                  cell[off:off+size]=bytes(size)
+              assert cell.hex()==b['property_after_hex'],k
+              if a['pointer_calls']:
+                  entered+=1
+                  assert b['copy_calls']==[{'return_site':5335625,'actor':2,'offset':8020,'capacity':32,'source':5926929,'source_first_byte':0}],k
+                  assert b['boundary']!=a['boundary'] or b['copy_returns'],k
+                  if b['copy_returns']:
+                      returned+=1
+                      assert cell[0]==0 and b['copy_writes'],k
+                  else:
+                      assert b['boundary'] and b['boundary'][0]['kind']=='unadmitted_code',(k,b['boundary'])
+              else:
+                  assert not b['copy_calls'] and not b['copy_returns'] and not b['copy_writes'],k
+                  assert cell==seed and b['boundary']==a['boundary'] and b['returned']==a['returned'],k
+              print(k,'property return',b['copy_returns'],'writes',b['copy_writes'],'boundary',b['boundary'])
+          assert entered==10
+          print('native string returns',returned,'of',entered,'admitted calls')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-entry-property
+          path: /tmp/derived/pet-native-entry-property.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
