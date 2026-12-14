@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False):
+    entry_property_only = entry_property_only or entry_property_copy_only
     entry_dirty_status_only = entry_dirty_status_only or entry_property_only
     entry_status_only = entry_status_only or entry_dirty_status_only
     entry_flag_only = entry_flag_only or entry_status_only
@@ -603,6 +604,29 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         copy_static["instructions"]=[row(i) for i in ins]
         property_seed=b"PROPERTY_FIXTURE\x00"+b"\xa5"*15
         assert len(property_seed)==32
+    if entry_property_copy_only:
+        if copy_static["sha256"]!="26a37bb831fc264b76715e2bd4bf22818763bff39fc654d52c468b8185be866c":
+            raise ValueError("accepted property helper differs")
+        strlen_address, strcpy_address, functable_address=5615600,5615216,4387936
+        for address,name in ((strlen_address,"strlen"),(strcpy_address,"strcpy"),
+                             (functable_address,"CHAR_constructFunctable")):
+            if name not in names[address]:
+                raise ValueError("native dependency symbol differs: "+name)
+        if not any(edge["site"]==4219587 and edge["target"]==strlen_address
+                   for edge in copy_static["calls"]):
+            raise ValueError("accepted length call absent")
+        _,_,copy_ins=window(copy_address)
+        if not any(i.address==4219714 and i.mnemonic=="jmp" and i.operands[0].type==X86_OP_IMM
+                   and i.operands[0].imm==strcpy_address for i in copy_ins):
+            raise ValueError("accepted copy tail absent")
+        dependency_static={}
+        for address in (strlen_address,strcpy_address,functable_address):
+            hi,body,ins=window(address)
+            dependency_static[str(address)]=static(address)
+            dependency_static[str(address)]["instructions"]=[row(i) for i in ins]
+            if address!=functable_address:
+                windows.append((address,hi))
+                admitted_entries.add(address)
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -703,8 +727,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         pointer_calls, pointer_returns = [], []
         copy_calls, copy_returns, copy_writes = [], [], []
         active_copy=False
+        length_calls,length_returns,tail_calls=[],[],[]
         def dispatch(machine,address,size,_):
             nonlocal active_setter, active_flag, active_status, active_copy
+            if entry_property_copy_only and active_copy and address==4219592 and length_calls:
+                n=machine.reg_read(UC_X86_REG_EAX)
+                if n!=0 or length_returns:
+                    boundary.append({"kind":"unexpected_length_return","address":address,"value":n})
+                    machine.emu_stop()
+                    return
+                length_returns.append({"site":address,"value":n})
             if entry_property_only and active_copy and address==5335625:
                 active_copy=False
                 after=bytes(machine.mem_read(pet+8020,32))
@@ -752,6 +784,25 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_property_copy_only and address==strlen_address:
+                ret,source=get(machine.reg_read(UC_X86_REG_ESP),2)
+                if (not active_copy or not active_status or ret!=4219592 or source!=5926929
+                        or length_calls or bytes(machine.mem_read(source,1))!=b"\x00"):
+                    boundary.append({"kind":"unadmitted_length_arguments","address":address,
+                                     "return_site":ret,"source":source})
+                    machine.emu_stop()
+                    return
+                length_calls.append({"return_site":ret,"source":source})
+            elif entry_property_copy_only and address==strcpy_address:
+                ret,dest,source=get(machine.reg_read(UC_X86_REG_ESP),3)
+                if (not active_copy or not active_status or ret!=5335625 or dest!=pet+8020
+                        or source!=5926929 or not length_returns or tail_calls
+                        or bytes(machine.mem_read(source,1))!=b"\x00"):
+                    boundary.append({"kind":"unadmitted_tail_arguments","address":address,
+                                     "return_site":ret,"dest":dest,"source":source})
+                    machine.emu_stop()
+                    return
+                tail_calls.append({"return_site":ret,"actor":PET,"offset":8020,"source":source})
             elif entry_property_only and active_status and address==copy_address:
                 ret,dest,capacity,source=get(machine.reg_read(UC_X86_REG_ESP),4)
                 if (ret!=5335625 or dest!=pet+8020 or capacity!=32 or source!=5926929
@@ -928,6 +979,9 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                     expected[pos:pos+size]=change["value"].to_bytes(size,"little")
                 result.update(copy_calls=copy_calls,copy_returns=copy_returns,copy_writes=copy_writes,
                               property_after_hex=bytes(cpu.mem_read(pet+8020,32)).hex())
+            if entry_property_copy_only:
+                result.update(length_calls=length_calls,length_returns=length_returns,
+                              tail_calls=tail_calls)
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -963,6 +1017,15 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_property_copy_only:
+            return {"schema":"stoneage.pet.recovered25.native_entry_property_copy.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_property_sha256":"76477aa356e5154ffe162c0036302dd991ceacd8f8509096694914f33b2b8234",
+                    "cases":probes,"case_count":len(probes),"dependency_static":dependency_static,
+                    "property_seed_hex":property_seed.hex(),"property_offset":8020,
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"official_closures":0,"npc_locked":True,
+                    "scope":"Original empty-source length and copy-tail instructions on bounded actor cell. Function-table helper is statically screened, never executed by this mode. No assumed return of enclosing status helper."}
         if entry_property_only:
             return {"schema":"stoneage.pet.recovered25.native_entry_property.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -1098,5 +1161,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-status-only",action="store_true")
     modes.add_argument("--entry-dirty-status-only",action="store_true")
     modes.add_argument("--entry-property-only",action="store_true")
+    modes.add_argument("--entry-property-copy-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only),sort_keys=True))
