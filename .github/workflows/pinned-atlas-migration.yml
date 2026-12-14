@@ -6,6 +6,8 @@ on:
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/replay_pinned_atlas.py'
       - 'tools/stoneage_pet_model_field_dossiers.py'
+      - 'tools/stoneage_pet_model_residual_cn50.py'
+      - 'tests/test_stoneage_pet_model_residual_cn50.py'
       - 'tests/test_stoneage_pet_model_field_dossiers.py'
       - 'tools/stoneage_pet_source_lookup.py'
       - 'tools/stoneage_pet_offline_atlas.py'
@@ -55,4 +57,18 @@ jobs:
         with:
           name: pet-model-resource-field-dossiers
           path: /tmp/pet-model-field-first.json
+          if-no-files-found: error
+      - name: Classify unbound TW75 rows and link source-qualified CN50 references
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s module/tests -p test_stoneage_pet_model_residual_cn50.py
+          for pass in first second; do
+            python module/tools/stoneage_pet_model_residual_cn50.py --archive archive --write "/tmp/pet-residual-cn50-$pass.json"
+          done
+          cmp /tmp/pet-residual-cn50-first.json /tmp/pet-residual-cn50-second.json
+          sha256sum /tmp/pet-residual-cn50-first.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-model-residual-cn50
+          path: /tmp/pet-residual-cn50-first.json
           if-no-files-found: error
