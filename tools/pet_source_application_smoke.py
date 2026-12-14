@@ -300,7 +300,20 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
     assert ally.source_template_id==pet.template_id.value and ally.source_pet_slot==slot.value
     if same_bundle is not None:
         assert same_bundle.inspect(grown_visual["reference"]["graphic_id"])==local_sprite
-        counts=same_bundle.census(motion_index[0])
+        routes=same_bundle.coverage_routes(motion_index)
+        counts=same_bundle.census(motion_index[0],inspected=routes)
+        from collections import Counter
+        coverage=Counter(r["coverage"] for r in routes.values())
+        assert sum(coverage.values())==379
+        assert (coverage["absent"],coverage["ambiguous_group"])==(145,4)
+        assert coverage["all_referenced_bitmaps_decoded"]+coverage["some_referenced_bitmaps_decoded"]==230
+        assert all(r["selected_resource"] is None and not r["native_playback_verified"]
+                   and r["compatible_options"] for r in routes.values())
+        current_route=routes[ref["graphic_id"]]
+        assert current_route["local"]==local_sprite
+        assert {tuple(o[k] for k in ("source","source_id","spr_sha256","sequence_index"))
+                for o in options}==set(current_route["compatible_options"])
+        print("PET_RESOURCE_COVERAGE_ROUTES|graphics=379|"+ "|".join(f"{k}={v}" for k,v in sorted(coverage.items()))+"|explicit_compatible_options=379|auto_selected=0")
         assert len({g for _,_,g in motion_index[0]})==379
         assert counts["index_present"]+counts["index_absent"]==379
         assert counts["index_present"]>0 and counts["index_absent"]>0

@@ -139,3 +139,4 @@ jobs:
           grep -Fx 'PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0' /tmp/pet-source-app.txt
           grep -F 'PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|' /tmp/pet-source-app.txt
           grep -E '^PET_SAME_BUNDLE_CAPTURE_JOIN\|status=[a-z_]+\|growth_reload_identity=1\|render_verified=0$' /tmp/pet-source-app.txt
+          grep -E '^PET_RESOURCE_COVERAGE_ROUTES\|graphics=379\|.*\|explicit_compatible_options=379\|auto_selected=0$' /tmp/pet-source-app.txt
