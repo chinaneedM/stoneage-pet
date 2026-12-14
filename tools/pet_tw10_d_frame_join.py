@@ -44,7 +44,7 @@ def replay(data, *, audit=None):
 
     def prepare(m,slot):
         install(m)
-        audit.prepare(m,slot,GRAPHIC,records,ticks,meta)
+        return audit.prepare(m,slot,GRAPHIC,records,ticks,meta)
 
     def probe(m,row):
         if audit is None and row["variant"] not in ("d_0_0_0","d_0_0_16"):
