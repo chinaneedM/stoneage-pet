@@ -7,6 +7,7 @@ on:
       - 'tools/pet_application_facade.py'
       - 'tools/pet_source_visual_bridge.py'
       - 'tools/pet_same_bundle_sprites.py'
+      - 'tests/test_pet_same_bundle_sprites.py'
       - 'imports/active-atlas-dependencies-r1.json'
       - 'tools/stoneage_pet_offline_atlas.py'
       - 'tools/stoneage_pet_presentation_events.py'
@@ -52,6 +53,8 @@ jobs:
           set -euo pipefail
           test "$(git -C .runtime-governance rev-parse HEAD)" = 21955ecf0c4f3dd07bf6037fc181114e329a77c4
           python3 -m py_compile tools/pet_source_application_smoke.py
+      - name: Check structural decoder boundaries
+        run: PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.runtime-governance" python3 tests/test_pet_same_bundle_sprites.py -v
       - name: Install extractor
         run: sudo apt-get update && sudo apt-get install -y unar
       - name: Recover verified preservation bundle

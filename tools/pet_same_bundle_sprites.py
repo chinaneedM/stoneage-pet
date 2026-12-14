@@ -152,6 +152,7 @@ class SameBundleSprites:
             counts[row["status"]]+=1
             if row["status"]=="parsed":
                 c=row["counts"]
+                counts["strict_indexed_decoded_graphics"]+=int(c.get("strict_indexed_decoded",0)>0)
                 counts["fully_rd_joined"]+=int(c.get("rd_joined",0)>0 and not any(
                     c.get(k,0) for k in ("unresolved","invalid_rd_span","invalid_rd_magic")))
         assert sum(counts[k] for k in ("absent","ambiguous_group","sprite_payload_missing",
@@ -159,7 +160,5 @@ class SameBundleSprites:
         counts["index_present"]=sum(g in self.groups for g in graphics)
         counts["index_absent"]=len(graphics)-counts["index_present"]
         counts["sprite_payload_matches"]=self.payload_matches
-        counts["strict_indexed_decoded_graphics"]=sum(
-            self.inspect(g).get("counts",{}).get("strict_indexed_decoded",0)>0
-            for g in graphics)
+        counts["strict_indexed_decoded_graphics"]+=0
         return dict(counts)
