@@ -11,7 +11,6 @@ from pathlib import Path, PurePosixPath
 import struct
 import sys
 import tempfile
-import tkinter as tk
 import zipfile
 
 
@@ -23,11 +22,52 @@ PINS = {
 GROUP = '0be2deee9bc390903efc8e6f5f600b4aaf3cac2f0ee140cdd4d590e2300d3ec9'
 
 
+# Exact public #794 observation for the pinned #793 bundle. A new result
+# requires review, never silent replacement of the accepted baseline.
+REPORT_SHA256 = '1667ff5e414adf204be982c72ff33edd16fe7a5b3f0afc2d8bd4fa847c3379b7'
+
+
+def require(condition, detail):
+    """All acceptance conditions must still run under python -O."""
+    if not condition:
+        raise ValueError(detail)
+
+
+def checked_report(report):
+    data = (json.dumps(report, sort_keys=True, indent=2) + '\n').encode()
+    require(hashlib.sha256(data).hexdigest() == REPORT_SHA256,
+            'result differs from the pinned #794 observation')
+    return data
+
+
 def verify_zip(path, digest):
     with path.open('rb') as f:
-        assert hashlib.file_digest(f, 'sha256').hexdigest() == digest
+        require(hashlib.file_digest(f, 'sha256').hexdigest() == digest,
+                f'{path.name} SHA-256 mismatch')
     with zipfile.ZipFile(path) as z:
-        assert z.testzip() is None
+        require(z.testzip() is None, f'{path.name} CRC mismatch')
+
+
+def compare_case(events, case):
+    """Validate every position and the single terminal call before counting."""
+    trace, queue = case['trace'], case['queue_trace']
+    count = case['selected_positions']
+    require(count > 0 and len(events) == len(trace) == count + 1
+            and len(queue) == count, 'incomplete or extra trace positions')
+    for i, (event, frame, draw) in enumerate(zip(events[:-1], trace[:-1], queue, strict=True)):
+        require(event['kind'] == 'frame' and frame['ret'] == 0
+                and event['index'] == i == frame['index'] - 1
+                and event['call'] == frame['call'] == draw['call'] == 1 + i * case['source_countdown']
+                and event['bitmap'] == frame['bitmap'] == draw['bitmap'],
+                f'frame or call mismatch at position {i}')
+        require(event['draw'] is draw['queued'] and draw['queued'] is (draw['entry'] is not None)
+                and len(frame['sound']) == int(event['sound_id'] is not None)
+                and event['sound_id'] == (frame['sound'][0][0] if frame['sound'] else None)
+                and event['marker'] == (frame['marker'] or None),
+                f'draw, sound or marker mismatch at position {i}')
+    require(events[-1] == {'kind': 'complete', 'call': case['calls']}
+            and trace[-1]['call'] == case['calls'] == 1 + count * case['source_countdown']
+            and trace[-1]['ret'] == 1, 'wrong terminal call')
 
 
 def native_compare(original, native):
@@ -37,7 +77,7 @@ def native_compare(original, native):
         spr = z.read('source/data/spr_1.bin')
     with zipfile.ZipFile(native) as z:
         raw = z.read('pet-tw10-native-replay.json')
-    assert hashlib.sha256(raw).hexdigest() == '435756dfe574002f2231ec3a06041e94745b3a411351a9455ac2b3160685f42e'
+    require(hashlib.sha256(raw).hexdigest() == '435756dfe574002f2231ec3a06041e94745b3a411351a9455ac2b3160685f42e', 'native report SHA-256 mismatch')
     j = json.loads(raw)
     records = {}
     for g, off, n in struct.iter_unpack('<IIH2x', idx):
@@ -53,24 +93,21 @@ def native_compare(original, native):
         if c['once'] != 1 or c['speed_override']:
             continue
         t, f, digest = records[c['graphic'], c['selected_sequence']]
-        assert digest == c['segment_sha256']
+        require(digest == c['segment_sha256'], 'source segment mismatch')
         cursor = Tw10FrameEvents(f, t)
         events = [cursor.advance() for _ in range(len(f)+1)]
-        assert cursor.advance() is None and cursor.ticks == c['source_countdown']
-        assert len(events) == len(c['trace'])
+        require(cursor.advance() is None and cursor.ticks == c['source_countdown'], 'countdown or repeated completion')
+        compare_case(events, c)
         summary['cases'] += 1
         group = summary['per_group'].setdefault(str(c['graphic']), dict(positions=0, draw=0, invisible=0, sounds=0, markers=0, completions=0))
-        for e, n, q in zip(events[:-1], c['trace'][:-1], c['queue_trace']):
-            assert e['call'] == n['call'] == q['call'] and e['bitmap'] == n['bitmap'] == q['bitmap'] and e['index'] == n['index']-1
-            assert e['draw'] == q['queued'] and e['sound_id'] == (n['sound'][0][0] if n['sound'] else None) and e['marker'] == (n['marker'] or None)
+        for e in events[:-1]:
             for x in (summary, group):
                 x['positions'] += 1
                 x['draw' if e['draw'] else 'invisible'] += 1
                 x['sounds'] += e['sound_id'] is not None
                 x['markers'] += e['marker'] is not None
-        assert events[-1] == {'kind': 'complete', 'call': c['calls']} and c['trace'][-1]['ret'] == 1
         summary['completions'] += 1; group['completions'] += 1
-    assert (summary['cases'], summary['positions'], summary['invisible'], summary['sounds'], summary['markers'], summary['completions']) == (12, 83, 10, 19, 10, 12)
+    require((summary['cases'], summary['positions'], summary['invisible'], summary['sounds'], summary['markers'], summary['completions']) == (12, 83, 10, 19, 10, 12), 'unexpected case totals')
     return summary
 
 
@@ -82,10 +119,11 @@ def until(root, panel):
             root.after(5, poll)
     timer = root.after(2500, root.quit)
     root.after(5, poll); root.mainloop(); root.after_cancel(timer)
-    assert panel._pending is None, panel.info.get()
+    require(panel._pending is None, panel.info.get())
 
 
 def actual_ui(runtime, archive):
+    import tkinter as tk
     from PIL import Image, ImageGrab, ImageChops
     from stoneage_pet_desktop_preview import DesktopPreview
     from stoneage_pet_private_assets import R123Assets
@@ -106,7 +144,7 @@ def actual_ui(runtime, archive):
             source = Image.open(io.BytesIO(self.assets.read_frame(plan,index))).convert('RGBA')
             expected = Image.new('RGBA',(640,480),'#243648')
             expected.alpha_composite(source,(320-source.width//2,240-source.height//2))
-            assert ImageChops.difference(shot,expected.convert('RGB')).getbbox() is None
+            require(ImageChops.difference(shot,expected.convert('RGB')).getbbox() is None, 'framebuffer mismatch')
             self.checked.append([plan['direction'],index])
 
     args = dict(source='tw10',source_id='PET-000048',graphic=100297,spr_sha256=GROUP)
@@ -120,12 +158,12 @@ def actual_ui(runtime, archive):
                 plan = assets.sequence(**args,sequence_index=d*7)
                 frames = assets.event_frames(plan); p.load(plan); before = len(p.checked)
                 p.play_attack_events(); pending = p._pending; p.play_attack_events()
-                assert p._pending == pending
+                require(p._pending == pending, 'duplicate play changed pending timer')
                 until(root,p)
                 cursor = Tw10FrameEvents(frames,plan['duration_raw'])
-                assert p.event_trace == [cursor.advance() for _ in range(9)]
-                assert p.checked[before:] == [[d,i] for i in range(8)]
-                assert p.event_trace[-1] == {'kind':'complete','call':49}
+                require(p.event_trace == [cursor.advance() for _ in range(9)], 'playback trace mismatch')
+                require(p.checked[before:] == [[d,i] for i in range(8)], 'frame order mismatch')
+                require(p.event_trace[-1] == {'kind':'complete','call':49}, 'completion mismatch')
                 all_events.extend(p.event_trace)
             result.update(directions=8,actual_framebuffer_event_positions=64,actual_framebuffer_total_including_load=len(p.checked),sounds=sum(e.get('sound_id') is not None for e in all_events),markers=sum(e.get('marker') is not None for e in all_events),completions=sum(e['kind']=='complete' for e in all_events),user_tick_ms=2,interval_ms=p.timing['interval_ms'])
             refused = 0
@@ -138,7 +176,7 @@ def actual_ui(runtime, archive):
                     raise AssertionError('incorrect binding admitted')
             result['bad_bindings_refused'] = refused
             p.play_attack_events(); p.pause(); root.after(100,root.quit); root.mainloop()
-            assert len(p.event_trace)==1 and p._pending is None
+            require(len(p.event_trace)==1 and p._pending is None, 'event arrived after pause')
             result['pause_stops_delayed_events'] = True
         finally:
             root.destroy()
@@ -148,26 +186,31 @@ def actual_ui(runtime, archive):
             root = tk.Tk(); root.geometry('+10+10')
             try:
                 panel = make_window(root,session,{'tw10':assets},preview_ms=40,zoom=1,tw10_tick_ms=2); root.update()
-                panel.select_slot(0); assert panel.plan['roster']['slot']==0
+                panel.select_slot(0)
+                require(panel.plan['roster']['slot']==0, 'wrong first slot')
                 panel.play_attack_events(); until(root,panel)
-                assert panel.event_trace[-1]=={'kind':'complete','call':49}
-                assert encode_persistent_state(session.player)==state and session.store.load('before')==saved
-                session.save('after'); assert session.store.load('after')==saved
+                require(panel.event_trace[-1]=={'kind':'complete','call':49}, 'first slot completion mismatch')
+                require(encode_persistent_state(session.player)==state and session.store.load('before')==saved, 'player or prior save mutated')
+                session.save('after')
+                require(session.store.load('after')==saved, 'new save differs')
                 result['roster_state_and_save_unchanged'] = True
                 panel.play_attack_events(); old=panel.plan
                 panel.refresh_roster(session.player,session.templates,session.bindings())
-                assert panel._pending is None and panel.plan is None
-                root.after(100,root.quit); root.mainloop(); assert len(panel.event_trace)==1
+                require(panel._pending is None and panel.plan is None, 'roster refresh retained live work')
+                root.after(100,root.quit)
+                root.mainloop()
+                require(len(panel.event_trace)==1, 'event arrived after roster refresh')
                 try:
                     panel.assets.event_frames(old)
                 except ValueError:
                     result['stale_roster_rejected'] = True
                 else:
                     raise AssertionError('stale plan admitted')
-                panel.select_slot(2); assert panel.plan['roster']['slot']==2
+                panel.select_slot(2)
+                require(panel.plan['roster']['slot']==2, 'wrong second slot')
                 panel.play_attack_events(); until(root,panel)
-                assert panel.event_trace[-1]=={'kind':'complete','call':49}
-                assert encode_persistent_state(session.player)==state
+                require(panel.event_trace[-1]=={'kind':'complete','call':49}, 'second slot completion mismatch')
+                require(encode_persistent_state(session.player)==state, 'second slot mutated player')
                 result.update(distinct_owned_slots_previewed=2,cross_carrier_native_mapping_claimed=False)
             finally:
                 root.destroy()
@@ -179,18 +222,21 @@ def main():
     for name in ('bundle','original','native','r123','write'):
         p.add_argument('--'+name,type=Path,required=True)
     a = p.parse_args()
+    for source in (a.bundle, a.original, a.native, a.r123):
+        if a.write.exists() and a.write.samefile(source):
+            p.error('report path aliases an input archive')
     for name, digest in PINS.items():
         verify_zip(getattr(a,name),digest)
     with tempfile.TemporaryDirectory() as tmp:
         runtime = Path(tmp)
         with zipfile.ZipFile(a.bundle) as z:
-            assert all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts for n in z.namelist())
+            require(all(not PurePosixPath(n).is_absolute() and '..' not in PurePosixPath(n).parts for n in z.namelist()), 'invalid bundle path')
             z.extractall(runtime)
         sys.path[:0] = [str(runtime/'tools'),str(runtime)]
         from stoneage_pet_roster_session_acceptance import verify_bundle
         verify_bundle(runtime)
         report = {'schema':'stoneage.pet.tw10.event-preview-acceptance.r1','native_compare':native_compare(a.original,a.native),'actual_ui':actual_ui(runtime,a.r123),'original_wall_clock_verified':False,'original_audio_output':False,'original_game_playback':False,'original_palette_verified':False,'official_pet_identity_verified':False}
-    a.write.write_text(json.dumps(report,sort_keys=True,indent=2)+'\n')
+    a.write.write_bytes(checked_report(report))
     print('TW10_EVENT_PREVIEW_ACCEPTANCE_PASS',report['native_compare']['cases'],report['actual_ui']['actual_framebuffer_event_positions'])
 
 
