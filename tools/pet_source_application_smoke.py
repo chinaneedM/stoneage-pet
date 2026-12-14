@@ -13,6 +13,7 @@ from types import MappingProxyType
 
 from tools.pet_application_facade import PetApplicationFacade, PetEncounterEntryInputs
 from tools.pet_source_visual_bridge import load_atlas, visual_roster, motion_options, owner_local_motion_check
+from tools.pet_same_bundle_sprites import SameBundleSprites
 from tools.stoneage_pet_presentation_events import roster_snapshot, presentation_transition
 from tools.pet_default_entry_runtime import PetEntryObservation, EntryRecordObservation
 from tools.stoneage_recovered25_local_runtime_stack import Recovered25LocalRuntimeStack
@@ -132,7 +133,7 @@ def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
     return ctx
 
 
-def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None):
+def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None,same_bundle=None):
     def reopen():
         return LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(save_root))
     coordinator=reopen()
@@ -188,6 +189,7 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
     assert not captured_visual["default"]
     options=motion_options(ref,motion_index)
     assert options and ref["selected_resource"] is None
+    local_sprite=same_bundle.inspect(ref["graphic_id"]) if same_bundle is not None else None
     # The app command consumes explicit native observations; it does not infer
     # raw battle-work/flag8 from recovered template or visible battle status.
     selected=app.select_default_pet(settled,slot=slot,battle_work0=0,
@@ -296,6 +298,21 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         grown.state[key] for key in ("level","max_hp","attack","defense","quick"))
     assert save_file.read_bytes()==grown_bytes
     assert ally.source_template_id==pet.template_id.value and ally.source_pet_slot==slot.value
+    if same_bundle is not None:
+        assert same_bundle.inspect(grown_visual["reference"]["graphic_id"])==local_sprite
+        counts=same_bundle.census(motion_index[0])
+        assert len({g for _,_,g in motion_index[0]})==379
+        assert counts["index_present"]+counts["index_absent"]==379
+        assert counts["index_present"]>0 and counts["index_absent"]>0
+        assert counts.get("strict_indexed_decoded_graphics",0)<=counts.get("parsed",0)
+        # The authenticated preserved inventory explicitly contains spr_4.
+        # A missing/ambiguous extraction must not be accepted for this pin.
+        assert same_bundle.payload_status=="present"
+        assert counts["sprite_payload_matches"]==1
+        assert counts.get("parsed",0)>0
+        assert counts["strict_indexed_decoded_graphics"]>0
+        print("PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|"+ "|".join(f"{k}={v}" for k,v in sorted(counts.items())))
+        print("PET_SAME_BUNDLE_CAPTURE_JOIN|status="+local_sprite["status"]+"|growth_reload_identity=1|render_verified=0")
     print("PET_SOURCE_MOTION_HANDOFF|source_identity=1|strict_sample_options=1|growth=1|reload=1|explicit_choice_only=1|public_pixels_verified=0")
     print("PET_SOURCE_VISUAL_LIFECYCLE|capture=1|selection=1|growth=1|disk_reload=1|battle_reentry=1|graphic_identity=1|atlas_candidate=1|presentation_events=1|native_action_unmapped=1|pixels_unverified=1")
     print("PET_SOURCE_APPLICATION_LOOP|source_walk=1|capture=1|selected_entry=1|earned_exp=1|source_threshold=1|growth=1|save_reload=1|reentry=1|controlled_inputs=1")
@@ -308,7 +325,9 @@ def main():
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--atlas-archive",type=Path,required=True)
     p.add_argument("--private-motion-dir",type=Path,help="Optional owner-local verified private packages; never used in public CI")
+    p.add_argument("--same-bundle-client-root",type=Path)
     a=p.parse_args()
+    same_bundle=SameBundleSprites(a.same_bundle_client_root,a.client_adrn) if a.same_bundle_client_root else None
     atlas,atlas_data,motion_index=load_atlas(a.atlas_archive)
     profile=load_runtime_bootstrap_file(a.bootstrap)
     stack=Recovered25LocalRuntimeStack.from_verified_bundle(profile=profile,
@@ -316,7 +335,7 @@ def main():
         setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     with TemporaryDirectory(prefix="pet-source-save-") as directory:
-        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir)
+        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir,same_bundle)
 
 
 if __name__=="__main__":
