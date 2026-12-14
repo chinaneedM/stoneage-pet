@@ -379,6 +379,64 @@ jobs:
           name: pet-native-create-battle
           path: /tmp/derived/pet-native-create-battle.json
           if-no-files-found: ignore
+      - name: Verify native circular battle allocation and record initialization
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-battle-clear-r1.json)" = 0f3bf6befc499affd293b8be8345af6870f4e628
+          cmp evidence/source-screen/recovered25-native-battle-clear-r1.json /tmp/derived/pet-native-battle-clear.json
+          test "$(sha256sum /tmp/derived/pet-native-create-battle.json | awk '{print $1}')" = 5408ff31db7a120413b6feeccff27f8b79a1aa75ce5c18b6bcb80ce771bd1fe5
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --battle-cursor-probe-only >/tmp/derived/pet-native-battle-cursor.json
+          python3 - <<'PY'
+          import json,hashlib,struct,base64
+          from pathlib import Path
+          r=json.loads(Path('/tmp/derived/pet-native-battle-cursor.json').read_bytes())
+          assert r['case_count']==len(r['cases'])==19
+          assert r['controlled_zero_table'] and not r['original_initializer_verified']
+          assert not r['automatic_entry_verified'] and not r['original_formation_verified']
+          for k,c in sorted(r['cases'].items()):
+              n=c['count']; occupied=set(c['field0_nonzero_records']); cursor=c['cursor_before']
+              start=cursor if cursor<n else 0
+              order=[(start+i)%n for i in range(n)]
+              chosen=next((i for i in order if i not in occupied),-1)
+              assert c['returned'] and not c['boundary'] and c['error'] is None, (k,c['boundary'],c['error'])
+              assert c['eax']==chosen and c['guard_unchanged'], k
+              expected=[bytearray(1096) for _ in range(n)]
+              for i in occupied:
+                  struct.pack_into('<i',expected[i],0,1)
+              if chosen>=0:
+                  row=expected[chosen]
+                  for off,val in [(0,1),(4,chosen),(8,1)]:
+                      struct.pack_into('<i',row,off,val)
+                  for side in range(2):
+                      for slot in range(10):
+                          for delta in (0,4,24,28,32):
+                              struct.pack_into('<i',row,172+side*372+slot*36+delta,-1)
+                  for off in (920,1000):
+                      for i in range(20):
+                          struct.pack_into('<i',row,off+i*4,-1)
+                  assert c['changed_records']==[chosen]
+                  assert c['cursor_after']==chosen+1 and c['counter_after']==c['counter_before']+1
+                  assert [(w['address'],w['site'],w['value']) for w in c['global_writes']]==[(6408368,5337701,chosen+1),(6408352,5337966,c['counter_before']+1)]
+                  assert all(w['record']==chosen for w in c['writes'])
+              else:
+                  assert not c['changed_records'] and not c['writes'] and not c['global_writes']
+                  assert c['cursor_after']==cursor and c['counter_after']==c['counter_before']
+              assert c['record_hashes']==[hashlib.sha256(row).hexdigest() for row in expected], k
+              print(k,'selected',chosen,'cursor',c['cursor_after'],'counter',c['counter_after'],'record writes',len(c['writes']))
+          raw=Path('/tmp/derived/pet-native-create-battle.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_CREATE_ARCHIVE',i//768,enc[i:i+768])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-native-battle-cursor
+          path: /tmp/derived/pet-native-battle-cursor.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |
