@@ -226,7 +226,7 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
             ("rejected_state",0,0,1,2,True),
             ("rejected_full",1,10,1,2,True),
             ("filtered",1,0,0,None,True),
-            ("missing",1,0,1,None,False),
+            ("unselected",1,0,1,None,False),
         ):
             with self.subTest(label=label):
                 stack=_FakeStack(profile)
@@ -235,7 +235,7 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
                 slot=PetSlot(2)
                 if owned:
                     player.pets[slot]=actor(2)
-                player.default_pet_slot=slot
+                player.default_pet_slot=slot if owned else None
                 session=LocalRuntimeSessionState(
                     contract_id=profile.contract_id,world_profile=profile.runtime_world_profile,
                     hometown_ordinal=1,player_position=MapPosition(1,0,0),
@@ -288,6 +288,51 @@ class DefaultEntryRuntimeTests(unittest.TestCase):
                                  encode_persistent_state(settled.player_state))
                 self.assertEqual(restored.world_flags,session.world_flags)
                 self.assertEqual(restored.player_position,session.player_position)
+                # Retry with a fresh admissible record after save/restore.
+                # Rejections retain selection; filtered and unselected do not.
+                next_group=stack.request_encounter_group(restored,group_roll=0)
+                next_selected=restored.player_state.default_pet_slot
+                next_obs=(None if next_selected is None else PetEntryObservation(
+                    restored.player_state.pets[next_selected],1,False,2))
+                next_start=start_coordinated_default_entry(
+                    coordinator,restored,next_group,**(args|{
+                        "observation":next_obs,"record":EntryRecordObservation(0,1,0),
+                        "local_pet_position":5 if next_selected is not None else None}))
+                self.assertEqual(len(next_start.context.battle.allied_pets),
+                                 int(expected is not None))
+                self.assertEqual(next_start.context.persistent_battle_state.default_pet_slot,expected)
+
+    def test_invalid_missing_selection_is_rejected_by_persistence_and_coordinator(self):
+        from test_stoneage_local_runtime_session_coordinator import _FakeStack,_battle_player_state,ROOT
+        from tools.stoneage_local_runtime_core import LocalRuntimeSessionState,load_runtime_bootstrap_file
+        from tools.stoneage_local_runtime_session_coordinator import LocalRuntimeSessionCoordinator,InMemoryLocalPersistenceStore
+        from tools.stoneage_singleplayer_persistence import encode_persistent_state
+        from tools.stoneage_enemy_spawn_model import EnemyBirthRolls
+        profile=load_runtime_bootstrap_file(ROOT/"game"/"RUNTIME-BOOTSTRAP-RECOVERED25-R1.json")
+        stack=_FakeStack(profile)
+        coordinator=LocalRuntimeSessionCoordinator(stack=stack,persistence=InMemoryLocalPersistenceStore())
+        player=_battle_player_state()
+        slot=PetSlot(2)
+        player.pets.pop(slot,None)
+        player.default_pet_slot=slot
+        session=LocalRuntimeSessionState(
+            contract_id=profile.contract_id,world_profile=profile.runtime_world_profile,
+            hometown_ordinal=1,player_position=MapPosition(1,0,0),
+            player_state=player,world_flags=frozenset())
+        with self.assertRaisesRegex(ValueError,"default pet slot must reference an owned pet"):
+            encode_persistent_state(player)
+        decision=decide_default_entry(SinglePlayerHistoricalDomain(persistent=player))
+        self.assertEqual(decision.reason,"missing")
+        self.assertIsNone(decision.selected_after)
+        group=stack.request_encounter_group(session,group_roll=0)
+        with self.assertRaisesRegex(ValueError,"default pet slot must reference an owned pet"):
+            start_coordinated_default_entry(coordinator,session,group,
+                entry_count_roll=1,selection_rolls=(0,),birth_rolls=(EnemyBirthRolls(
+                    level_roll=1,birth_offsets=(0,0,0,0),
+                    spawn_allocation_rolls=(0,1,2,3,0,1,2,3,0,1)),),
+                player_position=0,enemy_positions=(10,),record=EntryRecordObservation(0,1,0))
+        self.assertEqual(player.default_pet_slot,slot)
+        self.assertNotIn(slot,player.pets)
 
 if __name__=="__main__":
     unittest.main()
