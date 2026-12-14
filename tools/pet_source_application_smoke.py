@@ -309,6 +309,24 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         assert coverage["all_referenced_bitmaps_decoded"]+coverage["some_referenced_bitmaps_decoded"]==230
         assert all(r["selected_resource"] is None and not r["native_playback_verified"]
                    and r["compatible_options"] for r in routes.values())
+        duplicate_routes={g:r for g,r in routes.items() if r["coverage"]=="ambiguous_group"}
+        assert set(duplicate_routes)=={101152,101153,101154,101155}
+        occurrences=[o for r in duplicate_routes.values() for o in r["occurrences"]]
+        assert len(occurrences)==8 and len({o["index"] for o in occurrences})==8
+        assert all(len({o["offset"] for o in r["occurrences"]})==2 for r in duplicate_routes.values())
+        duplicate_coverage=Counter(o["coverage"] for o in occurrences)
+        matches=sum(o["exact_physical_segment_candidate_match"] for o in occurrences)
+        print("PET_DUPLICATE_SPR_OCCURRENCES|graphics=4|occurrences=8|"+
+              "|".join(f"{k}={v}" for k,v in sorted(duplicate_coverage.items()))+
+              f"|exact_segment_matches={matches}|native_choice=0")
+        partial=[r["local"]["counts"] for r in routes.values()
+                 if r["coverage"]=="some_referenced_bitmaps_decoded"]
+        reasons=("unresolved","invalid_rd_span","invalid_rd_magic","decode_size_limit",
+                 "non_image","unsupported_flag","decode_rejected","decode_geometry_mismatch")
+        totals=Counter({k:sum(c.get(k,0) for c in partial) for k in reasons})
+        assert sum(totals.values())==sum(c["unique_bitmaps"]-c.get("strict_indexed_decoded",0) for c in partial)
+        print("PET_PARTIAL_RD_GAPS|graphics=9|"+
+              "|".join(f"{k}={v}" for k,v in sorted(totals.items())))
         current_route=routes[ref["graphic_id"]]
         assert current_route["local"]==local_sprite
         assert {tuple(o[k] for k in ("source","source_id","spr_sha256","sequence_index"))

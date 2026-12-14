@@ -140,3 +140,5 @@ jobs:
           grep -F 'PET_SAME_BUNDLE_SPRITE_CENSUS|graphics=379|' /tmp/pet-source-app.txt
           grep -E '^PET_SAME_BUNDLE_CAPTURE_JOIN\|status=[a-z_]+\|growth_reload_identity=1\|render_verified=0$' /tmp/pet-source-app.txt
           grep -E '^PET_RESOURCE_COVERAGE_ROUTES\|graphics=379\|.*\|explicit_compatible_options=379\|auto_selected=0$' /tmp/pet-source-app.txt
+          grep -E '^PET_DUPLICATE_SPR_OCCURRENCES\|graphics=4\|occurrences=8\|.*\|native_choice=0$' /tmp/pet-source-app.txt
+          grep -F 'PET_PARTIAL_RD_GAPS|graphics=9|' /tmp/pet-source-app.txt

@@ -68,6 +68,23 @@ class SpriteJoinTests(unittest.TestCase):
             obj.groups[100001][0]=({"offset":0,"anim_size":1},len(obj.spr))
             self.assertEqual(obj.coverage_class(obj.inspect(100001)),"some_referenced_bitmaps_decoded")
 
+    def test_duplicate_physical_occurrences_keep_distinct_candidates(self):
+        with TemporaryDirectory() as root:
+            obj=self.make(root)
+            import hashlib
+            a=obj.spr
+            b=struct.pack("<HHII",1,2,8,1)+struct.pack("<IhhH",7,0,0,0)
+            obj.spr=a+b
+            obj.groups[100001]=[
+                ({"index":1,"offset":0,"anim_size":1},len(a)),
+                ({"index":2,"offset":len(a),"anim_size":1},len(a+b))]
+            options=[("tw10","fixture",hashlib.sha256(b).hexdigest(),0)]
+            r=obj.coverage_routes(({(1,2,100001)},{100001:options}))[100001]
+            self.assertEqual(r["coverage"],"ambiguous_group")
+            self.assertIsNone(r["selected_resource"])
+            self.assertEqual([o["exact_physical_segment_candidate_match"] for o in r["occurrences"]],[False,True])
+            self.assertTrue(all(o["coverage"]=="all_referenced_bitmaps_decoded" for o in r["occurrences"]))
+
     def test_sentinel_is_not_an_image(self):
         with TemporaryDirectory() as root:
             obj=self.make(root,bitmap=0xffffffff)
