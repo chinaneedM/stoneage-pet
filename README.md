@@ -2,7 +2,13 @@
 
 ## 2026-12-14 · D 指令与动作首帧复审
 
-[#877 首帧接合](docs/continuity/PET-TW10-D-FRAME-JOIN-R1.md) 已验收 40 组受控样本。[#878 零值与动作中断对照](docs/continuity/PET-TW10-D-FRAME-AUDIT-R1.md) 120 组双次通过。[#879 首帧返回](docs/continuity/PET-TW10-D-RETURN-TRACE-R1.md) 120 组到达下次读取调用。[终止字节与关联对象检查](docs/continuity/PET-TW10-D-TERMINAL-AND-LINK-R1.md)区分指令续程和独立公共入口对照。按最新合并提交和对应检查判定结果。图号与方向仍由测试提供。
+[复审核验与下一步](docs/continuity/PET-TW10-D-OFFLINE-ACCEPTANCE-R1.md) · [首帧接合](docs/continuity/PET-TW10-D-FRAME-JOIN-R1.md) · [恰好归零和已有动作](docs/continuity/PET-TW10-D-FRAME-AUDIT-R1.md) · [首帧返回](docs/continuity/PET-TW10-D-RETURN-TRACE-R1.md) · [终止字节与关联对象](docs/continuity/PET-TW10-D-TERMINAL-AND-LINK-R1.md)
+
+#880 的 120 组受控 D 记录均停在首层分派表索引 1 的外层指针读取前。图号与方向仍由测试提供。可在仓库根目录离线复核 8 份派生记录，无需安装模拟器或准备原盘。
+
+```sh
+python3 -B -m unittest discover -s tests -p test_pet_tw10_d_archive.py -v
+```
 
 ## 2026-12-14 · 宠物参战与结算复审
 

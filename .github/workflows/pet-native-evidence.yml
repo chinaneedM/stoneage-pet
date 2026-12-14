@@ -11,6 +11,7 @@ on:
       - 'tools/pet_tw10_battle_selector_source.py'
       - 'tools/pet_tw10_battle_asset_join.py'
       - 'tests/test_pet_tw10_battle_selector_source.py'
+      - 'tests/test_pet_tw10_d_archive.py'
       - 'tools/pet_source_screen_query.py'
       - 'tools/verify_pet_cross_carrier_geometry.py'
       - 'tools/pet_source_url_preflight.py'
@@ -46,6 +47,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
       - run: python -m unittest discover -s tests -p test_pet_tw10_event_preview_acceptance.py -v
       - run: python -m unittest discover -s tests -p test_pet_tw10_battle_selector_source.py -v
+      - run: python -m unittest discover -s tests -p test_pet_tw10_d_archive.py -v
       - run: python -m unittest discover -s tests -p "test_pet_payout_*.py" -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_rebirth.py -v
       - run: python -m unittest discover -s tests -p test_pet_descendant_mare.py -v
