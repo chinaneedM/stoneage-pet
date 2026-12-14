@@ -435,6 +435,44 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         print("PET_MISSING_PACKAGE_INVENTORY|graphics=145|options="+str(len(missing_rows))+
             "|receipt_families="+str(len(families))+"|"+
             "|".join(f"{k}={v}" for k,v in sorted(families.items()))+"|actual_private_reads=0")
+        # Public CI exercises the real serializer, disk store, original identity
+        # projection and both playback adapters. Deliberate test pixels do not
+        # represent original art and are never used by the private replay path.
+        from tools.pet_missing_compatible_batch import replay_saved_rows
+        from io import BytesIO
+        from PIL import Image
+        class ControlledPngProvider:
+            def __init__(self,rows):
+                self.allowed={(r["graphic"],r["option"]["source_id"],
+                    r["option"]["spr_sha256"],r["option"]["sequence_index"]) for r in rows}
+                self.images=[]
+                for color in ((30,70,120,255),(80,90,130,255)):
+                    out=BytesIO()
+                    Image.new("RGBA",(2,3),color).save(out,format="PNG")
+                    self.images.append(out.getvalue())
+            def runtime_sequence(self,atlas,reference,*,source,source_id,spr_sha256,sequence_index):
+                g=reference["graphic_id"]
+                if source!="hf74" or (g,source_id,spr_sha256,sequence_index) not in self.allowed:
+                    raise ValueError("unqualified controlled option")
+                if sum(c["graphic"]==g and c["spr_sha256"]==spr_sha256
+                       for c in reference["candidates"])!=1:
+                    raise ValueError("missing exact source candidate")
+                return dict(source=source,source_id=source_id,spr_sha256=spr_sha256,
+                    sequence_index=sequence_index,graphic=g,paths=("fixture-0","fixture-1"),
+                    scope="TW85_STRICT_CANDIDATE_COLOR_SEQUENCE",
+                    original_timing_verified=False,original_palette_verified=False)
+            def read_frame(self,binding,index):
+                return self.images[index]
+        with TemporaryDirectory(prefix="pet-public-disk-witness-") as controlled_root:
+            witness=replay_saved_rows(missing_rows,atlas_data,templates,
+                ControlledPngProvider(missing_rows),controlled_root)
+        n=len(missing_rows)
+        assert witness==dict(options=n,graphics=145,frames=2*n,disk_reload=n,
+            framebuffer_equal=n,stale_refused=n,independent_slots=n,save_unchanged=n)
+        print("PET_MISSING_DISK_WITNESS|graphics=145|options="+str(n)+
+            "|disk_reload="+str(n)+"|framebuffer_equal="+str(n)+
+            "|stale_refused="+str(n)+"|independent_slots="+str(n)+
+            "|save_unchanged="+str(n)+"|synthetic_pixels=1|actual_private_reads=0")
         if missing_compatible_dir is not None:
             result=private_replay(missing_rows,atlas_data,templates,missing_compatible_dir)
             assert result["graphics"]==145 and result["options"]==len(missing_rows)
