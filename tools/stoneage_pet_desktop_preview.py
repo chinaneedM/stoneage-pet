@@ -5,6 +5,7 @@ Run with Python 3.12+ and Tk, using the owner's verified R123 ZIP locally.
 """
 import argparse
 import base64
+from copy import deepcopy
 import tkinter as tk
 
 from stoneage_pet_private_assets import R123Assets
@@ -82,6 +83,8 @@ class DesktopPreview:
         return self.assets.sequence(**args, sequence_index=index)
 
     def load(self, plan):
+        # Selection owns its nested slot binding, even if the caller reuses a dictionary.
+        plan = deepcopy(plan)
         if plan.get("scope") == SENTINEL_ONLY:
             # A real source header with no drawable frames. Check the binding
             # even though this path has no read_frame() to do that for us.
@@ -100,6 +103,7 @@ class DesktopPreview:
         preview_timing(plan, fixed_ms=self.preview_ms, tw10_tick_ms=self.tw10_tick_ms)
         photo = self._decode(plan, 0)
         self.pause()
+        self.event_trace = []
         self._show(plan, 0, photo)
         self.sequence_text.set(str(plan["sequence_index"]))
 
@@ -127,6 +131,8 @@ class DesktopPreview:
         """Explicit source preview; never a battle command or damage operation."""
         if self._event_cursor is not None or self.plan is None:
             return
+        # A refused new attempt cannot inherit a previous completion.
+        self.event_trace = []
         try:
             if not hasattr(self.assets, "event_frames"):
                 raise ValueError("no original-qualified event source")
@@ -141,13 +147,23 @@ class DesktopPreview:
             self.info.set(f"Event preview refused: {exc}")
             return
         self.pause()
-        self._event_cursor, self._event_plan = cursor, self.plan
-        self.event_trace = []
+        # The admission snapshot must never alias the mutable display plan.
+        self._event_cursor, self._event_plan = cursor, deepcopy(self.plan)
         self.timing = timing
         self._event_tick()
 
+    def _schedule(self, callback):
+        # A cancelled or already consumed callback has no authority over a new timer.
+        def dispatch():
+            if self._pending != handle:
+                return
+            self._pending = None
+            callback()
+
+        handle = self.root.after(self.timing["interval_ms"], dispatch)
+        self._pending = handle
+
     def _event_tick(self):
-        self._pending = None
         cursor, plan = self._event_cursor, self._event_plan
         if cursor is None:
             return
@@ -164,7 +180,7 @@ class DesktopPreview:
                 return
             i = event["index"]
             if event["draw"]:
-                self._show(plan, i, self._decode(plan, i))
+                self._show(self.plan, i, self._decode(plan, i))
             else:
                 self.canvas.itemconfigure(self.item, image="")
                 self._photo = None
@@ -173,19 +189,18 @@ class DesktopPreview:
             self.event_trace.append(event)
             self.info.set(self.info.get() + f" | source call {event['call']}"
                           + f" | sound event {event['sound_id']} | marker {event['marker']}")
-            self._pending = self.root.after(self.timing["interval_ms"], self._event_tick)
+            self._schedule(self._event_tick)
         except (ValueError, KeyError, OSError, tk.TclError) as exc:
-            self.pause()
+            self.clear()
             self.info.set(f"Event preview stopped: {exc}")
 
     def play(self):
         if self._event_cursor is not None:
             return
         if self.plan is not None and self.timing is not None and self._pending is None:
-            self._pending = self.root.after(self.timing["interval_ms"], self._tick)
+            self._schedule(self._tick)
 
     def _tick(self):
-        self._pending = None
         try:
             self._advance(1)
         except (ValueError, KeyError, OSError, tk.TclError) as exc:
@@ -196,11 +211,12 @@ class DesktopPreview:
     def pause(self):
         self._event_cursor = self._event_plan = None
         if self._pending is not None:
-            self.root.after_cancel(self._pending)
-            self._pending = None
+            handle, self._pending = self._pending, None
+            self.root.after_cancel(handle)
 
     def clear(self):
         self.pause()
+        self.event_trace = []
         self.canvas.itemconfigure(self.item, image="")
         self._photo = self.plan = None
         self.timing = None
