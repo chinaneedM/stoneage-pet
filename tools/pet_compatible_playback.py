@@ -9,6 +9,7 @@ from io import BytesIO
 from pathlib import Path
 
 from tools.pet_indexed_framebuffer_preview import FramebufferPlayback,rgba_png
+from tools.stoneage_pet_preview_timing import preview_timing
 
 
 @contextmanager
@@ -44,7 +45,7 @@ class CompatiblePlan:
 
 
 class CompatiblePlayback(FramebufferPlayback):
-    def __init__(self,assets,*,slot,option,policy,allow_bounded=False):
+    def __init__(self,assets,*,slot,option,policy,allow_bounded=False,tw10_tick_ms=None):
         if type(allow_bounded) is not bool:
             raise ValueError("explicit boolean bounded policy required")
         self.assets=assets
@@ -57,8 +58,21 @@ class CompatiblePlayback(FramebufferPlayback):
             raise ValueError("drawable compatible sequence requires explicit qualification")
         if b["original_timing_verified"] or b["original_palette_verified"] or not b["paths"]:
             raise ValueError("unexpected compatible sample qualification")
+        if (b["source"]=="tw10") != (b["scope"]=="FULL_TW10_SOURCE_SEQUENCE"):
+            raise ValueError("TW10 source and qualification mismatch")
+        # Keep modern fixed policy separate from the effective source-derived
+        # interval. In particular, valid user tick previews may be below 40 ms.
+        self._timing=preview_timing(b,fixed_ms=policy.interval_ms,tw10_tick_ms=tw10_tick_ms)
         plan=CompatiblePlan(tuple(b["paths"]),slot,b["source"],b["source_id"],b["scope"])
         super().__init__(assets,plan,policy)
+
+    @property
+    def interval_ms(self):
+        return self._timing["interval_ms"]
+
+    @property
+    def timing(self):
+        return dict(self._timing)
 
     def current(self):
         from PIL import Image
@@ -81,4 +95,4 @@ class CompatiblePlayback(FramebufferPlayback):
                "source_id":self.plan.source_id,"scope":self.plan.scope}
         return {"index":self.index,"event":event,"rgba":rgba,
                 "png":rgba_png(rgba,self.policy),"native_render_verified":False,
-                "native_timing_verified":False}
+                "native_timing_verified":False,"timing":self.timing}

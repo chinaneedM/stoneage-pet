@@ -44,8 +44,14 @@ class FramebufferWindow:
         self.photo=photo
         self.last_index=view["index"]
         self.displayed+=1
+        interval=self.playback.interval_ms
+        timing=view.get("timing",{})
+        clock=f"modern {interval} ms"
+        if timing.get("mode")=="TW10_R101_COUNTDOWN_USER_TICK_PREVIEW":
+            clock=(f"TW1.0 R101 {timing['source_frame_ticks']} ticks/frame"
+                   f" × chosen {timing['user_tick_ms']} ms/tick = {interval} ms (preview)")
         self.info.set(f"Frame {self.last_index+1} / {len(self.playback.plan.frames)}"
-                      f" | {view['event']['grade']} | modern {policy.interval_ms} ms")
+                      f" | {view['event']['grade']} | {clock}")
 
     def load(self):
         self.pause()
@@ -53,7 +59,7 @@ class FramebufferWindow:
 
     def _schedule(self):
         if self.pending is None and not self.closed and self.playback.playing:
-            self.pending=self.root.after(self.playback.policy.interval_ms,self._tick)
+            self.pending=self.root.after(self.playback.interval_ms,self._tick)
 
     def play(self):
         if self.closed or self.pending is not None:
@@ -69,7 +75,7 @@ class FramebufferWindow:
         if self.closed or not self.playback.playing:
             return
         try:
-            for view in self.playback.advance(self.playback.policy.interval_ms):
+            for view in self.playback.advance(self.playback.interval_ms):
                 self.show(view)
             self._schedule()
         except Exception as exc:
