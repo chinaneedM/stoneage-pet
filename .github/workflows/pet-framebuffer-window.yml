@@ -1,0 +1,20 @@
+name: PET actual desktop preview surface
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_framebuffer_window.py'
+      - 'tests/test_pet_framebuffer_window.py'
+      - '.github/workflows/pet-framebuffer-window.yml'
+permissions:
+  contents: read
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk python3-pil xvfb xauth
+      - run: PYTHONPATH=. xvfb-run -a /usr/bin/python3 tests/test_pet_framebuffer_window.py -v
