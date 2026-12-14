@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -77,6 +77,100 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                        o.type == X86_OP_MEM and o.mem.base == X86_REG_EBP and not o.mem.index and o.mem.disp >= 8})
         return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
                 "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
+
+    if create_battle_probe_only:
+        from unicorn import UC_HOOK_MEM_INVALID
+        create=5337600
+        count_global,pointer_global=33752080,33757840
+        hi,body,ins=window(create)
+        if hi!=5338000 or sha256(body).hexdigest()!="c72787911b521ad680aae2d72c7b17b24d156c54159cc06cf5c9cc075442eb34":
+            raise ValueError("create battle window changed")
+        st=static(create)
+        st["instructions"]=[row(i) for i in ins]
+        def trial_create(count,occupied):
+            cpu=Uc(UC_ARCH_X86,UC_MODE_32)
+            map_image(cpu,raw)
+            table=POOL
+            capacity=8192
+            cpu.mem_map(table,capacity)
+            cpu.mem_map(STACK,0x10000)
+            def put(a,*v):
+                cpu.mem_write(a,struct.pack("<"+"I"*len(v),*(x&0xffffffff for x in v)))
+            def get(a,n=1):
+                return struct.unpack("<"+"I"*n,cpu.mem_read(a,4*n))
+            # #813 controlled zero-record outcome, not native initializer execution.
+            # Occupancy values are explicit field-zero perturbations, not recovered active records.
+            cpu.mem_write(table,bytes(count*1096)+bytes([165])*(capacity-count*1096))
+            for index in occupied:
+                if not 0<=index<count:
+                    raise ValueError("invalid occupied fixture")
+                put(table+index*1096,1)
+            put(count_global,count)
+            put(pointer_global,table)
+            before=bytes(cpu.mem_read(table,capacity))
+            sp=STACK+0xd000
+            put(sp,STOP,0,0,0,0,0)
+            cpu.reg_write(UC_X86_REG_ESP,sp)
+            cpu.reg_write(UC_X86_REG_EFLAGS,2)
+            writes,boundary=[],[]
+            def dispatch(machine,address,size,_):
+                if address==STOP:
+                    machine.emu_stop()
+                    return
+                if not create<=address or address+size>hi:
+                    ret,*args=get(machine.reg_read(UC_X86_REG_ESP),5)
+                    boundary.append({"kind":"unadmitted_code","address":address,
+                                     "names":sorted(names.get(address,())),"return_site":ret,
+                                     "stack_args":args})
+                    machine.emu_stop()
+            def write(machine,access,address,size,value,_):
+                if STACK<=address and address+size<=STACK+0x10000:
+                    return
+                if table<=address and address+size<=table+count*1096:
+                    idx,off=divmod(address-table,1096)
+                    if off+size>1096:
+                        raise RuntimeError("cross-record write")
+                    writes.append({"record":idx,"offset":off,"size":size,
+                                   "before":int.from_bytes(machine.mem_read(address,size),"little"),
+                                   "value":value&((1<<(8*size))-1)})
+                    return
+                boundary.append({"kind":"unadmitted_write","address":address,"size":size})
+                raise RuntimeError("create battle write boundary")
+            def invalid(machine,access,address,size,value,_):
+                boundary.append({"kind":"unmapped_dependency","address":address,"size":size,
+                                 "access":access,"eip":machine.reg_read(UC_X86_REG_EIP)})
+                return False
+            cpu.hook_add(UC_HOOK_CODE,dispatch)
+            cpu.hook_add(UC_HOOK_MEM_WRITE,write)
+            cpu.hook_add(UC_HOOK_MEM_INVALID,invalid)
+            error=None
+            try:
+                cpu.emu_start(create,STOP,count=50000)
+            except Exception as exc:
+                error=type(exc).__name__+": "+str(exc)
+            after=bytes(cpu.mem_read(table,capacity))
+            if after[count*1096:]!=before[count*1096:]:
+                raise ValueError("guard changed")
+            eip=cpu.reg_read(UC_X86_REG_EIP)
+            return {"count":count,"field0_nonzero_records":occupied,"returned":eip==STOP and not boundary and error is None,
+                    "eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0],
+                    "eip":eip,"writes":writes,"boundary":boundary,"error":error,
+                    "field0_after":[get(table+i*1096)[0] for i in range(count)],
+                    "changed_records":[i for i in range(count) if before[i*1096:(i+1)*1096]!=after[i*1096:(i+1)*1096]],
+                    "record_hashes":[sha256(after[i*1096:(i+1)*1096]).hexdigest() for i in range(count)],
+                    "guard_unchanged":True}
+        cases={}
+        for count,occupied in ((0,[]),(1,[]),(1,[0]),(2,[]),(2,[0]),(2,[1]),(2,[0,1]),
+                               (4,[]),(4,[0,1]),(4,[0,1,2]),(4,[0,1,2,3])):
+            cases[f"{count}:"+",".join(map(str,occupied))]=trial_create(count,occupied)
+        return {"schema":"stoneage.pet.recovered25.native_create_battle_preflight.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "prior_clear_sha256":"44a901325359b6dad4c221b7dfddd65aec02457bafb62a370e98fae218e83556",
+                "static":st,"cases":cases,"case_count":len(cases),
+                "controlled_zero_table":True,"original_initializer_verified":False,
+                "automatic_entry_verified":False,"original_formation_verified":False,
+                "native_action_code":None,"official_closures":0,"npc_locked":True,
+                "scope":"Original BATTLE_CreateBattle code on explicitly controlled zero table with field-zero perturbations; all helpers stop, no creation or live participation claimed without completed evidence."}
 
     if initializer_probe_only or initializer_clear_only:
         from unicorn import UC_HOOK_MEM_INVALID
@@ -630,5 +724,6 @@ if __name__=="__main__":
     modes.add_argument("--table-screen-only",action="store_true")
     modes.add_argument("--initializer-probe-only",action="store_true")
     modes.add_argument("--initializer-clear-only",action="store_true")
+    modes.add_argument("--create-battle-probe-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only),sort_keys=True))
