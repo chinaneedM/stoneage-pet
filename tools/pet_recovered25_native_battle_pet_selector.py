@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -78,7 +78,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         return {"start":lo,"end":hi,"sha256":sha256(body).hexdigest(),"calls":edges,
                 "positive_ebp_refs":refs,"returns":[i.address for i in ins if i.mnemonic.startswith("ret")]}
 
-    if create_battle_probe_only:
+    if create_battle_probe_only or battle_cursor_probe_only:
         from unicorn import UC_HOOK_MEM_INVALID
         create=5337600
         count_global,pointer_global=33752080,33757840
@@ -87,7 +87,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             raise ValueError("create battle window changed")
         st=static(create)
         st["instructions"]=[row(i) for i in ins]
-        def trial_create(count,occupied):
+        def trial_create(count,occupied,*,cursor=None,initial_counter=0):
             cpu=Uc(UC_ARCH_X86,UC_MODE_32)
             map_image(cpu,raw)
             table=POOL
@@ -107,12 +107,19 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 put(table+index*1096,1)
             put(count_global,count)
             put(pointer_global,table)
+            cursor_global,counter_global=6408368,6408352
+            if cursor is not None:
+                if not 0<=cursor<=count+1:
+                    raise ValueError("invalid explicit cursor fixture")
+                put(cursor_global,cursor)
+                put(counter_global,initial_counter)
             before=bytes(cpu.mem_read(table,capacity))
             sp=STACK+0xd000
             put(sp,STOP,0,0,0,0,0)
             cpu.reg_write(UC_X86_REG_ESP,sp)
             cpu.reg_write(UC_X86_REG_EFLAGS,2)
             writes,boundary=[],[]
+            global_writes=[]
             def dispatch(machine,address,size,_):
                 if address==STOP:
                     machine.emu_stop()
@@ -125,6 +132,14 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                     machine.emu_stop()
             def write(machine,access,address,size,value,_):
                 if STACK<=address and address+size<=STACK+0x10000:
+                    return
+                if cursor is not None and address in (cursor_global,counter_global):
+                    site=machine.reg_read(UC_X86_REG_EIP)
+                    expected_site={cursor_global:5337701,counter_global:5337966}[address]
+                    if size!=4 or site!=expected_site:
+                        raise RuntimeError("unexpected cursor/counter write")
+                    global_writes.append({"address":address,"site":site,"before":get(address)[0],
+                                          "value":value&0xffffffff})
                     return
                 if table<=address and address+size<=table+count*1096:
                     idx,off=divmod(address-table,1096)
@@ -152,13 +167,37 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             if after[count*1096:]!=before[count*1096:]:
                 raise ValueError("guard changed")
             eip=cpu.reg_read(UC_X86_REG_EIP)
-            return {"count":count,"field0_nonzero_records":occupied,"returned":eip==STOP and not boundary and error is None,
+            result={"count":count,"field0_nonzero_records":occupied,"returned":eip==STOP and not boundary and error is None,
                     "eax":struct.unpack("<i",struct.pack("<I",cpu.reg_read(UC_X86_REG_EAX)))[0],
                     "eip":eip,"writes":writes,"boundary":boundary,"error":error,
                     "field0_after":[get(table+i*1096)[0] for i in range(count)],
                     "changed_records":[i for i in range(count) if before[i*1096:(i+1)*1096]!=after[i*1096:(i+1)*1096]],
                     "record_hashes":[sha256(after[i*1096:(i+1)*1096]).hexdigest() for i in range(count)],
                     "guard_unchanged":True}
+            if cursor is not None:
+                result.update(cursor_before=cursor,cursor_after=get(cursor_global)[0],
+                              counter_before=initial_counter,counter_after=get(counter_global)[0],
+                              global_writes=global_writes)
+            return result
+        if battle_cursor_probe_only:
+            cases={}
+            for count,occupied,cursor,counter in (
+                (0,[],0,0),(1,[],0,0),(1,[],1,0),(1,[0],0,1),
+                (2,[],0,0),(2,[],1,0),(2,[],2,0),(2,[0],0,1),
+                (2,[1],1,1),(2,[0,1],1,2),(4,[],0,0),(4,[],3,0),
+                (4,[],4,0),(4,[],5,0),(4,[0,1],0,2),
+                (4,[2,3],2,2),(4,[0,1,2],1,3),(4,[0,2,3],3,3),
+                (4,[0,1,2,3],3,4)):
+                key=f"{count}:{','.join(map(str,occupied))}:{cursor}:{counter}"
+                cases[key]=trial_create(count,occupied,cursor=cursor,initial_counter=counter)
+            return {"schema":"stoneage.pet.recovered25.native_battle_cursor.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_create_sha256":"5408ff31db7a120413b6feeccff27f8b79a1aa75ce5c18b6bcb80ce771bd1fe5",
+                    "static":st,"cases":cases,"case_count":len(cases),
+                    "controlled_zero_table":True,"original_initializer_verified":False,
+                    "automatic_entry_verified":False,"original_formation_verified":False,
+                    "native_action_code":None,"official_closures":0,"npc_locked":True,
+                    "scope":"Original BATTLE_CreateBattle with controlled initial table and cursor/counter fixtures; only two exact global write sites admitted, every record write bounded. Numeric fields retained without names; no participant placement or natural live battle."}
         cases={}
         for count,occupied in ((0,[]),(1,[]),(1,[0]),(2,[]),(2,[0]),(2,[1]),(2,[0,1]),
                                (4,[]),(4,[0,1]),(4,[0,1,2]),(4,[0,1,2,3])):
@@ -725,5 +764,6 @@ if __name__=="__main__":
     modes.add_argument("--initializer-probe-only",action="store_true")
     modes.add_argument("--initializer-clear-only",action="store_true")
     modes.add_argument("--create-battle-probe-only",action="store_true")
+    modes.add_argument("--battle-cursor-probe-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only),sort_keys=True))
