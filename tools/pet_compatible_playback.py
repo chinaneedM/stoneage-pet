@@ -5,11 +5,13 @@ The stored PNG color is a source preview, not an original scene palette.
 """
 from contextlib import contextmanager,ExitStack
 from dataclasses import dataclass
+from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
 
 from tools.pet_indexed_framebuffer_preview import FramebufferPlayback,rgba_png
 from tools.stoneage_pet_preview_timing import preview_timing
+from tools.pet_tw10_attack_preview import attack_plan,source_events
 
 
 @contextmanager
@@ -65,6 +67,97 @@ class CompatiblePlayback(FramebufferPlayback):
         self._timing=preview_timing(b,fixed_ms=policy.interval_ms,tw10_tick_ms=tw10_tick_ms)
         plan=CompatiblePlan(tuple(b["paths"]),slot,b["source"],b["source_id"],b["scope"])
         super().__init__(assets,plan,policy)
+        self._attack_events=None
+        self._attack_binding=None
+        self._attack_trace=[]
+        self.attack_completed=False
+
+    @property
+    def attack_available(self):
+        return attack_plan(self.binding) and callable(getattr(self.assets,"event_frames",None))
+
+    @property
+    def attack_trace(self):
+        return deepcopy(self._attack_trace)
+
+    def _check_attack(self):
+        if self.binding!=self._attack_binding or source_events(self.assets,self.binding)!=self._attack_events:
+            raise ValueError("attack source binding changed")
+
+    def _attack_view(self,view,event):
+        return {**view,"attack_event":deepcopy(event),"native_action_mapping_verified":False}
+
+    def play_attack_once(self):
+        """Explicit source attack preview, with no game command or side effects."""
+        self.pause()
+        self._attack_trace=[]
+        self.attack_completed=False
+        old=self.index
+        try:
+            events=source_events(self.assets,self.binding)
+            self.index=0
+            view=self.current()
+        except Exception:
+            self.index=old
+            raise
+        self._attack_binding=deepcopy(self.binding)
+        self._attack_events=events
+        self._attack_trace=[deepcopy(events[0])]
+        self.elapsed=0
+        self.playing=True
+        return self._attack_view(view,events[0])
+
+    def play(self):
+        self.pause()
+        self._attack_trace=[]
+        self.attack_completed=False
+        return super().play()
+
+    def pause(self):
+        super().pause()
+        self._attack_events=None
+        self._attack_binding=None
+
+    def step(self,delta=1):
+        self.pause()
+        self._attack_trace=[]
+        self.attack_completed=False
+        return super().step(delta)
+
+    def advance(self,elapsed_ms):
+        if self._attack_events is None:
+            return super().advance(elapsed_ms)
+        if type(elapsed_ms) is not int or elapsed_ms<0:
+            raise ValueError("invalid elapsed preview time")
+        n,remainder=divmod(self.elapsed+elapsed_ms,self.interval_ms)
+        remaining=len(self._attack_events)-len(self._attack_trace)
+        n=min(n,remaining)
+        if n*self.policy.width*self.policy.height*9>64*1024*1024:
+            raise ValueError("bounded preview advance exceeded")
+        previous=self.index
+        views=[]
+        emitted=[]
+        complete=False
+        try:
+            self._check_attack()
+            for event in self._attack_events[len(self._attack_trace):len(self._attack_trace)+n]:
+                if event["kind"]=="complete":
+                    complete=True
+                else:
+                    self.index=event["index"]
+                    views.append(self._attack_view(self.current(),event))
+                emitted.append(deepcopy(event))
+        except Exception:
+            self.index=previous
+            self.pause()
+            raise
+        self._attack_trace.extend(emitted)
+        self.elapsed=remainder
+        if complete:
+            self.attack_completed=True
+            self.pause()
+            self.elapsed=0
+        return tuple(views)
 
     @property
     def interval_ms(self):

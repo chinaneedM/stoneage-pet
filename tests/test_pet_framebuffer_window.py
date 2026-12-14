@@ -96,6 +96,66 @@ class WindowTests(unittest.TestCase):
         finally:
             window.close()
 
+    def test_actual_one_shot_attack_window(self):
+        from tools.pet_compatible_playback import CompatiblePlayback
+        from tools.pet_indexed_framebuffer_preview import PreviewPolicy,grayscale_table
+        from tools.pet_tw10_attack_preview import SOURCE_ID,SPR_SHA
+        class Assets:
+            def sequence_for_slot(self,*,slot,**option):
+                return dict(option,graphic=100297,scope="FULL_TW10_SOURCE_SEQUENCE",
+                    action=0,direction=0,duration_raw=800,paths=tuple(range(8)),
+                    original_timing_verified=False,original_palette_verified=False)
+            def event_frames(self,plan):
+                return tuple((100+i,0,0,{3:1,4:78,5:10000}.get(i,0)) for i in range(8))
+            def read_frame(self,binding,index):
+                raw=io.BytesIO()
+                Image.new("RGBA",(32,24),(30+index,60,120,255)).save(raw,format="PNG")
+                return raw.getvalue()
+        root=tk.Tk()
+        root.geometry("+20+20")
+        play=CompatiblePlayback(Assets(),slot=0,option=dict(source="tw10",source_id=SOURCE_ID,
+            spr_sha256=SPR_SHA,sequence_index=0),policy=PreviewPolicy(32,24,grayscale_table(),0,False,100),
+            tw10_tick_ms=2)
+        checked=[]
+        class CheckedWindow(FramebufferWindow):
+            def show(self,view):
+                super().show(view)
+                if "attack_event" in view:
+                    root.update_idletasks()
+                    x,y=self.canvas.winfo_rootx(),self.canvas.winfo_rooty()
+                    actual=ImageGrab.grab(bbox=(x,y,x+32,y+24)).convert("RGB")
+                    expected=Image.new("RGB",(32,24),(30+view["index"],60,120))
+                    if ImageChops.difference(actual,expected).getbbox() is not None:
+                        raise AssertionError("attack window pixel mismatch")
+                    checked.append(view["index"])
+        window=CheckedWindow(root,play)
+        root.update()
+        try:
+            window.load()
+            window.attack_button.invoke()
+            pending=window.pending
+            window.attack_button.invoke()
+            self.assertEqual(window.pending,pending)
+            end=time.monotonic()+3
+            while not play.attack_completed and window.error is None and time.monotonic()<end:
+                root.update()
+                time.sleep(.002)
+            self.assertIsNone(window.error)
+            self.assertTrue(play.attack_completed)
+            self.assertEqual(checked,list(range(8)))
+            self.assertEqual(window.last_index,7)
+            self.assertIsNone(window.pending)
+            self.assertIn("source complete at call 49",window.info.get())
+            self.assertEqual(len(play.attack_trace),9)
+            window.attack_button.invoke()
+            window.pause()
+            root.update()
+            self.assertIsNone(window.pending)
+            self.assertFalse(play.attack_completed)
+            self.assertEqual(len(play.attack_trace),1)
+        finally:
+            window.close()
+
     def test_actual_window_pixels_and_scheduler(self):
         root=tk.Tk()
         root.geometry("+20+20")

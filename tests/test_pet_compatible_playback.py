@@ -101,6 +101,65 @@ class CompatibleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"qualification mismatch"):
                 self.make(assets,allow_bounded=True)
 
+    def test_one_shot_attack_events_and_revocation(self):
+        from tools.pet_tw10_attack_preview import SOURCE_ID,SPR_SHA
+        class AttackAssets(FixtureProvider):
+            def sequence_for_slot(self,*,slot,**option):
+                return dict(option,graphic=100297,scope="FULL_TW10_SOURCE_SEQUENCE",
+                    action=0,direction=option["sequence_index"]//7,duration_raw=800,
+                    paths=tuple(range(8)),original_palette_verified=False,original_timing_verified=False)
+            def event_frames(self,plan):
+                if self.stale:
+                    raise ValueError("stale")
+                return tuple((100+i,0,0,{3:1,4:78,5:10000}.get(i,0)) for i in range(8))
+        assets=AttackAssets()
+        option=dict(source="tw10",source_id=SOURCE_ID,spr_sha256=SPR_SHA,sequence_index=49)
+        play=CompatiblePlayback(assets,slot=0,option=option,
+            policy=PreviewPolicy(2,2,grayscale_table(),0,False,100),tw10_tick_ms=2)
+        self.assertTrue(play.attack_available)
+        self.assertEqual(play.interval_ms,12)
+        first=play.play_attack_once()
+        self.assertEqual(first["attack_event"]["call"],1)
+        self.assertFalse(first["native_action_mapping_verified"])
+        self.assertEqual(play.advance(11),())
+        views=play.advance(73)
+        self.assertEqual([v["index"] for v in views],list(range(1,8)))
+        self.assertEqual([(v["index"],v["attack_event"]["sound_id"]) for v in views
+            if v["attack_event"]["sound_id"] is not None],[(3,1),(4,78)])
+        self.assertEqual(views[4]["attack_event"]["marker"],10000)
+        self.assertFalse(play.attack_completed)
+        self.assertEqual(play.advance(12),())
+        self.assertTrue(play.attack_completed)
+        self.assertFalse(play.playing)
+        self.assertEqual(play.index,7)
+        self.assertEqual(play.attack_trace[-1],{"kind":"complete","call":49})
+        trace=play.attack_trace
+        trace[0]["call"]=999
+        self.assertEqual(play.attack_trace[0]["call"],1)
+        self.assertEqual(play.advance(1000),())
+        play.play_attack_once()
+        play.pause()
+        self.assertEqual(play.advance(100),())
+        self.assertFalse(play.attack_completed)
+        self.assertEqual(len(play.attack_trace),1)
+        play.play_attack_once()
+        assets.stale=True
+        with self.assertRaisesRegex(ValueError,"stale"):
+            play.advance(12)
+        self.assertEqual(play.index,0)
+        self.assertFalse(play.playing)
+        self.assertEqual(len(play.attack_trace),1)
+        assets.stale=False
+        play.binding["sequence_index"]=1
+        with self.assertRaisesRegex(ValueError,"qualified"):
+            play.play_attack_once()
+        self.assertEqual(play.attack_trace,[])
+        self.assertFalse(play.attack_completed)
+        fixed=self.make(FixtureProvider())
+        self.assertFalse(fixed.attack_available)
+        with self.assertRaisesRegex(ValueError,"qualified"):
+            fixed.play_attack_once()
+
     def test_no_owner_package(self):
         with compatible_providers(None) as providers:
             self.assertEqual(providers,{})
