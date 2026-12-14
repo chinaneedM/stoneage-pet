@@ -828,6 +828,72 @@ jobs:
           name: pet-entry-property-compat
           path: /tmp/derived/pet-entry-property-compat.json
           if-no-files-found: ignore
+      - name: Archive native import boundary and probe original function table
+        run: |
+          set -euo pipefail
+          test "$(git hash-object evidence/source-screen/recovered25-native-entry-import-boundary-r1.json)" = be92846051bf0b34bb055b38d64ed8044ed16744
+          cmp evidence/source-screen/recovered25-native-entry-import-boundary-r1.json /tmp/derived/pet-native-entry-property-copy.json
+          test "$(sha256sum /tmp/derived/pet-entry-property-compat.json | awk '{print $1}')" = b7df0017c5f92795aab3e78688ccac0ee98a01561d41dfb3edc39b4bbe801700
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw=Path('/tmp/derived/pet-entry-property-compat.json').read_bytes()
+          enc=base64.b64encode(raw).decode('ascii')
+          for i in range(0,len(enc),768):
+              print('PET_ENTRY_COMPAT_ARCHIVE',i//768,enc[i:i+768])
+          PY
+          mapfile -d '' files < <(find /tmp/sa25/out -type f -iname gmsv.exe -print0)
+          test "${#files[@]}" = 1
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/.shared-governance"
+          "$RUNNER_TEMP/item-pool/bin/python" -m tools.pet_recovered25_native_battle_pet_selector --archive /tmp/sa25/bundle.rar --exe "${files[0]}" --entry-functable-only >/tmp/derived/pet-entry-functable.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/derived')
+          old=json.loads((p/'pet-entry-property-compat.json').read_bytes())
+          new=json.loads((p/'pet-entry-functable.json').read_bytes())
+          assert old['cases'].keys()==new['cases'].keys() and new['case_count']==32
+          assert not new['automatic_entry_verified'] and not new['original_formation_verified'] and not new['original_crt_executed']
+          entered=finished=status_returned=0
+          seed=new['table_seed']
+          assert len(seed)==len(set(seed))==19
+          for k,a in old['cases'].items():
+              b=new['cases'][k]
+              assert b['guard_unchanged'] and b['pool_write_replay_verified'],k
+              assert not b['error'],(k,b['error'],b['boundary'])
+              for f in ('record_before_sha256','record_after_sha256','record_writes','writes','flag_writes','dirty_work_after','dirty_flag_after','pointer_returns','copy_calls','copy_writes','copy_returns','compat_calls','property_after_hex'):
+                  assert b[f]==a[f],(k,f)
+              slots=seed.copy()
+              for i,x in enumerate(b['table_writes']):
+                  assert x=={'actor':2,'offset':9304+4*i,'size':4,'site':4388068,'before':seed[i],'value':0},(k,x)
+                  slots[i]=0
+              assert slots==b['table_after'],k
+              if a['copy_calls']:
+                  entered+=1
+                  assert b['table_calls']==[{'return_site':5335633,'actor':2}],k
+                  assert b['lookup_calls'] and len(b['lookup_calls'])<=19,k
+                  assert b['lookup_calls']==[{'return_site':4388061,'slot':i,'source_offset':7444+32*i} for i in range(len(b['lookup_calls']))],k
+                  assert b['lookup_returns']==[{'site':4388061,'value':0}]*len(b['lookup_returns']),k
+                  assert b['boundary'] and b['boundary']!=a['boundary'],k
+                  if b['table_returns']:
+                      finished+=1
+                      assert b['table_returns']==[{'site':5335633,'slots':19}] and slots==[0]*19,k
+                  if b['status_returns']:
+                      status_returned+=1
+                      assert b['table_returns'] and b['boundary']==[{'kind':'verified_status_return_stop','address':5341061}],k
+              else:
+                  assert not b['table_calls'] and not b['table_returns'] and not b['lookup_calls'] and not b['lookup_returns'] and not b['table_writes'],k
+                  assert slots==seed and b['boundary']==a['boundary'] and b['returned']==a['returned'],k
+              print(k,'lookup calls',len(b['lookup_calls']),'writes',len(b['table_writes']),'table returns',b['table_returns'],'status returns',b['status_returns'],'boundary',b['boundary'])
+          assert entered==10
+          print('original function-table returns',finished,'status returns',status_returned,'of',entered,'admitted calls')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pet-entry-functable
+          path: /tmp/derived/pet-entry-functable.json
+          if-no-files-found: ignore
       - name: Verify archived screen and retain first selector attempt
         if: success() || failure()
         run: |

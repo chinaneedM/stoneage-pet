@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False, entry_functable_only=False):
+    entry_property_compat_only = entry_property_compat_only or entry_functable_only
     entry_property_copy_only = entry_property_copy_only or entry_property_compat_only
     entry_property_only = entry_property_only or entry_property_copy_only
     entry_dirty_status_only = entry_dirty_status_only or entry_property_only
@@ -642,6 +643,22 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 raise ValueError("accepted import thunk differs")
         for address,code in adapter_code.items():
             windows.append((address,address+len(code)))
+    if entry_functable_only:
+        lookup_address=4290544
+        table_static=dependency_static[str(functable_address)]
+        if table_static["sha256"]!="a58f45c04cbc2e4e1047f4aa99cec11bce09305f0603ddbbb014b653f68419b0":
+            raise ValueError("accepted function-table window differs")
+        if "getFunctionPointerFromName" not in names[lookup_address] or not any(
+                e["target"]==lookup_address and e["return_site"]==4388061 for e in table_static["calls"]):
+            raise ValueError("lookup dependency differs")
+        for addr in (functable_address,lookup_address):
+            hi,body,ins=window(addr)
+            windows.append((addr,hi))
+            admitted_entries.add(addr)
+        lookup_static=static(lookup_address)
+        lookup_static["instructions"]=[row(i) for i in window(lookup_address)[2]]
+        # Sentinels are inert fixture data, never invoked as function pointers.
+        table_seed=[0x13570000+i for i in range(19)]
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -740,6 +757,8 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             cpu.mem_write(pet+1213,b"\x81")
         if entry_property_only:
             cpu.mem_write(pet+8020,property_seed)
+        if entry_functable_only:
+            put(pet+9304,*table_seed)
         before = bytes(cpu.mem_read(POOL,pool_bytes))
 
         external_reads, seen_reads = [], set()
@@ -754,8 +773,24 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         active_copy=False
         length_calls,length_returns,tail_calls=[],[],[]
         compat_calls=[]
+        table_calls,table_returns,lookup_calls,lookup_returns,table_writes=[],[],[],[],[]
+        active_table=False
         def dispatch(machine,address,size,_):
-            nonlocal active_setter, active_flag, active_status, active_copy
+            nonlocal active_setter, active_flag, active_status, active_copy, active_table
+            if entry_functable_only and active_table and address==4388061:
+                value=machine.reg_read(UC_X86_REG_EAX)
+                if len(lookup_calls)!=len(lookup_returns)+1 or value!=0:
+                    boundary.append({"kind":"unadmitted_lookup_result","address":address,"value":value})
+                    machine.emu_stop()
+                    return
+                lookup_returns.append({"site":address,"value":value})
+            if entry_functable_only and active_table and address==5335633:
+                active_table=False
+                if len(table_writes)!=19 or get(pet+9304,19)!=(0,)*19:
+                    boundary.append({"kind":"incomplete_function_table_return","address":address})
+                    machine.emu_stop()
+                    return
+                table_returns.append({"site":address,"slots":19})
             if entry_property_copy_only and active_copy and address==4219592 and length_calls:
                 n=machine.reg_read(UC_X86_REG_EAX)
                 if n!=0 or length_returns:
@@ -781,6 +816,10 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             if entry_status_only and active_status and address == 5341061:
                 active_status=False
                 status_returns.append({"site":address,"work_writes":len(writes),"flag_writes":len(flag_writes)})
+                if entry_functable_only:
+                    boundary.append({"kind":"verified_status_return_stop","address":address})
+                    machine.emu_stop()
+                    return
             if entry_flag_only and active_flag is not None and address == active_flag["return_site"]:
                 active_flag = None
             if entry_work_only and active_setter is not None and address == active_setter["return_site"]:
@@ -810,6 +849,27 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 active_setter={"return_site":ret,"actor":actor,"field":field,"value":value,
                                "offset":work+field*4}
                 work_calls.append(dict(active_setter))
+            elif entry_functable_only and address==functable_address:
+                ret,actor=get(machine.reg_read(UC_X86_REG_ESP),2)
+                if (not active_status or active_table or table_calls or not copy_returns
+                        or ret!=5335633 or actor!=PET):
+                    boundary.append({"kind":"unadmitted_table_arguments","address":address,
+                                     "return_site":ret,"actor":actor})
+                    machine.emu_stop()
+                    return
+                active_table=True
+                table_calls.append({"return_site":ret,"actor":actor})
+            elif entry_functable_only and address==lookup_address:
+                ret,source=get(machine.reg_read(UC_X86_REG_ESP),2)
+                slot=len(lookup_calls)
+                if (not active_table or ret!=4388061 or not 0<=slot<19
+                        or len(table_writes)!=slot or len(lookup_returns)!=slot
+                        or source!=pet+7444+32*slot or bytes(machine.mem_read(source,1))!=b"\x00"):
+                    boundary.append({"kind":"unadmitted_lookup_arguments","address":address,
+                                     "return_site":ret,"source":source,"slot":slot})
+                    machine.emu_stop()
+                    return
+                lookup_calls.append({"return_site":ret,"slot":slot,"source_offset":source-pet})
             elif entry_property_compat_only and address in adapter_code:
                 sp=machine.reg_read(UC_X86_REG_ESP)
                 if address==adapter_base:
@@ -915,6 +975,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 record_writes.append({"offset":address-table,"size":size,"site":machine.reg_read(UC_X86_REG_EIP),
                                       "before":int.from_bytes(machine.mem_read(address,size),"little"),
                                       "value":value&((1<<(8*size))-1)})
+                return
+            if entry_functable_only and active_table and POOL <= address and address+size <= POOL+pool_bytes:
+                slot=len(table_writes)
+                if (not 0<=slot<19 or address!=pet+9304+4*slot or size!=4 or value!=0
+                        or len(lookup_returns)!=slot+1 or machine.reg_read(UC_X86_REG_EIP)!=4388068
+                        or get(address)[0]!=table_seed[slot]):
+                    boundary.append({"kind":"unadmitted_table_write","address":address,"size":size,"value":value})
+                    raise RuntimeError("function table write boundary")
+                table_writes.append({"actor":PET,"offset":address-pet,"size":4,"site":4388068,
+                                     "before":get(address)[0],"value":0})
                 return
             if entry_property_only and active_copy and POOL <= address and address+size <= POOL+pool_bytes:
                 if not pet+8020<=address<address+size<=pet+8052 or value!=0:
@@ -1031,6 +1101,16 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 if get(length_iat)[0]!=adapter_base or get(copy_iat)[0]!=adapter_base+16:
                     raise ValueError("compat IAT changed")
                 result.update(compat_calls=compat_calls,original_iat=original_iat)
+            if entry_functable_only:
+                for change in table_writes:
+                    pos=change["actor"]*stride+change["offset"]
+                    size=change["size"]
+                    if int.from_bytes(expected[pos:pos+size],"little")!=change["before"]:
+                        raise ValueError("function table before value mismatch")
+                    expected[pos:pos+size]=change["value"].to_bytes(size,"little")
+                result.update(table_calls=table_calls,table_returns=table_returns,
+                              lookup_calls=lookup_calls,lookup_returns=lookup_returns,
+                              table_writes=table_writes,table_after=list(get(pet+9304,19)))
             if expected!=pool_after:
                 raise ValueError("character write replay mismatch")
             result.update(work_setter_calls=work_calls,pool_before_sha256=sha256(before).hexdigest(),
@@ -1066,6 +1146,17 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_functable_only:
+            return {"schema":"stoneage.pet.recovered25.entry_functable.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_compat_sha256":"b7df0017c5f92795aab3e78688ccac0ee98a01561d41dfb3edc39b4bbe801700",
+                    "cases":probes,"case_count":len(probes),"lookup_static":lookup_static,
+                    "table_static_sha256":table_static["sha256"],"table_seed":table_seed,
+                    "table_offset":9304,"property_seed_hex":property_seed.hex(),"property_offset":8020,
+                    "work_offset":work,"stride":stride,"automatic_entry_verified":False,
+                    "original_formation_verified":False,"original_crt_executed":False,
+                    "official_closures":0,"npc_locked":True,
+                    "scope":"Original table construction and name lookup on empty-name fixture after explicit CRT compatibility; only zero lookup returns and ordered actor-local writes admitted. Stop on unknown dependency or first enclosing status return. No nonempty callback or full entry claim."}
         if entry_property_compat_only:
             return {"schema":"stoneage.pet.recovered25.entry_property_compat.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -1223,5 +1314,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-property-only",action="store_true")
     modes.add_argument("--entry-property-copy-only",action="store_true")
     modes.add_argument("--entry-property-compat-only",action="store_true")
+    modes.add_argument("--entry-functable-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only,entry_functable_only=a.entry_functable_only),sort_keys=True))
