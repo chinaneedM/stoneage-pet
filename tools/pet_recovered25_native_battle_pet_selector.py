@@ -25,7 +25,7 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False):
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_EBP
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
@@ -151,6 +151,18 @@ def derive(archive, executable, *, entry_screen_only=False):
     for a in sorted(admitted_entries):
         hi, _, _ = window(a)
         windows.append((a, hi))
+    entry, ride, downstream = 5347328, 5439712, 5339888
+    if entry_probe_only:
+        for address, name, digest in (
+            (entry, "BATTLE_PetDefaultEntry", "237aa43db888874efcc0d9ccbf62a08e8483cdd195ec8e4237e699b5b24a095c"),
+            (ride, "BATTLE_getRidePet", "cc7911b03f1df73d950a7c4e8a303d986375a0d0f003013183c4624b4cd90013"),
+        ):
+            hi, body, _ = window(address)
+            if name not in names[address] or sha256(body).hexdigest() != digest:
+                raise ValueError("native probe window changed: " + name)
+            windows.append((address, hi))
+        if "BATTLE_NewEntry" not in names[downstream]:
+            raise ValueError("wrong downstream boundary")
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -158,7 +170,7 @@ def derive(archive, executable, *, entry_screen_only=False):
 
     assert selector["positive_ebp_refs"] == [8, 12], "selector ABI not two arguments"
 
-    def trial(slot, seed, owned, battle):
+    def trial(slot, seed, owned, battle, *, probe=None, field10=1, owner54=1, ride_slot=-1, other_slot=None):
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         map_image(cpu, raw)
         cpu.mem_map(POOL, (pool_bytes+4095)&~4095)
@@ -179,8 +191,24 @@ def derive(archive, executable, *, entry_screen_only=False):
         put(owner+work,battle)
         put(owner+4+FIELD*4,seed)
         put(owner+ROSTER,*[PET if owned and i==slot else -1 for i in range(5)])
+        if probe is not None:
+            put(owner+4+54*4,owner54)
+            put(owner+4+87*4,ride_slot)
+            put(pet+4+10*4,field10)
+            if other_slot is not None:
+                if other_slot == slot:
+                    raise ValueError("fixture slots overlap")
+                other = POOL + 3*stride
+                put(other,1)
+                put(other+4,1)
+                put(other+4+10*4,field10)
+                put(owner+ROSTER+other_slot*4,3)
         sp = STACK+0xD000
         put(sp,STOP,OWNER,slot,-1,-1,-1)
+        if probe == "entry":
+            # The two trailing arguments are explicit sentinels; their original
+            # meanings and formation mapping are not asserted by this probe.
+            put(sp,STOP,OWNER,41,42,-1,-1)
         cpu.reg_write(UC_X86_REG_ESP,sp)
         cpu.reg_write(UC_X86_REG_EFLAGS,2)
         accesses, writes, boundary = [], [], []
@@ -188,6 +216,12 @@ def derive(archive, executable, *, entry_screen_only=False):
 
         def dispatch(machine,address,size,_):
             if address == STOP:
+                machine.emu_stop()
+                return
+            if probe == "entry" and address == downstream:
+                ret,*args=get(machine.reg_read(UC_X86_REG_ESP),4)
+                boundary.append({"kind":"downstream_entry_not_executed","address":address,
+                                 "return_site":ret,"stack_args":args})
                 machine.emu_stop()
                 return
             if address in admitted_entries:
@@ -203,7 +237,7 @@ def derive(archive, executable, *, entry_screen_only=False):
         def write(machine,access,address,size,value,_):
             if POOL <= address and address+size <= POOL+pool_bytes:
                 actor, offset=divmod(address-POOL,stride)
-                if actor in (OWNER,PET) and size==4:
+                if (actor in (OWNER,PET) or (probe is not None and actor==3)) and size==4:
                     signed=struct.unpack("<i",struct.pack("<I",value&0xffffffff))[0]
                     writes.append([actor,offset,get(address)[0],signed])
                     return
@@ -216,7 +250,7 @@ def derive(archive, executable, *, entry_screen_only=False):
         cpu.hook_add(UC_HOOK_MEM_WRITE,write)
         error=None
         try:
-            cpu.emu_start(SELECTOR,STOP,count=20000)
+            cpu.emu_start(entry if probe == 'entry' else ride if probe == 'ride' else SELECTOR,STOP,count=20000)
         except Exception as exc:
             error=type(exc).__name__+": "+str(exc)
         eip=cpu.reg_read(UC_X86_REG_EIP)
@@ -230,6 +264,30 @@ def derive(archive, executable, *, entry_screen_only=False):
                 "owner_field23_after":get(owner+4+FIELD*4)[0],
                 "owner_roster":list(get(owner+ROSTER,5)),
                 "pool_changed":before!=bytes(cpu.mem_read(POOL,pool_bytes))}
+
+    if entry_probe_only:
+        probes = {}
+        for slot in range(5):
+            for value in (-1,0,1):
+                probes[f"entry:{slot}:field10:{value}"] = trial(slot,slot,True,0,probe="entry",field10=value)
+            probes[f"entry:missing:{slot}"] = trial(slot,slot,False,0,probe="entry")
+        probes["entry:clear"] = trial(-1,-1,False,0,probe="entry")
+        probes["entry:distinct_ride"] = trial(4,4,True,0,probe="entry",ride_slot=0,other_slot=0)
+        for slot in range(5):
+            for owner54 in (0,1,2):
+                # Different default and mounted identities when both are present.
+                other=(slot+1)%5
+                probes[f"ride:{slot}:field54:{owner54}"] = trial(slot,other,True,0,probe="ride",owner54=owner54,ride_slot=slot,other_slot=other)
+            probes[f"ride:missing:{slot}"] = trial(slot,-1,False,0,probe="ride",ride_slot=slot)
+        probes["ride:clear"] = trial(-1,-1,False,0,probe="ride",ride_slot=-1)
+        return {"schema":"stoneage.pet.recovered25.native_entry_boundary.r1",
+                "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                "prior_screen_sha256":"9fcbd672f4b2b1ca5f7fbb7cc02ba3086cf8018c6609718033961997e40f1326",
+                "cases":probes,"case_count":len(probes),
+                "automatic_entry_verified":False,"original_formation_verified":False,
+                "source_field_name_verified":False,"native_action_code":None,
+                "official_closures":0,"npc_locked":True,
+                "scope":"Isolated original entry/ride functions and admitted original helpers; explicit fixture values; downstream battle entry not executed; incomplete boundaries retained."}
 
     cases={}
     for slot in range(5):
@@ -260,6 +318,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--exe",type=Path,required=True)
-    p.add_argument("--entry-screen-only",action="store_true")
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument("--entry-screen-only",action="store_true")
+    modes.add_argument("--entry-probe-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only),sort_keys=True))
