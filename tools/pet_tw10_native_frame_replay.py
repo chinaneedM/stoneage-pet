@@ -159,7 +159,10 @@ class Native:
                                      (0x4373d9,0x437428),(0x43745f,0x43746e)),
            # Actual object helper continuation after the allocator returns.
            # No allocator invocation or jump-table bytes are executed.
-           'state2_object_init':((0x43359d,0x43361d),)}
+           'state2_object_init':((0x43359d,0x43361d),),
+           # Original stream look-ahead wrapper only; parser entry is a
+           # controlled stop, never admitted to this execution window.
+           'state2_stream_wrapper':((0x43b700,0x43b72f),)}
         require(any(lo<=address and address+size<=hi for k in self.allowed for lo,hi in w[k]),'instruction escape '+hex(address))
         if address==0x40e4e0:
             sp=self.reg_read('ESP')
