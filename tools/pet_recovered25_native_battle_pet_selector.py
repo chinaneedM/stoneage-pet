@@ -25,7 +25,8 @@ ACCESSORS = {"CHAR_getInt", "CHAR_getIntStrict", "CHAR_setInt"}
 ADMITTED = ACCESSORS | {"CHAR_CHECKINDEX", "CHAR_CHECKPETINDEX", "CHAR_getFlg", "CHAR_getCharPet", "CHAR_getWorkInt", "CHAR_setWorkInt"}
 
 
-def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False, entry_functable_only=False):
+def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=False, new_entry_probe_only=False, table_screen_only=False, initializer_probe_only=False, initializer_clear_only=False, create_battle_probe_only=False, battle_cursor_probe_only=False, entry_record_only=False, entry_work_only=False, entry_flag_only=False, entry_status_only=False, entry_dirty_status_only=False, entry_property_only=False, entry_property_copy_only=False, entry_property_compat_only=False, entry_functable_only=False, entry_tail_only=False):
+    entry_functable_only = entry_functable_only or entry_tail_only
     entry_property_compat_only = entry_property_compat_only or entry_functable_only
     entry_property_copy_only = entry_property_copy_only or entry_property_compat_only
     entry_property_only = entry_property_only or entry_property_copy_only
@@ -659,6 +660,18 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         lookup_static["instructions"]=[row(i) for i in window(lookup_address)[2]]
         # Sentinels are inert fixture data, never invoked as function pointers.
         table_seed=[0x13570000+i for i in range(19)]
+    if entry_tail_only:
+        if new_entry_static["sha256"]!="01533fa55154aac781eca6c42283f14749e88342aa6177449ceb14c3bbe0086a":
+            raise ValueError("accepted original entry differs")
+        tail_expected={5341101:(8,0),5341136:(191,0),5341174:(192,-1)}
+        if not set(tail_expected)<= {e["return_site"] for e in new_entry_static["calls"]
+                                     if "CHAR_setWorkInt" in e["names"]}:
+            raise ValueError("entry tail calls differ")
+        connection_address=4235280
+        if "CONNECT_SetBattleRecvTime" not in names[connection_address]:
+            raise ValueError("connection dependency differs")
+        connection_static=static(connection_address)
+        connection_static["instructions"]=[row(i) for i in window(connection_address)[2]]
     stride, work = capture.CHAR_STRIDE, capture.WORK_OFFSET
     owner = POOL + OWNER*stride
     pet = POOL + PET*stride
@@ -816,7 +829,7 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
             if entry_status_only and active_status and address == 5341061:
                 active_status=False
                 status_returns.append({"site":address,"work_writes":len(writes),"flag_writes":len(flag_writes)})
-                if entry_functable_only:
+                if entry_functable_only and not entry_tail_only:
                     boundary.append({"kind":"verified_status_return_stop","address":address})
                     machine.emu_stop()
                     return
@@ -840,6 +853,13 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
                 if entry_status_only and active_status:
                     direct_sites={edge["return_site"] for edge in status_static["calls"] if edge["target"]==address}
                 actor,field,value=args[2:5]
+                if entry_tail_only and ret in tail_expected:
+                    if (not status_returns or active_status or (field,value)!=tail_expected[ret]
+                            or sum(c["return_site"]==ret for c in work_calls)):
+                        boundary.append({"kind":"unadmitted_entry_tail_arguments","address":address,
+                                         "return_site":ret,"stack_args":args})
+                        machine.emu_stop()
+                        return
                 if (active_setter is not None or ret not in direct_sites or actor != PET
                         or not 0 <= field < (stride-work)//4):
                     boundary.append({"kind":"unadmitted_work_setter_arguments","address":address,
@@ -1146,6 +1166,17 @@ def derive(archive, executable, *, entry_screen_only=False, entry_probe_only=Fal
         test("invalid-actor",3,0,[0,0],actor=4)
         test("invalid-battle",3,0,[0,0],battle_arg=1)
         test("invalid-side",3,2,[0,0])
+        if entry_tail_only:
+            return {"schema":"stoneage.pet.recovered25.entry_tail.r1",
+                    "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
+                    "prior_table_sha256":"74bba042da7bde90fc184cd72fa2f14f1b8ef0122dddfab9cb997c0cef1cdfb0",
+                    "cases":probes,"case_count":len(probes),"entry_static_sha256":new_entry_static["sha256"],
+                    "connection_static":connection_static,"tail_expected":tail_expected,
+                    "table_seed":table_seed,"table_offset":9304,"property_seed_hex":property_seed.hex(),
+                    "property_offset":8020,"work_offset":work,"stride":stride,
+                    "automatic_entry_verified":False,"original_formation_verified":False,
+                    "original_crt_executed":False,"official_closures":0,"npc_locked":True,
+                    "scope":"Continue original NewEntry after accepted status return with three exact tail work setters; preserve explicit CRT compatibility. Connection helper statically screened only. A zero return is bounded isolated NewEntry completion, not automatic participation."}
         if entry_functable_only:
             return {"schema":"stoneage.pet.recovered25.entry_functable.r1",
                     "archive_sha256":capture.ARCHIVE_SHA,"executable_sha256":capture.EXE_SHA,
@@ -1315,5 +1346,6 @@ if __name__=="__main__":
     modes.add_argument("--entry-property-copy-only",action="store_true")
     modes.add_argument("--entry-property-compat-only",action="store_true")
     modes.add_argument("--entry-functable-only",action="store_true")
+    modes.add_argument("--entry-tail-only",action="store_true")
     a=p.parse_args()
-    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only,entry_functable_only=a.entry_functable_only),sort_keys=True))
+    print(json.dumps(derive(a.archive,a.exe,entry_screen_only=a.entry_screen_only,entry_probe_only=a.entry_probe_only,new_entry_probe_only=a.new_entry_probe_only,table_screen_only=a.table_screen_only,initializer_probe_only=a.initializer_probe_only,initializer_clear_only=a.initializer_clear_only,create_battle_probe_only=a.create_battle_probe_only,battle_cursor_probe_only=a.battle_cursor_probe_only,entry_record_only=a.entry_record_only,entry_work_only=a.entry_work_only,entry_flag_only=a.entry_flag_only,entry_status_only=a.entry_status_only,entry_dirty_status_only=a.entry_dirty_status_only,entry_property_only=a.entry_property_only,entry_property_copy_only=a.entry_property_copy_only,entry_property_compat_only=a.entry_property_compat_only,entry_functable_only=a.entry_functable_only,entry_tail_only=a.entry_tail_only),sort_keys=True))
