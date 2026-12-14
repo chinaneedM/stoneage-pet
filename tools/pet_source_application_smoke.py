@@ -135,7 +135,7 @@ def enter(app,session,route,area,rolls,selection,birth_roll,expected,pet=None):
     return ctx
 
 
-def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None,same_bundle=None,desktop_preview_check=False):
+def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir=None,same_bundle=None,desktop_preview_check=False,missing_compatible_dir=None):
     def reopen():
         return LocalRuntimeSessionCoordinator(stack=stack,persistence=LocalFilesystemPersistenceStore(save_root))
     coordinator=reopen()
@@ -426,6 +426,21 @@ def run(profile,stack,save_root,atlas,atlas_data,motion_index,private_motion_dir
         from collections import Counter
         source_counts=Counter(src for r in absent.values() for src in {o[0] for o in r["compatible_options"]})
         print("PET_MISSING_COMPATIBLE_ROUTES|graphics=145|"+ "|".join(f"{k}={v}" for k,v in sorted(source_counts.items()))+"|package_required=1|auto_selected=0")
+        from stoneage_pet_late_motion_assets import GROUPS,ROUTES
+        from tools.pet_missing_compatible_batch import inventory_missing,private_replay
+        missing_rows=inventory_missing(routes,motion_index[0],GROUPS,ROUTES)
+        assert len({r["graphic"] for r in missing_rows})==145
+        families=Counter(r["receipt_package"] for r in missing_rows)
+        assert sum(families.values())==len(missing_rows)
+        print("PET_MISSING_PACKAGE_INVENTORY|graphics=145|options="+str(len(missing_rows))+
+            "|receipt_families="+str(len(families))+"|"+
+            "|".join(f"{k}={v}" for k,v in sorted(families.items()))+"|actual_private_reads=0")
+        if missing_compatible_dir is not None:
+            result=private_replay(missing_rows,atlas_data,templates,missing_compatible_dir)
+            assert result["graphics"]==145 and result["options"]==len(missing_rows)
+            print("PET_OWNER_MISSING_COMPATIBLE_BATCH|"+
+                "|".join(f"{k}={v}" for k,v in sorted(result.items()))+
+                "|controlled_roster=1|original_render=0|pixels_written=0")
         selected_index=next(i for i,o in enumerate(choices["local"])
                             if all(o[k]==v for k,v in choice.items()))
         selected_play=selector.playback(0,selected_index,allow_bounded=True,policy=policy)
@@ -472,8 +487,11 @@ def main():
     p.add_argument("--atlas-archive",type=Path,required=True)
     p.add_argument("--private-motion-dir",type=Path,help="Optional owner-local verified private packages; never used in public CI")
     p.add_argument("--same-bundle-client-root",type=Path)
+    p.add_argument("--missing-compatible-dir",type=Path,help="Optional authenticated owner-local replay of missing graphic samples")
     p.add_argument("--desktop-preview-check",action="store_true",help="Verify actual window pixels on a local or virtual display")
     a=p.parse_args()
+    if a.missing_compatible_dir and not a.same_bundle_client_root:
+        p.error("--missing-compatible-dir requires same-bundle source census")
     if a.desktop_preview_check and not a.same_bundle_client_root:
         p.error("--desktop-preview-check requires same-bundle client resources")
     same_bundle=SameBundleSprites(a.same_bundle_client_root,a.client_adrn) if a.same_bundle_client_root else None
@@ -484,7 +502,7 @@ def main():
         setup=a.setup,server_data_dir=a.server_data_dir,server_map_root=a.server_map_root,
         mapset_path=a.mapset,client_adrn_path=a.client_adrn)
     with TemporaryDirectory(prefix="pet-source-save-") as directory:
-        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir,same_bundle,a.desktop_preview_check)
+        run(profile,stack,Path(directory),atlas,atlas_data,motion_index,a.private_motion_dir,same_bundle,a.desktop_preview_check,a.missing_compatible_dir)
 
 
 if __name__=="__main__":
