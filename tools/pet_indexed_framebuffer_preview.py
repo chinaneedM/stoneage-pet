@@ -89,6 +89,11 @@ class FramebufferPlayback:
         self.elapsed=0
         self.playing=False
 
+    @property
+    def interval_ms(self):
+        """Effective playback interval; base previews retain their fixed policy."""
+        return self.policy.interval_ms
+
     def current(self):
         frame=self.reader.read_frame(self.plan,self.index)
         canvas=compose_centered(frame,self.policy)
@@ -125,7 +130,7 @@ class FramebufferPlayback:
         if not self.playing:
             return ()
         total=self.elapsed+elapsed_ms
-        n,remainder=divmod(total,self.policy.interval_ms)
+        n,remainder=divmod(total,self.interval_ms)
         if n>256 or n*self.policy.width*self.policy.height*9>64*1024*1024:
             raise ValueError("bounded preview advance exceeded")
         previous=self.index

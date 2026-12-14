@@ -31,7 +31,10 @@ class ReadOnlySaveStore:
 
 
 class SavedRosterPreview:
-    def __init__(self,app,save_key,sprites,atlas,data,templates,motion_index,providers=None):
+    def __init__(self,app,save_key,sprites,atlas,data,templates,motion_index,providers=None,*,tw10_tick_ms=None):
+        if tw10_tick_ms is not None and (type(tw10_tick_ms) is not int or not 1<=tw10_tick_ms<=250):
+            raise ValueError("invalid user-selected TW10 preview tick")
+        self.tw10_tick_ms=tw10_tick_ms
         self.session=app.continue_game(save_key)
         self.snapshot=encode_persistent_state(self.session.player_state)
         self.rows={r["slot"]:r for r in visual_roster(atlas,data,self.session.player_state,templates)}
@@ -83,7 +86,8 @@ class SavedRosterPreview:
         if self.compatible_assets is None or option["source"] not in self.providers:
             raise ValueError("owner-supplied compatible resource package required")
         self.assert_unchanged()
-        return CompatiblePlayback(self.compatible_assets,slot=slot,option=option,policy=policy)
+        return CompatiblePlayback(self.compatible_assets,slot=slot,option=option,policy=policy,
+            tw10_tick_ms=self.tw10_tick_ms)
 
     def compatible_catalog(self,slot):
         from tools.pet_compatible_action_catalog import catalog_for_samples
@@ -97,7 +101,7 @@ class SavedRosterPreview:
         option=playback_option(row,allow_bounded=allow_bounded)
         self.assert_unchanged()
         return CompatiblePlayback(self.compatible_assets,slot=slot,option=option,
-            policy=policy,allow_bounded=allow_bounded)
+            policy=policy,allow_bounded=allow_bounded,tw10_tick_ms=self.tw10_tick_ms)
 
     def assert_unchanged(self):
         if encode_persistent_state(self.session.player_state)!=self.snapshot:
@@ -263,8 +267,12 @@ def main():
         p.add_argument("--"+key,type=Path,required=True)
     p.add_argument("--save-key",required=True)
     p.add_argument("--private-motion-dir",type=Path,help="Owner-supplied verified compatible packages")
+    p.add_argument("--tw10-preview-tick-ms",type=int,
+                   help="Explicit modern tick length (1–250 ms) for TW1.0 R101 countdown only; not original wall time")
     p.add_argument("--list",action="store_true",help="Read-only metadata, no display")
     a=p.parse_args()
+    if a.tw10_preview_tick_ms is not None and not 1<=a.tw10_preview_tick_ms<=250:
+        p.error("--tw10-preview-tick-ms must be in 1..250")
     store=ReadOnlySaveStore(a.save_root)
     profile=load_runtime_bootstrap_file(a.bootstrap)
     stack=Recovered25LocalRuntimeStack.from_verified_bundle(profile=profile,
@@ -277,7 +285,8 @@ def main():
     from tools.pet_compatible_playback import compatible_providers
     with compatible_providers(a.private_motion_dir,allow_bounded=True) as providers:
         controller=SavedRosterPreview(app,a.save_key,sprites,atlas,data,
-            stack.enemybase_runtime.templates,motion_index,providers=providers)
+            stack.enemybase_runtime.templates,motion_index,providers=providers,
+            tw10_tick_ms=a.tw10_preview_tick_ms)
         if a.list:
             import json
             print(json.dumps([dict(row,options=controller.options(row["slot"])) for row in controller.slots()],

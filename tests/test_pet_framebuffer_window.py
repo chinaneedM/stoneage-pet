@@ -18,6 +18,10 @@ class Playback:
         self.stale=False
         self.colors=((220,30,40,255),(0,0,0,0),(10,190,70,255))
 
+    @property
+    def interval_ms(self):
+        return self.policy.interval_ms
+
     def current(self):
         if self.stale:
             raise ValueError("stale")
@@ -43,6 +47,55 @@ class Playback:
 
 
 class WindowTests(unittest.TestCase):
+    def test_actual_compatible_countdown_scheduler(self):
+        from tools.pet_compatible_playback import CompatiblePlayback
+        from tools.pet_indexed_framebuffer_preview import PreviewPolicy,grayscale_table
+        class Assets:
+            def sequence_for_slot(self,*,slot,**option):
+                return dict(option,scope="FULL_TW10_SOURCE_SEQUENCE",duration_raw=64,
+                    paths=("a","b"),original_timing_verified=False,original_palette_verified=False)
+            def read_frame(self,binding,index):
+                raw=io.BytesIO()
+                Image.new("RGBA",(32,24),(30+index*90,60,120,255)).save(raw,format="PNG")
+                return raw.getvalue()
+        root=tk.Tk()
+        root.geometry("+20+20")
+        play=CompatiblePlayback(Assets(),slot=0,option=dict(source="tw10",source_id="fixture",
+            spr_sha256="fixture",sequence_index=0),
+            policy=PreviewPolicy(32,24,grayscale_table(),0,False,100),tw10_tick_ms=10)
+        window=FramebufferWindow(root,play)
+        root.update()
+        scheduled=[]
+        original_after=root.after
+        def capture(ms,callback=None,*args):
+            if callback==window._tick:
+                scheduled.append(ms)
+            return original_after(ms,callback,*args)
+        root.after=capture
+        try:
+            window.load()
+            self.assertIn("R101 2 ticks/frame",window.info.get())
+            self.assertIn("20 ms (preview)",window.info.get())
+            window.play()
+            end=time.monotonic()+2
+            while window.last_index!=1 and time.monotonic()<end:
+                root.update()
+                time.sleep(.002)
+            window.pause()
+            self.assertEqual(window.last_index,1)
+            self.assertTrue(scheduled)
+            self.assertEqual(set(scheduled),{20})
+            self.assertEqual(play.policy.interval_ms,100)
+            self.assertFalse(play.current()["native_timing_verified"])
+            root.update()
+            x,y=window.canvas.winfo_rootx(),window.canvas.winfo_rooty()
+            actual=ImageGrab.grab(bbox=(x,y,x+32,y+24)).convert("RGB")
+            expected=Image.new("RGB",(32,24),(120,60,120))
+            self.assertIsNone(ImageChops.difference(actual,expected).getbbox())
+            self.assertIsNone(window.pending)
+        finally:
+            window.close()
+
     def test_actual_window_pixels_and_scheduler(self):
         root=tk.Tk()
         root.geometry("+20+20")
