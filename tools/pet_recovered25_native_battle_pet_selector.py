@@ -83,7 +83,7 @@ def derive(archive, executable, *, entry_screen_only=False):
         # or the controlled placement fixture. Retain all decoded call edges.
         from hashlib import sha1
         screen_raw = (ROOT / "evidence/source-screen/recovered25-native-field23-source-screen.json").read_bytes()
-        if sha1(b"blob %d\\0" % len(screen_raw) + screen_raw).hexdigest() != "ede5793c7dc3e6171b222a2dc45c3406534687d5":
+        if sha1(b"blob %d" % len(screen_raw) + bytes([0]) + screen_raw).hexdigest() != "ede5793c7dc3e6171b222a2dc45c3406534687d5":
             raise ValueError("changed archived source screen")
         screen = json.loads(screen_raw)
         if (screen["archive_sha256"], screen["executable_sha256"]) != (capture.ARCHIVE_SHA, capture.EXE_SHA):
