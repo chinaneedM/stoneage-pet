@@ -1,0 +1,4501 @@
+{
+  "schema": "stoneage.pet.source-label-visual-crosswalk.r1",
+  "hf74_blob": "8c69875806d9dff353c60bc3834ec98197d1059d",
+  "relation_receipt_sha256": "a8f98d334a444dbbe03592cc8acce8eb9a3eed106fd47f28570ca8b19ee30c15",
+  "summary": {
+    "source_positions": 1889,
+    "programs": {
+      "sa.exe": 508,
+      "sb.exe": 491,
+      "sc.exe": 407,
+      "sd.exe": 483
+    },
+    "named_groups": 1317,
+    "resource_fingerprints": 1313,
+    "distinct_literal_labels": 505,
+    "position_fingerprint_cardinality": {
+      "1": 278,
+      "2": 943,
+      "3": 191,
+      "4": 341,
+      "5": 79,
+      "6": 51,
+      "7": 6
+    },
+    "labels_with_multiple_fingerprints": 448,
+    "fingerprints_with_multiple_labels": 48,
+    "direct_pair_counts": {
+      "all_recorded_sequences|disjoint": 87,
+      "one_sequence_differs|disjoint": 12,
+      "single_recorded_sequence|disjoint": 1
+    }
+  },
+  "direct_pairs": [
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 865,
+        "graphic": 101181,
+        "sha256": "e79655471046c26c57f6b51dce6097e96bb6a96ef533155b530b228899309953",
+        "labels": [
+          "布依胖"
+        ]
+      },
+      "right": {
+        "group": 989,
+        "graphic": 101305,
+        "sha256": "6eb0f1cca1404889dcd6a26351dfec2b06e3d3352886fef2047943e60b271f11",
+        "labels": [
+          "菲斯瑪"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 866,
+        "graphic": 101182,
+        "sha256": "af6925a1494ae42f317c87c9445fd1ded06109167706d2d59853a3eecb82c35d",
+        "labels": [
+          "加加"
+        ]
+      },
+      "right": {
+        "group": 990,
+        "graphic": 101306,
+        "sha256": "823a45da3f4f46da8a81400b7a2f1f91d4d59fb4ec42d907aa947bea84d6653d",
+        "labels": [
+          "貝庫爾"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 867,
+        "graphic": 101183,
+        "sha256": "0f2abe54fdee7ba2082f78eccd6e7d4d8aa1f5952cb5e073be003c5975a36b23",
+        "labels": [
+          "加斯奧"
+        ]
+      },
+      "right": {
+        "group": 991,
+        "graphic": 101307,
+        "sha256": "31ce61f4faca3f3c2456a0ef855b986da0c6e9369d554db418600429689c0389",
+        "labels": [
+          "史奈克特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 868,
+        "graphic": 101184,
+        "sha256": "6f4a23f3820ee3894df42c80cc7dd068da0ae1e01283e9d026eab4f8d04e7a48",
+        "labels": [
+          "加格雷依"
+        ]
+      },
+      "right": {
+        "group": 992,
+        "graphic": 101308,
+        "sha256": "67f75271692b61d4bbee4c723c7087ce12b26a108c30b9be4d0fdd293049646f",
+        "labels": [
+          "葛利斯奈"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 869,
+        "graphic": 101185,
+        "sha256": "5a519cd40bf35d4c81486aac486054d64cb15ede36eec7ba1bc55f98f14e6047",
+        "labels": [
+          "比比加"
+        ]
+      },
+      "right": {
+        "group": 993,
+        "graphic": 101309,
+        "sha256": "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a",
+        "labels": [
+          "艾柏瑞",
+          "艾比斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 870,
+        "graphic": 101186,
+        "sha256": "a829ddc1a171778e860b115623aae12d75884b1f747a7bc58d4b74d9634cbe16",
+        "labels": [
+          "烏寶依"
+        ]
+      },
+      "right": {
+        "group": 994,
+        "graphic": 101310,
+        "sha256": "2266e0b34073f21272369f61fddef1b5eb00eebba88b7447d9ffb3a28b85e147",
+        "labels": [
+          "拉特利"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 871,
+        "graphic": 101187,
+        "sha256": "c0626414e9da3ccdbdc2f362d33ef8eed88e09f5a5b673bdf92f2c00ac8d7309",
+        "labels": [
+          "威斯"
+        ]
+      },
+      "right": {
+        "group": 995,
+        "graphic": 101311,
+        "sha256": "db59157d089e652d1f7f63fb951cd887c3b7d4c28279867b74572fdf0b3ca737",
+        "labels": [
+          "畢格艾斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 872,
+        "graphic": 101188,
+        "sha256": "12694bb3a6aff85ee9c372ede5f5398edb3e7ff035d38aa05f2234825ec16fc5",
+        "labels": [
+          "威比"
+        ]
+      },
+      "right": {
+        "group": 996,
+        "graphic": 101312,
+        "sha256": "b01e07f54c14a6c7133a6447d71c664413fde8252b66829d813aa504e0db1533",
+        "labels": [
+          "裘比斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 873,
+        "graphic": 101189,
+        "sha256": "71c6b5e9745d3e712525e0d64da13d389f786894ecf91063edd6f0ed552908a5",
+        "labels": [
+          "烏拉拉"
+        ]
+      },
+      "right": {
+        "group": 997,
+        "graphic": 101313,
+        "sha256": "82afcc582894d0b3ee59cd96840e65a04f260c00065147d0d5e533d8b07665b0",
+        "labels": [
+          "阿卡西斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 874,
+        "graphic": 101190,
+        "sha256": "d97d1465fd808ac19ce7f83d472e27e4294cc98d41e2b0e7c4bb4b6c986a5e3c",
+        "labels": [
+          "貝洛金"
+        ]
+      },
+      "right": {
+        "group": 998,
+        "graphic": 101314,
+        "sha256": "3c4f995893384d0b403478067b4d51ae1a6c923656f605913777280742212495",
+        "labels": [
+          "洛可洛斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 875,
+        "graphic": 101191,
+        "sha256": "0e212b9b27d4b1f63777eb44878f029de08742c49c0ef6e0ad73800e94fa3ead",
+        "labels": [
+          "貝洛格"
+        ]
+      },
+      "right": {
+        "group": 999,
+        "graphic": 101315,
+        "sha256": "0dc2a6b93ba0e663e70c13a0f421a464fff43b41e677a33f8568c085e21aa208",
+        "labels": [
+          "法茲蒙特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 876,
+        "graphic": 101192,
+        "sha256": "a55195b29ad133478a7e2b0f88995faa3da7bdcc97ca78ae41bde21a02b02d3d",
+        "labels": [
+          "貝洛貝"
+        ]
+      },
+      "right": {
+        "group": 1000,
+        "graphic": 101316,
+        "sha256": "e39be9a0c41687e44be5ad2527d723e1ded32b27f0493a1fa932bed4ea703a9e",
+        "labels": [
+          "雷格特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 877,
+        "graphic": 101193,
+        "sha256": "cda74b9a9bda238b5a6ff97ba9387820ecbe7d5172929d19b725c3fccc09cd2a",
+        "labels": [
+          "貝洛波波"
+        ]
+      },
+      "right": {
+        "group": 1001,
+        "graphic": 101317,
+        "sha256": "51f8c6d306afb4ac032cc1c2683764907732f58ddea421f3cee18e872a92cdaa",
+        "labels": [
+          "洛克爾"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 878,
+        "graphic": 101194,
+        "sha256": "29ff3181c8a6a4350aeddabab46fc5b05d31e4875ae82d55a50354ca598060a6",
+        "labels": [
+          "藍龜"
+        ]
+      },
+      "right": {
+        "group": 1002,
+        "graphic": 101318,
+        "sha256": "a68728c4e52048b15985ad658bcb46885d4ad1cd56885f3a2fb4d9d0075d867e",
+        "labels": [
+          "米恩斯特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 879,
+        "graphic": 101195,
+        "sha256": "f46f463bb1972411a4117afa64392d411c95419379d8a750d3530f0733a96feb",
+        "labels": [
+          "卡拉格爾"
+        ]
+      },
+      "right": {
+        "group": 1003,
+        "graphic": 101319,
+        "sha256": "68ffa24a11853a57fdc0c2a74928b317403b8495fedabef048859659feb83d7d",
+        "labels": [
+          "利西亞"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 880,
+        "graphic": 101196,
+        "sha256": "0f5743836769e00cb707f8029cd67900ad6206e654851c89464070e475e47671",
+        "labels": [
+          "龜之鋼"
+        ]
+      },
+      "right": {
+        "group": 1004,
+        "graphic": 101320,
+        "sha256": "ff08a51e45ef55c117e4c00f70682420433f0ba519fedaa0be8d8b8e0ed2aac9",
+        "labels": [
+          "佩羅亞"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 881,
+        "graphic": 101197,
+        "sha256": "c72092b11d45b19e1f7de5efd63ca5960d24efe30902d703a95d3cb2e79a85b4",
+        "labels": [
+          "卡拉龜"
+        ]
+      },
+      "right": {
+        "group": 1005,
+        "graphic": 101321,
+        "sha256": "5de28bc72a5939766fc6551ee0345ce9ba839466dd034e8c3b0759f81ab36275",
+        "labels": [
+          "伊利曼亞"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 882,
+        "graphic": 101198,
+        "sha256": "b0075f044edb216c12faf7517f27c48f37eaadff2bf7210f050f01647bdc1c52",
+        "labels": [
+          "尼加斯"
+        ]
+      },
+      "right": {
+        "group": 1006,
+        "graphic": 101322,
+        "sha256": "2138c1074a0becb0f0d2871239150a87d3d51c5428b728194278ab5a65142655",
+        "labels": [
+          "卡力洛亞"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 883,
+        "graphic": 101199,
+        "sha256": "6442af54d0b2fc695e514ae154f5e83f7846dacde58fc79914bf795141865109",
+        "labels": [
+          "尼基斯"
+        ]
+      },
+      "right": {
+        "group": 1007,
+        "graphic": 101323,
+        "sha256": "00eb2ba28fa50042047da865bb74fe30985ab24c5d946867922003093ac8d226",
+        "labels": [
+          "奧普薩斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 884,
+        "graphic": 101200,
+        "sha256": "f753151ddb7356950b95818908b0a52c0d5fd2b2f450a98d86c7ec2fb7f2be91",
+        "labels": [
+          "特洛可斯"
+        ]
+      },
+      "right": {
+        "group": 1008,
+        "graphic": 101324,
+        "sha256": "0ed7b82b39c7f11b6f8352bb42af3346b99a0c0af5af85db78431428d4b1d7b4",
+        "labels": [
+          "利普多爾"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 885,
+        "graphic": 101201,
+        "sha256": "9d22c3b1b08b9be25dd57d36cc3e00d50d09e571ac6333503c711c0adcadaaa0",
+        "labels": [
+          "呼波波"
+        ]
+      },
+      "right": {
+        "group": 1009,
+        "graphic": 101325,
+        "sha256": "21f8c8b8a8b2702824b90c0b2c4ec8821ce0d2cb37057c6d55e46954c0f02d3e",
+        "labels": [
+          "邦克普斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 886,
+        "graphic": 101202,
+        "sha256": "45865f17cb27686f8138d6c3094393f502fb3dcf418d094216b1b99bed0a48f2",
+        "labels": [
+          "呼魯魯"
+        ]
+      },
+      "right": {
+        "group": 1010,
+        "graphic": 101326,
+        "sha256": "d4d352cb9a0d90935fb9beb775c16473e7b9fc7a09caaaa82cc4da731abbf9dd",
+        "labels": [
+          "拉佛洛斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 887,
+        "graphic": 101203,
+        "sha256": "47271ea23bf5486059f1026e89106410ef7bb948d2045259f56a2a34f15aacee",
+        "labels": [
+          "魯拉其斯"
+        ]
+      },
+      "right": {
+        "group": 1011,
+        "graphic": 101327,
+        "sha256": "a29686b6ffea43c86df16990fc0b6fa7796fb399df8e6a24b9d2908578870897",
+        "labels": [
+          "迪亞古斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 888,
+        "graphic": 101204,
+        "sha256": "d3572b827212f265eb17e0827c9129d17380c9cea6461e21ee82a05bec566049",
+        "labels": [
+          "拉奇斯斯"
+        ]
+      },
+      "right": {
+        "group": 1012,
+        "graphic": 101328,
+        "sha256": "4ed95e21da7550f2c04c84d00c38e258b9a39b991be755b77f55d3357b727424",
+        "labels": [
+          "馬魯古斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 889,
+        "graphic": 101205,
+        "sha256": "641bb03091a29346281fc0357614f87ffd468a1c0308aff0886187581a2361df",
+        "labels": [
+          "邦諾斯娜"
+        ]
+      },
+      "right": {
+        "group": 1013,
+        "graphic": 101329,
+        "sha256": "f9811fa1261a81ff4d4ddd7315ce42207a89b39fbb155792d3089f517f9dad14",
+        "labels": [
+          "爾洛普"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 890,
+        "graphic": 101206,
+        "sha256": "e5cc0874f4affb2cb3a443d1bccc26fe72148ae51e54cb567e7ec31948bd5249",
+        "labels": [
+          "楊格斯"
+        ]
+      },
+      "right": {
+        "group": 1014,
+        "graphic": 101330,
+        "sha256": "5662010f6abb3e57c07bab1de11d5987c2d4a294e6b99fff5b61b46cf5cb471a",
+        "labels": [
+          "卡克普"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 891,
+        "graphic": 101207,
+        "sha256": "c4f78da4d3dae2d2e68495fa55f4659e765e71ffe422f4ed9244a42ad93d1353",
+        "labels": [
+          "迪基格斯"
+        ]
+      },
+      "right": {
+        "group": 1015,
+        "graphic": 101331,
+        "sha256": "2b8886ef004f66f51f4338ca7bb630a47aca610790a90be6de60633e8029c1ef",
+        "labels": [
+          "西修"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 892,
+        "graphic": 101208,
+        "sha256": "fff3aa38f4d7d2ca2f25ba24ce975f4f48e89ba2212ca0ef8a46bda8e1cedb34",
+        "labels": [
+          "克拉爾"
+        ]
+      },
+      "right": {
+        "group": 1016,
+        "graphic": 101332,
+        "sha256": "bcd43311887e63a53b4963e6adda63a22dc1781b81e22efb879837165df6ae8b",
+        "labels": [
+          "哈爾修"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 893,
+        "graphic": 101209,
+        "sha256": "200ff0e2877cbb0da427b7bd60d892b4450cb0ecd2ca32bf315edd101a221f7d",
+        "labels": [
+          "拉斯基"
+        ]
+      },
+      "right": {
+        "group": 1017,
+        "graphic": 101333,
+        "sha256": "8233138b7904b972ed07d695d3f7d0b5dd11c59e03cd964d8f8d2ace73cae15b",
+        "labels": [
+          "弗利修"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 894,
+        "graphic": 101210,
+        "sha256": "c0582298be9a21ca6809a57511b3095f5b6d19e40cf1f3fed3bf64a79a4a92b0",
+        "labels": [
+          "里拉拉"
+        ]
+      },
+      "right": {
+        "group": 1018,
+        "graphic": 101334,
+        "sha256": "1159021703b63589a1ffaaebe95a332ee63d820b2f51b4d8461ec59b0a64489d",
+        "labels": [
+          "巴利"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 895,
+        "graphic": 101211,
+        "sha256": "af94b2d81b031fe87b40e569812a32fed4c6d6c587525824caafc6541e04a94c",
+        "labels": [
+          "克達達"
+        ]
+      },
+      "right": {
+        "group": 1019,
+        "graphic": 101335,
+        "sha256": "a183d2e63c958499de4743e049344c28f52b899ebb7f3a5534f27c0650748ce9",
+        "labels": [
+          "雅特拉斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 896,
+        "graphic": 101212,
+        "sha256": "5a6cb97227b53fbe3e867dafd8bcceba322b816b81892587944af8df7dc352dc",
+        "labels": [
+          "卡卡特"
+        ]
+      },
+      "right": {
+        "group": 1020,
+        "graphic": 101336,
+        "sha256": "c410780929a76b1dc7b97afed9c6254f0cae5237a92cdcc5a5308535d46f55f0",
+        "labels": [
+          "伊利亞德"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 897,
+        "graphic": 101213,
+        "sha256": "c87fed6dfe2b722102670e83c84328d733ea881baa79e409efc81cdc17a67514",
+        "labels": [
+          "昆依特"
+        ]
+      },
+      "right": {
+        "group": 1021,
+        "graphic": 101337,
+        "sha256": "d579cc165a1fdd292d8470707efd02589b96b204af17f56c7f5156419f9c7cd4",
+        "labels": [
+          "米尼奈巴"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 898,
+        "graphic": 101214,
+        "sha256": "838812317e994ebdac404369c8f35087fb9ff29cfe9954620b2244ddbfaa7fbd",
+        "labels": [
+          "比特"
+        ]
+      },
+      "right": {
+        "group": 1022,
+        "graphic": 101338,
+        "sha256": "4840d667d90dc6b78e6e44faa51646766c12c7f974e92ef166d81475928c9c81",
+        "labels": [
+          "德拉斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 899,
+        "graphic": 101215,
+        "sha256": "d86f51d85a3693132438d3a062a48f0180b8dbead583a5a54c069939b86e4ccf",
+        "labels": [
+          "可卡特"
+        ]
+      },
+      "right": {
+        "group": 1023,
+        "graphic": 101339,
+        "sha256": "6fffd6e69871bba721a5444e64d1b1bb0e901240c0029f64dad36f49509b2d8e",
+        "labels": [
+          "科倫特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 900,
+        "graphic": 101216,
+        "sha256": "8d430b3788b3892dccde366b31113a02ae346d6c54ea380ce205767e8d3d7ea6",
+        "labels": [
+          "司爾頓"
+        ]
+      },
+      "right": {
+        "group": 1024,
+        "graphic": 101340,
+        "sha256": "f9326e437ae49bc98a8cd34bfaccd6ff7d9a8c4bd124eb480f85ad9cfc25c7e0",
+        "labels": [
+          "邦歐里"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 901,
+        "graphic": 101217,
+        "sha256": "59e7583bf0c73d2416dd1f04aeafe638fbe982e8394feff48727225d01c3e5ef",
+        "labels": [
+          "格爾希洛"
+        ]
+      },
+      "right": {
+        "group": 1025,
+        "graphic": 101341,
+        "sha256": "932377988d7cba952970acf96d9b651c1372581dd33c0c721182ae21ff07a749",
+        "labels": [
+          "加雷"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 902,
+        "graphic": 101218,
+        "sha256": "3b4c35cae79ac439c809860d09a39b044ce9a59ec9f0d7154406710cec9322de",
+        "labels": [
+          "梅爾頓 "
+        ]
+      },
+      "right": {
+        "group": 1026,
+        "graphic": 101342,
+        "sha256": "57ef271bfcfc868babe589426ef169526cdcdd1abe025a70d90d81760594fe45",
+        "labels": [
+          "加古特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 903,
+        "graphic": 101219,
+        "sha256": "5130500ccb864958dcaa1cc26bca2f6b14c70f70c8bf7b34f4c395a88cdccd16",
+        "labels": [
+          "戈登爾頓"
+        ]
+      },
+      "right": {
+        "group": 1027,
+        "graphic": 101343,
+        "sha256": "3d02ac70d13ba7840dca171ae51554b645f0f2a8f3c97bd639350149c8f3c1e6",
+        "labels": [
+          "邦西普"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 904,
+        "graphic": 101220,
+        "sha256": "0a3eff03b3e298726dbab61c03e6b00dd65d9683a730541652694f13b5c1d1b3",
+        "labels": [
+          "藍寶"
+        ]
+      },
+      "right": {
+        "group": 1028,
+        "graphic": 101344,
+        "sha256": "81e45437194726d900307069fda7f9fd51c39a2cbe3082e2bc71c384dc4385df",
+        "labels": [
+          "伊亞歐萊"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 905,
+        "graphic": 101221,
+        "sha256": "5e0541eea56a75b0303c21df78e5d57feaa31ef47df37f840c8fbb60be587c71",
+        "labels": [
+          "瑞德寶"
+        ]
+      },
+      "right": {
+        "group": 1029,
+        "graphic": 101345,
+        "sha256": "643052b30aafa85d786a306e430069612de46faac62d77ff010752ece6189f24",
+        "labels": [
+          "拉格多魯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 906,
+        "graphic": 101222,
+        "sha256": "8365a83078e9ca9653207ce5d20f9d3a5bc3f96cae3333f3f5e71cececab65cf",
+        "labels": [
+          "毛寶"
+        ]
+      },
+      "right": {
+        "group": 1030,
+        "graphic": 101346,
+        "sha256": "e1642ab825d7e93dd44c16b5aca4b0a50bfe42ea7ab9abfa19e0f75a8a8fb474",
+        "labels": [
+          "西頓克爾"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 907,
+        "graphic": 101223,
+        "sha256": "3bff2c3715485a6df362fbcda2ee88c466c6559c2e531b0e1cc098616ab1d0c3",
+        "labels": [
+          "歐林吉魯"
+        ]
+      },
+      "right": {
+        "group": 1031,
+        "graphic": 101347,
+        "sha256": "f0c102dd73aa73513fbef7c6c1d87efde94696dfa96576afde083a2ab952f4f0",
+        "labels": [
+          "克羅那斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 908,
+        "graphic": 101224,
+        "sha256": "a443a94908733e763d9f0791ca773ba80c18613e480d7554997558cf08dff7f0",
+        "labels": [
+          "史凱魯"
+        ]
+      },
+      "right": {
+        "group": 1032,
+        "graphic": 101348,
+        "sha256": "09332f0373f158f28829441ce6afb1c9db8d9b95ae9a63be21f27792736289fd",
+        "labels": [
+          "寵物蛋"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 909,
+        "graphic": 101225,
+        "sha256": "60221238a6c1a1167135e3d936a9647165d13841fb5c051651dab6ada12740f6",
+        "labels": [
+          "耶普魯"
+        ]
+      },
+      "right": {
+        "group": 1033,
+        "graphic": 101349,
+        "sha256": "54e58c78afe6d4540645bce8c2f4566df7d2aa490fb4c5a64ffe64b7aafc413d",
+        "labels": [
+          "帖尼布"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 910,
+        "graphic": 101226,
+        "sha256": "bc43fdeb0472046695198285e46a4c9fb92368f1dbcd84a43d0480ecc3844c57",
+        "labels": [
+          "芭拉芭"
+        ]
+      },
+      "right": {
+        "group": 1034,
+        "graphic": 101350,
+        "sha256": "f8846f9106b4d42b1036339c164b6bde7127b30daf89d6f5bba4663fdb85f44c",
+        "labels": [
+          "帖尼貝"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 911,
+        "graphic": 101227,
+        "sha256": "4a3aef7649df126c7c03766372639d6fece2c24463cb2eab693f22dfc8b68091",
+        "labels": [
+          "普魯夏"
+        ]
+      },
+      "right": {
+        "group": 1035,
+        "graphic": 101351,
+        "sha256": "cf8336a8d7f794eb3d05b56b1eaaaf4ca0b074cc0ad433edc2cf7c1f9930f12f",
+        "labels": [
+          "帖尼恩"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 912,
+        "graphic": 101228,
+        "sha256": "d087179c5c36ea7761d9ca420d1d1f8306331f128beba93ab6761f4403ea658b",
+        "labels": [
+          "佩露夏"
+        ]
+      },
+      "right": {
+        "group": 1036,
+        "graphic": 101352,
+        "sha256": "6798c26e2d8a3ea3c5b2028eb81c860d6afffea3c5f994a42df1d678ebfb4ec2",
+        "labels": [
+          "帖尼斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 913,
+        "graphic": 101229,
+        "sha256": "e3337a9d054d762cdcda1e7d32b5c31ae818d5adcebfa29787cc36ca3d014f9b",
+        "labels": [
+          "薩格魯"
+        ]
+      },
+      "right": {
+        "group": 1037,
+        "graphic": 101353,
+        "sha256": "89fd079a2295da6eada3355c97d04b38792ac7bd6be755a3f9344b19fbbe090a",
+        "labels": [
+          "查洛奇斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 914,
+        "graphic": 101230,
+        "sha256": "2cbd070ddd1a20db839c4e41c0e54c1a443d8c569a963e4114e5c89b6e444623",
+        "labels": [
+          "瑪斯貝卡"
+        ]
+      },
+      "right": {
+        "group": 1038,
+        "graphic": 101354,
+        "sha256": "0c9b57095d424d45b18c8cc60b14c9dcec5b728601d556035d0594aa2b1f31ee",
+        "labels": [
+          "查洛可利"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 915,
+        "graphic": 101231,
+        "sha256": "c40e423a40c3ee461dedd1cc596b9cef5c4a0a3ce58da46142b3e94395d33d5b",
+        "labels": [
+          "麥丁布斯"
+        ]
+      },
+      "right": {
+        "group": 1039,
+        "graphic": 101355,
+        "sha256": "adc36a12a650b848512156848fa47129f82ed0c83152c85a07904cf92e208fc0",
+        "labels": [
+          "查洛畢爾"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 916,
+        "graphic": 101232,
+        "sha256": "e121dd5c5984c63e89bd83240205f2a262f906196800bf906b9d49bf2b653f55",
+        "labels": [
+          "加耶布斯"
+        ]
+      },
+      "right": {
+        "group": 1040,
+        "graphic": 101356,
+        "sha256": "7884854a5bb5c6658751be74e4158ff8a895a3c11372688e05976526f53704f0",
+        "labels": [
+          "查洛比克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 917,
+        "graphic": 101233,
+        "sha256": "115fee4e27b7d365900f6c4f192dadb4f2c2191e2f623ebe62aae9cbcacad94c",
+        "labels": [
+          "迪米布斯"
+        ]
+      },
+      "right": {
+        "group": 1041,
+        "graphic": 101357,
+        "sha256": "2f63ae9a94f1515d5dbd035578aca92d24a44d66fc1bfbe694bccbf4956f595f",
+        "labels": [
+          "雷帝斯洛"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 918,
+        "graphic": 101234,
+        "sha256": "17f3f7ed9b839c146c8a7d18c5778a016b6fc959960bc2d06b77df819245112b",
+        "labels": [
+          "玻洛布斯"
+        ]
+      },
+      "right": {
+        "group": 1042,
+        "graphic": 101358,
+        "sha256": "4bdd89e94514a4e2acc66c512720045e66bc5896d1b7b6c37af12dbe50e51e45",
+        "labels": [
+          "史卡魯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 919,
+        "graphic": 101235,
+        "sha256": "ae3c8e6023d5c03db12b2a60480244486536d2eb5128ea4c36d98f1698e33dad",
+        "labels": [
+          "迪加"
+        ]
+      },
+      "right": {
+        "group": 1043,
+        "graphic": 101359,
+        "sha256": "7a001affd79e1c58de42e36a1e9b554dba1ea3c9dfd9238ccbb1c4f012e1d25d",
+        "labels": [
+          "史卡特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 920,
+        "graphic": 101236,
+        "sha256": "02dca8e6863156347467f60bb1d7a72333e783fe1845451dbfef3b4f006c4589",
+        "labels": [
+          "砂鯊"
+        ]
+      },
+      "right": {
+        "group": 1044,
+        "graphic": 101360,
+        "sha256": "998724fd305be3d650b3b51f1e73ff6a8fa35b5e6c2eee027eb07a242e682b94",
+        "labels": [
+          "洛安奇"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 921,
+        "graphic": 101237,
+        "sha256": "64c9d36f43308de2303e5994bcd62bcf66ca032e500ab7ccb49b84547d5d0c0c",
+        "labels": [
+          "波波頓"
+        ]
+      },
+      "right": {
+        "group": 1045,
+        "graphic": 101361,
+        "sha256": "d2ff0cdfe7dd3d19d0c29b9622c21fc1c8541b12be930b5de5b673504dd90944",
+        "labels": [
+          "洛斯克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 922,
+        "graphic": 101238,
+        "sha256": "0cea0846f463e904b97100a8e322cccb27495c0bcba755bfe7d29b03a2588879",
+        "labels": [
+          "梅魯莎"
+        ]
+      },
+      "right": {
+        "group": 1046,
+        "graphic": 101362,
+        "sha256": "35ff3b925da0666a3a03a31373e14d95ad892379bd73d2d8b88f9c4bba1e2e6f",
+        "labels": [
+          "雷比特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 923,
+        "graphic": 101239,
+        "sha256": "96cf112ca3d3c814fda726ceb8100814ba2e6eda07f2b514e1b3d08b653362dc",
+        "labels": [
+          "尤里蛙"
+        ]
+      },
+      "right": {
+        "group": 1047,
+        "graphic": 101363,
+        "sha256": "995748b4743c0b78ce903b1296d7d3c0746a2d41757e45c83d361874e8ca18d3",
+        "labels": [
+          "洛比特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 924,
+        "graphic": 101240,
+        "sha256": "f5bd20dbd3f3f511f0f51c1fdc001df901e0f2007684eb5deac57eb6a2344f95",
+        "labels": [
+          "裘里蛙"
+        ]
+      },
+      "right": {
+        "group": 1048,
+        "graphic": 101364,
+        "sha256": "f71eace46d49992c87abf01d1375555ed1e28543562e80bdae4fe820541b90d3",
+        "labels": [
+          "西柏克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 925,
+        "graphic": 101241,
+        "sha256": "8e89b277024b3c424e61d95925f291cbb9036d1815c84fbca9b7b2be5ac3a1e3",
+        "labels": [
+          "艾爾蛙"
+        ]
+      },
+      "right": {
+        "group": 1049,
+        "graphic": 101365,
+        "sha256": "ce1e9e8c89cebecf86e5a2dffc445316b60878b37c54e3ee1f10dba953905691",
+        "labels": [
+          "特利斯克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 926,
+        "graphic": 101242,
+        "sha256": "143bab53bdd9144ab3b9caebfae057cf3df039f1182dfe44869ee6603cf14df9",
+        "labels": [
+          "里昂蛙"
+        ]
+      },
+      "right": {
+        "group": 1050,
+        "graphic": 101366,
+        "sha256": "8c158961d6e825e445342331e364ecb81f0d382c06e4b7a64872d61569f17e6d",
+        "labels": [
+          "沙瓦克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 927,
+        "graphic": 101243,
+        "sha256": "7cbbc43e77b5a281f03ea461f878a6c120ca3c02aaa0030d0931082a3f18e551",
+        "labels": [
+          "歐瑟菲"
+        ]
+      },
+      "right": {
+        "group": 1051,
+        "graphic": 101367,
+        "sha256": "7a34a7a9d2884c67a6b1d78a7e55b7332f1b7787da2a93ef28be127b8419e9e9",
+        "labels": [
+          "沙列克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 928,
+        "graphic": 101244,
+        "sha256": "23c2b8fbd8e8b4986e743542eb1e8b8e60ed6a3fefe21939b144e0d32f52e751",
+        "labels": [
+          "莫拉司"
+        ]
+      },
+      "right": {
+        "group": 1052,
+        "graphic": 101368,
+        "sha256": "75294365e06be8281d06c49728df11032c0e53b7982fd763b00810a78732c640",
+        "labels": [
+          "特雷克洛"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 929,
+        "graphic": 101245,
+        "sha256": "9b2b5fccea91044bb583cf0d2f07b45a9080d4a9cd54be0172838b94547c4909",
+        "labels": [
+          "瑪斯特"
+        ]
+      },
+      "right": {
+        "group": 1053,
+        "graphic": 101369,
+        "sha256": "6a44e6ea1bc2307e343b7c8b2262bd8e3716995101683a59a4bb1c59c5fe2b9f",
+        "labels": [
+          "特雷吉洛"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 930,
+        "graphic": 101246,
+        "sha256": "ade9703c53f74c93672a5398a7f3617d4eada38066d4d571a18a19309d208398",
+        "labels": [
+          "沙瓦列"
+        ]
+      },
+      "right": {
+        "group": 1054,
+        "graphic": 101370,
+        "sha256": "805cf89d260651a72c4b8a4d13bc13f5e11ef59da2e9645b94631e672a693364",
+        "labels": [
+          "華可洛"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 931,
+        "graphic": 101247,
+        "sha256": "f13db64baab040191050cce83eabd5496477c76bd9b5472dd144d953c9eb6911",
+        "labels": [
+          "嘎吱拉"
+        ]
+      },
+      "right": {
+        "group": 1055,
+        "graphic": 101371,
+        "sha256": "17f5df5fa347842306846d1d99bb59cb31f771fe7997b077708a1b17b6b7cd56",
+        "labels": [
+          "華雷斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 932,
+        "graphic": 101248,
+        "sha256": "dbcdedcc36d498f5923a6996525a3a7531d323263f9da75c9f4c20f2d52fe5b7",
+        "labels": [
+          "哥斯哥斯"
+        ]
+      },
+      "right": {
+        "group": 1056,
+        "graphic": 101372,
+        "sha256": "7ebf1dd5eb868fdee2889c1cd247f5470dca208c040932309130f3f4fd828830",
+        "labels": [
+          "克利多斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 933,
+        "graphic": 101249,
+        "sha256": "cc9c3bbf5257745b76550981209101eb024bab4af059bbc53104e9a453724dd4",
+        "labels": [
+          "蒙哥拉斯"
+        ]
+      },
+      "right": {
+        "group": 1057,
+        "graphic": 101373,
+        "sha256": "0e57b15aa7f64c4870571ddb6bceb2460b2426575d70c4584039aaad6473f47c",
+        "labels": [
+          "多利可斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 934,
+        "graphic": 101250,
+        "sha256": "89c89696c1355cef34ef04543b1f528bf69570afce1bef0f7e631cf4c007c6a3",
+        "labels": [
+          "固力摩"
+        ]
+      },
+      "right": {
+        "group": 1058,
+        "graphic": 101374,
+        "sha256": "4bdf1cd184a27b99e12cbaadc276b948425cf2adc2d68cfbeef1b3b147906cd7",
+        "labels": [
+          "多爾克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 935,
+        "graphic": 101251,
+        "sha256": "2f8a24e7176d3efc69860ae44ee411ce56e85abdc70a3bade0325d80c6ba8d78",
+        "labels": [
+          "摩吉摩吉"
+        ]
+      },
+      "right": {
+        "group": 1059,
+        "graphic": 101375,
+        "sha256": "f695bf973e324c3e9bd5417a21bbfb09d34695065cebe21771f86d48420990b9",
+        "labels": [
+          "那爾斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 936,
+        "graphic": 101252,
+        "sha256": "bf30b1ca8332b491702b9843d9eb9a3cab66bfac7150b3a028f88d71a16a76e6",
+        "labels": [
+          "摩米索拉"
+        ]
+      },
+      "right": {
+        "group": 1060,
+        "graphic": 101376,
+        "sha256": "cb33c578ec8036d2134ba0ec4509325019de789ff72cd8b194d4eea1f322d103",
+        "labels": [
+          "塔克"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 937,
+        "graphic": 101253,
+        "sha256": "c8099c1d77e4d3eaed5cb7142ff04df2b3588be9f6b507be9b4724a54e7a44a2",
+        "labels": [
+          "摩酷羅"
+        ]
+      },
+      "right": {
+        "group": 1061,
+        "graphic": 101377,
+        "sha256": "c8b4d4cceaf82ba8a87365da8d7c4872b171e598f1a877c028aa78c7dbc4b341",
+        "labels": [
+          "奧特普"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 938,
+        "graphic": 101254,
+        "sha256": "5fba7a5961018f3dba415fd162be3387ef7c99442384b39b4a63c90abf98f2fe",
+        "labels": [
+          "可可恩"
+        ]
+      },
+      "right": {
+        "group": 1062,
+        "graphic": 101378,
+        "sha256": "ceba626c3a78c0dae8be21bf59b90f69b336ced7e2d928f8056c5bcde631f2f7",
+        "labels": [
+          "那提拉"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 939,
+        "graphic": 101255,
+        "sha256": "798d2ae120c45b75bf61cebb3d1d34ee26540e886af01df793a4df4411636f97",
+        "labels": [
+          "克洛恩"
+        ]
+      },
+      "right": {
+        "group": 1063,
+        "graphic": 101379,
+        "sha256": "1dfb0168d08b3868381d422079bd39b9daf7e1942ac52ac01d534d859c5bf720",
+        "labels": [
+          "布斯迪"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 940,
+        "graphic": 101256,
+        "sha256": "63311bc6b5861b7ae804454fa039cd88ed9310bb27143d5035bedb92b737e8a9",
+        "labels": [
+          "布蘭恩"
+        ]
+      },
+      "right": {
+        "group": 1064,
+        "graphic": 101380,
+        "sha256": "de0b619cea000cd51f9f54675bb2b89e3d20f27f57396379cdf9188d7fae0410",
+        "labels": [
+          "特雷沙"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 941,
+        "graphic": 101257,
+        "sha256": "57b782df190a9ee63856e3024651d7b18101f88e189363661c90322f44eda9e1",
+        "labels": [
+          "迪布恩"
+        ]
+      },
+      "right": {
+        "group": 1065,
+        "graphic": 101381,
+        "sha256": "7b1e2afc2ed440bf39c97661bcaafc6ecae703622d60b91aa7809dc5b4564113",
+        "labels": [
+          "柏洛德"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 942,
+        "graphic": 101258,
+        "sha256": "2a05c9dc9b19b1cb38dceeb03d2505a3ddc01ff76fa2ab39d980997d8f0a155c",
+        "labels": [
+          "格里蘭"
+        ]
+      },
+      "right": {
+        "group": 1066,
+        "graphic": 101382,
+        "sha256": "9466053f6ccf6f287b73794fb97725874eb809e4a8950b9917dacbf1c29a8338",
+        "labels": [
+          "史比特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 943,
+        "graphic": 101259,
+        "sha256": "0c8c0248c500d26131efa2ef0af65a13c5f700dd8e93e37c771a8ebf3442a7a6",
+        "labels": [
+          "摩里"
+        ]
+      },
+      "right": {
+        "group": 1067,
+        "graphic": 101383,
+        "sha256": "50441e62d9da5c3719934900c301bc100e3cd189929bc10fb4f338feda1a77d2",
+        "labels": [
+          "艾斯坦"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 944,
+        "graphic": 101260,
+        "sha256": "b9773674d5f193b26638b2589e3eb9104759d5735e83f1e90a949e21ca92e961",
+        "labels": [
+          "瑞里西爾"
+        ]
+      },
+      "right": {
+        "group": 1068,
+        "graphic": 101384,
+        "sha256": "f532cfdfdd262c90287653754757ad2f5884a05aaf791d97096bed65ff02a50a",
+        "labels": [
+          "康爾特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 945,
+        "graphic": 101261,
+        "sha256": "06626d221ac742db6e36889a82236ccb4082ceb624cde80712b2211137257483",
+        "labels": [
+          "塔斯夫"
+        ]
+      },
+      "right": {
+        "group": 1069,
+        "graphic": 101385,
+        "sha256": "dbfddc53d47138f9b0e46b8d40edf111aa4d9c7c4952a6c2e43ebd3a0fd860b0",
+        "labels": [
+          "伯洛西"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 946,
+        "graphic": 101262,
+        "sha256": "d46af73d8b46fb9bca099bb400b578d45e889d01ea23b1c0cc2e764461da573f",
+        "labels": [
+          "朵巴奈特"
+        ]
+      },
+      "right": {
+        "group": 1070,
+        "graphic": 101386,
+        "sha256": "29cadc1f53ef51bc8cd0a1df9001141b800502272b9e1953d427dd207c1aeb6b",
+        "labels": [
+          "西考"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 947,
+        "graphic": 101263,
+        "sha256": "5cbb5c2bec910a432053720a326820b4b148c2908f2e18742e2eb0c55885a079",
+        "labels": [
+          "斑尼迪克"
+        ]
+      },
+      "right": {
+        "group": 1071,
+        "graphic": 101387,
+        "sha256": "8276c35b3097800790aa2348219a4b7feffff37fcec4a66e870427d7335d8ced",
+        "labels": [
+          "瑪那斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 948,
+        "graphic": 101264,
+        "sha256": "49936f7dfa5e9ec9dfc85d43f8c235b91a302f5e075e4e85f322b4f0a1a1caa8",
+        "labels": [
+          "阿米朵"
+        ]
+      },
+      "right": {
+        "group": 1072,
+        "graphic": 101388,
+        "sha256": "8e586fcda66611df9577ba613a8a9c45d1740c51b46224be038a207264bf94d5",
+        "labels": [
+          "卡特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 949,
+        "graphic": 101265,
+        "sha256": "f4768bfbc464494c88543f64439c9a7280ef6cd57ecd99f1ef7531ab0d3daabb",
+        "labels": [
+          "邦司涼朵"
+        ]
+      },
+      "right": {
+        "group": 1073,
+        "graphic": 101389,
+        "sha256": "2a9a402891d7182f048b0651ccdad8657c0805590bdcbab1d19e8acb0ca518c8",
+        "labels": [
+          "卡伯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 950,
+        "graphic": 101266,
+        "sha256": "ca65d2274322df1d72fba8852dbc3f474e5cc3c19e17481f699259eb17bf0603",
+        "labels": [
+          "布萊茲"
+        ]
+      },
+      "right": {
+        "group": 1074,
+        "graphic": 101390,
+        "sha256": "63ce96be12bdd311107e744a4741bf3b625ecfbd31d98c68df764cc0d046c35e",
+        "labels": [
+          "夏普德"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 951,
+        "graphic": 101267,
+        "sha256": "4e642935cd415784a80f045a44b78d5341e387ff61dc115314b36bb4de757d3c",
+        "labels": [
+          "布依倫斯"
+        ]
+      },
+      "right": {
+        "group": 1075,
+        "graphic": 101391,
+        "sha256": "d8b72eac2b7453f06bcf549836501722a93d4920e67ffa35250a5621756bb17e",
+        "labels": [
+          "夏斯德"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 952,
+        "graphic": 101268,
+        "sha256": "6cda5825caa21d368cf281e03b7cdacfcfd26126fc3d7a163337894c5083576b",
+        "labels": [
+          "伊夫霍恩"
+        ]
+      },
+      "right": {
+        "group": 1076,
+        "graphic": 101392,
+        "sha256": "39c82ab746e974cc1fe555981336e9c7e37673f3f63ac9daa01380df462a2d0a",
+        "labels": [
+          "伊古雷"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 953,
+        "graphic": 101269,
+        "sha256": "b4319cde538d872fe866614e2335c9968dd0cda0faa026d3ead91689d60f0408",
+        "labels": [
+          "萊姆洛斯"
+        ]
+      },
+      "right": {
+        "group": 1077,
+        "graphic": 101393,
+        "sha256": "f83c096cb1f875f6386cff17f6318dd54a4e83cf7d5036d5a44282716786b8bd",
+        "labels": [
+          "伊克多"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 954,
+        "graphic": 101270,
+        "sha256": "565f856e2a5d798515aff08a13bffb64c9f7bc42343a1d809d0072528c2be378",
+        "labels": [
+          "朱利洛斯"
+        ]
+      },
+      "right": {
+        "group": 1078,
+        "graphic": 101394,
+        "sha256": "278d741a960ee8778b3edecf3cb05f8d60d824ea087554043fa7891dab322623",
+        "labels": [
+          "奇格拉"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 955,
+        "graphic": 101271,
+        "sha256": "14342d636dcf7a3112205e40bb91d2e7b872121c5ab4059c33cd0a3f239c399d",
+        "labels": [
+          "辛普洛斯"
+        ]
+      },
+      "right": {
+        "group": 1079,
+        "graphic": 101395,
+        "sha256": "89102af20ebea235ebd88ad60d4c2a6bcf88b030ee04ccf984a85ef55bfba9d7",
+        "labels": [
+          "多格斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 956,
+        "graphic": 101272,
+        "sha256": "d476366cecfbff08b37f5aa41dd4fded716a079f8505bfdfc2402590ac9c2ba4",
+        "labels": [
+          "立杜魯斯"
+        ]
+      },
+      "right": {
+        "group": 1080,
+        "graphic": 101396,
+        "sha256": "1f7ce5040b7bee2d53ca8f22dcef978310f892d846db673721b5bd917a3ea8f6",
+        "labels": [
+          "貝沃特"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "one_sequence_differs",
+      "sequences": 104,
+      "left": {
+        "group": 957,
+        "graphic": 101273,
+        "sha256": "fd11f74edf933ad94fc94dd1cd9fd83668b6b913445afc32ad13ab65d31d844c",
+        "labels": [
+          "諾克斯"
+        ]
+      },
+      "right": {
+        "group": 1081,
+        "graphic": 101397,
+        "sha256": "e62326d10178bdb58f6424221e9d5fbe60e0e8f030104384c10308705f0892fd",
+        "labels": [
+          "貝恩斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 958,
+        "graphic": 101274,
+        "sha256": "024cf9f00414410e556168e6fd91bc625e62bc8e4514401820122fe48512e4b6",
+        "labels": [
+          "巴克亞司"
+        ]
+      },
+      "right": {
+        "group": 1082,
+        "graphic": 101398,
+        "sha256": "190144bc40c82a961e547b79d16cd7f399616c777d1dcd6af68741f24b736b6e",
+        "labels": [
+          "塔斯摩米"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 959,
+        "graphic": 101275,
+        "sha256": "8059e043bbe4c358a2d3a3e1cacadbf2c8ca3eb7ca6d60a6628714300b14f55a",
+        "labels": [
+          "雷德力克斯"
+        ]
+      },
+      "right": {
+        "group": 1083,
+        "graphic": 101399,
+        "sha256": "8984b24f2d4b7c168b359ee25dd8ec01de6c351bbbe3b218a0c80a4b04dd1cec",
+        "labels": [
+          "歐西摩米"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 104,
+      "left": {
+        "group": 960,
+        "graphic": 101276,
+        "sha256": "f58887d5e4ffca02bd568c0adc9b79242f476c40896091c8e3807a746b0ef410",
+        "labels": [
+          "葛雷基歐"
+        ]
+      },
+      "right": {
+        "group": 1084,
+        "graphic": 101400,
+        "sha256": "ff2441692f4a7c93878237bd9dd1b76c2c2ba85fd978c61df9b6800e813de814",
+        "labels": [
+          "洛德摩米"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "single_recorded_sequence",
+      "sequences": 1,
+      "left": {
+        "group": 1416,
+        "graphic": 101732,
+        "sha256": "e1f98e4a38fd0b87947410e065162ddd0b663ed85dd231beb79714b0775c0a80",
+        "labels": [
+          "變色龍1"
+        ]
+      },
+      "right": {
+        "group": 1422,
+        "graphic": 101739,
+        "sha256": "6720ce98e3c2e6648f7f4cef9d9211ea47429f935449662a90fb0faffec3d14d",
+        "labels": [
+          "變色龍2"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 56,
+      "left": {
+        "group": 1429,
+        "graphic": 101745,
+        "sha256": "a2c06922624877bc8ecb27630d9842bc96b9fec7de51829ea36ddb3071d43da7",
+        "labels": [
+          "三角龍1"
+        ]
+      },
+      "right": {
+        "group": 1432,
+        "graphic": 101748,
+        "sha256": "1cca0ba8ec98689d591ef4ac1cc87a4278bedbe0dc1eaa81a1576f9f4cf68488",
+        "labels": [
+          "佛克斯"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 56,
+      "left": {
+        "group": 1429,
+        "graphic": 101745,
+        "sha256": "a2c06922624877bc8ecb27630d9842bc96b9fec7de51829ea36ddb3071d43da7",
+        "labels": [
+          "三角龍1"
+        ]
+      },
+      "right": {
+        "group": 1433,
+        "graphic": 101749,
+        "sha256": "2c660f51994d1d4f7580292fd6df901873135d6aad0f814e4e0808a0af7049b8",
+        "labels": [
+          "烏力王"
+        ]
+      },
+      "label_relation": "disjoint"
+    },
+    {
+      "kind": "all_recorded_sequences",
+      "sequences": 56,
+      "left": {
+        "group": 1432,
+        "graphic": 101748,
+        "sha256": "1cca0ba8ec98689d591ef4ac1cc87a4278bedbe0dc1eaa81a1576f9f4cf68488",
+        "labels": [
+          "佛克斯"
+        ]
+      },
+      "right": {
+        "group": 1433,
+        "graphic": 101749,
+        "sha256": "2c660f51994d1d4f7580292fd6df901873135d6aad0f814e4e0808a0af7049b8",
+        "labels": [
+          "烏力王"
+        ]
+      },
+      "label_relation": "disjoint"
+    }
+  ],
+  "shared_fingerprint_labels": [
+    {
+      "sha256": "0217c3a57f5aa66b51a86e8ef40c0568503cbecbc66531b2193af8fb09a47ba5",
+      "labels": [
+        "修尼修尼",
+        "畢格多基"
+      ]
+    },
+    {
+      "sha256": "03e62b217a58a65bac4d5e033a3b0b984703070713c85abb91116db659807f2a",
+      "labels": [
+        "修格爾",
+        "塔塔拉"
+      ]
+    },
+    {
+      "sha256": "073705df76ab1f228cf378e5b5f5ae580750dadf3f75a400fd40673ac7ac2c0b",
+      "labels": [
+        "揚奇洛斯",
+        "水人龍"
+      ]
+    },
+    {
+      "sha256": "0da2e4e5978babee3168685e596a2b3d79ca56987cb3600920d5e189ed8ae986",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "0f4fb4824527a07961dbb61424c85e4cce9250be2cd301ee65a4d003c456199d",
+      "labels": [
+        "布魯頓",
+        "風人龍"
+      ]
+    },
+    {
+      "sha256": "119ec649b47a5ac1e8862b8dc4b168f7352ca3c59880ec06bb1fa7bb86a1c08f",
+      "labels": [
+        "卡克戴蒙",
+        "艾斯卓恩"
+      ]
+    },
+    {
+      "sha256": "1890a56499ef8bd53df1023f89b3f27367d09b217ec66fc6a71c18132b455a23",
+      "labels": [
+        "卡克亞斯",
+        "普扥坎克"
+      ]
+    },
+    {
+      "sha256": "18ceb28f5d9a12e1b7599ed2d41c2c0d984a62f826332ae48bc612ad753cf579",
+      "labels": [
+        "修坦",
+        "哈斯多基"
+      ]
+    },
+    {
+      "sha256": "1c62cba1f4c7488f77bd49c921e780babf31c057f3f29c4f0300128db86a1b6d",
+      "labels": [
+        "利則諾頓",
+        "地人龍"
+      ]
+    },
+    {
+      "sha256": "2091e4a2546f70024264169034623d7be10d4e8306c7b7afbf47a9075ec309ce",
+      "labels": [
+        "坎普貝爾",
+        "希庫瑪"
+      ]
+    },
+    {
+      "sha256": "224c23b4f8aa25012adb9230b6a07492a388926785d7c74ca6cb0eb73ebf1a1c",
+      "labels": [
+        "夏基",
+        "雷諾吉洛"
+      ]
+    },
+    {
+      "sha256": "3d05d9221ddf6fc5742634120b90645cd3943a8e9b9f1c1328b97d5d718557a5",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "42c8876306494b2fc72f2cf40a7f287b475ad6ecb4e38a348676f48d017208f8",
+      "labels": [
+        "利則諾頓",
+        "地人龍"
+      ]
+    },
+    {
+      "sha256": "4a0fdde18ba89c5b27e2c1801b164c6ce8cf2203519f7538a0ca97f7ae80330a",
+      "labels": [
+        "艾柏瑞",
+        "艾比斯"
+      ]
+    },
+    {
+      "sha256": "5a41d47e58c0706f4ea6cf4d2b76a86eabf0ff17c9e405e7898f9d88ea51d2ee",
+      "labels": [
+        "史內爾",
+        "奇斯古德"
+      ]
+    },
+    {
+      "sha256": "5dcf5da5f530ff0b47515923bdb1cf098656fa9d195bcac66960138ce1361bf2",
+      "labels": [
+        "火人龍",
+        "邦奇諾"
+      ]
+    },
+    {
+      "sha256": "63587ee7900ac835f825ab7101cac523169458cf392144f0d155e031756e92b1",
+      "labels": [
+        "揚奇洛斯",
+        "水人龍"
+      ]
+    },
+    {
+      "sha256": "672e6888c8e6acfce1ef4f745b530c123a81628ca92fbc5216738a7cf5a6dd9e",
+      "labels": [
+        "利則諾頓",
+        "地人龍"
+      ]
+    },
+    {
+      "sha256": "6a2567f07d42d848a0ffcfe8b7d2b8c667818fc6e2fe28c3c3ca16ba9568dd2b",
+      "labels": [
+        "坎普頓",
+        "杜洛庫瑪"
+      ]
+    },
+    {
+      "sha256": "6e510571b4ef57980b49ea2c99d5277adbf4d528ea2e27570d5564b7c19ed3cf",
+      "labels": [
+        "利則諾頓",
+        "地人龍"
+      ]
+    },
+    {
+      "sha256": "6ed77864490bff2fb22a94626a8305f27a47c3f0416733e0332271d879697025",
+      "labels": [
+        "火人龍",
+        "邦奇諾"
+      ]
+    },
+    {
+      "sha256": "7277a7b647cee4b5210b0ecdbdbc713149998ec1cc76f63f3078f1ab39f4abf5",
+      "labels": [
+        "修尼修尼",
+        "斯斯卡"
+      ]
+    },
+    {
+      "sha256": "826fa93f38f03493a1a5a79f70a3db5084d89f429797e9aade2052c6cca6df8e",
+      "labels": [
+        "布魯頓",
+        "風人龍"
+      ]
+    },
+    {
+      "sha256": "8690f6ebd87e7aece5bace82ffbfc305de6561e9b6f8b8fef2c3354909527313",
+      "labels": [
+        "火人龍",
+        "邦奇諾"
+      ]
+    },
+    {
+      "sha256": "949cf5764bbd7420a48084f0618c2e4aaa8a5227c6e3d3c003fd3049add56dbc",
+      "labels": [
+        "史內迅",
+        "德古德貝特"
+      ]
+    },
+    {
+      "sha256": "9c18739de80b0274910d186dc0c8afa0df801810fb3de6c35423cd9e99fe4fd1",
+      "labels": [
+        "艾柏瑞",
+        "艾比斯"
+      ]
+    },
+    {
+      "sha256": "9cf09c5cc6f7b18daaec7773ba62aac43ed28a497b5eebdea0cfe712f8e88557",
+      "labels": [
+        "揚奇洛斯",
+        "水人龍"
+      ]
+    },
+    {
+      "sha256": "9e4fdfc7f5e83b97ee8253e1dad8f452b3ab70103501e5173d8e80480ead8b42",
+      "labels": [
+        "夏克",
+        "洛狄雷諾"
+      ]
+    },
+    {
+      "sha256": "a2f70ba4820ebef82e195732c1a177fa2fc4662f01a5820498a5b9437c262229",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "a4434f17be88fff2ae0a9ae3b579e26068786857250f46cd64703efd8f55db83",
+      "labels": [
+        "布魯頓",
+        "風人龍"
+      ]
+    },
+    {
+      "sha256": "aead1ae467fd606778d80cd23aaa46d83e8b1aeabeebb162dc67408b7a621591",
+      "labels": [
+        "莫里卡奇",
+        "邦斯卡"
+      ]
+    },
+    {
+      "sha256": "b256ec68b4d92bf64463875a6e7bf5be3ab351245997e590166b9fc6db0d509d",
+      "labels": [
+        "修卡",
+        "貓女3號"
+      ]
+    },
+    {
+      "sha256": "b448c893458b26db0b648139c3cb5e8ebed3f7e18c8d7d6cdbf1e8e328e52e2c",
+      "labels": [
+        "火人龍",
+        "邦奇諾"
+      ]
+    },
+    {
+      "sha256": "b5fd293bc12f4b4e4cee3a9ecb8c877fcbe51de65cea979fcf3a11eb523298ee",
+      "labels": [
+        "利則諾頓",
+        "地人龍"
+      ]
+    },
+    {
+      "sha256": "b8229eb818a6f0c1bc564bd6028f13f2af7d501b72bc7e0e959159b3505da022",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "bbc54bc70a075d38bf3a923e2e3467bddddaa6c56b390970076a7f18dce2af58",
+      "labels": [
+        "維特",
+        "赫古德"
+      ]
+    },
+    {
+      "sha256": "bc2427aa32543a2563db813543059eea67c7079421668cfec37d9c81517ae035",
+      "labels": [
+        "海寵蛋",
+        "瑪卡"
+      ]
+    },
+    {
+      "sha256": "bef74f65a29eeba3f89ee8cf4022c6c9f596fd4c32249f8fd345d971da0df662",
+      "labels": [
+        "皮朋",
+        "葛多雷諾"
+      ]
+    },
+    {
+      "sha256": "c44bbbb356e7ee0f6d529caf8e16247ec8bb0d7333a786904832511f712012bd",
+      "labels": [
+        "布魯頓",
+        "風人龍"
+      ]
+    },
+    {
+      "sha256": "c4769ac8f9fcf954406fa5bd411574a49c3e330cf6bd88a3580c0c59b9c751a2",
+      "labels": [
+        "修坦",
+        "奧斯卡"
+      ]
+    },
+    {
+      "sha256": "c7396d6189dc766bee53fbf39e97fd3ba8ca8cc83122c5cfbd3bc68e25df6e54",
+      "labels": [
+        "尼修喀",
+        "布魯多基"
+      ]
+    },
+    {
+      "sha256": "cb59ba5af77509185b66b238750219c33d45a59f8b5bbb7bcf03725007371306",
+      "labels": [
+        "皮拉迪",
+        "雷諾夫"
+      ]
+    },
+    {
+      "sha256": "d2810826de14e6eea4c15db27395835019b89a1daa992116b671cee5304f173b",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "d39e086139a82d6011910ea5d1bd0cc73104e464e60a24754c873dc1808fa4d0",
+      "labels": [
+        "司卡奇",
+        "布里斯卡"
+      ]
+    },
+    {
+      "sha256": "d63fd25fbdfd521b493f99a6f819c1e716fc2cfc0fe56493f9a2c862937989f4",
+      "labels": [
+        "吉姆拉",
+        "尼修喀"
+      ]
+    },
+    {
+      "sha256": "d80bca5f491edc86c0c00db42738d06bf1fc8303962980b3aa0fc1b247ac1de8",
+      "labels": [
+        "坎普洛司",
+        "維奇"
+      ]
+    },
+    {
+      "sha256": "e3bbd4c9d3c69ec6cd4a2aa7f0fe6b1242a220f90364da6834b1fc3779ecd24a",
+      "labels": [
+        "灰人龍",
+        "邦浦洛斯"
+      ]
+    },
+    {
+      "sha256": "eead6376abaa901d656ac6ccb2ba02788dd5eb12bde7c75924d8cb23b412684f",
+      "labels": [
+        "揚奇洛斯",
+        "水人龍"
+      ]
+    }
+  ],
+  "label_fingerprint_counts": [
+    {
+      "label": "三角龍1",
+      "fingerprints": 4
+    },
+    {
+      "label": "三角龍2",
+      "fingerprints": 2
+    },
+    {
+      "label": "亞瑟力",
+      "fingerprints": 4
+    },
+    {
+      "label": "伊亞歐萊",
+      "fingerprints": 2
+    },
+    {
+      "label": "伊克多",
+      "fingerprints": 3
+    },
+    {
+      "label": "伊利亞德",
+      "fingerprints": 2
+    },
+    {
+      "label": "伊利曼亞",
+      "fingerprints": 2
+    },
+    {
+      "label": "伊古雷",
+      "fingerprints": 3
+    },
+    {
+      "label": "伊夫霍恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "伊弗拉",
+      "fingerprints": 4
+    },
+    {
+      "label": "伊普扥",
+      "fingerprints": 2
+    },
+    {
+      "label": "伯洛西",
+      "fingerprints": 4
+    },
+    {
+      "label": "佛克斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "佩羅亞",
+      "fingerprints": 2
+    },
+    {
+      "label": "佩露夏",
+      "fingerprints": 2
+    },
+    {
+      "label": "修卡",
+      "fingerprints": 2
+    },
+    {
+      "label": "修坦",
+      "fingerprints": 2
+    },
+    {
+      "label": "修寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "修尼修尼",
+      "fingerprints": 2
+    },
+    {
+      "label": "修格爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "倫迪",
+      "fingerprints": 4
+    },
+    {
+      "label": "克克洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "克克爾",
+      "fingerprints": 1
+    },
+    {
+      "label": "克利多斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "克拉爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "克洛恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "克洛爾",
+      "fingerprints": 1
+    },
+    {
+      "label": "克羅那斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "克達達",
+      "fingerprints": 2
+    },
+    {
+      "label": "克邦凱斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "克雷多",
+      "fingerprints": 3
+    },
+    {
+      "label": "克雷爾",
+      "fingerprints": 1
+    },
+    {
+      "label": "凱恩",
+      "fingerprints": 4
+    },
+    {
+      "label": "凱比",
+      "fingerprints": 1
+    },
+    {
+      "label": "凱比特",
+      "fingerprints": 1
+    },
+    {
+      "label": "利則諾頓",
+      "fingerprints": 6
+    },
+    {
+      "label": "利普多爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "利西亞",
+      "fingerprints": 2
+    },
+    {
+      "label": "加克拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "加加",
+      "fingerprints": 2
+    },
+    {
+      "label": "加古特",
+      "fingerprints": 2
+    },
+    {
+      "label": "加寶格恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "加斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "加斯奧",
+      "fingerprints": 2
+    },
+    {
+      "label": "加格",
+      "fingerprints": 2
+    },
+    {
+      "label": "加格雷依",
+      "fingerprints": 2
+    },
+    {
+      "label": "加比",
+      "fingerprints": 1
+    },
+    {
+      "label": "加比奧",
+      "fingerprints": 2
+    },
+    {
+      "label": "加美",
+      "fingerprints": 1
+    },
+    {
+      "label": "加耶布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "加雷",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡伊霍恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡伯",
+      "fingerprints": 3
+    },
+    {
+      "label": "卡克亞斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡克戴蒙",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡克普",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡克爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡力洛亞",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡卡力",
+      "fingerprints": 4
+    },
+    {
+      "label": "卡卡特",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡卡金寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡布伊",
+      "fingerprints": 1
+    },
+    {
+      "label": "卡恩修比",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡恩格登",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡恩法爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡恩米茲",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡拉卡利",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡拉寶斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡拉格爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡拉龜",
+      "fingerprints": 2
+    },
+    {
+      "label": "卡梅蘭恩",
+      "fingerprints": 1
+    },
+    {
+      "label": "卡比特",
+      "fingerprints": 1
+    },
+    {
+      "label": "卡沃寇恩",
+      "fingerprints": 6
+    },
+    {
+      "label": "卡沃裴特",
+      "fingerprints": 5
+    },
+    {
+      "label": "卡特",
+      "fingerprints": 3
+    },
+    {
+      "label": "卡芙娜",
+      "fingerprints": 7
+    },
+    {
+      "label": "卡蘿麗",
+      "fingerprints": 6
+    },
+    {
+      "label": "卡達魯卡斯",
+      "fingerprints": 1
+    },
+    {
+      "label": "古斯特",
+      "fingerprints": 2
+    },
+    {
+      "label": "可利多洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "可卡特",
+      "fingerprints": 2
+    },
+    {
+      "label": "可可恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "史克傑",
+      "fingerprints": 4
+    },
+    {
+      "label": "史內爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "史內迅",
+      "fingerprints": 2
+    },
+    {
+      "label": "史凱勒頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "史凱魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "史卡特",
+      "fingerprints": 4
+    },
+    {
+      "label": "史卡皮克",
+      "fingerprints": 4
+    },
+    {
+      "label": "史卡皮奧",
+      "fingerprints": 4
+    },
+    {
+      "label": "史卡皮諾",
+      "fingerprints": 4
+    },
+    {
+      "label": "史卡皮頓",
+      "fingerprints": 4
+    },
+    {
+      "label": "史卡魯",
+      "fingerprints": 4
+    },
+    {
+      "label": "史多拉奇頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "史奈克特",
+      "fingerprints": 5
+    },
+    {
+      "label": "史比特",
+      "fingerprints": 4
+    },
+    {
+      "label": "史菲洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "司卡奇",
+      "fingerprints": 2
+    },
+    {
+      "label": "司爾頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "吉姆拉",
+      "fingerprints": 4
+    },
+    {
+      "label": "吉比",
+      "fingerprints": 3
+    },
+    {
+      "label": "呼拔拔",
+      "fingerprints": 1
+    },
+    {
+      "label": "呼波波",
+      "fingerprints": 2
+    },
+    {
+      "label": "呼薩瑞",
+      "fingerprints": 3
+    },
+    {
+      "label": "呼魯魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "哈利恩斯",
+      "fingerprints": 5
+    },
+    {
+      "label": "哈斯多基",
+      "fingerprints": 2
+    },
+    {
+      "label": "哈沃恩",
+      "fingerprints": 4
+    },
+    {
+      "label": "哈沃斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "哈爾修",
+      "fingerprints": 2
+    },
+    {
+      "label": "哥斯哥斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "嘎吱拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "固力摩",
+      "fingerprints": 2
+    },
+    {
+      "label": "地人龍",
+      "fingerprints": 5
+    },
+    {
+      "label": "坎奧尼亞",
+      "fingerprints": 2
+    },
+    {
+      "label": "坎普洛司",
+      "fingerprints": 2
+    },
+    {
+      "label": "坎普貝爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "坎普頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "培羅多",
+      "fingerprints": 3
+    },
+    {
+      "label": "塔克",
+      "fingerprints": 4
+    },
+    {
+      "label": "塔塔拉",
+      "fingerprints": 4
+    },
+    {
+      "label": "塔拉古德",
+      "fingerprints": 2
+    },
+    {
+      "label": "塔斯夫",
+      "fingerprints": 2
+    },
+    {
+      "label": "塔斯摩米",
+      "fingerprints": 3
+    },
+    {
+      "label": "夏克",
+      "fingerprints": 2
+    },
+    {
+      "label": "夏基",
+      "fingerprints": 2
+    },
+    {
+      "label": "夏斯德",
+      "fingerprints": 3
+    },
+    {
+      "label": "夏普德",
+      "fingerprints": 4
+    },
+    {
+      "label": "多利凱拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "多利可斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "多利諾布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "多奇",
+      "fingerprints": 1
+    },
+    {
+      "label": "多帕萊歐",
+      "fingerprints": 3
+    },
+    {
+      "label": "多格斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "多洛加",
+      "fingerprints": 2
+    },
+    {
+      "label": "多洛布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "多爾克",
+      "fingerprints": 4
+    },
+    {
+      "label": "多瑞里",
+      "fingerprints": 4
+    },
+    {
+      "label": "多芬",
+      "fingerprints": 4
+    },
+    {
+      "label": "多薩金格",
+      "fingerprints": 1
+    },
+    {
+      "label": "多魯多",
+      "fingerprints": 5
+    },
+    {
+      "label": "多魯寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇卡寶斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇卡洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇娜",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇拉頓",
+      "fingerprints": 1
+    },
+    {
+      "label": "奇斯古德",
+      "fingerprints": 2
+    },
+    {
+      "label": "奇朋亞斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇朋德美",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇朋洛依",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇朋菲德",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇格拉",
+      "fingerprints": 3
+    },
+    {
+      "label": "奇歐巴肯",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇肯克奈",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇肯沃",
+      "fingerprints": 4
+    },
+    {
+      "label": "奇路卡",
+      "fingerprints": 4
+    },
+    {
+      "label": "奈坎特",
+      "fingerprints": 6
+    },
+    {
+      "label": "奈宇羅",
+      "fingerprints": 6
+    },
+    {
+      "label": "奧卡洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "奧斯卡",
+      "fingerprints": 4
+    },
+    {
+      "label": "奧普薩斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "奧樂奇",
+      "fingerprints": 1
+    },
+    {
+      "label": "奧特普",
+      "fingerprints": 4
+    },
+    {
+      "label": "奧特森",
+      "fingerprints": 1
+    },
+    {
+      "label": "姆伊",
+      "fingerprints": 2
+    },
+    {
+      "label": "威伯",
+      "fingerprints": 1
+    },
+    {
+      "label": "威威",
+      "fingerprints": 1
+    },
+    {
+      "label": "威斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "威比",
+      "fingerprints": 2
+    },
+    {
+      "label": "威爾吉",
+      "fingerprints": 5
+    },
+    {
+      "label": "安古力",
+      "fingerprints": 4
+    },
+    {
+      "label": "寵物蛋",
+      "fingerprints": 3
+    },
+    {
+      "label": "尤里蛙",
+      "fingerprints": 2
+    },
+    {
+      "label": "尼修喀",
+      "fingerprints": 2
+    },
+    {
+      "label": "尼加斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "尼可斯",
+      "fingerprints": 1
+    },
+    {
+      "label": "尼基斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "尼瑪吉",
+      "fingerprints": 5
+    },
+    {
+      "label": "左迪洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "巴克",
+      "fingerprints": 2
+    },
+    {
+      "label": "巴克亞司",
+      "fingerprints": 2
+    },
+    {
+      "label": "巴利",
+      "fingerprints": 2
+    },
+    {
+      "label": "巴朵蘭恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "巴特",
+      "fingerprints": 6
+    },
+    {
+      "label": "巴羅多",
+      "fingerprints": 4
+    },
+    {
+      "label": "巴羅特",
+      "fingerprints": 4
+    },
+    {
+      "label": "巴雅",
+      "fingerprints": 5
+    },
+    {
+      "label": "布伊",
+      "fingerprints": 1
+    },
+    {
+      "label": "布伊德",
+      "fingerprints": 2
+    },
+    {
+      "label": "布伊比",
+      "fingerprints": 1
+    },
+    {
+      "label": "布伊酷",
+      "fingerprints": 6
+    },
+    {
+      "label": "布依倫斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "布依布依",
+      "fingerprints": 1
+    },
+    {
+      "label": "布依布魯",
+      "fingerprints": 1
+    },
+    {
+      "label": "布依胖",
+      "fingerprints": 2
+    },
+    {
+      "label": "布克布克",
+      "fingerprints": 2
+    },
+    {
+      "label": "布拉奇多斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "布斯迪",
+      "fingerprints": 4
+    },
+    {
+      "label": "布林帖斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "布林特",
+      "fingerprints": 6
+    },
+    {
+      "label": "布比",
+      "fingerprints": 1
+    },
+    {
+      "label": "布洛多斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "布爾摩",
+      "fingerprints": 4
+    },
+    {
+      "label": "布萊茲",
+      "fingerprints": 2
+    },
+    {
+      "label": "布蘭恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "布里斯卡",
+      "fingerprints": 3
+    },
+    {
+      "label": "布里薩爾",
+      "fingerprints": 5
+    },
+    {
+      "label": "布魯多基",
+      "fingerprints": 2
+    },
+    {
+      "label": "布魯寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "布魯頓",
+      "fingerprints": 6
+    },
+    {
+      "label": "希庫瑪",
+      "fingerprints": 2
+    },
+    {
+      "label": "帕魯吉",
+      "fingerprints": 5
+    },
+    {
+      "label": "帖伊諾斯",
+      "fingerprints": 5
+    },
+    {
+      "label": "帖尼布",
+      "fingerprints": 2
+    },
+    {
+      "label": "帖尼恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "帖尼斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "帖尼貝",
+      "fingerprints": 2
+    },
+    {
+      "label": "帖拉所伊朵",
+      "fingerprints": 2
+    },
+    {
+      "label": "帖拉格恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "庫瑪斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "庫胖達",
+      "fingerprints": 4
+    },
+    {
+      "label": "康爾特",
+      "fingerprints": 4
+    },
+    {
+      "label": "弗利修",
+      "fingerprints": 2
+    },
+    {
+      "label": "弗奇肯",
+      "fingerprints": 6
+    },
+    {
+      "label": "弗麗雅",
+      "fingerprints": 5
+    },
+    {
+      "label": "弗麗露",
+      "fingerprints": 4
+    },
+    {
+      "label": "德古德貝特",
+      "fingerprints": 2
+    },
+    {
+      "label": "德拉斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "恩摩摩",
+      "fingerprints": 2
+    },
+    {
+      "label": "懷沃夫",
+      "fingerprints": 6
+    },
+    {
+      "label": "戈登爾頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉伊霍恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉佛洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉可拉斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉奇斯斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉奇魯哥",
+      "fingerprints": 1
+    },
+    {
+      "label": "拉斯基",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉格多魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "拉特利",
+      "fingerprints": 2
+    },
+    {
+      "label": "揚奇洛斯",
+      "fingerprints": 5
+    },
+    {
+      "label": "摩吉摩吉",
+      "fingerprints": 2
+    },
+    {
+      "label": "摩娜西普",
+      "fingerprints": 2
+    },
+    {
+      "label": "摩洛索思",
+      "fingerprints": 7
+    },
+    {
+      "label": "摩米索拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "摩酷羅",
+      "fingerprints": 2
+    },
+    {
+      "label": "摩里",
+      "fingerprints": 2
+    },
+    {
+      "label": "撲滿烏力",
+      "fingerprints": 1
+    },
+    {
+      "label": "斑尼迪克",
+      "fingerprints": 2
+    },
+    {
+      "label": "斯天多斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "斯斯卡",
+      "fingerprints": 3
+    },
+    {
+      "label": "斯達克",
+      "fingerprints": 4
+    },
+    {
+      "label": "昆伊",
+      "fingerprints": 1
+    },
+    {
+      "label": "昆依特",
+      "fingerprints": 2
+    },
+    {
+      "label": "普多那扥",
+      "fingerprints": 3
+    },
+    {
+      "label": "普德多基",
+      "fingerprints": 1
+    },
+    {
+      "label": "普扥坎克",
+      "fingerprints": 2
+    },
+    {
+      "label": "普扥扥",
+      "fingerprints": 2
+    },
+    {
+      "label": "普魯夏",
+      "fingerprints": 2
+    },
+    {
+      "label": "朱利洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "朵巴奈特",
+      "fingerprints": 2
+    },
+    {
+      "label": "朵拉比斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "朵洛將恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "杜洛庫瑪",
+      "fingerprints": 2
+    },
+    {
+      "label": "柏克爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "柏洛德",
+      "fingerprints": 4
+    },
+    {
+      "label": "查洛可利",
+      "fingerprints": 3
+    },
+    {
+      "label": "查洛奇斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "查洛比克",
+      "fingerprints": 4
+    },
+    {
+      "label": "查洛畢爾",
+      "fingerprints": 3
+    },
+    {
+      "label": "柯伊達",
+      "fingerprints": 1
+    },
+    {
+      "label": "柯洛加斯",
+      "fingerprints": 1
+    },
+    {
+      "label": "格林巴肯",
+      "fingerprints": 4
+    },
+    {
+      "label": "格洛格魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "格爾希洛",
+      "fingerprints": 2
+    },
+    {
+      "label": "格爾格",
+      "fingerprints": 1
+    },
+    {
+      "label": "格爾頓",
+      "fingerprints": 1
+    },
+    {
+      "label": "格里蘭",
+      "fingerprints": 2
+    },
+    {
+      "label": "格魯西斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "梅爾頓 ",
+      "fingerprints": 2
+    },
+    {
+      "label": "梅魯莎",
+      "fingerprints": 2
+    },
+    {
+      "label": "楊格斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "樂多",
+      "fingerprints": 5
+    },
+    {
+      "label": "歐奇肯",
+      "fingerprints": 6
+    },
+    {
+      "label": "歐拉歐拉",
+      "fingerprints": 3
+    },
+    {
+      "label": "歐林吉魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "歐瑟菲",
+      "fingerprints": 2
+    },
+    {
+      "label": "歐胖達",
+      "fingerprints": 4
+    },
+    {
+      "label": "歐西摩米",
+      "fingerprints": 3
+    },
+    {
+      "label": "比斯吉",
+      "fingerprints": 5
+    },
+    {
+      "label": "比比加",
+      "fingerprints": 2
+    },
+    {
+      "label": "比特",
+      "fingerprints": 2
+    },
+    {
+      "label": "毛寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "水人龍",
+      "fingerprints": 4
+    },
+    {
+      "label": "沃克比",
+      "fingerprints": 5
+    },
+    {
+      "label": "沃斯姆",
+      "fingerprints": 5
+    },
+    {
+      "label": "沙列克",
+      "fingerprints": 4
+    },
+    {
+      "label": "沙瓦克",
+      "fingerprints": 4
+    },
+    {
+      "label": "沙瓦列",
+      "fingerprints": 2
+    },
+    {
+      "label": "法亞巴肯",
+      "fingerprints": 4
+    },
+    {
+      "label": "法茲蒙特",
+      "fingerprints": 2
+    },
+    {
+      "label": "波奇肯",
+      "fingerprints": 6
+    },
+    {
+      "label": "波比",
+      "fingerprints": 3
+    },
+    {
+      "label": "波波頓",
+      "fingerprints": 2
+    },
+    {
+      "label": "洛克斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "洛克爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "洛卡倫恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "洛可洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "洛奇安",
+      "fingerprints": 1
+    },
+    {
+      "label": "洛奇斯德",
+      "fingerprints": 3
+    },
+    {
+      "label": "洛安奇",
+      "fingerprints": 4
+    },
+    {
+      "label": "洛德摩米",
+      "fingerprints": 3
+    },
+    {
+      "label": "洛斯克",
+      "fingerprints": 4
+    },
+    {
+      "label": "洛比特",
+      "fingerprints": 4
+    },
+    {
+      "label": "洛狄雷諾",
+      "fingerprints": 2
+    },
+    {
+      "label": "海主人",
+      "fingerprints": 2
+    },
+    {
+      "label": "海寵蛋",
+      "fingerprints": 3
+    },
+    {
+      "label": "溫多芬",
+      "fingerprints": 4
+    },
+    {
+      "label": "火人龍",
+      "fingerprints": 4
+    },
+    {
+      "label": "火雞",
+      "fingerprints": 2
+    },
+    {
+      "label": "灰人龍",
+      "fingerprints": 6
+    },
+    {
+      "label": "烏力",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏力固力",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏力布魯",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏力斯坦",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏力烏力",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏力王",
+      "fingerprints": 4
+    },
+    {
+      "label": "烏力萊德",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏卡魯",
+      "fingerprints": 1
+    },
+    {
+      "label": "烏寶依",
+      "fingerprints": 2
+    },
+    {
+      "label": "烏寶寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "烏拉拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "爾洛普",
+      "fingerprints": 2
+    },
+    {
+      "label": "特利斯克",
+      "fingerprints": 4
+    },
+    {
+      "label": "特洛可斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "特洛昆",
+      "fingerprints": 1
+    },
+    {
+      "label": "特雷克洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "特雷吉洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "特雷沙",
+      "fingerprints": 4
+    },
+    {
+      "label": "玻洛布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑞德寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑞里西爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪卡",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪恩摩",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪恩摩洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪摩那斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪斯特",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪斯貝卡",
+      "fingerprints": 2
+    },
+    {
+      "label": "瑪那斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "瓦奇肯",
+      "fingerprints": 6
+    },
+    {
+      "label": "畢卡斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "畢可斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "畢格多基",
+      "fingerprints": 2
+    },
+    {
+      "label": "畢格艾斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "皮拉迪",
+      "fingerprints": 2
+    },
+    {
+      "label": "皮朋",
+      "fingerprints": 2
+    },
+    {
+      "label": "石龜",
+      "fingerprints": 1
+    },
+    {
+      "label": "砂鯊",
+      "fingerprints": 2
+    },
+    {
+      "label": "科倫特",
+      "fingerprints": 2
+    },
+    {
+      "label": "立杜魯斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "米尼奈巴",
+      "fingerprints": 2
+    },
+    {
+      "label": "米恩斯特",
+      "fingerprints": 2
+    },
+    {
+      "label": "米魯多",
+      "fingerprints": 5
+    },
+    {
+      "label": "綠龜",
+      "fingerprints": 1
+    },
+    {
+      "label": "維奇",
+      "fingerprints": 2
+    },
+    {
+      "label": "維特",
+      "fingerprints": 2
+    },
+    {
+      "label": "繆那",
+      "fingerprints": 3
+    },
+    {
+      "label": "羅多克雷",
+      "fingerprints": 3
+    },
+    {
+      "label": "羅特克拉",
+      "fingerprints": 3
+    },
+    {
+      "label": "美拉",
+      "fingerprints": 4
+    },
+    {
+      "label": "翟貝里恩",
+      "fingerprints": 5
+    },
+    {
+      "label": "耶普魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "胖達利",
+      "fingerprints": 4
+    },
+    {
+      "label": "胖達多",
+      "fingerprints": 4
+    },
+    {
+      "label": "艾克夫",
+      "fingerprints": 4
+    },
+    {
+      "label": "艾恩克",
+      "fingerprints": 5
+    },
+    {
+      "label": "艾斯卓恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "艾斯坦",
+      "fingerprints": 4
+    },
+    {
+      "label": "艾柏瑞",
+      "fingerprints": 5
+    },
+    {
+      "label": "艾比斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "艾爾摩米",
+      "fingerprints": 3
+    },
+    {
+      "label": "艾爾蛙",
+      "fingerprints": 2
+    },
+    {
+      "label": "艾美",
+      "fingerprints": 5
+    },
+    {
+      "label": "艾茵",
+      "fingerprints": 4
+    },
+    {
+      "label": "艾迪希洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "芭拉芭",
+      "fingerprints": 2
+    },
+    {
+      "label": "莫拉司",
+      "fingerprints": 2
+    },
+    {
+      "label": "莫里卡奇",
+      "fingerprints": 2
+    },
+    {
+      "label": "華可洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "華雷斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "菲奇亞",
+      "fingerprints": 7
+    },
+    {
+      "label": "菲斯瑪",
+      "fingerprints": 2
+    },
+    {
+      "label": "菲爾特",
+      "fingerprints": 6
+    },
+    {
+      "label": "萊姆洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "萊恩奇夫",
+      "fingerprints": 6
+    },
+    {
+      "label": "萊恩洛克",
+      "fingerprints": 6
+    },
+    {
+      "label": "萊福",
+      "fingerprints": 5
+    },
+    {
+      "label": "葛利斯奈",
+      "fingerprints": 6
+    },
+    {
+      "label": "葛多雷諾",
+      "fingerprints": 2
+    },
+    {
+      "label": "葛雷吉魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "葛雷基歐",
+      "fingerprints": 2
+    },
+    {
+      "label": "葛雷洛比",
+      "fingerprints": 2
+    },
+    {
+      "label": "葛雷馬恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "蒙哥拉斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "蒙奇",
+      "fingerprints": 3
+    },
+    {
+      "label": "薩德斯凱",
+      "fingerprints": 4
+    },
+    {
+      "label": "薩德迪比",
+      "fingerprints": 4
+    },
+    {
+      "label": "薩格魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "薩法萊歐",
+      "fingerprints": 3
+    },
+    {
+      "label": "薩美洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "藍寶",
+      "fingerprints": 2
+    },
+    {
+      "label": "藍龜",
+      "fingerprints": 2
+    },
+    {
+      "label": "蘭貝魯斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "裘尼",
+      "fingerprints": 4
+    },
+    {
+      "label": "裘比斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "裘里蛙",
+      "fingerprints": 2
+    },
+    {
+      "label": "西修",
+      "fingerprints": 2
+    },
+    {
+      "label": "西斯達",
+      "fingerprints": 4
+    },
+    {
+      "label": "西柏克",
+      "fingerprints": 4
+    },
+    {
+      "label": "西考",
+      "fingerprints": 4
+    },
+    {
+      "label": "西頓克爾",
+      "fingerprints": 3
+    },
+    {
+      "label": "諾克斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "諾斯多洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "變色龍1",
+      "fingerprints": 5
+    },
+    {
+      "label": "變色龍2",
+      "fingerprints": 5
+    },
+    {
+      "label": "貓女3號",
+      "fingerprints": 3
+    },
+    {
+      "label": "貝庫爾",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝恩斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "貝恩達斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝沃特",
+      "fingerprints": 3
+    },
+    {
+      "label": "貝洛寶克爾",
+      "fingerprints": 1
+    },
+    {
+      "label": "貝洛寶利",
+      "fingerprints": 1
+    },
+    {
+      "label": "貝洛恩",
+      "fingerprints": 1
+    },
+    {
+      "label": "貝洛格",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝洛波波",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝洛洛克",
+      "fingerprints": 1
+    },
+    {
+      "label": "貝洛貝",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝洛金",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝瑞里",
+      "fingerprints": 4
+    },
+    {
+      "label": "貝路卡",
+      "fingerprints": 4
+    },
+    {
+      "label": "貝里萊歐",
+      "fingerprints": 3
+    },
+    {
+      "label": "貝魯伊卡",
+      "fingerprints": 2
+    },
+    {
+      "label": "貝魯卡",
+      "fingerprints": 2
+    },
+    {
+      "label": "赫古德",
+      "fingerprints": 2
+    },
+    {
+      "label": "赫拉克勒斯",
+      "fingerprints": 5
+    },
+    {
+      "label": "辛普洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "迪亞古斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "迪加",
+      "fingerprints": 2
+    },
+    {
+      "label": "迪基格斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "迪布恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "迪米布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "達伊諾洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "達克爾",
+      "fingerprints": 1
+    },
+    {
+      "label": "那提拉",
+      "fingerprints": 4
+    },
+    {
+      "label": "那爾斯",
+      "fingerprints": 4
+    },
+    {
+      "label": "邦克普斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦司涼朵",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦奇",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦奇諾",
+      "fingerprints": 5
+    },
+    {
+      "label": "邦恩吉",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦恩多斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦斯卡",
+      "fingerprints": 3
+    },
+    {
+      "label": "邦歐里",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦洛洛克斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦浦洛斯",
+      "fingerprints": 7
+    },
+    {
+      "label": "邦西普",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦諾斯娜",
+      "fingerprints": 2
+    },
+    {
+      "label": "邦達霍恩",
+      "fingerprints": 2
+    },
+    {
+      "label": "里德爾",
+      "fingerprints": 3
+    },
+    {
+      "label": "里拉拉",
+      "fingerprints": 2
+    },
+    {
+      "label": "里斯基",
+      "fingerprints": 1
+    },
+    {
+      "label": "里昂蛙",
+      "fingerprints": 2
+    },
+    {
+      "label": "金布伊",
+      "fingerprints": 1
+    },
+    {
+      "label": "金格薩貝魯",
+      "fingerprints": 2
+    },
+    {
+      "label": "阿伊薩",
+      "fingerprints": 2
+    },
+    {
+      "label": "阿利給洛斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "阿卡西斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "阿哥亞",
+      "fingerprints": 1
+    },
+    {
+      "label": "阿米朵",
+      "fingerprints": 2
+    },
+    {
+      "label": "雅特拉斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "雷帝斯洛",
+      "fingerprints": 4
+    },
+    {
+      "label": "雷德力克斯",
+      "fingerprints": 3
+    },
+    {
+      "label": "雷恩巴肯",
+      "fingerprints": 4
+    },
+    {
+      "label": "雷格特",
+      "fingerprints": 2
+    },
+    {
+      "label": "雷比特",
+      "fingerprints": 4
+    },
+    {
+      "label": "雷爾",
+      "fingerprints": 5
+    },
+    {
+      "label": "雷瑪特",
+      "fingerprints": 3
+    },
+    {
+      "label": "雷諾吉洛",
+      "fingerprints": 2
+    },
+    {
+      "label": "雷諾夫",
+      "fingerprints": 2
+    },
+    {
+      "label": "霍爾克",
+      "fingerprints": 2
+    },
+    {
+      "label": "風人龍",
+      "fingerprints": 4
+    },
+    {
+      "label": "馬普奇",
+      "fingerprints": 1
+    },
+    {
+      "label": "馬普立",
+      "fingerprints": 1
+    },
+    {
+      "label": "馬魯古斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "魯尼帖斯",
+      "fingerprints": 1
+    },
+    {
+      "label": "魯拉其斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "魯比",
+      "fingerprints": 3
+    },
+    {
+      "label": "魯貝萊歐",
+      "fingerprints": 3
+    },
+    {
+      "label": "鮑",
+      "fingerprints": 2
+    },
+    {
+      "label": "麥丁布斯",
+      "fingerprints": 2
+    },
+    {
+      "label": "黑烏力",
+      "fingerprints": 2
+    },
+    {
+      "label": "黑烏力王",
+      "fingerprints": 6
+    },
+    {
+      "label": "齊爾格爾頓",
+      "fingerprints": 1
+    },
+    {
+      "label": "龜之盾",
+      "fingerprints": 1
+    },
+    {
+      "label": "龜之鋼",
+      "fingerprints": 2
+    }
+  ],
+  "canonical_pet_merges": 0,
+  "official_species_count": null,
+  "unified_game_fields": null,
+  "private_pixels_published": false,
+  "original_renderer_verified": false
+}
