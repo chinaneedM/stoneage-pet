@@ -1,0 +1,58 @@
+name: PET TW85 native compare predecessor trace
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/tw85-native-compare-trace-acceptance-r1.json'
+      - 'tools/pet_tw85_native_compare_predecessor.py'
+      - 'tests/test_pet_tw85_native_compare_predecessor.py'
+      - '.github/workflows/pet-tw85-native-compare-predecessor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install capstone pefile
+      - run: python -m unittest discover -s tests -p test_pet_tw85_native_compare_predecessor.py
+  source:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: cc68d1b592148743b8b67a56e2991c8eef60b293
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq msitools upx-ucl p7zip-full innoextract
+          python -m pip install capstone pefile
+      - working-directory: archive
+        run: python -m tools.stoneage_wayi85_sixpart_acquisition --work "$RUNNER_TEMP/tw85" --output "$RUNNER_TEMP/tw85-acquisition.json"
+      - working-directory: module
+        run: python -m tools.pet_tw85_native_compare_predecessor "$RUNNER_TEMP/tw85/msi-client" "$RUNNER_TEMP/tw85-native-compare-predecessor.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tw85-native-compare-predecessor-derived-only
+          path: ${{ runner.temp }}/tw85-native-compare-predecessor.json
+          if-no-files-found: error
+          retention-days: 15
