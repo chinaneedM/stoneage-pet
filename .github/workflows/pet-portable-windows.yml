@@ -85,9 +85,20 @@ jobs:
           $process=Start-Process -FilePath "dist/StoneAgePET/StoneAgePET.exe" -ArgumentList "--selftest", $receipt -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
           Get-Content $receipt
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(tk=True,pillow=True,relation_receipt_verified=True,practice_disk_restart_verified=True,private_assets_loaded=False)" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(tk=True,pillow=True,relation_receipt_verified=True,practice_disk_restart_verified=True,practice_host_synthetic_verified=True,private_assets_loaded=False)" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item $receipt "dist/StoneAgePET/frozen-receipt.json"
+          @'
+          @echo off
+          cd /d "%~dp0"
+          start "" /wait "StoneAgePET.exe" --private-selftest "PET-local-acceptance.json"
+          if errorlevel 1 (
+            echo Local acceptance failed. See PET-local-acceptance.json if created.
+          ) else (
+            echo Local acceptance passed. See PET-local-acceptance.json.
+          )
+          pause
+          '@ | Set-Content "dist/StoneAgePET/PET-local-check.bat" -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: pet-portable-windows-code
