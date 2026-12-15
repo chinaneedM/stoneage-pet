@@ -22,8 +22,12 @@ def candidate_image(gray,palette):
     return p.convert('RGBA')
 
 
-def palette_audit(directory, *, return_palette=False):
-    c=ResidualCatalog.__new__(ResidualCatalog);c.residual_dir=directory;c.residual_archives={}
+def palette_audit(directory, *, return_palette=False, catalog=None):
+    c = catalog
+    if c is None:
+        c=ResidualCatalog.__new__(ResidualCatalog);c.residual_dir=Path(directory);c.residual_archives={}
+    else:
+        require(c.residual_dir == Path(directory), 'palette archive directory mismatch')
     stats={};palette=None
     try:
         for lane,splits,batches in ((8,2,4),(9,4,7),(10,2,4)):
@@ -60,14 +64,19 @@ def palette_audit(directory, *, return_palette=False):
         require(palette is not None,'no palette evidence')
         return (stats,palette) if return_palette else stats
     finally:
-        for z in c.residual_archives.values():z.close()
+        if catalog is None:
+            for z in c.residual_archives.values():z.close()
 
 
-def timing_audit(archive,baseline,r101):
+def verify_r101(r101):
     raw=r101.read_bytes()
     require(sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==R101_RECEIPT_BLOB,'R101 identity')
     d=json.loads(raw)['compiled_contract']
     require(d['positive_frame_count_ticks']=='max(1, floor(duration / (16 * frame_count)))' and d['tick_milliseconds_proven'] is False,'R101 contract')
+
+
+def timing_audit(archive,baseline,r101):
+    verify_r101(r101)
     c=Catalog(archive,baseline);counts=Counter();ticks=Counter();resources=set()
     try:
         for h,r in c.records.items():

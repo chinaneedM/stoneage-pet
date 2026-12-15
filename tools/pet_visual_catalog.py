@@ -125,6 +125,7 @@ class Window:
 
     def refresh(self):
         self.stop();self.h=None;self.option=None;self.photo=None;self.canvas.delete('all')
+        self.error=None;self.index=0
         self.options.set('');self.options['values']=();self.list.delete(0,'end')
         self.visible=self.catalog.search(self.query.get(),self.only.get())
         for h in self.visible:
@@ -137,12 +138,13 @@ class Window:
 
     def select_resource(self,h):
         self.stop();self.h=h;self.option=None;self.index=0;self.photo=None;self.canvas.delete('all');self.options.set('')
+        self.error=None
         r=self.catalog.records[h]
         self.options['values']=[f"{o['source']} #{o['position']} {o['name']} 图{o['graphic']} 动作{o['action']} 方向{o['direction']} ({len(o['paths'])}帧)" for o in r['options']]
         self.status.set(f'{h[:16]} | {len(r["options"])} 个来源动作；请选择' if r['options'] else f'{h[:16]} | 当前无可验证画面，不替代资源')
 
     def select_option(self,option):
-        self.stop();require(self.h is not None and 0<=option<len(self.catalog.records[self.h]['options']),'option unavailable')
+        self.stop();require(self.h is not None and type(option) is int and 0<=option<len(self.catalog.records[self.h]['options']),'option unavailable')
         self.option=option;self.index=0;self.draw()
 
     @staticmethod
@@ -151,16 +153,30 @@ class Window:
         result.thumbnail((420,340),Image.Resampling.NEAREST)
         return result
 
+    def frame_status(self,o):
+        return f'{o["source"]} {o["scope"]} | {self.index+1}/{len(o["paths"])} | duration_raw={o["duration_raw"]}'
+
     def draw(self):
         from PIL import ImageTk
         try:
             im=self.fitted(self.catalog.frame(self.h,self.option,self.index))
+            status=self.frame_status(self.catalog.records[self.h]['options'][self.option])
             self.photo=ImageTk.PhotoImage(im,master=self.root)
             self.canvas.delete('all');self.canvas.create_image(210,170,image=self.photo)
-            o=self.catalog.records[self.h]['options'][self.option]
-            self.status.set(f'{o["source"]} {o["scope"]} | {self.index+1}/{len(o["paths"])} | duration_raw={o["duration_raw"]}')
+            self.status.set(status)
+            self.error=None
         except Exception as e:
-            self.stop();self.error=e;self.photo=None;self.canvas.delete('all');self.status.set('画面验证失败：'+str(e));raise
+            # Do not let Play skip a failed frame. Re-selecting an action
+            # starts verification at its first frame, including after a timer error.
+            self.stop()
+            self.error=e
+            self.option=None
+            self.index=0
+            self.options.set('')
+            self.photo=None
+            self.canvas.delete('all')
+            self.status.set('画面验证失败，请重新选择动作。'+str(e))
+            raise
 
     def tick(self):
         self.pending=None

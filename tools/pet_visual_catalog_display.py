@@ -1,11 +1,9 @@
 """Opt-in candidate color and TW10 source-countdown visual preview."""
 import argparse
-from hashlib import sha1
-import json
 from pathlib import Path
 from pet_visual_catalog_boundary import BoundaryCatalog, Window, require
-from pet_display_source_audit import palette_audit, candidate_image
-from stoneage_pet_preview_timing import preview_timing, R101_RECEIPT_BLOB
+from pet_display_source_audit import palette_audit, candidate_image, verify_r101
+from stoneage_pet_preview_timing import preview_timing
 
 COLOR_SOURCES={'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
@@ -22,15 +20,12 @@ class DisplayCatalog(BoundaryCatalog):
         require(type(candidate_color) is bool,'display policy')
         if tick_ms is not None:
             require(type(tick_ms) is int and 1<=tick_ms<=250 and r101 is not None,'explicit tick and receipt required')
-            raw=r101.read_bytes()
-            require(sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==R101_RECEIPT_BLOB,'R101 identity')
-            d=json.loads(raw)['compiled_contract']
-            require(d['positive_frame_count_ticks']=='max(1, floor(duration / (16 * frame_count)))' and d['tick_milliseconds_proven'] is False,'R101 contract')
+            verify_r101(r101)
         self.candidate_color=candidate_color;self.tick_ms=tick_ms;self.palette=None
         super().__init__(*args,**kwargs)
         try:
             if candidate_color:
-                self.palette=palette_audit(self.residual_dir,return_palette=True)[1]
+                self.palette=palette_audit(self.residual_dir,return_palette=True,catalog=self)[1]
             for r in self.records.values():
                 for o in r['options']:checked_timing(o,self.tick_ms)
         except BaseException:
@@ -51,14 +46,12 @@ class DisplayWindow(Window):
             if widget.winfo_class()=='TLabel' and str(widget.cget('text')).startswith('100ms/帧'):
                 widget.configure(text='来源合格时使用TW10倒计数×自选tick；其余100ms/帧。候选配色非原版渲染。')
 
-    def draw(self):
-        super().draw()
-        o=self.catalog.records[self.h]['options'][self.option]
+    def frame_status(self,o):
         t=checked_timing(o,self.catalog.tick_ms);self.INTERVAL=t['interval_ms']
         suffix=' | '+t['mode']+' '+str(self.INTERVAL)+'ms'
         if self.catalog.candidate_color and o['source'] in COLOR_SOURCES:
             suffix+=' | 候选配色/上下翻转/0透明，非原版渲染'
-        self.status.set(self.status.get()+suffix)
+        return super().frame_status(o)+suffix
 
 
 def main():
