@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 import json
+import os
+import tempfile
 from pathlib import Path
 import sys
 import tkinter as tk
@@ -23,10 +25,52 @@ def launch_inputs(data, archive, full, split_dir=None):
         late_directory=Path(split_dir) if full and split_dir else (data/"splits" if full else None),
         candidate_color=False, allow_bounded=False)
 
+def default_practice_saves():
+    # Keep the owner's trial state across replacement of the portable app.
+    return Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "StoneAgePET" / "practice-r1"
+
+def open_practice(data, save_dir, *, required=False):
+    path = Path(data) / "roster-preview-input.json"
+    if not path.is_file():
+        if required:
+            raise ValueError("缺少试养输入 data/roster-preview-input.json；请完整解压新版一体包。")
+        return None
+    from pet_desktop_practice import PracticeRoster
+    return PracticeRoster.open(path, save_dir)
+
+def frozen_practice_check(root, data):
+    # Real bundled input + real Tk widgets + actual atomic disk save/reopen.
+    # A temporary directory guarantees the owner's saves are never touched.
+    from pet_desktop_practice import PracticePanel
+    from tkinter import ttk
+    with tempfile.TemporaryDirectory(prefix="pet-frozen-practice-") as d:
+        practice = open_practice(data, d, required=True)
+        frame = ttk.Frame(root)
+        frame.pack()
+        visual = []
+        panel = PracticePanel(frame, practice, visual.append)
+        root.update()
+        assert practice.snapshot().pet_count == 3
+        panel.table.selection_set("0")
+        panel.award()
+        panel.award()
+        assert practice.actor(0).state["level"] == 2
+        panel.visual()
+        assert visual == [practice.visual_binding(0)["spr_sha256"]]
+        panel.select()
+        panel.add()
+        reopened = open_practice(data, d, required=True)
+        assert reopened.actor(0).state["level"] == 2
+        assert reopened.snapshot().default_slot == 0
+        assert reopened.snapshot().pet_count == 4
+        frame.destroy()
+    return True
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data",type=Path)
     parser.add_argument("--selftest",type=Path)
+    parser.add_argument("--practice-saves",type=Path)
     a=parser.parse_args()
     data=(a.data or app_root()/"data").resolve()
     root=tk.Tk()
@@ -40,8 +84,10 @@ def main():
             photo=ImageTk.PhotoImage(image,master=root)
             receipt=read_receipt()
             assert photo.width()==16 and receipt["original_renderer_verified"] is False
+            practice_ok=frozen_practice_check(root,data)
             a.selftest.write_text(json.dumps({"tk":True,"pillow":True,
-                "relation_receipt_verified":True,"private_assets_loaded":False}),encoding="utf-8")
+                "relation_receipt_verified":True,"practice_disk_restart_verified":practice_ok,
+                "private_assets_loaded":False}),encoding="utf-8")
             return 0
         if not (data/"baseline.json").is_file():
             messagebox.showerror("缺少目录","请保留 data 文件夹中的 baseline.json。",parent=root)
@@ -62,7 +108,9 @@ def main():
                     if not selected:return 0
                     splits=Path(selected)
         catalog,mode=open_catalog(launch_inputs(data,archive,full,splits))
-        PetDesktopWindow(root,catalog,mode=mode)
+        practice=open_practice(data,a.practice_saves or default_practice_saves(),
+                               required=getattr(sys,"frozen",False))
+        PetDesktopWindow(root,catalog,mode=mode,practice=practice)
         root.deiconify()
         root.mainloop()
         return 0
