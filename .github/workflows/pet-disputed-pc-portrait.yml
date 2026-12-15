@@ -1,0 +1,32 @@
+name: PET disputed PC portrait source replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_disputed_pc_portrait_replay.py'
+      - '.github/workflows/pet-disputed-pc-portrait.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 2ac04873c7eb052e722ff0eb373362b230121426
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pets/PET-HIGH-FIRST-73-PORTRAIT-RESIDUAL-R1.json
+            /research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json
+            /research/pets/PET-HIGH-FIRST-TW85-NATIVE-SPR-ALBUM-R1.json
+            /research/pets/PET-HIGH-FIRST-124-CN85-NATIVE-ALBUM-R1.json
+            /research/pets/PET-HIGH-FIRST-TW85-ORIGINAL-PE-ALBUM-GRID-R1.json
+            /tools/stoneage_pet_high_first_69_full_native_routes.py
+      - run: python3 -B tools/pet_disputed_pc_portrait_replay.py archive
