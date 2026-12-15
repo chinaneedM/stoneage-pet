@@ -134,11 +134,12 @@ class InspectionWindow(RelationWindow):
         plan=partial_plan(self.catalog,gid,self.catalog.hf74[gid],self.catalog.records[self.h]['graphics'])
         popup=tk.Toplevel(self.root);self.partial_popup=popup
         try:
-            PartialWindow(popup,self.catalog,plan)
+            inspector=PartialWindow(popup,self.catalog,plan)
         except BaseException:
             self._close_partial()
             raise
         popup.protocol('WM_DELETE_WINDOW',self._close_partial)
+        return inspector
 
 
 def main():
