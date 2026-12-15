@@ -17,12 +17,23 @@ class ExactRDGapTests(unittest.TestCase):
         self.assertEqual(q['summary']['missing_digest_resources'],1)
         self.assertEqual(q['summary']['shared_rd_relation_counts'],
                          {'equal_exact_rd_sets':1,'partial_exact_rd_overlap':1})
-        self.assertEqual(q['summary']['gap_resources_without_shared_rd_relation'],0)
+        self.assertEqual(q['summary']['assessed_gap_resources_without_shared_rd_relation'],0)
         self.assertEqual(len(q['exact_rd_relations']),2)
 
     def test_gap_with_no_shared_key(self):
         q=compare({'a':row('x'),'b':row('y',pixel='p')})
-        self.assertEqual(q['summary']['gap_resources_without_shared_rd_relation'],1)
+        self.assertEqual(q['summary']['assessed_gap_resources_without_shared_rd_relation'],1)
+        self.assertEqual(q['exact_rd_relations'],[])
+
+    def test_partial_scope_gap_not_negative_comparison(self):
+        partial=row('x')
+        partial[1]=dict(strict=False,frames=[])
+        q=compare({'a':partial,'b':row('x',pixel='p'),'c':row('z')})
+        s=q['summary']
+        self.assertEqual(s['missing_digest_resources'],2)
+        self.assertEqual(s['assessed_gap_resources'],1)
+        self.assertEqual(s['unassessed_gap_resources'],1)
+        self.assertEqual(s['assessed_gap_resources_without_shared_rd_relation'],1)
         self.assertEqual(q['exact_rd_relations'],[])
 
 

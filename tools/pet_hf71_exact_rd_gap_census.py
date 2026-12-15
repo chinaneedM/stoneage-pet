@@ -5,7 +5,6 @@ comparison only establishes shared/equal content keys, separately from pixels.
 """
 import argparse
 from collections import Counter,defaultdict
-from itertools import combinations
 import json
 from pathlib import Path
 from pet_hf71_asymmetric_replay import load_indexes
@@ -39,13 +38,17 @@ def compare(indexes):
             rows.append(dict(left=h,right=other,kind=kind,left_distinct=len(x),right_distinct=len(y),
                              shared=shared,left_missing_digest=a['missing'],right_missing_digest=b['missing']))
             counts[kind]+=1
+    assessed=gaps & eligible.keys()
+    matched={h for r in rows for h in (r['left'],r['right'])}
     details=[dict(sha256=h,strict_frames=profiles[h]['frames'],missing_digest_frames=profiles[h]['missing'],
                   distinct_exact_rd_keys=len(profiles[h]['keys']),full_strict_scope=profiles[h]['complete']) for h in sorted(gaps)]
     return dict(summary=dict(resources=len(profiles),missing_digest_resources=len(gaps),
                             missing_digest_frames=sum(r['missing'] for r in profiles.values()),
                             fully_strict_gap_resources=sum(profiles[h]['complete'] for h in gaps),
                             shared_rd_relation_counts=dict(counts),
-                            gap_resources_without_shared_rd_relation=len(gaps-{h for r in rows for h in (r['left'],r['right'])})),
+                            assessed_gap_resources=len(assessed),
+                            unassessed_gap_resources=len(gaps-assessed),
+                            assessed_gap_resources_without_shared_rd_relation=len(assessed-matched)),
                 missing_digest_profiles=details,exact_rd_relations=rows)
 
 
@@ -56,7 +59,7 @@ def main():
     q=compare(indexes)
     assert len(groups)==1317 and len(indexes)==1313
     assert q['summary']['missing_digest_resources']==124
-    q.update(schema='stoneage.pet.hf71-exact-rd-gap-census.r1',hf74_blob=source,
+    q.update(schema='stoneage.pet.hf71-exact-rd-gap-census.r2',hf74_blob=source,
              source_receipt_blob='157cdf72e74ecb328a15e16771cb36e18735ca08',
              original_bytes_reacquired=False,original_renderer_verified=False,
              official_species_count=None,canonical_pet_merges=0)
