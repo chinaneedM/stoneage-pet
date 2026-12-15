@@ -4,7 +4,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 from types import SimpleNamespace
-from tkinter import ttk, messagebox
+from tkinter import ttk
 import tkinter as tk
 
 from pet_module_runtime import PetModuleRuntime
@@ -122,7 +122,7 @@ class PracticePanel:
         if not self.table.selection():
             self.detail.set("请选择持有宠物");return
         a=self.controller.actor(self.slot());s=a.state
-        self.detail.set(f"模板 {a.template_id.value} | 图号 {s['graphic_id']} | 经验 {s['exp']}/{s['max_exp']} | 地水火风 {s['earth']}/{s['water']}/{s['fire']}/{s['wind']} | 技能编号 "+",".join(str(x.skill_id) for x in a.skills))
+        self.detail.set(f"模板 {a.template_id.value} | 图号 {s['graphic_id']} | 经验 {s['exp']}/{s['max_exp']} | 地水火风 {s['earth']}/{s['water']}/{s['fire']}/{s['wind']} | 技能编号 "+",".join(str(x.template_id) for x in a.skills))
 
     def execute(self,fn,success,selected=None):
         try:
