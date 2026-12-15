@@ -24,9 +24,19 @@
     "spradrn.bin"
   ],
   "receipt_scope": "EXACT_HEAD_SUCCESS_LOG_AND_ARTIFACT_API_METADATA_ONLY",
-  "artifact_member_independently_verified": false,
+  "artifact_member_independently_verified": true,
   "sentinel_behavior_verified": false,
   "timer_units_verified": false,
   "sound_word_semantics_verified": false,
-  "original_executable_executed": false
+  "original_executable_executed": false,
+  "independent_replay": {
+    "head": "b6708a8481c9e63dc26d72aeb83a6f376f55b5a6",
+    "run": 49484610890,
+    "job": 152336155938,
+    "derived_json_sha256": "485274e5e96aa01334a733d342c410d408c3beef81a7a1dc48564e6d3ccdfabd",
+    "artifact_id": 16852308145,
+    "artifact_zip_api_sha256": "d280437fe6ce6f925c47e91f3a79c5690603304a6647252f188a95c72975f1b7",
+    "persistent_log_reconstruction": "evidence/asset-comparison/tw85-native-motion-artifact-replay-r1.json",
+    "zip_independently_downloaded_by_chat": false
+  }
 }
