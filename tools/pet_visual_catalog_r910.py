@@ -38,7 +38,7 @@ class R910Catalog(R8Catalog):
                 self.excluded['no_strict_sequence'] += 1
                 continue
             for i in range(len(options[0]['paths'])):
-                self._late_frame(options[0], i)
+                self._late_frame(digest, options[0], i)
             record['options'].extend(options)
             self.new[digest] = lane
         self.keys.sort(key=lambda h: (not bool(self.records[h]['options']), self.records[h]['names'], h))
@@ -51,7 +51,7 @@ class R910Catalog(R8Catalog):
         if o['source'] not in ('tw85_r9', 'tw85_r10'):
             return super().frame(h, option, index)
         require(type(index) is int and 0 <= index < len(o['paths']), 'frame range')
-        return self._late_frame(o, index)
+        return self._late_frame(h, o, index)
 
     def summary(self):
         return dict(**super().summary(), added_r910_resources=dict(Counter(self.new.values())),

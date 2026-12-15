@@ -164,6 +164,33 @@ class DisplayPolicy(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unadmitted PC carrier lane'):
             require_pc_carrier({})
 
+    def test_late_option_binding_rejects_valid_lane_wrong_identity_before_read(self):
+        from pet_visual_catalog_late import R8Catalog, require_late_option
+        gid=15
+        route, graphic, digest=late.GROUPS[gid]
+        plan=dict(source='hf74', source_id=str(gid), graphic=graphic,
+                  spr_sha256=digest, action=0, direction=1, duration_raw=3,
+                  scope=STRICT_SCOPE, paths=['one.png'])
+        option=dict(source='tw85_r4', position=gid, graphic=graphic, action=0,
+                    direction=1, duration_raw=3, scope=STRICT_SCOPE,
+                    paths=('one.png',), late_plan=plan)
+        self.assertIs(require_late_option(digest,option),plan)
+        c=R8Catalog.__new__(R8Catalog)
+        c.late=Mock()
+        for bad_h,bad_option in [
+            ('0'*64,option),
+            (digest,dict(option,source='tw85_r8')),
+            (digest,dict(option,position=999999)),
+            (digest,dict(option,graphic=graphic+1)),
+            (digest,dict(option,action=99)),
+            (digest,dict(option,paths=('other.png',))),
+            (digest,dict(option,late_plan=dict(plan,source_id='16'))),
+            (digest,dict(option,late_plan=dict(plan,spr_sha256='0'*64))),
+        ]:
+            with self.assertRaisesRegex(ValueError,'late catalog'):
+                c._late_frame(bad_h,bad_option,0)
+            c.late.read_frame.assert_not_called()
+
     def test_color_only_for_selected_sources(self):
         c = DisplayCatalog.__new__(DisplayCatalog)
         c.palette = PALETTE
