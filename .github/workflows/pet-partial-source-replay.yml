@@ -1,0 +1,40 @@
+name: PET four-group source position replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_partial_source_replay.py'
+      - 'tests/test_pet_visual_catalog_partial_source.py'
+      - '.github/workflows/pet-partial-source-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: c34289611445e919451b325bd9f4308e5316b664
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - run: python -m unittest discover -s module/tests -p test_pet_visual_catalog_partial_source.py
+      - run: |
+          python module/tools/pet_partial_source_replay.py archive /tmp/four-group-source.json
+          sha256sum /tmp/four-group-source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-four-group-source-replay
+          path: /tmp/four-group-source.json
+          if-no-files-found: error
