@@ -10,14 +10,13 @@ import json
 from pathlib import Path
 import sys
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk
 
 from PIL import Image, ImageTk
 from pet_module_runtime import PetModuleRuntime
 from pet_visual_catalog import Catalog
 from pet_visual_catalog_display import DisplayCatalog, require_pc_carrier
 from pet_visual_catalog_launch import preflight
-from stoneage_pet_preview_timing import preview_timing
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -69,6 +68,13 @@ def open_runtime(config_path):
         persistence=LocalFilesystemPersistenceStore(paths["save_root"])))
     return PetModuleRuntime(app, templates=stack.enemybase_runtime.templates)
 
+DIRECT_NAME_LANES=frozenset({"tw10","cn50","cn85","tw85_grid"})
+
+def direct_option_name(option):
+    # Later archive wrappers may carry inherited dossier labels rather than
+    # a source-direct literal. Do not turn these into admitted display names.
+    return option["name"] if option["source"] in DIRECT_NAME_LANES else ""
+
 class PetDesktopWindow:
     def __init__(self, root, catalog, *, mode, runtime=None):
         self.root, self.catalog, self.runtime = root, catalog, runtime
@@ -84,7 +90,7 @@ class PetDesktopWindow:
             for o in options:
                 require_pc_carrier(o)
             if options:
-                self.records[h] = (tuple(sorted({o["name"] for o in options})),
+                self.records[h] = (tuple(sorted({direct_option_name(o) for o in options} - {""})),
                                    tuple(sorted({o["graphic"] for o in options})))
         root.title("石器时代 · 原版参考 · 宠物 R1")
         root.geometry("1080x680")
@@ -169,7 +175,7 @@ class PetDesktopWindow:
         self.h=h
         names,graphics=self.records[h]
         self.detail.set((" / ".join(names) or "未命名")+" | 图号 "+",".join(map(str,graphics)))
-        self.options["values"]=[f"{o['source']} #{o['position']} | {o['name']} | 动作 {o['action']} 方向 {o['direction']} | {len(o['paths'])}帧 | {o['scope']}" for o in self.catalog.records[h]["options"]]
+        self.options["values"]=[f"{o['source']} #{o['position']} | {direct_option_name(o) or '来源资源'} | 动作 {o['action']} 方向 {o['direction']} | {len(o['paths'])}帧 | {o['scope']}" for o in self.catalog.records[h]["options"]]
         self.status.set("请选择来源动作；不会自动换用其他版本资源")
 
     def select_option(self,index):

@@ -20,7 +20,7 @@ class Catalog:
     def __init__(self):
         self.records={"a"*64:dict(names=("unproven label",),options=[option("PC测试甲",100297)]),
                       "b"*64:dict(names=("unproven only",),options=[]),
-                      "c"*64:dict(names=("PC测试乙",),options=[option("PC测试乙",100451)])}
+                      "c"*64:dict(names=("PC测试乙",),options=[option("PC测试乙",100451),option("unproven inherited",100451,"tw85_r8")])}
         self.fail=False
     def frame(self,h,i,j):
         if self.fail:raise ValueError("fixture rejected")
@@ -58,6 +58,8 @@ class HostTest(unittest.TestCase):
         w=self.w
         self.assertEqual(len(w.visible),2)
         self.assertNotIn("unproven",str(w.list.get(0,"end")))
+        w.select_resource("c"*64)
+        self.assertNotIn("unproven",str(w.options["values"]))
         w.query.set("100297");self.root.update()
         self.assertEqual(w.visible,["a"*64])
         w.list.selection_set(0);w.choose_row()

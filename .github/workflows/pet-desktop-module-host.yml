@@ -36,3 +36,26 @@ jobs:
           xvfb-run -a -s '-screen 0 1500x900x24' python -B -m unittest discover -s tests -p test_pet_desktop_module_host.py -v
       - if: runner.os == 'Windows'
         run: python -B -m unittest discover -s tests -p test_pet_desktop_module_host.py -v
+      - name: Export exact public Python code for private runtime verification
+        if: runner.os == 'Linux'
+        run: |
+          python - <<'PY'
+          import hashlib,json,subprocess,zipfile
+          from pathlib import Path
+          paths=[p for p in subprocess.check_output(['git','ls-files','tools'],text=True).splitlines() if p.endswith('.py')]
+          paths.append('docs/continuity/PET-DESKTOP-MODULE-HOST-R1.md')
+          rows=[]
+          with zipfile.ZipFile('pet-desktop-public-code.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(paths):
+                  raw=Path(p).read_bytes()
+                  z.writestr(p,raw)
+                  rows.append(dict(path=p,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
+              z.writestr('code-manifest.json',json.dumps(dict(tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),files=rows),sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: pet-desktop-public-code
+          path: pet-desktop-public-code.zip
+          retention-days: 1
+          if-no-files-found: error
