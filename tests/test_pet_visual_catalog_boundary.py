@@ -113,6 +113,25 @@ class BoundaryTests(unittest.TestCase):
 
 class PublishedTotals(unittest.TestCase):
     """Consistency of existing receipts, never a rerun of private decoding."""
+    def test_r467_delivered_pairs(self):
+        pairs = receipt('pet-visual-catalog-pairs')
+        catalog = receipt('pet-visual-catalog-r467')
+        lanes = pairs['lanes']
+        self.assertEqual({k.removeprefix('tw85_'): s['resources'] for k, s in lanes.items()},
+                         catalog['added_r467_resources'])
+        for lane, counts in lanes.items():
+            self.assertEqual(counts['options'], catalog['source_options'][lane])
+            self.assertLessEqual(counts['distinct_paths'], counts['frame_occurrences'])
+        self.assertEqual(sum(s['options'] for s in lanes.values()), catalog['r467_action_options'])
+        self.assertEqual(sum(s['frame_occurrences'] for s in lanes.values()), pairs['frame_occurrences'])
+        self.assertEqual(sum(pairs['orientation'].values()), pairs['distinct_paths'])
+        self.assertEqual((pairs['distinct_paths'], pairs['frame_occurrences']), (24208, 38427))
+        self.assertEqual(lanes['tw85_r7']['prior_r6_occurrences'], 8773)
+        self.assertFalse(pairs['original_renderer_verified'])
+        self.assertFalse(pairs['original_tick_ms_verified'])
+        self.assertFalse(pairs['private_pixels_published'])
+        self.assertIsNone(pairs['official_species_count'])
+
     def test_catalog_stages_and_window(self):
         prefix = 'pet-visual-catalog'
         base, r8, r910, r467, residual, boundary, window = [

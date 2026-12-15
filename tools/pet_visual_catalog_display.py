@@ -2,10 +2,11 @@
 import argparse
 from pathlib import Path
 from pet_visual_catalog_boundary import BoundaryCatalog, Window, require
+from pet_visual_catalog_pairs import PAIR_SOURCES, pair_reference, read_pair
 from pet_display_source_audit import palette_audit, candidate_image, verify_r101
 from stoneage_pet_preview_timing import preview_timing
 
-COLOR_SOURCES={'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
+COLOR_SOURCES=PAIR_SOURCES | {'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
 
 def checked_timing(o,tick_ms=None):
@@ -34,6 +35,9 @@ class DisplayCatalog(BoundaryCatalog):
     def frame(self,h,option,index):
         im=super().frame(h,option,index)
         o=self.records[h]['options'][option]
+        if self.candidate_color and o['source'] in PAIR_SOURCES:
+            ref = pair_reference(self.late, h, o, index)
+            return read_pair(self.late, ref, im)[0]
         if self.candidate_color and o['source'] in COLOR_SOURCES:
             return candidate_image(im,self.palette)
         return im
@@ -57,7 +61,9 @@ class DisplayWindow(Window):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('r123','baseline','late_directory','hf74'):p.add_argument(n,type=Path)
-    p.add_argument('--candidate-color',action='store_true');p.add_argument('--allow-bounded',action='store_true')
+    p.add_argument('--candidate-color',action='store_true',
+                   help='使用 R4/R6/R7 逐帧核对的候选彩图和 R8/R9/R10 候选映射')
+    p.add_argument('--allow-bounded',action='store_true')
     p.add_argument('--tw10-tick-ms',type=int);p.add_argument('--r101',type=Path)
     a=p.parse_args();c=DisplayCatalog(a.r123,a.baseline,a.late_directory,a.hf74,candidate_color=a.candidate_color,tick_ms=a.tw10_tick_ms,r101=a.r101,allow_bounded=a.allow_bounded)
     try:

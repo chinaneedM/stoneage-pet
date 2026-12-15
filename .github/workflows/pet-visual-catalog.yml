@@ -21,8 +21,15 @@ permissions:
   contents: read
 jobs:
   public-unit-tests:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 6
+    env:
+      REQUIRE_PET_TK: '1'
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,16 +39,19 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
       - name: Compile catalog stack and local validation entry points
+        shell: bash
         run: |
           python -m py_compile tools/pet_visual_catalog*.py tools/pet_r123_visual_equivalence.py \
             tools/pet_display_source_audit.py tools/pet_partial_frame_audit.py \
             tools/test_pet_visual_catalog*_local.py tools/test_pet_boundary_window_local.py tools/test_pet_display_local.py
       - name: Exercise synthetic Tk playback, public receipts and source boundaries
-        env:
-          REQUIRE_PET_TK: '1'
+        if: runner.os == 'Linux'
         run: |
           if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y xvfb xauth
           fi
           xvfb-run -a -s '-screen 0 1500x900x24' python -m unittest discover -s tests -p 'test_pet_visual_catalog*.py' -v
+      - name: Exercise the same synthetic catalog on Windows Tk
+        if: runner.os == 'Windows'
+        run: python -m unittest discover -s tests -p 'test_pet_visual_catalog*.py' -v

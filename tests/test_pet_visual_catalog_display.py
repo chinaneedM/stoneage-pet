@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import pet_display_source_audit as audit
 from pet_visual_catalog_boundary import BOUNDED_SCOPE, BOUNDARY_SOURCE, STRICT_SCOPE, BoundaryCatalog
 from pet_visual_catalog_display import DisplayCatalog, DisplayWindow, checked_timing
+from pet_visual_catalog_pairs import PAIR_SOURCES, checked_pair
 from pet_visual_catalog_residual import ADDITIONAL, ResidualCatalog
 import stoneage_pet_late_motion_assets as late
 import stoneage_pet_private_assets as assets
@@ -154,7 +155,7 @@ class DisplayPolicy(unittest.TestCase):
         raw = GRAY.convert('RGBA')
         with patch.object(BoundaryCatalog, 'frame', return_value=raw), \
              patch.object(audit, 'PREVIEW_PALETTE_SHA256', PAL_HASH):
-            for lane in ('tw10', 'cn50', 'cn85', 'tw85_grid', 'tw85_r4', 'tw85_r6', 'tw85_r7',
+            for lane in ('tw10', 'cn50', 'cn85', 'tw85_grid',
                          'tw85_r8', 'tw85_r9', 'tw85_r10', 'tw85_r9_residual',
                          'tw85_r10_residual', BOUNDARY_SOURCE):
                 c.records = {'x': {'options': [example(lane)]}}
@@ -162,6 +163,53 @@ class DisplayPolicy(unittest.TestCase):
                     c.candidate_color = enabled
                     changed = c.frame('x', 0, 0).tobytes() != raw.tobytes()
                     self.assertEqual(changed, enabled and lane.startswith(('tw85_r8', 'tw85_r9', 'tw85_r10')))
+
+    def test_paired_sources_require_exact_prior_delivery(self):
+        gray = GRAY.convert('RGBA')
+        image = Image.frombytes('P', GRAY.size, bytes([2, 3, 0, 1]))
+        image.putpalette(PALETTE)
+        image.info['transparency'] = 0
+        raw = image_bytes(image)
+        meta = dict(width=2, height=2, indexed_pixel_sha256=sha256(GRAY.tobytes()).hexdigest(),
+                    bitmap=1, path='motion-1.png')
+        c = DisplayCatalog.__new__(DisplayCatalog)
+        c.late = Mock()
+        c.late._receipt.return_value = {'motion_bitmaps': {'1': meta}}
+        archive = c.late._frame_archive.return_value
+        archive._read.return_value = raw
+        self.assertEqual(PAIR_SOURCES, {'tw85_r4', 'tw85_r6', 'tw85_r7'})
+        with patch.object(BoundaryCatalog, 'frame', return_value=gray), \
+             patch.object(late, 'PREVIEW_PALETTE_SHA256', PAL_HASH):
+            for lane, route, prefix in (('tw85_r4', 'r4', 'tw85-r4'),
+                                        ('tw85_r6', 'r6b1a1', 'tw85-r6'),
+                                        ('tw85_r7', 'r7reuse2', 'tw85-r6')):
+                path = prefix + '/motion-1.png'
+                color = dict(path=prefix+'-color/motion-1.png', sha256=sha256(raw).hexdigest())
+                c.late._frame_source.return_value = ('split', prefix, 'actual-route')
+                c.late._color_receipt.return_value = {path: color}
+                plan = dict(source='hf74', source_id='1', graphic=123, spr_sha256='x',
+                            scope=STRICT_SCOPE, paths=[path], bitmaps=[1], frame_grades=[late.STRICT])
+                option = dict(example(lane, STRICT_SCOPE), paths=(path,), late_plan=plan)
+                c.records = {'x': {'options': [option]}}
+                with patch.dict(late.GROUPS, {1: (route, 123, 'x')}):
+                    c.candidate_color = False
+                    self.assertIs(c.frame('x', 0, 0), gray)
+                    c.candidate_color = True
+                    self.assertEqual(c.frame('x', 0, 0).tobytes(), image.convert('RGBA').tobytes())
+                    c.late._color_receipt.assert_called_with('actual-route')
+                    c.late._color_receipt.return_value = {}
+                    with self.assertRaisesRegex(ValueError, 'member mismatch'):
+                        c.frame('x', 0, 0)
+                    plan['spr_sha256'] = 'wrong'
+                    with self.assertRaisesRegex(ValueError, 'source mismatch'):
+                        c.frame('x', 0, 0)
+            with self.assertRaisesRegex(ValueError, 'file hash'):
+                checked_pair(gray, meta, raw + b'!', color)
+            with self.assertRaisesRegex(ValueError, 'gray frame identity'):
+                checked_pair(gray, dict(meta, indexed_pixel_sha256='0'*64), raw, color)
+            wrong = image_bytes(image.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+            with self.assertRaisesRegex(ValueError, 'orientation'):
+                checked_pair(gray, meta, wrong, dict(color, sha256=sha256(wrong).hexdigest()))
 
     def test_failed_frame_cannot_be_skipped_by_play(self):
         w = DisplayWindow.__new__(DisplayWindow)
@@ -190,6 +238,41 @@ class DisplayPolicy(unittest.TestCase):
 @unittest.skipUnless(os.environ.get('DISPLAY') or os.environ.get('REQUIRE_PET_TK'),
                      'Tk display required (mandatory in catalog CI)')
 class WindowIntegration(unittest.TestCase):
+    def test_real_window_paired_color_transparency_and_refusal(self):
+        import tkinter as tk
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        c = DisplayCatalog.__new__(DisplayCatalog)
+        c.keys, c.tick_ms, c.candidate_color = ['x'], None, True
+        c.late = Mock()
+        c.records = {'x': dict(names=('paired',), graphics=(1,),
+                               options=[example('tw85_r7', STRICT_SCOPE)])}
+        image = Image.frombytes('P', GRAY.size, bytes([2, 3, 0, 1]))
+        image.putpalette(PALETTE)
+        image.info['transparency'] = 0
+        raw = image_bytes(image)
+        meta = dict(width=2, height=2, indexed_pixel_sha256=sha256(GRAY.tobytes()).hexdigest())
+        ref = ('split', 'test', meta, dict(path='sample.png', sha256=sha256(raw).hexdigest()))
+        archive = c.late._frame_archive.return_value
+        archive._read.return_value = raw
+        with patch.object(BoundaryCatalog, 'frame', return_value=GRAY.convert('RGBA')), \
+             patch('pet_visual_catalog_display.pair_reference', return_value=ref), \
+             patch.object(late, 'PREVIEW_PALETTE_SHA256', PAL_HASH):
+            w = DisplayWindow(root, c)
+            w.select_resource('x')
+            w.select_option(0)
+            root.update()
+            photo = str(w.photo)
+            self.assertEqual(root.tk.call(photo, 'get', 0, 0), (6, 7, 8))
+            self.assertTrue(root.tk.getboolean(root.tk.call(photo, 'transparency', 'get', 0, 1)))
+            self.assertEqual(w.INTERVAL, 100)
+            w.toggle()
+            archive._read.return_value = raw + b'!'
+            with self.assertRaisesRegex(ValueError, 'file hash'):
+                w.select_option(0)
+            w.toggle()
+            self.assertEqual((w.pending, w.photo, w.canvas.find_all()), (None, None, ()))
+
     def test_real_window_timer_failure_and_reselection(self):
         import tkinter as tk
         root = tk.Tk()
