@@ -57,7 +57,7 @@ class SourcePositionTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(raw).hexdigest(), '924cc9f7b8e9583103016c216202043cf927e005aa55cc4fa82155c84271eff8')
         self.assertEqual(hashlib.sha256(raw).hexdigest(), receipt['derived_json_sha256'])
         data = json.loads(raw)
-        self.assertEqual(raw, (json.dumps(data, sort_keys=True, separators=(',', ':')) + '\\n').encode())
+        self.assertEqual(raw, (json.dumps(data, sort_keys=True, separators=(',', ':')) + '\n').encode())
         self.assertEqual([len(r['frames']) for r in data['rows']], [28, 5, 20, 26])
         self.assertEqual(sum(data['counts'].values()), 79)
         census = data['tw85_global_sentinel_census']
