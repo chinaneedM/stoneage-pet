@@ -76,7 +76,7 @@ def direct_option_name(option):
     return option["name"] if option["source"] in DIRECT_NAME_LANES else ""
 
 class PetDesktopWindow:
-    def __init__(self, root, catalog, *, mode, runtime=None):
+    def __init__(self, root, catalog, *, mode, runtime=None, practice=None):
         self.root, self.catalog, self.runtime = root, catalog, runtime
         self.session = None
         self.h = self.option = self.pending = self.photo = None
@@ -135,6 +135,11 @@ class PetDesktopWindow:
         ttk.Label(root,textvariable=self.footer,wraplength=950).grid(row=2,column=0,sticky="w",padx=14,pady=8)
         self.query.trace_add("write",lambda *_:self.refresh())
         self.make_roster()
+        if practice is not None:
+            from pet_desktop_practice import PracticePanel
+            panel=ttk.Frame(self.tabs,padding=12)
+            self.tabs.add(panel,text="宠物试养")
+            self.practice_panel=PracticePanel(panel,practice,self.open_practice_visual)
         self.refresh()
 
     def stop(self):
@@ -221,6 +226,13 @@ class PetDesktopWindow:
         if self.pending is not None:self.stop()
         elif self.option is not None:self.pending=self.root.after(100,self.tick)
 
+    def open_practice_visual(self,digest):
+        if digest not in self.records:
+            raise ValueError("当前目录没有此精确来源画面，不换用其他模型")
+        self.tabs.select(self.catalog_tab)
+        self.query.set(digest)
+        self.select_resource(digest)
+
     def make_roster(self):
         panel=self.roster_tab
         panel.columnconfigure(0,weight=1);panel.rowconfigure(2,weight=1)
@@ -276,6 +288,8 @@ def main():
     p.add_argument("--late-directory",type=Path);p.add_argument("--hf74",type=Path)
     p.add_argument("--candidate-color",action="store_true");p.add_argument("--allow-bounded",action="store_true")
     p.add_argument("--runtime-config",type=Path)
+    p.add_argument("--practice-inputs",type=Path)
+    p.add_argument("--practice-saves",type=Path)
     a=p.parse_args()
     try:catalog,mode=open_catalog(a)
     except (OSError,ValueError,KeyError,TypeError) as exc:
@@ -286,8 +300,13 @@ def main():
             try:runtime=open_runtime(a.runtime_config)
             except (OSError,ValueError,KeyError,TypeError,ImportError) as exc:
                 runtime_error="共享运行时未能启动："+type(exc).__name__
+        practice=None
+        if a.practice_inputs is not None:
+            if a.practice_saves is None:p.error("--practice-inputs requires --practice-saves")
+            from pet_desktop_practice import PracticeRoster
+            practice=PracticeRoster.open(a.practice_inputs,a.practice_saves)
         root=tk.Tk()
-        w=PetDesktopWindow(root,catalog,mode=mode,runtime=runtime)
+        w=PetDesktopWindow(root,catalog,mode=mode,runtime=runtime,practice=practice)
         if runtime_error:w.roster_status.set(runtime_error+"；图鉴仍可使用。")
         root.mainloop()
     finally:catalog.close()

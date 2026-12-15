@@ -1,0 +1,53 @@
+name: PET desktop practice roster
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_desktop_practice.py'
+      - 'tools/pet_desktop_module_host.py'
+      - 'tests/test_pet_desktop_practice.py'
+      - '.github/workflows/pet-desktop-practice.yml'
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: sparse
+        shell: bash
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python module/tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: archive
+          sparse-checkout: ${{ steps.sparse.outputs.paths }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python -m pip install Pillow==12.3.0
+      - name: Reuse verified source-derived roster runtime
+        run: python module/tools/replay_pinned_atlas.py --archive archive --export-preview-runtime preview-runtime
+      - name: Exercise actual practice data, real Tk and durable disk saves
+        shell: bash
+        run: |
+          cp module/tools/pet_desktop_practice.py module/tools/pet_module_runtime.py preview-runtime/tools/
+          mkdir -p preview-runtime/tests
+          cp module/tests/test_pet_desktop_practice.py preview-runtime/tests/
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth
+          fi
+          cd preview-runtime
+          export PET_PRACTICE_INPUTS="$PWD/roster-preview-input.json"
+          xvfb-run -a python -B -m unittest discover -s tests -p test_pet_desktop_practice.py -v
