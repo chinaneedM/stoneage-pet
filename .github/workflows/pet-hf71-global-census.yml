@@ -1,0 +1,43 @@
+name: PET HF71 global archived frame census
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_hf71_global_frame_census.py'
+      - 'tools/pet_hf71_asymmetric_replay.py'
+      - 'tests/test_pet_visual_catalog_hf71_global.py'
+      - '.github/workflows/pet-hf71-global-census.yml'
+      - 'evidence/asset-comparison/pet-hf71-frame-set-log-receipt-r1.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: c34289611445e919451b325bd9f4308e5316b664
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - run: python -m unittest discover -s module/tests -p test_pet_visual_catalog_hf71_global.py
+      - name: Replay all named original group frame evidence
+        run: |
+          python module/tools/pet_hf71_global_frame_census.py archive module/evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json module/evidence/asset-comparison/pet-hf71-frame-set-log-receipt-r1.json /tmp/hf71-global.json
+          sha256sum /tmp/hf71-global.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-hf71-global-frame-census
+          path: /tmp/hf71-global.json
+          if-no-files-found: error
