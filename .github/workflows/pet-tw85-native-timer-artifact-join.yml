@@ -1,0 +1,37 @@
+name: PET TW85 timer trace exact artifact join
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/tw85-native-timer-trace-acceptance-r1.json'
+      - 'tools/pet_tw85_native_timer_artifact_join.py'
+      - 'tests/test_pet_tw85_native_timer_artifact_join.py'
+      - '.github/workflows/pet-tw85-native-timer-artifact-join.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_pet_tw85_native_timer_artifact_join.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: tw85-native-timer-trace-derived-only
+          run-id: 49485551060
+          github-token: ${{ github.token }}
+          path: /tmp/timer-trace-source
+      - run: python -m tools.pet_tw85_native_timer_artifact_join /tmp/timer-trace-source/tw85-native-timer-trace.json /tmp/timer-compare-join.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tw85-native-timer-compare-join-derived
+          path: /tmp/timer-compare-join.json
+          if-no-files-found: error

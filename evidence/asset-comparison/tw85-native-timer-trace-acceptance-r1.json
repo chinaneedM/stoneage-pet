@@ -1,0 +1,2908 @@
+{
+  "schema": "TW85_NATIVE_TIMER_TRACE_ACCEPTANCE_R1",
+  "source_head": "8e5645ab7f5af356a20222739ab37048f3c1288e",
+  "source_run": 49485551060,
+  "source_job": 152339353681,
+  "artifact_id": 16852309661,
+  "artifact_zip_bytes": 33782,
+  "artifact_zip_api_sha256": "f5b85a5669a0717813c70cff6f4a0e93b6e9ac5207c518e5c265097363234324",
+  "derived_json_sha256": "5d05d717fa408db92ef303b28d6d141a5ca4ec9f739588191832eb1024caf334",
+  "source_unpacked_sha256": "188e37b8f1ec4c1f4c04d9e59186de6907df8cda56f2fe89b4ee8705c5cc5a33",
+  "timer_summary_from_log": {
+    "call_candidate_count": 184,
+    "timer_sites": 6,
+    "traces": [
+      {
+        "caller": 283936,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 283947
+          }
+        ],
+        "import": "GetTickCount"
+      },
+      {
+        "caller": 283948,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 283987
+          }
+        ],
+        "import": "GetTickCount"
+      },
+      {
+        "caller": 347005,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 347292
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 347032
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 347032,
+        "decoded": 50,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 347284
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 347249
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 347162
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 582033,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 582044
+          }
+        ],
+        "import": "SetTimer"
+      },
+      {
+        "caller": 10580,
+        "decoded": 24,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 12179
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 10630
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 10857
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 10732
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 10838
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 12095,
+        "decoded": 14,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 12152
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 38128,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 38630
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 38490
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 38172
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 38903,
+        "decoded": 50,
+        "exits": [
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 39162
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 39134
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 39120
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 39050
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 42089,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 42111
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 42408,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 42428
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 49945,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 49958
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 51349,
+        "decoded": 30,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 51758
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 51373
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 51758
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 51758
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 51758
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 51605
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 51605
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 51697
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 53936,
+        "decoded": 34,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 53949
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 54434
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54158
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54070
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54102
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54128
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 53949,
+        "decoded": 49,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 54434
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54158
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54070
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54102
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 54128
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64073,
+        "decoded": 36,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64140
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64205
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 64395
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64311
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64302
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64140,
+        "decoded": 33,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64205
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64311
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64187
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64302
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64205,
+        "decoded": 29,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64311
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64252
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64302
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64448,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64563
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64505
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64487
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64505,
+        "decoded": 16,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64563
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64552
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64563,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64585
+          },
+          {
+            "reason": "RETURN",
+            "rva": 64603
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 64727,
+        "decoded": 15,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 64779
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 65077,
+        "decoded": 27,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 65124
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 65171
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 66027,
+        "decoded": 14,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 66063
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 68538,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 68548
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 68548,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 69082
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 68575
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 68575,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 69061
+          },
+          {
+            "reason": "INDIRECT_BRANCH",
+            "rva": 68622
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 69332,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 69342
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 69342,
+        "decoded": 16,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 70492
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 69555
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 69413
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 79184,
+        "decoded": 25,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 79205
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 79297
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 79205,
+        "decoded": 25,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 79297
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 98905,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 99005
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 98980
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 98953
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 98988,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 99005
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 100917,
+        "decoded": 24,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101007
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101030
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 100974
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 100967
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 100982,
+        "decoded": 10,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101007
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101030
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 101687,
+        "decoded": 28,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101775
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101798
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101742
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101729
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101821
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 101750,
+        "decoded": 15,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101775
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101798
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101821
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 101881,
+        "decoded": 23,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102076
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101954
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102051
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 101935
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102051,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102076
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102132,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102218
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102434
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102416
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102321
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102144,
+        "decoded": 20,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102218
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102182
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102434
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102416
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102321
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102182,
+        "decoded": 20,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102218
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102444
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102321
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 102442
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102482
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102218,
+        "decoded": 37,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102254
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102321
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102474
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102482
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102482
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102279,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 102693
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102509
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 102937,
+        "decoded": 26,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 103219
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103049
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103076
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102995
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 102988
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 103024,
+        "decoded": 15,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103049
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103076
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103234
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 103116,
+        "decoded": 20,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103234
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103174
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103167
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 103203,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103234
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 103802,
+        "decoded": 28,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103944
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103897
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103870
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103863
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 103919,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 103944
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 104133,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 104237
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 104190
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 104183
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 104212,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 104237
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 104462,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 104479
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 104480,
+        "decoded": 15,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 104518
+          },
+          {
+            "reason": "RETURN",
+            "rva": 104556
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 104518,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 104535
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 109289,
+        "decoded": 21,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 109393
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 109351
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 109344
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 109368,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 109393
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 110579,
+        "decoded": 24,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 110712
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 110668
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 110628
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 110636,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 110712
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 110676,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 110712
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 111687,
+        "decoded": 23,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 111817
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 111775
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 111735
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 111743,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 111817
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 111783,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 111817
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 112770,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 112795
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 112947
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 113253,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 113342
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 113311
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 113304
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 113328,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 113342
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 121797,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 121808
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 121889,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 121910
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 121954
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 121915,
+        "decoded": 9,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 121954
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122206,
+        "decoded": 10,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122272
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122257
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122257,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122272
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122272,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 122557
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122442
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122340
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122557,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122572
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122782,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 123008
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122959
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122844
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 122885,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 123008
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122959
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 122945
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 123034,
+        "decoded": 23,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 123045
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123482
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123442
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 123107
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 123290
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 123051,
+        "decoded": 27,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123043
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123482
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123442
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 123107
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 123312
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 124017,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124023
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 124174,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124184
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 124184,
+        "decoded": 27,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124205
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124255
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124373
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 124322
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 124770,
+        "decoded": 48,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 124906
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 125718,
+        "decoded": 60,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 127112
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 126052
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 126023
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 125975
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 126180
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 126170
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 126249,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 126274
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 192956,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 192977
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 261771,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 261855
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 261840
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 261855,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 261868
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 262841,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 262926
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 262911
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 262926,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 262941
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 272968,
+        "decoded": 35,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273029
+          },
+          {
+            "reason": "RETURN",
+            "rva": 273125
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 273029,
+        "decoded": 23,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 273125
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 273345,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273439
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273397
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 273376,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273439
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273397
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 273397,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 273439
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 277521,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 277533
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 279009,
+        "decoded": 9,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 279031
+          },
+          {
+            "reason": "RETURN",
+            "rva": 279093
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 279079,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 279093
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 279206,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 279287
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 279228
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 279276,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 279287
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284081,
+        "decoded": 30,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284409
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284164
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284409
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284314
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284164,
+        "decoded": 10,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284186
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284514
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284500
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284425
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284254,
+        "decoded": 25,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284515
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284449
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284376,
+        "decoded": 34,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284314
+          },
+          {
+            "reason": "RETURN",
+            "rva": 284521
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284449
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284577,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 285075
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284861
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284665
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284665,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 285075
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 284687
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 284839,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 285184
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 285170
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 285099
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 285046,
+        "decoded": 32,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 284893
+          },
+          {
+            "reason": "RETURN",
+            "rva": 285191
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 285116
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 290777,
+        "decoded": 22,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291198
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 291036
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 290853
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 291036
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 290853,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291198
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 290875
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 290996,
+        "decoded": 9,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291419
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291399
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 291227
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 291166,
+        "decoded": 23,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291056
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 291227
+          },
+          {
+            "reason": "RETURN",
+            "rva": 291426
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 291628,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291913
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 291683
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 291683,
+        "decoded": 16,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 291705
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 292042
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 292026
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 291944
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 291903,
+        "decoded": 35,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 292047
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 291971
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 385618,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 385638
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 385795,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 385815
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 385890,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 385910
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 386067,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 386087
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 386115,
+        "decoded": 60,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 386148
+          },
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 386369
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386386
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386386
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386386
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 386148,
+        "decoded": 68,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386440
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386440
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 386409
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 389908,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 389933
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 390006,
+        "decoded": 15,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 390025
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 390197
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 390222
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 390236,
+        "decoded": 20,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 390326
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 390299
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 390286
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 391311,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 391329
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 391499,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 392614
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 391531
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 392701,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 392729
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 393146,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 394016
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 393178
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 394235,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 394245
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 394333,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 394375
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 394361
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 394946,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 394956
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 395032,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 395074
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 395060
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 395389,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 395399
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 395444,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 395486
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 395472
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 395917,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 395932
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 411045,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 411055
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 411092,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 411134
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 411120
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 411293,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 411303
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 411349,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 411391
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 411377
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 414784,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 414802
+          },
+          {
+            "reason": "RETURN",
+            "rva": 414842
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 414802,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 414833
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 491826,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 491873
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 491955,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 491836
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 491978
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 492041,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 491977
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 492086
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 492276,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 491977
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 492051
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 492749,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 492787
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 492846,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 492759
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 492868
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 492910,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 492867
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 492964
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 493103,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 492867
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 492920
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 493583,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 493630
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 493692,
+        "decoded": 6,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 493593
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 493714
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 493756,
+        "decoded": 14,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 493713
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 493814
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 494069,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 493713
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 493770
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 500209,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 502022
+          },
+          {
+            "reason": "INDIRECT_BRANCH",
+            "rva": 500270
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 502022
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 500277,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 500304
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 500249
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 502022
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 500304,
+        "decoded": 10,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 500249
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 502022
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 501476,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 502022
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 510604,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 510617
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 513557,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 513653
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 513631
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 513608
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 513616,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 513630
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 513639,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 513653
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 513936,
+        "decoded": 21,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 514207
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 513975
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 514059
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 514197,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 514219
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 514971,
+        "decoded": 18,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 515049
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515022
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515008
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 515030,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 515049
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 515714,
+        "decoded": 11,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515742
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 515767,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515792
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515783
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 515967,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 516106
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 515991
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 515991,
+        "decoded": 12,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 515791
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 516034
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 516122,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 516140
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 516140,
+        "decoded": 12,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 515791
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 516192
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 518009,
+        "decoded": 36,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 518576
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 518108
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 518204
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 518303,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 518328
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 519213,
+        "decoded": 3,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 519229
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 519780,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 519812
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 519873,
+        "decoded": 2,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 520694
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 519914,
+        "decoded": 7,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 519947
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 520231,
+        "decoded": 8,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 520270
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 520282,
+        "decoded": 13,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 520336
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 520328
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 520591,
+        "decoded": 4,
+        "exits": [
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 520613
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 521906,
+        "decoded": 5,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 521921
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 528761,
+        "decoded": 49,
+        "exits": [
+          {
+            "reason": "UNDECODED_OR_WINDOW_END",
+            "rva": 529021
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 529172
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 529027
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 533612,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 533898
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 533704
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 533910
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 534245,
+        "decoded": 19,
+        "exits": [
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 534529
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 534335
+          },
+          {
+            "reason": "OUTSIDE_FORWARD_WINDOW",
+            "rva": 534541
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 534857,
+        "decoded": 10,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 534946
+          },
+          {
+            "reason": "CALL_BOUNDARY",
+            "rva": 534886
+          }
+        ],
+        "import": "timeGetTime"
+      },
+      {
+        "caller": 577427,
+        "decoded": 9,
+        "exits": [
+          {
+            "reason": "RETURN",
+            "rva": 577454
+          }
+        ],
+        "import": "timeGetTime"
+      }
+    ]
+  },
+  "import_candidate_counts": {
+    "GetTickCount": 2,
+    "timeGetTime": 181,
+    "SetTimer": 1
+  },
+  "exit_observation_counts": {
+    "RETURN": 50,
+    "OUTSIDE_FORWARD_WINDOW": 98,
+    "CALL_BOUNDARY": 235,
+    "UNDECODED_OR_WINDOW_END": 12,
+    "INDIRECT_BRANCH": 2
+  },
+  "artifact_member_independently_verified": false,
+  "semantic_link_verified": false,
+  "scope": "SOURCE_LOG_AND_ARTIFACT_API_METADATA_ONLY"
+}
