@@ -4,8 +4,8 @@ from collections import Counter
 from stoneage_pet_source_lookup import ROOT, blob
 from stoneage_pet_documentary_access import PINS as DOC_PINS, R as DOC_ROOT
 
-MATRIX=("research/pets/PET-FINAL-REVIEW-MATRIX-R1.json","8a3694119db2c0b83dbe6b0c54fc7d912a8493c6")
-QUEUE=("research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json","74cd977b39b8043b9c16ca57322b35542921ffc5")
+MATRIX=("research/pets/PET-FINAL-REVIEW-MATRIX-R1.json","9dce4db89929d87b3b248289f07f0a6f54725577")
+QUEUE=("research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json","0785849efcfa811ded0bece49c3eb39167749840")
 REGIONS=("CN","TW","HK_MO","KR","JP","OTHER")
 REGIONS_EARLY=set(REGIONS)-{"HK_MO"}
 REGIONS_LATE=set(REGIONS)
@@ -13,7 +13,8 @@ LANE_KEYS=("operator","operators","operator_tracks","version_tracks","tracks","d
 BOUNDARY_KEYS=("bounded_evidence","evidence","named_pet_evidence_grade","source_note","evidence_grade","verification_boundary","scope","prior_qualified_source_summary","open_source_gap","source_status","known","gap","grade","known_bounded_source_grade","source_boundary","original_native_and_issuance_gap","source_grade","pet_roster_missing","absence_1999_proven","next_attestation","release_date_attested","period_product_milestones","period_2005_pet_labels")
 def read_pin(path,sha):
     raw=(ROOT/path).read_bytes()
-    assert blob(raw)==sha,("changed historical source",path)
+    if blob(raw) != sha:
+        raise ValueError("changed historical source: " + path)
     return json.loads(raw)
 def ref(path,sha,pointer):
     return dict(path=path,git_blob=sha,pointer=pointer)
@@ -136,4 +137,4 @@ def run(args):
     if not args.full:
         rr=[{k:v for k,v in x.items() if k!="record"} for x in rr]
         ev=[{k:v for k,v in x.items() if k!="record"} for x in ev]
-    print(json.dumps(dict(filters=dict(year=args.year,region=args.region,version=args.version,query=args.query,exact=args.exact),years=yy,regional_receipt_context_not_version_assignment=rr,version_date_claims=ms,documented_release_event_subset=ev,official_species_count=None,notes=["No match does not prove no historical content.","Regional receipts are dated bounded source reviews, not version or pet identity masters.","Exact version filter covers only explicit indexed milestone labels and explicit release-version labels, not every historical version or narrative lane.","Nine release events are the retained PET25/PET26 subset, not all official release reports in annual evidence.","Original receipt text may preserve excluded-product context; excluded products are not active pet or release records."]),ensure_ascii=False,indent=2))
+    print(json.dumps(dict(filters=dict(year=args.year,region=args.region,version=args.version,query=args.query,exact=args.exact),years=yy,regional_receipt_context_not_version_assignment=rr,version_date_claims=ms,documented_release_event_subset=ev,official_species_count=None,notes=["No match does not prove no historical content.","Regional receipts are dated bounded source reviews, not version or pet identity masters.","Exact version filter covers only explicit indexed milestone labels and explicit release-version labels, not every historical version or narrative lane.","Nine release events are the retained PET25/PET26 subset, not all official release reports in annual evidence.","Regional evidence is source-bounded to the classic PC chronology. A later Web mirror does not independently attest a release."]),ensure_ascii=False,indent=2))

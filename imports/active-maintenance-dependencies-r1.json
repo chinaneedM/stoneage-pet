@@ -8,13 +8,13 @@
     },
     {
       "path": "imports/active-cli-dependencies-r1.json",
-      "git_blob_sha": "6d4da96f394ff3ca2626f0c9895854502ea804f6"
+      "git_blob_sha": "a0e7d8416a98120557047602af15b03253812704"
     }
   ],
   "archive": {
     "repository": "chinaneedM/stoneage-rebuild",
-    "commit": "1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286",
-    "tree": "23deb7a09802e842050b86cbda81e2d9801c44ac",
+    "commit": "adef4c84e2565d94aa9c910bb622a15d3a951134",
+    "tree": "92989d220e956c790425bf8e788b68b0a10ebe07",
     "additional_files": [
       {
         "path": "research/pets/PET-DETAIL-EVIDENCE23-TW10-124-ORIGINAL-PRIVATE-VISUAL-ATLAS-R1.json",
@@ -111,8 +111,8 @@
     },
     {
       "path": "tools/stoneage_pet_final_review_matrix.py",
-      "git_blob_sha": "1a2a309c72154ba7198dec8cff25864c49b167fe",
-      "bytes": 10480
+      "git_blob_sha": "8e259a0eef42ea82c9de55dc88be26f15fdd3de8",
+      "bytes": 10432
     },
     {
       "path": "tools/stoneage_pet_whole_module_review.py",
@@ -121,21 +121,21 @@
     },
     {
       "path": "tools/stoneage_pet_high_first_64_coverage.py",
-      "git_blob_sha": "bd820d02704666c2010dd85c970555524b14e109",
-      "bytes": 15802
+      "git_blob_sha": "5db2515e1f68b86e7776a57d85bc89b44601a505",
+      "bytes": 15733
     }
   ],
   "expected": {
-    "prior_archive_files": 304,
+    "prior_archive_files": 297,
     "additional_archive_files": 17,
-    "archive_files": 321,
-    "archive_bytes": 28141542,
+    "archive_files": 314,
+    "archive_bytes": 28029531,
     "historical_queue": 3015,
     "current_queue": 3563,
     "lookup_occurrences": 5924,
     "matrix_path": "research/pets/PET-FINAL-REVIEW-MATRIX-R1.json",
-    "matrix_git_blob": "8a3694119db2c0b83dbe6b0c54fc7d912a8493c6",
+    "matrix_git_blob": "9dce4db89929d87b3b248289f07f0a6f54725577",
     "official_species_count": null
   },
-  "policy": "Active maintenance originals copied exactly; historical helper imports staged recursively from immutable archive tree and independently checked. No permanent historic duplication, no original extraction."
+  "policy": "Share the exact PC chronology and query input inventory. Check helper imports against the pinned governance tree and rebuild the full final matrix byte for byte."
 }

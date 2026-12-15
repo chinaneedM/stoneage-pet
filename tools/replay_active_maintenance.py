@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from replay_pinned_atlas import ROOT, blob, git, stage
+from replay_active_cli import query_inputs
 
 EXT = ROOT / "imports/active-maintenance-dependencies-r1.json"
 
@@ -20,8 +21,11 @@ def inputs():
             raise ValueError("base manifest changed")
         manifests.append(json.loads(raw))
     b, c = manifests
-    rows = b["archive"]["files"] + c["archive"]["additional_files"] + m["archive"]["additional_files"]
-    active = [x for x in b["active_code"] if x["path"].startswith("tools/")] + c["active_code"] + m["active_code"]
+    if any(c["archive"][key] != m["archive"][key] for key in ("repository", "commit", "tree")):
+        raise ValueError("maintenance and queries must use the same PC source revision")
+    rows, active = query_inputs(b, c)
+    rows += m["archive"]["additional_files"]
+    active += m["active_code"]
     assert len(rows) == m["expected"]["archive_files"]
     assert sum(x["bytes"] for x in rows) == m["expected"]["archive_bytes"]
     assert len({x["path"] for x in rows + active}) == len(rows + active)

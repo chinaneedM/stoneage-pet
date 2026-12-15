@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path
+from stoneage_pet_history_access import QUEUE
 from stoneage_pet_source_lookup import load,build,verify,blob,search
 from stoneage_pet_whole_module_review import review
 ROOT=Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ def final_review():
     for name,grade,path,sha,observed,reopen in CARRIERS:
         pinned(path,sha)
         carriers.append(dict(id=name,grade=grade,source_path=path,git_blob=sha,observed=observed,reopen=reopen,original_bytes_reaccessed_this_run=False))
-    chronology=pinned(R+"STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json","74cd977b39b8043b9c16ca57322b35542921ffc5")
+    chronology=pinned(*QUEUE)
     years=[]
     for y in chronology["yearly_work_queue"]:
         path=y.get("source_bounded_review_receipt") or R+"STONEAGE-PET126-YEAR2026-YTD-CLASSIC-PC-SOURCE-AND-MODULE-GAPS-R1.json"

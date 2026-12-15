@@ -11,6 +11,25 @@ from replay_pinned_atlas import ROOT, LOCK, blob, git, stage
 
 EXT = ROOT / "imports/active-cli-dependencies-r1.json"
 
+def query_inputs(atlas, cli):
+    # The standalone R23 gate owns preview/runtime code and its test fixtures.
+    # Queries and their maintenance replay use only the lookup and its inputs.
+    roles = {"PINNED_LOOKUP_SOURCE", "LOOKUP_MANIFEST", "PINNED_TW10_PROFILE", "PINNED_SHARED_MODEL"}
+    # The roster also uses a PET10 table referenced by the PET16 evidence list.
+    tables = "research/recovered/STONEAGE-PET-MODULE-10-ORIGINAL-MIXED25-SERVER-TABLES-R1.json"
+    base = [r for r in atlas["archive"]["files"] if r["role"] in roles or r["path"] == tables]
+    lookup = [r for r in atlas["active_code"] if r["path"] == "tools/stoneage_pet_source_lookup.py"]
+    rows = base + cli["archive"]["additional_files"]
+    active = lookup + cli["active_code"]
+    expected = cli["expected"]
+    if (len(lookup) != 1 or len(base) != expected["base_archive_files"]
+            or len(rows) != expected["archive_files"]
+            or sum(r["bytes"] for r in rows) != expected["archive_bytes"]
+            or len({r["path"] for r in rows + active}) != len(rows + active)):
+        raise ValueError("query dependency inventory differs")
+    return rows, active
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--paths", action="store_true")
@@ -23,12 +42,7 @@ def main():
     e = json.loads(EXT.read_bytes())
     if blob(base_raw) != e["base_manifest"]["git_blob_sha"]:
         raise ValueError("base dependency manifest changed")
-    rows = b["archive"]["files"] + e["archive"]["additional_files"]
-    # Stage only actual active query code; the R23 test remains in its own gate.
-    active = [x for x in b["active_code"] if x["path"].startswith("tools/")] + e["active_code"]
-    assert len(rows) == e["expected"]["archive_files"]
-    assert sum(x["bytes"] for x in rows) == e["expected"]["archive_bytes"]
-    assert len({r["path"] for r in rows + active}) == len(rows + active)
+    rows, active = query_inputs(b, e)
     if args.paths:
         print("\n".join("/" + r["path"] for r in rows))
         return
@@ -82,7 +96,19 @@ def main():
                 if "--history" in cmd:
                     assert value["years"], cmd
                 print("PASS query", " ".join(cmd), flush=True)
-            print("PET_ACTIVE_CLI_MIGRATION_PASS 6 verify + 7 queries; no new official closure", flush=True)
+            # The previous sample only checked CN 2003. Exercise the user-visible
+            # full record and its summarized copy on both sides of the cleanup.
+            for year in (2020, 2021, 2022, 2023):
+                cmd = ["--history", "--year", str(year), "--region", "KR", "--full"]
+                result = json.loads(run(cmd))
+                row, = result["regional_receipt_context_not_version_assignment"]
+                boundary = row["record"]["source_boundary"]
+                if (str(year) not in boundary or "PC" not in boundary
+                        or "MOBILE" in boundary.upper()
+                        or boundary != row["evidence_and_boundaries_as_written"]["source_boundary"]
+                        or row["source"]["git_blob"] != result["years"][0]["receipt"]["git_blob"]):
+                    raise ValueError(f"stale regional evidence for KR {year}")
+            print("PET_ACTIVE_CLI_MIGRATION_PASS 6 verify + 11 queries; no new official closure", flush=True)
         else:
             query = args.query_args
             if query and query[0] == "--":

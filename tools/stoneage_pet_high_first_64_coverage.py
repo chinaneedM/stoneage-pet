@@ -6,6 +6,7 @@ import sys
 from collections import Counter, defaultdict
 from contextlib import redirect_stdout
 from pathlib import Path
+from stoneage_pet_history_access import QUEUE
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from stoneage_pet_source_lookup import load, build, resolve, blob, verify as verify_lookup
@@ -19,7 +20,7 @@ PINS = {
     "tw_pixels": ("research/pets/PET-HIGH-FIRST-12-TW85-INDEXED-PIXELS-R1.json.gz", "1e384d3faf93502e4e91b124fcc1a49761ca7d97"),
     "tw_long": ("research/pets/PET-HIGH-FIRST-13-TW85-LONG-AND-SPECIAL-R1.json.gz", "97fb8ffecda20d139ce0e72b7fb3548ef72d98dc"),
     "residual_pixels": ("research/pets/PET-HIGH-FIRST-59-RESIDUAL-PIXEL-RECEIPTS-R1.json", "f8083ef6db6f6b2ac057a7b4c440fad5c0dde3a4"),
-    "chronology": ("research/recovered/STONEAGE-PET27-GLOBAL-YEAR-VERSION-WORK-QUEUE-R1.json", "74cd977b39b8043b9c16ca57322b35542921ffc5"),
+    "chronology": QUEUE,
 }
 def pinned():
     out = {}
