@@ -5,6 +5,10 @@ on:
     paths:
       - 'tools/pet_desktop_start.py'
       - 'tests/test_pet_desktop_start.py'
+      - 'tools/pet_desktop_practice.py'
+      - 'tools/pet_desktop_module_host.py'
+      - 'tools/replay_pinned_atlas.py'
+      - 'imports/active-atlas-dependencies-r1.json'
       - '.github/workflows/pet-portable-windows.yml'
 permissions:
   contents: read
@@ -15,6 +19,8 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
+      - name: Preserve exact pinned bytes on Windows
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -31,14 +37,42 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0 pyinstaller==6.16.0
+      - id: sparse
+        shell: bash
+        run: |
+          echo 'paths<<STONEAGE_PATHS' >> "$GITHUB_OUTPUT"
+          python tools/replay_pinned_atlas.py --paths >> "$GITHUB_OUTPUT"
+          echo STONEAGE_PATHS >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: 7bf545da9fc0c82253682c1f542c49ffe6e71ca3
+          path: practice-archive
+          sparse-checkout: ${{ steps.sparse.outputs.paths }}
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Export exact public practice runtime
+        run: python tools/replay_pinned_atlas.py --archive practice-archive --export-preview-runtime preview-runtime
+      - name: Stage verified shared Python modules without overwriting different bytes
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem preview-runtime/tools -File) {
+            $target = Join-Path tools $file.Name
+            if (Test-Path $target) {
+              if ((Get-FileHash $target).Hash -ne (Get-FileHash $file.FullName).Hash) { throw "Conflicting runtime module: $target" }
+            } else { Copy-Item $file.FullName $target }
+          }
       - run: python -B -m unittest discover -s tests -p test_pet_desktop_start.py -v
       - name: Build code-only portable executable
         shell: pwsh
         run: |
-          python -m PyInstaller --noconfirm --clean --onedir --windowed --name StoneAgePET --paths tools tools/pet_desktop_start.py
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name StoneAgePET --paths . --paths tools tools/pet_desktop_start.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $out = "dist/StoneAgePET"
           New-Item -ItemType Directory -Force "$out/data", "$out/evidence/asset-comparison" | Out-Null
+          Copy-Item preview-runtime/roster-preview-input.json "$out/data/roster-preview-input.json"
+          python -c "from pathlib import Path; import json,hashlib; m=json.loads(Path('preview-runtime/bundle-manifest.json').read_bytes()); p=Path('dist/StoneAgePET/data/roster-preview-input.json').read_bytes(); r=next(x for x in m['files'] if x['path']=='roster-preview-input.json'); assert len(p)==r['bytes'] and hashlib.sha256(p).hexdigest()==r['sha256']"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Read Git blob bytes, not Windows CRLF-transformed checkout text.
           python -c "from pathlib import Path; import subprocess; Path('dist/StoneAgePET/data/HF74.json').write_bytes(subprocess.check_output(['git','-C','archive','cat-file','blob','8c69875806d9dff353c60bc3834ec98197d1059d'])); Path('dist/StoneAgePET/evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json').write_bytes(subprocess.check_output(['git','show','HEAD:evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json']))"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -51,7 +85,7 @@ jobs:
           $process=Start-Process -FilePath "dist/StoneAgePET/StoneAgePET.exe" -ArgumentList "--selftest", $receipt -PassThru -Wait
           if ($process.ExitCode -ne 0) { exit $process.ExitCode }
           Get-Content $receipt
-          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(tk=True,pillow=True,relation_receipt_verified=True,private_assets_loaded=False)" $receipt
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r==dict(tk=True,pillow=True,relation_receipt_verified=True,practice_disk_restart_verified=True,private_assets_loaded=False)" $receipt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item $receipt "dist/StoneAgePET/frozen-receipt.json"
       - uses: actions/upload-artifact@v4
