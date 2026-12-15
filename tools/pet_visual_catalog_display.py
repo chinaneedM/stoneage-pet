@@ -1,5 +1,6 @@
 """Opt-in candidate color and TW10 source-countdown visual preview."""
 import argparse
+import json
 from pathlib import Path
 from pet_visual_catalog_boundary import BoundaryCatalog, Window, require
 from pet_visual_catalog_pairs import PAIR_SOURCES, pair_reference, read_pair
@@ -7,6 +8,7 @@ from pet_display_source_audit import palette_audit, candidate_image, verify_r101
 from stoneage_pet_preview_timing import preview_timing
 from pet_visual_catalog_relation_query import RelationIndex, read_receipt, describe
 from pet_visual_catalog_partial import PartialWindow, targets, partial_plan
+from pet_visual_catalog_launch import preflight
 
 COLOR_SOURCES=PAIR_SOURCES | {'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
@@ -146,11 +148,17 @@ def main():
                    help='使用 R4/R6/R7 逐帧核对的候选彩图和 R8/R9/R10 候选映射')
     p.add_argument('--allow-bounded',action='store_true')
     p.add_argument('--tw10-tick-ms',type=int);p.add_argument('--r101',type=Path)
-    a=p.parse_args();c=DisplayCatalog(a.r123,a.baseline,a.late_directory,a.hf74,candidate_color=a.candidate_color,tick_ms=a.tw10_tick_ms,r101=a.r101,allow_bounded=a.allow_bounded)
+    p.add_argument('--preflight-only',action='store_true')
+    a=p.parse_args()
+    report=preflight(a.r123,a.baseline,a.late_directory,a.hf74,r101=a.r101,tick_ms=a.tw10_tick_ms)
+    if a.preflight_only or not report['ready_for_verified_load']:
+        print(json.dumps(report,ensure_ascii=True,sort_keys=True,indent=2))
+        return 0 if report['ready_for_verified_load'] else 2
+    c=DisplayCatalog(a.r123,a.baseline,a.late_directory,a.hf74,candidate_color=a.candidate_color,tick_ms=a.tw10_tick_ms,r101=a.r101,allow_bounded=a.allow_bounded)
     try:
         import tkinter as tk
         root=tk.Tk();InspectionWindow(root,c);root.mainloop()
     finally:c.close()
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':raise SystemExit(main())
