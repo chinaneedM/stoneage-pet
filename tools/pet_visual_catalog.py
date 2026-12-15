@@ -9,6 +9,12 @@ import zipfile
 from PIL import Image
 from pet_r123_visual_equivalence import PIN, BASELINE, INDEXES, require
 
+def option_seal(resource, option):
+    """Bind a loaded option to its exact resource and receipt-derived fields."""
+    raw=json.dumps([resource,option],ensure_ascii=True,sort_keys=True,
+                   separators=(',',':'),allow_nan=False).encode('ascii')
+    return sha256(raw).hexdigest()
+
 
 class Catalog:
     def __init__(self, archive, baseline):
@@ -20,6 +26,7 @@ class Catalog:
         self.records={h:dict(names=set(g['labels']),graphics=set(g['graphic_numbers']),options=[],baseline=True) for h,g in groups.items()}
         self.z=zipfile.ZipFile(archive)
         self.assets={}
+        self._r123_admissions=set()
         try:
             require(len(self.z.infolist())==len(set(self.z.namelist()))==49414,'archive inventory')
             self._load()
@@ -59,9 +66,11 @@ class Catalog:
                 rec['names'].add(row['name']);rec['graphics'].add(g)
                 for seq,paths,fields in seqs:
                     require(len(paths)==len(fields)>0 and all(p in members and p in self.assets for p in paths),'unqualified frames')
-                    rec['options'].append(dict(source=source,position=position,name=row['name'],graphic=g,
+                    option=dict(source=source,position=position,name=row['name'],graphic=g,
                         action=seq['action'],direction=seq['direction'],duration_raw=seq['duration_raw'],
-                        paths=tuple(paths),scope='FULL_TW10_SEQUENCE' if source=='tw10' else 'PRESERVED_PREVIEW'))
+                        paths=tuple(paths),scope='FULL_TW10_SEQUENCE' if source=='tw10' else 'PRESERVED_PREVIEW')
+                    self._r123_admissions.add(option_seal(h,option))
+                    rec['options'].append(option)
         for r in self.records.values():
             r['names']=tuple(sorted(r['names']));r['graphics']=tuple(sorted(r['graphics']))
         self.keys=sorted(self.records,key=lambda h:(not bool(self.records[h]['options']),self.records[h]['names'],h))
@@ -78,6 +87,7 @@ class Catalog:
         require(type(option) is int and 0<=option<len(choices),'option unavailable')
         paths=choices[option]['paths']
         require(type(index) is int and 0<=index<len(paths),'frame range')
+        require(option_seal(h,choices[option]) in self._r123_admissions,'R123 option receipt binding')
         p=paths[index];raw=self.z.read(p)
         with Image.open(BytesIO(raw)) as im:
             im.load()
