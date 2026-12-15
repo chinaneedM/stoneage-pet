@@ -9,6 +9,26 @@ from pet_visual_catalog import Catalog, Window, require
 from stoneage_pet_late_motion_assets import GROUPS, NAMED_GROUPS, LateMotionAssets
 
 
+def require_late_option(h, option):
+    """Bind visible catalog metadata to the independently replayed HF74 plan."""
+    plan = option.get('late_plan')
+    gid = option.get('position')
+    require(type(gid) is int and gid in GROUPS and isinstance(plan, dict),
+            'late catalog group binding')
+    route, graphic, digest = GROUPS[gid]
+    lane = next((n for n in ('r10','r9','r8','r7','r6','r4') if route.startswith(n)), None)
+    require(lane is not None and option.get('source') == 'tw85_' + lane
+            and h == digest and option.get('graphic') == graphic
+            and plan.get('source') == 'hf74' and plan.get('source_id') == str(gid)
+            and plan.get('graphic') == graphic and plan.get('spr_sha256') == digest,
+            'late catalog carrier identity mismatch')
+    require(all(option.get(k) == plan.get(k) for k in
+                ('action','direction','duration_raw','scope'))
+            and option.get('paths') == tuple(plan.get('paths', ()))
+            and bool(option.get('paths')), 'late catalog action binding mismatch')
+    return plan
+
+
 class R8Catalog(Catalog):
     def __init__(self, archive, baseline, late_directory):
         super().__init__(archive, baseline)
@@ -48,13 +68,14 @@ class R8Catalog(Catalog):
             require(bool(options), 'R8 missing drawable sequences')
             # Read every frame of one sequence before promoting availability.
             for i in range(len(options[0]['paths'])):
-                self._late_frame(options[0], i)
+                self._late_frame(digest, options[0], i)
             record['options'].extend(options)
             self.added.add(digest)
         self.keys.sort(key=lambda h: (not bool(self.records[h]['options']), self.records[h]['names'], h))
 
-    def _late_frame(self, option, index):
-        raw = self.late.read_frame(option['late_plan'], index)
+    def _late_frame(self, h, option, index):
+        plan = require_late_option(h, option)
+        raw = self.late.read_frame(plan, index)
         with Image.open(BytesIO(raw)) as im:
             im.load()
             require(im.mode == 'L' and im.width > 0 and im.height > 0, 'R8 decoded grayscale frame')
@@ -68,7 +89,7 @@ class R8Catalog(Catalog):
         if o['source'] != 'tw85_r8':
             return super().frame(h, option, index)
         require(type(index) is int and 0 <= index < len(o['paths']), 'frame range')
-        return self._late_frame(o, index)
+        return self._late_frame(h, o, index)
 
     def summary(self):
         return dict(**super().summary(), added_r8_resources=len(self.added),
