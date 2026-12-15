@@ -1,5 +1,21 @@
 # StoneAge PET module
 
+## 2026-12-15 · 端游年度查询和维护复核
+
+主仓 [#877](https://github.com/chinaneedM/stoneage-rebuild/pull/877) 修正了地区资料，并更新年度和补充索引。查询与维护都使用主仓 `adef4c84e2565d94aa9c910bb622a15d3a951134`。使用该版主仓作为 `archive`，在模块仓运行以下命令。
+
+```sh
+python3 tools/replay_active_cli.py --archive ../archive -- --history --year 2020 --region KR --full
+python3 tools/replay_active_cli.py --archive ../archive --acceptance
+python3 tools/replay_active_maintenance.py --archive ../archive
+```
+
+模块仓基线 `11a65477` 的旧查询会从早期快照读回主仓已排除的内容。逐项比对 28 年的 156 条地区记录，23 条含手游措辞的记录在新查询中均已修正。2020 年韩国记录只保留原端游停服与复开待证的范围。论坛的移动网页镜像仍按正文判断。原始档案路径保留以便追溯。
+
+去除来源哈希变化后，161 条年度记录、59 条补充记录、12 条版本时间线索及 9 条发行事件的内容分别保持一致。这些记录含重复与背景资料，不能相加计算宠物种类。旧版年度矩阵、补充索引和 2020 年原记录分别替换回去测试时，查询均拒绝读取。PET16 仍需 PET10 表，独立预览用的运行测试文件不再随查询加载。维护重建的矩阵应与主仓 `9dce4db89929d87b3b248289f07f0a6f54725577` 完全一致。
+
+下一步继续核对历史归档入口和未复核的产品归属。此处只验年度资料和查询，未认证私有图像、完整 Windows 应用或原版计时。NPC 仍锁定。
+
 ## 2026-12-15 · 宠物外观目录与配色复核
 
 [启动参数、实测结果和后续核查](docs/continuity/PET-DISPLAY-SOURCE-AUDIT-R1.md) · [逐帧配对统计](evidence/asset-comparison/pet-visual-catalog-pairs-local-r1.json)

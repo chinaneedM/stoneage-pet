@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'imports/active-maintenance-dependencies-r1.json'
+      - 'imports/active-atlas-dependencies-r1.json'
+      - 'imports/active-cli-dependencies-r1.json'
+      - 'tools/replay_active_cli.py'
       - 'tools/replay_active_maintenance.py'
       - 'tools/stoneage_pet_*'
       - '.github/workflows/active-maintenance-migration.yml'
@@ -34,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: chinaneedM/stoneage-rebuild
-          ref: 1b1f36c3b29b4d8b4f3c3266c0ce8790b3460286
+          ref: adef4c84e2565d94aa9c910bb622a15d3a951134
           path: archive
           persist-credentials: false
           fetch-depth: 1
