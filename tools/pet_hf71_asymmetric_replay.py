@@ -33,6 +33,33 @@ def sequence_comparison(a,b):
     return status,dict(c)
 
 
+def frame_set(rows):
+    """Strict indexed pixel/geometry signatures only, ignore frame order and SPR offsets."""
+    sig=set();missing=0;occurrences=0
+    for row in rows:
+        if not row['strict']:continue
+        for f in row['frames']:
+            occurrences+=1
+            if f['pixel'] is None:missing+=1
+            else:sig.add((tuple(f['geometry']),f['pixel']))
+    return sig,missing,occurrences
+
+
+def frame_set_comparison(left,right):
+    a,am,an=frame_set(left.values())
+    b,bm,bn=frame_set(right.values())
+    common_keys=left.keys()&right.keys()
+    # Shared action/direction keys can still have unequal frame counts.
+    ca,cam,can=frame_set(left[k] for k in common_keys if left[k]['strict'] and right[k]['strict'])
+    cb,cbm,cbn=frame_set(right[k] for k in common_keys if left[k]['strict'] and right[k]['strict'])
+    def metrics(a,b,am,bm,an,bn):
+        return dict(left_distinct=len(a),right_distinct=len(b),shared=len(a&b),
+                    left_only=len(a-b),right_only=len(b-a),left_missing_digest=am,right_missing_digest=bm,
+                    left_occurrences=an,right_occurrences=bn)
+    return dict(all_strict_frames=metrics(a,b,am,bm,an,bn),
+                common_strict_actions=metrics(ca,cb,cam,cbm,can,cbn),
+                same_appearance_proven=False)
+
 def replay(archive,plan):
     archive=archive.resolve()
     sys.path.insert(0,str(archive))
@@ -105,7 +132,7 @@ def replay(archive,plan):
         h=ref['spr_sha256']
         if h in indexes:assert indexes[h]==rows,'same SPR different source tables'
         indexes[h]=rows
-    report=[];totals=Counter();pair_kinds=Counter()
+    report=[];totals=Counter();pair_kinds=Counter();frame_set_kinds=Counter()
     for p in q['pairs']:
         a,b=p['hashes'];left,right=indexes[a],indexes[b]
         rows=[];counts=Counter()
@@ -122,12 +149,22 @@ def replay(archive,plan):
         elif counts['strict_sequence_matches'] and not (counts['strict_sequence_unresolved'] or counts['non_strict_common']):kind='all_compared_common_strict_match'
         else:kind='insufficient_common_evidence'
         pair_kinds[kind]+=1
-        report.append(dict(hashes=[a,b],slots=p['slots'],kind=kind,counts=dict(counts),keys=rows))
+        sets=frame_set_comparison(left,right)
+        fs=sets['all_strict_frames']
+        if fs['left_missing_digest'] or fs['right_missing_digest']:grade='incomplete_digest_coverage'
+        elif not fs['left_distinct'] or not fs['right_distinct']:grade='empty_strict_frame_set'
+        elif not fs['shared']:grade='no_shared_indexed_frame_signature'
+        elif not fs['left_only'] and not fs['right_only']:grade='equal_indexed_frame_sets'
+        elif not fs['left_only'] or not fs['right_only']:grade='strict_subset'
+        else:grade='partial_overlap'
+        frame_set_kinds[grade]+=1
+        report.append(dict(hashes=[a,b],slots=p['slots'],kind=kind,counts=dict(counts),keys=rows,
+                           frame_sets=sets,frame_set_class=grade))
     return dict(schema='stoneage.pet.hf71-asymmetric-replay.r1',source_blob=blob(hf_raw),
                 source_receipt_blob='157cdf72e74ecb328a15e16771cb36e18735ca08',
                 summary=dict(pairs=len(report),members=len(indexes),groups=len(selected),
                              compared_key_status=dict(totals),pair_classes=dict(pair_kinds),
-                             source_frame_evidence=dict(grade_counts)),comparisons=report,
+                             source_frame_evidence=dict(grade_counts),frame_set_classes=dict(frame_set_kinds)),comparisons=report,
                 original_bytes_reacquired=False,private_pixels_published=False,
                 original_renderer_verified=False,official_species_count=None,canonical_pet_merges=0)
 
