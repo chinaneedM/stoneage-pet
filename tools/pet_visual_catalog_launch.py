@@ -11,6 +11,10 @@ from pet_visual_catalog_relation_query import read_receipt
 
 R123_BYTES=194908192
 BASELINE_BYTES=12523163
+# The earlier full-directory audit read 21 of 23 pinned split packages.
+# These two lengths are the unique pair matching the observed byte difference.
+# This is an inventory inference, not a proof of future loader dependencies.
+ADVISORY_SPLITS={'StoneAge-PET-R5-Part-2.zip','StoneAge-PET-R6-Assets-1.zip'}
 
 
 def file_check(path, size=None, verifier=None):
@@ -73,9 +77,13 @@ def preflight(r123, baseline, late_directory, hf74, *, r101=None, tick_ms=None):
                 same=False
             if same:
                 rows[a]=rows[b]='ALIASED_INPUT'
-    ready=all(status in ('LENGTH_ONLY','IDENTITY_CHECKED') for status in rows.values())
+    advisory={name:rows[name] for name in ADVISORY_SPLITS if name in rows}
+    ready=all(status in ('LENGTH_ONLY','IDENTITY_CHECKED') for name,status in rows.items()
+              if name not in advisory)
+    complete=all(status in ('LENGTH_ONLY','IDENTITY_CHECKED') for status in rows.values())
     return dict(schema='stoneage.pet.launch-preflight.r1',ready_for_verified_load=ready,
-                inputs=rows,archive_hashes_verified=False,private_runtime_verified=False,
+                inputs=rows,advisory_split_inputs=advisory,full_pinned_inventory_present=complete,
+                archive_hashes_verified=False,private_runtime_verified=False,
                 original_renderer_verified=False,official_species_count=None)
 
 

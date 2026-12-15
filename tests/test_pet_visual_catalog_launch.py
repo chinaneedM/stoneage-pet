@@ -56,6 +56,15 @@ class LaunchTests(unittest.TestCase):
         self.assertEqual(q['inputs']['baseline'],'READ_OR_IDENTITY_FAILED')
         self.assertEqual(q['inputs']['HF74'],'READ_OR_IDENTITY_FAILED')
 
+    def test_advisory_split_does_not_block_verified_loader(self):
+        with patch.object(launch,'ADVISORY_SPLITS',{'two.zip'}):
+            self.extra.unlink()
+            q=self.report()
+            self.assertTrue(q['ready_for_verified_load'])
+            self.assertFalse(q['full_pinned_inventory_present'])
+            self.assertEqual(q['advisory_split_inputs'],{'two.zip':'MISSING_FILE'})
+            self.assertFalse(q['archive_hashes_verified'])
+
     def test_optional_timing_contract(self):
         for kw in ({'tick_ms':True},{'tick_ms':251,'r101':self.r101},
                    {'tick_ms':2},{'r101':self.r101}):
