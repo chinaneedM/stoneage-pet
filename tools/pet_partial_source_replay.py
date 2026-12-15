@@ -34,7 +34,7 @@ def classify(gid, ref, sequence, raw_rows, geometry):
                 'source fields mismatch')
         status='MAPPED_POSITION_NOT_NEW_PIXEL_VERIFICATION'
         if i in sentinel_positions:
-            require(n is None,'expected sentinel')
+            require(n is None and raw['bmp_no']=='4294967295','expected uint32 max sentinel')
             status='SOURCE_TABLE_SENTINEL'
         elif i in geometry_positions:
             require(n is not None and geometry is not None
@@ -51,6 +51,44 @@ def classify(gid, ref, sequence, raw_rows, geometry):
                 action=sequence['action'],direction=sequence['direction'],
                 duration_raw=sequence['duration'],frames=out,
                 hf74_mapped_motion_status=ref['status'],playable=False,
+                renderer_semantics_verified=False)
+
+
+def sentinel_census(rows):
+    """Compare all positions in the pinned TW85 frame table, not just four groups."""
+    sequences={}
+    for raw in rows:
+        key=(int(raw['group_index']),int(raw['anim_index']))
+        items=sequences.setdefault(key,[])
+        require(int(raw['frame_index'])==len(items),'frame order')
+        flag=raw['sentinel']
+        require(flag in ('0','1') and (flag=='1')==(raw['bmp_no']=='4294967295'),
+                'uint32 max sentinel marker consistency')
+        items.append((flag=='1',int(raw['pos_x']),int(raw['pos_y']),int(raw['sound_no'])))
+    positions=Counter();sequence_kinds=Counter();words=Counter();groups=set()
+    sentinel_nonzero_offset=0
+    for key,items in sequences.items():
+        marked=[i for i,f in enumerate(items) if f[0]]
+        if not marked:continue
+        groups.add(key[0])
+        mapped=[i for i,f in enumerate(items) if not f[0]]
+        if not mapped:kind='all_sentinel'
+        elif min(marked)>max(mapped):kind='tail_only'
+        elif max(marked)<min(mapped):kind='head_only'
+        else:kind='mixed_placement'
+        sequence_kinds[kind]+=1
+        for i in marked:
+            _,x,y,w=items[i]
+            pos='all_sentinel' if not mapped else 'before_first_mapped' if i<min(mapped) else 'after_last_mapped' if i>max(mapped) else 'between_mapped'
+            positions[pos]+=1;words[w]+=1
+            sentinel_nonzero_offset+=bool(x or y)
+    return dict(nonempty_sequences=len(sequences),groups_with_sentinels=len(groups),
+                sequences_with_sentinels=sum(sequence_kinds.values()),
+                sentinel_positions=sum(positions.values()),
+                sequence_placement_counts=dict(sequence_kinds),
+                position_placement_counts=dict(positions),
+                sentinel_sound_word_counts={str(k):v for k,v in sorted(words.items())},
+                sentinel_nonzero_offset_positions=sentinel_nonzero_offset,
                 renderer_semantics_verified=False)
 
 
@@ -84,8 +122,8 @@ def replay(archive):
     require(counts=={'MAPPED_POSITION_NOT_NEW_PIXEL_VERIFICATION':60,
                      'SOURCE_TABLE_SENTINEL':17,'NONPOSITIVE_GEOMETRY_NO_PIXELS':2},
             'four group census')
-    return dict(schema='stoneage.pet.four-group-source-position-replay.r1',rows=rows,
-                counts=dict(counts),original_bytes_reacquired=False,
+    return dict(schema='stoneage.pet.four-group-source-position-replay.r2',rows=rows,
+                counts=dict(counts),tw85_global_sentinel_census=sentinel_census(gzrows(PINS['frames'][0])),original_bytes_reacquired=False,
                 original_renderer_verified=False,new_pixels_recovered=0,
                 official_species_count=None,full_sequences_restored=0)
 
@@ -96,6 +134,7 @@ def main():
     a=p.parse_args();q=replay(a.archive)
     a.output.write_text(json.dumps(q,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8')
     print('PARTIAL_SOURCE_COUNTS='+json.dumps(q['counts'],sort_keys=True))
+    print('TW85_SENTINEL_CENSUS='+json.dumps(q['tw85_global_sentinel_census'],sort_keys=True))
     for row in q['rows']:
         print('PARTIAL_SOURCE_GROUP='+json.dumps(row,sort_keys=True))
 
