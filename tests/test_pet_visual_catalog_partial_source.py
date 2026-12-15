@@ -46,3 +46,28 @@ class SourcePositionTests(unittest.TestCase):
         rows[1]['bmp_no']='100'
         with self.assertRaisesRegex(ValueError,'sentinel marker'):
             sentinel_census(rows)
+
+    def test_durable_ci_log_reconstruction(self):
+        import hashlib
+        import json
+        root = Path(__file__).resolve().parents[1]
+        receipt = json.loads((root / 'evidence/asset-comparison/tw85-global-sentinel-census-r2-acceptance.json').read_bytes())
+        raw = (root / receipt['derived_json_path']).read_bytes()
+        self.assertEqual(len(raw), receipt['derived_json_bytes'])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), '924cc9f7b8e9583103016c216202043cf927e005aa55cc4fa82155c84271eff8')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), receipt['derived_json_sha256'])
+        data = json.loads(raw)
+        self.assertEqual(raw, (json.dumps(data, sort_keys=True, separators=(',', ':')) + '\\n').encode())
+        self.assertEqual([len(r['frames']) for r in data['rows']], [28, 5, 20, 26])
+        self.assertEqual(sum(data['counts'].values()), 79)
+        census = data['tw85_global_sentinel_census']
+        self.assertEqual(sum(census['position_placement_counts'].values()), 4759)
+        self.assertEqual(sum(census['sentinel_sound_word_counts'].values()), 4759)
+        self.assertEqual(4759 - census['sentinel_sound_word_counts']['0'], 497)
+        self.assertTrue(receipt['exact_log_reconstruction_verified'])
+        self.assertFalse(receipt['artifact_zip_independently_downloaded'])
+        self.assertFalse(data['original_renderer_verified'])
+        self.assertFalse(data['original_bytes_reacquired'])
+        self.assertEqual(data['new_pixels_recovered'], 0)
+        self.assertEqual(data['full_sequences_restored'], 0)
+        self.assertIsNone(data['official_species_count'])
