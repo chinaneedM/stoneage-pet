@@ -53,7 +53,7 @@ class FakeVisualAssets:
         self.refreshed.append((player, templates))
 
     def roster(self):
-        return [{"slot": slot} for slot in sorted(self.refreshed[-1][0].pets)]
+        return [{"slot": getattr(slot, "value", slot)} for slot in sorted(self.refreshed[-1][0].pets, key=lambda x: getattr(x, "value", x))]
 
     def sequence_for_slot(self, **kwargs):
         self.calls.append(kwargs)
