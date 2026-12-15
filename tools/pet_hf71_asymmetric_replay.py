@@ -60,7 +60,7 @@ def frame_set_comparison(left,right):
                 common_strict_actions=metrics(ca,cb,cam,cbm,can,cbn),
                 same_appearance_proven=False)
 
-def replay(archive,plan):
+def load_indexes(archive,plan=None):
     archive=archive.resolve()
     sys.path.insert(0,str(archive))
     from tools import stoneage_pet_high_first_71_bulk_named_pixels as m
@@ -70,9 +70,10 @@ def replay(archive,plan):
     hf_raw=hf_path.read_bytes()
     assert blob(hf_raw)=='8c69875806d9dff353c60bc3834ec98197d1059d'
     hf=json.loads(hf_raw)['groups']
-    q=json.loads(plan.read_bytes())
-    assert q['hf74_blob']==blob(hf_raw) and q['canonical_pet_merges']==0
-    assert len(q['pairs'])==49 and len(q['members'])==74
+    q=json.loads(plan.read_bytes()) if plan is not None else None
+    if q is not None:
+        assert q['hf74_blob']==blob(hf_raw) and q['canonical_pet_merges']==0
+        assert len(q['pairs'])==49 and len(q['members'])==74
     assert blob(m.RECEIPT.read_bytes())=='157cdf72e74ecb328a15e16771cb36e18735ca08'
     assert blob(m.SUMMARY.read_bytes())=='c55a2c74e03ca8af7d41b5888b290106ffe260c3'
     old,targets=m.plan()
@@ -86,12 +87,16 @@ def replay(archive,plan):
         new[k]=value
     del raw,targets
     selected={}
-    for v in q['members']:
-        for entry in v['groups']:
-            gid=int(entry['group_id']);g=hf[str(gid)]
-            assert (g['graphic'],g['spr_sha256'])==(entry['graphic'],v['sha256'])
-            assert gid not in selected and g['scope']=='PET71_NAMED_FULL_MOTION'
-            selected[gid]=g
+    if q is None:
+        selected={int(gid):g for gid,g in hf.items() if g['scope']=='PET71_NAMED_FULL_MOTION'}
+        assert len(selected)==1317 and len({g['spr_sha256'] for g in selected.values()})==1313
+    else:
+        for v in q['members']:
+            for entry in v['groups']:
+                gid=int(entry['group_id']);g=hf[str(gid)]
+                assert (g['graphic'],g['spr_sha256'])==(entry['graphic'],v['sha256'])
+                assert gid not in selected and g['scope']=='PET71_NAMED_FULL_MOTION'
+                selected[gid]=g
     assert blob(m.prev.EXTRA['tw85_animation'][0].read_bytes())==m.prev.EXTRA['tw85_animation'][1]
     assert blob(PINS['frames'][0].read_bytes())==PINS['frames'][1]
     sequences=m.prev.sequence_tables(selected,m.prev.EXTRA['tw85_animation'][0],PINS['frames'][0])
@@ -118,7 +123,8 @@ def replay(archive,plan):
         assert status==ref['status'] and dict(states)==ref['sequence_status']
         rows={}
         for i,a in seq.items():
-            k=a['action'],a['direction'];assert k not in rows,'ambiguous action/direction'
+            k=i if q is None else (a['action'],a['direction'])
+            assert k not in rows,'ambiguous action/direction'
             strict=bool(a['frames']) and all(f[0] is not None and bitmap[f[0]][0]==m.STRICT for f in a['frames'])
             frames=[]
             if strict:
@@ -132,6 +138,11 @@ def replay(archive,plan):
         h=ref['spr_sha256']
         if h in indexes:assert indexes[h]==rows,'same SPR different source tables'
         indexes[h]=rows
+    return indexes,selected,grade_counts,blob(hf_raw),q
+
+
+def replay(archive,plan):
+    indexes,selected,grade_counts,source_blob,q=load_indexes(archive,plan)
     report=[];totals=Counter();pair_kinds=Counter();frame_set_kinds=Counter()
     for p in q['pairs']:
         a,b=p['hashes'];left,right=indexes[a],indexes[b]
@@ -160,7 +171,7 @@ def replay(archive,plan):
         frame_set_kinds[grade]+=1
         report.append(dict(hashes=[a,b],slots=p['slots'],kind=kind,counts=dict(counts),keys=rows,
                            frame_sets=sets,frame_set_class=grade))
-    return dict(schema='stoneage.pet.hf71-asymmetric-replay.r1',source_blob=blob(hf_raw),
+    return dict(schema='stoneage.pet.hf71-asymmetric-replay.r1',source_blob=source_blob,
                 source_receipt_blob='157cdf72e74ecb328a15e16771cb36e18735ca08',
                 summary=dict(pairs=len(report),members=len(indexes),groups=len(selected),
                              compared_key_status=dict(totals),pair_classes=dict(pair_kinds),
