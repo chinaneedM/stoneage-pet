@@ -1,0 +1,31 @@
+{
+  "comparison_candidates_total": 258,
+  "distinct_decoded_sites": 2198,
+  "distinct_reached_compare_candidates": 2,
+  "distinct_unreached_compare_candidates": 256,
+  "joins": [
+    {
+      "caller_rva": 390006,
+      "compare_operation_fact_present": false,
+      "compare_rva": 390016,
+      "import": "timeGetTime",
+      "operand_kind": "register"
+    },
+    {
+      "caller_rva": 518009,
+      "compare_operation_fact_present": false,
+      "compare_rva": 518076,
+      "import": "timeGetTime",
+      "operand_kind": "register"
+    }
+  ],
+  "observation_operand_counts": {
+    "register": 2
+  },
+  "original_executable_executed": false,
+  "semantic_link_verified": false,
+  "source_artifact_member_sha256": "5d05d717fa408db92ef303b28d6d141a5ca4ec9f739588191832eb1024caf334",
+  "timer_return_data_flow_verified": false,
+  "trace_compare_observations": 2,
+  "trace_count": 184
+}
