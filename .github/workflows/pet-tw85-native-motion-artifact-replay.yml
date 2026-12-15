@@ -1,0 +1,37 @@
+name: PET TW85 motion derived artifact exact replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/asset-comparison/tw85-native-motion-recon-acceptance-r1.json'
+      - 'tools/pet_tw85_native_motion_artifact_replay.py'
+      - 'tests/test_pet_tw85_native_motion_artifact_replay.py'
+      - '.github/workflows/pet-tw85-native-motion-artifact-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_pet_tw85_native_motion_artifact_replay.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: tw85-native-motion-recon-derived-only
+          run-id: 49482963665
+          github-token: ${{ github.token }}
+          path: /tmp/native-motion-source
+      - run: python -m tools.pet_tw85_native_motion_artifact_replay /tmp/native-motion-source/tw85-native-motion-recon.json /tmp/native-motion-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tw85-native-motion-artifact-replay-derived
+          path: /tmp/native-motion-replay.json
+          if-no-files-found: error
