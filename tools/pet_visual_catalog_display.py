@@ -5,6 +5,7 @@ from pet_visual_catalog_boundary import BoundaryCatalog, Window, require
 from pet_visual_catalog_pairs import PAIR_SOURCES, pair_reference, read_pair
 from pet_display_source_audit import palette_audit, candidate_image, verify_r101
 from stoneage_pet_preview_timing import preview_timing
+from pet_visual_catalog_relation_query import RelationIndex, read_receipt, describe
 
 COLOR_SOURCES=PAIR_SOURCES | {'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
@@ -27,6 +28,7 @@ class DisplayCatalog(BoundaryCatalog):
         try:
             if candidate_color:
                 self.palette=palette_audit(self.residual_dir,return_palette=True,catalog=self)[1]
+            self.relation_index=RelationIndex(read_receipt(),self.hf74,self.records)
             for r in self.records.values():
                 for o in r['options']:checked_timing(o,self.tick_ms)
         except BaseException:
@@ -58,6 +60,42 @@ class DisplayWindow(Window):
         return super().frame_status(o)+suffix
 
 
+class RelationWindow(DisplayWindow):
+    """Keep relationship metadata separate from selected source action and pixels."""
+    def __init__(self,root,catalog):
+        import tkinter as tk
+        from tkinter import ttk
+        self.relation_text=None
+        super().__init__(root,catalog)
+        panel=ttk.LabelFrame(root,text='直接外观关系（原记录不合并）')
+        panel.grid(row=6,column=0,columnspan=2,sticky='ew')
+        panel.columnconfigure(0,weight=1)
+        self.relation_text=tk.Text(panel,height=8,wrap='word',state='disabled')
+        scrollbar=ttk.Scrollbar(panel,orient='vertical',command=self.relation_text.yview)
+        self.relation_text.configure(yscrollcommand=scrollbar.set)
+        self.relation_text.grid(row=0,column=0,sticky='ew')
+        scrollbar.grid(row=0,column=1,sticky='ns')
+        self._relation_text('选择资源后查看直接关系；不自动切换来源。')
+
+    def _relation_text(self,message):
+        if self.relation_text is not None:
+            self.relation_text.configure(state='normal')
+            self.relation_text.delete('1.0','end')
+            self.relation_text.insert('1.0',message)
+            self.relation_text.configure(state='disabled')
+
+    def refresh(self):
+        super().refresh()
+        self._relation_text('选择资源后查看直接关系；不自动切换来源。')
+
+    def select_resource(self,h):
+        super().select_resource(h)
+        labels=list(self.options['values'])
+        self.options['values']=[label+' | '+o['scope']
+                                for label,o in zip(labels,self.catalog.records[h]['options'])]
+        self._relation_text(describe(self.catalog.relation_index.lookup(h)))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('r123','baseline','late_directory','hf74'):p.add_argument(n,type=Path)
@@ -68,7 +106,7 @@ def main():
     a=p.parse_args();c=DisplayCatalog(a.r123,a.baseline,a.late_directory,a.hf74,candidate_color=a.candidate_color,tick_ms=a.tw10_tick_ms,r101=a.r101,allow_bounded=a.allow_bounded)
     try:
         import tkinter as tk
-        root=tk.Tk();DisplayWindow(root,c);root.mainloop()
+        root=tk.Tk();RelationWindow(root,c);root.mainloop()
     finally:c.close()
 
 
