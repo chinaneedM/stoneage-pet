@@ -48,7 +48,7 @@ def frozen_practice_check(root, data):
         frame = ttk.Frame(root)
         frame.pack()
         visual = []
-        panel = PracticePanel(frame, practice, visual.append)
+        panel = PracticePanel(frame, practice, lambda binding,graphic: visual.append((binding,graphic)))
         root.update()
         assert practice.snapshot().pet_count == 3
         panel.table.selection_set("0")
@@ -56,7 +56,7 @@ def frozen_practice_check(root, data):
         panel.award()
         assert practice.actor(0).state["level"] == 2
         panel.visual()
-        assert visual == [practice.visual_binding(0)["spr_sha256"]]
+        assert visual == [(practice.visual_binding(0),practice.actor(0).state["graphic_id"])]
         panel.select()
         panel.add()
         reopened = open_practice(data, d, required=True)
