@@ -47,6 +47,12 @@ class ResidualCatalog(R467Catalog):
         super().close()
 
     def residual_archive(self, name):
+        # Full catalogs already own the verified late-package readers. Audit-only
+        # readers and the two additional splits keep their own lifetime.
+        if name in PINS and hasattr(self, 'late'):
+            require(self.late.directory == self.residual_dir and self.late.pins[name] == PINS[name],
+                    'late archive identity mismatch')
+            return self.late._archive(name)
         if name not in self.residual_archives:
             length, digest = (PINS | ADDITIONAL)[name]
             self.residual_archives[name] = R123Assets(self.residual_dir/name, expected_bytes=length, expected_sha256=digest)
@@ -144,8 +150,14 @@ class ResidualCatalog(R467Catalog):
         return self.decode_residual(meta,name,path)
 
     def summary(self):
-        return dict(**super().summary(), residual_admitted=dict(Counter(str(v) for v in self.residual_new.values())),
-            residual_options=sum(len(self.records[h]['options']) for h in self.residual_new),
+        base = super().summary()
+        # Children append new actions to some of the same fingerprints. Keep
+        # this stage's count aligned with its original frame census.
+        admitted = sum(row['strict_admitted'] for row in self.residual_rows)
+        require(admitted == sum(base['source_options'].get(f'tw85_r{n}_residual', 0) for n in (9, 10)),
+                'residual option total')
+        return dict(**base, residual_admitted=dict(Counter(str(v) for v in self.residual_new.values())),
+            residual_options=admitted,
             residual_frame_occurrences=self.residual_frames,residual_unique_pngs=self.residual_unique_frames,
             residual_excluded=dict(self.residual_excluded),residual_hf74_grades=dict(Counter(r['hf74_status'] for r in self.residual_rows)))
 

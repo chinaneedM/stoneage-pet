@@ -11,6 +11,9 @@ COMPARE = ('adrn_sha256', 'rd_sha256', 'bitmap', 'index', 'alias', 'size', 'widt
 R5 = 'StoneAge-PET-R5-Part-1.zip'
 R10 = 'StoneAge-PET-R10-Index.zip'
 SPLITS = ('StoneAge-PET-R10-Assets-1.zip', 'StoneAge-PET-R10-Assets-2.zip')
+BOUNDARY_SOURCE = 'tw85_r10_boundary_residual'
+BOUNDED_SCOPE = 'BOUNDED_CANVAS_OPT_IN_NOT_ORIGINAL_RENDERER'
+STRICT_SCOPE = 'TW85_STRICT_GRAYSCALE_SEQUENCE'
 
 
 def same_frame(a,b):
@@ -30,8 +33,45 @@ def verify_bounded(m):
             'unsupported bounded canvas evidence')
 
 
+def boundary_summary(records, verified, allow_bounded, excluded):
+    """Count resources by fingerprint, actions by source group and sequence."""
+    require(type(allow_bounded) is bool, 'explicit boolean bounded policy required')
+    strict, limited, admitted = set(), set(), set()
+    for key, (h, grade) in verified.items():
+        require(h in records and grade in ('bounded_preview', 'strict_reused'),
+                'unknown boundary resource or grade')
+        if grade == 'bounded_preview':
+            limited.add(h)
+    for h, record in records.items():
+        for o in record['options']:
+            bounded = o['scope'] == BOUNDED_SCOPE
+            if o['source'] == BOUNDARY_SOURCE:
+                key = o['position'], o['sequence_index']
+                grade = 'bounded_preview' if bounded else 'strict_reused'
+                require(o['scope'] in (STRICT_SCOPE, BOUNDED_SCOPE) and
+                        key not in admitted and verified.get(key) == (h, grade),
+                        'boundary action evidence mismatch')
+                admitted.add(key)
+            else:
+                require(not bounded, 'bounded action outside verified boundary')
+            if not bounded:
+                strict.add(h)
+    expected = {key for key, (_, grade) in verified.items()
+                if allow_bounded or grade == 'strict_reused'}
+    require(admitted == expected, 'boundary admission differs from policy')
+    opened = Counter(verified[key][1] for key in admitted)
+    remaining = Counter(excluded)
+    remaining['strict_missing_direct_frame'] -= opened['strict_reused']
+    remaining['bounded_sequences'] -= opened['bounded_preview']
+    require(all(v >= 0 for v in remaining.values()), 'boundary correction exceeds prior gaps')
+    return dict(strict_playable=len(strict), bounded_only_preview_resources=len(limited - strict),
+                unresolved_resources=len(records.keys() - strict - limited),
+                boundary_open_options=len(admitted), residual_remaining_excluded=dict(+remaining))
+
+
 class BoundaryCatalog(ResidualCatalog):
     def __init__(self, archive, baseline, late_directory, hf74, *, allow_bounded=False):
+        require(type(allow_bounded) is bool, 'explicit boolean bounded policy required')
         self.allow_bounded=allow_bounded
         super().__init__(archive,baseline,late_directory,hf74)
 
@@ -39,6 +79,7 @@ class BoundaryCatalog(ResidualCatalog):
         super()._extend()
         self.boundary_added=Counter(); self.boundary_frames=Counter(); self.boundary_unique=set()
         self.boundary_rows=[]; self.shared_bitmaps=set(); self.bounded_bitmaps=set()
+        self.verified_boundary = {}
         old=self.residual_archive(R5)
         earlier=[json.loads(old._read(f'r5-source-batch-{b}-receipt.json',MAX_INDEX_BYTES)) for b in range(1,4)]
         idx=self.residual_archive(R10)
@@ -77,19 +118,30 @@ class BoundaryCatalog(ResidualCatalog):
                         self.boundary_unique.add((name,path));refs.append((name,path,m))
                     require(bool(refs) and ((shared>0 and bounds==0) if reuse else (bounds>0 and shared==0)),'action class mismatch')
                     grade='strict_reused' if reuse else 'bounded_preview'
+                    identity = (int(gid), s['index'])
+                    require(identity not in self.verified_boundary, 'duplicate boundary action')
+                    self.verified_boundary[identity] = (h, grade)
                     self.boundary_added[grade]+=1;self.boundary_frames[grade]+=len(refs)
                     self.boundary_rows.append(dict(group=int(gid),index=s['index'],grade=grade,frames=len(refs),shared_frames=shared,bounded_frames=bounds))
                     if reuse or self.allow_bounded:
-                        rec['options'].append(dict(source='tw85_r10_boundary_residual',position=int(gid),name=' / '.join(rec['names']),graphic=g['graphic'],action=s['action'],direction=s['direction'],duration_raw=s['duration'],sequence_index=s['index'],source_fields=[f[1:] for f in s['frames']],paths=tuple(p for _,p,_ in refs),scope='TW85_STRICT_GRAYSCALE_SEQUENCE' if reuse else 'BOUNDED_CANVAS_OPT_IN_NOT_ORIGINAL_RENDERER',residual_refs=refs))
+                        rec['options'].append(dict(source=BOUNDARY_SOURCE,position=int(gid),name=' / '.join(rec['names']),graphic=g['graphic'],action=s['action'],direction=s['direction'],duration_raw=s['duration'],sequence_index=s['index'],source_fields=[f[1:] for f in s['frames']],paths=tuple(p for _,p,_ in refs),scope=STRICT_SCOPE if reuse else BOUNDED_SCOPE,residual_refs=refs))
         require(self.boundary_added=={'strict_reused':24,'bounded_preview':7},'boundary action census')
         self.keys.sort(key=lambda h: (not bool(self.records[h]['options']),self.records[h]['names'],h))
 
     def summary(self):
-        return dict(**super().summary(),allow_bounded=self.allow_bounded,
+        base = super().summary()
+        counts = boundary_summary(self.records, self.verified_boundary, self.allow_bounded,
+                                  self.residual_excluded)
+        playable = counts['strict_playable']
+        if self.allow_bounded:
+            playable += counts['bounded_only_preview_resources']
+        require(playable == base['playable'], 'boundary playable total')
+        require(counts['boundary_open_options'] == base['source_options'].get(BOUNDARY_SOURCE, 0),
+                'boundary option total')
+        return dict(**base, **counts, allow_bounded=self.allow_bounded,
                     boundary_verified_actions=dict(self.boundary_added),boundary_verified_frames=dict(self.boundary_frames),
                     boundary_unique_pngs=len(self.boundary_unique),shared_bitmap_count=len(self.shared_bitmaps),
-                    bounded_bitmap_count=len(self.bounded_bitmaps),strict_playable=1342,
-                    bounded_only_preview_resources=7,unresolved_resources=4,
+                    bounded_bitmap_count=len(self.bounded_bitmaps),
                     boundary_rows=self.boundary_rows,original_renderer_verified=False)
 
 

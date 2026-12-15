@@ -41,7 +41,10 @@ def run(c):
             try:c.frame(h,0,0)
             except ValueError:pass
             else:raise ValueError('incomplete sequence played')
-        return dict(schema='stoneage.pet.boundary-window.r1',boundary_actions=len(tested),window_frame_checks=dict(counts),timer_grades=sorted(timers),incomplete_resources_refused=len(missing),strict_playable=1342,opt_in_playable=c.summary()['playable'],private_pixels_published=False,original_renderer_verified=False)
+        summary = c.summary()
+        require(summary['allow_bounded'] and summary['unresolved_resources'] == len(missing),
+                'window and catalog coverage differ')
+        return dict(schema='stoneage.pet.boundary-window.r1',boundary_actions=len(tested),window_frame_checks=dict(counts),timer_grades=sorted(timers),incomplete_resources_refused=len(missing),strict_playable=summary['strict_playable'],opt_in_playable=summary['playable'],private_pixels_published=False,original_renderer_verified=False)
     finally:w.close()
 
 

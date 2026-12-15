@@ -3,16 +3,26 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'tools/pet_visual_catalog.py'
+      - 'tools/pet_visual_catalog*.py'
       - 'tools/pet_r123_visual_equivalence.py'
-      - 'tools/test_pet_visual_catalog_local.py'
-      - 'tests/test_pet_visual_catalog.py'
+      - 'tools/pet_display_source_audit.py'
+      - 'tools/pet_partial_frame_audit.py'
+      - 'tools/stoneage_pet_late_motion_assets.py'
+      - 'tools/stoneage_pet_private_assets.py'
+      - 'tools/stoneage_pet_preview_timing.py'
+      - 'tools/test_pet_visual_catalog*_local.py'
+      - 'tools/test_pet_boundary_window_local.py'
+      - 'tools/test_pet_display_local.py'
+      - 'tests/test_pet_visual_catalog*.py'
+      - 'evidence/asset-comparison/pet-visual-catalog*-local-r1.json'
+      - 'evidence/asset-comparison/pet-display-*-local-r1.json'
       - '.github/workflows/pet-visual-catalog.yml'
 permissions:
   contents: read
 jobs:
   public-unit-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,5 +31,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.3.0
-      - run: python -m unittest discover -s tests -p test_pet_visual_catalog.py -v
-      - run: python -m py_compile tools/pet_visual_catalog.py tools/test_pet_visual_catalog_local.py tools/pet_r123_visual_equivalence.py
+      - name: Compile catalog stack and local validation entry points
+        run: |
+          python -m py_compile tools/pet_visual_catalog*.py tools/pet_r123_visual_equivalence.py \
+            tools/pet_display_source_audit.py tools/pet_partial_frame_audit.py \
+            tools/test_pet_visual_catalog*_local.py tools/test_pet_boundary_window_local.py tools/test_pet_display_local.py
+      - name: Exercise synthetic Tk playback, public receipts and source boundaries
+        env:
+          REQUIRE_PET_TK: '1'
+        run: |
+          if ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth
+          fi
+          xvfb-run -a -s '-screen 0 1500x900x24' python -m unittest discover -s tests -p 'test_pet_visual_catalog*.py' -v
