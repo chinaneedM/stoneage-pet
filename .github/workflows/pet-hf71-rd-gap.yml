@@ -1,0 +1,40 @@
+name: PET HF71 exact RD digest gap census
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_hf71_exact_rd_gap_census.py'
+      - 'tests/test_pet_visual_catalog_hf71_rd_gap.py'
+      - '.github/workflows/pet-hf71-rd-gap.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: chinaneedM/stoneage-rebuild
+          ref: c34289611445e919451b325bd9f4308e5316b664
+          path: archive
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - run: python -m unittest discover -s module/tests -p test_pet_visual_catalog_hf71_rd_gap.py
+      - run: |
+          python module/tools/pet_hf71_exact_rd_gap_census.py archive /tmp/hf71-rd-gap.json
+          sha256sum /tmp/hf71-rd-gap.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pet-hf71-rd-gap-census
+          path: /tmp/hf71-rd-gap.json
+          if-no-files-found: error
