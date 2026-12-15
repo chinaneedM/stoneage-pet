@@ -6,6 +6,7 @@ from pet_visual_catalog_pairs import PAIR_SOURCES, pair_reference, read_pair
 from pet_display_source_audit import palette_audit, candidate_image, verify_r101
 from stoneage_pet_preview_timing import preview_timing
 from pet_visual_catalog_relation_query import RelationIndex, read_receipt, describe
+from pet_visual_catalog_partial import PartialWindow, targets, partial_plan
 
 COLOR_SOURCES=PAIR_SOURCES | {'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
@@ -96,6 +97,48 @@ class RelationWindow(DisplayWindow):
         self._relation_text(describe(self.catalog.relation_index.lookup(h)))
 
 
+class InspectionWindow(RelationWindow):
+    """A separate manual inspector; no partial positions enter catalog options."""
+    def __init__(self,root,catalog):
+        from tkinter import ttk
+        self.partial_popup=None
+        self.partial_button=None
+        self.partial_targets=targets(catalog)
+        super().__init__(root,catalog)
+        self.partial_button=ttk.Button(root,text='逐帧查阅残缺来源（非播放）',command=self.open_partial,state='disabled')
+        self.partial_button.grid(row=7,column=0,columnspan=2,sticky='ew')
+
+    def _close_partial(self):
+        popup,self.partial_popup=self.partial_popup,None
+        if popup is not None and popup.winfo_exists():popup.destroy()
+
+    def refresh(self):
+        self._close_partial()
+        super().refresh()
+        if self.partial_button is not None:self.partial_button.configure(state='disabled')
+
+    def select_resource(self,h):
+        self._close_partial()
+        super().select_resource(h)
+        if self.partial_button is not None:
+            self.partial_button.configure(state='normal' if h in self.partial_targets else 'disabled')
+
+    def open_partial(self):
+        import tkinter as tk
+        require(self.h in self.partial_targets,'no partial source for selection')
+        self.stop()
+        self._close_partial()
+        gid=self.partial_targets[self.h]
+        plan=partial_plan(self.catalog,gid,self.catalog.hf74[gid],self.catalog.records[self.h]['graphics'])
+        popup=tk.Toplevel(self.root);self.partial_popup=popup
+        try:
+            PartialWindow(popup,self.catalog,plan)
+        except BaseException:
+            self._close_partial()
+            raise
+        popup.protocol('WM_DELETE_WINDOW',self._close_partial)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('r123','baseline','late_directory','hf74'):p.add_argument(n,type=Path)
@@ -106,7 +149,7 @@ def main():
     a=p.parse_args();c=DisplayCatalog(a.r123,a.baseline,a.late_directory,a.hf74,candidate_color=a.candidate_color,tick_ms=a.tw10_tick_ms,r101=a.r101,allow_bounded=a.allow_bounded)
     try:
         import tkinter as tk
-        root=tk.Tk();RelationWindow(root,c);root.mainloop()
+        root=tk.Tk();InspectionWindow(root,c);root.mainloop()
     finally:c.close()
 
 
