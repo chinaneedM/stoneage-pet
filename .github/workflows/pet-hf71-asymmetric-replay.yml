@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/pet_hf71_asymmetric_replay.py'
       - 'tests/test_pet_visual_catalog_hf71_replay.py'
+      - 'tests/test_pet_visual_catalog_hf71_frame_set.py'
       - '.github/workflows/pet-hf71-asymmetric-replay.yml'
       - 'evidence/asset-comparison/pet-asymmetric-motion-comparison-plan-r1.json'
   workflow_dispatch:
@@ -31,6 +32,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install Pillow
       - run: python -m unittest discover -s module/tests -p test_pet_visual_catalog_hf71_replay.py
+      - run: python -m unittest discover -s module/tests -p test_pet_visual_catalog_hf71_frame_set.py
       - name: Replay archived source receipts without original assets
         run: |
           python module/tools/pet_hf71_asymmetric_replay.py archive module/evidence/asset-comparison/pet-asymmetric-motion-comparison-plan-r1.json /tmp/hf71-comparison.json
