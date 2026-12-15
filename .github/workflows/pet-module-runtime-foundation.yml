@@ -1,0 +1,21 @@
+name: PET module runtime foundation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/pet_module_runtime.py'
+      - 'tests/test_pet_module_runtime.py'
+      - 'docs/PET-MODULE-RUNTIME-ARCHITECTURE-R1.md'
+      - '.github/workflows/pet-module-runtime-foundation.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify engine-neutral PET module boundary
+        run: python3 -B -m unittest discover -s tests -p test_pet_module_runtime.py -v
