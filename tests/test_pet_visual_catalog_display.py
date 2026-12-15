@@ -149,6 +149,21 @@ class DisplayPolicy(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'R101 identity'):
             DisplayCatalog(tick_ms=2, r101=bad)
 
+    def test_pc_carrier_exact_allowlist_before_frame_read(self):
+        from pet_visual_catalog_display import PC_CARRIER_LANES, require_pc_carrier
+        self.assertEqual(len(PC_CARRIER_LANES), 13)
+        for lane in PC_CARRIER_LANES:
+            self.assertEqual(require_pc_carrier(example(lane)), lane)
+        c=DisplayCatalog.__new__(DisplayCatalog)
+        for lane in ('mobile', 'tw85_mobile', 'cn50_web', 'unknown', '', None, []):
+            c.records={'x': {'options': [example(lane)]}}
+            with patch.object(BoundaryCatalog, 'frame') as read:
+                with self.assertRaisesRegex(ValueError, 'unadmitted PC carrier lane'):
+                    c.frame('x',0,0)
+                read.assert_not_called()
+        with self.assertRaisesRegex(ValueError, 'unadmitted PC carrier lane'):
+            require_pc_carrier({})
+
     def test_color_only_for_selected_sources(self):
         c = DisplayCatalog.__new__(DisplayCatalog)
         c.palette = PALETTE
