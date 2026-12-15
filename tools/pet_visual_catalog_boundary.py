@@ -124,7 +124,7 @@ class BoundaryCatalog(ResidualCatalog):
                     self.boundary_added[grade]+=1;self.boundary_frames[grade]+=len(refs)
                     self.boundary_rows.append(dict(group=int(gid),index=s['index'],grade=grade,frames=len(refs),shared_frames=shared,bounded_frames=bounds))
                     if reuse or self.allow_bounded:
-                        rec['options'].append(dict(source=BOUNDARY_SOURCE,position=int(gid),name=' / '.join(rec['names']),graphic=g['graphic'],action=s['action'],direction=s['direction'],duration_raw=s['duration'],sequence_index=s['index'],source_fields=[f[1:] for f in s['frames']],paths=tuple(p for _,p,_ in refs),scope=STRICT_SCOPE if reuse else BOUNDED_SCOPE,residual_refs=refs))
+                        rec['options'].append(self.admit_residual(h,dict(source=BOUNDARY_SOURCE,position=int(gid),name=' / '.join(rec['names']),graphic=g['graphic'],action=s['action'],direction=s['direction'],duration_raw=s['duration'],sequence_index=s['index'],source_fields=[f[1:] for f in s['frames']],paths=tuple(p for _,p,_ in refs),scope=STRICT_SCOPE if reuse else BOUNDED_SCOPE,residual_refs=refs)))
         require(self.boundary_added=={'strict_reused':24,'bounded_preview':7},'boundary action census')
         self.keys.sort(key=lambda h: (not bool(self.records[h]['options']),self.records[h]['names'],h))
 

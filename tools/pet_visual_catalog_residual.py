@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from PIL import Image
 from pet_visual_catalog_r467 import R467Catalog, Window, require
+from pet_visual_catalog import option_seal
 from stoneage_pet_late_motion_assets import PINS, STRICT
 from stoneage_pet_private_assets import R123Assets, MAX_FRAME_BYTES, MAX_INDEX_BYTES
 
@@ -38,6 +39,7 @@ class ResidualCatalog(R467Catalog):
         require(sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == HF74_BLOB, 'HF74 blob identity')
         self.hf74 = json.loads(raw)['groups']
         self.residual_archives = {}
+        self._residual_admissions=set()
         super().__init__(archive, baseline, late_directory)
 
     def close(self):
@@ -66,6 +68,10 @@ class ResidualCatalog(R467Catalog):
             require(im.mode == 'L' and im.size == (meta['width'],meta['height']) and
                     sha256(im.tobytes()).hexdigest() == meta['indexed_pixel_sha256'], 'residual decoded pixel fingerprint')
             return im.convert('RGBA')
+
+    def admit_residual(self,h,option):
+        self._residual_admissions.add(option_seal(h,option))
+        return option
 
     def _extend(self):
         super()._extend()
@@ -124,10 +130,10 @@ class ResidualCatalog(R467Catalog):
                                 verified[k]=(meta['png_sha256'],meta['indexed_pixel_sha256'],meta['width'],meta['height'])
                             require(verified[k]==(meta['png_sha256'],meta['indexed_pixel_sha256'],meta['width'],meta['height']), 'conflicting repeated frame metadata')
                         self.residual_frames+=len(refs)
-                        options.append(dict(source=f'tw85_r{lane}_residual', position=int(gid), name=' / '.join(self.records[h]['names']),
+                        options.append(self.admit_residual(h,dict(source=f'tw85_r{lane}_residual', position=int(gid), name=' / '.join(self.records[h]['names']),
                             graphic=group['graphic'], action=s['action'],direction=s['direction'],duration_raw=s['duration'],
                             sequence_index=s['index'],source_fields=[f[1:] for f in s['frames']],
-                            paths=tuple(path for _,path,_ in refs), scope='TW85_STRICT_GRAYSCALE_SEQUENCE', residual_refs=refs))
+                            paths=tuple(path for _,path,_ in refs), scope='TW85_STRICT_GRAYSCALE_SEQUENCE', residual_refs=refs)))
                     self.residual_excluded.update(exclusions)
                     self.residual_rows.append(dict(spr_sha256=h,group_id=int(gid),graphic=group['graphic'],lane=lane,batch=batch,
                         hf74_status=ref['status'],source_headers=group['all_source_sequences'],strict_admitted=len(options),excluded=dict(exclusions)))
@@ -143,9 +149,10 @@ class ResidualCatalog(R467Catalog):
         choices=self.records[h]['options']
         require(type(option) is int and 0<=option<len(choices),'option unavailable')
         o=choices[option]
-        if not o['source'].endswith('_residual'):
+        if o['source'] not in ('tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'):
             return super().frame(h,option,index)
         require(type(index) is int and 0<=index<len(o['paths']),'frame range')
+        require(option_seal(h,o) in self._residual_admissions,'residual option receipt binding')
         name,path,meta=o['residual_refs'][index]
         return self.decode_residual(meta,name,path)
 
