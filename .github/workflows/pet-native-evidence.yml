@@ -22,6 +22,7 @@ on:
       - 'tests/test_pet_descendant_mare.py'
       - 'tests/test_pet_descendant_necklace_dispatch.py'
       - 'tests/test_pet_native_evidence.py'
+      - 'tests/test_pet_tw85_compare_receipts.py'
       - 'tests/test_pet_payout_*.py'
       - 'tests/test_stoneage_pet_r124_actions.py'
       - '.github/workflows/pet-native-evidence.yml'
@@ -45,6 +46,7 @@ jobs:
         run: python tools/pet_native_evidence.py --base "$BASE" --verify
       - run: python tools/pet_verify_recovered25_status_archives.py
       - run: python -m unittest discover -s tests -p test_pet_native_evidence.py -v
+      - run: python -m unittest discover -s tests -p test_pet_tw85_compare_receipts.py -v
       - run: python -m unittest discover -s tests -p test_pet_tw10_event_preview_acceptance.py -v
       - run: python -m unittest discover -s tests -p test_pet_tw10_battle_selector_source.py -v
       - run: python -m unittest discover -s tests -p test_pet_tw10_d_archive.py -v

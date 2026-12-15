@@ -16,6 +16,10 @@ python3 tools/replay_active_maintenance.py --archive ../archive
 
 下一步继续核对历史归档入口和未复核的产品归属。此处只验年度资料和查询，未认证私有图像、完整 Windows 应用或原版计时。NPC 仍锁定。
 
+### 同日复查的 TW85 计时资料
+
+[两份原始核验报告的下载与校验记录](evidence/asset-comparison/tw85-native-compare-archive-r1.json) 补充 #925 早期只有日志和接口元数据的记录。#925、#926 两个临时工件均已独立下载核对，仓库仅保存派生数据。两个候选位置一致，仍无法证明它们对应动作帧、时长单位或特殊值处理。预览计时不变。
+
 ## 2026-12-15 · 宠物外观目录与配色复核
 
 [启动参数、实测结果和后续核查](docs/continuity/PET-DISPLAY-SOURCE-AUDIT-R1.md) · [逐帧配对统计](evidence/asset-comparison/pet-visual-catalog-pairs-local-r1.json)
