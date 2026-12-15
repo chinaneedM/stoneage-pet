@@ -1,5 +1,11 @@
 # StoneAge PET module
 
+## 2026-12-15 · 宠物外观目录与配色复核
+
+[启动参数、实测结果和后续核查](docs/continuity/PET-DISPLAY-SOURCE-AUDIT-R1.md) · [逐帧配对统计](evidence/asset-comparison/pet-visual-catalog-pairs-local-r1.json)
+
+在持有对应私有资料的电脑上，使用 `tools/pet_visual_catalog_display.py` 按名称、图号或指纹查找。默认严格预览，`--candidate-color` 开启候选配色，`--allow-bounded` 单独开启受限画面。目录内 1,353 个资源指纹中，严格模式有 1,342 组可预览，受限模式另有 7 组。保留各版本原始属性，资源组数不能作为官方宠物总数。后续工作以最新实际合并记录及对应回执为准。
+
 ## 2026-12-14 · D 指令与动作首帧复审
 
 [复审核验与下一步](docs/continuity/PET-TW10-D-OFFLINE-ACCEPTANCE-R1.md) · [首帧接合](docs/continuity/PET-TW10-D-FRAME-JOIN-R1.md) · [恰好归零和已有动作](docs/continuity/PET-TW10-D-FRAME-AUDIT-R1.md) · [首帧返回](docs/continuity/PET-TW10-D-RETURN-TRACE-R1.md) · [终止字节与关联对象](docs/continuity/PET-TW10-D-TERMINAL-AND-LINK-R1.md)
