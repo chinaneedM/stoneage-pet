@@ -67,6 +67,9 @@ def main():
         root.mainloop()
         return 0
     except Exception as exc:
+        if a.selftest:
+            a.selftest.write_text(json.dumps({"error":str(exc),"private_assets_loaded":False}),encoding="utf-8")
+            return 2
         messagebox.showerror("石器时代 · 启动失败",str(exc),parent=root)
         return 2
     finally:

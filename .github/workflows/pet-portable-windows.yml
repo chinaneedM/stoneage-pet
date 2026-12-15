@@ -39,8 +39,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $out = "dist/StoneAgePET"
           New-Item -ItemType Directory -Force "$out/data", "$out/evidence/asset-comparison" | Out-Null
-          Copy-Item "archive/research/pets/PET-HIGH-FIRST-74-UNIFIED-VISUAL-R1.json" "$out/data/HF74.json"
-          Copy-Item "evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json" "$out/evidence/asset-comparison/"
+          # Read Git blob bytes, not Windows CRLF-transformed checkout text.
+          python -c "from pathlib import Path; import subprocess; Path('dist/StoneAgePET/data/HF74.json').write_bytes(subprocess.check_output(['git','-C','archive','cat-file','blob','8c69875806d9dff353c60bc3834ec98197d1059d'])); Path('dist/StoneAgePET/evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json').write_bytes(subprocess.check_output(['git','show','HEAD:evidence/asset-comparison/pet-visual-catalog-relations-local-r1.json']))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -c "from pathlib import Path; import hashlib; p=Path('dist/StoneAgePET/data/HF74.json').read_bytes(); assert hashlib.sha1(b'blob '+str(len(p)).encode()+b'\0'+p).hexdigest()=='8c69875806d9dff353c60bc3834ec98197d1059d'"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify actual frozen Windows application startup
