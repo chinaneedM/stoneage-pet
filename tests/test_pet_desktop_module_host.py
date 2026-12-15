@@ -11,16 +11,21 @@ from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from pet_desktop_module_host import PetDesktopWindow, open_catalog
 from pet_module_runtime import PetModuleRuntime
+from pet_visual_catalog import Catalog as VerifiedCatalog, option_seal
 
 def option(name,graphic,source="tw10"):
     return dict(name=name,graphic=graphic,source=source,position=0,action=0,direction=0,
                 paths=("frame0","frame1"),scope="FULL_TW10_SEQUENCE",duration_raw=32)
 
-class Catalog:
+class Catalog(VerifiedCatalog):
     def __init__(self):
         self.records={"a"*64:dict(names=("unproven label",),options=[option("PC测试甲",100297)]),
                       "b"*64:dict(names=("unproven only",),options=[]),
                       "c"*64:dict(names=("PC测试乙",),options=[option("PC测试乙",100451),option("unproven inherited",100451,"tw85_r8")])}
+        o=self.records['a'*64]['options'][0]
+        seal=option_seal('a'*64,o)
+        self._r123_admissions={seal}
+        self._practice_tw10={('PET-000048',100297,'a'*64,0):seal}
         self.fail=False
     def frame(self,h,i,j):
         if self.fail:raise ValueError("fixture rejected")
@@ -89,6 +94,38 @@ class HostTest(unittest.TestCase):
         before=w.session
         w.new_session();self.assertIsNot(w.session,before)
         w.load_session();self.assertIs(w.session,before)
+    def test_exact_practice_source_and_first_frame(self):
+        w=self.w
+        binding=dict(source='tw10',source_id='PET-000048',spr_sha256='a'*64,sequence_index=0)
+        # An identical graphic and fingerprint alone must not select another row.
+        for bad in ({**binding,'source_id':'wrong'},{**binding,'sequence_index':1},{**binding,'source':'hf74'}):
+            with self.assertRaises(ValueError):w.open_practice_visual(bad,100297)
+        with self.assertRaises(ValueError):w.open_practice_visual(binding,100451)
+        w.open_practice_visual(binding,100297)
+        self.assertEqual(w.h,'a'*64)
+        self.assertEqual(w.option,0)
+        self.assertEqual(w.index,0)
+        self.assertIsNotNone(w.photo)
+        w.step(1)
+        self.assertEqual(w.index,1)
+        self.catalog.fail=True
+        with self.assertRaises(ValueError):w.open_practice_visual(binding,100297)
+        self.assertIsNone(w.photo)
+        self.assertIsNone(w.option)
+
+    def test_late_practice_requires_exact_strict_plan(self):
+        h='c'*64
+        binding=dict(source='hf74',source_id='414',spr_sha256=h,sequence_index=0)
+        o=option('fixture',100451,'tw85_r8')
+        o.update(scope='TW85_STRICT_GRAYSCALE_SEQUENCE',late_plan={**binding,'graphic':100451})
+        self.catalog.records[h]['options'].append(o)
+        self.assertEqual(self.catalog.practice_option(binding,100451),2)
+        o['scope']='BOUNDED'
+        with self.assertRaises(ValueError):self.catalog.practice_option(binding,100451)
+        o['scope']='TW85_STRICT_GRAYSCALE_SEQUENCE'
+        self.catalog.records[h]['options'].append(dict(o))
+        with self.assertRaises(ValueError):self.catalog.practice_option(binding,100451)
+
     def test_unadmitted_carrier_rejected(self):
         self.catalog.records["a"*64]["options"][0]["source"]="unsupported"
         another=tk.Toplevel(self.root)

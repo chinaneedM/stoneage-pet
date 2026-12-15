@@ -27,6 +27,7 @@ class Catalog:
         self.z=zipfile.ZipFile(archive)
         self.assets={}
         self._r123_admissions=set()
+        self._practice_tw10={}
         try:
             require(len(self.z.infolist())==len(set(self.z.namelist()))==49414,'archive inventory')
             self._load()
@@ -64,16 +65,43 @@ class Catalog:
                 if rec['baseline']:
                     require(g in rec['graphics'],'baseline graphic mismatch')
                 rec['names'].add(row['name']);rec['graphics'].add(g)
-                for seq,paths,fields in seqs:
+                for sequence_index,(seq,paths,fields) in enumerate(seqs):
                     require(len(paths)==len(fields)>0 and all(p in members and p in self.assets for p in paths),'unqualified frames')
                     option=dict(source=source,position=position,name=row['name'],graphic=g,
                         action=seq['action'],direction=seq['direction'],duration_raw=seq['duration_raw'],
                         paths=tuple(paths),scope='FULL_TW10_SEQUENCE' if source=='tw10' else 'PRESERVED_PREVIEW')
-                    self._r123_admissions.add(option_seal(h,option))
+                    seal=option_seal(h,option)
+                    self._r123_admissions.add(seal)
+                    if source=='tw10':
+                        key=(row['id'],g,h,sequence_index)
+                        require(key not in self._practice_tw10,'duplicate TW10 practice source binding')
+                        self._practice_tw10[key]=seal
                     rec['options'].append(option)
         for r in self.records.values():
             r['names']=tuple(sorted(r['names']));r['graphics']=tuple(sorted(r['graphics']))
         self.keys=sorted(self.records,key=lambda h:(not bool(self.records[h]['options']),self.records[h]['names'],h))
+
+    def practice_option(self,binding,graphic):
+        """Select one exact admitted practice source; never substitute a carrier."""
+        require(isinstance(binding,dict) and set(binding)=={'source','source_id','spr_sha256','sequence_index'},'invalid practice binding')
+        h=binding['spr_sha256'];source=binding['source'];sid=binding['source_id'];seq=binding['sequence_index']
+        require(isinstance(h,str) and isinstance(sid,str) and type(seq) is int and seq>=0 and type(graphic) is int,'invalid practice identity')
+        require(h in self.records,'practice resource unavailable')
+        options=self.records[h]['options']
+        matches=[]
+        if source=='tw10':
+            seal=self._practice_tw10.get((sid,graphic,h,seq))
+            if seal is not None:
+                matches=[i for i,o in enumerate(options) if o['source']=='tw10' and option_seal(h,o)==seal and seal in self._r123_admissions]
+        elif source=='hf74':
+            for i,o in enumerate(options):
+                p=o.get('late_plan')
+                if not isinstance(p,dict) or o['scope']!='TW85_STRICT_GRAYSCALE_SEQUENCE':
+                    continue
+                if o['graphic']==graphic and all(p.get(k)==v for k,v in {**binding,'graphic':graphic}.items()):
+                    matches.append(i)
+        require(len(matches)==1,'exact practice source unavailable or ambiguous')
+        return matches[0]
 
     def search(self, query='', available_only=False):
         query=query.strip().casefold()

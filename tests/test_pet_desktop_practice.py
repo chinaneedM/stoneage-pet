@@ -47,13 +47,13 @@ class PracticeTests(unittest.TestCase):
         try:
             panel=ttk.Frame(root);panel.pack()
             opened=[]
-            w=PracticePanel(panel,self.c,opened.append)
+            w=PracticePanel(panel,self.c,lambda binding,graphic:opened.append((binding,graphic)))
             root.update()
             w.table.selection_set("0");root.update()
             w.award();w.award()
             self.assertEqual(self.c.actor(0).state["level"],2)
             w.visual()
-            self.assertEqual(opened,[self.c.visual_binding(0)["spr_sha256"]])
+            self.assertEqual(opened,[(self.c.visual_binding(0),self.c.actor(0).state["graphic_id"])])
             w.select();self.assertEqual(self.c.snapshot().default_slot,0)
             w.load();self.assertEqual(self.c.snapshot().default_slot,0)
             w.add();self.assertEqual(len(w.table.get_children()),4)

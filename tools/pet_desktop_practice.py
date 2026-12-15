@@ -152,8 +152,9 @@ class PracticePanel:
         self.execute(lambda:self.controller.award_one(slot),"测试经验已结算并保存",slot)
     def visual(self):
         try:
-            binding=self.controller.visual_binding(self.slot())
-            self.open_visual(binding["spr_sha256"])
+            slot=self.slot()
+            binding=self.controller.visual_binding(slot)
+            self.open_visual(binding,self.controller.actor(slot).state["graphic_id"])
         except (ValueError,KeyError) as exc:self.status.set(str(exc))
     def load(self):
         self.execute(self.controller.reload,"已从磁盘重新读取")

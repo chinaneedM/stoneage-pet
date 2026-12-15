@@ -226,12 +226,22 @@ class PetDesktopWindow:
         if self.pending is not None:self.stop()
         elif self.option is not None:self.pending=self.root.after(100,self.tick)
 
-    def open_practice_visual(self,digest):
+    def open_practice_visual(self,binding,graphic):
+        digest=binding["spr_sha256"]
+        try:
+            index=self.catalog.practice_option(binding,graphic)
+        except (ValueError,KeyError,TypeError) as exc:
+            raise ValueError("当前目录没有此精确来源动作，不换用其他模型或版本") from exc
         if digest not in self.records:
             raise ValueError("当前目录没有此精确来源画面，不换用其他模型")
-        self.tabs.select(self.catalog_tab)
         self.query.set(digest)
         self.select_resource(digest)
+        self.select_option(index)
+        if self.option!=index or self.photo is None:
+            raise ValueError("精确来源画面校验失败，未展示替代画面")
+        self.list.selection_set(self.visible.index(digest))
+        self.list.see(self.visible.index(digest))
+        self.tabs.select(self.catalog_tab)
 
     def make_roster(self):
         panel=self.roster_tab
