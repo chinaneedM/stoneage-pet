@@ -12,6 +12,21 @@ from pet_visual_catalog_launch import preflight
 
 COLOR_SOURCES=PAIR_SOURCES | {'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual','tw85_r10_boundary_residual'}
 
+# Exact currently pinned PC-carrier lanes, not an official-release certification.
+# Do not accept a new lane merely because its label begins with "tw" or "cn".
+PC_CARRIER_LANES=frozenset({
+    'tw10','cn50','cn85','tw85_grid','tw85_r4','tw85_r6','tw85_r7',
+    'tw85_r8','tw85_r9','tw85_r10','tw85_r9_residual','tw85_r10_residual',
+    'tw85_r10_boundary_residual',
+})
+
+
+def require_pc_carrier(option):
+    source=option.get('source')
+    require(type(source) is str and source in PC_CARRIER_LANES,
+            'unadmitted PC carrier lane')
+    return source
+
 
 def checked_timing(o,tick_ms=None):
     plan=dict(o)
@@ -33,13 +48,19 @@ class DisplayCatalog(BoundaryCatalog):
                 self.palette=palette_audit(self.residual_dir,return_palette=True,catalog=self)[1]
             self.relation_index=RelationIndex(read_receipt(),self.hf74,self.records)
             for r in self.records.values():
-                for o in r['options']:checked_timing(o,self.tick_ms)
+                for o in r['options']:
+                    require_pc_carrier(o)
+                    checked_timing(o,self.tick_ms)
         except BaseException:
             self.close();raise
 
     def frame(self,h,option,index):
+        require(h in self.records,'unknown resource')
+        choices=self.records[h]['options']
+        require(type(option) is int and 0<=option<len(choices),'option unavailable')
+        o=choices[option]
+        require_pc_carrier(o)
         im=super().frame(h,option,index)
-        o=self.records[h]['options'][option]
         if self.candidate_color and o['source'] in PAIR_SOURCES:
             ref = pair_reference(self.late, h, o, index)
             return read_pair(self.late, ref, im)[0]
@@ -53,7 +74,7 @@ class DisplayWindow(Window):
         super().__init__(root,catalog)
         for widget in root.winfo_children():
             if widget.winfo_class()=='TLabel' and str(widget.cget('text')).startswith('100ms/帧'):
-                widget.configure(text='来源合格时使用TW10倒计数×自选tick；其余100ms/帧。候选配色非原版渲染。')
+                widget.configure(text='来源合格时使用TW10倒计数×自选tick；其余100ms/帧。候选配色非原版渲染。PC保存载体候选，非官服认证。')
 
     def frame_status(self,o):
         t=checked_timing(o,self.catalog.tick_ms);self.INTERVAL=t['interval_ms']
