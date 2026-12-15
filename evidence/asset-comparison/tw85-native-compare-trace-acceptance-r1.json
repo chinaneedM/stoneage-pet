@@ -1,0 +1,78 @@
+{
+  "schema": "TW85_NATIVE_COMPARE_TRACE_ACCEPTANCE_R1",
+  "source_head": "36199db808cdcf3e5ede0e15ee40662c10b66328",
+  "accepted_merge": "ad2a46778da07c9f6df62ab200327199cb0792f3",
+  "source_run": 49486703609,
+  "source_job": 152343187688,
+  "artifact_id": 16853368846,
+  "artifact_zip_bytes": 2300,
+  "artifact_zip_api_sha256": "a438c22877fb65c645e0d4c6990516db4165587f423e5f1e3a66e1bd167fa8bb",
+  "derived_json_sha256": "0a40afd01ef3e82d9dc8abe70184a16e2fc806b0bcb3ec5aad1f20738ba064fb",
+  "source_unpacked_sha256": "188e37b8f1ec4c1f4c04d9e59186de6907df8cda56f2fe89b4ee8705c5cc5a33",
+  "logged_hits": [
+    {
+      "caller": 390006,
+      "compare": {
+        "operands": [
+          {
+            "reg": "esi",
+            "size": 4
+          },
+          {
+            "imm": -1,
+            "size": 4
+          }
+        ],
+        "operation": "cmp",
+        "reads": [
+          "esi"
+        ],
+        "rva": 390016,
+        "writes": [
+          "eflags"
+        ]
+      },
+      "decoded": 15,
+      "writes": {
+        "compared_register": "esi",
+        "nearest_candidate_writes": [],
+        "path_reaches_unresolved_start": true,
+        "register_lineage_proven": false
+      }
+    },
+    {
+      "caller": 518009,
+      "compare": {
+        "operands": [
+          {
+            "reg": "esi",
+            "size": 4
+          },
+          {
+            "imm": -1,
+            "size": 4
+          }
+        ],
+        "operation": "cmp",
+        "reads": [
+          "esi"
+        ],
+        "rva": 518076,
+        "writes": [
+          "eflags"
+        ]
+      },
+      "decoded": 36,
+      "writes": {
+        "compared_register": "esi",
+        "nearest_candidate_writes": [],
+        "path_reaches_unresolved_start": true,
+        "register_lineage_proven": false
+      }
+    }
+  ],
+  "artifact_member_independently_verified": false,
+  "scope": "SUCCESSFUL_SOURCE_JOB_LOG_AND_ARTIFACT_API",
+  "sentinel_behavior_verified": false,
+  "timer_return_data_flow_verified": false
+}
